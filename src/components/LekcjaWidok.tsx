@@ -1,4 +1,4 @@
-import type { Krok, Lekcja, Zadanie } from "@/lib/typy";
+import type { Krok, Lekcja, Sekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
@@ -50,6 +50,16 @@ function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
   }
 }
 
+function Rysunki({ s }: { s: Sekcja }) {
+  return s.figures?.map((f) => (
+    <figure key={f.src} className="my-6 rounded-xl border border-slate-200 bg-white p-4">
+      {/* eslint-disable-next-line @next/next/no-img-element -- rysunki SVG, optymalizacja niepotrzebna */}
+      <img src={f.src} alt={f.alt} className="mx-auto w-full max-w-2xl" />
+      {f.caption && <figcaption className="mt-2 text-center text-sm text-slate-600"><Md inline>{f.caption}</Md></figcaption>}
+    </figure>
+  ));
+}
+
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mt-12 mb-4 text-2xl font-bold">{children}</h2>;
 
 export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
@@ -77,6 +87,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
       {lekcja.sections.map((s) => (
         <section key={s.id} id={s.id}>
           <H2>{s.title}</H2>
+          {s.figuresPlacement === "top" && <Rysunki s={s} />}
           {s.table && (
             <div className="my-4 overflow-x-auto">
               <table className="w-full border-collapse bg-white text-left">
@@ -91,13 +102,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
           )}
           {s.body && <Md>{s.body}</Md>}
           {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
-          {s.figures?.map((f) => (
-            <figure key={f.src} className="my-6 rounded-xl border border-slate-200 bg-white p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element -- rysunki SVG, optymalizacja niepotrzebna */}
-              <img src={f.src} alt={f.alt} className="mx-auto w-full max-w-2xl" />
-              {f.caption && <figcaption className="mt-2 text-center text-sm text-slate-600"><Md inline>{f.caption}</Md></figcaption>}
-            </figure>
-          ))}
+          {s.figuresPlacement !== "top" && <Rysunki s={s} />}
           {s.widget && WIDZETY[s.widget] && (() => {
             const W = WIDZETY[s.widget!];
             return <W />;
