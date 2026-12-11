@@ -9,6 +9,8 @@ export type Sekcja = {
   list?: string[];
   /** Rysunki pod treścią sekcji. src to ścieżka w katalogu public (np. /rysunki/bryly/walec.svg). */
   figures?: { src: string; alt: string; caption?: string }[];
+  /** Interaktywny element pod sekcją, nazwa z rejestru w components/widzety (np. "bryla-obrotowa"). */
+  widget?: string;
 };
 
 export type Przyklad = {

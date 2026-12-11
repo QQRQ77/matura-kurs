@@ -1,5 +1,6 @@
 import type { Lekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
+import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
 
 function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
@@ -73,6 +74,10 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
               {f.caption && <figcaption className="mt-2 text-center text-sm text-slate-600"><Md inline>{f.caption}</Md></figcaption>}
             </figure>
           ))}
+          {s.widget && WIDZETY[s.widget] && (() => {
+            const W = WIDZETY[s.widget!];
+            return <W />;
+          })()}
         </section>
       ))}
 
