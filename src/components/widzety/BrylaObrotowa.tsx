@@ -51,6 +51,20 @@ const FIGURY: Figura[] = [
     ],
   },
   {
+    id: "trojkat-stojacy",
+    nazwa: "Trójkąt prostokątny 5, 12, 13 (stojący)",
+    osie: [
+      { id: "p12", nazwa: "wokół pionowej przyprostokątnej (długości 12)", punkty: [[0, 0], [5, 0], [0, 12]], wynik: "Stożek: r = 5, h = 12, l = 13 (wysoki i smukły)" },
+    ],
+  },
+  {
+    id: "trojkat-lezacy",
+    nazwa: "Trójkąt prostokątny 5, 12, 13 (leżący)",
+    osie: [
+      { id: "p5", nazwa: "wokół pionowej przyprostokątnej (długości 5)", punkty: [[0, 0], [12, 0], [0, 5]], wynik: "Stożek: r = 12, h = 5, l = 13 (niski i szeroki)" },
+    ],
+  },
+  {
     id: "rownoramienny",
     nazwa: "Trójkąt równoramienny (podstawa 6, wysokość 4)",
     osie: [{ id: "sym", nazwa: "wokół osi symetrii", punkty: [[-3, 0], [3, 0], [0, 4]], wynik: "Stożek: r = 3, h = 4, l = 5" }],
