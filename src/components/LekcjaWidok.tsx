@@ -60,7 +60,9 @@ function Rysunki({ s }: { s: Sekcja }) {
   ));
 }
 
-const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mt-12 mb-4 text-2xl font-bold">{children}</h2>;
+const H2 = ({ children, blisko = false }: { children: React.ReactNode; blisko?: boolean }) => (
+  <h2 className={`${blisko ? "mt-6" : "mt-12"} mb-4 text-2xl font-bold`}>{children}</h2>
+);
 
 export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
   const sumaPkt = lekcja.exercises.reduce((s, z) => s + z.points, 0);
@@ -86,8 +88,8 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
 
       {lekcja.sections.map((s) => (
         <section key={s.id} id={s.id}>
-          <H2>{s.title}</H2>
-          {s.figuresPlacement === "top" && <Rysunki s={s} />}
+          {s.figuresPlacement === "top" && <div className="mt-12"><Rysunki s={s} /></div>}
+          <H2 blisko={s.figuresPlacement === "top"}>{s.title}</H2>
           {s.table && (
             <div className="my-4 overflow-x-auto">
               <table className="w-full border-collapse bg-white text-left">

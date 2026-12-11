@@ -9,7 +9,7 @@ export type Sekcja = {
   list?: string[];
   /** Rysunki pod treścią sekcji. src to ścieżka w katalogu public (np. /rysunki/bryly/walec.svg). */
   figures?: { src: string; alt: string; caption?: string }[];
-  /** Gdzie wstawić rysunki: "top" – zaraz pod tytułem sekcji, domyślnie na końcu treści. */
+  /** Gdzie wstawić rysunki: "top" – nad tytułem sekcji, domyślnie na końcu treści. */
   figuresPlacement?: "top" | "bottom";
   /** Interaktywny element pod sekcją, nazwa z rejestru w components/widzety (np. "bryla-obrotowa"). */
   widget?: string;
