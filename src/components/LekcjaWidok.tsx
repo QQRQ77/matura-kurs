@@ -1,7 +1,14 @@
 import type { Krok, Lekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
+import TabelaTryg from "./TabelaTryg";
+import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
+
+/** Czy w treści (zadania, przykładu, rozwiązania) występują funkcje trygonometryczne albo kąty w stopniach. */
+const TRYG = /\\(sin|cos)\b|\\operatorname\{tg\}|\btg\b|sinus|cosinus|tangens|\^\\\\circ|\^\{\\\\circ\}|kąt (nachylenia|rozwarcia)/;
+const maTryg = (o: unknown) => TRYG.test(JSON.stringify(o));
+const przyciskTryg = <TablicaTryg tabela={<TabelaTryg />} />;
 
 /** Krok rozwiązania: wyjaśnienie (co i dlaczego) nad rachunkiem. */
 function KrokWidok({ krok }: { krok: Krok }) {
@@ -15,7 +22,13 @@ function KrokWidok({ krok }: { krok: Krok }) {
 }
 
 function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
-  const meta = { numer, punkty: z.points, trudnosc: z.difficulty, uwaga: z.note && <Md inline>{z.note}</Md> };
+  const meta = {
+    numer,
+    punkty: z.points,
+    trudnosc: z.difficulty,
+    uwaga: z.note && <Md inline>{z.note}</Md>,
+    pomoc: maTryg(z) ? przyciskTryg : undefined,
+  };
   const tresc = <Md>{z.problem}</Md>;
   switch (z.type) {
     case "closed":
@@ -95,7 +108,10 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
       {lekcja.examples.length > 0 && <H2>Przykłady krok po kroku</H2>}
       {lekcja.examples.map((p) => (
         <div key={p.id} className="my-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
-          <p className="font-semibold">{p.title}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-semibold">{p.title}</p>
+            {maTryg(p) && przyciskTryg}
+          </div>
           <Md>{p.problem}</Md>
           <details className="mt-2">
             <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>

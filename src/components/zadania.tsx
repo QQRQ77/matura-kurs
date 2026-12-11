@@ -25,15 +25,23 @@ function Informacja({ dobrze, tytul, children, onReset }: { dobrze: boolean; tyt
   );
 }
 
-export type Meta = { numer: number; punkty: number; trudnosc: number; uwaga?: ReactNode };
+export type Meta = {
+  numer: number;
+  punkty: number;
+  trudnosc: number;
+  uwaga?: ReactNode;
+  /** dodatkowa pomoc w nagłówku, np. przycisk z tabelą wartości sin, cos, tg */
+  pomoc?: ReactNode;
+};
 
-function Naglowek({ numer, punkty, trudnosc, uwaga }: Meta) {
+function Naglowek({ numer, punkty, trudnosc, uwaga, pomoc }: Meta) {
   return (
     <>
       <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">Zadanie {numer}</span>
       <span>{punkty} pkt</span>
       <span title="Trudność">{"●".repeat(trudnosc)}{"○".repeat(Math.max(0, 3 - trudnosc))}</span>
       {uwaga && <span className="font-normal italic">{uwaga}</span>}
+      {pomoc && <span className="ml-auto">{pomoc}</span>}
     </>
   );
 }
