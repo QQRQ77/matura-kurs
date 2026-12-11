@@ -70,7 +70,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
                 <thead><tr>{s.table.headers.map((h, i) => <th key={i} className="border border-slate-300 bg-slate-100 px-3 py-2">{h}</th>)}</tr></thead>
                 <tbody>
                   {s.table.rows.map((r, i) => (
-                    <tr key={i}>{r.map((c, j) => <td key={j} className="border border-slate-300 px-3 py-2"><Md inline>{c}</Md></td>)}</tr>
+                    <tr key={i}>{r.map((c, j) => <td key={j} className="border border-slate-300 px-3 py-2 align-top"><Md inline>{c}</Md></td>)}</tr>
                   ))}
                 </tbody>
               </table>
