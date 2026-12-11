@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { moduly } from "@/lib/kurs";
+import { lekcjeModulu, moduly } from "@/lib/kurs";
 
 export const metadata: Metadata = { title: "Moduły kursu" };
 
@@ -23,7 +23,7 @@ export default function ModulyPage() {
                 <span className="block font-bold">{m.tytul}</span>
                 <span className="block text-slate-600">{m.opis}</span>
                 <span className="mt-1 block text-sm text-slate-500">
-                  ok. {m.godziny} h · lekcje: {m.lekcje.length}
+                  ok. {m.godziny} h · lekcje: {lekcjeModulu(m).length}
                 </span>
               </span>
             </Link>

@@ -1,0 +1,94 @@
+import type { Lekcja, Zadanie } from "@/lib/typy";
+import Md from "./Md";
+import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
+
+function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
+  const meta = { numer, punkty: z.points, trudnosc: z.difficulty, uwaga: z.note && <Md inline>{z.note}</Md> };
+  const tresc = <Md>{z.problem}</Md>;
+  switch (z.type) {
+    case "closed":
+      return (
+        <Zamkniete {...meta} tresc={tresc} poprawna={z.answer} wyjasnienie={<Md>{z.explanation}</Md>}
+          opcje={Object.fromEntries(Object.entries(z.options).map(([k, v]) => [k, <Md inline key={k}>{v}</Md>]))} />
+      );
+    case "numeric":
+      return (
+        <Liczbowe {...meta} tresc={tresc} odpowiedz={z.answer} wyjasnienie={<Md>{z.explanation}</Md>}
+          odpowiedzTex={<Md inline>{z.answerLatex ?? String(z.answer)}</Md>} />
+      );
+    case "extended":
+      return (
+        <Otwarte {...meta} tresc={tresc} odpowiedz={<Md inline>{z.answer}</Md>}
+          kroki={z.solution.map((k, i) => <Md inline key={i}>{k}</Md>)}
+          kryteria={z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> }))} />
+      );
+  }
+}
+
+const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mt-12 mb-4 text-2xl font-bold">{children}</h2>;
+
+export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
+  const sumaPkt = lekcja.exercises.reduce((s, z) => s + z.points, 0);
+  return (
+    <div className="tresc">
+      {(lekcja.goals?.length || lekcja.examContext) && (
+        <div className="mt-6 rounded-xl bg-indigo-50 p-5">
+          {lekcja.goals && (
+            <>
+              <p className="font-semibold">Po tej lekcji umiesz:</p>
+              <ul className="mt-2 list-disc space-y-1 pl-6">{lekcja.goals.map((g, i) => <li key={i}><Md inline>{g}</Md></li>)}</ul>
+            </>
+          )}
+          {lekcja.examContext && <p className="mt-3 text-sm text-indigo-900"><b>Na maturze:</b> <Md inline>{lekcja.examContext}</Md></p>}
+          {lekcja.ckeRequirements && (
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer font-medium">Wymagania z podstawy programowej</summary>
+              <ul className="mt-2 list-disc pl-6">{lekcja.ckeRequirements.map((r, i) => <li key={i}><Md inline>{r}</Md></li>)}</ul>
+            </details>
+          )}
+        </div>
+      )}
+
+      {lekcja.sections.map((s) => (
+        <section key={s.id} id={s.id}>
+          <H2>{s.title}</H2>
+          {s.table && (
+            <div className="my-4 overflow-x-auto">
+              <table className="w-full border-collapse bg-white text-left">
+                <thead><tr>{s.table.headers.map((h, i) => <th key={i} className="border border-slate-300 bg-slate-100 px-3 py-2">{h}</th>)}</tr></thead>
+                <tbody>
+                  {s.table.rows.map((r, i) => (
+                    <tr key={i}>{r.map((c, j) => <td key={j} className="border border-slate-300 px-3 py-2"><Md inline>{c}</Md></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {s.body && <Md>{s.body}</Md>}
+          {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
+        </section>
+      ))}
+
+      {lekcja.examples.length > 0 && <H2>Przykłady krok po kroku</H2>}
+      {lekcja.examples.map((p) => (
+        <div key={p.id} className="my-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
+          <p className="font-semibold">{p.title}</p>
+          <Md>{p.problem}</Md>
+          <details className="mt-2">
+            <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>
+            <ol className="mt-2">{p.steps.map((k, i) => <li key={i}><Md inline>{k}</Md></li>)}</ol>
+            <p className="font-semibold">Odpowiedź: <Md inline>{p.answer}</Md></p>
+          </details>
+        </div>
+      ))}
+
+      {lekcja.exercises.length > 0 && (
+        <>
+          <H2>Sprawdź się</H2>
+          <p className="text-slate-600">{lekcja.exercises.length} zadań, łącznie {sumaPkt} pkt.</p>
+          {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} />)}
+        </>
+      )}
+    </div>
+  );
+}
