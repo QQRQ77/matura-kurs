@@ -18,6 +18,12 @@ const polkole: Pkt[] = Array.from({ length: 41 }, (_, i) => {
   return [3 * Math.sin(t), 3 - 3 * Math.cos(t)] as Pkt;
 });
 
+const kolo = (srodekX: number): Pkt[] =>
+  Array.from({ length: 72 }, (_, i) => {
+    const t = (2 * Math.PI * i) / 72;
+    return [srodekX + 3 * Math.cos(t), 3 + 3 * Math.sin(t)] as Pkt;
+  });
+
 const FIGURY: Figura[] = [
   {
     id: "prostokat",
@@ -73,6 +79,19 @@ const FIGURY: Figura[] = [
     id: "polkole",
     nazwa: "Półkole o promieniu 3",
     osie: [{ id: "sr", nazwa: "wokół średnicy", punkty: polkole, wynik: "Kula: r = 3" }],
+  },
+  {
+    id: "kolo",
+    nazwa: "Koło o promieniu 3",
+    osie: [
+      { id: "sr", nazwa: "wokół średnicy", punkty: kolo(0), wynik: "Kula: r = 3" },
+      {
+        id: "poza",
+        nazwa: "wokół prostej odległej o 5 od środka (ciekawostka)",
+        punkty: kolo(5),
+        wynik: "Torus, czyli „oponka”. Tej bryły nie ma na maturze podstawowej.",
+      },
+    ],
   },
 ];
 
@@ -190,7 +209,11 @@ export default function BrylaObrotowa() {
           rysujFigure(th);
           ctx.stroke();
         }
-        const wierzcholki = pts.length > 10 ? [pts[Math.round(pts.length / 2)]] : pts;
+        // dla figur krzywoliniowych: okręgi zakreślane przez punkty najdalej i najbliżej osi
+        const wierzcholki =
+          pts.length > 10
+            ? [pts.reduce((a, b) => (b[0] > a[0] ? b : a)), pts.reduce((a, b) => (b[0] < a[0] ? b : a))]
+            : pts;
         for (const [x, y] of wierzcholki) {
           if (Math.abs(x) < 1e-6) continue;
           ctx.beginPath();
