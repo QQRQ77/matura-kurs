@@ -1,13 +1,25 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { PrzyciskRysunku, RamkaRysunku } from "./PokazRysunek";
 
 const LITERY = ["A", "B", "C", "D"] as const;
 
-function Ramka({ naglowek, children }: { naglowek: ReactNode; children: ReactNode }) {
+function Ramka({ meta, tresc, children }: { meta: Meta; tresc: ReactNode; children: ReactNode }) {
+  const [rysunek, setRysunek] = useState(false);
   return (
     <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">{naglowek}</div>
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+        <Naglowek {...meta} />
+        {(meta.pomoc || meta.rysunek) && (
+          <span className="ml-auto flex flex-wrap gap-2">
+            {meta.rysunek && <PrzyciskRysunku widoczny={rysunek} onClick={() => setRysunek((v) => !v)} />}
+            {meta.pomoc}
+          </span>
+        )}
+      </div>
+      <div className="mb-4 font-medium">{tresc}</div>
+      {rysunek && meta.rysunek && <RamkaRysunku>{meta.rysunek}</RamkaRysunku>}
       {children}
     </div>
   );
@@ -32,16 +44,17 @@ export type Meta = {
   uwaga?: ReactNode;
   /** dodatkowa pomoc w nagłówku, np. przycisk z tabelą wartości sin, cos, tg */
   pomoc?: ReactNode;
+  /** rysunek pomocniczy pokazywany przyciskiem „Pokaż rysunek” */
+  rysunek?: ReactNode;
 };
 
-function Naglowek({ numer, punkty, trudnosc, uwaga, pomoc }: Meta) {
+function Naglowek({ numer, punkty, trudnosc, uwaga }: Meta) {
   return (
     <>
       <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">Zadanie {numer}</span>
       <span>{punkty} pkt</span>
       <span title="Trudność">{"●".repeat(trudnosc)}{"○".repeat(Math.max(0, 3 - trudnosc))}</span>
       {uwaga && <span className="font-normal italic">{uwaga}</span>}
-      {pomoc && <span className="ml-auto">{pomoc}</span>}
     </>
   );
 }
@@ -51,8 +64,7 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
   const [wybrana, setWybrana] = useState<string | null>(null);
   const sprawdzone = wybrana !== null;
   return (
-    <Ramka naglowek={<Naglowek {...props} />}>
-      <div className="mb-4 font-medium">{props.tresc}</div>
+    <Ramka meta={props} tresc={props.tresc}>
       <div className="grid gap-2 sm:grid-cols-2">
         {LITERY.map((l) => {
           let styl = "border-slate-300 hover:border-indigo-400 hover:bg-indigo-50";
@@ -87,8 +99,7 @@ export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; od
     setWynik(wpis.trim() !== "" && Number.isFinite(x) && Math.abs(x - props.odpowiedz) < 1e-6);
   };
   return (
-    <Ramka naglowek={<Naglowek {...props} />}>
-      <div className="mb-4 font-medium">{props.tresc}</div>
+    <Ramka meta={props} tresc={props.tresc}>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); sprawdz(); }}>
         <input value={wpis} onChange={(e) => setWpis(e.target.value)} disabled={wynik !== null} inputMode="decimal"
           placeholder="Twoja odpowiedź" aria-label="Twoja odpowiedź"
@@ -112,8 +123,7 @@ export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; od
   const [odsloniete, setOdsloniete] = useState(false);
   const [ocena, setOcena] = useState<number | null>(null);
   return (
-    <Ramka naglowek={<Naglowek {...props} />}>
-      <div className="mb-4 font-medium">{props.tresc}</div>
+    <Ramka meta={props} tresc={props.tresc}>
       {!odsloniete ? (
         <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
           Rozwiązałem na kartce, pokaż rozwiązanie

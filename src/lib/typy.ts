@@ -15,11 +15,24 @@ export type Sekcja = {
   widget?: string;
 };
 
+/** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
+export type Panel = {
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os";
+  r?: number;
+  h?: number;
+  labels?: { r?: string; h?: string; l?: string; d?: string; alpha?: string; beta?: string };
+  caption?: string;
+};
+
+/** Rysunek pomocniczy do przykładu lub zadania (przycisk „Pokaż rysunek”). */
+export type Szkic = { alt: string; panels: Panel[]; arrows?: boolean };
+
 /** Krok rozwiązania: sam zapis albo zapis z wyjaśnieniem, co się w tym kroku dzieje. */
 export type Krok = string | { explain: string; work: string };
 
 export type Przyklad = {
   id: string;
+  sketch?: Szkic;
   title: string;
   problem: string;
   steps: Krok[];
@@ -28,6 +41,7 @@ export type Przyklad = {
 
 type ZadanieWspolne = {
   id: string;
+  sketch?: Szkic;
   points: number;
   difficulty: 1 | 2 | 3 | number;
   problem: string;

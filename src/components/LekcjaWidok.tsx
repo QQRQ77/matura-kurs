@@ -1,5 +1,7 @@
 import type { Krok, Lekcja, Sekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
+import PokazRysunek from "./PokazRysunek";
+import Szkic from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
@@ -28,6 +30,7 @@ function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
     trudnosc: z.difficulty,
     uwaga: z.note && <Md inline>{z.note}</Md>,
     pomoc: maTryg(z) ? przyciskTryg : undefined,
+    rysunek: z.sketch && <Szkic szkic={z.sketch} />,
   };
   const tresc = <Md>{z.problem}</Md>;
   switch (z.type) {
@@ -120,6 +123,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             {maTryg(p) && przyciskTryg}
           </div>
           <Md>{p.problem}</Md>
+          {p.sketch && <PokazRysunek rysunek={<Szkic szkic={p.sketch} />} />}
           <details className="mt-2">
             <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>
             <ol className="mt-2 space-y-3">{p.steps.map((k, i) => <li key={i}><KrokWidok krok={k} /></li>)}</ol>
