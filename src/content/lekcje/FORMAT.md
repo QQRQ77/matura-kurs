@@ -8,7 +8,7 @@ Każda lekcja to jeden plik `kurs/lekcje/<id>.json`. Teksty są w Markdownie z L
 - `goals[]` – czego uczeń się nauczy
 - `sections[]` – `{id, title, body?, table? {headers[], rows[][]}, list?[], figures?[]}`
   - `figures[]` – rysunki pod treścią sekcji: `{src, alt, caption?}`; `src` to ścieżka na stronie, np. `/rysunki/bryly/obrot.svg` (pliki SVG w `public/rysunki/<temat>/`), `alt` to opis rysunku dla czytników ekranu, `caption` to podpis (Markdown z LaTeX-em)
-  - `widget` – nazwa interaktywnego elementu wstawianego pod sekcją; dostępne: `bryla-obrotowa` (animacja powstawania bryły obrotowej z wyborem figury i osi)
+  - `widget` – nazwa interaktywnego elementu wstawianego pod sekcją; dostępne: `bryla-obrotowa` (animacja powstawania bryły obrotowej z wyborem figury i osi), `bryly-ciekawostki` (ta sama animacja dla brył spoza matury: torus, rura, stożek ścięty, paraboloida, elipsoida)
 - `examples[]` – `{id, title, problem, steps[], answer}` (rozwiązania krok po kroku, najlepiej rozwijane)
 - `exercises[]` – trzy typy:
   - `closed`: `options {A,B,C,D}`, `answer` (litera), `explanation`

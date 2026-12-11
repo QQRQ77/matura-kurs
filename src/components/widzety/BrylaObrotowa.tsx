@@ -18,13 +18,75 @@ const polkole: Pkt[] = Array.from({ length: 41 }, (_, i) => {
   return [3 * Math.sin(t), 3 - 3 * Math.cos(t)] as Pkt;
 });
 
-const kolo = (srodekX: number): Pkt[] =>
+const kolo = (srodekX: number, r = 3): Pkt[] =>
   Array.from({ length: 72 }, (_, i) => {
     const t = (2 * Math.PI * i) / 72;
-    return [srodekX + 3 * Math.cos(t), 3 + 3 * Math.sin(t)] as Pkt;
+    return [srodekX + r * Math.cos(t), r + r * Math.sin(t)] as Pkt;
   });
 
-const FIGURY: Figura[] = [
+const polelipsa: Pkt[] = Array.from({ length: 41 }, (_, i) => {
+  const t = (Math.PI * i) / 40;
+  return [2 * Math.sin(t), 4 - 4 * Math.cos(t)] as Pkt;
+});
+
+const parabola: Pkt[] = [
+  ...Array.from({ length: 31 }, (_, i) => {
+    const x = (3 * i) / 30;
+    return [x, (x * x) / 2] as Pkt;
+  }),
+  [0, 4.5],
+];
+
+/** Ciekawostki: bryły obrotowe spoza programu matury podstawowej. */
+const CIEKAWOSTKI: Figura[] = [
+  {
+    id: "torus",
+    nazwa: "Torus (oponka)",
+    osie: [{ id: "a", nazwa: "koło odsunięte od osi", punkty: kolo(5, 2), wynik: "Torus: tak wygląda dętka, donut albo koło ratunkowe." }],
+  },
+  {
+    id: "jablko",
+    nazwa: "Torus bez otworu",
+    osie: [{ id: "a", nazwa: "koło styczne do osi", punkty: kolo(3, 3), wynik: "Torus bez otworu: przypomina jabłko lub pączek." }],
+  },
+  {
+    id: "rura",
+    nazwa: "Rura (pierścień)",
+    osie: [
+      {
+        id: "a",
+        nazwa: "prostokąt odsunięty od osi",
+        punkty: [[2, 0], [4, 0], [4, 5], [2, 5]],
+        wynik: "Rura: walec R = 4 z wydrążonym walcem r = 2. Objętość: πR²h − πr²h.",
+      },
+    ],
+  },
+  {
+    id: "sciety",
+    nazwa: "Stożek ścięty",
+    osie: [
+      {
+        id: "a",
+        nazwa: "trapez prostokątny wokół krótszego ramienia",
+        punkty: [[0, 0], [4, 0], [2, 4], [0, 4]],
+        wynik: "Stożek ścięty: kształt wiadra, doniczki albo abażuru.",
+      },
+    ],
+  },
+  {
+    id: "paraboloida",
+    nazwa: "Paraboloida",
+    osie: [{ id: "a", nazwa: "obszar nad parabolą", punkty: parabola, wynik: "Paraboloida: kształt anteny satelitarnej i lustra w reflektorze." }],
+  },
+  {
+    id: "elipsoida",
+    nazwa: "Elipsoida",
+    osie: [{ id: "a", nazwa: "półelipsa wokół dłuższej osi", punkty: polelipsa, wynik: "Elipsoida obrotowa: kształt piłki do rugby albo jajka." }],
+  },
+];
+
+
+const FIGURY_MATURA: Figura[] = [
   {
     id: "prostokat",
     nazwa: "Prostokąt 3 × 5",
@@ -85,15 +147,11 @@ const FIGURY: Figura[] = [
     nazwa: "Koło o promieniu 3",
     osie: [
       { id: "sr", nazwa: "wokół średnicy", punkty: kolo(0), wynik: "Kula: r = 3" },
-      {
-        id: "poza",
-        nazwa: "wokół prostej odległej o 5 od środka (ciekawostka)",
-        punkty: kolo(5),
-        wynik: "Torus, czyli „oponka”. Tej bryły nie ma na maturze podstawowej.",
-      },
     ],
   },
 ];
+
+const ZESTAWY = { matura: FIGURY_MATURA, ciekawostki: CIEKAWOSTKI };
 
 const POCHYLENIE = 0.38; // kąt patrzenia z góry (rad)
 const PELNY = 2 * Math.PI;
@@ -103,7 +161,8 @@ function predkosc(t: number) {
   return Math.min(60, 0.6 * Math.exp(0.6 * t));
 }
 
-export default function BrylaObrotowa() {
+export default function BrylaObrotowa({ zestaw = "matura" }: { zestaw?: keyof typeof ZESTAWY }) {
+  const FIGURY = ZESTAWY[zestaw];
   const [figuraId, setFiguraId] = useState(FIGURY[0].id);
   const [osId, setOsId] = useState(FIGURY[0].osie[0].id);
   const [stan, setStan] = useState<"stop" | "obrot" | "gotowe">("stop");
@@ -272,8 +331,12 @@ export default function BrylaObrotowa() {
 
   return (
     <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">Animacja</p>
-      <h3 className="text-lg font-bold">Jak powstaje bryła obrotowa?</h3>
+      <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+        {zestaw === "ciekawostki" ? "Ciekawostka · animacja" : "Animacja"}
+      </p>
+      <h3 className="text-lg font-bold">
+        {zestaw === "ciekawostki" ? "Inne bryły obrotowe" : "Jak powstaje bryła obrotowa?"}
+      </h3>
 
       <p className="mt-3 text-sm font-semibold text-slate-600">1. Wybierz figurę</p>
       <div className="mt-1 flex flex-wrap gap-2">
