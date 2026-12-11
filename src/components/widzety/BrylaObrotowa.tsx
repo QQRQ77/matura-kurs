@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  */
 
 type Pkt = [number, number];
-type Os = { id: string; nazwa: string; punkty: Pkt[]; wynik: string; /** oś rysowana poziomo */ poziomo?: boolean };
+type Os = { id: string; nazwa: string; punkty: Pkt[]; wynik: string };
 type Figura = { id: string; nazwa: string; osie: Os[] };
 
 const polkole: Pkt[] = Array.from({ length: 41 }, (_, i) => {
@@ -29,12 +29,11 @@ const FIGURY: Figura[] = [
     ],
   },
   {
-    id: "prostokat-poziomo",
-    nazwa: "Prostokąt 5 × 3 (poziomo)",
+    id: "prostokat-lezacy",
+    nazwa: "Prostokąt 5 × 3 (leżący)",
     osie: [
-      { id: "dol", nazwa: "wokół dolnego boku (długości 5)", punkty: [[0, 0], [3, 0], [3, 5], [0, 5]], wynik: "Walec: r = 3, h = 5", poziomo: true },
-      { id: "sym-poz", nazwa: "wokół poziomej osi symetrii", punkty: [[-1.5, 0], [1.5, 0], [1.5, 5], [-1.5, 5]], wynik: "Walec: r = 1,5, h = 5", poziomo: true },
       { id: "lewy", nazwa: "wokół lewego boku (długości 3)", punkty: [[0, 0], [5, 0], [5, 3], [0, 3]], wynik: "Walec: r = 5, h = 3" },
+      { id: "sym", nazwa: "wokół pionowej osi symetrii", punkty: [[-2.5, 0], [2.5, 0], [2.5, 3], [-2.5, 3]], wynik: "Walec: r = 2,5, h = 3" },
     ],
   },
   {
@@ -97,10 +96,7 @@ export default function BrylaObrotowa() {
     const maxX = Math.max(...pts.map((p) => Math.abs(p[0])));
     const minY = Math.min(...pts.map((p) => p[1]));
     const maxY = Math.max(...pts.map((p) => p[1]));
-    const poziomo = !!os.poziomo;
-    // przy poziomej osi zamieniamy role szerokości i wysokości płótna
-    const [szer, wys] = poziomo ? [H, W] : [W, H];
-    const skala = Math.min((szer * 0.4) / maxX, (wys * 0.8) / (maxY - minY + maxX * 2 * Math.sin(POCHYLENIE)));
+    const skala = Math.min((W * 0.4) / maxX, (H * 0.8) / (maxY - minY + maxX * 2 * Math.sin(POCHYLENIE)));
     const srodekY = (minY + maxY) / 2;
 
     const rzut = (x: number, y: number, th: number): Pkt => {
@@ -108,7 +104,7 @@ export default function BrylaObrotowa() {
       const Z = x * Math.sin(th);
       const du = X * skala; // w poprzek osi
       const dv = -(y - srodekY) * Math.cos(POCHYLENIE) * skala + Z * Math.sin(POCHYLENIE) * skala; // wzdłuż osi
-      return poziomo ? [W / 2 - dv, H / 2 - du] : [W / 2 + du, H / 2 + dv];
+      return [W / 2 + du, H / 2 + dv];
     };
 
     const rysujFigure = (th: number) => {
