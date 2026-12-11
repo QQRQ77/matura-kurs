@@ -13,11 +13,14 @@ export type Sekcja = {
   widget?: string;
 };
 
+/** Krok rozwiązania: sam zapis albo zapis z wyjaśnieniem, co się w tym kroku dzieje. */
+export type Krok = string | { explain: string; work: string };
+
 export type Przyklad = {
   id: string;
   title: string;
   problem: string;
-  steps: string[];
+  steps: Krok[];
   answer: string;
 };
 
@@ -45,7 +48,7 @@ export type ZadanieLiczbowe = ZadanieWspolne & {
 
 export type ZadanieOtwarte = ZadanieWspolne & {
   type: "extended";
-  solution: string[];
+  solution: Krok[];
   answer: string;
   scoring: { points: number; criterion: string }[];
 };

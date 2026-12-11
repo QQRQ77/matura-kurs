@@ -1,7 +1,18 @@
-import type { Lekcja, Zadanie } from "@/lib/typy";
+import type { Krok, Lekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
 import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
+
+/** Krok rozwiązania: wyjaśnienie (co i dlaczego) nad rachunkiem. */
+function KrokWidok({ krok }: { krok: Krok }) {
+  if (typeof krok === "string") return <Md inline>{krok}</Md>;
+  return (
+    <div>
+      <div className="text-slate-700"><Md inline>{krok.explain}</Md></div>
+      <div className="mt-1 rounded-md bg-white/70 px-3 py-1.5"><Md inline>{krok.work}</Md></div>
+    </div>
+  );
+}
 
 function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
   const meta = { numer, punkty: z.points, trudnosc: z.difficulty, uwaga: z.note && <Md inline>{z.note}</Md> };
@@ -20,7 +31,7 @@ function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
     case "extended":
       return (
         <Otwarte {...meta} tresc={tresc} odpowiedz={<Md inline>{z.answer}</Md>}
-          kroki={z.solution.map((k, i) => <Md inline key={i}>{k}</Md>)}
+          kroki={z.solution.map((k, i) => <KrokWidok key={i} krok={k} />)}
           kryteria={z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> }))} />
       );
   }
@@ -88,7 +99,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
           <Md>{p.problem}</Md>
           <details className="mt-2">
             <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>
-            <ol className="mt-2">{p.steps.map((k, i) => <li key={i}><Md inline>{k}</Md></li>)}</ol>
+            <ol className="mt-2 space-y-3">{p.steps.map((k, i) => <li key={i}><KrokWidok krok={k} /></li>)}</ol>
             <p className="font-semibold">Odpowiedź: <Md inline>{p.answer}</Md></p>
           </details>
         </div>

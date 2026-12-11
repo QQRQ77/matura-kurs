@@ -20,7 +20,10 @@ export const potegi: Lekcja = {
       id: "p1",
       title: "Iloraz potęg",
       problem: "Oblicz $\\dfrac{2^7\\cdot 2^{-3}}{2^2}$.",
-      steps: ["$2^7\\cdot 2^{-3}=2^4$", "$2^4:2^2=2^2$"],
+      steps: [
+        { explain: "Mnożymy potęgi o tej samej podstawie, więc dodajemy wykładniki: $7+(-3)=4$.", work: "$2^7\\cdot 2^{-3}=2^4$" },
+        { explain: "Dzielimy potęgi o tej samej podstawie, więc odejmujemy wykładniki: $4-2=2$.", work: "$2^4:2^2=2^2=4$" },
+      ],
       answer: "$4$",
     },
   ],
@@ -76,7 +79,10 @@ export const funkcjaLiniowa: Lekcja = {
       id: "p1",
       title: "Miejsce zerowe",
       problem: "Wyznacz miejsce zerowe funkcji $f(x)=2x-6$.",
-      steps: ["$2x-6=0$", "$x=3$"],
+      steps: [
+        { explain: "Miejsce zerowe to argument, dla którego $f(x)=0$. Przyrównujemy wzór funkcji do zera.", work: "$2x-6=0$" },
+        { explain: "Przenosimy $-6$ na prawą stronę i dzielimy obie strony przez $2$.", work: "$2x=6$, więc $x=3$" },
+      ],
       answer: "$x=3$",
     },
   ],

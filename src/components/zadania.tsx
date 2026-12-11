@@ -112,7 +112,7 @@ export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; od
         </button>
       ) : (
         <div className="space-y-4">
-          <ol className="list-decimal space-y-1 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>
+          <ol className="list-decimal space-y-3 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>
           <div className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
           <fieldset className="rounded-lg bg-slate-50 p-4">
             <legend className="px-1 text-sm font-semibold">Oceń się jak egzaminator CKE</legend>
