@@ -7,6 +7,8 @@ export type Sekcja = {
   body?: string;
   table?: { headers: string[]; rows: string[][] };
   list?: string[];
+  /** Rysunki pod treścią sekcji. src to ścieżka w katalogu public (np. /rysunki/bryly/walec.svg). */
+  figures?: { src: string; alt: string; caption?: string }[];
 };
 
 export type Przyklad = {

@@ -66,6 +66,13 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
           )}
           {s.body && <Md>{s.body}</Md>}
           {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
+          {s.figures?.map((f) => (
+            <figure key={f.src} className="my-6 rounded-xl border border-slate-200 bg-white p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element -- rysunki SVG, optymalizacja niepotrzebna */}
+              <img src={f.src} alt={f.alt} className="mx-auto w-full max-w-2xl" />
+              {f.caption && <figcaption className="mt-2 text-center text-sm text-slate-600"><Md inline>{f.caption}</Md></figcaption>}
+            </figure>
+          ))}
         </section>
       ))}
 
