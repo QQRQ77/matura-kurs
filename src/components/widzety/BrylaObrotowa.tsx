@@ -80,8 +80,8 @@ const POCHYLENIE = 0.38; // kąt patrzenia z góry (rad)
 const PELNY = 2 * Math.PI;
 
 function predkosc(t: number) {
-  // rad/s: zaczyna powoli, potem przyspiesza wykładniczo, maks. 30 rad/s
-  return Math.min(30, 0.6 * Math.exp(0.55 * t));
+  // rad/s: zaczyna powoli, potem przyspiesza wykładniczo, maks. 60 rad/s
+  return Math.min(60, 0.6 * Math.exp(0.6 * t));
 }
 
 export default function BrylaObrotowa() {
@@ -146,7 +146,7 @@ export default function BrylaObrotowa() {
           ostatni = teraz;
         }
         const t = (teraz - t0) / 1000;
-        const w = reduceMotion ? 30 : predkosc(t);
+        const w = reduceMotion ? 60 : predkosc(t);
         theta += w * ((teraz - ostatni) / 1000);
         ostatni = teraz;
         smuga = reduceMotion ? PELNY : Math.min(PELNY, w * 0.22);
@@ -170,22 +170,26 @@ export default function BrylaObrotowa() {
       ctx.stroke();
       ctx.restore();
 
-      // smuga: kolejne położenia figury
-      if (smuga > 0.02) {
-        const K = Math.max(2, Math.round((smuga / PELNY) * 96));
+      const pelna = smuga >= PELNY;
+
+      if (pelna) {
+        // pełna bryła: równomiernie rozłożone położenia figury (niezależne od chwilowego kąta)
+        const K = 180;
         ctx.fillStyle = "#6366f1";
-        ctx.globalAlpha = Math.min(0.35, 2.2 / K);
-        for (let i = 1; i <= K; i++) {
-          rysujFigure(theta - (smuga * i) / K);
+        ctx.globalAlpha = 0.03;
+        for (let i = 0; i < K; i++) {
+          rysujFigure((PELNY * i) / K);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
-      }
 
-      // okręgi zakreślane przez wierzchołki (gdy bryła jest pełna)
-      if (smuga >= PELNY) {
-        ctx.strokeStyle = "rgba(30,41,59,0.55)";
+        // kontur bryły: figura w położeniach 0 i π oraz okręgi zakreślane przez wierzchołki
+        ctx.strokeStyle = "rgba(30,41,59,0.75)";
         ctx.lineWidth = 1.5;
+        for (const th of [0, Math.PI]) {
+          rysujFigure(th);
+          ctx.stroke();
+        }
         const wierzcholki = pts.length > 10 ? [pts[Math.round(pts.length / 2)]] : pts;
         for (const [x, y] of wierzcholki) {
           if (Math.abs(x) < 1e-6) continue;
@@ -197,15 +201,31 @@ export default function BrylaObrotowa() {
           }
           ctx.stroke();
         }
-      }
 
-      // aktualne położenie figury
-      ctx.fillStyle = smuga >= PELNY ? "rgba(99,102,241,0.25)" : "rgba(99,102,241,0.45)";
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2;
-      rysujFigure(theta);
-      ctx.fill();
-      ctx.stroke();
+        // szybko wirująca figura, tylko delikatnie
+        ctx.fillStyle = "rgba(255,255,255,0.18)";
+        rysujFigure(theta);
+        ctx.fill();
+      } else {
+        // smuga: kolejne położenia figury za obracającą się figurą
+        if (smuga > 0.02) {
+          const K = Math.max(2, Math.round((smuga / PELNY) * 96));
+          ctx.fillStyle = "#6366f1";
+          ctx.globalAlpha = Math.min(0.35, 2.2 / K);
+          for (let i = 1; i <= K; i++) {
+            rysujFigure(theta - (smuga * i) / K);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        // aktualne położenie figury
+        ctx.fillStyle = "rgba(99,102,241,0.45)";
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        rysujFigure(theta);
+        ctx.fill();
+        ctx.stroke();
+      }
 
       if (stan !== "stop") raf = requestAnimationFrame(klatka);
     };
