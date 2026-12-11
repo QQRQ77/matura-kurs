@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  */
 
 type Pkt = [number, number];
-type Os = { id: string; nazwa: string; punkty: Pkt[]; wynik: string };
+type Os = { id: string; nazwa: string; punkty: Pkt[]; wynik: string; /** oś rysowana poziomo */ poziomo?: boolean };
 type Figura = { id: string; nazwa: string; osie: Os[] };
 
 const polkole: Pkt[] = Array.from({ length: 41 }, (_, i) => {
@@ -26,6 +26,15 @@ const FIGURY: Figura[] = [
       { id: "bok5", nazwa: "wokół boku długości 5", punkty: [[0, 0], [3, 0], [3, 5], [0, 5]], wynik: "Walec: r = 3, h = 5" },
       { id: "bok3", nazwa: "wokół boku długości 3", punkty: [[0, 0], [5, 0], [5, 3], [0, 3]], wynik: "Walec: r = 5, h = 3" },
       { id: "sym", nazwa: "wokół osi symetrii", punkty: [[-1.5, 0], [1.5, 0], [1.5, 5], [-1.5, 5]], wynik: "Walec: r = 1,5, h = 5" },
+    ],
+  },
+  {
+    id: "prostokat-poziomo",
+    nazwa: "Prostokąt 5 × 3 (poziomo)",
+    osie: [
+      { id: "dol", nazwa: "wokół dolnego boku (długości 5)", punkty: [[0, 0], [3, 0], [3, 5], [0, 5]], wynik: "Walec: r = 3, h = 5", poziomo: true },
+      { id: "sym-poz", nazwa: "wokół poziomej osi symetrii", punkty: [[-1.5, 0], [1.5, 0], [1.5, 5], [-1.5, 5]], wynik: "Walec: r = 1,5, h = 5", poziomo: true },
+      { id: "lewy", nazwa: "wokół lewego boku (długości 3)", punkty: [[0, 0], [5, 0], [5, 3], [0, 3]], wynik: "Walec: r = 5, h = 3" },
     ],
   },
   {
@@ -88,13 +97,18 @@ export default function BrylaObrotowa() {
     const maxX = Math.max(...pts.map((p) => Math.abs(p[0])));
     const minY = Math.min(...pts.map((p) => p[1]));
     const maxY = Math.max(...pts.map((p) => p[1]));
-    const skala = Math.min((W * 0.42) / maxX, (H * 0.8) / (maxY - minY + maxX * 2 * Math.sin(POCHYLENIE)));
+    const poziomo = !!os.poziomo;
+    // przy poziomej osi zamieniamy role szerokości i wysokości płótna
+    const [szer, wys] = poziomo ? [H, W] : [W, H];
+    const skala = Math.min((szer * 0.4) / maxX, (wys * 0.8) / (maxY - minY + maxX * 2 * Math.sin(POCHYLENIE)));
     const srodekY = (minY + maxY) / 2;
 
     const rzut = (x: number, y: number, th: number): Pkt => {
       const X = x * Math.cos(th);
       const Z = x * Math.sin(th);
-      return [W / 2 + X * skala, H / 2 - (y - srodekY) * Math.cos(POCHYLENIE) * skala + Z * Math.sin(POCHYLENIE) * skala];
+      const du = X * skala; // w poprzek osi
+      const dv = -(y - srodekY) * Math.cos(POCHYLENIE) * skala + Z * Math.sin(POCHYLENIE) * skala; // wzdłuż osi
+      return poziomo ? [W / 2 - dv, H / 2 - du] : [W / 2 + du, H / 2 + dv];
     };
 
     const rysujFigure = (th: number) => {
@@ -139,11 +153,10 @@ export default function BrylaObrotowa() {
       ctx.strokeStyle = "#7c3aed";
       ctx.lineWidth = 2;
       ctx.setLineDash([10, 5, 2, 5]);
-      const [ax, ay1] = rzut(0, maxY + 0.15 * (maxY - minY) + 0.5, 0);
-      const [, ay2] = rzut(0, minY - 0.15 * (maxY - minY) - 0.5, 0);
+      const zapas = 0.15 * (maxY - minY) + 0.5;
       ctx.beginPath();
-      ctx.moveTo(ax, ay1);
-      ctx.lineTo(ax, ay2);
+      ctx.moveTo(...rzut(0, maxY + zapas, 0));
+      ctx.lineTo(...rzut(0, minY - zapas, 0));
       ctx.stroke();
       ctx.restore();
 
