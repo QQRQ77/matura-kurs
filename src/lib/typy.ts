@@ -13,6 +13,17 @@ export type Sekcja = {
   figuresPlacement?: "top" | "bottom";
   /** Interaktywny element pod sekcją, nazwa z rejestru w components/widzety (np. "bryla-obrotowa"). */
   widget?: string;
+  /** Krótki quiz po sekcji: sprawdza, czy uczeń zrozumiał tę część teorii. */
+  quiz?: PytanieQuizu[];
+};
+
+/** Pytanie quizu: 2–4 odpowiedzi, answer to indeks poprawnej (od 0), explanation pokazuje się po wyborze. */
+export type PytanieQuizu = {
+  id: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
 };
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */

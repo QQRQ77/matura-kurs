@@ -1,6 +1,7 @@
 import type { Krok, Lekcja, Sekcja, Zadanie } from "@/lib/typy";
 import Md from "./Md";
 import PokazRysunek from "./PokazRysunek";
+import Quiz from "./Quiz";
 import Szkic from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
@@ -63,8 +64,8 @@ function Rysunki({ s }: { s: Sekcja }) {
   ));
 }
 
-const H2 = ({ children, blisko = false }: { children: React.ReactNode; blisko?: boolean }) => (
-  <h2 className={`${blisko ? "mt-6" : "mt-12"} mb-4 text-2xl font-bold`}>{children}</h2>
+const H2 = ({ children, odstep = "mt-12" }: { children: React.ReactNode; odstep?: string }) => (
+  <h2 className={`${odstep} mb-4 text-2xl font-bold`}>{children}</h2>
 );
 
 export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
@@ -89,10 +90,30 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
         </div>
       )}
 
-      {lekcja.sections.map((s) => (
-        <section key={s.id} id={s.id}>
-          {s.figuresPlacement === "top" && <div className="mt-12"><Rysunki s={s} /></div>}
-          <H2 blisko={s.figuresPlacement === "top"}>{s.title}</H2>
+      <nav aria-label="Plan lekcji" className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+        <p className="font-semibold">Plan lekcji</p>
+        <ol className="mt-2 space-y-1">
+          {lekcja.sections.map((s, i) => (
+            <li key={s.id} className="flex flex-wrap items-baseline gap-x-2">
+              <span className="w-16 shrink-0 text-sm text-slate-500">Część {i + 1}</span>
+              <a href={`#${s.id}`} className="text-indigo-700 hover:underline">{s.title}</a>
+              {s.quiz && <span className="text-xs text-violet-700">+ quiz ({s.quiz.length} pyt.)</span>}
+            </li>
+          ))}
+          {lekcja.examples.length > 0 && (
+            <li className="flex gap-x-2"><span className="w-16 shrink-0" /><a href="#przyklady" className="text-indigo-700 hover:underline">Przykłady krok po kroku</a></li>
+          )}
+          {lekcja.exercises.length > 0 && (
+            <li className="flex gap-x-2"><span className="w-16 shrink-0" /><a href="#zadania" className="text-indigo-700 hover:underline">Sprawdź się: zadania maturalne</a></li>
+          )}
+        </ol>
+      </nav>
+
+      {lekcja.sections.map((s, nr) => (
+        <section key={s.id} id={s.id} className="mt-12 scroll-mt-4 border-t-2 border-slate-200 pt-6">
+          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Część {nr + 1} z {lekcja.sections.length}</p>
+          {s.figuresPlacement === "top" && <div className="mt-4"><Rysunki s={s} /></div>}
+          <H2 odstep={s.figuresPlacement === "top" ? "mt-6" : "mt-1"}>{s.title}</H2>
           {s.table && (
             <div className="my-4 overflow-x-auto">
               <table className="w-full border-collapse bg-white text-left">
@@ -112,10 +133,19 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             const W = WIDZETY[s.widget!];
             return <W />;
           })()}
+          {s.quiz && (
+            <Quiz czesc={nr + 1} pomoc={maTryg(s.quiz) ? przyciskTryg : undefined}
+              pytania={s.quiz.map((q) => ({
+                tresc: <Md inline>{q.question}</Md>,
+                opcje: q.options.map((o, j) => <Md inline key={j}>{o}</Md>),
+                poprawna: q.answer,
+                wyjasnienie: <Md inline>{q.explanation}</Md>,
+              }))} />
+          )}
         </section>
       ))}
 
-      {lekcja.examples.length > 0 && <H2>Przykłady krok po kroku</H2>}
+      {lekcja.examples.length > 0 && <div id="przyklady" className="scroll-mt-4 border-t-2 border-slate-200 pt-2 mt-12"><H2 odstep="mt-6">Przykłady krok po kroku</H2></div>}
       {lekcja.examples.map((p) => (
         <div key={p.id} className="my-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -134,7 +164,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
 
       {lekcja.exercises.length > 0 && (
         <>
-          <H2>Sprawdź się</H2>
+          <div id="zadania" className="scroll-mt-4"><H2>Sprawdź się</H2></div>
           <p className="text-slate-600">{lekcja.exercises.length} zadań, łącznie {sumaPkt} pkt.</p>
           {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} />)}
         </>
