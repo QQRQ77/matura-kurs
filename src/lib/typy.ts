@@ -44,6 +44,8 @@ export type Krok = string | { explain: string; work: string };
 export type Przyklad = {
   id: string;
   sketch?: Szkic;
+  /** Klucze wzorów z katalogu lekcji (Lekcja.formulas) pokazywanych przyciskiem „Pokaż wzory”. */
+  formulas?: string[];
   title: string;
   problem: string;
   steps: Krok[];
@@ -53,6 +55,8 @@ export type Przyklad = {
 type ZadanieWspolne = {
   id: string;
   sketch?: Szkic;
+  /** Klucze wzorów z katalogu lekcji (Lekcja.formulas) pokazywanych przyciskiem „Pokaż wzory”. */
+  formulas?: string[];
   points: number;
   difficulty: 1 | 2 | 3 | number;
   problem: string;
@@ -82,8 +86,13 @@ export type ZadanieOtwarte = ZadanieWspolne & {
 
 export type Zadanie = ZadanieZamkniete | ZadanieLiczbowe | ZadanieOtwarte;
 
+/** Wzór w katalogu lekcji: nazwa, wzór w LaTeX-u i krótkie wyjaśnienie słowami. */
+export type Wzor = { name: string; tex: string; note?: string };
+
 export type Lekcja = {
   schemaVersion: number;
+  /** Katalog wzorów lekcji, do którego odwołują się przykłady i zadania przez pole formulas. */
+  formulas?: Record<string, Wzor>;
   id: string;
   title: string;
   module: { number: number; title: string };

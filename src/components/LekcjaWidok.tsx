@@ -1,6 +1,6 @@
-import type { Krok, Lekcja, Sekcja, Zadanie } from "@/lib/typy";
+import type { Krok, Lekcja, Sekcja, Wzor, Zadanie } from "@/lib/typy";
 import Md from "./Md";
-import PokazRysunek from "./PokazRysunek";
+import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
 import Szkic from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
@@ -24,7 +24,27 @@ function KrokWidok({ krok }: { krok: Krok }) {
   );
 }
 
-function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
+/** Lista wzorów z katalogu lekcji, wskazanych kluczami w przykładzie lub zadaniu. */
+function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: Record<string, Wzor> }) {
+  if (!klucze?.length) return null;
+  return (
+    <ul className="space-y-2" style={{ listStyle: "none", paddingLeft: 0 }}>
+      {klucze.map((k) => {
+        const w = katalog?.[k];
+        if (!w) throw new Error(`Brak wzoru "${k}" w katalogu formulas lekcji`);
+        return (
+          <li key={k} className="rounded-md bg-white px-3 py-2">
+            <div className="text-sm font-semibold text-slate-700"><Md inline>{w.name}</Md></div>
+            <div className="overflow-x-auto py-1"><Md inline>{`$\\displaystyle ${w.tex}$`}</Md></div>
+            {w.note && <div className="text-sm text-slate-600"><Md inline>{w.note}</Md></div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function ZadanieWidok({ z, numer, katalog }: { z: Zadanie; numer: number; katalog?: Record<string, Wzor> }) {
   const meta = {
     numer,
     punkty: z.points,
@@ -32,6 +52,7 @@ function ZadanieWidok({ z, numer }: { z: Zadanie; numer: number }) {
     uwaga: z.note && <Md inline>{z.note}</Md>,
     pomoc: maTryg(z) ? przyciskTryg : undefined,
     rysunek: z.sketch && <Szkic szkic={z.sketch} />,
+    wzory: z.formulas?.length ? <ListaWzorow klucze={z.formulas} katalog={katalog} /> : undefined,
   };
   const tresc = <Md>{z.problem}</Md>;
   switch (z.type) {
@@ -153,7 +174,8 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             {maTryg(p) && przyciskTryg}
           </div>
           <Md>{p.problem}</Md>
-          {p.sketch && <PokazRysunek rysunek={<Szkic szkic={p.sketch} />} />}
+          <Pomoce rysunek={p.sketch && <Szkic szkic={p.sketch} />}
+            wzory={p.formulas?.length ? <ListaWzorow klucze={p.formulas} katalog={lekcja.formulas} /> : undefined} />
           <details className="mt-2">
             <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>
             <ol className="mt-2 space-y-3">{p.steps.map((k, i) => <li key={i}><KrokWidok krok={k} /></li>)}</ol>
@@ -166,7 +188,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
         <>
           <div id="zadania" className="scroll-mt-4"><H2>Sprawdź się</H2></div>
           <p className="text-slate-600">{lekcja.exercises.length} zadań, łącznie {sumaPkt} pkt.</p>
-          {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} />)}
+          {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} katalog={lekcja.formulas} />)}
         </>
       )}
     </div>

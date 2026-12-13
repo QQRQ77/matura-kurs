@@ -1,24 +1,27 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { PrzyciskRysunku, RamkaRysunku } from "./PokazRysunek";
+import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 
 const LITERY = ["A", "B", "C", "D"] as const;
 
 function Ramka({ meta, tresc, children }: { meta: Meta; tresc: ReactNode; children: ReactNode }) {
   const [rysunek, setRysunek] = useState(false);
+  const [wzory, setWzory] = useState(false);
   return (
     <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
         <Naglowek {...meta} />
-        {(meta.pomoc || meta.rysunek) && (
+        {(meta.pomoc || meta.rysunek || meta.wzory) && (
           <span className="ml-auto flex flex-wrap gap-2">
             {meta.rysunek && <PrzyciskRysunku widoczny={rysunek} onClick={() => setRysunek((v) => !v)} />}
+            {meta.wzory && <PrzyciskWzorow widoczny={wzory} onClick={() => setWzory((v) => !v)} />}
             {meta.pomoc}
           </span>
         )}
       </div>
       <div className="mb-4 font-medium">{tresc}</div>
+      {wzory && meta.wzory && <RamkaWzorow>{meta.wzory}</RamkaWzorow>}
       {rysunek && meta.rysunek && <RamkaRysunku>{meta.rysunek}</RamkaRysunku>}
       {children}
     </div>
@@ -46,6 +49,8 @@ export type Meta = {
   pomoc?: ReactNode;
   /** rysunek pomocniczy pokazywany przyciskiem „Pokaż rysunek” */
   rysunek?: ReactNode;
+  /** wzory potrzebne w zadaniu, pokazywane przyciskiem „Pokaż wzory” */
+  wzory?: ReactNode;
 };
 
 function Naglowek({ numer, punkty, trudnosc, uwaga }: Meta) {
