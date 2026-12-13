@@ -10,12 +10,12 @@ import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
 
 /** Czy w treści (zadania, przykładu, rozwiązania) występują funkcje trygonometryczne albo kąty w stopniach. */
-const TRYG = /\\(sin|cos)\b|\\operatorname\{tg\}|\btg\b|sinus|cosinus|tangens|\^\\\\circ|\^\{\\\\circ\}|kąt (nachylenia|rozwarcia)/;
-const maTryg = (o: unknown) => TRYG.test(JSON.stringify(o));
-const przyciskTryg = <TablicaTryg tabela={<TabelaTryg />} />;
+export const TRYG = /\\(sin|cos)\b|\\operatorname\{tg\}|\btg\b|sinus|cosinus|tangens|\^\\\\circ|\^\{\\\\circ\}|kąt (nachylenia|rozwarcia)/;
+export const maTryg = (o: unknown) => TRYG.test(JSON.stringify(o));
+export const przyciskTryg = <TablicaTryg tabela={<TabelaTryg />} />;
 
 /** Krok rozwiązania: wyjaśnienie (co i dlaczego) nad rachunkiem. */
-function KrokWidok({ krok }: { krok: Krok }) {
+export function KrokWidok({ krok }: { krok: Krok }) {
   if (typeof krok === "string") return <Md inline>{krok}</Md>;
   return (
     <div>
@@ -26,7 +26,7 @@ function KrokWidok({ krok }: { krok: Krok }) {
 }
 
 /** Lista wzorów z katalogu lekcji, wskazanych kluczami w przykładzie lub zadaniu. */
-function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: Record<string, Wzor> }) {
+export function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: Record<string, Wzor> }) {
   if (!klucze?.length) return null;
   return (
     <ul className="space-y-2" style={{ listStyle: "none", paddingLeft: 0 }}>
@@ -46,14 +46,14 @@ function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: Record<
 }
 
 /** Etap rozwiązania prowadzonego: treści z JSON-a zamienione na gotowe węzły (KaTeX, rysunki). */
-function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
+export function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
   const wspolne = {
     pytanie: <Md inline>{e.question}</Md>,
     wyjasnienie: <Md inline>{e.explain}</Md>,
     krok: e.step !== undefined && rozwiazanie[e.step] ? <KrokWidok krok={rozwiazanie[e.step]} /> : undefined,
   };
   if (e.kind === "numeric")
-    return { ...wspolne, rodzaj: "liczba", poprawna: e.answer, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
+    return { ...wspolne, rodzaj: "liczba", poprawna: e.answer, tolerancja: e.tolerance, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
   const obrazki = e.options.some((o) => "sketch" in o);
   return {
     ...wspolne,

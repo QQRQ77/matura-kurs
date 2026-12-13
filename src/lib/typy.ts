@@ -93,7 +93,7 @@ export type EtapProwadzony = {
   step?: number;
 } & (
   | { kind: "choice"; options: ({ text: string } | { sketch: Szkic })[]; answer: number }
-  | { kind: "numeric"; answer: number; prefix?: string; suffix?: string }
+  | { kind: "numeric"; answer: number; prefix?: string; suffix?: string; tolerance?: number }
 );
 
 export type Zadanie = ZadanieZamkniete | ZadanieLiczbowe | ZadanieOtwarte;
@@ -103,6 +103,9 @@ export type Wzor = { name: string; tex: string; note?: string };
 
 export type Lekcja = {
   schemaVersion: number;
+  /** Baza zadań do sprawdzianu modułu (losowanych po bankDraw sztuk), w formacie zadań otwartych z guided. */
+  bank?: ZadanieOtwarte[];
+  bankDraw?: number;
   /** Katalog wzorów lekcji, do którego odwołują się przykłady i zadania przez pole formulas. */
   formulas?: Record<string, Wzor>;
   id: string;

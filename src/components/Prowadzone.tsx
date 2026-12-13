@@ -11,7 +11,7 @@ export type EtapWidok = {
   krok?: ReactNode;
 } & (
   | { rodzaj: "wybor"; opcje: ReactNode[]; poprawna: number; obrazki: boolean }
-  | { rodzaj: "liczba"; poprawna: number; przed?: ReactNode; po?: ReactNode }
+  | { rodzaj: "liczba"; poprawna: number; przed?: ReactNode; po?: ReactNode; tolerancja?: number }
 );
 
 type Stan = { proby: number; wynik: "dobrze" | "pokazane" | null; wybrana?: number };
@@ -34,7 +34,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
     if (e.rodzaj !== "liczba") return;
     const x = liczba(wpis);
     if (x === null) return setBlad("Wpisz liczbę, np. 12 albo 2,5.");
-    if (Math.abs(x - e.poprawna) < 1e-6) {
+    if (Math.abs(x - e.poprawna) <= (e.tolerancja ?? 1e-6)) {
       setBlad(null);
       onStan({ ...stan, proby: stan.proby + 1, wynik: "dobrze" });
     } else {
@@ -111,7 +111,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
 }
 
 /** Rozwiązanie prowadzone: kolejne kroki odblokowują się po poprawnej odpowiedzi albo po „Pokaż ten krok”. */
-export default function Prowadzone({ etapy, naKoniec }: { etapy: EtapWidok[]; naKoniec: (samodzielnie: number) => ReactNode }) {
+export default function Prowadzone({ etapy, naKoniec, onKoniec, bezWstepu = false }: { etapy: EtapWidok[]; naKoniec: (samodzielnie: number) => ReactNode; onKoniec?: (samodzielnie: number) => void; bezWstepu?: boolean }) {
   const [stany, setStany] = useState<Stan[]>(() => etapy.map(() => ({ proby: 0, wynik: null })));
   const ile = stany.findIndex((s) => s.wynik === null);
   const widoczne = ile === -1 ? etapy.length : ile + 1;
@@ -119,13 +119,18 @@ export default function Prowadzone({ etapy, naKoniec }: { etapy: EtapWidok[]; na
 
   return (
     <div>
-      <p className="mb-3 rounded-lg bg-indigo-50 p-3 text-sm text-indigo-900">
+      {!bezWstepu && <p className="mb-3 rounded-lg bg-indigo-50 p-3 text-sm text-indigo-900">
         ✍️ Najpierw rozwiąż zadanie na kartce. Potem wpisuj wyniki kolejnych kroków. Każdy krok sprawdzimy od razu,
         a całe rozwiązanie zobaczysz na końcu.
-      </p>
+      </p>}
       <ol className="space-y-3" style={{ listStyle: "none", paddingLeft: 0 }}>
         {etapy.slice(0, widoczne).map((e, i) => (
-          <Etap key={i} e={e} nr={i + 1} stan={stany[i]} onStan={(s) => setStany((st) => st.map((x, k) => (k === i ? s : x)))} />
+          <Etap key={i} e={e} nr={i + 1} stan={stany[i]} onStan={(s) => {
+            const nowe = stany.map((x, k) => (k === i ? s : x));
+            setStany(nowe);
+            if (s.wynik !== null && nowe.every((x) => x.wynik !== null))
+              onKoniec?.(nowe.filter((x) => x.wynik === "dobrze" && x.proby === 1).length);
+          }} />
         ))}
       </ol>
       {ile === -1 && (

@@ -161,3 +161,24 @@ export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; od
     </Ramka>
   );
 }
+
+/** Zadanie w sprawdzianie modułu: tylko kroki prowadzone, a po nich pełne rozwiązanie do wglądu. */
+export function ZadanieSprawdzianu(props: Meta & { tresc: ReactNode; etapy: EtapWidok[]; kroki: ReactNode[]; odpowiedz: ReactNode; onKoniec: (samodzielnie: number) => void }) {
+  const [odsloniete, setOdsloniete] = useState(false);
+  return (
+    <Ramka meta={props} tresc={props.tresc}>
+      <Prowadzone etapy={props.etapy} bezWstepu onKoniec={props.onKoniec}
+        naKoniec={() => !odsloniete && (
+          <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
+            Pokaż całe rozwiązanie
+          </button>
+        )} />
+      {odsloniete && (
+        <div className="mt-4 space-y-3">
+          <ol className="list-decimal space-y-3 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>
+          <div className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
+        </div>
+      )}
+    </Ramka>
+  );
+}
