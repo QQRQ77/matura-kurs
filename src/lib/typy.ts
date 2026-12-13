@@ -38,13 +38,19 @@ export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
   h?: number;
-  labels?: { r?: string; h?: string; l?: string; d?: string; alpha?: string; beta?: string };
+  labels?: { r?: string; h?: string; l?: string; d?: string; alpha?: string; beta?: string; a?: string; P?: string; V?: string };
   caption?: string;
+  /** Panel „schemat”: linijki tekstu (zwykły tekst z indeksami Unicode, np. „2³ · 2⁴”), każda w osobnej ramce. */
+  lines?: string[];
+  /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
+  min?: number;
+  max?: number;
+  points?: { x: number; label: string }[];
 };
 
 /** Rysunek pomocniczy do przykładu lub zadania (przycisk „Pokaż rysunek”). */

@@ -2,6 +2,7 @@
 import type { Lekcja } from "@/lib/typy";
 import brylyObrotowe from "./bryly-obrotowe.json";
 import maturaPotegiPierwiastki from "./matura-potegi-pierwiastki.json";
-import { funkcjaLiniowa, potegi } from "./przyklady";
+import potegiPierwiastki from "./potegi-pierwiastki.json";
+import { funkcjaLiniowa } from "./przyklady";
 
-export const lekcje: Lekcja[] = [potegi, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja];
+export const lekcje: Lekcja[] = [potegiPierwiastki as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja];

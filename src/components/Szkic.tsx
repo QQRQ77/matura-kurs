@@ -191,6 +191,69 @@ function PanelSvg({ p }: { p: Panel }) {
         </g>
       );
     }
+    case "kwadrat": {
+      // kwadrat: labels.a = bok (czerwony), labels.P = pole w środku
+      const a = 130, x0 = CX - a / 2, y0 = CY - a / 2;
+      return (
+        <g>
+          <rect x={x0} y={y0} width={a} height={a} fill={fill} stroke={kolor.kontur} strokeWidth={2} />
+          <line x1={x0} y1={y0 + a + 10} x2={x0 + a} y2={y0 + a + 10} stroke={kolor.r} strokeWidth={2.5} />
+          {L.P && <Etykieta x={CX} y={CY + 6} k={kolor.kontur}>{L.P}</Etykieta>}
+          {L.a && <Etykieta x={CX} y={y0 + a + 30} k={kolor.r}>{L.a}</Etykieta>}
+        </g>
+      );
+    }
+    case "szescian": {
+      // sześcian: labels.a = krawędź (czerwona), labels.V = objętość
+      const a = 110, d = 38, x0 = CX - a / 2 - d / 2, y0 = CY - a / 2 + d / 2;
+      return (
+        <g>
+          <path d={`M${x0},${y0} L${x0 + a},${y0} L${x0 + a},${y0 + a} L${x0},${y0 + a} Z`} fill={fill} stroke={kolor.kontur} strokeWidth={2} />
+          <path d={`M${x0},${y0} L${x0 + d},${y0 - d} L${x0 + a + d},${y0 - d} L${x0 + a},${y0} Z`} fill={fill} stroke={kolor.kontur} strokeWidth={2} />
+          <path d={`M${x0 + a},${y0} L${x0 + a + d},${y0 - d} L${x0 + a + d},${y0 + a - d} L${x0 + a},${y0 + a} Z`} fill={fill} stroke={kolor.kontur} strokeWidth={2} />
+          <line x1={x0} y1={y0 + a + 10} x2={x0 + a} y2={y0 + a + 10} stroke={kolor.r} strokeWidth={2.5} />
+          {L.V && <Etykieta x={x0 + a / 2} y={y0 + a / 2 + 6} k={kolor.kontur}>{L.V}</Etykieta>}
+          {L.a && <Etykieta x={x0 + a / 2} y={y0 + a + 30} k={kolor.r}>{L.a}</Etykieta>}
+        </g>
+      );
+    }
+    case "schemat": {
+      // linijki tekstu w ramkach, jedna pod drugą; ostatnia wyróżniona (zwykle to, czego szukamy)
+      const lines = p.lines ?? [];
+      const n = lines.length || 1;
+      const krok = Math.min(48, 196 / n);
+      const y0 = CY - (krok * n) / 2 + 4;
+      return (
+        <g>
+          {lines.map((t, i) => (
+            <g key={i}>
+              <rect x={10} y={y0 + i * krok} width={W - 20} height={krok - 8} rx={8} fill={i === n - 1 ? "#fde68a" : fill} stroke={kolor.kontur} strokeWidth={1.5} />
+              <text x={CX} y={y0 + i * krok + (krok - 8) / 2 + 6} textAnchor="middle" fontSize={t.length > 20 ? 14 : 17} fill={kolor.kontur} fontFamily="Georgia, 'Times New Roman', serif">
+                {t}
+              </text>
+            </g>
+          ))}
+        </g>
+      );
+    }
+    case "os-liczbowa": {
+      // oś liczbowa od min do max z zaznaczonymi punktami
+      const min = p.min ?? -5, max = p.max ?? 5;
+      const x = (v: number) => 16 + ((v - min) / (max - min)) * (W - 32);
+      const pts = p.points ?? [];
+      return (
+        <g>
+          <line x1={8} y1={CY} x2={W - 8} y2={CY} stroke={kolor.kontur} strokeWidth={2} />
+          <path d={`M${W - 8},${CY - 5} L${W},${CY} L${W - 8},${CY + 5} Z`} fill={kolor.kontur} />
+          {pts.map((q, i) => (
+            <g key={i}>
+              <circle cx={x(q.x)} cy={CY} r={5} fill={kolor.kat} />
+              <Etykieta x={x(q.x)} y={i % 2 === 0 ? CY - 14 : CY + 26} k={kolor.kat}>{q.label}</Etykieta>
+            </g>
+          ))}
+        </g>
+      );
+    }
   }
 }
 

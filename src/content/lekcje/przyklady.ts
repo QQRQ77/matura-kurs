@@ -1,66 +1,6 @@
 // Krótkie przykładowe lekcje (wypełnienie). Docelowo zastąpią je pliki JSON.
 import type { Lekcja } from "@/lib/typy";
 
-export const potegi: Lekcja = {
-  schemaVersion: 1,
-  id: "liczby-potegi",
-  title: "Potęgi i ich własności (przykład)",
-  module: { number: 1, title: "Liczby rzeczywiste" },
-  estimatedMinutes: 30,
-  goals: ["Stosować działania na potęgach o tej samej podstawie.", "Zamieniać potęgi o wykładniku ujemnym i wymiernym."],
-  sections: [
-    {
-      id: "wzory",
-      title: "Najważniejsze wzory",
-      body: "Potęga $a^n$ to iloczyn $n$ czynników równych $a$.\n\n$$a^m\\cdot a^n=a^{m+n},\\qquad \\frac{a^m}{a^n}=a^{m-n},\\qquad (a^m)^n=a^{mn}$$\n\n$$a^{-n}=\\frac{1}{a^n},\\qquad a^{\\frac1n}=\\sqrt[n]{a}$$",
-    },
-  ],
-  examples: [
-    {
-      id: "p1",
-      title: "Iloraz potęg",
-      problem: "Oblicz $\\dfrac{2^7\\cdot 2^{-3}}{2^2}$.",
-      steps: [
-        { explain: "Mnożymy potęgi o tej samej podstawie, więc dodajemy wykładniki: $7+(-3)=4$.", work: "$2^7\\cdot 2^{-3}=2^4$" },
-        { explain: "Dzielimy potęgi o tej samej podstawie, więc odejmujemy wykładniki: $4-2=2$.", work: "$2^4:2^2=2^2=4$" },
-      ],
-      answer: "$4$",
-    },
-  ],
-  exercises: [
-    {
-      id: "z1",
-      type: "closed",
-      points: 1,
-      difficulty: 1,
-      problem: "Liczba $3^{5}\\cdot 3^{-2}$ jest równa",
-      options: { A: "$3^{-10}$", B: "$3^{3}$", C: "$9^{3}$", D: "$3^{7}$" },
-      answer: "B",
-      explanation: "Wykładniki dodajemy: $5+(-2)=3$.",
-    },
-    {
-      id: "z2",
-      type: "closed",
-      points: 1,
-      difficulty: 1,
-      problem: "Liczba $16^{\\frac12}$ jest równa",
-      options: { A: "$8$", B: "$\\frac14$", C: "$4$", D: "$32$" },
-      answer: "C",
-      explanation: "Wykładnik $\\frac12$ to pierwiastek kwadratowy: $\\sqrt{16}=4$.",
-    },
-    {
-      id: "z3",
-      type: "numeric",
-      points: 1,
-      difficulty: 2,
-      problem: "Oblicz $\\left(2^3\\right)^4:2^{10}$.",
-      answer: 4,
-      answerLatex: "$4$",
-      explanation: "$(2^3)^4=2^{12}$, a $2^{12}:2^{10}=2^2=4$.",
-    },
-  ],
-};
-
 export const funkcjaLiniowa: Lekcja = {
   schemaVersion: 1,
   id: "funkcje-liniowa",
