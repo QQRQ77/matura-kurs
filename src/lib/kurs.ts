@@ -1,4 +1,4 @@
-// Moduły kursu (z planu v1). Treść lekcji jest w src/content/lekcje.
+// Moduły kursu (plan v2 z 13.12.2026: od najłatwiejszych typów zadań). Treść lekcji jest w src/content/lekcje.
 
 import { lekcje as wszystkieLekcje } from "@/content/lekcje";
 import type { Lekcja } from "./typy";
@@ -9,92 +9,38 @@ export function slugLekcji(l: Lekcja) {
   return prefiks && l.id.startsWith(prefiks + "-") ? l.id.slice(prefiks.length + 1) : l.id;
 }
 
+export type Etap = "A" | "B" | "C";
+
+/** Etapy kursu (plan v2): najpierw najłatwiejsze typy zadań. */
+export const etapy: Record<Etap, { tytul: string; opis: string }> = {
+  A: { tytul: "Etap A: łatwe punkty", opis: "Szablonowe zadania zamknięte. Po tym etapie masz już próg zdania." },
+  B: { tytul: "Etap B: zadania średnie", opis: "Zadania wymagające rysunku lub kilku kroków. Dokładają punkty do celu 50%." },
+  C: { tytul: "Etap C: pierwszy krok", opis: "Trudniejsze zadania otwarte, w których uczymy się zdobyć punkt za dobry początek." },
+};
+
 export type Modul = {
   numer: number;
   slug: string;
   tytul: string;
   opis: string;
   godziny: number;
+  etap?: Etap;
 };
 
 export const moduly: Modul[] = [
-  {
-    numer: 0,
-    slug: "diagnoza",
-    tytul: "Diagnoza",
-    opis: "Test startowy, który pokaże, od czego zacząć i co już umiesz.",
-    godziny: 2,
-  },
-  {
-    numer: 1,
-    slug: "liczby",
-    tytul: "Liczby rzeczywiste",
-    opis: "Potęgi, pierwiastki, procenty, wartość bezwzględna i logarytmy.",
-    godziny: 12,
-  },
-  {
-    numer: 2,
-    slug: "statystyka-prawdopodobienstwo",
-    tytul: "Statystyka i prawdopodobieństwo",
-    opis: "Średnia, mediana, kombinatoryka i proste doświadczenia losowe.",
-    godziny: 10,
-  },
-  {
-    numer: 3,
-    slug: "algebra",
-    tytul: "Wyrażenia algebraiczne, równania i nierówności",
-    opis: "Wzory skróconego mnożenia, równania i nierówności liniowe oraz kwadratowe.",
-    godziny: 14,
-  },
-  {
-    numer: 4,
-    slug: "funkcje",
-    tytul: "Funkcje",
-    opis: "Funkcja liniowa i kwadratowa, odczytywanie własności z wykresu.",
-    godziny: 16,
-  },
-  {
-    numer: 5,
-    slug: "ciagi",
-    tytul: "Ciągi",
-    opis: "Ciąg arytmetyczny i geometryczny, wzór ogólny i suma wyrazów.",
-    godziny: 8,
-  },
-  {
-    numer: 6,
-    slug: "trygonometria-planimetria",
-    tytul: "Trygonometria i planimetria",
-    opis: "Funkcje trygonometryczne kąta ostrego, trójkąty, czworokąty i okręgi.",
-    godziny: 14,
-  },
-  {
-    numer: 7,
-    slug: "geometria-analityczna",
-    tytul: "Geometria analityczna",
-    opis: "Proste w układzie współrzędnych, odległość punktów, środek odcinka.",
-    godziny: 8,
-  },
-  {
-    numer: 8,
-    slug: "optymalizacja",
-    tytul: "Optymalizacja",
-    opis: "Zadania na największą i najmniejszą wartość z użyciem funkcji kwadratowej.",
-    godziny: 4,
-  },
-  {
-    numer: 9,
-    slug: "stereometria",
-    tytul: "Stereometria",
-    opis: "Graniastosłupy, ostrosłupy i bryły obrotowe: pola i objętości.",
-    godziny: 7,
-  },
-  {
-    numer: 10,
-    slug: "arkusze",
-    tytul: "Arkusze maturalne",
-    opis: "Rozwiązywanie pełnych arkuszy CKE w warunkach egzaminacyjnych.",
-    godziny: 8,
-  },
+  { numer: 0, slug: "diagnoza", tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3 },
+  { numer: 1, slug: "liczby", tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A" },
+  { numer: 2, slug: "statystyka-prawdopodobienstwo", tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A" },
+  { numer: 3, slug: "wykresy", tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A" },
+  { numer: 4, slug: "ciagi", tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A" },
+  { numer: 5, slug: "uklad-wspolrzednych", tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A" },
+  { numer: 6, slug: "algebra", tytul: "Algebra krok po kroku", opis: "Wzory skróconego mnożenia, wyrażenia wymierne, równania wielomianowe, nierówność kwadratowa i układy równań.", godziny: 12, etap: "B" },
+  { numer: 7, slug: "funkcje", tytul: "Funkcja liniowa i kwadratowa", opis: "Współczynniki funkcji liniowej, wierzchołek paraboli, oś symetrii i postacie wzoru.", godziny: 10, etap: "B" },
+  { numer: 8, slug: "ciag-arytmetyczny", tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B" },
+  { numer: 9, slug: "trygonometria-planimetria", tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B" },
+  { numer: 10, slug: "stereometria", tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B" },
+  { numer: 11, slug: "optymalizacja-dowod", tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C" },
+  { numer: 12, slug: "arkusze", tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14 },
 ];
 
 export function lekcjeModulu(m: Modul) {
