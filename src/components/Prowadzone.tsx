@@ -116,12 +116,25 @@ export default function Prowadzone({ etapy, naKoniec, onKoniec, bezWstepu = fals
   const ile = stany.findIndex((s) => s.wynik === null);
   const widoczne = ile === -1 ? etapy.length : ile + 1;
   const samodzielnie = stany.filter((s) => s.wynik === "dobrze" && s.proby === 1).length;
+  const [start, setStart] = useState(false);
+
+  if (!start)
+    return (
+      <div className="rounded-lg bg-indigo-50 p-4 text-indigo-900">
+        <p className="text-sm">
+          ✍️ Najpierw rozwiąż zadanie na kartce. Gdy skończysz, sprawdź wyniki kolejnych kroków.
+        </p>
+        <button type="button" onClick={() => setStart(true)}
+          className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800">
+          Sprawdź wyniki
+        </button>
+      </div>
+    );
 
   return (
     <div>
-      {!bezWstepu && <p className="mb-3 rounded-lg bg-indigo-50 p-3 text-sm text-indigo-900">
-        ✍️ Najpierw rozwiąż zadanie na kartce. Potem wpisuj wyniki kolejnych kroków. Każdy krok sprawdzimy od razu,
-        a całe rozwiązanie zobaczysz na końcu.
+      {!bezWstepu && <p className="mb-3 text-sm text-slate-600">
+        Wpisuj wyniki kolejnych kroków z kartki. Każdy krok sprawdzimy od razu, a całe rozwiązanie zobaczysz na końcu.
       </p>}
       <ol className="space-y-3" style={{ listStyle: "none", paddingLeft: 0 }}>
         {etapy.slice(0, widoczne).map((e, i) => (
