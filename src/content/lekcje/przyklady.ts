@@ -5,7 +5,7 @@ export const potegi: Lekcja = {
   schemaVersion: 1,
   id: "liczby-potegi",
   title: "Potęgi i ich własności (przykład)",
-  module: { number: 1, title: "Liczby" },
+  module: { number: 1, title: "Liczby rzeczywiste" },
   estimatedMinutes: 30,
   goals: ["Stosować działania na potęgach o tej samej podstawie.", "Zamieniać potęgi o wykładniku ujemnym i wymiernym."],
   sections: [
@@ -65,7 +65,7 @@ export const funkcjaLiniowa: Lekcja = {
   schemaVersion: 1,
   id: "funkcje-liniowa",
   title: "Funkcja liniowa (przykład)",
-  module: { number: 7, title: "Funkcja liniowa i kwadratowa" },
+  module: { number: 5, title: "Funkcje" },
   estimatedMinutes: 30,
   sections: [
     {

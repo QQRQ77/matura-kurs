@@ -1,4 +1,4 @@
-// Moduły kursu (plan v2 z 13.12.2026: od najłatwiejszych typów zadań). Treść lekcji jest w src/content/lekcje.
+// Dwie drogi: pełny kurs (moduły = działy podstawy programowej) i ścieżka maturalna (plan v2 z 13.12.2026, od najłatwiejszych zadań). Treść lekcji jest w src/content/lekcje.
 
 import { lekcje as wszystkieLekcje } from "@/content/lekcje";
 import type { Lekcja } from "./typy";
@@ -9,38 +9,69 @@ export function slugLekcji(l: Lekcja) {
   return prefiks && l.id.startsWith(prefiks + "-") ? l.id.slice(prefiks.length + 1) : l.id;
 }
 
-export type Etap = "A" | "B" | "C";
-
-/** Etapy kursu (plan v2): najpierw najłatwiejsze typy zadań. */
-export const etapy: Record<Etap, { tytul: string; opis: string }> = {
-  A: { tytul: "Etap A: łatwe punkty", opis: "Szablonowe zadania zamknięte. Po tym etapie masz już próg zdania." },
-  B: { tytul: "Etap B: zadania średnie", opis: "Zadania wymagające rysunku lub kilku kroków. Dokładają punkty do celu 50%." },
-  C: { tytul: "Etap C: pierwszy krok", opis: "Trudniejsze zadania otwarte, w których uczymy się zdobyć punkt za dobry początek." },
-};
-
+/** Moduły pełnego kursu: wszystkie działy podstawy programowej (zakres podstawowy, liceum i technikum). */
 export type Modul = {
   numer: number;
   slug: string;
   tytul: string;
   opis: string;
   godziny: number;
-  etap?: Etap;
 };
 
 export const moduly: Modul[] = [
-  { numer: 0, slug: "diagnoza", tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3 },
-  { numer: 1, slug: "liczby", tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A" },
-  { numer: 2, slug: "statystyka-prawdopodobienstwo", tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A" },
-  { numer: 3, slug: "wykresy", tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A" },
-  { numer: 4, slug: "ciagi", tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A" },
-  { numer: 5, slug: "uklad-wspolrzednych", tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A" },
-  { numer: 6, slug: "algebra", tytul: "Algebra krok po kroku", opis: "Wzory skróconego mnożenia, wyrażenia wymierne, równania wielomianowe, nierówność kwadratowa i układy równań.", godziny: 12, etap: "B" },
-  { numer: 7, slug: "funkcje", tytul: "Funkcja liniowa i kwadratowa", opis: "Współczynniki funkcji liniowej, wierzchołek paraboli, oś symetrii i postacie wzoru.", godziny: 10, etap: "B" },
-  { numer: 8, slug: "ciag-arytmetyczny", tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B" },
-  { numer: 9, slug: "trygonometria-planimetria", tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B" },
-  { numer: 10, slug: "stereometria", tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B" },
-  { numer: 11, slug: "optymalizacja-dowod", tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C" },
-  { numer: 12, slug: "arkusze", tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14 },
+  { numer: 1, slug: "liczby", tytul: "Liczby rzeczywiste", opis: "Potęgi i pierwiastki, procenty, wartość bezwzględna, przedziały i logarytmy.", godziny: 14 },
+  { numer: 2, slug: "wyrazenia-algebraiczne", tytul: "Wyrażenia algebraiczne", opis: "Wzory skróconego mnożenia, wielomiany i wyrażenia wymierne.", godziny: 10 },
+  { numer: 3, slug: "rownania-nierownosci", tytul: "Równania i nierówności", opis: "Równania i nierówności liniowe i kwadratowe, równania wielomianowe i wymierne.", godziny: 14 },
+  { numer: 4, slug: "uklady-rownan", tytul: "Układy równań", opis: "Układy równań liniowych i zadania tekstowe prowadzące do układów.", godziny: 5 },
+  { numer: 5, slug: "funkcje", tytul: "Funkcje", opis: "Własności funkcji z wykresu, funkcja liniowa, kwadratowa, wykładnicza i proporcjonalność odwrotna.", godziny: 20 },
+  { numer: 6, slug: "ciagi", tytul: "Ciągi", opis: "Wzór ogólny, ciąg arytmetyczny i geometryczny, procent składany.", godziny: 10 },
+  { numer: 7, slug: "trygonometria", tytul: "Trygonometria", opis: "sin, cos i tg kąta ostrego i rozwartego, tożsamości trygonometryczne.", godziny: 8 },
+  { numer: 8, slug: "planimetria", tytul: "Planimetria", opis: "Trójkąty, czworokąty, okręgi i kąty w okręgu, podobieństwo, pola figur.", godziny: 16 },
+  { numer: 9, slug: "geometria-analityczna", tytul: "Geometria analityczna", opis: "Odcinki, proste i okręgi w układzie współrzędnych.", godziny: 10 },
+  { numer: 10, slug: "stereometria", tytul: "Stereometria", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 12 },
+  { numer: 11, slug: "kombinatoryka", tytul: "Kombinatoryka", opis: "Reguła mnożenia i dodawania, zliczanie możliwości.", godziny: 5 },
+  { numer: 12, slug: "prawdopodobienstwo-statystyka", tytul: "Rachunek prawdopodobieństwa i statystyka", opis: "Prawdopodobieństwo klasyczne, średnia, mediana, dominanta, odchylenie standardowe.", godziny: 8 },
+  { numer: 13, slug: "optymalizacja", tytul: "Optymalizacja", opis: "Największa i najmniejsza wartość w zadaniach opisanych funkcją kwadratową.", godziny: 4 },
+];
+
+export type Etap = "A" | "B" | "C";
+
+/** Etapy ścieżki maturalnej (plan v2): najpierw najłatwiejsze typy zadań. */
+export const etapy: Record<Etap, { tytul: string; opis: string }> = {
+  A: { tytul: "Etap A: łatwe punkty", opis: "Szablonowe zadania zamknięte. Po tym etapie masz już próg zdania." },
+  B: { tytul: "Etap B: zadania średnie", opis: "Zadania wymagające rysunku lub kilku kroków. Dokładają punkty do celu 50%." },
+  C: { tytul: "Etap C: pierwszy krok", opis: "Trudniejsze zadania otwarte, w których uczymy się zdobyć punkt za dobry początek." },
+};
+
+/** Krok ścieżki maturalnej: typy zadań uczone razem. Lekcje pochodzą z modułów pełnego kursu. */
+export type KrokSciezki = {
+  numer: number;
+  tytul: string;
+  opis: string;
+  godziny: number;
+  etap?: Etap;
+  /** oczekiwane punkty na maturze z tego kroku */
+  punkty?: number;
+  /** slugi modułów pełnego kursu, z których pochodzi materiał */
+  dzialy: string[];
+  /** id lekcji, które należą do tego kroku */
+  lekcje: string[];
+};
+
+export const sciezka: KrokSciezki[] = [
+  { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: [] },
+  { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["liczby-potegi"] },
+  { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: [] },
+  { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
+  { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
+  { numer: 5, tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A", punkty: 3, dzialy: ["geometria-analityczna", "planimetria"], lekcje: [] },
+  { numer: 6, tytul: "Algebra krok po kroku", opis: "Wzory skróconego mnożenia, wyrażenia wymierne, równania wielomianowe, nierówność kwadratowa i układy równań.", godziny: 12, etap: "B", punkty: 3, dzialy: ["wyrazenia-algebraiczne", "rownania-nierownosci", "uklady-rownan"], lekcje: [] },
+  { numer: 7, tytul: "Funkcja liniowa i kwadratowa", opis: "Współczynniki funkcji liniowej, wierzchołek paraboli, oś symetrii i postacie wzoru.", godziny: 10, etap: "B", punkty: 2, dzialy: ["funkcje"], lekcje: ["funkcje-liniowa"] },
+  { numer: 8, tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B", punkty: 1, dzialy: ["ciagi"], lekcje: [] },
+  { numer: 9, tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B", punkty: 3, dzialy: ["trygonometria", "planimetria"], lekcje: [] },
+  { numer: 10, tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B", punkty: 2, dzialy: ["stereometria"], lekcje: ["stereometria-bryly-obrotowe"] },
+  { numer: 11, tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C", punkty: 1.5, dzialy: ["optymalizacja", "wyrazenia-algebraiczne"], lekcje: [] },
+  { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
 ];
 
 export function lekcjeModulu(m: Modul) {
@@ -55,4 +86,10 @@ export function znajdzLekcje(modulSlug: string, lekcjaSlug: string) {
   const modul = znajdzModul(modulSlug);
   const lekcja = modul && lekcjeModulu(modul).find((l) => slugLekcji(l) === lekcjaSlug);
   return modul && lekcja ? { modul, lekcja } : undefined;
+}
+
+export function lekcjaPoId(id: string) {
+  const lekcja = wszystkieLekcje.find((l) => l.id === id);
+  const modul = lekcja && moduly.find((m) => m.numer === lekcja.module.number);
+  return lekcja && modul ? { lekcja, modul, href: `/moduly/${modul.slug}/${slugLekcji(lekcja)}` } : undefined;
 }

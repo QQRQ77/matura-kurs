@@ -21,9 +21,9 @@ export default async function ModulPage(props: PageProps<"/moduly/[modul]">) {
   return (
     <div>
       <Link href="/moduly" className="text-sm text-indigo-700 hover:underline">
-        ← Wszystkie moduły
+        ← Cały materiał
       </Link>
-      <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Moduł {modul.numer}</p>
+      <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Dział {modul.numer} podstawy programowej</p>
       <h1 className="text-3xl font-bold">{modul.tytul}</h1>
       <p className="mt-2 text-slate-600">{modul.opis}</p>
       {lekcje.length === 0 ? (

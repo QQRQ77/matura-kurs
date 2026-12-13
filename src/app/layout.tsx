@@ -17,9 +17,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-lg font-bold text-indigo-700">
               Matura z matmy
             </Link>
-            <Link href="/moduly" className="font-medium hover:text-indigo-700">
-              Moduły
-            </Link>
+            <span className="flex gap-5">
+              <Link href="/matura" className="font-medium hover:text-indigo-700">
+                Ścieżka maturalna
+              </Link>
+              <Link href="/moduly" className="font-medium hover:text-indigo-700">
+                Cały materiał
+              </Link>
+            </span>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
