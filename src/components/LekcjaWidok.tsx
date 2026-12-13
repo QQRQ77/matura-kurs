@@ -3,6 +3,7 @@ import type { EtapWidok } from "./Prowadzone";
 import Md from "./Md";
 import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
+import ZapytajAI from "./ZapytajAI";
 import Szkic from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
@@ -175,6 +176,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             const W = WIDZETY[s.widget!];
             return <W />;
           })()}
+          {s.aiPrompts && s.aiPrompts.length > 0 && <ZapytajAI prompty={s.aiPrompts} />}
           {s.quiz && (
             <Quiz czesc={nr + 1} pomoc={maTryg(s.quiz) ? przyciskTryg : undefined}
               pytania={s.quiz.map((q) => ({

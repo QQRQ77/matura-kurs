@@ -15,6 +15,8 @@ export type Sekcja = {
   widget?: string;
   /** Krótki quiz po sekcji: sprawdza, czy uczeń zrozumiał tę część teorii. */
   quiz?: PytanieQuizu[];
+  /** Gotowe prompty do czatu AI („Zapytaj AI”) pod sekcją: krótki opis i pełna treść promptu. */
+  aiPrompts?: { label: string; prompt: string }[];
 };
 
 /** Pytanie quizu: 2–4 odpowiedzi, answer to indeks poprawnej (od 0), explanation pokazuje się po wyborze. */
