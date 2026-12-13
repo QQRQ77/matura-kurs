@@ -15,6 +15,8 @@ export type Sekcja = {
   widget?: string;
   /** Krótki quiz po sekcji: sprawdza, czy uczeń zrozumiał tę część teorii. */
   quiz?: PytanieQuizu[];
+  /** Odnośnik „Nie pamiętasz teorii?” do pełnej lekcji z działu (id lekcji, opcjonalnie kotwica sekcji i podpis). */
+  fullLesson?: { id: string; anchor?: string; label?: string };
   /** Gotowe prompty do czatu AI („Zapytaj AI”) pod sekcją: krótki opis i pełna treść promptu. */
   aiPrompts?: { label: string; prompt: string }[];
 };
@@ -28,9 +30,17 @@ export type PytanieQuizu = {
   explanation: string;
 };
 
+/**
+ * Wiersz panelu „czynniki”: kolorowe kafelki czynników (licznik i opcjonalnie mianownik ułamka) albo sam tekst.
+ * Przykład: { label: "2³ · 2²", factors: ["2","2","2","2","2"], result: "= 2⁵" }.
+ */
+export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string[]; result?: string; text?: string };
+
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki";
+  /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
+  rows?: WierszCzynnikow[];
   r?: number;
   h?: number;
   labels?: { r?: string; h?: string; l?: string; d?: string; alpha?: string; beta?: string };
@@ -105,6 +115,10 @@ export type Wzor = { name: string; tex: string; note?: string };
 
 export type Lekcja = {
   schemaVersion: number;
+  /** Lekcja ścieżki maturalnej (/matura/...): same typy zadań i przepisy, teoria w pełnych lekcjach działów. */
+  sciezka?: boolean;
+  /** Id pełnych lekcji z działów, w których jest teoria do tej lekcji ścieżki. */
+  fullLessons?: string[];
   /** Baza zadań do sprawdzianu modułu (losowanych po bankDraw sztuk), w formacie zadań otwartych z guided. */
   bank?: ZadanieOtwarte[];
   bankDraw?: number;

@@ -57,3 +57,10 @@ Strona /moduly/<dział>/sprawdzian, wynik z progami 70% i 40%.
 - [ ] Zrzuty na telefonie i komputerze obejrzane.
 - [ ] Rejestracja w index.ts i kurs.ts, kopia w folderze projektu.
 - [ ] Po pushu sprawdzona wersja na matura-kurs.vercel.app.
+
+## 8. Lekcje ścieżki maturalnej (decyzja Toma 13.12)
+- Osobne od pełnych lekcji działów: uczą tylko rozwiązywania typowych zadań maturalnych, zoptymalizowane pod punkty.
+- `sciezka: true`, id `matura-<temat>`, adres /matura/<temat>, własny sprawdzian /matura/<temat>/sprawdzian.
+- Sekcja = jeden typ zadania: „Jak rozpoznać”, „Przepis” (ponumerowane kroki), rysunek, prompty AI, quiz. Bez ciekawostek i teorii od podstaw.
+- Odnośniki do teorii: `fullLessons[]` w lekcji i `fullLesson {id, anchor, label}` w każdej sekcji.
+- Przykłady, zadania (z `guided` w otwartych) i bank 30 zadań jak w pełnych lekcjach. Wzorzec: `matura-potegi-pierwiastki.json`.

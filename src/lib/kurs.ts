@@ -5,6 +5,7 @@ import type { Lekcja } from "./typy";
 
 /** Adres lekcji w obrębie modułu, np. "bryly-obrotowe" z id "stereometria-bryly-obrotowe". */
 export function slugLekcji(l: Lekcja) {
+  if (l.sciezka) return l.id.replace(/^matura-/, "");
   const prefiks = moduly.find((m) => m.numer === l.module.number)?.slug;
   return prefiks && l.id.startsWith(prefiks + "-") ? l.id.slice(prefiks.length + 1) : l.id;
 }
@@ -60,7 +61,7 @@ export type KrokSciezki = {
 
 export const sciezka: KrokSciezki[] = [
   { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: [] },
-  { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["liczby-potegi"] },
+  { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-potegi-pierwiastki"] },
   { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: [] },
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
   { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
@@ -74,8 +75,24 @@ export const sciezka: KrokSciezki[] = [
   { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
 ];
 
+/** Pełne lekcje działu (lekcje ścieżki maturalnej mają własne adresy pod /matura). */
 export function lekcjeModulu(m: Modul) {
-  return wszystkieLekcje.filter((l) => l.module.number === m.numer);
+  return wszystkieLekcje.filter((l) => l.module.number === m.numer && !l.sciezka);
+}
+
+/** Lekcje ścieżki maturalnej w kolejności kroków. */
+export function lekcjeSciezki() {
+  const ids = sciezka.flatMap((k) => k.lekcje);
+  return wszystkieLekcje.filter((l) => l.sciezka).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+
+export function znajdzLekcjeSciezki(slug: string) {
+  return wszystkieLekcje.find((l) => l.sciezka && slugLekcji(l) === slug);
+}
+
+/** Krok ścieżki, do którego należy lekcja. */
+export function krokLekcji(id: string) {
+  return sciezka.find((k) => k.lekcje.includes(id));
 }
 
 export function znajdzModul(slug: string) {
@@ -91,5 +108,7 @@ export function znajdzLekcje(modulSlug: string, lekcjaSlug: string) {
 export function lekcjaPoId(id: string) {
   const lekcja = wszystkieLekcje.find((l) => l.id === id);
   const modul = lekcja && moduly.find((m) => m.numer === lekcja.module.number);
-  return lekcja && modul ? { lekcja, modul, href: `/moduly/${modul.slug}/${slugLekcji(lekcja)}` } : undefined;
+  if (!lekcja || !modul) return undefined;
+  const href = lekcja.sciezka ? `/matura/${slugLekcji(lekcja)}` : `/moduly/${modul.slug}/${slugLekcji(lekcja)}`;
+  return { lekcja, modul, href };
 }
