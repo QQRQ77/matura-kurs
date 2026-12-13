@@ -38,7 +38,7 @@ export default function Sprawdzian({ zadania, ile, zrodla }: { zadania: ZadanieB
   if (!zestaw)
     return (
       <div className="rounded-xl border-2 border-indigo-200 bg-white p-6">
-        <p className="text-lg font-semibold">Baza: {zadania.length} zadań z arkuszy maturalnych ({zrodla}).</p>
+        <p className="text-lg font-semibold">Baza: {zadania.length} zadań wzorowanych na typach zadań z {zrodla}.</p>
         <p className="mt-2 text-slate-600">
           Wylosujemy {ile} z nich. Rozwiąż każde na kartce, a potem wpisuj wyniki kolejnych kroków. Na końcu zobaczysz,
           ile kroków udało Ci się zrobić samodzielnie.

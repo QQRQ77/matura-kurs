@@ -35,7 +35,7 @@ export default async function LekcjaPage(props: PageProps<"/moduly/[modul]/[lekc
       {lekcje.some((x) => x.bank?.length) && (
         <div className="mt-12 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">Koniec modułu</p>
-          <p className="mt-1 text-xl font-bold">Sprawdzian: losowe zadania z arkuszy maturalnych</p>
+          <p className="mt-1 text-xl font-bold">Sprawdzian: losowe zadania wzorowane na maturze</p>
           <p className="mt-1 text-slate-700">
             {lekcje.reduce((s, x) => s + (x.bank?.length ?? 0), 0)} zadań w bazie, za każdym razem losujesz{" "}
             {Math.max(...lekcje.map((x) => x.bankDraw ?? 5))}. Rozwiązujesz je krok po kroku, jak zadania otwarte w tej lekcji.

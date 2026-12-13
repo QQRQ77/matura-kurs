@@ -55,7 +55,7 @@ export default async function ModulPage(props: PageProps<"/moduly/[modul]">) {
           className="mt-6 flex items-center justify-between rounded-xl border-2 border-indigo-300 bg-indigo-50 p-4 hover:border-indigo-500">
           <span>
             <span className="block font-semibold">🎯 Sprawdzian modułu</span>
-            <span className="text-sm text-slate-600">Losowe zadania z bazy {lekcje.reduce((s, l) => s + (l.bank?.length ?? 0), 0)} zadań z arkuszy maturalnych</span>
+            <span className="text-sm text-slate-600">Losowe zadania z bazy {lekcje.reduce((s, l) => s + (l.bank?.length ?? 0), 0)} zadań wzorowanych na arkuszach maturalnych</span>
           </span>
           <span className="font-semibold text-indigo-700">→</span>
         </Link>
