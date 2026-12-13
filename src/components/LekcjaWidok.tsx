@@ -9,6 +9,20 @@ import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
+import { lekcjaPoId } from "@/lib/kurs";
+
+/** Odnośnik z lekcji ścieżki maturalnej do teorii w pełnej lekcji działu (pokazuje się tylko, gdy ta lekcja istnieje). */
+function OdnosnikTeorii({ odn }: { odn: NonNullable<Sekcja["fullLesson"]> }) {
+  const l = lekcjaPoId(odn.id);
+  if (!l) return null;
+  return (
+    <a href={`${l.href}${odn.anchor ? `#${odn.anchor}` : ""}`}
+      className="my-4 flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-900 no-underline hover:bg-emerald-100">
+      <span aria-hidden className="text-lg">📖</span>
+      <span>Nie pamiętasz teorii? <b>{odn.label ?? l.lekcja.title}</b> w pełnej lekcji „{l.lekcja.title}” →</span>
+    </a>
+  );
+}
 
 /** Czy w treści (zadania, przykładu, rozwiązania) występują funkcje trygonometryczne albo kąty w stopniach. */
 export const TRYG = /\\(sin|cos)\b|\\operatorname\{tg\}|\btg\b|sinus|cosinus|tangens|\^\\\\circ|\^\{\\\\circ\}|kąt (nachylenia|rozwarcia)/;
@@ -133,6 +147,17 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
         </div>
       )}
 
+      {lekcja.fullLessons && lekcja.fullLessons.some((id) => lekcjaPoId(id)) && (
+        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <p><b>Ta lekcja uczy rozwiązywania zadań maturalnych.</b> Teorię od podstaw znajdziesz w pełnej lekcji:</p>
+          <ul className="mt-1 list-disc pl-6">
+            {lekcja.fullLessons.map(lekcjaPoId).filter((x) => x !== undefined).map((l) => (
+              <li key={l.lekcja.id}><a href={l.href} className="font-semibold text-emerald-800 hover:underline">{l.lekcja.title}</a> (dział: {l.modul.tytul})</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <nav aria-label="Plan lekcji" className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
         <p className="font-semibold">Plan lekcji</p>
         <ol className="mt-2 space-y-1">
@@ -170,6 +195,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             </div>
           )}
           {s.body && <Md>{s.body}</Md>}
+          {s.fullLesson && <OdnosnikTeorii odn={s.fullLesson} />}
           {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
           {s.figuresPlacement !== "top" && <Rysunki s={s} />}
           {s.widget && WIDZETY[s.widget] && (() => {

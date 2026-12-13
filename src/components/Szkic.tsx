@@ -3,7 +3,7 @@
  * Każdy rysunek to jeden lub kilka paneli obok siebie; proporcje brył wynikają z liczb r i h,
  * a podpisy (np. „r = 3”, „h = ?”) są dowolnym tekstem.
  */
-import type { Panel, Szkic as SzkicDane } from "@/lib/typy";
+import type { Panel, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
 
 const W = 240; // szerokość panelu
 const H = 230; // wysokość panelu
@@ -194,24 +194,108 @@ function PanelSvg({ p }: { p: Panel }) {
   }
 }
 
+/* ---------- Panel „czynniki”: potęga rozpisana na kafelki czynników ---------- */
+
+const KAFEL = 26; // bok kafelka
+const ODSTEP = 4;
+const kolorCzynnika: Record<string, string> = { "2": "#2563eb", "3": "#dc2626", "5": "#16a34a", "10": "#7c3aed", "7": "#d97706", "6": "#0891b2" };
+const kolorDla = (f: string) => kolorCzynnika[f.replace(/[()−-]/g, "")] ?? "#475569";
+const szerTekstu = (t: string, px = 15) => t.length * px * 0.55;
+
+function wysWiersza(w: WierszCzynnikow) {
+  let y = 0;
+  if (w.label) y += 22;
+  if (w.factors) y += KAFEL + (w.den ? 8 + KAFEL : 0) + 6;
+  if (w.text) y += 22;
+  return y + 8;
+}
+
+function szerWiersza(w: WierszCzynnikow) {
+  const n = Math.max(w.factors?.length ?? 0, w.den?.length ?? 0);
+  const kafle = n * (KAFEL + ODSTEP) + (w.result ? szerTekstu(w.result, 16) + 12 : 0);
+  return Math.max(kafle, w.label ? szerTekstu(w.label, 15) : 0, w.text ? szerTekstu(w.text, 14) : 0) + 28;
+}
+
+function wymiary(p: Panel) {
+  if (p.type !== "czynniki") return { w: W, h: H };
+  const rows = p.rows ?? [];
+  const h = 14 + rows.reduce((s, w) => s + wysWiersza(w), 0) + (p.caption ? 24 : 4);
+  return { w: Math.max(W, ...rows.map(szerWiersza)), h };
+}
+
+function Kafle({ x, y, f }: { x: number; y: number; f: string[] }) {
+  return (
+    <>
+      {f.map((c, i) => {
+        const k = kolorDla(c);
+        return (
+          <g key={i}>
+            <rect x={x + i * (KAFEL + ODSTEP)} y={y} width={KAFEL} height={KAFEL} rx={5} fill={k} fillOpacity={0.12} stroke={k} strokeWidth={1.5} />
+            <text x={x + i * (KAFEL + ODSTEP) + KAFEL / 2} y={y + KAFEL / 2 + 5} textAnchor="middle" fontSize={c.length > 2 ? 10 : 14} fontWeight={700} fill={k} fontFamily="system-ui, sans-serif">{c}</text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+function PanelCzynniki({ p, szer }: { p: Panel; szer: number }) {
+  const x0 = 14;
+  const rows = p.rows ?? [];
+  const start = rows.reduce<number[]>((acc, w, i) => [...acc, acc[i] + wysWiersza(w)], [14]);
+  return (
+    <g fontFamily="system-ui, sans-serif">
+      <rect x={2} y={2} width={szer - 4} height={wymiary(p).h - 4} rx={10} fill="#f8fafc" stroke="#e2e8f0" />
+      {rows.map((w, i) => {
+        const yL = start[i];
+        const yK = yL + (w.label ? 22 : 0);
+        const yT = yK + (w.factors ? KAFEL + (w.den ? 8 + KAFEL : 0) + 6 : 0);
+        const n = Math.max(w.factors?.length ?? 0, w.den?.length ?? 0);
+        const szerK = n * (KAFEL + ODSTEP) - ODSTEP;
+        const dx = (f: string[]) => x0 + (szerK - (f.length * (KAFEL + ODSTEP) - ODSTEP)) / 2;
+        return (
+          <g key={i}>
+            {w.label && <text x={x0} y={yL + 15} fontSize={15} fontWeight={600} fill="#1e293b">{w.label}</text>}
+            {w.factors && <Kafle x={dx(w.factors)} y={yK} f={w.factors} />}
+            {w.factors && w.den && (
+              <>
+                <line x1={x0 - 2} x2={x0 + szerK + 2} y1={yK + KAFEL + 4} y2={yK + KAFEL + 4} stroke="#1e293b" strokeWidth={2} />
+                <Kafle x={dx(w.den)} y={yK + KAFEL + 8} f={w.den} />
+              </>
+            )}
+            {w.factors && w.result && (
+              <text x={x0 + szerK + 10} y={w.den ? yK + KAFEL + 9 : yK + KAFEL / 2 + 6} fontSize={16} fontWeight={700} fill="#1e293b">{w.result}</text>
+            )}
+            {w.text && <text x={x0} y={yT + 15} fontSize={14} fill="#475569">{w.text}</text>}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 export default function Szkic({ szkic }: { szkic: SzkicDane }) {
   const n = szkic.panels.length;
   const strzalki = szkic.arrows ?? false;
+  const wym = szkic.panels.map(wymiary);
+  const x = wym.reduce<number[]>((acc, w, i) => [...acc, acc[i] + w.w], [0]);
+  const calaW = x[n];
+  const calaH = Math.max(...wym.map((w) => w.h));
   return (
-    <svg viewBox={`0 0 ${n * W} ${H}`} className="mx-auto w-full" style={{ maxWidth: n * 300 }} role="img" aria-label={szkic.alt}>
+    <svg viewBox={`0 0 ${calaW} ${calaH}`} className="mx-auto w-full" style={{ maxWidth: calaW * 1.25 }} role="img" aria-label={szkic.alt}>
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
-        <g key={i} transform={`translate(${i * W},0)`}>
-          <PanelSvg p={p} />
+        <g key={i} transform={`translate(${x[i]},0)`}>
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : <PanelSvg p={p} />}
           {p.caption && (
-            <text x={CX} y={H - 6} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
+            <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}
             </text>
           )}
           {strzalki && i < n - 1 && (
             <g>
-              <line x1={W - 8} y1={CY} x2={W + 2} y2={CY} stroke="#64748b" strokeWidth={2} />
-              <path d={`M${W},${CY - 6} L${W + 9},${CY} L${W},${CY + 6} Z`} fill="#64748b" />
+              <line x1={wym[i].w - 8} y1={CY} x2={wym[i].w + 2} y2={CY} stroke="#64748b" strokeWidth={2} />
+              <path d={`M${wym[i].w},${CY - 6} L${wym[i].w + 9},${CY} L${wym[i].w},${CY + 6} Z`} fill="#64748b" />
             </g>
           )}
         </g>
