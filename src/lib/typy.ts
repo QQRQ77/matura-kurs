@@ -82,7 +82,19 @@ export type ZadanieOtwarte = ZadanieWspolne & {
   solution: Krok[];
   answer: string;
   scoring: { points: number; criterion: string }[];
+  /** Rozwiązanie prowadzone: uczeń po rozwiązaniu na kartce wpisuje wyniki kolejnych kroków, zanim zobaczy całe rozwiązanie. */
+  guided?: EtapProwadzony[];
 };
+
+/** Etap rozwiązania prowadzonego. step to numer kroku z solution (od 0) pokazywanego przyciskiem „Pokaż ten krok”. */
+export type EtapProwadzony = {
+  question: string;
+  explain: string;
+  step?: number;
+} & (
+  | { kind: "choice"; options: ({ text: string } | { sketch: Szkic })[]; answer: number }
+  | { kind: "numeric"; answer: number; prefix?: string; suffix?: string }
+);
 
 export type Zadanie = ZadanieZamkniete | ZadanieLiczbowe | ZadanieOtwarte;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Prowadzone, { type EtapWidok } from "./Prowadzone";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 
 const LITERY = ["A", "B", "C", "D"] as const;
@@ -124,15 +125,23 @@ export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; od
 }
 
 /** Zadanie otwarte: uczeń rozwiązuje na kartce, odsłania rozwiązanie i sam przyznaje punkty wg kryteriów CKE. */
-export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; odpowiedz: ReactNode; kryteria: { punkty: number; opis: ReactNode }[] }) {
+export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; odpowiedz: ReactNode; kryteria: { punkty: number; opis: ReactNode }[]; etapy?: EtapWidok[] }) {
   const [odsloniete, setOdsloniete] = useState(false);
   const [ocena, setOcena] = useState<number | null>(null);
+  const przycisk = (napis: string) => (
+    <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
+      {napis}
+    </button>
+  );
   return (
     <Ramka meta={props} tresc={props.tresc}>
+      {props.etapy && (
+        <div className="mb-4">
+          <Prowadzone etapy={props.etapy} naKoniec={() => !odsloniete && przycisk("Sprawdź całe rozwiązanie i oceń się")} />
+        </div>
+      )}
       {!odsloniete ? (
-        <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
-          Rozwiązałem na kartce, pokaż rozwiązanie
-        </button>
+        !props.etapy && przycisk("Rozwiązałem na kartce, pokaż rozwiązanie")
       ) : (
         <div className="space-y-4">
           <ol className="list-decimal space-y-3 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>

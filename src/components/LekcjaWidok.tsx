@@ -1,4 +1,5 @@
-import type { Krok, Lekcja, Sekcja, Wzor, Zadanie } from "@/lib/typy";
+import type { EtapProwadzony, Krok, Lekcja, Sekcja, Wzor, Zadanie } from "@/lib/typy";
+import type { EtapWidok } from "./Prowadzone";
 import Md from "./Md";
 import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
@@ -44,6 +45,25 @@ function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: Record<
   );
 }
 
+/** Etap rozwiązania prowadzonego: treści z JSON-a zamienione na gotowe węzły (KaTeX, rysunki). */
+function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
+  const wspolne = {
+    pytanie: <Md inline>{e.question}</Md>,
+    wyjasnienie: <Md inline>{e.explain}</Md>,
+    krok: e.step !== undefined && rozwiazanie[e.step] ? <KrokWidok krok={rozwiazanie[e.step]} /> : undefined,
+  };
+  if (e.kind === "numeric")
+    return { ...wspolne, rodzaj: "liczba", poprawna: e.answer, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
+  const obrazki = e.options.some((o) => "sketch" in o);
+  return {
+    ...wspolne,
+    rodzaj: "wybor",
+    poprawna: e.answer,
+    obrazki,
+    opcje: e.options.map((o, j) => ("sketch" in o ? <Szkic key={j} szkic={o.sketch} /> : <Md inline key={j}>{o.text}</Md>)),
+  };
+}
+
 function ZadanieWidok({ z, numer, katalog }: { z: Zadanie; numer: number; katalog?: Record<string, Wzor> }) {
   const meta = {
     numer,
@@ -70,7 +90,8 @@ function ZadanieWidok({ z, numer, katalog }: { z: Zadanie; numer: number; katalo
       return (
         <Otwarte {...meta} tresc={tresc} odpowiedz={<Md inline>{z.answer}</Md>}
           kroki={z.solution.map((k, i) => <KrokWidok key={i} krok={k} />)}
-          kryteria={z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> }))} />
+          kryteria={z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> }))}
+          etapy={z.guided?.map((e) => etapWidok(e, z.solution))} />
       );
   }
 }
