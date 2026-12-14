@@ -13,6 +13,8 @@ export type Sekcja = {
   figuresPlacement?: "top" | "bottom";
   /** Interaktywny element pod sekcją, nazwa z rejestru w components/widzety (np. "bryla-obrotowa"). */
   widget?: string;
+  /** Kolejne interaktywne elementy pod sekcją, gdy jeden nie wystarcza (wyświetlane po `widget`). */
+  widgets?: string[];
   /** Krótki quiz po sekcji: sprawdza, czy uczeń zrozumiał tę część teorii. */
   quiz?: PytanieQuizu[];
   /** Odnośnik „Nie pamiętasz teorii?” do pełnej lekcji z działu (id lekcji, opcjonalnie kotwica sekcji i podpis). */
