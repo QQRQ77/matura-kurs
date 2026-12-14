@@ -198,10 +198,10 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
           {s.fullLesson && <OdnosnikTeorii odn={s.fullLesson} />}
           {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
           {s.figuresPlacement !== "top" && <Rysunki s={s} />}
-          {s.widget && WIDZETY[s.widget] && (() => {
-            const W = WIDZETY[s.widget!];
-            return <W />;
-          })()}
+          {[s.widget, ...(s.widgets ?? [])].map((nazwa) => {
+            const W = nazwa ? WIDZETY[nazwa] : undefined;
+            return W && <W key={nazwa} />;
+          })}
           {s.aiPrompts && s.aiPrompts.length > 0 && <ZapytajAI prompty={s.aiPrompts} />}
           {s.quiz && (
             <Quiz czesc={nr + 1} pomoc={maTryg(s.quiz) ? przyciskTryg : undefined}
