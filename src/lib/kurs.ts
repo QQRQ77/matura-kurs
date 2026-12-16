@@ -17,10 +17,27 @@ export type Modul = {
   tytul: string;
   opis: string;
   godziny: number;
+  /** Plan działu: wszystkie lekcje po kolei, także te, których jeszcze nie ma. */
+  planowane?: LekcjaPlanowana[];
 };
 
+/** Lekcja z planu działu; `id` to przyszłe id pliku JSON lekcji. */
+export type LekcjaPlanowana = { id: string; tytul: string; opis: string; godziny: number };
+
 export const moduly: Modul[] = [
-  { numer: 1, slug: "liczby", tytul: "Liczby rzeczywiste", opis: "Potęgi i pierwiastki, procenty, wartość bezwzględna, przedziały i logarytmy.", godziny: 14 },
+  { numer: 1, slug: "liczby", tytul: "Liczby rzeczywiste", opis: "Potęgi i pierwiastki, procenty, wartość bezwzględna, przedziały i logarytmy.", godziny: 15,
+    planowane: [
+      { id: "liczby-zbiory-dzialania", tytul: "Zbiory liczb i działania", opis: "rozpoznajesz liczby naturalne, całkowite, wymierne i niewymierne, liczysz na ułamkach w dobrej kolejności działań", godziny: 1 },
+      { id: "liczby-potegi-pierwiastki", tytul: "Potęgi i pierwiastki", opis: "stosujesz prawa działań na potęgach, potęgi ujemne i wymierne, notację wykładniczą, wyłączasz czynnik przed pierwiastek", godziny: 4 },
+      { id: "liczby-logarytmy", tytul: "Logarytm: definicja", opis: "obliczasz logarytm z definicji, wyznaczasz podstawę lub liczbę logarytmowaną", godziny: 1.5 },
+      { id: "liczby-logarytmy-wzory", tytul: "Wzory na logarytmy", opis: "stosujesz wzory na logarytm iloczynu, ilorazu i potęgi", godziny: 1 },
+      { id: "liczby-przedzialy", tytul: "Przedziały liczbowe", opis: "zapisujesz i zaznaczasz przedziały na osi, wyznaczasz ich sumę, część wspólną i różnicę", godziny: 1 },
+      { id: "liczby-wartosc-bezwzgledna", tytul: "Wartość bezwzględna", opis: "czytasz wartość bezwzględną jako odległość na osi, rozwiązujesz proste równania i nierówności z nią", godziny: 1.5 },
+      { id: "liczby-procenty", tytul: "Procenty", opis: "liczysz procent z liczby, podwyżki i obniżki, „o ile procent więcej”, punkty procentowe", godziny: 1.5 },
+      { id: "liczby-procent-skladany", tytul: "Procent składany, lokaty i kredyty", opis: "obliczasz kwotę po kilku okresach kapitalizacji, zysk z lokaty i koszt kredytu", godziny: 1.5 },
+      { id: "liczby-dowody-podzielnosci", tytul: "Dowód podzielności", opis: "przeprowadzasz dowód według szablonu: zapis liczby, przekształcenie, wniosek", godziny: 2 },
+    ],
+  },
   { numer: 2, slug: "wyrazenia-algebraiczne", tytul: "Wyrażenia algebraiczne", opis: "Wzory skróconego mnożenia, wielomiany i wyrażenia wymierne.", godziny: 10 },
   { numer: 3, slug: "rownania-nierownosci", tytul: "Równania i nierówności", opis: "Równania i nierówności liniowe i kwadratowe, równania wielomianowe i wymierne.", godziny: 14 },
   { numer: 4, slug: "uklady-rownan", tytul: "Układy równań", opis: "Układy równań liniowych i zadania tekstowe prowadzące do układów.", godziny: 5 },
