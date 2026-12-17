@@ -1,0 +1,3579 @@
+{
+ "schemaVersion": 1,
+ "id": "matura-bryly-obrotowe",
+ "sciezka": true,
+ "fullLessons": [
+  "stereometria-bryly-obrotowe"
+ ],
+ "module": {
+  "number": 10,
+  "title": "Stereometria"
+ },
+ "title": "Bryły obrotowe na maturze",
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "X.4) rozpoznaje w walcach i stożkach kąt między odcinkami oraz kąt między odcinkami i płaszczyznami (np. kąt rozwarcia stożka, kąt między tworzącą a podstawą)",
+  "X.5) oblicza objętości i pola powierzchni graniastosłupów, ostrosłupów, walca, stożka i kuli, również z wykorzystaniem trygonometrii i poznanych twierdzeń"
+ ],
+ "examContext": "Bryły obrotowe dają zwykle 1–3 pkt w arkuszu: zadanie zamknięte z walca, stożka lub kuli albo zadanie otwarte ze stożkiem (np. maj 2025, 3 pkt, rozwiązało je ok. 51% zdających). Wszystkie wzory są na karcie CKE, więc punkty zależą od tego, czy rozpoznasz typ zadania i poprawnie znajdziesz $r$, $h$ i $l$.",
+ "goals": [
+  "Rozpoznać 5 typów zadań maturalnych z walca, stożka i kuli.",
+  "Znaleźć promień, wysokość i tworzącą (Pitagoras, przekrój osiowy, obrót figury, kąty) i podstawić do wzoru z karty.",
+  "Unikać pułapek: średnica zamiast promienia, brak 1/3, wysokość zamiast tworzącej."
+ ],
+ "formulas": {
+  "walec-V": {
+   "name": "Walec: objętość",
+   "tex": "V=\\pi r^2 h",
+   "note": "pole podstawy (koła) razy wysokość"
+  },
+  "walec-Pb": {
+   "name": "Walec: pole boczne",
+   "tex": "P_b=2\\pi r h",
+   "note": "rozwinięty prostokąt: obwód podstawy $2\\pi r$ razy wysokość $h$"
+  },
+  "walec-Pc": {
+   "name": "Walec: pole całkowite",
+   "tex": "P_c=2\\pi r^2+2\\pi r h",
+   "note": "dwie podstawy plus pole boczne"
+  },
+  "stozek-V": {
+   "name": "Stożek: objętość",
+   "tex": "V=\\frac{1}{3}\\pi r^2 h",
+   "note": "jak walec, ale razy $\\frac13$"
+  },
+  "stozek-Pb": {
+   "name": "Stożek: pole boczne",
+   "tex": "P_b=\\pi r l",
+   "note": "z tworzącą $l$, nie z wysokością $h$"
+  },
+  "stozek-Pc": {
+   "name": "Stożek: pole całkowite",
+   "tex": "P_c=\\pi r^2+\\pi r l",
+   "note": "jedna podstawa plus pole boczne"
+  },
+  "kula-V": {
+   "name": "Kula: objętość",
+   "tex": "V=\\frac{4}{3}\\pi r^3",
+   "note": "promień w trzeciej potędze"
+  },
+  "kula-P": {
+   "name": "Kula: pole powierzchni",
+   "tex": "P=4\\pi r^2",
+   "note": "cztery koła o promieniu $r$"
+  },
+  "pitagoras": {
+   "name": "Stożek: Pitagoras",
+   "tex": "r^2+h^2=l^2",
+   "note": "w połowie przekroju osiowego: $r$ i $h$ to przyprostokątne, $l$ to przeciwprostokątna"
+  },
+  "tryg": {
+   "name": "Stożek: kąt nachylenia tworzącej $\\alpha$",
+   "tex": "\\sin\\alpha=\\frac{h}{l},\\quad \\cos\\alpha=\\frac{r}{l},\\quad \\operatorname{tg}\\alpha=\\frac{h}{r}",
+   "note": "wybierz funkcję, która łączy to, co znasz, z tym, czego szukasz"
+  },
+  "rozwarcie": {
+   "name": "Stożek: kąt rozwarcia $\\beta$",
+   "tex": "\\sin\\frac{\\beta}{2}=\\frac{r}{l},\\quad \\cos\\frac{\\beta}{2}=\\frac{h}{l},\\quad \\operatorname{tg}\\frac{\\beta}{2}=\\frac{r}{h}",
+   "note": "wysokość dzieli kąt rozwarcia na pół; w trójkącie $r$, $h$, $l$ przy wierzchołku jest $\\frac{\\beta}{2}$, a naprzeciw niego leży $r$"
+  },
+  "przekroj-walca": {
+   "name": "Walec: przekrój osiowy",
+   "tex": "\\text{prostokąt } 2r\\times h,\\qquad d^2=(2r)^2+h^2",
+   "note": "jeden bok to średnica podstawy, drugi to wysokość"
+  },
+  "obrot": {
+   "name": "Obrót figury wokół osi",
+   "tex": "\\text{bok na osi}=h,\\qquad \\text{bok prostopadły do osi}=r",
+   "note": "prostokąt daje walec, trójkąt prostokątny daje stożek"
+  }
+ },
+ "sections": [
+  {
+   "id": "typ-1",
+   "title": "Typ 1: walec – objętość i pole z promienia i wysokości",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "wzory",
+    "label": "Wzory na walec, stożek i kulę"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/bryly/bryly.svg",
+     "alt": "Walec, stożek i kula z zaznaczonymi promieniem r, wysokością h i tworzącą l oraz wzorami na objętość i pole.",
+     "caption": "Wszystkie te wzory są na karcie wzorów CKE. Twoje zadanie: znaleźć $r$ i $h$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „Walec ma promień podstawy … i wysokość …”, a pytanie o objętość, pole boczne albo pole całkowite. Czasem odwrotnie: znasz pole lub objętość i szukasz $r$ albo $h$.\n\n**Przepis:**\n\n1. **Wypisz $r$ i $h$.** Uwaga: gdy podano **średnicę**, to $r$ jest jej połową.\n2. **Wybierz wzór z karty:** $V=\\pi r^2h$, $P_b=2\\pi rh$, $P_c=2\\pi r^2+2\\pi rh$.\n3. **Podstaw i licz bez $\\pi$**, a $\\pi$ dopisz na końcu: $r=3$, $h=5$ daje $V=9\\cdot5\\cdot\\pi=45\\pi$.\n4. **Gdy szukasz $r$ lub $h$:** zapisz równanie, np. $2\\pi r\\cdot6=24\\pi$, i podziel obie strony przez to, co stoi przy niewiadomej (razem z $\\pi$).",
+   "table": {
+    "headers": [
+     "Co liczysz",
+     "Wzór (karta CKE)",
+     "Słowami"
+    ],
+    "rows": [
+     [
+      "objętość",
+      "$V=\\pi r^2h$",
+      "pole koła w podstawie razy wysokość"
+     ],
+     [
+      "pole boczne",
+      "$P_b=2\\pi rh$",
+      "obwód podstawy razy wysokość (rozwinięty prostokąt)"
+     ],
+     [
+      "pole całkowite",
+      "$P_c=2\\pi r^2+2\\pi rh$",
+      "dwie podstawy plus pole boczne"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadania z walca po kolei",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Ułóż mi 6 krótkich zadań z walca: objętość, pole boczne, pole całkowite, a dwa odwrotne (znam objętość albo pole i szukam r lub h). Jedno zadanie ze średnicą zamiast promienia. Podawaj po jednym i czekaj na moją odpowiedź; po błędzie pokaż, gdzie się pomyliłem."
+    },
+    {
+     "label": "Dlaczego pole boczne to 2πrh?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Wyjaśnij mi obrazowo, dlaczego pole powierzchni bocznej walca to 2πrh (rozwinięcie walca w prostokąt). Potem zadaj mi 2 pytania sprawdzające i poczekaj na odpowiedzi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Walec ma średnicę podstawy $8$ i wysokość $3$. Jego objętość to",
+     "options": [
+      "$192\\pi$",
+      "$48\\pi$",
+      "$24\\pi$",
+      "$12\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "Promień to połowa średnicy: $r=4$. $V=\\pi\\cdot16\\cdot3=48\\pi$. Wynik $192\\pi$ powstaje po wstawieniu średnicy zamiast promienia."
+    },
+    {
+     "id": "q1-2",
+     "question": "Pole powierzchni bocznej walca o $r=2$ i $h=5$ to",
+     "options": [
+      "$20\\pi$",
+      "$10\\pi$",
+      "$28\\pi$",
+      "$40\\pi$"
+     ],
+     "answer": 0,
+     "explanation": "$P_b=2\\pi\\cdot2\\cdot5=20\\pi$. $28\\pi$ to pole całkowite (z dwiema podstawami $2\\cdot4\\pi$)."
+    },
+    {
+     "id": "q1-3",
+     "question": "Objętość walca o wysokości $4$ jest równa $36\\pi$. Promień podstawy to",
+     "options": [
+      "$9$",
+      "$3$",
+      "$\\sqrt{3}$",
+      "$4{,}5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\pi r^2\\cdot4=36\\pi$, więc $r^2=9$ i $r=3$. Wynik $9$ to $r^2$, a nie $r$."
+    }
+   ]
+  },
+  {
+   "id": "typ-2",
+   "title": "Typ 2: stożek – najpierw Pitagoras, potem wzór",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "przekroj-osiowy",
+    "label": "Przekrój osiowy i twierdzenie Pitagorasa"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/bryly/przekroj-stozka.svg",
+     "alt": "Stożek, jego przekrój osiowy i połowa przekroju: trójkąt prostokątny o przyprostokątnych r i h oraz przeciwprostokątnej l.",
+     "caption": "W każdym stożku jest trójkąt prostokątny $r$, $h$, $l$, więc $r^2+h^2=l^2$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "To najczęstszy typ zadania z brył obrotowych.\n\n**Jak rozpoznać:** stożek, w którym znasz **dwa** z wymiarów $r$, $h$, $l$, a wzór potrzebuje trzeciego. Objętość potrzebuje $h$, a pole boczne $l$.\n\n**Przepis:**\n\n1. **Narysuj połowę przekroju:** trójkąt prostokątny, $r$ i $h$ to przyprostokątne, $l$ (tworząca) to przeciwprostokątna.\n2. **Pitagoras:** $r^2+h^2=l^2$. Szukasz $l$: dodajesz. Szukasz $r$ lub $h$: odejmujesz od $l^2$.\n3. **Znane trójki** przyspieszają: $(3,4,5)$, $(6,8,10)$, $(5,12,13)$, $(8,15,17)$, $(7,24,25)$.\n4. **Wzór z karty:** $V=\\frac13\\pi r^2h$, $P_b=\\pi rl$, $P_c=\\pi r^2+\\pi rl$. Nie zapomnij o $\\frac13$ w objętości.",
+   "table": {
+    "headers": [
+     "Co liczysz",
+     "Wzór (karta CKE)",
+     "Słowami"
+    ],
+    "rows": [
+     [
+      "Pitagoras",
+      "$r^2+h^2=l^2$",
+      "tworząca jest najdłuższa (przeciwprostokątna)"
+     ],
+     [
+      "objętość",
+      "$V=\\frac13\\pi r^2h$",
+      "jedna trzecia walca o tej samej podstawie i wysokości"
+     ],
+     [
+      "pole boczne",
+      "$P_b=\\pi rl$",
+      "potrzebujesz tworzącej $l$, nie wysokości"
+     ],
+     [
+      "pole całkowite",
+      "$P_c=\\pi r^2+\\pi rl$",
+      "podstawa plus pole boczne"
+     ]
+    ]
+   },
+   "widget": "bryla-obrotowa",
+   "aiPrompts": [
+    {
+     "label": "Trening Pitagorasa w stożku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Ułóż mi 6 zadań: stożek, znam dwa z wymiarów r, h, l, mam obliczyć trzeci, a potem objętość albo pole boczne. Używaj ładnych liczb (trójki pitagorejskie). Podawaj po jednym, czekaj na moją odpowiedź i sprawdzaj każdy krok."
+    },
+    {
+     "label": "Kiedy h, a kiedy l?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Często mylę wysokość stożka z tworzącą. Wyjaśnij różnicę na rysunku słownym i zadaj mi 6 krótkich pytań typu „do tego wzoru potrzebuję h czy l?”. Po jednym, z wyjaśnieniem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Stożek ma $r=6$ i $l=10$. Jego wysokość to",
+     "options": [
+      "$4$",
+      "$8$",
+      "$\\sqrt{136}$",
+      "$16$"
+     ],
+     "answer": 1,
+     "explanation": "$h^2=l^2-r^2=100-36=64$, $h=8$. $\\sqrt{136}$ wychodzi po dodaniu kwadratów, a tworząca jest najdłuższa, więc trzeba odjąć."
+    },
+    {
+     "id": "q2-2",
+     "question": "Objętość stożka o $r=3$ i $h=4$ to",
+     "options": [
+      "$36\\pi$",
+      "$12\\pi$",
+      "$15\\pi$",
+      "$4\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "$V=\\frac13\\pi\\cdot9\\cdot4=12\\pi$. Wynik $36\\pi$ to objętość walca: zapomniany ułamek $\\frac13$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Do pola powierzchni bocznej stożka potrzebujesz",
+     "options": [
+      "$r$ i $h$",
+      "$r$ i $l$",
+      "tylko $l$",
+      "$h$ i $l$"
+     ],
+     "answer": 1,
+     "explanation": "$P_b=\\pi rl$: promień i tworząca. Jeśli znasz tylko $r$ i $h$, najpierw policz $l$ z Pitagorasa."
+    }
+   ]
+  },
+  {
+   "id": "typ-3",
+   "title": "Typ 3: kula – objętość i pole, także odwrotnie",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "wzory",
+    "label": "Wzory na kulę"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/bryly/przekroj-kuli.svg",
+     "alt": "Kula, jej przekrój osiowy (koło wielkie o promieniu r) i półkole.",
+     "caption": "Kula ma tylko jeden wymiar: promień $r$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** kula, w zadaniu jest promień, średnica, pole powierzchni albo objętość. Często odwrotnie: „Pole powierzchni kuli jest równe $36\\pi$. Promień jest równy”.\n\n**Przepis:**\n\n1. **Wzory z karty:** $V=\\frac43\\pi r^3$, $P=4\\pi r^2$.\n2. **Szukasz $r$ z pola:** $4\\pi r^2=36\\pi$, dziel przez $4\\pi$: $r^2=9$, $r=3$.\n3. **Szukasz $r$ z objętości:** $\\frac43\\pi r^3=36\\pi$, pomnóż przez $\\frac34$ i podziel przez $\\pi$: $r^3=27$, $r=3$.\n4. **Sześciany warto znać:** $1, 8, 27, 64, 125, 216$ (to $1^3$ do $6^3$).",
+   "table": {
+    "headers": [
+     "Co liczysz",
+     "Wzór (karta CKE)",
+     "Słowami"
+    ],
+    "rows": [
+     [
+      "objętość",
+      "$V=\\frac43\\pi r^3$",
+      "promień do sześcianu, razy $\\frac43\\pi$"
+     ],
+     [
+      "pole powierzchni",
+      "$P=4\\pi r^2$",
+      "cztery pola koła wielkiego"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kula w obie strony",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Daj mi 6 zadań z kuli: 3 razy mam policzyć objętość lub pole z promienia, 3 razy promień z pola lub objętości. Podawaj po jednym i czekaj na odpowiedź; po błędzie pokaż przekształcenie krok po kroku."
+    },
+    {
+     "label": "Porównania objętości",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Ułóż mi 3 zadania, w których walec, stożek i kula mają takie same objętości albo promienie i trzeba obliczyć brakujący wymiar. Po jednym, z czekaniem na moją odpowiedź."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Pole powierzchni kuli jest równe $64\\pi$. Jej promień to",
+     "options": [
+      "$16$",
+      "$8$",
+      "$4$",
+      "$2$"
+     ],
+     "answer": 2,
+     "explanation": "$4\\pi r^2=64\\pi$, więc $r^2=16$ i $r=4$. Wynik $16$ to $r^2$, a $8$ powstaje po zapomnieniu o czwórce we wzorze."
+    },
+    {
+     "id": "q3-2",
+     "question": "Objętość kuli o promieniu $3$ to",
+     "options": [
+      "$36\\pi$",
+      "$12\\pi$",
+      "$27\\pi$",
+      "$108\\pi$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac43\\pi\\cdot27=36\\pi$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Objętość kuli jest równa $\\frac{32}{3}\\pi$. Jej promień to",
+     "options": [
+      "$8$",
+      "$4$",
+      "$2$",
+      "$\\frac{8}{3}$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac43\\pi r^3=\\frac{32}{3}\\pi$, więc $r^3=8$ i $r=2$."
+    }
+   ]
+  },
+  {
+   "id": "typ-4",
+   "title": "Typ 4: bryła z obrotu prostokąta lub trójkąta",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "skad-sie-biora",
+    "label": "Skąd się biorą bryły obrotowe"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/bryly/obrot.svg",
+     "alt": "Prostokąt obracany wokół boku tworzy walec, trójkąt prostokątny obracany wokół przyprostokątnej tworzy stożek, półkole obracane wokół średnicy tworzy kulę.",
+     "caption": "Bok na osi obrotu staje się wysokością, a bok prostopadły do osi promieniem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „Prostokąt (trójkąt prostokątny) o bokach … obracamy wokół prostej zawierającej dłuższy (krótszy) bok”.\n\n**Przepis:**\n\n1. **Prostokąt** daje walec, **trójkąt prostokątny** obracany wokół przyprostokątnej daje stożek, **półkole** daje kulę.\n2. **Bok leżący na osi to wysokość $h$**, bok prostopadły do osi to promień $r$.\n3. **Przeczytaj dokładnie, wokół którego boku.** Prostokąt $2\\times5$ wokół boku $5$: $h=5$, $r=2$. Wokół boku $2$: $h=2$, $r=5$ – to zupełnie inna bryła.\n4. Dalej licz jak w typie 1 albo 2.\n\nZobacz w animacji poniżej (pod typem 2), jak obrót tworzy bryłę.",
+   "aiPrompts": [
+    {
+     "label": "Który bok jest promieniem?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Podawaj mi po jednej figurze (prostokąt albo trójkąt prostokątny z wymiarami) i boku, wokół którego ją obracamy. Moim zadaniem jest podać, jaka powstaje bryła, jaki ma promień i wysokość. Razem 8 przykładów, po jednym."
+    },
+    {
+     "label": "Obrót i objętość",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Ułóż mi 4 zadania maturalne: obracamy prostokąt lub trójkąt prostokątny i trzeba obliczyć objętość albo pole bryły. Po jednym; najpierw zapytaj mnie o r i h, potem o wynik."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Prostokąt $3\\times7$ obracamy wokół boku długości $7$. Promień walca to",
+     "options": [
+      "$7$",
+      "$3$",
+      "$\\frac{7}{2}$",
+      "$\\frac32$"
+     ],
+     "answer": 1,
+     "explanation": "Bok $7$ leży na osi, więc to wysokość. Promieniem jest bok prostopadły do osi: $3$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Trójkąt prostokątny o przyprostokątnych $6$ i $8$ obracamy wokół boku $8$. Powstaje stożek o",
+     "options": [
+      "$r=8$, $h=6$",
+      "$r=6$, $h=8$",
+      "$r=10$, $h=8$",
+      "$r=3$, $h=8$"
+     ],
+     "answer": 1,
+     "explanation": "Bok $8$ na osi to wysokość, bok $6$ to promień. Tworząca to przeciwprostokątna $10$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Prostokąt $2\\times5$ obracamy raz wokół boku $2$, raz wokół boku $5$. Objętości walców",
+     "options": [
+      "są równe",
+      "to $50\\pi$ i $20\\pi$",
+      "to $20\\pi$ i $50\\pi$",
+      "to $10\\pi$ i $10\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "Wokół boku $2$: $r=5$, $h=2$, $V=50\\pi$. Wokół boku $5$: $r=2$, $h=5$, $V=20\\pi$."
+    }
+   ]
+  },
+  {
+   "id": "typ-5",
+   "title": "Typ 5: przekrój osiowy i kąty w stożku",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "katy-w-stozku",
+    "label": "Kąty w stożku: sinus, cosinus, tangens"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/bryly/przekroj-walca.svg",
+     "alt": "Walec, jego przekrój osiowy (prostokąt 2r na h z przekątną d) i połowa przekroju.",
+     "caption": "Przekrój osiowy walca to prostokąt $2r\\times h$. Kwadrat oznacza $2r=h$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „przekrojem osiowym jest kwadrat / trójkąt równoboczny / trójkąt prostokątny”, „tworząca jest nachylona do płaszczyzny podstawy pod kątem …”, „kąt rozwarcia stożka”.\n\n**Przepis:**\n\n1. **Przekrój osiowy walca** to prostokąt $2r\\times h$. Kwadrat o boku $a$: $2r=a$, $h=a$.\n2. **Przekrój osiowy stożka** to trójkąt równoramienny: podstawa $2r$, ramiona $l$. Trójkąt równoboczny o boku $a$: $l=a$, $r=\\frac a2$.\n3. **Kąt nachylenia tworzącej** $\\alpha$ leży przy podstawie, między $l$ a $r$: $\\cos\\alpha=\\frac rl$, $\\sin\\alpha=\\frac hl$, $\\operatorname{tg}\\alpha=\\frac hr$.\n4. **Kąt rozwarcia** $\\beta$ jest przy wierzchołku; w trójkącie prostokątnym jest jego **połowa**: $\\sin\\frac\\beta2=\\frac rl$.\n5. **Wartości dla $30^\\circ$, $45^\\circ$, $60^\\circ$** weź z tablic CKE. Kąt $45^\\circ$ oznacza $r=h$, kąt $60^\\circ$ przy podstawie: $r=\\frac l2$.",
+   "table": {
+    "headers": [
+     "Dane",
+     "Co z tego wynika",
+     "Słowami"
+    ],
+    "rows": [
+     [
+      "przekrój walca: kwadrat $a$",
+      "$2r=a,\\ h=a$",
+      "średnica równa wysokości"
+     ],
+     [
+      "przekrój stożka: trójkąt równoboczny $a$",
+      "$l=a,\\ r=\\frac a2$",
+      "tworząca równa średnicy"
+     ],
+     [
+      "kąt nachylenia $\\alpha=45^\\circ$",
+      "$r=h$",
+      "trójkąt prostokątny równoramienny"
+     ],
+     [
+      "kąt nachylenia $\\alpha=60^\\circ$",
+      "$r=\\frac l2,\\ h=\\frac{l\\sqrt3}{2}$",
+      "połowa trójkąta równobocznego"
+     ],
+     [
+      "kąt rozwarcia $\\beta$",
+      "$\\sin\\frac\\beta2=\\frac rl$",
+      "w trójkącie prostokątnym jest połowa kąta"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kąty w stożku krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Ułóż mi 5 zadań ze stożkiem, w których podany jest kąt nachylenia tworzącej (30°, 45°, 60°) albo kąt rozwarcia i jeden wymiar. Po jednym: najpierw zapytaj, którą funkcję trygonometryczną wybieram i dlaczego, potem o brakujący wymiar, potem o objętość lub pole."
+    },
+    {
+     "label": "Przekroje osiowe",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Daj mi 6 krótkich pytań o przekroje osiowe: walec z przekrojem kwadratowym, stożek z przekrojem równobocznym lub prostokątnym. Pytaj o r, h, l. Po jednym, z wyjaśnieniem po odpowiedzi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Przekrojem osiowym walca jest kwadrat o boku $6$. Objętość walca to",
+     "options": [
+      "$216\\pi$",
+      "$54\\pi$",
+      "$36\\pi$",
+      "$108\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "$2r=6$, więc $r=3$, a $h=6$. $V=\\pi\\cdot9\\cdot6=54\\pi$. Wynik $216\\pi$ wychodzi po wzięciu $r=6$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Tworząca stożka ma długość $8$ i jest nachylona do podstawy pod kątem $60^\\circ$. Promień to",
+     "options": [
+      "$4$",
+      "$4\\sqrt3$",
+      "$8$",
+      "$16$"
+     ],
+     "answer": 0,
+     "explanation": "$\\cos60^\\circ=\\frac rl$, czyli $\\frac12=\\frac r8$, $r=4$. $4\\sqrt3$ to wysokość."
+    },
+    {
+     "id": "q5-3",
+     "question": "Kąt rozwarcia stożka to $90^\\circ$. Wtedy",
+     "options": [
+      "$r=2h$",
+      "$r=h$",
+      "$l=r$",
+      "$h=2r$"
+     ],
+     "answer": 1,
+     "explanation": "Połowa kąta rozwarcia to $45^\\circ$, więc trójkąt prostokątny $r$, $h$, $l$ jest równoramienny: $r=h$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Pułapki, na które łapią się zdający",
+   "fullLesson": {
+    "id": "stereometria-bryly-obrotowe",
+    "anchor": "pulapki",
+    "label": "Najczęstsze błędy"
+   },
+   "body": "Błędne odpowiedzi w zadaniach zamkniętych z brył to zwykle dokładnie wyniki tych pomyłek. Sprawdź je przed zaznaczeniem odpowiedzi.",
+   "table": {
+    "headers": [
+     "Pułapka",
+     "Źle",
+     "Dobrze"
+    ],
+    "rows": [
+     [
+      "Średnica zamiast promienia",
+      "$d=8$: $V=\\pi\\cdot64\\cdot h$",
+      "$r=4$: $V=\\pi\\cdot16\\cdot h$"
+     ],
+     [
+      "Brak $\\frac13$ w stożku",
+      "$V=\\pi r^2h$",
+      "$V=\\frac13\\pi r^2h$"
+     ],
+     [
+      "Wysokość zamiast tworzącej",
+      "$P_b=\\pi rh$",
+      "$P_b=\\pi rl$"
+     ],
+     [
+      "Dodawanie zamiast odejmowania w Pitagorasie",
+      "$h^2=l^2+r^2$",
+      "$h^2=l^2-r^2$"
+     ],
+     [
+      "$r^2$ zamiast $r$",
+      "$r^2=9$, więc $r=9$",
+      "$r=3$"
+     ],
+     [
+      "Zły bok jako promień przy obrocie",
+      "prostokąt $2\\times5$ wokół $5$: $r=5$",
+      "$r=2$, $h=5$"
+     ],
+     [
+      "Cały kąt rozwarcia w trójkącie",
+      "$\\sin\\beta=\\frac rl$",
+      "$\\sin\\frac\\beta2=\\frac rl$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Test pułapek z brył",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Zrób mi test 8 zadań zamkniętych ABCD z walca, stożka i kuli, w których błędne odpowiedzi to wyniki typowych pomyłek (średnica zamiast promienia, brak 1/3, h zamiast l, r² zamiast r). Po jednym; po mojej odpowiedzi nazwij pułapkę."
+    },
+    {
+     "label": "Znajdź błąd w rozwiązaniu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z brył obrotowych: walec, stożek, kula. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko rozpoznawać typ zadania i korzystać ze wzorów z karty CKE. Pokaż mi 5 rozwiązań zadań z brył obrotowych, każde z jednym typowym błędem. Podawaj po jednym; ja wskazuję błąd i poprawiam wynik, a ty oceniasz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Uczeń obliczył objętość stożka o $r=3$, $h=5$ jako $45\\pi$. Jaki jest poprawny wynik?",
+     "options": [
+      "$45\\pi$",
+      "$15\\pi$",
+      "$30\\pi$",
+      "$5\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "Zapomniał o $\\frac13$: $V=\\frac13\\cdot9\\cdot5\\pi=15\\pi$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Stożek ma $r=5$, $h=12$. Pole boczne to",
+     "options": [
+      "$60\\pi$",
+      "$65\\pi$",
+      "$90\\pi$",
+      "$25\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "Najpierw $l=\\sqrt{25+144}=13$, potem $P_b=\\pi\\cdot5\\cdot13=65\\pi$. $60\\pi$ to błąd $\\pi rh$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Kula ma średnicę $6$. Jej pole powierzchni to",
+     "options": [
+      "$144\\pi$",
+      "$36\\pi$",
+      "$12\\pi$",
+      "$24\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "$r=3$, $P=4\\pi\\cdot9=36\\pi$. $144\\pi$ to wynik dla $r=6$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Typ 1: walec ze średnicą",
+   "problem": "Walec ma średnicę podstawy $10$ i wysokość $6$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "steps": [
+    {
+     "explain": "Promień to połowa średnicy.",
+     "work": "$r=5,\\quad h=6$"
+    },
+    {
+     "explain": "Objętość: pole podstawy razy wysokość.",
+     "work": "$V=\\pi\\cdot5^2\\cdot6=150\\pi$"
+    },
+    {
+     "explain": "Pole całkowite: dwie podstawy i pole boczne.",
+     "work": "$P_c=2\\pi\\cdot25+2\\pi\\cdot5\\cdot6=50\\pi+60\\pi=110\\pi$"
+    }
+   ],
+   "answer": "$V=150\\pi$, $P_c=110\\pi$",
+   "sketch": {
+    "alt": "Walec o średnicy 10 i wysokości 6",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 5,
+      "h": 6,
+      "labels": {
+       "r": "r = 5",
+       "h": "h = 6"
+      },
+      "caption": "d = 10"
+     }
+    ]
+   },
+   "formulas": [
+    "walec-V",
+    "walec-Pc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Typ 2: stożek – brakuje wysokości",
+   "problem": "Stożek ma promień podstawy $6$ i tworzącą $10$. Oblicz jego objętość.",
+   "steps": [
+    {
+     "explain": "Do objętości potrzebna jest wysokość. Liczymy ją z Pitagorasa w połowie przekroju; tworząca jest przeciwprostokątną.",
+     "work": "$h^2=10^2-6^2=100-36=64$, $h=8$"
+    },
+    {
+     "explain": "Wzór na objętość stożka (z $\\frac13$).",
+     "work": "$V=\\frac13\\pi\\cdot36\\cdot8=96\\pi$"
+    }
+   ],
+   "answer": "$96\\pi$",
+   "sketch": {
+    "alt": "Stożek r = 6, l = 10, h nieznane",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "r = 6",
+       "l": "l = 10",
+       "h": "h = ?"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "6",
+       "l": "10",
+       "h": "h = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "pitagoras",
+    "stozek-V"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Typ 3: promień kuli z objętości",
+   "problem": "Objętość kuli jest równa $288\\pi$. Oblicz promień i pole powierzchni tej kuli.",
+   "steps": [
+    {
+     "explain": "Układamy równanie ze wzoru na objętość.",
+     "work": "$\\frac43\\pi r^3=288\\pi$"
+    },
+    {
+     "explain": "Dzielimy przez $\\pi$ i mnożymy przez $\\frac34$.",
+     "work": "$r^3=216$, więc $r=6$"
+    },
+    {
+     "explain": "Pole powierzchni.",
+     "work": "$P=4\\pi\\cdot36=144\\pi$"
+    }
+   ],
+   "answer": "$r=6$, $P=144\\pi$",
+   "sketch": {
+    "alt": "Kula o objętości 288π",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "V = 288π"
+     }
+    ]
+   },
+   "formulas": [
+    "kula-V",
+    "kula-P"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Typ 4: obrót trójkąta",
+   "problem": "Trójkąt prostokątny o przyprostokątnych $5$ i $12$ obracamy wokół prostej zawierającej dłuższą przyprostokątną. Oblicz pole powierzchni bocznej powstałej bryły.",
+   "steps": [
+    {
+     "explain": "Obrót trójkąta prostokątnego wokół przyprostokątnej daje stożek. Bok na osi ($12$) to wysokość, drugi bok to promień.",
+     "work": "$h=12,\\quad r=5$"
+    },
+    {
+     "explain": "Tworząca to przeciwprostokątna trójkąta.",
+     "work": "$l=\\sqrt{25+144}=13$"
+    },
+    {
+     "explain": "Pole boczne stożka.",
+     "work": "$P_b=\\pi\\cdot5\\cdot13=65\\pi$"
+    }
+   ],
+   "answer": "$65\\pi$",
+   "sketch": {
+    "alt": "Trójkąt 5 i 12 obracany wokół boku 12",
+    "panels": [
+     {
+      "type": "trojkat-os",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "h": "12",
+       "r": "5"
+      },
+      "caption": "obrót wokół boku 12"
+     },
+     {
+      "type": "stozek",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "r": "r = 5",
+       "h": "h = 12",
+       "l": "l = ?"
+      },
+      "caption": "stożek"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "obrot",
+    "pitagoras",
+    "stozek-Pb"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Typ 5: kąt nachylenia tworzącej",
+   "problem": "Tworząca stożka ma długość $12$ i jest nachylona do płaszczyzny podstawy pod kątem $60^\\circ$. Oblicz pole powierzchni całkowitej stożka.",
+   "steps": [
+    {
+     "explain": "Kąt nachylenia leży przy podstawie, między tworzącą a promieniem. Promień to przyprostokątna przy kącie, więc cosinus.",
+     "work": "$\\cos60^\\circ=\\frac{r}{12}$, czyli $\\frac12=\\frac r{12}$, $r=6$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa plus pole boczne.",
+     "work": "$P_c=\\pi\\cdot36+\\pi\\cdot6\\cdot12=36\\pi+72\\pi=108\\pi$"
+    }
+   ],
+   "answer": "$108\\pi$",
+   "sketch": {
+    "alt": "Połowa przekroju stożka: l = 12, kąt 60° przy podstawie",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 6,
+      "h": 10.39,
+      "labels": {
+       "l": "l = 12",
+       "alpha": "60°",
+       "r": "r = ?",
+       "h": "h"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "stozek-Pc"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Typ 5: przekrój osiowy – trójkąt równoboczny",
+   "problem": "Przekrojem osiowym stożka jest trójkąt równoboczny o boku $8$. Oblicz pole powierzchni bocznej stożka.",
+   "steps": [
+    {
+     "explain": "W przekroju równobocznym ramiona to tworzące, a podstawa to średnica.",
+     "work": "$l=8,\\quad 2r=8,\\ r=4$"
+    },
+    {
+     "explain": "Pole boczne.",
+     "work": "$P_b=\\pi\\cdot4\\cdot8=32\\pi$"
+    }
+   ],
+   "answer": "$32\\pi$",
+   "sketch": {
+    "alt": "Przekrój osiowy stożka: trójkąt równoboczny o boku 8",
+    "panels": [
+     {
+      "type": "przekroj-stozka",
+      "r": 4,
+      "h": 6.93,
+      "labels": {
+       "r": "2r = 8",
+       "l": "l = 8"
+      },
+      "caption": "przekrój osiowy"
+     }
+    ]
+   },
+   "formulas": [
+    "stozek-Pb"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość walca o promieniu podstawy $3$ i wysokości $4$ jest równa",
+   "options": {
+    "A": "$12\\pi$",
+    "B": "$24\\pi$",
+    "C": "$36\\pi$",
+    "D": "$48\\pi$"
+   },
+   "answer": "C",
+   "explanation": "$V=\\pi\\cdot9\\cdot4=36\\pi$. $12\\pi$ to objętość stożka o tych wymiarach, a $24\\pi$ to pole boczne.",
+   "sketch": {
+    "alt": "Walec r = 3, h = 4",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 4"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "walec-V"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Walec ma średnicę podstawy $6$ i wysokość $5$. Pole powierzchni bocznej walca jest równe",
+   "options": {
+    "A": "$30\\pi$",
+    "B": "$60\\pi$",
+    "C": "$15\\pi$",
+    "D": "$48\\pi$"
+   },
+   "answer": "A",
+   "explanation": "$r=3$, $P_b=2\\pi\\cdot3\\cdot5=30\\pi$. $60\\pi$ powstaje po wstawieniu średnicy zamiast promienia, a $48\\pi$ to pole całkowite.",
+   "sketch": {
+    "alt": "Walec o średnicy 6",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 5,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 5"
+      },
+      "caption": "d = 6"
+     }
+    ]
+   },
+   "formulas": [
+    "walec-Pb"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Stożek ma promień podstawy $8$ i wysokość $6$. Tworząca stożka ma długość",
+   "options": {
+    "A": "$14$",
+    "B": "$2\\sqrt7$",
+    "C": "$100$",
+    "D": "$10$"
+   },
+   "answer": "D",
+   "explanation": "$l^2=64+36=100$, $l=10$. $2\\sqrt7$ to błąd odejmowania kwadratów, a $100$ to $l^2$.",
+   "sketch": {
+    "alt": "Stożek r = 8, h = 6",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 8,
+      "h": 6,
+      "labels": {
+       "r": "8",
+       "h": "6",
+       "l": "l = ?"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość stożka o promieniu podstawy $6$ i wysokości $5$ jest równa",
+   "options": {
+    "A": "$180\\pi$",
+    "B": "$60\\pi$",
+    "C": "$30\\pi$",
+    "D": "$10\\pi$"
+   },
+   "answer": "B",
+   "explanation": "$V=\\frac13\\pi\\cdot36\\cdot5=60\\pi$. $180\\pi$ to objętość walca (bez $\\frac13$).",
+   "sketch": {
+    "alt": "Stożek r = 6, h = 5",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 6,
+      "h": 5,
+      "labels": {
+       "r": "r = 6",
+       "h": "h = 5"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "stozek-V"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Pole powierzchni kuli jest równe $144\\pi$. Promień tej kuli jest równy",
+   "options": {
+    "A": "$12$",
+    "B": "$36$",
+    "C": "$6$",
+    "D": "$3$"
+   },
+   "answer": "C",
+   "explanation": "$4\\pi r^2=144\\pi$, $r^2=36$, $r=6$. $12$ powstaje bez czwórki we wzorze, a $36$ to $r^2$.",
+   "sketch": {
+    "alt": "Kula, P = 144π",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "P = 144π"
+     }
+    ]
+   },
+   "formulas": [
+    "kula-P"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Objętość kuli jest równa $36\\pi$. Średnica tej kuli jest równa",
+   "options": {
+    "A": "$3$",
+    "B": "$6$",
+    "C": "$9$",
+    "D": "$27$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac43\\pi r^3=36\\pi$, $r^3=27$, $r=3$, więc średnica to $6$. Odpowiedź $3$ to promień.",
+   "sketch": {
+    "alt": "Kula, V = 36π",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "V = 36π"
+     }
+    ]
+   },
+   "formulas": [
+    "kula-V"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Prostokąt o bokach $4$ i $6$ obracamy wokół prostej zawierającej krótszy bok. Objętość powstałego walca jest równa",
+   "options": {
+    "A": "$96\\pi$",
+    "B": "$144\\pi$",
+    "C": "$48\\pi$",
+    "D": "$24\\pi$"
+   },
+   "answer": "B",
+   "explanation": "Bok $4$ na osi to wysokość, promień to $6$: $V=\\pi\\cdot36\\cdot4=144\\pi$. $96\\pi$ to obrót wokół dłuższego boku.",
+   "sketch": {
+    "alt": "Prostokąt 4 × 6 obracany wokół boku 4",
+    "panels": [
+     {
+      "type": "prostokat-os",
+      "r": 6,
+      "h": 4,
+      "labels": {
+       "h": "4",
+       "r": "6"
+      },
+      "caption": "obrót wokół boku 4"
+     },
+     {
+      "type": "walec",
+      "r": 6,
+      "h": 4,
+      "labels": {
+       "r": "r = 6",
+       "h": "h = 4"
+      },
+      "caption": "walec"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "obrot",
+    "walec-V"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Trójkąt prostokątny o przyprostokątnych $3$ i $4$ obracamy wokół prostej zawierającej krótszą przyprostokątną. Pole powierzchni bocznej powstałego stożka jest równe",
+   "options": {
+    "A": "$15\\pi$",
+    "B": "$12\\pi$",
+    "C": "$20\\pi$",
+    "D": "$16\\pi$"
+   },
+   "answer": "C",
+   "explanation": "Bok $3$ na osi: $h=3$, $r=4$, $l=5$. $P_b=\\pi\\cdot4\\cdot5=20\\pi$. $15\\pi$ to obrót wokół dłuższej przyprostokątnej.",
+   "sketch": {
+    "alt": "Trójkąt 3, 4 obracany wokół boku 3",
+    "panels": [
+     {
+      "type": "trojkat-os",
+      "r": 4,
+      "h": 3,
+      "labels": {
+       "h": "3",
+       "r": "4"
+      },
+      "caption": "obrót wokół boku 3"
+     },
+     {
+      "type": "stozek",
+      "r": 4,
+      "h": 3,
+      "labels": {
+       "r": "r = 4",
+       "h": "h = 3",
+       "l": "l = 5"
+      },
+      "caption": "stożek"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "obrot",
+    "stozek-Pb"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przekrojem osiowym walca jest kwadrat o przekątnej $4\\sqrt2$. Objętość walca jest równa",
+   "options": {
+    "A": "$16\\pi$",
+    "B": "$8\\pi$",
+    "C": "$64\\pi$",
+    "D": "$32\\pi$"
+   },
+   "answer": "A",
+   "explanation": "Kwadrat o przekątnej $4\\sqrt2$ ma bok $4$. $2r=4$, $r=2$, $h=4$: $V=\\pi\\cdot4\\cdot4=16\\pi$.",
+   "sketch": {
+    "alt": "Przekrój osiowy walca: kwadrat",
+    "panels": [
+     {
+      "type": "przekroj-walca",
+      "r": 2,
+      "h": 4,
+      "labels": {
+       "r": "2r = ?",
+       "h": "h = ?"
+      },
+      "caption": "kwadrat, przekątna 4√2"
+     }
+    ]
+   },
+   "formulas": [
+    "przekroj-walca",
+    "walec-V"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Tworząca stożka ma długość $6$ i jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Wysokość stożka jest równa",
+   "options": {
+    "A": "$6$",
+    "B": "$3$",
+    "C": "$3\\sqrt2$",
+    "D": "$6\\sqrt2$"
+   },
+   "answer": "C",
+   "explanation": "$\\sin45^\\circ=\\frac h6$, $h=6\\cdot\\frac{\\sqrt2}{2}=3\\sqrt2$. Przy kącie $45^\\circ$ jest też $r=h$.",
+   "sketch": {
+    "alt": "Połowa przekroju: l = 6, kąt 45°",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 4.24,
+      "h": 4.24,
+      "labels": {
+       "l": "l = 6",
+       "alpha": "45°",
+       "h": "h = ?",
+       "r": "r"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tryg"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Walec ma promień podstawy $4$ i wysokość $3$. Oblicz pole powierzchni całkowitej walca. Wpisz liczbę stojącą przy $\\pi$.",
+   "answer": 56.0,
+   "answerLatex": "$56\\pi$",
+   "explanation": "$P_c=2\\pi\\cdot16+2\\pi\\cdot4\\cdot3=32\\pi+24\\pi=56\\pi$.",
+   "sketch": {
+    "alt": "Walec r = 4, h = 3",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 4,
+      "h": 3,
+      "labels": {
+       "r": "r = 4",
+       "h": "h = 3"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "walec-Pc"
+   ],
+   "suffix": "$\\pi$"
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Stożek ma tworzącą $17$ i promień podstawy $8$. Oblicz jego wysokość.",
+   "answer": 15.0,
+   "answerLatex": "$15$",
+   "explanation": "$h^2=289-64=225$, $h=15$.",
+   "sketch": {
+    "alt": "Stożek l = 17, r = 8",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 8,
+      "h": 15,
+      "labels": {
+       "r": "8",
+       "l": "17",
+       "h": "h = ?"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole powierzchni bocznej walca jest równe $40\\pi$, a jego wysokość $5$. Oblicz objętość walca. Wpisz liczbę stojącą przy $\\pi$.",
+   "answer": 80.0,
+   "answerLatex": "$80\\pi$",
+   "explanation": "$2\\pi r\\cdot5=40\\pi$, więc $r=4$. $V=\\pi\\cdot16\\cdot5=80\\pi$.",
+   "sketch": {
+    "alt": "Walec h = 5, Pb = 40π",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 4,
+      "h": 5,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 5"
+      },
+      "caption": "Pb = 40π"
+     }
+    ]
+   },
+   "formulas": [
+    "walec-Pb",
+    "walec-V"
+   ],
+   "suffix": "$\\pi$"
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt rozwarcia stożka ma miarę $60^\\circ$, a tworząca długość $10$. Oblicz pole powierzchni bocznej stożka. Wpisz liczbę stojącą przy $\\pi$.",
+   "answer": 50.0,
+   "answerLatex": "$50\\pi$",
+   "explanation": "Połowa kąta rozwarcia to $30^\\circ$: $\\sin30^\\circ=\\frac r{10}$, $r=5$. $P_b=\\pi\\cdot5\\cdot10=50\\pi$.",
+   "sketch": {
+    "alt": "Przekrój osiowy: kąt rozwarcia 60°, l = 10",
+    "panels": [
+     {
+      "type": "przekroj-stozka",
+      "r": 5,
+      "h": 8.66,
+      "labels": {
+       "beta": "60°",
+       "l": "l = 10",
+       "r": "2r"
+      },
+      "caption": "przekrój osiowy"
+     },
+     {
+      "type": "trojkat",
+      "r": 5,
+      "h": 8.66,
+      "labels": {
+       "beta": "30°",
+       "l": "10",
+       "r": "r = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "rozwarcie",
+    "stozek-Pb"
+   ],
+   "suffix": "$\\pi$"
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Stożek ma wysokość $12$, a jego tworząca jest o $1$ dłuższa od wysokości. Oblicz objętość tego stożka.",
+   "solution": [
+    {
+     "explain": "Tworząca jest o $1$ dłuższa od wysokości.",
+     "work": "$l=13$"
+    },
+    {
+     "explain": "Promień z Pitagorasa.",
+     "work": "$r^2=13^2-12^2=169-144=25$, $r=5$"
+    },
+    {
+     "explain": "Objętość stożka.",
+     "work": "$V=\\frac13\\pi\\cdot25\\cdot12=100\\pi$"
+    }
+   ],
+   "answer": "$100\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie promienia $r=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $V=100\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość tworzącej.",
+     "answer": 13.0,
+     "explain": "$l=12+1=13$.",
+     "step": 0,
+     "prefix": "$l=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień podstawy.",
+     "answer": 5.0,
+     "explain": "$r^2=169-144=25$, $r=5$.",
+     "step": 1,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość stożka.",
+     "answer": 100.0,
+     "explain": "$\\frac13\\cdot25\\cdot12=100$.",
+     "step": 2,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "sketch": {
+    "alt": "Stożek h = 12, l = 13",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "h": "h = 12",
+       "l": "l = 13",
+       "r": "r = ?"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "h": "12",
+       "l": "13",
+       "r": "r = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "pitagoras",
+    "stozek-V"
+   ],
+   "note": "Na wzór zadań otwartych ze stożkiem z matur podstawowych."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Walec i kula mają taki sam promień $3$ i taką samą objętość. Oblicz wysokość walca.",
+   "solution": [
+    {
+     "explain": "Objętość kuli o promieniu $3$.",
+     "work": "$V=\\frac43\\pi\\cdot27=36\\pi$"
+    },
+    {
+     "explain": "Walec ma tę samą objętość: układamy równanie.",
+     "work": "$\\pi\\cdot9\\cdot h=36\\pi$"
+    },
+    {
+     "explain": "Dzielimy przez $9\\pi$.",
+     "work": "$h=4$"
+    }
+   ],
+   "answer": "$h=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości kuli $36\\pi$ i ułożenie równania $9\\pi h=36\\pi$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $h=4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość kuli.",
+     "answer": 36.0,
+     "explain": "$\\frac43\\cdot27=36$.",
+     "step": 0,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    },
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje równe objętości?",
+     "options": [
+      {
+       "text": "$9\\pi h=36\\pi$"
+      },
+      {
+       "text": "$6\\pi h=36\\pi$"
+      },
+      {
+       "text": "$\\frac13\\cdot9\\pi h=36\\pi$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Objętość walca to $\\pi r^2h=9\\pi h$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość walca.",
+     "answer": 4.0,
+     "explain": "$h=36:9=4$.",
+     "step": 2,
+     "prefix": "$h=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Walec i kula o promieniu 3",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = ?"
+      },
+      "caption": "walec"
+     },
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = 3"
+      },
+      "caption": "kula"
+     }
+    ],
+    "arrows": true
+   },
+   "formulas": [
+    "kula-V",
+    "walec-V"
+   ],
+   "note": "Na wzór zadań z porównaniem objętości brył z matur podstawowych."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma promień podstawy $2$ i wysokość $9$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Objętość walca: pole podstawy razy wysokość.",
+     "work": "$V=\\pi\\cdot4\\cdot9=36\\pi$"
+    }
+   ],
+   "answer": "$36\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $36\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 36.0,
+     "explain": "$\\pi\\cdot2^2\\cdot9=36\\pi$.",
+     "step": 0,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 2,
+      "h": 9,
+      "labels": {
+       "r": "r = 2",
+       "h": "h = 9"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma średnicę podstawy $10$ i wysokość $4$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Promień to połowa średnicy.",
+     "work": "$r=5$"
+    },
+    {
+     "explain": "Objętość walca: pole podstawy razy wysokość.",
+     "work": "$V=\\pi\\cdot25\\cdot4=100\\pi$"
+    }
+   ],
+   "answer": "$100\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $100\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień podstawy.",
+     "answer": 5.0,
+     "explain": "$r=10:2=5$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 100.0,
+     "explain": "$\\pi\\cdot5^2\\cdot4=100\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 5,
+      "h": 4,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 4"
+      },
+      "caption": "d = 10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma promień podstawy $3$ i wysokość $7$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Objętość walca: pole podstawy razy wysokość.",
+     "work": "$V=\\pi\\cdot9\\cdot7=63\\pi$"
+    }
+   ],
+   "answer": "$63\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $63\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 63.0,
+     "explain": "$\\pi\\cdot3^2\\cdot7=63\\pi$.",
+     "step": 0,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 7,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 7"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma średnicę podstawy $12$ i wysokość $2$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Promień to połowa średnicy.",
+     "work": "$r=6$"
+    },
+    {
+     "explain": "Objętość walca: pole podstawy razy wysokość.",
+     "work": "$V=\\pi\\cdot36\\cdot2=72\\pi$"
+    }
+   ],
+   "answer": "$72\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $72\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień podstawy.",
+     "answer": 6.0,
+     "explain": "$r=12:2=6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 72.0,
+     "explain": "$\\pi\\cdot6^2\\cdot2=72\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 6,
+      "h": 2,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 2"
+      },
+      "caption": "d = 12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma promień podstawy $3$ i wysokość $5$. Oblicz pole powierzchni całkowitej walca.",
+   "solution": [
+    {
+     "explain": "Dwie podstawy.",
+     "work": "$2\\pi\\cdot9=18\\pi$"
+    },
+    {
+     "explain": "Pole boczne i suma.",
+     "work": "$2\\pi\\cdot3\\cdot5=30\\pi$, $P_c=48\\pi$"
+    }
+   ],
+   "answer": "$48\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $48\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole dwóch podstaw.",
+     "answer": 18.0,
+     "explain": "$2\\pi r^2=18\\pi$.",
+     "step": 0,
+     "suffix": "$\\pi$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole całkowite.",
+     "answer": 48.0,
+     "explain": "$18\\pi+30\\pi=48\\pi$.",
+     "step": 1,
+     "prefix": "$P_c=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-Pc"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 5,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Walec ma promień podstawy $2$ i wysokość $8$. Oblicz pole powierzchni całkowitej walca.",
+   "solution": [
+    {
+     "explain": "Dwie podstawy.",
+     "work": "$2\\pi\\cdot4=8\\pi$"
+    },
+    {
+     "explain": "Pole boczne i suma.",
+     "work": "$2\\pi\\cdot2\\cdot8=32\\pi$, $P_c=40\\pi$"
+    }
+   ],
+   "answer": "$40\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $40\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole dwóch podstaw.",
+     "answer": 8.0,
+     "explain": "$2\\pi r^2=8\\pi$.",
+     "step": 0,
+     "suffix": "$\\pi$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole całkowite.",
+     "answer": 40.0,
+     "explain": "$8\\pi+32\\pi=40\\pi$.",
+     "step": 1,
+     "prefix": "$P_c=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-Pc"
+   ],
+   "sketch": {
+    "alt": "Walec",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 2,
+      "h": 8,
+      "labels": {
+       "r": "r = 2",
+       "h": "h = 8"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bocznej walca jest równe $24\\pi$, a wysokość walca jest równa $4$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Wyznaczamy promień z pola bocznego.",
+     "work": "$2\\pi r\\cdot4=24\\pi$, $r=3$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\pi\\cdot9\\cdot4=36\\pi$"
+    }
+   ],
+   "answer": "$36\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $36\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień podstawy.",
+     "answer": 3.0,
+     "explain": "$2\\pi r\\cdot4=24\\pi$, więc $r=24:8=3$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 36.0,
+     "explain": "$\\pi\\cdot9\\cdot4=36\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-Pb",
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec z danym polem bocznym",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 4"
+      },
+      "caption": "Pb = 24π"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole walca. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bocznej walca jest równe $20\\pi$, a wysokość walca jest równa $2$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Wyznaczamy promień z pola bocznego.",
+     "work": "$2\\pi r\\cdot2=20\\pi$, $r=5$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\pi\\cdot25\\cdot2=50\\pi$"
+    }
+   ],
+   "answer": "$50\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $50\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień podstawy.",
+     "answer": 5.0,
+     "explain": "$2\\pi r\\cdot2=20\\pi$, więc $r=20:4=5$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 50.0,
+     "explain": "$\\pi\\cdot25\\cdot2=50\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "walec-Pb",
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Walec z danym polem bocznym",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 5,
+      "h": 2,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 2"
+      },
+      "caption": "Pb = 20π"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma promień podstawy $3$ i tworzącą $5$. Oblicz objętość tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $h$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$h^2=5^2-3^2=16$, $h=4$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$V=\\frac13\\pi\\cdot9\\cdot4=12\\pi$"
+    }
+   ],
+   "answer": "$12\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $12\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $h$.",
+     "answer": 4.0,
+     "explain": "$h^2=5^2-3^2=16$, $h=4$.",
+     "step": 0,
+     "prefix": "$h=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 12.0,
+     "explain": "$V=\\frac13\\pi\\cdot9\\cdot4=12\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = ?",
+       "l": "l = 5"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "3",
+       "h": "h = ?",
+       "l": "5"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma promień podstawy $6$ i wysokość $8$. Oblicz pole powierzchni bocznej tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $l$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$l^2=6^2+8^2=100$, $l=10$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$P_b=\\pi\\cdot6\\cdot10=60\\pi$"
+    }
+   ],
+   "answer": "$60\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $60\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $l$.",
+     "answer": 10.0,
+     "explain": "$l^2=6^2+8^2=100$, $l=10$.",
+     "step": 0,
+     "prefix": "$l=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 60.0,
+     "explain": "$P_b=\\pi\\cdot6\\cdot10=60\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-Pb"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "r = 6",
+       "h": "h = 8",
+       "l": "l = ?"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "6",
+       "h": "8",
+       "l": "l = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma wysokość $12$ i tworzącą $13$. Oblicz objętość tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $r$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$r^2=13^2-12^2=25$, $r=5$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$V=\\frac13\\pi\\cdot25\\cdot12=100\\pi$"
+    }
+   ],
+   "answer": "$100\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $100\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $r$.",
+     "answer": 5.0,
+     "explain": "$r^2=13^2-12^2=25$, $r=5$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 100.0,
+     "explain": "$V=\\frac13\\pi\\cdot25\\cdot12=100\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 12",
+       "l": "l = 13"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 5,
+      "h": 12,
+      "labels": {
+       "r": "r = ?",
+       "h": "12",
+       "l": "13"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma promień podstawy $9$ i tworzącą $15$. Oblicz objętość tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $h$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$h^2=15^2-9^2=144$, $h=12$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$V=\\frac13\\pi\\cdot81\\cdot12=324\\pi$"
+    }
+   ],
+   "answer": "$324\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $324\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $h$.",
+     "answer": 12.0,
+     "explain": "$h^2=15^2-9^2=144$, $h=12$.",
+     "step": 0,
+     "prefix": "$h=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 324.0,
+     "explain": "$V=\\frac13\\pi\\cdot81\\cdot12=324\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 9,
+      "h": 12,
+      "labels": {
+       "r": "r = 9",
+       "h": "h = ?",
+       "l": "l = 15"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 9,
+      "h": 12,
+      "labels": {
+       "r": "9",
+       "h": "h = ?",
+       "l": "15"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma promień podstawy $8$ i wysokość $15$. Oblicz pole powierzchni bocznej tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $l$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$l^2=8^2+15^2=289$, $l=17$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$P_b=\\pi\\cdot8\\cdot17=136\\pi$"
+    }
+   ],
+   "answer": "$136\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $136\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $l$.",
+     "answer": 17.0,
+     "explain": "$l^2=8^2+15^2=289$, $l=17$.",
+     "step": 0,
+     "prefix": "$l=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 136.0,
+     "explain": "$P_b=\\pi\\cdot8\\cdot17=136\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-Pb"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 8,
+      "h": 15,
+      "labels": {
+       "r": "r = 8",
+       "h": "h = 15",
+       "l": "l = ?"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 8,
+      "h": 15,
+      "labels": {
+       "r": "8",
+       "h": "15",
+       "l": "l = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma promień podstawy $7$ i wysokość $24$. Oblicz pole powierzchni całkowitej tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $l$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$l^2=7^2+24^2=625$, $l=25$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$P_c=\\pi\\cdot49+\\pi\\cdot7\\cdot25=224\\pi$"
+    }
+   ],
+   "answer": "$224\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $224\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $l$.",
+     "answer": 25.0,
+     "explain": "$l^2=7^2+24^2=625$, $l=25$.",
+     "step": 0,
+     "prefix": "$l=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 224.0,
+     "explain": "$P_c=\\pi\\cdot49+\\pi\\cdot7\\cdot25=224\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-Pc"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 7,
+      "h": 24,
+      "labels": {
+       "r": "r = 7",
+       "h": "h = 24",
+       "l": "l = ?"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 7,
+      "h": 24,
+      "labels": {
+       "r": "7",
+       "h": "24",
+       "l": "l = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stożek i twierdzenie Pitagorasa. Dane i treść zmienione.",
+   "problem": "Stożek ma wysokość $5$ i tworzącą $13$. Oblicz pole powierzchni bocznej tego stożka.",
+   "solution": [
+    {
+     "explain": "Brakuje $r$. Liczymy z twierdzenia Pitagorasa w połowie przekroju osiowego.",
+     "work": "$r^2=13^2-5^2=144$, $r=12$"
+    },
+    {
+     "explain": "Podstawiamy do wzoru z karty.",
+     "work": "$P_b=\\pi\\cdot12\\cdot13=156\\pi$"
+    }
+   ],
+   "answer": "$156\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $156\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $r$.",
+     "answer": 12.0,
+     "explain": "$r^2=13^2-5^2=144$, $r=12$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 156.0,
+     "explain": "$P_b=\\pi\\cdot12\\cdot13=156\\pi$.",
+     "step": 1,
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "stozek-Pb"
+   ],
+   "sketch": {
+    "alt": "Stożek",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 12,
+      "h": 5,
+      "labels": {
+       "r": "r = ?",
+       "h": "h = 5",
+       "l": "l = 13"
+      },
+      "caption": "stożek"
+     },
+     {
+      "type": "trojkat",
+      "r": 12,
+      "h": 5,
+      "labels": {
+       "r": "r = ?",
+       "h": "5",
+       "l": "13"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Kula ma promień $3$. Oblicz pole powierzchni kuli.",
+   "solution": [
+    {
+     "explain": "Wzór z karty.",
+     "work": "$P=4\\pi\\cdot9=36\\pi$"
+    }
+   ],
+   "answer": "$36\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $36\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni kuli.",
+     "answer": 36.0,
+     "explain": "$4\\cdot9=36$.",
+     "step": 0,
+     "prefix": "$P=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-P"
+   ],
+   "sketch": {
+    "alt": "Kula",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Kula ma promień $5$. Oblicz pole powierzchni kuli.",
+   "solution": [
+    {
+     "explain": "Wzór z karty.",
+     "work": "$P=4\\pi\\cdot25=100\\pi$"
+    }
+   ],
+   "answer": "$100\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $100\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni kuli.",
+     "answer": 100.0,
+     "explain": "$4\\cdot25=100$.",
+     "step": 0,
+     "prefix": "$P=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-P"
+   ],
+   "sketch": {
+    "alt": "Kula",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = 5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Kula ma średnicę $12$. Oblicz objętość kuli.",
+   "solution": [
+    {
+     "explain": "Promień to połowa średnicy.",
+     "work": "$r=6$"
+    },
+    {
+     "explain": "Wzór z karty.",
+     "work": "$V=\\frac43\\pi\\cdot216=288\\pi$"
+    }
+   ],
+   "answer": "$288\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $288\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień.",
+     "answer": 6.0,
+     "explain": "$r=12:2=6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość kuli.",
+     "answer": 288.0,
+     "explain": "$\\frac43\\cdot216=288$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-V"
+   ],
+   "sketch": {
+    "alt": "Kula",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "d = 12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Pole powierzchni kuli jest równe $64\\pi$. Oblicz objętość tej kuli.",
+   "solution": [
+    {
+     "explain": "Promień z pola.",
+     "work": "$4\\pi r^2=64\\pi$, $r^2=16$, $r=4$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac43\\pi\\cdot64=\\frac{256}{3}\\pi$"
+    }
+   ],
+   "answer": "$\\frac{256}{3}\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $\\frac{256}{3}\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień kuli.",
+     "answer": 4.0,
+     "explain": "$r^2=64:4=16$, $r=4$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość kuli.",
+     "answer": 85.33333333333333,
+     "explain": "$\\frac43\\cdot64=\\frac{256}{3}$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-P",
+    "kula-V"
+   ],
+   "sketch": {
+    "alt": "Kula o danym polu",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "P = 64π"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Pole powierzchni kuli jest równe $144\\pi$. Oblicz objętość tej kuli.",
+   "solution": [
+    {
+     "explain": "Promień z pola.",
+     "work": "$4\\pi r^2=144\\pi$, $r^2=36$, $r=6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac43\\pi\\cdot216=288\\pi$"
+    }
+   ],
+   "answer": "$288\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $288\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień kuli.",
+     "answer": 6.0,
+     "explain": "$r^2=144:4=36$, $r=6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość kuli.",
+     "answer": 288.0,
+     "explain": "$\\frac43\\cdot216=288$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-P",
+    "kula-V"
+   ],
+   "sketch": {
+    "alt": "Kula o danym polu",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "P = 144π"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: objętość lub pole kuli. Dane i treść zmienione.",
+   "problem": "Objętość kuli jest równa $36\\pi$. Oblicz pole powierzchni tej kuli.",
+   "solution": [
+    {
+     "explain": "Promień z objętości.",
+     "work": "$\\frac43\\pi r^3=36\\pi$, $r^3=27$, $r=3$"
+    },
+    {
+     "explain": "Pole.",
+     "work": "$P=4\\pi\\cdot9=36\\pi$"
+    }
+   ],
+   "answer": "$36\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $36\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień kuli.",
+     "answer": 3.0,
+     "explain": "$r^3=36\\cdot\\frac34=27$, $r=3$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni kuli.",
+     "answer": 36.0,
+     "explain": "$4\\cdot9=36$.",
+     "step": 1,
+     "prefix": "$P=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "kula-V",
+    "kula-P"
+   ],
+   "sketch": {
+    "alt": "Kula o danej objętości",
+    "panels": [
+     {
+      "type": "kula",
+      "labels": {
+       "r": "r = ?"
+      },
+      "caption": "V = 36π"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryła powstała z obrotu figury. Dane i treść zmienione.",
+   "problem": "Prostokąt o bokach $3$ i $5$ obracamy wokół prostej zawierającej dłuższy bok. Oblicz objętość powstałego walca.",
+   "solution": [
+    {
+     "explain": "Bok na osi obrotu to wysokość, drugi bok to promień.",
+     "work": "$h=5,\\quad r=3$"
+    },
+    {
+     "explain": "Objętość walca.",
+     "work": "$V=\\pi\\cdot9\\cdot5=45\\pi$"
+    }
+   ],
+   "answer": "$45\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $45\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień walca.",
+     "answer": 3.0,
+     "explain": "Bok $5$ leży na osi, więc jest wysokością. Promień to $3$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 45.0,
+     "explain": "$\\pi\\cdot9\\cdot5=45\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "obrot",
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Obrót prostokąta",
+    "panels": [
+     {
+      "type": "prostokat-os",
+      "r": 3,
+      "h": 5,
+      "labels": {
+       "h": "5",
+       "r": "3"
+      },
+      "caption": "obrót wokół boku 5"
+     },
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 5,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 5"
+      },
+      "caption": "walec"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryła powstała z obrotu figury. Dane i treść zmienione.",
+   "problem": "Prostokąt o bokach $4$ i $7$ obracamy wokół prostej zawierającej krótszy bok. Oblicz objętość powstałego walca.",
+   "solution": [
+    {
+     "explain": "Bok na osi obrotu to wysokość, drugi bok to promień.",
+     "work": "$h=4,\\quad r=7$"
+    },
+    {
+     "explain": "Objętość walca.",
+     "work": "$V=\\pi\\cdot49\\cdot4=196\\pi$"
+    }
+   ],
+   "answer": "$196\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $196\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień walca.",
+     "answer": 7.0,
+     "explain": "Bok $4$ leży na osi, więc jest wysokością. Promień to $7$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 196.0,
+     "explain": "$\\pi\\cdot49\\cdot4=196\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "obrot",
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Obrót prostokąta",
+    "panels": [
+     {
+      "type": "prostokat-os",
+      "r": 7,
+      "h": 4,
+      "labels": {
+       "h": "4",
+       "r": "7"
+      },
+      "caption": "obrót wokół boku 4"
+     },
+     {
+      "type": "walec",
+      "r": 7,
+      "h": 4,
+      "labels": {
+       "r": "r = 7",
+       "h": "h = 4"
+      },
+      "caption": "walec"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryła powstała z obrotu figury. Dane i treść zmienione.",
+   "problem": "Trójkąt prostokątny o przyprostokątnych $6$ i $8$ obracamy wokół prostej zawierającej dłuższą przyprostokątną. Oblicz objętość powstałego stożka.",
+   "solution": [
+    {
+     "explain": "Przyprostokątna na osi to wysokość, druga to promień.",
+     "work": "$h=8,\\quad r=6$"
+    },
+    {
+     "explain": "Objętość stożka.",
+     "work": "$V=\\frac13\\pi\\cdot36\\cdot8=96\\pi$"
+    }
+   ],
+   "answer": "$96\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $96\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień stożka.",
+     "answer": 6.0,
+     "explain": "Przyprostokątna $8$ leży na osi, promień to $6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość stożka.",
+     "answer": 96.0,
+     "explain": "$\\frac13\\cdot36\\cdot8=96$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "obrot",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Obrót trójkąta",
+    "panels": [
+     {
+      "type": "trojkat-os",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "h": "8",
+       "r": "6"
+      },
+      "caption": "obrót wokół boku 8"
+     },
+     {
+      "type": "stozek",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "r = 6",
+       "h": "h = 8"
+      },
+      "caption": "stożek"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryła powstała z obrotu figury. Dane i treść zmienione.",
+   "problem": "Trójkąt prostokątny o przyprostokątnych $5$ i $12$ obracamy wokół prostej zawierającej krótszą przyprostokątną. Oblicz objętość powstałego stożka.",
+   "solution": [
+    {
+     "explain": "Przyprostokątna na osi to wysokość, druga to promień.",
+     "work": "$h=5,\\quad r=12$"
+    },
+    {
+     "explain": "Objętość stożka.",
+     "work": "$V=\\frac13\\pi\\cdot144\\cdot5=240\\pi$"
+    }
+   ],
+   "answer": "$240\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień stożka.",
+     "answer": 12.0,
+     "explain": "Przyprostokątna $5$ leży na osi, promień to $12$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość stożka.",
+     "answer": 240.0,
+     "explain": "$\\frac13\\cdot144\\cdot5=240$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "obrot",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Obrót trójkąta",
+    "panels": [
+     {
+      "type": "trojkat-os",
+      "r": 12,
+      "h": 5,
+      "labels": {
+       "h": "5",
+       "r": "12"
+      },
+      "caption": "obrót wokół boku 5"
+     },
+     {
+      "type": "stozek",
+      "r": 12,
+      "h": 5,
+      "labels": {
+       "r": "r = 12",
+       "h": "h = 5"
+      },
+      "caption": "stożek"
+     }
+    ],
+    "arrows": true
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: przekrój osiowy i kąty w bryle. Dane i treść zmienione.",
+   "problem": "Przekrojem osiowym walca jest kwadrat o boku $10$. Oblicz objętość walca.",
+   "solution": [
+    {
+     "explain": "Bok kwadratu to średnica i wysokość.",
+     "work": "$2r=10,\\ r=5,\\ h=10$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\pi\\cdot25\\cdot10=250\\pi$"
+    }
+   ],
+   "answer": "$250\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $250\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień walca.",
+     "answer": 5.0,
+     "explain": "$2r=10$, $r=5$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca.",
+     "answer": 250.0,
+     "explain": "$\\pi\\cdot25\\cdot10=250\\pi$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "przekroj-walca",
+    "walec-V"
+   ],
+   "sketch": {
+    "alt": "Przekrój osiowy walca: kwadrat 10",
+    "panels": [
+     {
+      "type": "przekroj-walca",
+      "r": 5,
+      "h": 10,
+      "labels": {
+       "r": "2r = 10",
+       "h": "h = 10"
+      },
+      "caption": "kwadrat 10 × 10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekrój osiowy i kąty w bryle. Dane i treść zmienione.",
+   "problem": "Przekrojem osiowym stożka jest trójkąt równoboczny o boku $12$. Oblicz pole powierzchni całkowitej stożka.",
+   "solution": [
+    {
+     "explain": "Ramiona to tworzące, podstawa to średnica.",
+     "work": "$l=12,\\ r=6$"
+    },
+    {
+     "explain": "Pole całkowite.",
+     "work": "$P_c=\\pi\\cdot36+\\pi\\cdot6\\cdot12=108\\pi$"
+    }
+   ],
+   "answer": "$108\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $108\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień stożka.",
+     "answer": 6.0,
+     "explain": "$2r=12$, $r=6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 108.0,
+     "explain": "$36\\pi+72\\pi=108\\pi$.",
+     "step": 1,
+     "prefix": "$P_c=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "stozek-Pc"
+   ],
+   "sketch": {
+    "alt": "Przekrój osiowy: trójkąt równoboczny 12",
+    "panels": [
+     {
+      "type": "przekroj-stozka",
+      "r": 6,
+      "h": 10.39,
+      "labels": {
+       "r": "2r = 12",
+       "l": "l = 12"
+      },
+      "caption": "przekrój osiowy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: przekrój osiowy i kąty w bryle. Dane i treść zmienione.",
+   "problem": "Wysokość stożka jest równa $6$, a tworząca jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Oblicz objętość stożka.",
+   "solution": [
+    {
+     "explain": "Przy kącie $45^\\circ$ trójkąt prostokątny $r$, $h$, $l$ jest równoramienny.",
+     "work": "$r=h=6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\pi\\cdot36\\cdot6=72\\pi$"
+    }
+   ],
+   "answer": "$72\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $72\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj promień stożka.",
+     "answer": 6.0,
+     "explain": "$\\operatorname{tg}45^\\circ=\\frac hr=1$, więc $r=h=6$.",
+     "step": 0,
+     "prefix": "$r=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość stożka.",
+     "answer": 72.0,
+     "explain": "$\\frac13\\cdot36\\cdot6=72$.",
+     "step": 1,
+     "prefix": "$V=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "stozek-V"
+   ],
+   "sketch": {
+    "alt": "Połowa przekroju: h = 6, kąt 45°",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 6,
+      "h": 6,
+      "labels": {
+       "h": "h = 6",
+       "alpha": "45°",
+       "r": "r = ?",
+       "l": "l"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekrój osiowy i kąty w bryle. Dane i treść zmienione.",
+   "problem": "Promień podstawy stożka jest równy $6$, a tangens kąta nachylenia tworzącej do płaszczyzny podstawy jest równy $\\frac43$. Oblicz pole powierzchni bocznej stożka.",
+   "solution": [
+    {
+     "explain": "Tangens to wysokość przez promień.",
+     "work": "$\\frac h6=\\frac43$, $h=8$"
+    },
+    {
+     "explain": "Tworząca z Pitagorasa.",
+     "work": "$l=\\sqrt{36+64}=10$"
+    },
+    {
+     "explain": "Pole boczne.",
+     "work": "$P_b=\\pi\\cdot6\\cdot10=60\\pi$"
+    }
+   ],
+   "answer": "$60\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wyznaczenie brakującego wymiaru bryły."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $60\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość stożka.",
+     "answer": 8.0,
+     "explain": "$h=6\\cdot\\frac43=8$.",
+     "step": 0,
+     "prefix": "$h=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz tworzącą.",
+     "answer": 10.0,
+     "explain": "$l^2=36+64=100$.",
+     "step": 1,
+     "prefix": "$l=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 60.0,
+     "explain": "$\\pi\\cdot6\\cdot10=60\\pi$.",
+     "step": 2,
+     "prefix": "$P_b=$",
+     "suffix": "$\\pi$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "pitagoras",
+    "stozek-Pb"
+   ],
+   "sketch": {
+    "alt": "Połowa przekroju: r = 6, tg α = 4/3",
+    "panels": [
+     {
+      "type": "trojkat",
+      "r": 6,
+      "h": 8,
+      "labels": {
+       "r": "r = 6",
+       "alpha": "α",
+       "h": "h = ?",
+       "l": "l = ?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: przekrój osiowy i kąty w bryle. Dane i treść zmienione.",
+   "problem": "Kąt rozwarcia stożka ma miarę $60^\\circ$, a tworząca ma długość $14$. Oblicz promień podstawy stożka.",
+   "solution": [
+    {
+     "explain": "W trójkącie prostokątnym jest połowa kąta rozwarcia, $30^\\circ$, naprzeciw promienia.",
+     "work": "$\\sin30^\\circ=\\frac r{14}$"
+    },
+    {
+     "explain": "Liczymy.",
+     "work": "$r=14\\cdot\\frac12=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kąt leży naprzeciw promienia w połowie przekroju?",
+     "options": [
+      {
+       "text": "$60^\\circ$"
+      },
+      {
+       "text": "$30^\\circ$"
+      },
+      {
+       "text": "$90^\\circ$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Połowa kąta rozwarcia: $30^\\circ$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz promień.",
+     "answer": 7.0,
+     "explain": "$r=14\\sin30^\\circ=7$.",
+     "step": 1,
+     "prefix": "$r=$"
+    }
+   ],
+   "formulas": [
+    "rozwarcie"
+   ],
+   "sketch": {
+    "alt": "Przekrój osiowy: kąt rozwarcia 60°",
+    "panels": [
+     {
+      "type": "przekroj-stozka",
+      "r": 7,
+      "h": 12.12,
+      "labels": {
+       "beta": "60°",
+       "l": "l = 14",
+       "r": "2r"
+      },
+      "caption": "przekrój osiowy"
+     },
+     {
+      "type": "trojkat",
+      "r": 7,
+      "h": 12.12,
+      "labels": {
+       "beta": "30°",
+       "l": "14",
+       "r": "r = ?"
+      },
+      "caption": "połowa przekroju"
+     }
+    ],
+    "arrows": true
+   }
+  }
+ ],
+ "bankDraw": 5
+}

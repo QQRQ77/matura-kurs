@@ -87,7 +87,7 @@ export const sciezka: KrokSciezki[] = [
   { numer: 7, tytul: "Funkcja liniowa i kwadratowa", opis: "Współczynniki funkcji liniowej, wierzchołek paraboli, oś symetrii i postacie wzoru.", godziny: 10, etap: "B", punkty: 2, dzialy: ["funkcje"], lekcje: ["funkcje-liniowa"] },
   { numer: 8, tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B", punkty: 1, dzialy: ["ciagi"], lekcje: [] },
   { numer: 9, tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B", punkty: 3, dzialy: ["trygonometria", "planimetria"], lekcje: [] },
-  { numer: 10, tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B", punkty: 2, dzialy: ["stereometria"], lekcje: ["stereometria-bryly-obrotowe"] },
+  { numer: 10, tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B", punkty: 2, dzialy: ["stereometria"], lekcje: ["matura-bryly-obrotowe"] },
   { numer: 11, tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C", punkty: 1.5, dzialy: ["optymalizacja", "wyrazenia-algebraiczne"], lekcje: [] },
   { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
 ];
