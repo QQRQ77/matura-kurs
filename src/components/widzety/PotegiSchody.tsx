@@ -75,7 +75,7 @@ export default function PotegiSchody() {
             {p.id === "-2" && n > 0 && (n % 2 === 0 ? " Parzysta liczba minusów daje wynik dodatni." : " Nieparzysta liczba minusów daje wynik ujemny.")}
           </p>
         </div>
-        <ol className="rounded-lg bg-white p-3 text-sm shadow-sm" aria-label="Schody potęg">
+        <ol className="rounded-lg bg-white p-3 text-sm shadow-sm" style={{ listStyle: "none", paddingLeft: "0.75rem" }} aria-label="Schody potęg">
           {schody.map((k, i) => (
             <li key={k}>
               <button type="button" onClick={() => setN(k)}

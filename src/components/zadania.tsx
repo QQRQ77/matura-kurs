@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Prowadzone, { type EtapWidok } from "./Prowadzone";
+import Prowadzone, { liczba, type EtapWidok } from "./Prowadzone";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 
 const LITERY = ["A", "B", "C", "D"] as const;
@@ -101,8 +101,8 @@ export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; od
   const [wpis, setWpis] = useState("");
   const [wynik, setWynik] = useState<boolean | null>(null);
   const sprawdz = () => {
-    const x = Number(wpis.replace(",", ".").replace(/\s/g, ""));
-    setWynik(wpis.trim() !== "" && Number.isFinite(x) && Math.abs(x - props.odpowiedz) < 1e-6);
+    const x = liczba(wpis);
+    setWynik(x !== null && Math.abs(x - props.odpowiedz) < 1e-6);
   };
   return (
     <Ramka meta={props} tresc={props.tresc}>

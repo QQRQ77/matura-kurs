@@ -17,8 +17,8 @@ export type EtapWidok = {
 type Stan = { proby: number; wynik: "dobrze" | "pokazane" | null; wybrana?: number };
 
 /** Odczytuje liczbę wpisaną przez ucznia: przecinek lub kropka, także ułamek a/b. */
-function liczba(tekst: string): number | null {
-  const t = tekst.replace(/\s/g, "").replace(",", ".");
+export function liczba(tekst: string): number | null {
+  const t = tekst.replace(/\s/g, "").replace(/,/g, ".").replace(/\u2212/g, "-");
   if (t === "") return null;
   const u = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   const x = u ? Number(u[1]) / Number(u[2]) : Number(t);
