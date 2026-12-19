@@ -36,11 +36,16 @@ export type PytanieQuizu = {
  * Wiersz panelu „czynniki”: kolorowe kafelki czynników (licznik i opcjonalnie mianownik ułamka) albo sam tekst.
  * Przykład: { label: "2³ · 2²", factors: ["2","2","2","2","2"], result: "= 2⁵" }.
  */
+/** Przedział na rysunku osi: a/b = końce (null lub brak = nieskończoność), ca/cb = czy koniec należy (kropka pełna). */
+export type PrzedzialSzkic = { a?: number | null; b?: number | null; ca?: boolean; cb?: boolean };
+/** Pasek panelu „przedzialy”: jedna oś z zaznaczonymi przedziałami (np. A, B, A ∩ B). */
+export type PasekPrzedzialow = { label?: string; color?: "h" | "r" | "l" | "kat" | "wynik"; parts: PrzedzialSzkic[] };
+
 export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string[]; result?: string; text?: string };
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -53,6 +58,9 @@ export type Panel = {
   min?: number;
   max?: number;
   points?: { x: number; label: string }[];
+  /** Panel „przedzialy”: osie jedna pod drugą (każda z przedziałami) i podpisane wartości na osi. */
+  bands?: PasekPrzedzialow[];
+  ticks?: (number | { x: number; label: string })[];
 };
 
 /** Rysunek pomocniczy do przykładu lub zadania (przycisk „Pokaż rysunek”). */
@@ -86,6 +94,8 @@ type ZadanieWspolne = {
 export type ZadanieZamkniete = ZadanieWspolne & {
   type: "closed";
   options: { A: string; B: string; C: string; D: string };
+  /** Odpowiedzi w postaci rysunków (np. „Na którym rysunku zaznaczono…”); tekst z options pokazuje się pod rysunkiem. */
+  optionSketches?: Partial<Record<"A" | "B" | "C" | "D", Szkic>>;
   answer: "A" | "B" | "C" | "D" | string;
   explanation: string;
 };
