@@ -53,9 +53,9 @@ export default async function SprawdzianPage(props: PageProps<"/moduly/[modul]/s
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Sprawdzian modułu</p>
       <h1 className="text-3xl font-bold">Sprawdź się: {modul.tytul.toLowerCase()}</h1>
       <p className="mb-6 mt-2 text-slate-600">
-        Własne zadania wzorowane na typach zadań z arkuszy maturalnych, rozwiązywane krok po kroku. Każde losowanie daje inny zestaw.
+        Własne zadania wzorowane na typach zadań z arkuszy maturalnych, rozwiązywane krok po kroku. Wybierz, ile zadań chcesz rozwiązać; każde losowanie daje inny zestaw.
       </p>
-      <Sprawdzian zadania={zadania} ile={ile} zrodla="arkuszy maturalnych 2003–2026 i informatorów CKE" />
+      <Sprawdzian zadania={zadania} ile={ile} wybor zrodla="arkuszy maturalnych 2003–2026 i informatorów CKE" />
     </div>
   );
 }
