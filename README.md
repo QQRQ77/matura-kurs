@@ -24,3 +24,21 @@ Strona będzie pod adresem http://localhost:3000.
 
 W `src/lib/kurs.ts` dopisz obiekt do tablicy `lekcje` wybranego modułu. Lekcja składa się z bloków:
 `naglowek`, `tekst`, `wzor`, `przyklad` i `zadanie` (ABCD). Wzory w tekście zapisuj jako `$a^2 + b^2$`.
+
+## Konta uczniów (Supabase)
+
+Rejestracja, logowanie, wylogowanie i reset hasła działają przez [Supabase Auth](https://supabase.com/docs/guides/auth).
+Bez zmiennych środowiskowych strona działa jak dawniej, tylko bez przycisku „Zaloguj się”.
+
+1. Załóż projekt na supabase.com (region np. Frankfurt).
+2. Skopiuj `.env.example` do `.env.local` i wpisz adres projektu i klucz publiczny (Project Settings → API).
+   Te same dwie zmienne dodaj w Vercel → Settings → Environment Variables i zrób redeploy.
+3. Supabase → Authentication → URL Configuration: Site URL `https://matura-kurs.vercel.app`,
+   Redirect URLs: `https://matura-kurs.vercel.app/**` i `http://localhost:3000/**`.
+4. Supabase → SQL Editor: uruchom `supabase/migrations/0001_profile.sql` (tabela `profile` z imieniem ucznia).
+5. (Zalecane) Authentication → Emails: w szablonach „Confirm signup” i „Reset password” podmień link na
+   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email` (reset: `type=recovery`),
+   wtedy link z maila działa też otwarty na innym urządzeniu niż to, na którym założono konto.
+
+Kod: `src/lib/supabase/` (klienci i odświeżanie sesji), `src/proxy.ts`, `src/app/auth/` (akcje i potwierdzanie linku),
+strony `/logowanie`, `/rejestracja`, `/haslo`, `/haslo/nowe`, `/konto`.

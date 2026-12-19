@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { MenuKonta } from "@/components/konto/MenuKonta";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -13,17 +15,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pl" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <header className="border-b border-slate-200 bg-white">
-          <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
+          <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
             <Link href="/" className="text-lg font-bold text-indigo-700">
               Matura z matmy
             </Link>
-            <span className="flex gap-5">
+            <span className="flex items-center gap-3 whitespace-nowrap text-sm sm:gap-5 sm:text-base">
               <Link href="/matura" className="font-medium hover:text-indigo-700">
                 Ścieżka maturalna
               </Link>
               <Link href="/moduly" className="font-medium hover:text-indigo-700">
                 Cały materiał
               </Link>
+              <Suspense>
+                <MenuKonta />
+              </Suspense>
             </span>
           </nav>
         </header>
