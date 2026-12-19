@@ -4,7 +4,10 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Matura z matematyki 2027 – poziom podstawowy",
+  title: {
+    default: "Matematyka na maturze - szybki kurs",
+    template: "Matematyka na maturze - szybki kurs | %s",
+  },
   description: "Interaktywny kurs przygotowujący do matury podstawowej z matematyki.",
 };
 
