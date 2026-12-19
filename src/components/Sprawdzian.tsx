@@ -24,16 +24,37 @@ function losuj(n: number, k: number) {
 }
 
 /** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje kroki rozwiązane samodzielnie. */
-export default function Sprawdzian({ zadania, ile, zrodla }: { zadania: ZadanieBazy[]; ile: number; zrodla: string }) {
+/** Możliwe liczby zadań w zestawie (gdy `wybor`), przycięte do wielkości bazy; ostatnia opcja to cała baza. */
+function opcjeLiczby(n: number, ile: number) {
+  const opcje = new Set([...[5, 10, 15, 20, 30].filter((k) => k < n), Math.min(ile, n), n]);
+  return [...opcje].sort((a, b) => a - b);
+}
+
+/** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje kroki rozwiązane samodzielnie.
+ *  `wybor` – uczeń sam wybiera, ile zadań wylosować (domyślnie `ile`). */
+export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = false }: { zadania: ZadanieBazy[]; ile: number; zrodla: string; wybor?: boolean }) {
+  const [ile, setIle] = useState(Math.min(domyslnie, zadania.length));
   const [zestaw, setZestaw] = useState<number[] | null>(null);
   const [runda, setRunda] = useState(0);
   const [wyniki, setWyniki] = useState<Record<string, number>>({});
 
-  const nowy = () => {
-    setZestaw(losuj(zadania.length, Math.min(ile, zadania.length)));
+  const nowy = (k = ile) => {
+    setZestaw(losuj(zadania.length, Math.min(k, zadania.length)));
     setWyniki({});
     setRunda((r) => r + 1);
   };
+
+  const wybierz = wybor && (
+    <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Liczba zadań w zestawie">
+      <span className="text-sm font-semibold text-slate-700">Liczba zadań:</span>
+      {opcjeLiczby(zadania.length, domyslnie).map((k) => (
+        <button key={k} type="button" aria-pressed={k === ile} onClick={() => setIle(k)}
+          className={`rounded-lg border-2 px-3 py-1 text-sm font-semibold ${k === ile ? "border-indigo-700 bg-indigo-700 text-white" : "border-indigo-200 bg-white text-indigo-800 hover:border-indigo-400"}`}>
+          {k === zadania.length ? `wszystkie (${k})` : k}
+        </button>
+      ))}
+    </div>
+  );
 
   if (!zestaw)
     return (
@@ -43,7 +64,8 @@ export default function Sprawdzian({ zadania, ile, zrodla }: { zadania: ZadanieB
           Wylosujemy {ile} z nich. Rozwiąż każde na kartce, a potem wpisuj wyniki kolejnych kroków. Na końcu zobaczysz,
           ile kroków udało Ci się zrobić samodzielnie.
         </p>
-        <button type="button" onClick={nowy} className="mt-4 rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
+        {wybierz}
+        <button type="button" onClick={() => nowy()} className="mt-4 rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
           🎲 Losuj zestaw {ile} zadań
         </button>
       </div>
@@ -61,9 +83,10 @@ export default function Sprawdzian({ zadania, ile, zrodla }: { zadania: ZadanieB
         <p className="font-semibold text-indigo-900">
           Zestaw {runda}: ukończone zadania {gotowe} z {wybrane.length}
         </p>
-        <button type="button" onClick={nowy} className="ml-auto rounded-lg border-2 border-indigo-700 px-3 py-1.5 text-sm font-semibold text-indigo-800">
-          🎲 Losuj nowy zestaw
+        <button type="button" onClick={() => nowy()} className="ml-auto rounded-lg border-2 border-indigo-700 px-3 py-1.5 text-sm font-semibold text-indigo-800">
+          🎲 Losuj nowy zestaw ({ile})
         </button>
+        {wybierz && <div className="w-full [&>div]:mt-0">{wybierz}</div>}
       </div>
 
       {wybrane.map((z, i) => (
@@ -83,7 +106,7 @@ export default function Sprawdzian({ zadania, ile, zrodla }: { zadania: ZadanieB
                 ? "Jest dobrze, ale wróć do kroków, w których się pomyliłeś, i wylosuj nowy zestaw."
                 : "Wróć do lekcji, przejrzyj przykłady krok po kroku i spróbuj ponownie."}
           </p>
-          <button type="button" onClick={nowy} className="mt-4 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">
+          <button type="button" onClick={() => nowy()} className="mt-4 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">
             🎲 Losuj nowy zestaw
           </button>
         </div>
