@@ -3,7 +3,7 @@
  * Każdy rysunek to jeden lub kilka paneli obok siebie; proporcje brył wynikają z liczb r i h,
  * a podpisy (np. „r = 3”, „h = ?”) są dowolnym tekstem.
  */
-import type { Panel, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
+import type { Panel, PasekPrzedzialow, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
 
 const W = 240; // szerokość panelu
 const H = 230; // wysokość panelu
@@ -257,6 +257,73 @@ function PanelSvg({ p }: { p: Panel }) {
   }
 }
 
+/* ---------- Panel „przedzialy”: przedziały na osi liczbowej (kilka osi jedna pod drugą) ---------- */
+
+const PW = 330; // szerokość panelu przedziałów
+const PAS = 46; // wysokość jednego paska (osi)
+const kolorPaska: Record<string, string> = { h: "#2563eb", r: "#dc2626", l: "#16a34a", kat: "#7c3aed", wynik: "#ea580c" };
+const liczbaTekst = (v: number) => String(Math.round(v * 1000) / 1000).replace("-", "−").replace(".", ",");
+
+function wysPrzedzialow(p: Panel) {
+  return 30 + (p.bands?.length ?? 1) * PAS + 14 + (p.caption ? 26 : 4);
+}
+
+function PanelPrzedzialy({ p }: { p: Panel }) {
+  const bands: PasekPrzedzialow[] = p.bands ?? [];
+  const koncy = bands.flatMap((b) => b.parts.flatMap((q) => [q.a, q.b])).filter((v): v is number => typeof v === "number");
+  const ticks = (p.ticks ?? [...new Set(koncy)]).map((t) => (typeof t === "number" ? { x: t, label: liczbaTekst(t) } : t));
+  const wart = [...koncy, ...ticks.map((t) => t.x)];
+  const lo = p.min ?? (wart.length ? Math.min(...wart) : -5);
+  const hi = p.max ?? (wart.length ? Math.max(...wart) : 5);
+  const zapas = Math.max(1, (hi - lo) * 0.25);
+  const [vmin, vmax] = p.min !== undefined && p.max !== undefined ? [lo, hi] : [lo - zapas, hi + zapas];
+  const lm = bands.some((b) => b.label) ? 62 : 14;
+  const x0 = lm, x1 = PW - 22;
+  const X = (v: number) => x0 + 8 + ((v - vmin) / (vmax - vmin || 1)) * (x1 - x0 - 16);
+  const yPasa = (i: number) => 34 + i * PAS;
+  const yOst = yPasa(bands.length - 1);
+  return (
+    <g fontFamily="system-ui, sans-serif">
+      {ticks.map((t, i) => (
+        <line key={`g${i}`} x1={X(t.x)} x2={X(t.x)} y1={yPasa(0) - 16} y2={yOst + 6} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />
+      ))}
+      {bands.map((b, i) => {
+        const y = yPasa(i);
+        const k = kolorPaska[b.color ?? "h"];
+        return (
+          <g key={i}>
+            {b.label && <text x={6} y={y + 5} fontSize={14} fontWeight={700} fill={k}>{b.label}</text>}
+            <line x1={x0} y1={y} x2={x1 + 8} y2={y} stroke={kolor.kontur} strokeWidth={1.5} />
+            <path d={`M${x1 + 8},${y - 4} L${x1 + 16},${y} L${x1 + 8},${y + 4} Z`} fill={kolor.kontur} />
+            {b.parts.map((q, j) => {
+              const xa = q.a == null ? x0 : X(q.a);
+              const xb = q.b == null ? x1 + 4 : X(q.b);
+              const punkt = q.a != null && q.a === q.b;
+              return (
+                <g key={j}>
+                  {!punkt && <line x1={xa} x2={xb} y1={y - 7} y2={y - 7} stroke={k} strokeWidth={6} strokeLinecap="butt" opacity={0.85} />}
+                  {!punkt && <rect x={Math.min(xa, xb)} y={y - 7} width={Math.abs(xb - xa)} height={7} fill={k} opacity={0.12} />}
+                  {q.a == null && <path d={`M${x0 - 2},${y - 7} l8,-5 v10 Z`} fill={k} />}
+                  {q.b == null && <path d={`M${x1 + 6},${y - 7} l-8,-5 v10 Z`} fill={k} />}
+                  {q.a != null && <circle cx={xa} cy={y - 7} r={5.5} fill={q.ca || punkt ? k : "#fff"} stroke={k} strokeWidth={2.5} />}
+                  {q.b != null && !punkt && <circle cx={xb} cy={y - 7} r={5.5} fill={q.cb ? k : "#fff"} stroke={k} strokeWidth={2.5} />}
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      {ticks.map((t, i) => (
+        <g key={`t${i}`}>
+          <line x1={X(t.x)} x2={X(t.x)} y1={yOst - 4} y2={yOst + 4} stroke={kolor.kontur} strokeWidth={1.5} />
+          <text x={X(t.x)} y={yOst + 22} textAnchor="middle" fontSize={14} fill={kolor.kontur}>{t.label}</text>
+        </g>
+      ))}
+      <text x={x1 + 12} y={yOst + 22} textAnchor="middle" fontSize={14} fontStyle="italic" fill={kolor.kontur}>x</text>
+    </g>
+  );
+}
+
 /* ---------- Panel „czynniki”: potęga rozpisana na kafelki czynników ---------- */
 
 const KAFEL = 26; // bok kafelka
@@ -280,6 +347,7 @@ function szerWiersza(w: WierszCzynnikow) {
 }
 
 function wymiary(p: Panel) {
+  if (p.type === "przedzialy") return { w: PW, h: wysPrzedzialow(p) };
   if (p.type !== "czynniki") return { w: W, h: H };
   const rows = p.rows ?? [];
   const h = 14 + rows.reduce((s, w) => s + wysWiersza(w), 0) + (p.caption ? 24 : 4);
@@ -349,7 +417,7 @@ export default function Szkic({ szkic }: { szkic: SzkicDane }) {
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
         <g key={i} transform={`translate(${x[i]},0)`}>
-          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : <PanelSvg p={p} />}
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : <PanelSvg p={p} />}
           {p.caption && (
             <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}

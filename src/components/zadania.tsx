@@ -81,7 +81,7 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
             <button key={l} type="button" disabled={sprawdzone} onClick={() => setWybrana(l)}
               className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{l}</span>
-              <span>{props.opcje[l]}</span>
+              <span className="min-w-0 flex-1">{props.opcje[l]}</span>
             </button>
           );
         })}

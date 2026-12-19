@@ -94,7 +94,10 @@ function ZadanieWidok({ z, numer, katalog }: { z: Zadanie; numer: number; katalo
     case "closed":
       return (
         <Zamkniete {...meta} tresc={tresc} poprawna={z.answer} wyjasnienie={<Md>{z.explanation}</Md>}
-          opcje={Object.fromEntries(Object.entries(z.options).map(([k, v]) => [k, <Md inline key={k}>{v}</Md>]))} />
+          opcje={Object.fromEntries(Object.entries(z.options).map(([k, v]) => {
+            const rys = z.optionSketches?.[k as "A" | "B" | "C" | "D"];
+            return [k, rys ? <span key={k} className="block w-full"><Szkic szkic={rys} />{v && <Md inline>{v}</Md>}</span> : <Md inline key={k}>{v}</Md>];
+          }))} />
       );
     case "numeric":
       return (
