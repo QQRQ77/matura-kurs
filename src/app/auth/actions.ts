@@ -10,7 +10,9 @@ export type StanFormularza = { blad?: string; info?: string; email?: string; imi
 const NIE_SKONFIGUROWANE = "Konta nie są jeszcze włączone na tej stronie. Spróbuj później.";
 
 /** Komunikaty Supabase po polsku. */
-function poPolsku(blad: { code?: string; message: string }): string {
+function poPolsku(blad: { code?: string; message: string; status?: number }): string {
+  // Pełny błąd trafia do logów Vercel (Logs → Functions).
+  console.error("[supabase auth]", blad.code ?? "-", blad.status ?? "-", blad.message);
   switch (blad.code) {
     case "invalid_credentials":
       return "Nieprawidłowy e-mail lub hasło.";
@@ -30,8 +32,14 @@ function poPolsku(blad: { code?: string; message: string }): string {
       return "Nowe hasło musi się różnić od poprzedniego.";
     case "signup_disabled":
       return "Rejestracja jest chwilowo wyłączona.";
+    case "email_address_not_authorized":
+      return "Na razie nie możemy wysłać maila na ten adres. Spróbuj z innym adresem albo napisz do autora kursu.";
+    case "email_provider_disabled":
+      return "Logowanie przez e-mail jest wyłączone w ustawieniach Supabase.";
+    case "unexpected_failure":
+      return "Błąd bazy danych przy zakładaniu konta. Spróbuj ponownie za chwilę. (kod: unexpected_failure)";
     default:
-      return "Coś poszło nie tak. Spróbuj ponownie za chwilę.";
+      return `Coś poszło nie tak. Spróbuj ponownie za chwilę. (kod: ${blad.code ?? blad.status ?? "brak"})`;
   }
 }
 
