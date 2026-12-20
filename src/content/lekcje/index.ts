@@ -19,6 +19,17 @@ import procentSkladany from "./procent-skladany.json";
 import dowodyPodzielnosci from "./dowody-podzielnosci.json";
 import maturaProcenty from "./matura-procenty.json";
 import maturaDowodPodzielnosci from "./matura-dowod-podzielnosci.json";
+import wartoscWzory from "./wartosc-wzory.json";
+import wielomianyDzialania from "./wielomiany-dzialania.json";
+import wzorySkroconegoMnozenia from "./wzory-skroconego-mnozenia.json";
+import rozkladNaCzynniki from "./rozklad-na-czynniki.json";
+import wymierneDziedzina from "./wymierne-dziedzina.json";
+import wymierneDzialania from "./wymierne-dzialania.json";
+import dowodyAlgebraiczne from "./dowody-algebraiczne.json";
+import szescianyDzielenie from "./szesciany-dzielenie.json";
+import maturaWzorySkroconegoMnozenia from "./matura-wzory-skroconego-mnozenia.json";
+import maturaWyrazeniaWymierne from "./matura-wyrazenia-wymierne.json";
+import maturaRozkladNaCzynniki from "./matura-rozklad-na-czynniki.json";
 import { funkcjaLiniowa } from "./przyklady";
 
-export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, procenty as Lekcja, procentSkladany as Lekcja, dowodyPodzielnosci as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaProcenty as Lekcja, maturaDowodPodzielnosci as Lekcja, maturaDiagnoza as Lekcja];
+export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, procenty as Lekcja, procentSkladany as Lekcja, dowodyPodzielnosci as Lekcja, wartoscWzory as Lekcja, wielomianyDzialania as Lekcja, wzorySkroconegoMnozenia as Lekcja, rozkladNaCzynniki as Lekcja, wymierneDziedzina as Lekcja, wymierneDzialania as Lekcja, dowodyAlgebraiczne as Lekcja, szescianyDzielenie as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaProcenty as Lekcja, maturaDowodPodzielnosci as Lekcja, maturaWzorySkroconegoMnozenia as Lekcja, maturaWyrazeniaWymierne as Lekcja, maturaRozkladNaCzynniki as Lekcja, maturaDiagnoza as Lekcja];

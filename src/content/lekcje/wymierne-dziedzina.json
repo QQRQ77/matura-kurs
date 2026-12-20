@@ -1,0 +1,4524 @@
+{
+ "schemaVersion": 1,
+ "id": "wyrazenia-wymierne-dziedzina",
+ "module": {
+  "number": 2,
+  "title": "Wyrażenia algebraiczne"
+ },
+ "title": "Wyrażenia wymierne: dziedzina i skracanie",
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "Wyrażenia algebraiczne: wyznacza dziedzinę prostego wyrażenia wymiernego",
+  "Wyrażenia algebraiczne: oblicza wartość wyrażenia wymiernego dla danej wartości zmiennej i skraca wyrażenia wymierne"
+ ],
+ "examContext": "Na maturze podstawowej wyrażenia wymierne pojawiają się zwykle w zadaniu zamkniętym za 1 punkt: „dla każdej liczby $x$ różnej od … wyrażenie $\\frac{x^2-4}{x^2+2x}$ jest równe” albo „wyrażenie jest równe zero dla”. Dziedzinę trzeba też wyznaczyć w równaniu wymiernym (zadanie otwarte). Do skracania potrzebny jest rozkład na czynniki z poprzedniej lekcji.",
+ "goals": [
+  "Liczyć wartość wyrażenia wymiernego.",
+  "Wyznaczać dziedzinę wyrażenia wymiernego.",
+  "Ustalać, kiedy wyrażenie wymierne jest równe zero.",
+  "Skracać wyrażenia wymierne przez rozkład na czynniki."
+ ],
+ "formulas": {
+  "wymierne": {
+   "name": "Wyrażenie wymierne i dziedzina",
+   "tex": "\\frac{W(x)}{V(x)},\\qquad D:\\ V(x)\\neq0",
+   "note": "do dziedziny nie należą liczby, dla których mianownik jest zerem"
+  },
+  "skracanie": {
+   "name": "Skracanie",
+   "tex": "\\frac{A\\cdot C}{B\\cdot C}=\\frac{A}{B},\\quad C\\neq0",
+   "note": "skracasz tylko wspólny czynnik licznika i mianownika, nigdy składnik sumy"
+  },
+  "iloczyn-zero": {
+   "name": "Iloczyn równy zero",
+   "tex": "A\\cdot B=0\\iff A=0\\ \\text{lub}\\ B=0",
+   "note": "iloczyn jest zerem tylko wtedy, gdy któryś czynnik jest zerem"
+  },
+  "wspolny-czynnik": {
+   "name": "Wyłączanie wspólnego czynnika",
+   "tex": "ab+ac=a(b+c)",
+   "note": "czynnik obecny w każdym wyrazie wychodzi przed nawias; w nawiasie zostaje to, co po podzieleniu"
+  },
+  "roznica-kwadratow": {
+   "name": "Różnica kwadratów (karta CKE)",
+   "tex": "a^2-b^2=(a-b)(a+b)",
+   "note": "iloczyn różnicy i sumy tych samych liczb daje różnicę ich kwadratów"
+  },
+  "kwadrat-roznicy": {
+   "name": "Kwadrat różnicy (karta CKE)",
+   "tex": "(a-b)^2=a^2-2ab+b^2",
+   "note": "jak kwadrat sumy, tylko podwojony iloczyn z minusem; ostatni wyraz zawsze z plusem"
+  },
+  "kwadrat-sumy": {
+   "name": "Kwadrat sumy (karta CKE)",
+   "tex": "(a+b)^2=a^2+2ab+b^2",
+   "note": "kwadrat pierwszego, plus podwojony iloczyn, plus kwadrat drugiego"
+  },
+  "podstawianie": {
+   "name": "Podstawianie liczby ujemnej",
+   "tex": "x=-3:\\quad x^2=(-3)^2=9,\\qquad -x^2=-(-3)^2=-9",
+   "note": "liczbę wstawiasz zawsze w nawiasie; potęga działa na cały nawias"
+  }
+ },
+ "sections": [
+  {
+   "id": "wyrazenie-wymierne",
+   "title": "Co to jest wyrażenie wymierne?",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ulamek.svg",
+     "alt": "Ułamek (x² − 4)/(x² + 3x): licznik na górze, mianownik na dole (różny od zera). Dla x = 1 wartość −3/4, dla x = 2 wartość 0, dla x = 0 wyrażenie nie istnieje, bo mianownik jest zerem.",
+     "caption": "Wyrażenie wymierne to ułamek, w którym licznik i mianownik są wielomianami."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Wyrażenie wymierne** to ułamek, w którym licznik i mianownik są wielomianami, np.\n\n\n$$\n\\frac{x^2-4}{x^2+3x},\\qquad \\frac{3}{x-1},\\qquad \\frac{2x+1}{x^2+4}.\n$$\n\n\nDziała jak zwykły ułamek, tylko w miejscu liczb stoją wyrażenia z $x$. Jego **wartość** liczymy, podstawiając liczbę za $x$:\n\n\n$$\n\\text{dla }x=1:\\quad \\frac{1^2-4}{1^2+3\\cdot1}=\\frac{-3}{4}=-\\frac34.\n$$\n\n\nNajważniejsza zasada: **przez zero nie dzielimy**. Dla $x=0$ mianownik $0^2+3\\cdot0=0$, więc wyrażenie **nie ma wartości** (nie istnieje). Zanim zrobisz cokolwiek z wyrażeniem wymiernym, zastanów się, dla jakich $x$ mianownik jest zerem.\n\nWartość $0$ to coś innego niż brak wartości. Dla $x=2$ licznik $2^2-4=0$, więc $\\frac{0}{10}=0$ – wyrażenie istnieje i jest równe zero.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wyrażenie wymierne",
+      "$\\frac{W(x)}{V(x)}$",
+      "wielomian podzielony przez wielomian"
+     ],
+     [
+      "wartość dla liczby",
+      "$\\frac{W(a)}{V(a)}$",
+      "podstaw liczbę za $x$ w liczniku i w mianowniku"
+     ],
+     [
+      "brak wartości",
+      "$V(a)=0$",
+      "przez zero nie dzielimy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Liczenie wartości",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wyrażeniu wymiernym i liczbie, np. (x + 3)/(x − 1) dla x = 3, (x² − 1)/(2x) dla x = −1. Czasem wybierz liczbę, dla której mianownik jest zerem, żebym to zauważył."
+    },
+    {
+     "label": "Zero a brak wartości",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi różnicę między 0/5 i 5/0 na prostych przykładach z życia (np. dzielenie cukierków). Potem zadaj 4 pytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Wartość wyrażenia $\\frac{x+5}{x-1}$ dla $x=3$ to",
+     "options": [
+      "$4$",
+      "$\\frac{8}{3}$",
+      "$2$",
+      "$\\frac{8}{2}$, czyli nie istnieje"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{3+5}{3-1}=\\frac82=4$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Dla jakiego $x$ wyrażenie $\\frac{2x}{x+4}$ nie ma wartości?",
+     "options": [
+      "$x=0$",
+      "$x=4$",
+      "$x=-4$",
+      "$x=2$"
+     ],
+     "answer": 2,
+     "explanation": "Mianownik $x+4=0$ dla $x=-4$. Dla $x=0$ wyrażenie istnieje i wynosi $0$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Które wyrażenie **nie** jest wyrażeniem wymiernym?",
+     "options": [
+      "$\\frac{x}{x+1}$",
+      "$\\frac{3}{x^2}$",
+      "$\\frac{\\sqrt{x}}{2}$",
+      "$x^2-1$"
+     ],
+     "answer": 2,
+     "explanation": "$\\sqrt x$ nie jest wielomianem. Wielomian $x^2-1$ to też wyrażenie wymierne (z mianownikiem $1$)."
+    }
+   ]
+  },
+  {
+   "id": "dziedzina",
+   "title": "Dziedzina wyrażenia wymiernego",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/dziedzina.svg",
+     "alt": "Wyrażenie (x + 1)/(x² − 9). Mianownik jest zerem dla x = 3 i x = −3. Na osi liczbowej puste kropki w −3 i 3. Dziedzina: ℝ \\ {−3, 3}.",
+     "caption": "Dziedzina to wszystkie liczby, dla których wyrażenie ma sens."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Dziedzina** wyrażenia wymiernego to zbiór wszystkich liczb, które wolno podstawić za $x$. Wyrzucamy tylko te, dla których **mianownik jest zerem**.\n\n**Przepis:**\n\n1. Zapisz warunek: mianownik $\\neq0$.\n2. Rozwiąż równanie mianownik $=0$ (często trzeba rozłożyć na czynniki).\n3. Dziedzina to $\\mathbb{R}$ bez znalezionych liczb.\n\nPrzykład: $\\frac{x+1}{x^2-9}$. Mianownik $x^2-9=(x-3)(x+3)=0$ dla $x=3$ lub $x=-3$. Zatem\n\n\n$$\nD=\\mathbb{R}\\setminus\\{-3,\\ 3\\}.\n$$\n\n\n**Licznik nie ma wpływu na dziedzinę!** W $\\frac{x-5}{x+2}$ wyrzucamy $-2$, a nie $5$.\n\nGdy mianownik nigdy nie jest zerem, np. $x^2+4$ (kwadrat plus liczba dodatnia), dziedziną są **wszystkie** liczby: $D=\\mathbb{R}$.\n\nGdy w mianowniku jest iloczyn, np. $x(x-1)$, każdy czynnik daje jedną liczbę do wyrzucenia: $D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "dziedzina (warunek)",
+      "$\\frac{W(x)}{V(x)}:\\ V(x)\\neq0$",
+      "wyrzucamy liczby zerujące mianownik"
+     ],
+     [
+      "przykład",
+      "$\\frac{3}{x-4}:\\ D=\\mathbb{R}\\setminus\\{4\\}$",
+      "$x-4=0$ dla $x=4$"
+     ],
+     [
+      "mianownik iloczynem",
+      "$x(x+2)\\neq0\\iff x\\neq0\\ \\text{i}\\ x\\neq-2$",
+      "każdy czynnik osobno"
+     ],
+     [
+      "mianownik zawsze dodatni",
+      "$x^2+1>0\\Rightarrow D=\\mathbb{R}$",
+      "nic nie wyrzucamy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening dziedziny",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wyrażeniu wymiernym (mianowniki: x − 7, 2x + 6, x² − 16, x² + 5x, x² + 9, x² − 6x + 9). Mam podać dziedzinę. Sprawdzaj i tłumacz błędy."
+    },
+    {
+     "label": "Dlaczego licznik nie przeszkadza?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego licznik nie wpływa na dziedzinę wyrażenia wymiernego, na przykładzie (x − 3)/(x + 1). Zadaj mi potem 3 pytania kontrolne."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Dziedziną wyrażenia $\\frac{x-5}{x+2}$ jest",
+     "options": [
+      "$\\mathbb{R}\\setminus\\{5\\}$",
+      "$\\mathbb{R}\\setminus\\{-2\\}$",
+      "$\\mathbb{R}\\setminus\\{-2,\\ 5\\}$",
+      "$\\mathbb{R}\\setminus\\{2\\}$"
+     ],
+     "answer": 1,
+     "explanation": "Tylko mianownik: $x+2\\neq0$, czyli $x\\neq-2$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Dziedziną wyrażenia $\\frac{1}{x^2-25}$ jest",
+     "options": [
+      "$\\mathbb{R}\\setminus\\{25\\}$",
+      "$\\mathbb{R}\\setminus\\{5\\}$",
+      "$\\mathbb{R}\\setminus\\{-5,\\ 5\\}$",
+      "$\\mathbb{R}$"
+     ],
+     "answer": 2,
+     "explanation": "$x^2-25=(x-5)(x+5)=0$ dla $x=\\pm5$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Dziedziną wyrażenia $\\frac{x}{x^2+1}$ jest",
+     "options": [
+      "$\\mathbb{R}\\setminus\\{-1,\\ 1\\}$",
+      "$\\mathbb{R}\\setminus\\{0\\}$",
+      "$\\mathbb{R}\\setminus\\{-1\\}$",
+      "$\\mathbb{R}$"
+     ],
+     "answer": 3,
+     "explanation": "$x^2+1\\geq1>0$, mianownik nigdy nie jest zerem."
+    },
+    {
+     "id": "q2-4",
+     "question": "Dziedziną wyrażenia $\\frac{4}{x^2-3x}$ jest",
+     "options": [
+      "$\\mathbb{R}\\setminus\\{3\\}$",
+      "$\\mathbb{R}\\setminus\\{0,\\ 3\\}$",
+      "$\\mathbb{R}\\setminus\\{-3,\\ 0\\}$",
+      "$\\mathbb{R}\\setminus\\{0\\}$"
+     ],
+     "answer": 1,
+     "explanation": "$x(x-3)=0$ dla $x=0$ lub $x=3$."
+    }
+   ]
+  },
+  {
+   "id": "wartosc-zero",
+   "title": "Kiedy wyrażenie wymierne jest równe zero?",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/zero-ulamka.svg",
+     "alt": "Dwie ramki. Zielona: licznik = 0 i mianownik ≠ 0, np. (x − 2)/(x + 5) = 0 dla x = 2. Czerwona: mianownik = 0, np. dla x = −5 wyrażenie nie istnieje.",
+     "caption": "Zero w liczniku – wynik zero. Zero w mianowniku – wynik nie istnieje."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ułamek jest równy zero, gdy **licznik jest zerem**, a mianownik nie:\n\n\n$$\n\\frac{W(x)}{V(x)}=0\\iff W(x)=0\\ \\text{i}\\ V(x)\\neq0.\n$$\n\n\n**Przepis:** wyznacz dziedzinę, przyrównaj licznik do zera, odrzuć rozwiązania spoza dziedziny.\n\nPrzykład: kiedy $\\frac{x^2-4}{x+2}=0$?\n\n- Dziedzina: $x\\neq-2$.\n- Licznik: $x^2-4=(x-2)(x+2)=0$ dla $x=2$ lub $x=-2$.\n- Liczba $-2$ nie należy do dziedziny, więc ją odrzucamy. Zostaje $x=2$.\n\nTo jest pułapka w zadaniach zamkniętych: **odpowiedź „dwa rozwiązania” jest zła**, bo jedno z nich zeruje mianownik.\n\nNa maturze ten typ pojawia się jako równanie wymierne, np. $\\frac{x-3}{x+1}=0$ – pełniej omawiamy go w dziale o równaniach.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "ułamek równy zero",
+      "$\\frac{W}{V}=0\\iff W=0\\ \\text{i}\\ V\\neq0$",
+      "zero na górze, nie na dole"
+     ],
+     [
+      "przykład",
+      "$\\frac{x-7}{x+1}=0\\iff x=7$",
+      "$7$ nie zeruje mianownika"
+     ],
+     [
+      "odrzucanie",
+      "$\\frac{x^2-1}{x-1}=0\\iff x=-1$",
+      "$x=1$ zeruje mianownik"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kiedy zero?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi wyrażenia wymierne, a ja mam powiedzieć, dla jakich x są równe zero. Część niech ma pułapkę (rozwiązanie licznika zeruje mianownik)."
+    },
+    {
+     "label": "Zero czy nie istnieje?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi wyrażenie (x − 4)/(x² − 16) i zapytaj o wartości dla x = 4, x = −4, x = 0. Wytłumacz, dlaczego w x = 4 wyrażenie nie istnieje, choć licznik jest zerem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Wyrażenie $\\frac{x-6}{x+3}$ jest równe zero dla",
+     "options": [
+      "$x=6$",
+      "$x=-3$",
+      "$x=6$ lub $x=-3$",
+      "$x=-6$"
+     ],
+     "answer": 0,
+     "explanation": "Licznik $x-6=0$ dla $x=6$, a mianownik wtedy $9\\neq0$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Wyrażenie $\\frac{x^2-9}{x-3}$ jest równe zero dla",
+     "options": [
+      "$x=3$",
+      "$x=-3$",
+      "$x=3$ lub $x=-3$",
+      "żadnego $x$"
+     ],
+     "answer": 1,
+     "explanation": "Licznik: $x=\\pm3$, ale $x=3$ zeruje mianownik. Zostaje $x=-3$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Wyrażenie $\\frac{5}{x-2}$ jest równe zero dla",
+     "options": [
+      "$x=2$",
+      "$x=5$",
+      "$x=0$",
+      "żadnego $x$"
+     ],
+     "answer": 3,
+     "explanation": "Licznik $5$ nigdy nie jest zerem."
+    }
+   ]
+  },
+  {
+   "id": "skracanie",
+   "title": "Skracanie wyrażeń wymiernych",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/skracanie.svg",
+     "alt": "Lewa ramka (dobrze): (x − 3)(x + 3) przez 2(x − 3) – skreślamy czynnik (x − 3), zostaje (x + 3)/2 dla x ≠ 3. Prawa ramka (źle): (x + 6)/x ≠ 6, bo x jest składnikiem; dla x = 2 wychodzi 4, a nie 6.",
+     "caption": "Skracamy tylko to, co jest pomnożone przez resztę licznika i mianownika."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ułamki skracamy, dzieląc licznik i mianownik przez to samo: $\\frac{6}{8}=\\frac{2\\cdot3}{2\\cdot4}=\\frac34$. Z wyrażeniami wymiernymi jest tak samo:\n\n\n$$\n\\frac{A\\cdot C}{B\\cdot C}=\\frac{A}{B}\\quad (C\\neq0).\n$$\n\n\n**Przepis:**\n\n1. Wyznacz dziedzinę (z mianownika **przed** skróceniem).\n2. Rozłóż licznik i mianownik na czynniki.\n3. Skreśl czynniki, które są i na górze, i na dole.\n\n\n$$\n\\frac{x^2-9}{2x-6}=\\frac{(x-3)(x+3)}{2(x-3)}=\\frac{x+3}{2},\\qquad x\\neq3.\n$$\n\n\n**Skracamy tylko czynniki, nigdy składniki!** W $\\frac{x+6}{x}$ litera $x$ w liczniku jest składnikiem sumy, nie czynnikiem. Tego nie da się skrócić. Sprawdź na liczbie: dla $x=2$ jest $\\frac{8}{2}=4$, a nie $6$.\n\nPrzydatny trik: $\\frac{x-1}{1-x}=-1$, bo $1-x=-(x-1)$.\n\nDziedzina zostaje taka jak przed skróceniem: $\\frac{x+3}{2}$ nadal nie ma sensu dla $x=3$ w wyrażeniu wyjściowym.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "skracanie",
+      "$\\frac{A\\cdot C}{B\\cdot C}=\\frac{A}{B}$",
+      "wspólny czynnik licznika i mianownika znika"
+     ],
+     [
+      "przykład",
+      "$\\frac{3x+6}{x^2-4}=\\frac{3(x+2)}{(x-2)(x+2)}=\\frac{3}{x-2}$",
+      "rozkład, potem skrócenie $(x+2)$"
+     ],
+     [
+      "przeciwne nawiasy",
+      "$\\frac{x-a}{a-x}=-1$",
+      "$a-x=-(x-a)$"
+     ],
+     [
+      "czego nie skracamy",
+      "$\\frac{x+6}{x}\\neq6$",
+      "$x$ jest składnikiem sumy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening skracania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wyrażeniu do skrócenia: (x² − 16)/(x + 4), (2x² + 6x)/(4x), (x² − 2x + 1)/(x² − 1), (5 − x)/(x − 5) itd. Najpierw pytaj o dziedzinę, potem o rozkład."
+    },
+    {
+     "label": "Czynnik czy składnik?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi ułamki i pytaj, czy można w nich coś skrócić. Część niech wygląda kusząco, ale skracać nie wolno (np. (x + 2)/(x + 5), (x² + 1)/x)."
+    },
+    {
+     "label": "Zadanie maturalne",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie typu „wyrażenie (x² − 4)/(x² + 2x) dla x ∉ {−2, 0} jest równe…” z odpowiedziami ABCD i prowadź mnie przez rozwiązanie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Po skróceniu $\\frac{x^2-16}{x-4}$ (dla $x\\neq4$) otrzymujemy",
+     "options": [
+      "$x-4$",
+      "$x+4$",
+      "$x^2-4$",
+      "$x-16$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{(x-4)(x+4)}{x-4}=x+4$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Wyrażenie $\\frac{5x^2}{10x}$ (dla $x\\neq0$) jest równe",
+     "options": [
+      "$\\frac{x}{2}$",
+      "$2x$",
+      "$\\frac{1}{2x}$",
+      "$\\frac{x^2}{2}$"
+     ],
+     "answer": 0,
+     "explanation": "Skracamy $5x$: zostaje $\\frac{x}{2}$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Które skrócenie jest **poprawne**?",
+     "options": [
+      "$\\frac{x+3}{x}=3$",
+      "$\\frac{x+3}{3}=x$",
+      "$\\frac{3x}{x}=3$",
+      "$\\frac{x+3}{x+5}=\\frac35$"
+     ],
+     "answer": 2,
+     "explanation": "Tylko w $\\frac{3x}{x}$ litera $x$ jest czynnikiem."
+    },
+    {
+     "id": "q4-4",
+     "question": "Wyrażenie $\\frac{2-x}{x-2}$ (dla $x\\neq2$) jest równe",
+     "options": [
+      "$1$",
+      "$-1$",
+      "$0$",
+      "$x$"
+     ],
+     "answer": 1,
+     "explanation": "$2-x=-(x-2)$, więc ułamek to $-1$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: ułamki z literami w praktyce",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ciekawostki-wymierne.svg",
+     "alt": "Trzy ramki: średnia prędkość tam 60 km/h, z powrotem 40 km/h daje 48 km/h, a nie 50; wzór soczewki 1/f = 1/x + 1/y; wspólna praca: 1/3 + 1/6 = 1/2, czyli razem 2 godziny.",
+     "caption": "Wyrażenia wymierne pojawiają się wszędzie, gdzie coś dzielimy przez zmienną wielkość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Średnia prędkość.** Jedziesz $s$ km tam z prędkością $60$ km/h i z powrotem $40$ km/h. Czas: $\\frac{s}{60}+\\frac{s}{40}$. Średnia prędkość: $\\frac{2s}{\\frac{s}{60}+\\frac{s}{40}}=48$ km/h – $s$ się skraca! To nie jest $50$.\n- **Wspólna praca.** Ania maluje pokój w $3$ h, Bartek w $6$ h. W godzinę razem malują $\\frac13+\\frac16=\\frac12$ pokoju, więc razem skończą w $2$ h.\n- **Fotografia.** Ostrość w aparacie opisuje wzór soczewki $\\frac1f=\\frac1x+\\frac1y$.\n- **Ceny za sztukę.** Koszt jednej sztuki przy produkcji $x$ sztuk to często $\\frac{1000+5x}{x}$ – im więcej sztuk, tym taniej, ale nigdy poniżej $5$ zł. Dla $x=0$ wyrażenie nie ma sensu – nic nie wyprodukowano.",
+   "aiPrompts": [
+    {
+     "label": "Średnia prędkość",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego średnia prędkość tam i z powrotem (60 i 40 km/h) to 48, a nie 50 km/h. Pokaż, jak skraca się droga s."
+    },
+    {
+     "label": "Zadania o wspólnej pracy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania o wspólnej pracy (dwie pompy, dwóch malarzy) do rozwiązania ułamkami. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Kran napełnia wannę w $10$ min, drugi w $15$ min. W ile minut napełnią ją razem?",
+     "options": [
+      "$12{,}5$",
+      "$6$",
+      "$25$",
+      "$5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac1{10}+\\frac1{15}=\\frac{5}{30}=\\frac16$ wanny na minutę, czyli $6$ min."
+    },
+    {
+     "id": "q5-2",
+     "question": "Koszt jednej sztuki to $\\frac{600+4x}{x}$ zł. Ile kosztuje sztuka przy $x=100$?",
+     "options": [
+      "$10$ zł",
+      "$6{,}04$ zł",
+      "$4$ zł",
+      "$64$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{600+400}{100}=10$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Dla jakiego $x$ wyrażenie $\\frac{600+4x}{x}$ nie ma sensu?",
+     "options": [
+      "$x=0$",
+      "$x=-150$",
+      "$x=4$",
+      "zawsze ma sens"
+     ],
+     "answer": 0,
+     "explanation": "Mianownik $x=0$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pulapki-wymierne.svg",
+     "alt": "Pięć błędów: (x + 6)/x = 6 – nie skracamy składników; dziedzina (x + 1)/(x − 2) to x ≠ 2, nie x ≠ −1; 1/(x² + 4) ma dziedzinę ℝ; (x² − 9)/(x − 3) = x + 3, nie x − 3; x/(x(x − 1)) – trzeba wyrzucić 0 i 1.",
+     "caption": "Większość błędów to skracanie składników i zapominanie o dziedzinie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Najczęstsze pomyłki z wyrażeniami wymiernymi:\n\n1. **Skracanie składników.** $\\frac{x+6}{x}\\neq6$ i $\\frac{x^2+1}{x}\\neq x+1$. Skracamy tylko czynniki.\n2. **Dziedzina z licznika.** W $\\frac{x+1}{x-2}$ wyrzucamy $2$, nie $-1$.\n3. **Wyrzucanie liczb bez powodu.** $x^2+4$ nigdy nie jest zerem, więc dziedzina to $\\mathbb{R}$.\n4. **Dziedzina po skróceniu.** W $\\frac{x}{x(x-1)}$ wyrzucamy $0$ i $1$, choć po skróceniu zostaje $\\frac{1}{x-1}$.\n5. **Rozwiązanie spoza dziedziny.** $\\frac{x^2-4}{x-2}=0$ tylko dla $x=-2$, bo $x=2$ zeruje mianownik.\n6. **Zły rozkład przed skróceniem.** $\\frac{x^2-9}{x-3}=x+3$, a nie $x-3$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$\\frac{x+6}{x}=6$",
+      "nie da się skrócić",
+      "$x$ jest składnikiem"
+     ],
+     [
+      "$\\frac{x+1}{x-2}:\\ x\\neq-1$",
+      "$x\\neq2$",
+      "liczy się mianownik"
+     ],
+     [
+      "$\\frac{1}{x^2+4}:\\ x\\neq\\pm2$",
+      "$D=\\mathbb{R}$",
+      "$x^2+4>0$"
+     ],
+     [
+      "$\\frac{x^2-4}{x-2}=0\\iff x=\\pm2$",
+      "$x=-2$",
+      "$x=2$ poza dziedziną"
+     ],
+     [
+      "$\\frac{x^2-9}{x-3}=x-3$",
+      "$x+3$",
+      "$(x-3)(x+3)$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Polowanie na błędy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu z wyrażeniami wymiernymi (dziedzina, skracanie, kiedy zero), czasem z typowym błędem. Mam znaleźć i poprawić błąd. 8 rund."
+    },
+    {
+     "label": "Test jak na maturze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyrażenia wymierne: dziedzina, wartość wyrażenia, kiedy ułamek jest równy zero, skracanie. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 5 zadań zamkniętych ABCD o dziedzinie i skracaniu wyrażeń wymiernych. Błędne odpowiedzi z typowych pomyłek, po jednym zadaniu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Dziedziną wyrażenia $\\frac{x+7}{x(x-7)}$ jest",
+     "options": [
+      "$\\mathbb{R}\\setminus\\{-7,\\ 0,\\ 7\\}$",
+      "$\\mathbb{R}\\setminus\\{0,\\ 7\\}$",
+      "$\\mathbb{R}\\setminus\\{7\\}$",
+      "$\\mathbb{R}\\setminus\\{-7\\}$"
+     ],
+     "answer": 1,
+     "explanation": "Mianownik $x(x-7)=0$ dla $x=0$ lub $x=7$. Licznik nie ma znaczenia."
+    },
+    {
+     "id": "q6-2",
+     "question": "Wyrażenie $\\frac{x^2+x}{x}$ dla $x\\neq0$ jest równe",
+     "options": [
+      "$x^2$",
+      "$x+1$",
+      "$x^2+1$",
+      "$2x$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{x(x+1)}{x}=x+1$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Wyrażenie $\\frac{x^2-1}{x+1}$ jest równe zero dla",
+     "options": [
+      "$x=1$",
+      "$x=-1$",
+      "$x=\\pm1$",
+      "żadnego $x$"
+     ],
+     "answer": 0,
+     "explanation": "$x=-1$ zeruje mianownik, zostaje $x=1$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Wartość wyrażenia wymiernego",
+   "problem": "Oblicz wartość wyrażenia $\\frac{x^2-4}{x^2+3x}$ dla $x=-1$.",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, czy mianownik nie jest zerem dla $x=-1$.",
+     "work": "$(-1)^{2}+3\\cdot (-1)=-2\\neq0$"
+    },
+    {
+     "explain": "Liczymy licznik.",
+     "work": "$(-1)^{2}-4=-3$"
+    },
+    {
+     "explain": "Dzielimy licznik przez mianownik.",
+     "work": "$\\frac{-3}{-2}=\\frac{3}{2}$"
+    }
+   ],
+   "answer": "$\\frac{3}{2}$",
+   "sketch": {
+    "alt": "Podstaw za x",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "licznik: (−1)² − 4",
+       "mianownik: (−1)² + 3 · (−1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dziedzina – różnica kwadratów w mianowniku",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x+1}{x^{2}-9}$.",
+   "steps": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}-9=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$(x+3)(x-3)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=-3\\ \\text{lub}\\ x=3$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-3,\\ 3\\}$",
+   "sketch": {
+    "alt": "Mianownik = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 9 = (x − 3)(x + 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Dziedzina – mianownik zawsze dodatni",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{3x}{x^{2}+4}$.",
+   "steps": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}+4=0$"
+    },
+    {
+     "explain": "Kwadrat liczby jest nieujemny, więc $x^{2}+4$ jest zawsze dodatnie. Mianownik nigdy nie jest zerem.",
+     "work": "$x^{2}+4>0$"
+    },
+    {
+     "explain": "Dziedziną są wszystkie liczby rzeczywiste.",
+     "work": "$D=\\mathbb{R}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}$",
+   "sketch": {
+    "alt": "x² ≥ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 4 ≥ 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dziedzina – wspólny czynnik w mianowniku",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x-1}{2x^{2}-6x}$.",
+   "steps": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$2x^{2}-6x=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$2x(x-3)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=0\\ \\text{lub}\\ x=3$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{0,\\ 3\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{0,\\ 3\\}$",
+   "sketch": {
+    "alt": "Mianownik = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x(x − 3) = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "wspolny-czynnik",
+    "iloczyn-zero"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Kiedy wyrażenie jest równe zero?",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^2-4}{x+2}$ jest równe zero?",
+   "steps": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-4=0\\iff (x+2)(x-2)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $-2$, $2$. Liczba $-2$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{2\\}$"
+    }
+   ],
+   "answer": "$x=2$",
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 4 = 0 ⇔ x = ±2",
+       "x = −2 zeruje mianownik"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Skracanie – różnica kwadratów",
+   "problem": "Skróć wyrażenie $\\frac{x^2-9}{2x-6}$.",
+   "steps": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{3\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-9}{2x-6}=\\frac{(x+3)(x-3)}{2(x-3)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{1}{2}x+\\frac{3}{2}$"
+    }
+   ],
+   "answer": "$\\frac{1}{2}x+\\frac{3}{2}$ dla $x\\neq3$",
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 3)(x + 3) / 2(x − 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "roznica-kwadratow",
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Typ maturalny: skracanie z kwadratem różnicy",
+   "problem": "Wyrażenie $\\frac{x^2-4x+4}{x^2-4}$ zapisz w najprostszej postaci i podaj, dla jakich $x$ jest określone.",
+   "steps": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-4x+4}{x^{2}-4}=\\frac{(x-2)^2}{(x+2)(x-2)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{x-2}{x+2}$"
+    }
+   ],
+   "answer": "$\\frac{x-2}{x+2}$, $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$",
+   "sketch": {
+    "alt": "Dwa wzory",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 4x + 4 = (x − 2)²",
+       "x² − 4 = (x − 2)(x + 2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "kwadrat-roznicy",
+    "roznica-kwadratow"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dziedziną wyrażenia $\\frac{x+3}{x-8}$ jest zbiór",
+   "options": {
+    "A": "$\\mathbb{R}\\setminus\\{-3\\}$",
+    "B": "$\\mathbb{R}\\setminus\\{8\\}$",
+    "C": "$\\mathbb{R}\\setminus\\{-8\\}$",
+    "D": "$\\mathbb{R}$"
+   },
+   "answer": "B",
+   "explanation": "$x-8=0$ $x=8$ $D=\\mathbb{R}\\setminus\\{8\\}$.",
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x − 8 ≠ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dziedziną wyrażenia $\\frac{2}{x^{2}-36}$ jest zbiór",
+   "options": {
+    "A": "$\\mathbb{R}\\setminus\\{-6\\}$",
+    "B": "$\\mathbb{R}\\setminus\\{6\\}$",
+    "C": "$\\mathbb{R}$",
+    "D": "$\\mathbb{R}\\setminus\\{-6,\\ 6\\}$"
+   },
+   "answer": "D",
+   "explanation": "$x^{2}-36=0$ $(x+6)(x-6)=0$ $x=-6\\ \\text{lub}\\ x=6$ $D=\\mathbb{R}\\setminus\\{-6,\\ 6\\}$.",
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 36 ≠ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dziedziną wyrażenia $\\frac{x-2}{x^{2}+5x}$ jest zbiór",
+   "options": {
+    "A": "$\\mathbb{R}\\setminus\\{2\\}$",
+    "B": "$\\mathbb{R}\\setminus\\{-5,\\ 0\\}$",
+    "C": "$\\mathbb{R}\\setminus\\{0,\\ 5\\}$",
+    "D": "$\\mathbb{R}\\setminus\\{-5\\}$"
+   },
+   "answer": "B",
+   "explanation": "$x^{2}+5x=0$ $x(x+5)=0$ $x=-5\\ \\text{lub}\\ x=0$ $D=\\mathbb{R}\\setminus\\{-5,\\ 0\\}$.",
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 5x ≠ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dziedziną wyrażenia $\\frac{x}{x^{2}+9}$ jest zbiór",
+   "options": {
+    "A": "$\\mathbb{R}\\setminus\\{0\\}$",
+    "B": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$",
+    "C": "$\\mathbb{R}$",
+    "D": "$\\mathbb{R}\\setminus\\{4\\}$"
+   },
+   "answer": "C",
+   "explanation": "$x^{2}+9=0$ $x^{2}+9>0$ $D=\\mathbb{R}$.",
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 9 ≠ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dziedziną wyrażenia $\\frac{x+1}{x^{2}-10x+25}$ jest zbiór",
+   "options": {
+    "A": "$\\mathbb{R}\\setminus\\{5\\}$",
+    "B": "$\\mathbb{R}\\setminus\\{-1\\}$",
+    "C": "$\\mathbb{R}\\setminus\\{-5\\}$",
+    "D": "$\\mathbb{R}$"
+   },
+   "answer": "A",
+   "explanation": "$x^{2}-10x+25=0$ $(x-5)^2=0$ $x=5$ $D=\\mathbb{R}\\setminus\\{5\\}$.",
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 10x + 25 ≠ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dla każdej liczby $x$ z dziedziny wyrażenie $\\frac{x^{2}-25}{x+5}$ jest równe",
+   "options": {
+    "A": "$x^{2}-x-30$",
+    "B": "$-x+5$",
+    "C": "$x-5$",
+    "D": "$x-3$"
+   },
+   "answer": "C",
+   "explanation": "$\\frac{x^{2}-25}{x+5}=\\frac{(x+5)(x-5)}{x+5}=x-5$.",
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x + 5)(x − 5))/(x + 5)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla każdej liczby $x$ z dziedziny wyrażenie $\\frac{3x+12}{x^{2}-16}$ jest równe",
+   "options": {
+    "A": "$\\frac{3}{x-4}$",
+    "B": "$-x^{2}+3x+28$",
+    "C": "$\\frac{-3}{x-4}$",
+    "D": "$\\frac{4}{x-4}$"
+   },
+   "answer": "A",
+   "explanation": "$\\frac{3x+12}{x^{2}-16}=\\frac{3(x+4)}{(x+4)(x-4)}=\\frac{3}{x-4}$.",
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3(x + 4))/((x + 4)(x − 4))"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego (np. maj 2023). Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla każdej liczby $x$ z dziedziny wyrażenie $\\frac{x^{2}+6x+9}{x^{2}-9}$ jest równe",
+   "options": {
+    "A": "$6x+18$",
+    "B": "$\\frac{x+3}{x-3}$",
+    "C": "$\\frac{-x-3}{x-3}$",
+    "D": "$\\frac{x+4}{x-3}$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac{x^{2}+6x+9}{x^{2}-9}=\\frac{(x+3)^2}{(x+3)(x-3)}=\\frac{x+3}{x-3}$.",
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x + 3)²)/((x + 3)(x − 3))"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "kwadrat-sumy",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla każdej liczby $x$ z dziedziny wyrażenie $\\frac{4x^{2}-8x}{2x}$ jest równe",
+   "options": {
+    "A": "$4x^{2}-10x$",
+    "B": "$-2x+4$",
+    "C": "$2x-2$",
+    "D": "$2x-4$"
+   },
+   "answer": "D",
+   "explanation": "$\\frac{4x^{2}-8x}{2x}=\\frac{4x(x-2)}{2x}=2x-4$.",
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(4x(x − 2))/2x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wyrażenie $\\frac{x-4}{x+1}$ jest równe zero dla",
+   "options": {
+    "A": "$x=-1$",
+    "B": "$x=-4$",
+    "C": "$x=4$",
+    "D": "$x=4\\ \\text{lub}\\ x=-1$"
+   },
+   "answer": "C",
+   "explanation": "Licznik $x-4=0$ dla $x=4$; mianownik $5\\neq0$.",
+   "sketch": {
+    "alt": "Licznik = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x − 4 = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wyrażenie $\\frac{x^2-25}{x-5}$ jest równe zero dla",
+   "options": {
+    "A": "$x=-5$",
+    "B": "$x=5$",
+    "C": "$x=-5\\ \\text{lub}\\ x=5$",
+    "D": "$\\text{żadnego }x$"
+   },
+   "answer": "A",
+   "explanation": "Licznik: $x=\\pm5$, ale $x=5$ zeruje mianownik.",
+   "sketch": {
+    "alt": "Odrzuć x spoza dziedziny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = 5 zeruje mianownik"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Które wyrażenie ma dziedzinę $\\mathbb{R}\\setminus\\{-2,\\ 2\\}$?",
+   "options": {
+    "A": "$\\frac{x^{2}-4}{x}$",
+    "B": "$\\frac{x}{x^{2}+4}$",
+    "C": "$\\frac{x}{x^{2}-4}$",
+    "D": "$\\frac{x}{x-2}$"
+   },
+   "answer": "C",
+   "explanation": "$x^2-4=0$ dla $x=\\pm2$.",
+   "sketch": {
+    "alt": "Sprawdź mianowniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 4 = (x − 2)(x + 2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wyrażenie $\\frac{3-x}{x-3}$ dla $x\\neq3$ jest równe",
+   "options": {
+    "A": "$-1$",
+    "B": "$1$",
+    "C": "$0$",
+    "D": "$x$"
+   },
+   "answer": "A",
+   "explanation": "$3-x=-(x-3)$, więc ułamek to $-1$.",
+   "sketch": {
+    "alt": "Przeciwne nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 − x = −(x − 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz wartość wyrażenia $\\frac{x^2+1}{x-1}$ dla $x=3$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "$\\frac{9+1}{3-1}=\\frac{10}{2}=5$.",
+   "sketch": {
+    "alt": "Podstaw x = 3",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(9 + 1)/(3 − 1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile liczb nie należy do dziedziny wyrażenia $\\frac{x+2}{(x-1)(x+3)(x-1)}$?",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Mianownik zeruje się dla $x=1$ i $x=-3$ – to dwie różne liczby.",
+   "sketch": {
+    "alt": "Różne miejsca zerowe mianownika",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = 1, x = −3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x^3-4x}{x^2+2x}$ i zapisz je w najprostszej postaci.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2,\\ 0\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{3}-4x}{x^{2}+2x}=\\frac{x(x+2)(x-2)}{x(x+2)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=x-2$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-2,\\ 0\\}$, $x-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyznaczenie dziedziny $D=\\mathbb{R}\\setminus\\{-2,\\ 0\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Rozkład i skrócenie do $x-2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 0,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2,\\ 0\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x(x+2)(x-2)}{x(x+2)}$"
+      },
+      {
+       "text": "$\\frac{x^{3}-4x}{x^{2}+2x+1}$"
+      },
+      {
+       "text": "$\\frac{x(x+2)}{x(x+2)(x-2)}$"
+      },
+      {
+       "text": "$\\frac{-x(x+2)(x-2)}{x(x+2)}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{3}-x^{2}-6x$"
+      },
+      {
+       "text": "$-x+2$"
+      },
+      {
+       "text": "$x-2$"
+      },
+      {
+       "text": "$x$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$x-2$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(x − 2)(x + 2) / x(x + 2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina i skracanie wyrażenia wymiernego. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^2-3x}{x^2-9}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-3x=0\\iff x(x-3)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $0$, $3$. Liczba $3$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{0\\}$"
+    }
+   ],
+   "answer": "$x=0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyznaczenie dziedziny $\\mathbb{R}\\setminus\\{-3,\\ 3\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Rozwiązanie licznika i odrzucenie $x=3$: odpowiedź $x=0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-3,\\ 3\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "$x\\in\\{0,\\ 3\\}$"
+      },
+      {
+       "text": "$x=-3$"
+      },
+      {
+       "text": "$x=3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozwiązania licznika: $0$, $3$. Liczba $3$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(x − 3) = 0",
+       "x = 3 poza dziedziną"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero",
+    "wspolny-czynnik"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie wymierne – licznik równy zero. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Uprość wyrażenie $\\frac{2x^2-18}{x^2-6x+9}$ i podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{3\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{2x^{2}-18}{x^{2}-6x+9}=\\frac{2(x+3)(x-3)}{(x-3)^2}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{2x+6}{x-3}$"
+    }
+   ],
+   "answer": "$\\frac{2x+6}{x-3}$, $D=\\mathbb{R}\\setminus\\{3\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Rozkład licznika i mianownika na czynniki."
+    },
+    {
+     "points": 2,
+     "criterion": "Wynik $\\frac{2x+6}{x-3}$ z dziedziną $D=\\mathbb{R}\\setminus\\{3\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{3\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{3\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{2x^{2}-18}{x^{2}-6x+10}$"
+      },
+      {
+       "text": "$\\frac{(x-3)^2}{2(x+3)(x-3)}$"
+      },
+      {
+       "text": "$\\frac{2(x+3)(x-3)}{(x-3)^2}$"
+      },
+      {
+       "text": "$\\frac{-2(x+3)(x-3)}{(x-3)^2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{2}+6x-27$"
+      },
+      {
+       "text": "$\\frac{2x+6}{x-3}$"
+      },
+      {
+       "text": "$\\frac{-2x-6}{x-3}$"
+      },
+      {
+       "text": "$\\frac{2x+7}{x-3}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{2x+6}{x-3}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2(x − 3)(x + 3) / (x − 3)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow",
+    "kwadrat-roznicy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażenia wymiernego. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x+4}{x-6}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x-6=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=6$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{6\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{6\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{6\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x+4\\neq0$"
+      },
+      {
+       "text": "$x-6>0$"
+      },
+      {
+       "text": "$x-6=0\\ \\text{i}\\ x\\neq0$"
+      },
+      {
+       "text": "$x-6\\neq0$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{6\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-6\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{6\\}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x − 6 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{5}{2x+8}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$2x+8=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=-4$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-4\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-4\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{-4\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$2x+8\\neq0$"
+      },
+      {
+       "text": "$5\\neq0$"
+      },
+      {
+       "text": "$2x+8>0$"
+      },
+      {
+       "text": "$2x+8=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-4\\}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x + 8 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x}{x^{2}-49}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}-49=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$(x+7)(x-7)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=-7\\ \\text{lub}\\ x=7$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x^{2}-49\\neq0$"
+      },
+      {
+       "text": "$x\\neq0$"
+      },
+      {
+       "text": "$x^{2}-49>0$"
+      },
+      {
+       "text": "$x^{2}-49=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-7\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{7\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-7,\\ 7\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 49 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x-1}{x^{2}-7x}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}-7x=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$x(x-7)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=0\\ \\text{lub}\\ x=7$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{0,\\ 7\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{0,\\ 7\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{0,\\ 7\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x-1\\neq0$"
+      },
+      {
+       "text": "$x^{2}-7x\\neq0$"
+      },
+      {
+       "text": "$x^{2}-7x>0$"
+      },
+      {
+       "text": "$x^{2}-7x=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 7\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-7,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{0,\\ 7\\}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 7x ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{2x+3}{x^{2}+16}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}+16=0$"
+    },
+    {
+     "explain": "Kwadrat liczby jest nieujemny, więc $x^{2}+16$ jest zawsze dodatnie. Mianownik nigdy nie jest zerem.",
+     "work": "$x^{2}+16>0$"
+    },
+    {
+     "explain": "Dziedziną są wszystkie liczby rzeczywiste.",
+     "work": "$D=\\mathbb{R}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x^{2}+16\\neq0$"
+      },
+      {
+       "text": "$2x+3\\neq0$"
+      },
+      {
+       "text": "$x^{2}+16>0$"
+      },
+      {
+       "text": "$x^{2}+16=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{- \\frac{3}{2}\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 16 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x}{x^{2}+8x+16}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}+8x+16=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$(x+4)^2=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=-4$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-4\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-4\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{-4\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x^{2}+8x+16\\neq0$"
+      },
+      {
+       "text": "$x\\neq0$"
+      },
+      {
+       "text": "$x^{2}+8x+16>0$"
+      },
+      {
+       "text": "$x^{2}+8x+16=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-4\\}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 8x + 16 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{x+2}{3x^{2}-12}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$3x^{2}-12=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$3(x+2)(x-2)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=-2\\ \\text{lub}\\ x=2$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$x+2\\neq0$"
+      },
+      {
+       "text": "$3x^{2}-12\\neq0$"
+      },
+      {
+       "text": "$3x^{2}-12>0$"
+      },
+      {
+       "text": "$3x^{2}-12=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x² − 12 ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dziedzina wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Wyznacz dziedzinę wyrażenia $\\frac{1}{x^{2}-2x}$.",
+   "solution": [
+    {
+     "explain": "Mianownik nie może być równy zero, bo przez zero nie dzielimy. Szukamy liczb, dla których mianownik jest zerem.",
+     "work": "$x^{2}-2x=0$"
+    },
+    {
+     "explain": "Rozkładamy mianownik na czynniki i przyrównujemy każdy czynnik do zera.",
+     "work": "$x(x-2)=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$x=0\\ \\text{lub}\\ x=2$"
+    },
+    {
+     "explain": "Do dziedziny należą wszystkie liczby rzeczywiste oprócz znalezionych.",
+     "work": "$D=\\mathbb{R}\\setminus\\{0,\\ 2\\}$"
+    }
+   ],
+   "answer": "$D=\\mathbb{R}\\setminus\\{0,\\ 2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=\\mathbb{R}\\setminus\\{0,\\ 2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Z jakiego warunku wyznaczamy dziedzinę?",
+     "options": [
+      {
+       "text": "$1\\neq0$"
+      },
+      {
+       "text": "$x^{2}-2x>0$"
+      },
+      {
+       "text": "$x^{2}-2x\\neq0$"
+      },
+      {
+       "text": "$x^{2}-2x=0\\ \\text{i}\\ x\\neq0$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Mianownik różny od zera.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz dziedzinę wyrażenia.",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 2\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{0,\\ 2\\}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 2x ≠ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $\\frac{x+2}{x-3}$ dla $x=5$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, czy mianownik nie jest zerem dla $x=5$.",
+     "work": "$5-3=2\\neq0$"
+    },
+    {
+     "explain": "Liczymy licznik.",
+     "work": "$5+2=7$"
+    },
+    {
+     "explain": "Dzielimy licznik przez mianownik.",
+     "work": "$\\frac{7}{2}=\\frac{7}{2}$"
+    }
+   ],
+   "answer": "$\\frac{7}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $5-3=2\\neq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{7}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mianownik?",
+     "answer": 2,
+     "explain": "$2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi licznik?",
+     "answer": 7,
+     "explain": "$7$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi wartość wyrażenia?",
+     "answer": 3.5,
+     "explain": "$\\frac{7}{2}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Podstaw liczbę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $\\frac{x^{2}-1}{x+3}$ dla $x=2$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, czy mianownik nie jest zerem dla $x=2$.",
+     "work": "$2+3=5\\neq0$"
+    },
+    {
+     "explain": "Liczymy licznik.",
+     "work": "$2^{2}-1=3$"
+    },
+    {
+     "explain": "Dzielimy licznik przez mianownik.",
+     "work": "$\\frac{3}{5}=\\frac{3}{5}$"
+    }
+   ],
+   "answer": "$\\frac{3}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2+3=5\\neq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mianownik?",
+     "answer": 5,
+     "explain": "$5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi licznik?",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi wartość wyrażenia?",
+     "answer": 0.6,
+     "explain": "$\\frac{3}{5}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Podstaw liczbę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $\\frac{2x}{x^{2}+1}$ dla $x=-2$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, czy mianownik nie jest zerem dla $x=-2$.",
+     "work": "$(-2)^{2}+1=5\\neq0$"
+    },
+    {
+     "explain": "Liczymy licznik.",
+     "work": "$2\\cdot (-2)=-4$"
+    },
+    {
+     "explain": "Dzielimy licznik przez mianownik.",
+     "work": "$\\frac{-4}{5}=- \\frac{4}{5}$"
+    }
+   ],
+   "answer": "$- \\frac{4}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(-2)^{2}+1=5\\neq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $- \\frac{4}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mianownik?",
+     "answer": 5,
+     "explain": "$5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi licznik?",
+     "answer": -4,
+     "explain": "$-4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi wartość wyrażenia?",
+     "answer": -0.8,
+     "explain": "$- \\frac{4}{5}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Podstaw liczbę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = −2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $\\frac{x^{2}+x}{2x-1}$ dla $x=-1$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, czy mianownik nie jest zerem dla $x=-1$.",
+     "work": "$2\\cdot (-1)-1=-3\\neq0$"
+    },
+    {
+     "explain": "Liczymy licznik.",
+     "work": "$(-1)^{2}+(-1)=0$"
+    },
+    {
+     "explain": "Dzielimy licznik przez mianownik.",
+     "work": "$\\frac{0}{-3}=0$"
+    }
+   ],
+   "answer": "$0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot (-1)-1=-3\\neq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mianownik?",
+     "answer": -3,
+     "explain": "$-3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi licznik?",
+     "answer": 0,
+     "explain": "$0$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi wartość wyrażenia?",
+     "answer": 0,
+     "explain": "$0$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "wymierne"
+   ],
+   "sketch": {
+    "alt": "Podstaw liczbę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = −1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x-5}{x+2}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x-5=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $5$. Wszystkie należą do dziedziny.",
+     "work": "$x\\in\\{5\\}$"
+    }
+   ],
+   "answer": "$x=5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{5\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=-2$"
+      },
+      {
+       "text": "$x=-5$"
+      },
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "$x=5$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Rozwiązania licznika: $5$. Wszystkie należą do dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x − 5 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^{2}-16}{x-4}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{4\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-16=0\\iff (x+4)(x-4)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $-4$, $4$. Liczba $4$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{-4\\}$"
+    }
+   ],
+   "answer": "$x=-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4,\\ 4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{4\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x\\in\\{-4,\\ 4\\}$"
+      },
+      {
+       "text": "$x=4$"
+      },
+      {
+       "text": "$x=-4$"
+      },
+      {
+       "text": "$x=0$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozwiązania licznika: $-4$, $4$. Liczba $4$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 16 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^{2}-2x}{x-2}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{2\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-2x=0\\iff x(x-2)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $0$, $2$. Liczba $2$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{0\\}$"
+    }
+   ],
+   "answer": "$x=0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{2\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "$x\\in\\{0,\\ 2\\}$"
+      },
+      {
+       "text": "$x=2$"
+      },
+      {
+       "text": "$x=1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozwiązania licznika: $0$, $2$. Liczba $2$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 2x = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^{2}-1}{x^{2}+x}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-1,\\ 0\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-1=0\\iff (x+1)(x-1)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $-1$, $1$. Liczba $-1$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{1\\}$"
+    }
+   ],
+   "answer": "$x=1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1,\\ 1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-1,\\ 0\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=1$"
+      },
+      {
+       "text": "$x\\in\\{-1,\\ 1\\}$"
+      },
+      {
+       "text": "$x=-1$"
+      },
+      {
+       "text": "$x=0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozwiązania licznika: $-1$, $1$. Liczba $-1$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 1 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x^{2}-9}{x^{2}+3x}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-3,\\ 0\\}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x^{2}-9=0\\iff (x+3)(x-3)=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $-3$, $3$. Liczba $-3$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "work": "$x\\in\\{3\\}$"
+    }
+   ],
+   "answer": "$x=3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3,\\ 0\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-3,\\ 0\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=3$"
+      },
+      {
+       "text": "$x\\in\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$x=-3$"
+      },
+      {
+       "text": "$x=0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozwiązania licznika: $-3$, $3$. Liczba $-3$ nie należy do dziedziny (zeruje mianownik), więc ją odrzucamy.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 9 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kiedy wyrażenie wymierne jest równe zero. Dane i treść zmienione.",
+   "problem": "Dla jakich $x$ wyrażenie $\\frac{x+1}{x^{2}+1}$ jest równe zero?",
+   "solution": [
+    {
+     "explain": "Ułamek jest równy zero, gdy licznik jest zerem, a mianownik nie jest zerem. Najpierw dziedzina.",
+     "work": "$D=\\mathbb{R}$"
+    },
+    {
+     "explain": "Przyrównujemy licznik do zera.",
+     "work": "$x+1=0$"
+    },
+    {
+     "explain": "Rozwiązania licznika: $-1$. Wszystkie należą do dziedziny.",
+     "work": "$x\\in\\{-1\\}$"
+    }
+   ],
+   "answer": "$x=-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$D=\\mathbb{R}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Dla jakiego $x$ wyrażenie jest równe zero?",
+     "options": [
+      {
+       "text": "$x=1$"
+      },
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "$x=-1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozwiązania licznika: $-1$. Wszystkie należą do dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wymierne",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Licznik = 0, mianownik ≠ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x + 1 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{2}-36}{x-6}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{6\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-36}{x-6}=\\frac{(x+6)(x-6)}{x-6}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=x+6$"
+    }
+   ],
+   "answer": "$x+6$, $D=\\mathbb{R}\\setminus\\{6\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{6\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x+6$, $D=\\mathbb{R}\\setminus\\{6\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{6\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-6,\\ 6\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-6\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{6\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{2}-36}{x-5}$"
+      },
+      {
+       "text": "$\\frac{x-6}{(x+6)(x-6)}$"
+      },
+      {
+       "text": "$\\frac{(x+6)(x-6)}{x-6}$"
+      },
+      {
+       "text": "$\\frac{-(x+6)(x-6)}{x-6}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{2}-x-30$"
+      },
+      {
+       "text": "$x+6$"
+      },
+      {
+       "text": "$-x-6$"
+      },
+      {
+       "text": "$x+8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x+6$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x + 6)(x − 6))/(x − 6)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{5x-10}{x^{2}-4}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{5x-10}{x^{2}-4}=\\frac{5(x-2)}{(x+2)(x-2)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{5}{x+2}$"
+    }
+   ],
+   "answer": "$\\frac{5}{x+2}$, $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{x+2}$, $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{5x-10}{x^{2}-3}$"
+      },
+      {
+       "text": "$\\frac{5(x-2)}{(x+2)(x-2)}$"
+      },
+      {
+       "text": "$\\frac{(x+2)(x-2)}{5(x-2)}$"
+      },
+      {
+       "text": "$\\frac{-5(x-2)}{(x+2)(x-2)}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$-x^{2}+5x-6$"
+      },
+      {
+       "text": "$\\frac{-5}{x+2}$"
+      },
+      {
+       "text": "$\\frac{5}{x+2}$"
+      },
+      {
+       "text": "$\\frac{6}{x+2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{5}{x+2}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(5(x − 2))/((x + 2)(x − 2))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{2}+10x+25}{x^{2}-25}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-5,\\ 5\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}+10x+25}{x^{2}-25}=\\frac{(x+5)^2}{(x+5)(x-5)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{x+5}{x-5}$"
+    }
+   ],
+   "answer": "$\\frac{x+5}{x-5}$, $D=\\mathbb{R}\\setminus\\{-5,\\ 5\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-5,\\ 5\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{x+5}{x-5}$, $D=\\mathbb{R}\\setminus\\{-5,\\ 5\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-5\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{5\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-5,\\ 5\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-5,\\ 5\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{2}+10x+25}{x^{2}-24}$"
+      },
+      {
+       "text": "$\\frac{(x+5)^2}{(x+5)(x-5)}$"
+      },
+      {
+       "text": "$\\frac{(x+5)(x-5)}{(x+5)^2}$"
+      },
+      {
+       "text": "$\\frac{-(x+5)^2}{(x+5)(x-5)}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$10x+50$"
+      },
+      {
+       "text": "$\\frac{x+5}{x-5}$"
+      },
+      {
+       "text": "$\\frac{-x-5}{x-5}$"
+      },
+      {
+       "text": "$\\frac{x+6}{x-5}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{x+5}{x-5}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x + 5)²)/((x + 5)(x − 5))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{6x^{2}+3x}{3x}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{0\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{6x^{2}+3x}{3x}=\\frac{3x(2x+1)}{3x}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=2x+1$"
+    }
+   ],
+   "answer": "$2x+1$, $D=\\mathbb{R}\\setminus\\{0\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{0\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x+1$, $D=\\mathbb{R}\\setminus\\{0\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{0\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{6x^{2}+3x}{3x+1}$"
+      },
+      {
+       "text": "$\\frac{3x}{3x(2x+1)}$"
+      },
+      {
+       "text": "$\\frac{3x(2x+1)}{3x}$"
+      },
+      {
+       "text": "$\\frac{-3x(2x+1)}{3x}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$2x+1$"
+      },
+      {
+       "text": "$6x^{2}$"
+      },
+      {
+       "text": "$-2x-1$"
+      },
+      {
+       "text": "$2x+3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x+1$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3x(2x + 1))/3x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{2}-8x+16}{2x-8}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{4\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-8x+16}{2x-8}=\\frac{(x-4)^2}{2(x-4)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{1}{2}x-2$"
+    }
+   ],
+   "answer": "$\\frac{1}{2}x-2$, $D=\\mathbb{R}\\setminus\\{4\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{4\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{1}{2}x-2$, $D=\\mathbb{R}\\setminus\\{4\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-4\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{4\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{4\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{2}-8x+16}{2x-7}$"
+      },
+      {
+       "text": "$\\frac{2(x-4)}{(x-4)^2}$"
+      },
+      {
+       "text": "$\\frac{-(x-4)^2}{2(x-4)}$"
+      },
+      {
+       "text": "$\\frac{(x-4)^2}{2(x-4)}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{2}-10x+24$"
+      },
+      {
+       "text": "$\\frac{-x+4}{2}$"
+      },
+      {
+       "text": "$\\frac{x-3}{2}$"
+      },
+      {
+       "text": "$\\frac{1}{2}x-2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{1}{2}x-2$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x − 4)²)/(2(x − 4))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{3}-x}{x^{2}-x}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{3}-x}{x^{2}-x}=\\frac{x(x+1)(x-1)}{x(x-1)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=x+1$"
+    }
+   ],
+   "answer": "$x+1$, $D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x+1$, $D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1,\\ 0,\\ 1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ 1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{0,\\ 1\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{3}-x}{x^{2}-x+1}$"
+      },
+      {
+       "text": "$\\frac{x(x-1)}{x(x+1)(x-1)}$"
+      },
+      {
+       "text": "$\\frac{x(x+1)(x-1)}{x(x-1)}$"
+      },
+      {
+       "text": "$\\frac{-x(x+1)(x-1)}{x(x-1)}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{3}-x^{2}$"
+      },
+      {
+       "text": "$x+1$"
+      },
+      {
+       "text": "$-x-1$"
+      },
+      {
+       "text": "$x+3$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x+1$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x(x + 1)(x − 1))/(x(x − 1))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{-x+7}{x^{2}-49}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{-x+7}{x^{2}-49}=\\frac{-(x-7)}{(x+7)(x-7)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=-\\frac{1}{x+7}$"
+    }
+   ],
+   "answer": "$-\\frac{1}{x+7}$, $D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{1}{x+7}$, $D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{7\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-7\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-7,\\ 7\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-7,\\ 7\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{-(x-7)}{(x+7)(x-7)}$"
+      },
+      {
+       "text": "$\\frac{-x+7}{x^{2}-48}$"
+      },
+      {
+       "text": "$\\frac{(x+7)(x-7)}{-(x-7)}$"
+      },
+      {
+       "text": "$\\frac{x-7}{(x+7)(x-7)}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$-\\frac{1}{x+7}$"
+      },
+      {
+       "text": "$-x^{2}-x+56$"
+      },
+      {
+       "text": "$\\frac{1}{x+7}$"
+      },
+      {
+       "text": "$\\frac{0}{x+7}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$-\\frac{1}{x+7}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−(x − 7))/((x + 7)(x − 7))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{2}-9}{x^{2}+6x+9}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-3\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-9}{x^{2}+6x+9}=\\frac{(x+3)(x-3)}{(x+3)^2}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{x-3}{x+3}$"
+    }
+   ],
+   "answer": "$\\frac{x-3}{x+3}$, $D=\\mathbb{R}\\setminus\\{-3\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-3\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{x-3}{x+3}$, $D=\\mathbb{R}\\setminus\\{-3\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{3\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-3\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{(x+3)(x-3)}{(x+3)^2}$"
+      },
+      {
+       "text": "$\\frac{x^{2}-9}{x^{2}+6x+10}$"
+      },
+      {
+       "text": "$\\frac{(x+3)^2}{(x+3)(x-3)}$"
+      },
+      {
+       "text": "$\\frac{-(x+3)(x-3)}{(x+3)^2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$-6x-18$"
+      },
+      {
+       "text": "$\\frac{-x+3}{x+3}$"
+      },
+      {
+       "text": "$\\frac{x-2}{x+3}$"
+      },
+      {
+       "text": "$\\frac{x-3}{x+3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{x-3}{x+3}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x + 3)(x − 3))/((x + 3)²)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{4x^{2}-1}{2x^{2}+x}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{4x^{2}-1}{2x^{2}+x}=\\frac{(2x+1)(2x-1)}{x(2x+1)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{2x-1}{x}$"
+    }
+   ],
+   "answer": "$\\frac{2x-1}{x}$, $D=\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2x-1}{x}$, $D=\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ \\frac{1}{2}\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{0,\\ \\frac{1}{2}\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{- \\frac{1}{2}\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$D=\\mathbb{R}\\setminus\\{- \\frac{1}{2},\\ 0\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{4x^{2}-1}{2x^{2}+x+1}$"
+      },
+      {
+       "text": "$\\frac{x(2x+1)}{(2x+1)(2x-1)}$"
+      },
+      {
+       "text": "$\\frac{-(2x+1)(2x-1)}{x(2x+1)}$"
+      },
+      {
+       "text": "$\\frac{(2x+1)(2x-1)}{x(2x+1)}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$2x^{2}-x-1$"
+      },
+      {
+       "text": "$\\frac{2x-1}{x}$"
+      },
+      {
+       "text": "$\\frac{-2x+1}{x}$"
+      },
+      {
+       "text": "$\\frac{2x}{x}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{2x-1}{x}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((2x + 1)(2x − 1))/(x(2x + 1))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{3}+2x^{2}}{x^{2}-4}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{3}+2x^{2}}{x^{2}-4}=\\frac{x^{2}(x+2)}{(x+2)(x-2)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{x^{2}}{x-2}$"
+    }
+   ],
+   "answer": "$\\frac{x^{2}}{x-2}$, $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{x^{2}}{x-2}$, $D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 0\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2,\\ 2\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{3}+2x^{2}}{x^{2}-3}$"
+      },
+      {
+       "text": "$\\frac{x^{2}(x+2)}{(x+2)(x-2)}$"
+      },
+      {
+       "text": "$\\frac{(x+2)(x-2)}{x^{2}(x+2)}$"
+      },
+      {
+       "text": "$\\frac{-x^{2}(x+2)}{(x+2)(x-2)}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{3}+x^{2}+4$"
+      },
+      {
+       "text": "$\\frac{-x^{2}}{x-2}$"
+      },
+      {
+       "text": "$\\frac{x^{2}}{x-2}$"
+      },
+      {
+       "text": "$\\frac{x^{2}+1}{x-2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{x^{2}}{x-2}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x²(x + 2))/((x + 2)(x − 2))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{3x^{2}-12}{x^{2}+4x+4}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{-2\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{3x^{2}-12}{x^{2}+4x+4}=\\frac{3(x+2)(x-2)}{(x+2)^2}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=\\frac{3x-6}{x+2}$"
+    }
+   ],
+   "answer": "$\\frac{3x-6}{x+2}$, $D=\\mathbb{R}\\setminus\\{-2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{-2\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3x-6}{x+2}$, $D=\\mathbb{R}\\setminus\\{-2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2,\\ 2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{2\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$D=\\mathbb{R}\\setminus\\{-2\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{3(x+2)(x-2)}{(x+2)^2}$"
+      },
+      {
+       "text": "$\\frac{3x^{2}-12}{x^{2}+4x+5}$"
+      },
+      {
+       "text": "$\\frac{(x+2)^2}{3(x+2)(x-2)}$"
+      },
+      {
+       "text": "$\\frac{-3(x+2)(x-2)}{(x+2)^2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$2x^{2}-4x-16$"
+      },
+      {
+       "text": "$\\frac{-3x+6}{x+2}$"
+      },
+      {
+       "text": "$\\frac{3x-5}{x+2}$"
+      },
+      {
+       "text": "$\\frac{3x-6}{x+2}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{3x-6}{x+2}$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3(x + 2)(x − 2))/((x + 2)²)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: skracanie wyrażenia wymiernego. Dane i treść zmienione.",
+   "problem": "Zapisz wyrażenie $\\frac{x^{2}-2x+1}{-x+1}$ w najprostszej postaci. Podaj, dla jakich $x$ jest określone.",
+   "solution": [
+    {
+     "explain": "Najpierw dziedzina: mianownik różny od zera.",
+     "work": "$D=\\mathbb{R}\\setminus\\{1\\}$"
+    },
+    {
+     "explain": "Rozkładamy licznik i mianownik na czynniki (wspólny czynnik, wzory skróconego mnożenia).",
+     "work": "$\\frac{x^{2}-2x+1}{-x+1}=\\frac{(x-1)^2}{-(x-1)}$"
+    },
+    {
+     "explain": "Skracamy wspólny czynnik licznika i mianownika. Skracać wolno tylko czynniki (rzeczy pomnożone), nigdy składniki sumy.",
+     "work": "$=-x+1$"
+    }
+   ],
+   "answer": "$-x+1$, $D=\\mathbb{R}\\setminus\\{1\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $D=\\mathbb{R}\\setminus\\{1\\}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-x+1$, $D=\\mathbb{R}\\setminus\\{1\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaka jest dziedzina wyrażenia?",
+     "options": [
+      {
+       "text": "$\\mathbb{R}\\setminus\\{1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}\\setminus\\{-1\\}$"
+      },
+      {
+       "text": "$\\mathbb{R}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$D=\\mathbb{R}\\setminus\\{1\\}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jak wygląda ułamek po rozłożeniu licznika i mianownika?",
+     "options": [
+      {
+       "text": "$\\frac{x^{2}-2x+1}{-x+2}$"
+      },
+      {
+       "text": "$\\frac{(x-1)^2}{-(x-1)}$"
+      },
+      {
+       "text": "$\\frac{-(x-1)}{(x-1)^2}$"
+      },
+      {
+       "text": "$\\frac{-(x-1)^2}{-(x-1)}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Rozkład na czynniki.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wynik po skróceniu.",
+     "options": [
+      {
+       "text": "$x^{2}-x$"
+      },
+      {
+       "text": "$x-1$"
+      },
+      {
+       "text": "$-x+1$"
+      },
+      {
+       "text": "$-x+3$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$-x+1$ dla $x$ z dziedziny.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "skracanie",
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozłóż i skróć",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "((x − 1)²)/(−(x − 1))"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}

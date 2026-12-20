@@ -7,7 +7,10 @@ import type { Lekcja } from "./typy";
 export function slugLekcji(l: Lekcja) {
   if (l.sciezka) return l.id.replace(/^matura-/, "");
   const prefiks = moduly.find((m) => m.numer === l.module.number)?.slug;
-  return prefiks && l.id.startsWith(prefiks + "-") ? l.id.slice(prefiks.length + 1) : l.id;
+  if (!prefiks) return l.id;
+  // id ma prefiks sluga działu albo jego pierwszego słowa (np. "wyrazenia-" dla "wyrazenia-algebraiczne")
+  for (const p of [prefiks, prefiks.split("-")[0]]) if (l.id.startsWith(p + "-")) return l.id.slice(p.length + 1);
+  return l.id;
 }
 
 /** Moduły pełnego kursu: wszystkie działy podstawy programowej (zakres podstawowy, liceum i technikum). */
@@ -94,7 +97,7 @@ export const sciezka: KrokSciezki[] = [
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
   { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
   { numer: 5, tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A", punkty: 3, dzialy: ["geometria-analityczna", "planimetria"], lekcje: [] },
-  { numer: 6, tytul: "Algebra krok po kroku", opis: "Wzory skróconego mnożenia, wyrażenia wymierne, równania wielomianowe, nierówność kwadratowa i układy równań.", godziny: 12, etap: "B", punkty: 3, dzialy: ["wyrazenia-algebraiczne", "rownania-nierownosci", "uklady-rownan"], lekcje: [] },
+  { numer: 6, tytul: "Algebra krok po kroku", opis: "Wzory skróconego mnożenia, wyrażenia wymierne, równania wielomianowe, nierówność kwadratowa i układy równań.", godziny: 12, etap: "B", punkty: 3, dzialy: ["wyrazenia-algebraiczne", "rownania-nierownosci", "uklady-rownan"], lekcje: ["matura-wzory-skroconego-mnozenia", "matura-wyrazenia-wymierne", "matura-rozklad-na-czynniki"] },
   { numer: 7, tytul: "Funkcja liniowa i kwadratowa", opis: "Współczynniki funkcji liniowej, wierzchołek paraboli, oś symetrii i postacie wzoru.", godziny: 10, etap: "B", punkty: 2, dzialy: ["funkcje"], lekcje: ["funkcje-liniowa"] },
   { numer: 8, tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B", punkty: 1, dzialy: ["ciagi"], lekcje: [] },
   { numer: 9, tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B", punkty: 3, dzialy: ["trygonometria", "planimetria"], lekcje: [] },

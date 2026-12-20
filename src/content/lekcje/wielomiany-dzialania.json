@@ -1,0 +1,3508 @@
+{
+ "schemaVersion": 1,
+ "id": "wyrazenia-wielomiany-dzialania",
+ "module": {
+  "number": 2,
+  "title": "Wyrażenia algebraiczne"
+ },
+ "title": "Jednomiany i wielomiany: działania",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "Wyrażenia algebraiczne: dodaje, odejmuje i mnoży wielomiany jednej i wielu zmiennych",
+  "Wyłącza poza nawias jednomian z sumy algebraicznej (odwrotność mnożenia jednomianu przez sumę)",
+  "Posługuje się pojęciami wielomianu, jego stopnia, współczynników i wartości"
+ ],
+ "examContext": "Działania na wielomianach rzadko są osobnym zadaniem, ale są w środku prawie każdego zadania z algebry: w zadaniach zamkniętych typu „wyrażenie jest równe”, w zadaniach prawda/fałsz o wielomianie (np. maj 2024, zad. 8) i w każdym równaniu oraz dowodzie. Najwięcej punktów traci się na znakach przy opuszczaniu nawiasów i na zgubionych wyrazach środkowych przy mnożeniu.",
+ "goals": [
+  "Rozpoznawać wyrazy podobne i redukować je.",
+  "Opuszczać nawiasy poprzedzone minusem i liczbą.",
+  "Mnożyć sumy algebraiczne metodą „każdy przez każdy”.",
+  "Odczytywać stopień, współczynniki i wartość wielomianu oraz porównywać wielomiany."
+ ],
+ "formulas": {
+  "wyrazy-podobne": {
+   "name": "Redukcja wyrazów podobnych",
+   "tex": "3x^2+5x^2=8x^2,\\qquad 4x-x=3x",
+   "note": "dodajesz tylko liczby przed wyrazami z tą samą literą w tej samej potędze; litera i potęga się nie zmieniają"
+  },
+  "nawias-minus": {
+   "name": "Minus przed nawiasem",
+   "tex": "-(a-b+c)=-a+b-c",
+   "note": "nawias poprzedzony minusem opuszczasz, zmieniając znak każdego wyrazu w środku"
+  },
+  "potegi": {
+   "name": "Mnożenie potęg o tej samej podstawie",
+   "tex": "x^m\\cdot x^n=x^{m+n}",
+   "note": "przy mnożeniu wykładniki się dodaje: $x^2\\cdot x^3=x^5$, a $x\\cdot x=x^2$"
+  },
+  "jednomian-suma": {
+   "name": "Mnożenie jednomianu przez sumę",
+   "tex": "a(b+c)=ab+ac",
+   "note": "liczba lub litera przed nawiasem mnoży każdy wyraz w nawiasie"
+  },
+  "mnozenie-sum": {
+   "name": "Mnożenie sum",
+   "tex": "(a+b)(c+d)=ac+ad+bc+bd",
+   "note": "każdy wyraz pierwszego nawiasu mnożysz przez każdy wyraz drugiego, potem redukujesz"
+  },
+  "wielomian": {
+   "name": "Wielomian i jego stopień",
+   "tex": "W(x)=a_nx^n+\\ldots+a_1x+a_0,\\quad a_n\\neq0\\ \\Rightarrow\\ \\text{stopień } n",
+   "note": "stopień to najwyższa potęga $x$ z niezerowym współczynnikiem; $a_0$ to wyraz wolny"
+  },
+  "wartosc-wielomianu": {
+   "name": "Wartość wielomianu",
+   "tex": "W(a)=\\text{wynik podstawienia } x=a",
+   "note": "$W(2)$ obliczasz, wstawiając $2$ w miejsce każdego $x$"
+  },
+  "rownosc-wielomianow": {
+   "name": "Równość wielomianów",
+   "tex": "W(x)=V(x)\\iff \\text{równe współczynniki przy tych samych potęgach}",
+   "note": "porównujesz liczby przy $x^2$, przy $x$ i wyrazy wolne"
+  }
+ },
+ "sections": [
+  {
+   "id": "jednomiany",
+   "title": "Jednomiany i wyrazy podobne",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/wyrazy-podobne.svg",
+     "alt": "Kafelki 3x², −5x, 7, x², 2x, −4, −2x² w trzech kolorach. Po pogrupowaniu kolorów: przy x² 3 + 1 − 2 = 2, przy x −5 + 2 = −3, liczby 7 − 4 = 3. Wynik 2x² − 3x + 3.",
+     "caption": "Wyrazy podobne mają tę samą literę w tej samej potędze. Dodajesz tylko liczby przed nimi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jednomian** to iloczyn liczby i liter, np. $5x^2$, $-3ab$, $\\frac12x$, a także sama liczba, np. $7$. Liczbę z przodu nazywamy **współczynnikiem**: w $-3ab$ jest nim $-3$. Gdy przed literą nic nie stoi, współczynnik to $1$ ($x^2=1\\cdot x^2$), a gdy sam minus – $-1$.\n\n**Suma algebraiczna** to kilka jednomianów połączonych plusami i minusami, np. $3x^2-5x+7$. Każdy jednomian w sumie nazywamy wyrazem.\n\n**Wyrazy podobne** mają **identyczną część z literami** – te same litery w tych samych potęgach. $3x^2$ i $-2x^2$ są podobne, ale $3x^2$ i $3x$ już nie. Wyrazy podobne możemy dodawać: dodajemy współczynniki, a litery przepisujemy bez zmian. To się nazywa **redukcja wyrazów podobnych**:\n\n\n$$\n3x^2-5x+7+x^2+2x-4=4x^2-3x+3.\n$$\n\n\n**Mnożenie jednomianów** jest łatwiejsze niż dodawanie, bo nie potrzebują być podobne: mnożysz liczby, a potęgi tej samej litery dodajesz, $2x^2\\cdot3x^3=6x^5$, $x\\cdot x=x^2$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "redukcja",
+      "$3x^2+5x^2=8x^2$",
+      "dodajesz współczynniki, litera i potęga zostają"
+     ],
+     [
+      "wyrazy niepodobne",
+      "$3x^2+5x$",
+      "nie da się ich połączyć – zostają osobno"
+     ],
+     [
+      "mnożenie jednomianów",
+      "$2x^2\\cdot3x^3=6x^5$",
+      "liczby mnożysz, wykładniki dodajesz"
+     ],
+     [
+      "potęgi o tej samej podstawie",
+      "$x^m\\cdot x^n=x^{m+n}$",
+      "$x\\cdot x=x^2$, a nie $2x$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening redukcji",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednej sumie z 5–7 wyrazami (z x², x i liczbami, czasem z dwiema literami), a ja ją upraszczam. Czekaj na moją odpowiedź, a przy błędzie pokaż, które wyrazy są podobne."
+    },
+    {
+     "label": "Kiedy wyrazy są podobne?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, kiedy dwa jednomiany są podobne, na przykładach z jedną i z dwiema literami (np. 3ab i −ba, 2x²y i 2xy²). Potem daj mi 8 par do oceny: podobne czy nie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Które jednomiany są podobne?",
+     "options": [
+      "$3x^2$ i $3x$",
+      "$-2ab$ i $5ba$",
+      "$4x$ i $4$",
+      "$x^2y$ i $xy^2$"
+     ],
+     "answer": 1,
+     "explanation": "$ab=ba$, więc $-2ab$ i $5ba$ mają tę samą część z literami. W pozostałych parach potęgi albo litery się różnią."
+    },
+    {
+     "id": "q1-2",
+     "question": "Po redukcji wyrażenie $5x-2x^2+3x+x^2$ jest równe",
+     "options": [
+      "$7x^2$",
+      "$8x-x^2$",
+      "$8x+3x^2$",
+      "$6x^3$"
+     ],
+     "answer": 1,
+     "explanation": "Przy $x$: $5+3=8$, przy $x^2$: $-2+1=-1$. Wynik $-x^2+8x$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Iloczyn $3x\\cdot(-2x^2)$ to",
+     "options": [
+      "$-6x^2$",
+      "$x^3$",
+      "$-6x^3$",
+      "$6x^3$"
+     ],
+     "answer": 2,
+     "explanation": "$3\\cdot(-2)=-6$ i $x\\cdot x^2=x^3$."
+    },
+    {
+     "id": "q1-4",
+     "question": "Ile wynosi współczynnik jednomianu $-x^3$?",
+     "options": [
+      "$3$",
+      "$0$",
+      "$1$",
+      "$-1$"
+     ],
+     "answer": 3,
+     "explanation": "$-x^3=-1\\cdot x^3$, więc współczynnik to $-1$."
+    }
+   ]
+  },
+  {
+   "id": "nawiasy",
+   "title": "Opuszczanie nawiasów",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/minus-nawias.svg",
+     "alt": "5x − (2x − 3 + x²) po opuszczeniu nawiasu daje 5x − 2x + 3 − x², bo minus zmienia znak każdego wyrazu w nawiasie; wynik −x² + 3x + 3. Obok zasady: plus przed nawiasem nic nie zmienia, minus zmienia każdy znak, liczba przed nawiasem mnoży każdy wyraz.",
+     "caption": "Minus przed nawiasem to mnożenie przez $-1$: zmienia znak każdego wyrazu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Żeby zredukować wyrazy podobne, najpierw trzeba **opuścić nawiasy**. Są trzy sytuacje:\n\n1. **Plus przed nawiasem** – nawias po prostu znika: $3x+(2x-5)=3x+2x-5=5x-5$.\n2. **Minus przed nawiasem** – nawias znika, a **każdy** wyraz w środku zmienia znak: $3x-(2x-5)=3x-2x+5=x+5$.\n3. **Liczba przed nawiasem** – mnożysz przez nią **każdy** wyraz w nawiasie: $4(x^2-2x+3)=4x^2-8x+12$. Gdy liczba jest ujemna, mnożysz ze znakiem: $-2(x-3)=-2x+6$.\n\nNajczęstszy błąd to zmiana znaku tylko pierwszego wyrazu: $-(2x-5)$ to $-2x+5$, a nie $-2x-5$.\n\nPrzykład z kilkoma nawiasami:\n\n\n$$\n3(x^2-2x)-(x^2-5x+1)=3x^2-6x-x^2+5x-1=2x^2-x-1.\n$$\n\n\nNa maturze tak wygląda część rachunku w prawie każdym zadaniu otwartym z równaniem albo z dowodem.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "plus przed nawiasem",
+      "$+(a-b)=a-b$",
+      "nic się nie zmienia"
+     ],
+     [
+      "minus przed nawiasem",
+      "$-(a-b+c)=-a+b-c$",
+      "każdy znak na przeciwny"
+     ],
+     [
+      "liczba przed nawiasem",
+      "$k(a+b)=ka+kb$",
+      "mnożysz każdy wyraz"
+     ],
+     [
+      "ujemna liczba przed nawiasem",
+      "$-2(x-3)=-2x+6$",
+      "minus razy minus to plus"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ćwicz ze mną nawiasy z minusem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wyrażeniu z nawiasami poprzedzonymi minusem albo liczbą ujemną, np. 4x − 3(2x − 1) − (x² − x). Ja opuszczam nawiasy i redukuję, Ty sprawdzasz każdy znak."
+    },
+    {
+     "label": "Dlaczego minus zmienia wszystkie znaki?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego −(a − b) = −a + b, pokazując to na liczbach i jako mnożenie przez −1. Potem daj mi 5 zadań do sprawdzenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Wyrażenie $7-(x-4)$ jest równe",
+     "options": [
+      "$3-x$",
+      "$11-x$",
+      "$3+x$",
+      "$11+x$"
+     ],
+     "answer": 1,
+     "explanation": "$7-x+4=11-x$. Wynik $3-x$ to zmiana znaku tylko przy $x$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Po opuszczeniu nawiasu $-3(x^2-2x+1)$ otrzymujemy",
+     "options": [
+      "$-3x^2-6x-3$",
+      "$-3x^2+6x-3$",
+      "$-3x^2-2x+1$",
+      "$3x^2-6x+3$"
+     ],
+     "answer": 1,
+     "explanation": "Każdy wyraz razy $-3$: $-3x^2+6x-3$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Wyrażenie $2(x+1)-(2x-3)$ po uproszczeniu to",
+     "options": [
+      "$5$",
+      "$-1$",
+      "$4x-1$",
+      "$4x+5$"
+     ],
+     "answer": 0,
+     "explanation": "$2x+2-2x+3=5$. Wyrazy z $x$ się redukują."
+    },
+    {
+     "id": "q2-4",
+     "question": "Ile wynosi $x-(x-1)-(1-x)$?",
+     "options": [
+      "$x$",
+      "$-x$",
+      "$x-2$",
+      "$2-x$"
+     ],
+     "answer": 0,
+     "explanation": "$x-x+1-1+x=x$."
+    }
+   ]
+  },
+  {
+   "id": "mnozenie",
+   "title": "Mnożenie sum: każdy wyraz przez każdy",
+   "widget": "mnozenie-nawiasow",
+   "body": "Jak pomnożyć $(x+3)(x+2)$? Wyobraź sobie prostokąt o bokach $x+3$ i $x+2$. Dzieli się on na cztery mniejsze prostokąty: $x\\cdot x$, $x\\cdot2$, $3\\cdot x$ i $3\\cdot2$. Pole całości to suma pól części:\n\n\n$$\n(x+3)(x+2)=x^2+2x+3x+6=x^2+5x+6.\n$$\n\n\nZasada: **każdy wyraz pierwszego nawiasu mnożysz przez każdy wyraz drugiego**, a potem redukujesz wyrazy podobne. Gdy nawiasy mają po dwa wyrazy, dostajesz $2\\cdot2=4$ iloczyny; gdy jeden ma dwa, a drugi trzy – $2\\cdot3=6$.\n\nPilnuj znaków. Każdy wyraz bierzesz **razem ze znakiem**, który stoi przed nim:\n\n\n$$\n(2x-1)(x+4)=2x^2+8x-x-4=2x^2+7x-4.\n$$\n\n\nGdy przed iloczynem nawiasów stoi minus, najpierw wymnóż nawiasy w nawiasie kwadratowym, a dopiero potem zmień znaki: $-(x+1)(x-2)=-[x^2-x-2]=-x^2+x+2$.\n\nW widżecie poniżej odsłaniaj iloczyny po kolei – wyrazy podobne mają ten sam kolor.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "jednomian razy suma",
+      "$a(b+c)=ab+ac$",
+      "liczba przed nawiasem mnoży każdy wyraz"
+     ],
+     [
+      "suma razy suma",
+      "$(a+b)(c+d)=ac+ad+bc+bd$",
+      "każdy przez każdy: $2\\cdot2=4$ iloczyny"
+     ],
+     [
+      "dwumian razy trójmian",
+      "$(a+b)(c+d+e)$: $6$ iloczynów",
+      "potem redukcja"
+     ],
+     [
+      "minus przed iloczynem",
+      "$-(A)(B)=-[A\\cdot B]$",
+      "najpierw mnożysz, potem zmieniasz znaki"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Mnożenie nawiasów krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym iloczynie, np. (x − 4)(2x + 3), (3x + 1)(x² − x + 2), −(x + 2)(x − 5). Ja wymnażam, a Ty sprawdzasz każdy z iloczynów osobno i redukcję."
+    },
+    {
+     "label": "Pokaż mi mnożenie jako pole prostokąta",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na rysunku prostokąta, dlaczego (a + b)(c + d) = ac + ad + bc + bd. Potem poproś mnie, żebym sam narysował taki prostokąt dla (x + 5)(x + 1)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Iloczyn $(x+5)(x-2)$ jest równy",
+     "options": [
+      "$x^2-10$",
+      "$x^2+3x-10$",
+      "$x^2-3x-10$",
+      "$x^2+7x-10$"
+     ],
+     "answer": 1,
+     "explanation": "$x^2-2x+5x-10=x^2+3x-10$. Wynik $x^2-10$ pomija wyrazy środkowe."
+    },
+    {
+     "id": "q3-2",
+     "question": "Ile iloczynów trzeba policzyć w $(x+1)(x^2-x+3)$?",
+     "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "Dwa wyrazy razy trzy wyrazy: $2\\cdot3=6$ iloczynów."
+    },
+    {
+     "id": "q3-3",
+     "question": "Współczynnik przy $x$ w iloczynie $(3x-2)(x+4)$ to",
+     "options": [
+      "$10$",
+      "$12$",
+      "$-2$",
+      "$14$"
+     ],
+     "answer": 0,
+     "explanation": "$3x\\cdot4+(-2)\\cdot x=12x-2x=10x$."
+    },
+    {
+     "id": "q3-4",
+     "question": "Wyrażenie $-(x-1)(x+3)$ jest równe",
+     "options": [
+      "$-x^2-2x+3$",
+      "$-x^2+2x-3$",
+      "$-x^2-2x-3$",
+      "$x^2+2x-3$"
+     ],
+     "answer": 0,
+     "explanation": "$(x-1)(x+3)=x^2+2x-3$, z minusem: $-x^2-2x+3$."
+    }
+   ]
+  },
+  {
+   "id": "wielomian",
+   "title": "Wielomian: stopień, współczynniki, wartość",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/wielomian.svg",
+     "alt": "Wielomian W(x) = 2x³ − 5x + 7 z podpisami: 2 to współczynnik przy x³, najwyższa potęga 3 to stopień, −5 to współczynnik przy x, 7 to wyraz wolny. Obok wartość W(2) = 2·8 − 10 + 7 = 13.",
+     "caption": "Stopień wielomianu to najwyższa potęga $x$, przy której stoi liczba różna od zera."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Wielomian jednej zmiennej** to suma jednomianów z jedną literą, zwykle $x$, zapisana od najwyższej potęgi: $W(x)=2x^3-5x+7$.\n\n- **Stopień** wielomianu to najwyższa potęga $x$ z niezerowym współczynnikiem. $W(x)=2x^3-5x+7$ ma stopień $3$.\n- **Współczynniki** to liczby przy kolejnych potęgach: przy $x^3$ jest $2$, przy $x^2$ jest $0$ (tego wyrazu brak), przy $x$ jest $-5$.\n- **Wyraz wolny** to liczba bez $x$: tutaj $7$.\n\nStopień iloczynu to **suma stopni**: $(x^2+1)(2x^3-x)$ ma stopień $2+3=5$, a współczynnik przy $x^5$ to $1\\cdot2=2$. Nie trzeba wymnażać wszystkiego, żeby to wiedzieć.\n\n**Wartość wielomianu** $W(a)$ liczysz, podstawiając $x=a$: $W(2)=2\\cdot2^3-5\\cdot2+7=13$. Ciekawostka: $W(0)$ to zawsze wyraz wolny, a $W(1)$ to suma wszystkich współczynników.\n\n**Równość wielomianów.** Dwa wielomiany są równe, gdy mają te same współczynniki przy tych samych potęgach. Jeśli $x^2+bx+c=(x-3)(x+1)=x^2-2x-3$, to $b=-2$ i $c=-3$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "stopień",
+      "$W(x)=a_nx^n+\\ldots+a_0,\\ a_n\\neq0$",
+      "najwyższa potęga z liczbą różną od zera"
+     ],
+     [
+      "stopień iloczynu",
+      "$\\text{st}(W\\cdot V)=\\text{st}\\,W+\\text{st}\\,V$",
+      "stopnie się dodaje"
+     ],
+     [
+      "wartość",
+      "$W(a)$",
+      "podstawiasz $x=a$"
+     ],
+     [
+      "wyraz wolny i suma współczynników",
+      "$W(0)=a_0,\\ \\ W(1)=a_n+\\ldots+a_0$",
+      "szybkie sprawdzenie rachunków"
+     ],
+     [
+      "równość wielomianów",
+      "te same współczynniki przy tych samych potęgach",
+      "porównujesz liczby przy $x^2$, $x$ i wyrazy wolne"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Stopień i współczynniki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi wielomiany, także jako iloczyny nawiasów (np. (2x − 1)(x³ + 4)), i pytaj o stopień, współczynnik przy najwyższej potędze i wyraz wolny. Pokaż mi, jak to odczytać bez wymnażania wszystkiego."
+    },
+    {
+     "label": "Zadania na równość wielomianów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania typu: dla jakich a i b wielomiany x² + ax + b oraz (x − 2)(x + 5) są równe. Prowadź mnie krok po kroku."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Stopień wielomianu $W(x)=4x^2-x^5+3$ to",
+     "options": [
+      "$2$",
+      "$4$",
+      "$5$",
+      "$3$"
+     ],
+     "answer": 2,
+     "explanation": "Najwyższa potęga z niezerowym współczynnikiem to $x^5$ (współczynnik $-1$)."
+    },
+    {
+     "id": "q4-2",
+     "question": "Dla $W(x)=x^3-2x^2+4$ wartość $W(-1)$ to",
+     "options": [
+      "$1$",
+      "$5$",
+      "$3$",
+      "$7$"
+     ],
+     "answer": 0,
+     "explanation": "$(-1)^3-2\\cdot(-1)^2+4=-1-2+4=1$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Jaki stopień ma wielomian $(x^3+2)(3x^2-1)$?",
+     "options": [
+      "$6$",
+      "$5$",
+      "$3$",
+      "$9$"
+     ],
+     "answer": 1,
+     "explanation": "Stopnie się dodaje: $3+2=5$. Wynik $6$ to pomnożenie stopni."
+    },
+    {
+     "id": "q4-4",
+     "question": "Wielomiany $x^2+bx+c$ i $(x-4)(x+2)$ są równe. Wtedy",
+     "options": [
+      "$b=2,\\ c=-8$",
+      "$b=-2,\\ c=-8$",
+      "$b=-2,\\ c=8$",
+      "$b=6,\\ c=-8$"
+     ],
+     "answer": 1,
+     "explanation": "$(x-4)(x+2)=x^2-2x-8$, więc $b=-2$, $c=-8$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: wielomiany wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ciekawostki-wielomiany.svg",
+     "alt": "Trzy ramki. Pole działki o bokach x + 3 i x + 5 to x² + 8x + 15. Wysokość piłki po t sekundach h(t) = −5t² + 10t + 1, po 1 sekundzie 6 m. Litery w komputerze rysuje się krzywymi Béziera, czyli wielomianami 3. stopnia.",
+     "caption": "Wielomiany opisują pola, ruch i kształty na ekranie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem: pokazuje, gdzie spotkasz wielomiany poza szkołą.\n\n- **Pole i objętość.** Pudełko o wymiarach $x$, $x+2$ i $x+5$ ma objętość $x(x+2)(x+5)=x^3+7x^2+10x$ – wielomian 3. stopnia.\n- **Rzut piłką.** Wysokość piłki rzuconej do góry opisuje wielomian 2. stopnia, np. $h(t)=-5t^2+10t+1$ (metry po $t$ sekundach). Liczba $-5$ bierze się z przyspieszenia ziemskiego.\n- **Litery na ekranie.** Fonty i rysunki wektorowe składają się z krzywych Béziera, które są wielomianami 3. stopnia. Każda litera, którą teraz czytasz, to kilka takich wielomianów.\n- **Kalkulator.** Gdy kalkulator liczy $\\sin x$, w środku często używa wielomianu, który bardzo dobrze go przybliża.\n- **Sztuczka z $W(1)$.** Suma współczynników wielomianu $(x+1)^{10}$ po wymnożeniu to $W(1)=2^{10}=1024$ – bez wymnażania.",
+   "aiPrompts": [
+    {
+     "label": "Wielomiany w fizyce i grach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 4 przykłady, gdzie wielomiany opisują coś realnego (rzut, objętość pudełka, krzywa w grze komputerowej, przybliżenie funkcji w kalkulatorze). Do każdego zadaj mi proste pytanie z obliczeniem wartości."
+    },
+    {
+     "label": "Zagadka z pudełkiem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie: z kartonu 20 × 30 cm wycinamy w rogach kwadraty o boku x i składamy pudełko. Pomóż mi zapisać objętość jako wielomian i policzyć ją dla kilku x."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Piłka: $h(t)=-5t^2+10t+1$. Na jakiej wysokości jest po $2$ sekundach?",
+     "options": [
+      "$1$ m",
+      "$41$ m",
+      "$21$ m",
+      "$-1$ m"
+     ],
+     "answer": 0,
+     "explanation": "$-5\\cdot4+20+1=1$ m."
+    },
+    {
+     "id": "q5-2",
+     "question": "Suma współczynników wielomianu $(x+1)^5$ po wymnożeniu wynosi",
+     "options": [
+      "$5$",
+      "$10$",
+      "$32$",
+      "$25$"
+     ],
+     "answer": 2,
+     "explanation": "To $W(1)=2^5=32$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Objętość pudełka $x\\cdot(x+1)\\cdot(x+2)$ jest wielomianem stopnia",
+     "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "Trzy czynniki stopnia $1$: $1+1+1=3$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pulapki-wielomiany.svg",
+     "alt": "Pięć błędów: 3x + 2x² = 5x³ (to nie są wyrazy podobne); x·x = 2x zamiast x²; −(2x − 5) = −2x − 5 zamiast −2x + 5; (x + 3)(x + 2) = x² + 6 zamiast x² + 5x + 6; stopień 2x³ − 5x + 7 podany jako 1 zamiast 3.",
+     "caption": "Najwięcej punktów ucieka przez znaki przy opuszczaniu nawiasów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Odpowiedzi w zadaniach zamkniętych są układane tak, żeby złapać te pomyłki:\n\n1. **Dodawanie niepodobnych.** $3x+2x^2$ się nie upraszcza. $5x^3$ to błąd.\n2. **$x\\cdot x=2x$.** Dobrze: $x\\cdot x=x^2$, a $x+x=2x$.\n3. **Minus tylko przy pierwszym wyrazie.** $-(2x-5)=-2x+5$.\n4. **Gubienie wyrazów środkowych.** $(x+3)(x+2)$ to cztery iloczyny, a nie dwa: $x^2+5x+6$.\n5. **Znaki w iloczynie.** $(-1)\\cdot(-4)=+4$, a $(-1)\\cdot4=-4$. Bierz każdy wyraz z jego znakiem.\n6. **Stopień iloczynu** to suma stopni, a nie iloczyn: $(x^2+1)(x^3-1)$ ma stopień $5$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$3x+2x^2=5x^3$",
+      "$2x^2+3x$",
+      "to nie są wyrazy podobne"
+     ],
+     [
+      "$x\\cdot x=2x$",
+      "$x\\cdot x=x^2$",
+      "wykładniki się dodaje"
+     ],
+     [
+      "$-(2x-5)=-2x-5$",
+      "$-2x+5$",
+      "minus zmienia każdy znak"
+     ],
+     [
+      "$(x+3)(x+2)=x^2+6$",
+      "$x^2+5x+6$",
+      "każdy przez każdy"
+     ],
+     [
+      "st. $(x^2+1)(x^3-1)=6$",
+      "$5$",
+      "stopnie się dodaje"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd w mnożeniu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu z mnożeniem nawiasów albo opuszczaniem nawiasów, czasem z błędem w znaku albo zgubionym wyrazem. Mam wskazać błąd i poprawić. 8 rund."
+    },
+    {
+     "label": "Mini-test z wielomianów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jednomiany, wielomiany i działania na nich (redukcja wyrazów podobnych, opuszczanie nawiasów, mnożenie sum). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD z redukcji, nawiasów, mnożenia sum i stopnia wielomianu. Błędne odpowiedzi niech będą typowymi pomyłkami. Po jednym pytaniu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Wyrażenie $x^2-(3x-x^2)$ jest równe",
+     "options": [
+      "$-3x$",
+      "$2x^2-3x$",
+      "$2x^2+3x$",
+      "$3x$"
+     ],
+     "answer": 1,
+     "explanation": "$x^2-3x+x^2=2x^2-3x$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Iloczyn $(x-1)(x-1)$ to",
+     "options": [
+      "$x^2+1$",
+      "$x^2-1$",
+      "$x^2-2x+1$",
+      "$x^2-2x-1$"
+     ],
+     "answer": 2,
+     "explanation": "$x^2-x-x+1=x^2-2x+1$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Iloczyn $2x^3\\cdot x^2$ to",
+     "options": [
+      "$2x^6$",
+      "$2x^5$",
+      "$3x^5$",
+      "$2x^9$"
+     ],
+     "answer": 1,
+     "explanation": "Wykładniki dodajemy: $3+2=5$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Minus przed nawiasem",
+   "problem": "Uprość wyrażenie $(4x^{2}-3x+2)-(x^{2}-5x-1)$.",
+   "steps": [
+    {
+     "explain": "Opuszczamy nawiasy. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$(4x^{2}-3x+2)-(x^{2}-5x-1)=4x^{2}-3x+2-x^{2}+5x+1$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=3x^{2}+2x+3$"
+    }
+   ],
+   "answer": "$3x^{2}+2x+3$",
+   "sketch": {
+    "alt": "Minus zmienia każdy znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x² − 3x + 2 − x² + 5x + 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Liczby przed nawiasami",
+   "problem": "Uprość wyrażenie $2(x^{2}-3x)-3(x-4)$.",
+   "steps": [
+    {
+     "explain": "Opuszczamy nawiasy. Liczba przed nawiasem mnoży każdy wyraz w środku. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$2(x^{2}-3x)-3(x-4)=2x^{2}-6x-3x+12$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=2x^{2}-9x+12$"
+    }
+   ],
+   "answer": "$2x^{2}-9x+12$",
+   "sketch": {
+    "alt": "Mnożymy każdy wyraz",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x² − 6x − 3x + 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "jednomian-suma",
+    "wyrazy-podobne"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Iloczyn dwóch dwumianów",
+   "problem": "Wykonaj mnożenie $(x-3)(x+5)$.",
+   "steps": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x-3)(x+5)=x^{2}+5x-3x-15$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=x^{2}+2x-15$"
+    }
+   ],
+   "answer": "$x^{2}+2x-15$",
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x·x + x·5 − 3·x − 3·5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dwumian razy trójmian",
+   "problem": "Wykonaj mnożenie $(2x+1)(x^2-3x+2)$.",
+   "steps": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(2x+1)(x^{2}-3x+2)=2x^{3}-6x^{2}+4x+x^{2}-3x+2$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=2x^{3}-5x^{2}+x+2$"
+    }
+   ],
+   "answer": "$2x^{3}-5x^{2}+x+2$",
+   "sketch": {
+    "alt": "2 · 3 = 6 iloczynów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x·x² + 2x·(−3x) + 2x·2",
+       "+ 1·x² + 1·(−3x) + 1·2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum",
+    "potegi"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Minus przed iloczynem",
+   "problem": "Uprość wyrażenie $3x^2-(x-2)(x+4)$.",
+   "steps": [
+    {
+     "explain": "Najpierw wymnażamy nawiasy, a dopiero potem zmieniamy znaki, bo minus stoi przed całym iloczynem.",
+     "work": "$(x-2)(x+4)=x^2+4x-2x-8=x^2+2x-8$"
+    },
+    {
+     "explain": "Teraz minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$-(x^2+2x-8)=-x^2-2x+8$"
+    },
+    {
+     "explain": "Dodajemy pierwszą część i redukujemy.",
+     "work": "$3x^2-x^2-2x+8=2x^2-2x+8$"
+    }
+   ],
+   "answer": "$2x^2-2x+8$",
+   "sketch": {
+    "alt": "Najpierw mnożenie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 2)(x + 4) = x² + 2x − 8",
+       "potem znaki"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum",
+    "nawias-minus"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Stopień bez wymnażania",
+   "problem": "Podaj stopień, współczynnik przy najwyższej potędze i wyraz wolny wielomianu $W(x)=(3x^2-1)(-2x^3+x+4)$.",
+   "steps": [
+    {
+     "explain": "Stopień iloczynu to suma stopni czynników. Pierwszy nawias ma stopień $2$, drugi $3$.",
+     "work": "$2+3=5$"
+    },
+    {
+     "explain": "Najwyższa potęga powstaje z pomnożenia najwyższych potęg. Ich współczynniki mnożymy.",
+     "work": "$3x^2\\cdot(-2x^3)=-6x^5$"
+    },
+    {
+     "explain": "Wyraz wolny to iloczyn wyrazów wolnych (bez $x$).",
+     "work": "$(-1)\\cdot4=-4$"
+    }
+   ],
+   "answer": "stopień $5$, współczynnik $-6$, wyraz wolny $-4$",
+   "sketch": {
+    "alt": "Najwyższe i najniższe",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x² · (−2x³) = −6x⁵",
+       "(−1) · 4 = −4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wielomian"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Równość wielomianów",
+   "problem": "Wyznacz $a$ i $b$ tak, żeby wielomiany $x^2+bx-6$ i $(x+a)(x-3)$ były równe.",
+   "steps": [
+    {
+     "explain": "Wymnażamy prawą stronę.",
+     "work": "$(x+a)(x-3)=x^2-3x+ax-3a=x^2+(a-3)x-3a$"
+    },
+    {
+     "explain": "Porównujemy wyrazy wolne obu wielomianów.",
+     "work": "$-3a=-6\\ \\Rightarrow\\ a=2$"
+    },
+    {
+     "explain": "Porównujemy współczynniki przy $x$.",
+     "work": "$b=a-3=2-3=-1$"
+    }
+   ],
+   "answer": "$a=2$, $b=-1$",
+   "sketch": {
+    "alt": "Porównaj współczynniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + (a − 3)x − 3a",
+       "x² + bx − 6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownosc-wielomianow",
+    "mnozenie-sum"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Po redukcji wyrazów podobnych wyrażenie $2x^2-4x+x^2+7x-1$ jest równe",
+   "options": {
+    "A": "$3x^{4}+3x^{2}-1$",
+    "B": "$3x^{2}+3x-1$",
+    "C": "$x^{2}+3x-1$",
+    "D": "$3x^{2}-11x-1$"
+   },
+   "answer": "B",
+   "explanation": "Przy $x^2$: $2+1=3$, przy $x$: $-4+7=3$. Wynik $3x^2+3x-1$.",
+   "sketch": {
+    "alt": "Grupuj kolory",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x²: 2 + 1",
+       "x: −4 + 7"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wyrazy-podobne"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wyrażenie $5x-(2x-3)$ jest równe",
+   "options": {
+    "A": "$3x-3$",
+    "B": "$7x-3$",
+    "C": "$5x+3$",
+    "D": "$3x+3$"
+   },
+   "answer": "D",
+   "explanation": "$5x-(2x-3)=5x-2x+3=3x+3$.",
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x-(2x-3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "nawias-minus"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wyrażenie $3(x^{2}-2)-2(x^{2}-x)$ jest równe",
+   "options": {
+    "A": "$x^{2}-2x-6$",
+    "B": "$x^{2}+2x-6$",
+    "C": "$5x^{2}-2x-6$",
+    "D": "$x^{2}-x-6$"
+   },
+   "answer": "B",
+   "explanation": "$3(x^{2}-2)-2(x^{2}-x)=3x^{2}-6-2x^{2}+2x=x^{2}+2x-6$.",
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3(x² − 2) − 2(x² − x)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "nawias-minus",
+    "jednomian-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Iloczyn $-2x^2\\cdot 4x^3$ jest równy",
+   "options": {
+    "A": "$-8x^{6}$",
+    "B": "$2x^{5}$",
+    "C": "$-8x^{5}$",
+    "D": "$-6x^{5}$"
+   },
+   "answer": "C",
+   "explanation": "$-2\\cdot4=-8$ i $x^2\\cdot x^3=x^5$.",
+   "sketch": {
+    "alt": "Liczby razy, potęgi plus",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−2 · 4 = −8",
+       "x² · x³ = x⁵"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "potegi"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Iloczyn $(x+4)(x-3)$ jest równy",
+   "options": {
+    "A": "$x^{2}+x-12$",
+    "B": "$x^{2}-12$",
+    "C": "$x^{2}-x-12$",
+    "D": "$x^{2}+7x-12$"
+   },
+   "answer": "A",
+   "explanation": "$(x+4)(x-3)=x^{2}-3x+4x-12=x^{2}+x-12$.",
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 4)(x − 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Iloczyn $(3x-1)(2x+5)$ jest równy",
+   "options": {
+    "A": "$6x^{2}-5$",
+    "B": "$6x^{2}+17x-5$",
+    "C": "$6x^{2}+13x-5$",
+    "D": "$6x^{2}+15x-5$"
+   },
+   "answer": "C",
+   "explanation": "$(3x-1)(2x+5)=6x^{2}+15x-2x-5=6x^{2}+13x-5$.",
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3x − 1)(2x + 5)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wyrażenie $(x-2)(x+2)-x(x-1)$ jest równe",
+   "options": {
+    "A": "$x-4$",
+    "B": "$-x-4$",
+    "C": "$2x^{2}-x-4$",
+    "D": "$x+4$"
+   },
+   "answer": "A",
+   "explanation": "$x^2-4-x^2+x=x-4$.",
+   "sketch": {
+    "alt": "Dwa iloczyny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 4",
+       "− (x² − x)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum",
+    "nawias-minus"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Stopień wielomianu $W(x)=7-3x+2x^4-x^2$ jest równy",
+   "options": {
+    "A": "$7$",
+    "B": "$4$",
+    "C": "$2$",
+    "D": "$1$"
+   },
+   "answer": "B",
+   "explanation": "Najwyższa potęga $x$ z niezerowym współczynnikiem to $x^4$.",
+   "sketch": {
+    "alt": "Najwyższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x⁴"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wielomian"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $W(x)=(2x^3-1)(x^2+3)$ ma stopień",
+   "options": {
+    "A": "$6$",
+    "B": "$3$",
+    "C": "$9$",
+    "D": "$5$"
+   },
+   "answer": "D",
+   "explanation": "Stopnie się dodaje: $3+2=5$.",
+   "sketch": {
+    "alt": "Suma stopni",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 + 2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wielomian"
+   ],
+   "note": "Wzorowane na typie zadania CKE: stopień iloczynu wielomianów. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomiany $W(x)=x^2+ax+b$ i $V(x)=(x+3)(x-5)$ są równe, gdy",
+   "options": {
+    "A": "$a=2,\\ b=-15$",
+    "B": "$a=-2,\\ b=15$",
+    "C": "$a=-2,\\ b=-15$",
+    "D": "$a=8,\\ b=-15$"
+   },
+   "answer": "C",
+   "explanation": "$(x+3)(x-5)=x^2-2x-15$, więc $a=-2$, $b=-15$.",
+   "sketch": {
+    "alt": "Porównaj",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 2x − 15"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownosc-wielomianow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równość wielomianów. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz $W(-2)$ dla $W(x)=x^3+3x^2-x+1$.",
+   "answer": 7,
+   "answerLatex": "$7$",
+   "explanation": "$-8+12+2+1=7$.",
+   "sketch": {
+    "alt": "Podstaw x = −2",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−2)³ + 3·(−2)² − (−2) + 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc-wielomianu"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Podaj współczynnik przy $x$ w iloczynie $(x-6)(x+2)$.",
+   "answer": -4,
+   "answerLatex": "$-4$",
+   "explanation": "$2x-6x=-4x$.",
+   "sketch": {
+    "alt": "Wyrazy środkowe",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 2 + (−6) · x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj wyraz wolny wielomianu $W(x)=(2x-3)(x^2+x-4)$.",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "$(-3)\\cdot(-4)=12$.",
+   "sketch": {
+    "alt": "Wyrazy wolne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−3) · (−4)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wielomian"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oblicz sumę współczynników wielomianu $W(x)=(x^2-3x+1)(2x+5)$ (wskazówka: to $W(1)$).",
+   "answer": -7,
+   "answerLatex": "$-7$",
+   "explanation": "$W(1)=(1-3+1)(2+5)=-1\\cdot7=-7$.",
+   "sketch": {
+    "alt": "W(1)",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(1 − 3 + 1)(2 + 5)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc-wielomianu"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj współczynnik przy $x^2$ w wyrażeniu $(x+1)(x-1)-3(x^2-2x)$.",
+   "answer": -2,
+   "answerLatex": "$-2$",
+   "explanation": "$x^2-1-3x^2+6x=-2x^2+6x-1$.",
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 1 − 3x² + 6x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum",
+    "nawias-minus"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Uprość wyrażenie $(2x+3)(x-1)-(x+2)(x-2)$.",
+   "solution": [
+    {
+     "explain": "Wymnażamy pierwszy iloczyn.",
+     "work": "$(2x+3)(x-1)=2x^2-2x+3x-3=2x^2+x-3$"
+    },
+    {
+     "explain": "Wymnażamy drugi iloczyn.",
+     "work": "$(x+2)(x-2)=x^2-2x+2x-4=x^2-4$"
+    },
+    {
+     "explain": "Odejmujemy: minus przed drugim nawiasem zmienia znaki.",
+     "work": "$2x^2+x-3-(x^2-4)=2x^2+x-3-x^2+4=x^2+x+1$"
+    }
+   ],
+   "answer": "$x^2+x+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne wymnożenie obu iloczynów."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawne odjęcie i wynik $x^2+x+1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Ile wynosi $(2x+3)(x-1)$?",
+     "options": [
+      {
+       "text": "$2x^{2}+x-3$"
+      },
+      {
+       "text": "$2x^{2}-3$"
+      },
+      {
+       "text": "$2x^{2}-x-3$"
+      },
+      {
+       "text": "$2x^{2}+5x-3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x^2-2x+3x-3$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Ile wynosi $(x+2)(x-2)$?",
+     "options": [
+      {
+       "text": "$x^{2}+4$"
+      },
+      {
+       "text": "$x^{2}-4x-4$"
+      },
+      {
+       "text": "$x^{2}-4$"
+      },
+      {
+       "text": "$x^{2}+4x-4$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Wyrazy środkowe się redukują.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 1,
+     "explain": "$-3+4=1$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa iloczyny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x + 3)(x − 1)",
+       "− (x + 2)(x − 2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum",
+    "nawias-minus"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wyrażeń algebraicznych. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wyznacz $a$ i $b$ tak, aby wielomiany $W(x)=(x-2)(x^2+ax+4)$ i $V(x)=x^3+bx^2-2x-8$ były równe.",
+   "solution": [
+    {
+     "explain": "Wymnażamy prawą stronę: każdy wyraz przez każdy.",
+     "work": "$(x-2)(x^2+ax+4)=x^3+ax^2+4x-2x^2-2ax-8$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne.",
+     "work": "$=x^3+(a-2)x^2+(4-2a)x-8$"
+    },
+    {
+     "explain": "Porównujemy z $x^3+bx^2-2x-8$: współczynnik przy $x$ daje $a$.",
+     "work": "$4-2a=-2\\ \\Rightarrow\\ a=3$"
+    },
+    {
+     "explain": "Współczynnik przy $x^2$ daje $b$.",
+     "work": "$b=a-2=1$"
+    }
+   ],
+   "answer": "$a=3$, $b=1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wymnożenie i uporządkowanie $W(x)=x^3+(a-2)x^2+(4-2a)x-8$."
+    },
+    {
+     "points": 2,
+     "criterion": "Wyznaczenie $a=3$ i $b=1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest współczynnik przy $x$ po wymnożeniu prawej strony?",
+     "options": [
+      {
+       "text": "$4+2a$"
+      },
+      {
+       "text": "$4-2a$"
+      },
+      {
+       "text": "$-2a$"
+      },
+      {
+       "text": "$a-2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4x-2ax=(4-2a)x$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $a$.",
+     "answer": 3,
+     "explain": "$4-2a=-2$, więc $a=3$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $b$.",
+     "answer": 1,
+     "explain": "$b=a-2=1$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Porównaj współczynniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + (a − 2)x² + (4 − 2a)x − 8",
+       "x³ + bx² − 2x − 8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownosc-wielomianow",
+    "mnozenie-sum"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równość wielomianów. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z prostokątnej płyty o bokach $x+6$ i $x+4$ (w dm) wycięto kwadrat o boku $x$. Zapisz pole pozostałej części jako wielomian i oblicz je dla $x=3$.",
+   "solution": [
+    {
+     "explain": "Pole dużego prostokąta: boki $x+6$ i $x+4$.",
+     "work": "$(x+6)(x+4)=x^2+10x+24$"
+    },
+    {
+     "explain": "Pole wyciętego kwadratu: bok $x$.",
+     "work": "$x\\cdot x=x^2$"
+    },
+    {
+     "explain": "Pole figury to różnica pól.",
+     "work": "$x^2+10x+24-x^2=10x+24$"
+    },
+    {
+     "explain": "Podstawiamy $x=3$.",
+     "work": "$10\\cdot3+24=54$"
+    }
+   ],
+   "answer": "$10x+24$, czyli $54$ dm²",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie pola jako $(x+6)(x+4)-x^2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Uproszczenie do $10x+24$ i pole $54$ dm²."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Ile wynosi pole dużego prostokąta?",
+     "options": [
+      {
+       "text": "$x^{2}+24$"
+      },
+      {
+       "text": "$2x+10$"
+      },
+      {
+       "text": "$x^{2}+10x+24$"
+      },
+      {
+       "text": "$x^{2}+10x+10$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x+6)(x+4)$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim wyrażeniem opisać pole figury po wycięciu kwadratu?",
+     "options": [
+      {
+       "text": "$10x+24$"
+      },
+      {
+       "text": "$2x^{2}+10x+24$"
+      },
+      {
+       "text": "$10x$"
+      },
+      {
+       "text": "$x^{2}+24$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^2$ się redukuje.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole dla $x=3$.",
+     "answer": 54,
+     "explain": "$30+24=54$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Prostokąt z wyciętym kwadratem",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prostokąt: (x + 6) × (x + 4)",
+       "wycięty kwadrat: x × x",
+       "pole = prostokąt − kwadrat"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wielomian w zadaniu geometrycznym. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $(3x^{2}-2x+5)-(x^{2}+4x-1)$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$(3x^{2}-2x+5)-(x^{2}+4x-1)=3x^{2}-2x+5-x^{2}-4x+1$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=2x^{2}-6x+6$"
+    }
+   ],
+   "answer": "$2x^{2}-6x+6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(3x^{2}-2x+5)-(x^{2}+4x-1)=3x^{2}-2x+5-x^{2}-4x+1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{2}-6x+6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 2,
+     "explain": "$2x^{2}-6x+6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": -6,
+     "explain": "$2x^{2}-6x+6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 6,
+     "explain": "$2x^{2}-6x+6$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3x² − 2x + 5) − (x² + 4x − 1)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $2(x^{2}-x)-(3x-4)$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Liczba przed nawiasem mnoży każdy wyraz w środku. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$2(x^{2}-x)-(3x-4)=2x^{2}-2x-3x+4$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=2x^{2}-5x+4$"
+    }
+   ],
+   "answer": "$2x^{2}-5x+4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2(x^{2}-x)-(3x-4)=2x^{2}-2x-3x+4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{2}-5x+4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 2,
+     "explain": "$2x^{2}-5x+4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": -5,
+     "explain": "$2x^{2}-5x+4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 4,
+     "explain": "$2x^{2}-5x+4$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2(x² − x) − (3x − 4)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $-3(x-2)+(x^{2}+3x)$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Liczba przed nawiasem mnoży każdy wyraz w środku. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$-3(x-2)+(x^{2}+3x)=-3x+6+x^{2}+3x$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=x^{2}+6$"
+    }
+   ],
+   "answer": "$x^{2}+6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $-3(x-2)+(x^{2}+3x)=-3x+6+x^{2}+3x$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 1,
+     "explain": "$x^{2}+6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 0,
+     "explain": "$x^{2}+6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 6,
+     "explain": "$x^{2}+6$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−3(x − 2) + (x² + 3x)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $4(x^{2}-1)-2(2x^{2}-x+3)$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Liczba przed nawiasem mnoży każdy wyraz w środku. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$4(x^{2}-1)-2(2x^{2}-x+3)=4x^{2}-4-4x^{2}+2x-6$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=2x-10$"
+    }
+   ],
+   "answer": "$2x-10$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x-10$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 2,
+     "explain": "$2x-10$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -10,
+     "explain": "$2x-10$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4(x² − 1) − 2(2x² − x + 3)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $(x^{3}-2x)-(x^{3}-x^{2}-2x)$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$(x^{3}-2x)-(x^{3}-x^{2}-2x)=x^{3}-2x-x^{3}+x^{2}+2x$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=x^{2}$"
+    }
+   ],
+   "answer": "$x^{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x^{3}-2x)-(x^{3}-x^{2}-2x)=x^{3}-2x-x^{3}+x^{2}+2x$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 1,
+     "explain": "$x^{2}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 0,
+     "explain": "$x^{2}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 0,
+     "explain": "$x^{2}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x³ − 2x) − (x³ − x² − 2x)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: upraszczanie wyrażeń algebraicznych. Dane i treść zmienione.",
+   "problem": "Uprość wyrażenie $5x-2(x^{2}-3x+1)+2x^{2}$ i podaj wynik w postaci wielomianu uporządkowanego.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Liczba przed nawiasem mnoży każdy wyraz w środku. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$5x-2(x^{2}-3x+1)+2x^{2}=5x-2x^{2}+6x-2+2x^{2}$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=11x-2$"
+    }
+   ],
+   "answer": "$11x-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $11x-2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 11,
+     "explain": "$11x-2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -2,
+     "explain": "$11x-2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne",
+    "jednomian-suma"
+   ],
+   "sketch": {
+    "alt": "Opuść nawiasy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x − 2(x² − 3x + 1) + 2x²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(x+7)(x-2)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x+7)(x-2)=x^{2}-2x+7x-14$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=x^{2}+5x-14$"
+    }
+   ],
+   "answer": "$x^{2}+5x-14$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+7)(x-2)=x^{2}-2x+7x-14$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+5x-14$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 5,
+     "explain": "$x^{2}+5x-14$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -14,
+     "explain": "$x^{2}+5x-14$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 7)(x − 2)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(2x-3)(x+4)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(2x-3)(x+4)=2x^{2}+8x-3x-12$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=2x^{2}+5x-12$"
+    }
+   ],
+   "answer": "$2x^{2}+5x-12$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(2x-3)(x+4)=2x^{2}+8x-3x-12$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{2}+5x-12$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 5,
+     "explain": "$2x^{2}+5x-12$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -12,
+     "explain": "$2x^{2}+5x-12$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x − 3)(x + 4)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(3x+1)(3x-1)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(3x+1)(3x-1)=9x^{2}-3x+3x-1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=9x^{2}-1$"
+    }
+   ],
+   "answer": "$9x^{2}-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(3x+1)(3x-1)=9x^{2}-3x+3x-1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9x^{2}-1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 0,
+     "explain": "$9x^{2}-1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -1,
+     "explain": "$9x^{2}-1$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3x + 1)(3x − 1)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(x-5)(2x-1)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x-5)(2x-1)=2x^{2}-x-10x+5$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=2x^{2}-11x+5$"
+    }
+   ],
+   "answer": "$2x^{2}-11x+5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-5)(2x-1)=2x^{2}-x-10x+5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{2}-11x+5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": -11,
+     "explain": "$2x^{2}-11x+5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 5,
+     "explain": "$2x^{2}-11x+5$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 5)(2x − 1)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(-x+4)(x+3)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(-x+4)(x+3)=-x^{2}-3x+4x+12$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=-x^{2}+x+12$"
+    }
+   ],
+   "answer": "$-x^{2}+x+12$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(-x+4)(x+3)=-x^{2}-3x+4x+12$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-x^{2}+x+12$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 1,
+     "explain": "$-x^{2}+x+12$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 12,
+     "explain": "$-x^{2}+x+12$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−x + 4)(x + 3)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(2x+5)(2x+5)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(2x+5)(2x+5)=4x^{2}+10x+10x+25$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=4x^{2}+20x+25$"
+    }
+   ],
+   "answer": "$4x^{2}+20x+25$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(2x+5)(2x+5)=4x^{2}+10x+10x+25$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4x^{2}+20x+25$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 4,
+     "explain": "$2\\cdot2=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 20,
+     "explain": "$4x^{2}+20x+25$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 25,
+     "explain": "$4x^{2}+20x+25$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Każdy przez każdy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x + 5)(2x + 5)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(x+2)(x^{2}-x+3)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x+2)(x^{2}-x+3)=x^{3}-x^{2}+3x+2x^{2}-2x+6$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=x^{3}+x^{2}+x+6$"
+    }
+   ],
+   "answer": "$x^{3}+x^{2}+x+6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+2)(x^{2}-x+3)=x^{3}-x^{2}+3x+2x^{2}-2x+6$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{3}+x^{2}+x+6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 6,
+     "explain": "$2\\cdot3=6$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 1,
+     "explain": "$x^{3}+x^{2}+x+6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 6,
+     "explain": "$x^{3}+x^{2}+x+6$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum",
+    "potegi"
+   ],
+   "sketch": {
+    "alt": "2 · 3 = 6 iloczynów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 2)(x² − x + 3)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(x-1)(x^{2}+x+1)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x-1)(x^{2}+x+1)=x^{3}+x^{2}+x-x^{2}-x-1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=x^{3}-1$"
+    }
+   ],
+   "answer": "$x^{3}-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-1)(x^{2}+x+1)=x^{3}+x^{2}+x-x^{2}-x-1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{3}-1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 6,
+     "explain": "$2\\cdot3=6$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 0,
+     "explain": "$x^{3}-1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -1,
+     "explain": "$x^{3}-1$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum",
+    "potegi"
+   ],
+   "sketch": {
+    "alt": "2 · 3 = 6 iloczynów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 1)(x² + x + 1)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(2x-1)(x^{2}+4x-2)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(2x-1)(x^{2}+4x-2)=2x^{3}+8x^{2}-4x-x^{2}-4x+2$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=2x^{3}+7x^{2}-8x+2$"
+    }
+   ],
+   "answer": "$2x^{3}+7x^{2}-8x+2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(2x-1)(x^{2}+4x-2)=2x^{3}+8x^{2}-4x-x^{2}-4x+2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{3}+7x^{2}-8x+2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 6,
+     "explain": "$2\\cdot3=6$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 7,
+     "explain": "$2x^{3}+7x^{2}-8x+2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 2,
+     "explain": "$2x^{3}+7x^{2}-8x+2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum",
+    "potegi"
+   ],
+   "sketch": {
+    "alt": "2 · 3 = 6 iloczynów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x − 1)(x² + 4x − 2)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: mnożenie sum algebraicznych. Dane i treść zmienione.",
+   "problem": "Wykonaj mnożenie $(x+3)(2x^{2}-x-5)$.",
+   "solution": [
+    {
+     "explain": "Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego. Liczby mnożymy, a wykładniki przy $x$ dodajemy.",
+     "work": "$(x+3)(2x^{2}-x-5)=2x^{3}-x^{2}-5x+6x^{2}-3x-15$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne: dodajemy liczby przy tych samych potęgach $x$.",
+     "work": "$=2x^{3}+5x^{2}-8x-15$"
+    }
+   ],
+   "answer": "$2x^{3}+5x^{2}-8x-15$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+3)(2x^{2}-x-5)=2x^{3}-x^{2}-5x+6x^{2}-3x-15$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{3}+5x^{2}-8x-15$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile iloczynów dostaniesz, mnożąc każdy wyraz przez każdy?",
+     "answer": 6,
+     "explain": "$2\\cdot3=6$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{2}$ w wyniku.",
+     "answer": 5,
+     "explain": "$2x^{3}+5x^{2}-8x-15$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": -15,
+     "explain": "$2x^{3}+5x^{2}-8x-15$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "mnozenie-sum",
+    "potegi"
+   ],
+   "sketch": {
+    "alt": "2 · 3 = 6 iloczynów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 3)(2x² − x − 5)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wielomianu. Dane i treść zmienione.",
+   "problem": "Dany jest wielomian $W(x)=x^{3}-4x^{2}+x+6$. Oblicz $W(-1)$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-1)^{3}-4\\cdot (-1)^{2}+(-1)+6$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-1-4-1+6$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{3}-4x^{2}+x+6=0$"
+    }
+   ],
+   "answer": "$W(-1)=0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W(-1)=0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{3}$ po podstawieniu.",
+     "answer": -1,
+     "explain": "$-1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 0,
+     "explain": "$0$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wartosc-wielomianu"
+   ],
+   "sketch": {
+    "alt": "Podstaw x",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−1)³ − 4 · (−1)² + (−1) + 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wielomianu. Dane i treść zmienione.",
+   "problem": "Dany jest wielomian $W(x)=2x^{3}+x^{2}-5$. Oblicz $W(2)$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$2\\cdot 2^{3}+2^{2}-5$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$16+4-5$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$2x^{3}+x^{2}-5=15$"
+    }
+   ],
+   "answer": "$W(2)=15$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W(2)=15$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $2x^{3}$ po podstawieniu.",
+     "answer": 16,
+     "explain": "$16$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 15,
+     "explain": "$15$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wartosc-wielomianu"
+   ],
+   "sketch": {
+    "alt": "Podstaw x",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 · 2³ + 2² − 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wielomianu. Dane i treść zmienione.",
+   "problem": "Dany jest wielomian $W(x)=-x^{4}+3x^{2}-2x$. Oblicz $W(-2)$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$-(-2)^{4}+3\\cdot (-2)^{2}-2\\cdot (-2)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-16+12+4$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$-x^{4}+3x^{2}-2x=0$"
+    }
+   ],
+   "answer": "$W(-2)=0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W(-2)=0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $-x^{4}$ po podstawieniu.",
+     "answer": -16,
+     "explain": "$-16$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 0,
+     "explain": "$0$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wartosc-wielomianu"
+   ],
+   "sketch": {
+    "alt": "Podstaw x",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−(−2)⁴ + 3 · (−2)² − 2 · (−2)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wielomianu. Dane i treść zmienione.",
+   "problem": "Dany jest wielomian $W(x)=x^{3}-3x+7$. Oblicz $W(3)$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$3^{3}-3\\cdot 3+7$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$27-9+7$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{3}-3x+7=25$"
+    }
+   ],
+   "answer": "$W(3)=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W(3)=25$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{3}$ po podstawieniu.",
+     "answer": 27,
+     "explain": "$27$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 25,
+     "explain": "$25$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wartosc-wielomianu"
+   ],
+   "sketch": {
+    "alt": "Podstaw x",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3³ − 3 · 3 + 7"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stopień i współczynniki wielomianu. Dane i treść zmienione.",
+   "problem": "Podaj stopień, współczynnik przy najwyższej potędze i wyraz wolny wielomianu $W(x)=(3x^{2}-1)(-2x^{3}+x+4)$.",
+   "solution": [
+    {
+     "explain": "Stopień iloczynu to suma stopni czynników.",
+     "work": "$2+3=5$"
+    },
+    {
+     "explain": "Współczynnik przy najwyższej potędze to iloczyn współczynników przy najwyższych potęgach czynników.",
+     "work": "$3\\cdot(-2)=-6$"
+    },
+    {
+     "explain": "Wyraz wolny to iloczyn wyrazów wolnych.",
+     "work": "$-1\\cdot4=-4$"
+    }
+   ],
+   "answer": "stopień $5$, współczynnik $-6$, wyraz wolny $-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2+3=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: stopień $5$, współczynnik $-6$, wyraz wolny $-4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj stopień wielomianu.",
+     "answer": 5,
+     "explain": "$2+3=5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy najwyższej potędze.",
+     "answer": -6,
+     "explain": "$3\\cdot(-2)=-6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny.",
+     "answer": -4,
+     "explain": "$-1\\cdot4=-4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wielomian"
+   ],
+   "sketch": {
+    "alt": "Bez wymnażania wszystkiego",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższe potęgi",
+       "wyrazy wolne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stopień i współczynniki wielomianu. Dane i treść zmienione.",
+   "problem": "Podaj stopień, współczynnik przy najwyższej potędze i wyraz wolny wielomianu $W(x)=(x^{4}+2)(5x-3)$.",
+   "solution": [
+    {
+     "explain": "Stopień iloczynu to suma stopni czynników.",
+     "work": "$4+1=5$"
+    },
+    {
+     "explain": "Współczynnik przy najwyższej potędze to iloczyn współczynników przy najwyższych potęgach czynników.",
+     "work": "$1\\cdot5=5$"
+    },
+    {
+     "explain": "Wyraz wolny to iloczyn wyrazów wolnych.",
+     "work": "$2\\cdot(-3)=-6$"
+    }
+   ],
+   "answer": "stopień $5$, współczynnik $5$, wyraz wolny $-6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $4+1=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: stopień $5$, współczynnik $5$, wyraz wolny $-6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj stopień wielomianu.",
+     "answer": 5,
+     "explain": "$4+1=5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy najwyższej potędze.",
+     "answer": 5,
+     "explain": "$1\\cdot5=5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny.",
+     "answer": -6,
+     "explain": "$2\\cdot(-3)=-6$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wielomian"
+   ],
+   "sketch": {
+    "alt": "Bez wymnażania wszystkiego",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższe potęgi",
+       "wyrazy wolne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stopień i współczynniki wielomianu. Dane i treść zmienione.",
+   "problem": "Podaj stopień, współczynnik przy najwyższej potędze i wyraz wolny wielomianu $W(x)=(-x^{2}+x)(4x^{3}-7)$.",
+   "solution": [
+    {
+     "explain": "Stopień iloczynu to suma stopni czynników.",
+     "work": "$2+3=5$"
+    },
+    {
+     "explain": "Współczynnik przy najwyższej potędze to iloczyn współczynników przy najwyższych potęgach czynników.",
+     "work": "$-1\\cdot4=-4$"
+    },
+    {
+     "explain": "Wyraz wolny to iloczyn wyrazów wolnych.",
+     "work": "$0\\cdot(-7)=0$"
+    }
+   ],
+   "answer": "stopień $5$, współczynnik $-4$, wyraz wolny $0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2+3=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: stopień $5$, współczynnik $-4$, wyraz wolny $0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj stopień wielomianu.",
+     "answer": 5,
+     "explain": "$2+3=5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy najwyższej potędze.",
+     "answer": -4,
+     "explain": "$-1\\cdot4=-4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny.",
+     "answer": 0,
+     "explain": "$0\\cdot(-7)=0$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wielomian"
+   ],
+   "sketch": {
+    "alt": "Bez wymnażania wszystkiego",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższe potęgi",
+       "wyrazy wolne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: stopień i współczynniki wielomianu. Dane i treść zmienione.",
+   "problem": "Podaj stopień, współczynnik przy najwyższej potędze i wyraz wolny wielomianu $W(x)=(2x-1)(3x^{2}+x-6)$.",
+   "solution": [
+    {
+     "explain": "Stopień iloczynu to suma stopni czynników.",
+     "work": "$1+2=3$"
+    },
+    {
+     "explain": "Współczynnik przy najwyższej potędze to iloczyn współczynników przy najwyższych potęgach czynników.",
+     "work": "$2\\cdot3=6$"
+    },
+    {
+     "explain": "Wyraz wolny to iloczyn wyrazów wolnych.",
+     "work": "$-1\\cdot(-6)=6$"
+    }
+   ],
+   "answer": "stopień $3$, współczynnik $6$, wyraz wolny $6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $1+2=3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: stopień $3$, współczynnik $6$, wyraz wolny $6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj stopień wielomianu.",
+     "answer": 3,
+     "explain": "$1+2=3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy najwyższej potędze.",
+     "answer": 6,
+     "explain": "$2\\cdot3=6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny.",
+     "answer": 6,
+     "explain": "$-1\\cdot(-6)=6$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wielomian"
+   ],
+   "sketch": {
+    "alt": "Bez wymnażania wszystkiego",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższe potęgi",
+       "wyrazy wolne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równość wielomianów. Dane i treść zmienione.",
+   "problem": "Wyznacz $b$ i $c$ tak, żeby wielomiany $x^2+bx+c$ i $(x+2)(x-5)$ były równe.",
+   "solution": [
+    {
+     "explain": "Wymnażamy iloczyn.",
+     "work": "$(x+2)(x-5)=x^{2}-3x-10$"
+    },
+    {
+     "explain": "Porównujemy współczynniki przy $x$ i wyrazy wolne.",
+     "work": "$b=-3,\\quad c=-10$"
+    }
+   ],
+   "answer": "$b=-3$, $c=-10$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $b=-3$, $c=-10$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $b$?",
+     "answer": -3,
+     "explain": "$b=-3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $c$?",
+     "answer": -10,
+     "explain": "$c=-10$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownosc-wielomianow",
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Porównaj współczynniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 3x − 10"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równość wielomianów. Dane i treść zmienione.",
+   "problem": "Wyznacz $b$ i $c$ tak, żeby wielomiany $x^2+bx+c$ i $(x-4)(x-1)$ były równe.",
+   "solution": [
+    {
+     "explain": "Wymnażamy iloczyn.",
+     "work": "$(x-4)(x-1)=x^{2}-5x+4$"
+    },
+    {
+     "explain": "Porównujemy współczynniki przy $x$ i wyrazy wolne.",
+     "work": "$b=-5,\\quad c=4$"
+    }
+   ],
+   "answer": "$b=-5$, $c=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $b=-5$, $c=4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $b$?",
+     "answer": -5,
+     "explain": "$b=-5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $c$?",
+     "answer": 4,
+     "explain": "$c=4$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownosc-wielomianow",
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Porównaj współczynniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 5x + 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równość wielomianów. Dane i treść zmienione.",
+   "problem": "Wyznacz $b$ i $c$ tak, żeby wielomiany $x^2+bx+c$ i $(x+6)(x-3)$ były równe.",
+   "solution": [
+    {
+     "explain": "Wymnażamy iloczyn.",
+     "work": "$(x+6)(x-3)=x^{2}+3x-18$"
+    },
+    {
+     "explain": "Porównujemy współczynniki przy $x$ i wyrazy wolne.",
+     "work": "$b=3,\\quad c=-18$"
+    }
+   ],
+   "answer": "$b=3$, $c=-18$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $b=3$, $c=-18$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $b$?",
+     "answer": 3,
+     "explain": "$b=3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $c$?",
+     "answer": -18,
+     "explain": "$c=-18$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownosc-wielomianow",
+    "mnozenie-sum"
+   ],
+   "sketch": {
+    "alt": "Porównaj współczynniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 3x − 18"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: działania na wielomianach. Dane i treść zmienione.",
+   "problem": "Dane są wielomiany $W(x)=3x^{3}-2x+1$ i $V(x)=x^{3}+x^{2}-4$. Wyznacz $W(x)-V(x)$.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$(3x^{3}-2x+1)-(x^{3}+x^{2}-4)=3x^{3}-2x+1-x^{3}-x^{2}+4$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=2x^{3}-x^{2}-2x+5$"
+    }
+   ],
+   "answer": "$2x^{3}-x^{2}-2x+5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(3x^{3}-2x+1)-(x^{3}+x^{2}-4)=3x^{3}-2x+1-x^{3}-x^{2}+4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x^{3}-x^{2}-2x+5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{3}$ w wyniku.",
+     "answer": 2,
+     "explain": "$2x^{3}-x^{2}-2x+5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": -2,
+     "explain": "$2x^{3}-x^{2}-2x+5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 5,
+     "explain": "$2x^{3}-x^{2}-2x+5$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne"
+   ],
+   "sketch": {
+    "alt": "Zapisz z nawiasami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3x³ − 2x + 1) − (x³ + x² − 4)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: działania na wielomianach. Dane i treść zmienione.",
+   "problem": "Dane są wielomiany $W(x)=x^{2}-5x+2$ i $V(x)=-x^{2}+3x+7$. Wyznacz $W(x)+V(x)$.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Plus przed nawiasem niczego nie zmienia.",
+     "work": "$(x^{2}-5x+2)+(-x^{2}+3x+7)=x^{2}-5x+2-x^{2}+3x+7$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=-2x+9$"
+    }
+   ],
+   "answer": "$-2x+9$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2x+9$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": -2,
+     "explain": "$-2x+9$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 9,
+     "explain": "$-2x+9$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne"
+   ],
+   "sketch": {
+    "alt": "Zapisz z nawiasami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x² − 5x + 2) + (−x² + 3x + 7)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: działania na wielomianach. Dane i treść zmienione.",
+   "problem": "Dane są wielomiany $W(x)=2x^{3}-x^{2}$ i $V(x)=-x^{3}+4x^{2}-x$. Wyznacz $W(x)-V(x)$.",
+   "solution": [
+    {
+     "explain": "Opuszczamy nawiasy. Minus przed nawiasem zmienia znak każdego wyrazu.",
+     "work": "$(2x^{3}-x^{2})-(-x^{3}+4x^{2}-x)=2x^{3}-x^{2}+x^{3}-4x^{2}+x$"
+    },
+    {
+     "explain": "Grupujemy wyrazy podobne (ta sama potęga $x$) i dodajemy ich współczynniki.",
+     "work": "$=3x^{3}-5x^{2}+x$"
+    }
+   ],
+   "answer": "$3x^{3}-5x^{2}+x$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(2x^{3}-x^{2})-(-x^{3}+4x^{2}-x)=2x^{3}-x^{2}+x^{3}-4x^{2}+x$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3x^{3}-5x^{2}+x$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x^{3}$ w wyniku.",
+     "answer": 3,
+     "explain": "$3x^{3}-5x^{2}+x$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj współczynnik przy $x$ w wyniku.",
+     "answer": 1,
+     "explain": "$3x^{3}-5x^{2}+x$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wyraz wolny wyniku.",
+     "answer": 0,
+     "explain": "$3x^{3}-5x^{2}+x$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "nawias-minus",
+    "wyrazy-podobne"
+   ],
+   "sketch": {
+    "alt": "Zapisz z nawiasami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x³ − x²) − (−x³ + 4x² − x)"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}

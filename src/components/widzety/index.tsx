@@ -14,6 +14,9 @@ import SuwakLogarytmiczny from "./SuwakLogarytmiczny";
 import TestStartowy from "./TestStartowy";
 import WartoscBezwzgledna from "./WartoscBezwzgledna";
 import ZbioryLiczb from "./ZbioryLiczb";
+import Podstawianie from "./Podstawianie";
+import MnozenieNawiasow from "./MnozenieNawiasow";
+import KwadratSumy from "./KwadratSumy";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -47,6 +50,15 @@ export const WIDZETY: Record<string, ComponentType> = {
   },
   lokata: Lokata,
   "dowod-podzielnosci": DowodPodzielnosci,
+  podstawianie: Podstawianie,
+  "mnozenie-nawiasow": MnozenieNawiasow,
+  "kwadrat-sumy": KwadratSumy,
+  "kwadrat-roznicy": function KwadratRoznicy() {
+    return <KwadratSumy tryb="roznica" />;
+  },
+  "roznica-kwadratow": function RoznicaKwadratow() {
+    return <KwadratSumy tryb="kwadraty" />;
+  },
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },

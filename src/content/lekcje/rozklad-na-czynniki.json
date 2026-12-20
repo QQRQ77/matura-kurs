@@ -1,0 +1,4872 @@
+{
+ "schemaVersion": 1,
+ "id": "wyrazenia-rozklad-na-czynniki",
+ "module": {
+  "number": 2,
+  "title": "Wyrażenia algebraiczne"
+ },
+ "title": "Rozkład wielomianu na czynniki",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "Wyrażenia algebraiczne: wyłącza poza nawias jednomian z sumy algebraicznej",
+  "Wyrażenia algebraiczne: rozkłada wielomiany na czynniki metodą wyłączania wspólnego czynnika przed nawias, za pomocą wzorów skróconego mnożenia i grupowania wyrazów",
+  "Równania i nierówności: rozwiązuje równania wielomianowe postaci $W(x)=0$ dające się rozłożyć na czynniki"
+ ],
+ "examContext": "Rozkład na czynniki jest potrzebny w najczęstszym otwartym zadaniu z algebry na maturze podstawowej: „rozwiąż równanie $x^3-2x^2-9x+18=0$” (2–3 punkty, pojawia się prawie w każdym arkuszu formuły 2023). Zamknięte zadania pytają o postać iloczynową wielomianu albo o rozwiązania równania $x(x-4)(x+1)=0$. Rozkład przyda się też przy skracaniu wyrażeń wymiernych i w dowodach.",
+ "goals": [
+  "Wyłączać wspólny czynnik przed nawias.",
+  "Rozkładać wielomiany wzorami skróconego mnożenia.",
+  "Rozkładać wielomiany o czterech wyrazach metodą grupowania.",
+  "Doprowadzać rozkład do końca i sprawdzać go.",
+  "Odczytywać rozwiązania równania z postaci iloczynowej."
+ ],
+ "formulas": {
+  "wspolny-czynnik": {
+   "name": "Wyłączanie wspólnego czynnika",
+   "tex": "ab+ac=a(b+c)",
+   "note": "czynnik obecny w każdym wyrazie wychodzi przed nawias; w nawiasie zostaje to, co po podzieleniu"
+  },
+  "roznica-kwadratow": {
+   "name": "Różnica kwadratów (karta CKE)",
+   "tex": "a^2-b^2=(a-b)(a+b)",
+   "note": "iloczyn różnicy i sumy tych samych liczb daje różnicę ich kwadratów"
+  },
+  "kwadrat-sumy": {
+   "name": "Kwadrat sumy (karta CKE)",
+   "tex": "(a+b)^2=a^2+2ab+b^2",
+   "note": "kwadrat pierwszego, plus podwojony iloczyn, plus kwadrat drugiego"
+  },
+  "kwadrat-roznicy": {
+   "name": "Kwadrat różnicy (karta CKE)",
+   "tex": "(a-b)^2=a^2-2ab+b^2",
+   "note": "jak kwadrat sumy, tylko podwojony iloczyn z minusem; ostatni wyraz zawsze z plusem"
+  },
+  "grupowanie": {
+   "name": "Grupowanie wyrazów",
+   "tex": "ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)",
+   "note": "dzielisz wyrazy na pary, z każdej wyłączasz czynnik, a potem wspólny nawias"
+  },
+  "iloczyn-zero": {
+   "name": "Iloczyn równy zero",
+   "tex": "A\\cdot B=0\\iff A=0\\ \\text{lub}\\ B=0",
+   "note": "iloczyn jest zerem tylko wtedy, gdy któryś czynnik jest zerem"
+  },
+  "mnozenie-sum": {
+   "name": "Mnożenie sum",
+   "tex": "(a+b)(c+d)=ac+ad+bc+bd",
+   "note": "każdy wyraz pierwszego nawiasu mnożysz przez każdy wyraz drugiego, potem redukujesz"
+  }
+ },
+ "sections": [
+  {
+   "id": "po-co",
+   "title": "Po co rozkładać na czynniki?",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/iloczyn-zero.svg",
+     "alt": "Wielomian x² − x − 6 zapisany jako (x − 3)(x + 2). Iloczyn jest zerem, gdy któryś czynnik jest zerem, więc x = 3 lub x = −2. Na osi zaznaczone liczby −2 i 3.",
+     "caption": "Postać iloczynowa od razu pokazuje, kiedy wielomian jest równy zero."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wyrażenie $x^2-x-6$ to **suma** wyrazów. To samo wyrażenie można zapisać jako **iloczyn** $(x-3)(x+2)$. Sprawdź, wymnażając nawiasy: $x^2+2x-3x-6=x^2-x-6$.\n\n**Rozłożyć wielomian na czynniki** to znaczy zapisać go jako iloczyn prostszych wielomianów. To odwrotność mnożenia nawiasów.\n\nPo co? Iloczyn ma jedną bardzo ważną własność:\n\n\n$$\nA\\cdot B=0\\iff A=0\\ \\text{lub}\\ B=0.\n$$\n\n\nDlatego z postaci $(x-3)(x+2)$ od razu widać, że wyrażenie jest równe zero dla $x=3$ i dla $x=-2$. Z postaci $x^2-x-6$ tego nie widać.\n\nRozkład przyda Ci się w trzech miejscach na maturze:\n\n- w **równaniach wielomianowych** (zadanie otwarte za 2–3 punkty, np. $x^3-2x^2-9x+18=0$),\n- przy **skracaniu ułamków algebraicznych** (skracać wolno tylko czynniki),\n- w **dowodach** (np. $n^2+n=n(n+1)$, iloczyn dwóch kolejnych liczb).\n\nMasz trzy narzędzia: **wspólny czynnik**, **wzory skróconego mnożenia** i **grupowanie**. Poznasz je w kolejnych częściach.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "postać sumy",
+      "$x^2-x-6$",
+      "wyrazy dodane do siebie"
+     ],
+     [
+      "postać iloczynowa",
+      "$(x-3)(x+2)$",
+      "czynniki pomnożone przez siebie"
+     ],
+     [
+      "iloczyn równy zero",
+      "$A\\cdot B=0\\iff A=0\\ \\text{lub}\\ B=0$",
+      "wystarczy, że jeden czynnik jest zerem"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Suma czy iloczyn?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym wyrażeniu, np. x(x − 2), x² − 2x, (x + 1)² − 4, 3(x − 1)(x + 5), a ja mam powiedzieć, czy to suma, czy iloczyn (co jest ostatnim działaniem). 8 rund."
+    },
+    {
+     "label": "Dlaczego iloczyn jest wygodny?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na 3 przykładach, dlaczego z postaci iloczynowej łatwo odczytać, kiedy wielomian jest równy zero, a z postaci sumy nie. Potem zadaj mi 3 pytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Które wyrażenie jest zapisane w postaci iloczynowej?",
+     "options": [
+      "$x^2-4x$",
+      "$x(x-4)$",
+      "$x^2-4x+0$",
+      "$x\\cdot x-4x$"
+     ],
+     "answer": 1,
+     "explanation": "Ostatnim działaniem w $x(x-4)$ jest mnożenie. W $x\\cdot x-4x$ ostatnie jest odejmowanie."
+    },
+    {
+     "id": "q1-2",
+     "question": "Wyrażenie $(x-5)(x+1)$ jest równe zero dla",
+     "options": [
+      "$x=5$ lub $x=-1$",
+      "$x=-5$ lub $x=1$",
+      "tylko $x=5$",
+      "$x=-5$"
+     ],
+     "answer": 0,
+     "explanation": "$x-5=0$ daje $x=5$, a $x+1=0$ daje $x=-1$. Uwaga na znak: w nawiasie $x+1$ jest liczba $-1$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Który iloczyn jest równy $x^2+x-6$?",
+     "options": [
+      "$(x-3)(x+2)$",
+      "$(x+3)(x-2)$",
+      "$(x+6)(x-1)$",
+      "$(x-6)(x+1)$"
+     ],
+     "answer": 1,
+     "explanation": "$(x+3)(x-2)=x^2-2x+3x-6=x^2+x-6$. Zawsze możesz sprawdzić, wymnażając."
+    },
+    {
+     "id": "q1-4",
+     "question": "Iloczyn $A\\cdot B$ jest równy zero. Co na pewno wiemy?",
+     "options": [
+      "$A=0$ i $B=0$",
+      "$A=0$ lub $B=0$",
+      "$A=B$",
+      "$A=-B$"
+     ],
+     "answer": 1,
+     "explanation": "Wystarczy, że jeden czynnik jest zerem."
+    }
+   ]
+  },
+  {
+   "id": "wspolny-czynnik",
+   "title": "Wyłączanie wspólnego czynnika przed nawias",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/wspolny-czynnik.svg",
+     "alt": "6x³ − 9x² + 3x: każdy wyraz zapisany jako 3x razy coś: 3x · 2x², 3x · 3x, 3x · 1. Wynik 3x(2x² − 3x + 1).",
+     "caption": "Wspólny czynnik to największa liczba i najniższa potęga x, które są w każdym wyrazie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "To pierwsze i najczęstsze narzędzie. Prawo rozdzielności mnożenia czytamy od prawej do lewej:\n\n\n$$\nab+ac=a(b+c).\n$$\n\n\n**Jak znaleźć wspólny czynnik?**\n\n1. **Liczba:** największa liczba, przez którą dzielą się wszystkie współczynniki (NWD). W $6x^3-9x^2+3x$ to $3$.\n2. **Litera:** najniższa potęga $x$, która występuje w każdym wyrazie. Tu $x^3$, $x^2$, $x$, więc $x$.\n3. Wspólny czynnik: $3x$. **Dzielimy** każdy wyraz przez $3x$ i wyniki piszemy w nawiasie:\n\n\n$$\n6x^3-9x^2+3x=3x(2x^2-3x+1).\n$$\n\n\nUwaga na ostatni wyraz: $3x:3x=1$, więc w nawiasie zostaje $1$, a nie zero. Nawias musi mieć **tyle samo wyrazów**, ile było na początku.\n\n**Sprawdzenie:** wymnóż z powrotem. Jeżeli wychodzi wyrażenie z początku, rozkład jest dobry.\n\nCzasem warto wyłączyć liczbę ujemną, żeby nawias zaczynał się od plusa: $-2x^2+8x=-2x(x-4)$. Wspólnym czynnikiem może być też **cały nawias**: $x(x-1)+5(x-1)=(x-1)(x+5)$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wyłączanie przed nawias",
+      "$ab+ac=a(b+c)$",
+      "czynnik z każdego wyrazu idzie przed nawias, w nawiasie zostaje reszta z dzielenia"
+     ],
+     [
+      "przykład",
+      "$4x^2-12x=4x(x-3)$",
+      "NWD$(4,12)=4$, najniższa potęga $x$"
+     ],
+     [
+      "wspólny nawias",
+      "$x(x+2)-3(x+2)=(x+2)(x-3)$",
+      "nawias $(x+2)$ jest w obu wyrazach"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening wyłączania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wielomianie do rozłożenia przez wyłączenie wspólnego czynnika, od 5x + 10 do 12x⁴ − 18x³ + 6x². Najpierw pytaj o liczbę, potem o potęgę x, potem o nawias."
+    },
+    {
+     "label": "Ile wyrazów w nawiasie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego w 2x² + 2x = 2x(x + 1) w nawiasie jest 1, a nie 0. Daj mi 4 przykłady, gdzie łatwo zgubić tę jedynkę."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Wyrażenie $5x^2-15x$ po wyłączeniu wspólnego czynnika to",
+     "options": [
+      "$5(x^2-15x)$",
+      "$5x(x-3)$",
+      "$5x(x-15)$",
+      "$x(5x-3)$"
+     ],
+     "answer": 1,
+     "explanation": "NWD$(5,15)=5$ i najniższa potęga $x$ to $x$. $5x^2:5x=x$, $15x:5x=3$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Wyrażenie $4x^3+2x^2$ jest równe",
+     "options": [
+      "$2x^2(2x+1)$",
+      "$2x^2(2x)$",
+      "$2x(2x^2+x^2)$",
+      "$4x^2(x+2)$"
+     ],
+     "answer": 0,
+     "explanation": "$4x^3:2x^2=2x$, $2x^2:2x^2=1$. Jedynka w nawiasie jest konieczna."
+    },
+    {
+     "id": "q2-3",
+     "question": "Co zostaje w nawiasie: $3x^2-6x+9=3(\\ldots)$?",
+     "options": [
+      "$x^2-2x+3$",
+      "$x^2-6x+9$",
+      "$x^2-2x$",
+      "$x-2+3$"
+     ],
+     "answer": 0,
+     "explanation": "Każdy wyraz dzielimy przez $3$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Wyrażenie $x(x-4)+2(x-4)$ jest równe",
+     "options": [
+      "$(x-4)(x+2)$",
+      "$x(x-4)(2)$",
+      "$(x+2)(x+4)$",
+      "$2x(x-4)$"
+     ],
+     "answer": 0,
+     "explanation": "Wspólny nawias $(x-4)$ wyłączamy przed nawias."
+    }
+   ]
+  },
+  {
+   "id": "wzory-odwrotnie",
+   "title": "Wzory skróconego mnożenia od prawej do lewej",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/wzory-odwrotnie.svg",
+     "alt": "Cztery przykłady: x² − 9 = (x − 3)(x + 3); x² − 10x + 25 = (x − 5)²; 4x² + 4x + 1 = (2x + 1)²; x² + 9 – nie rozłożysz.",
+     "caption": "Ten sam wzór, czytany w drugą stronę. Najczęściej przydaje się różnica kwadratów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wzory skróconego mnożenia czytane od prawej do lewej zamieniają sumę w iloczyn:\n\n\n$$\na^2-b^2=(a-b)(a+b),\n$$\n\n\n\n$$\na^2+2ab+b^2=(a+b)^2,\\qquad a^2-2ab+b^2=(a-b)^2.\n$$\n\n\n**Dwa wyrazy z minusem.** Sprawdź, czy oba są kwadratami: $4x^2-25=(2x)^2-5^2=(2x-5)(2x+5)$. To **różnica kwadratów**.\n\n**Trzy wyrazy.** Sprawdź, czy skrajne wyrazy są kwadratami, a środkowy to ich **podwojony iloczyn**:\n\n\n$$\nx^2-10x+25:\\quad x^2=(x)^2,\\ 25=5^2,\\ 2\\cdot x\\cdot5=10x,\n$$\n\n\nwięc $x^2-10x+25=(x-5)^2$. Znak w nawiasie jest taki sam jak znak środkowego wyrazu.\n\n**Suma kwadratów** $x^2+9$ **nie rozkłada się** na czynniki liniowe. Nie myl jej z różnicą!\n\nWzór często stosujemy **po** wyłączeniu wspólnego czynnika: $2x^3-18x=2x(x^2-9)=2x(x-3)(x+3)$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "różnica kwadratów (karta CKE)",
+      "$a^2-b^2=(a-b)(a+b)$",
+      "dwa kwadraty i minus między nimi → różnica razy suma"
+     ],
+     [
+      "kwadrat sumy odwrotnie",
+      "$a^2+2ab+b^2=(a+b)^2$",
+      "skrajne to kwadraty, środek to podwojony iloczyn z plusem"
+     ],
+     [
+      "kwadrat różnicy odwrotnie",
+      "$a^2-2ab+b^2=(a-b)^2$",
+      "jak wyżej, środek z minusem"
+     ],
+     [
+      "suma kwadratów",
+      "$a^2+b^2$",
+      "nie rozkłada się"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Rozpoznaj wzór",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym wielomianie: x² − 49, 9x² − 1, x² + 8x + 16, 4x² − 12x + 9, x² + 16, x² + 5x + 4. Mam powiedzieć, który wzór pasuje (albo że żaden), i rozłożyć."
+    },
+    {
+     "label": "Sprawdzanie środka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie sprawdzać, czy trójmian jest kwadratem sumy lub różnicy (skrajne kwadraty, środek 2ab). Daj mi 6 trójmianów, z których część nie pasuje."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Wyrażenie $x^2-64$ jest równe",
+     "options": [
+      "$(x-8)^2$",
+      "$(x-8)(x+8)$",
+      "$(x-32)(x+32)$",
+      "$(x+8)^2$"
+     ],
+     "answer": 1,
+     "explanation": "$x^2-8^2=(x-8)(x+8)$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Wyrażenie $x^2+6x+9$ jest równe",
+     "options": [
+      "$(x+3)^2$",
+      "$(x-3)(x+3)$",
+      "$(x+9)^2$",
+      "$(x+3)(x+6)$"
+     ],
+     "answer": 0,
+     "explanation": "$x^2$, $3^2$ i środek $2\\cdot x\\cdot3=6x$ z plusem."
+    },
+    {
+     "id": "q3-3",
+     "question": "Które wyrażenie **nie** rozkłada się na czynniki liniowe?",
+     "options": [
+      "$x^2-1$",
+      "$x^2-2x+1$",
+      "$x^2+1$",
+      "$x^2+2x+1$"
+     ],
+     "answer": 2,
+     "explanation": "$x^2+1$ to suma kwadratów – nie ma wzoru na rozkład."
+    },
+    {
+     "id": "q3-4",
+     "question": "Wyrażenie $9x^2-4$ jest równe",
+     "options": [
+      "$(9x-2)(9x+2)$",
+      "$(3x-2)(3x+2)$",
+      "$(3x-4)(3x+4)$",
+      "$(3x-2)^2$"
+     ],
+     "answer": 1,
+     "explanation": "$(3x)^2-2^2=(3x-2)(3x+2)$."
+    }
+   ]
+  },
+  {
+   "id": "grupowanie",
+   "title": "Grupowanie wyrazów",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/grupowanie.svg",
+     "alt": "x³ − 2x² − 9x + 18: pary (x³ − 2x²) i (9x − 18), z nich x²(x − 2) i 9(x − 2), potem (x − 2)(x² − 9) = (x − 2)(x − 3)(x + 3).",
+     "caption": "Gdy wielomian ma cztery wyrazy, dziel je na pary."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wielomian $x^3-2x^2-9x+18$ nie ma czynnika wspólnego dla wszystkich wyrazów i nie pasuje do żadnego wzoru. Ma za to **cztery wyrazy**, więc próbujemy **grupowania**:\n\n1. Dzielimy wyrazy na dwie pary: $(x^3-2x^2)-(9x-18)$. Uwaga na minus przed drugim nawiasem: $-9x+18=-(9x-18)$.\n2. Z każdej pary wyłączamy wspólny czynnik: $x^2(x-2)-9(x-2)$.\n3. W obu częściach jest **ten sam nawias** $(x-2)$, więc wyłączamy go przed nawias: $(x-2)(x^2-9)$.\n4. Sprawdzamy, czy nawiasy rozkładają się dalej. $x^2-9$ to różnica kwadratów:\n\n\n$$\nx^3-2x^2-9x+18=(x-2)(x-3)(x+3).\n$$\n\n\n**Gdy nawiasy nie wychodzą takie same**, spróbuj innego podziału na pary albo wyłącz z drugiej pary liczbę z przeciwnym znakiem. Na maturze wielomiany są dobrane tak, że grupowanie działa.\n\nTen typ to najczęstsze otwarte zadanie z algebry: **rozwiąż równanie** $x^3-2x^2-9x+18=0$. Po rozkładzie odpowiedź to $x\\in\\{-3,\\ 2,\\ 3\\}$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "grupowanie",
+      "$ax+ay+bx+by=a(x+y)+b(x+y)=(a+b)(x+y)$",
+      "pary → wyłączanie z par → wspólny nawias"
+     ],
+     [
+      "minus przed parą",
+      "$-9x+18=-9(x-2)$",
+      "wyłączasz $-9$, żeby nawias był taki sam jak w pierwszej parze"
+     ],
+     [
+      "dokończenie",
+      "$x^2-9=(x-3)(x+3)$",
+      "zawsze sprawdź, czy nawias rozkłada się dalej"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Grupowanie krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi wielomian typu x³ + 3x² − 4x − 12 i prowadź mnie przez grupowanie: najpierw pary, potem czynnik z każdej pary, potem wspólny nawias, potem dokończenie. Nie podawaj wyniku, dopóki nie spróbuję."
+    },
+    {
+     "label": "Gdy nawiasy się nie zgadzają",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi przykład, w którym po pierwszym podziale na pary nawiasy wychodzą różne (np. przez minus), i naucz mnie, jak to naprawić."
+    },
+    {
+     "label": "Równanie wielomianowe",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 równania typu x³ − 5x² − 4x + 20 = 0 do rozwiązania grupowaniem. Sprawdzaj mnie po każdym kroku."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Po pogrupowaniu $x^3+4x^2+3x+12=x^2(x+4)+3(x+4)$. Co dalej?",
+     "options": [
+      "$(x+4)(x^2+3)$",
+      "$(x+4)^2(x^2+3)$",
+      "$x^2\\cdot3(x+4)$",
+      "$(x^2+3x)(x+4)$"
+     ],
+     "answer": 0,
+     "explanation": "Wyłączamy wspólny nawias $(x+4)$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Jak dokończyć: $x^3-5x^2-4x+20=x^2(x-5)-4(\\ldots)$?",
+     "options": [
+      "$x+5$",
+      "$x-5$",
+      "$-x+5$",
+      "$x-20$"
+     ],
+     "answer": 1,
+     "explanation": "$-4x+20=-4(x-5)$. Nawias ma być taki sam jak w pierwszej parze."
+    },
+    {
+     "id": "q4-3",
+     "question": "Pełny rozkład $(x-1)(x^2-4)$ to",
+     "options": [
+      "$(x-1)(x-2)(x+2)$",
+      "$(x-1)(x-4)(x+4)$",
+      "$(x-1)(x-2)^2$",
+      "$(x-1)(x^2-4)$ – to już koniec"
+     ],
+     "answer": 0,
+     "explanation": "$x^2-4=(x-2)(x+2)$ – nawias rozkłada się dalej."
+    }
+   ]
+  },
+  {
+   "id": "strategia",
+   "title": "Plan działania: co próbować po kolei",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/strategia-rozklad.svg",
+     "alt": "Cztery kroki: 1. wspólny czynnik? 2. wzór skróconego mnożenia? (dwa wyrazy: a² − b², trzy: (a ± b)²) 3. cztery wyrazy? grupuj 4. czy nawiasy da się jeszcze rozłożyć?",
+     "caption": "Ten plan działa w prawie każdym zadaniu maturalnym."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Gdy widzisz wielomian do rozłożenia, sprawdzaj po kolei:\n\n1. **Wspólny czynnik?** Jeżeli wszystkie wyrazy mają wspólną liczbę albo $x$, wyłącz je najpierw.\n2. **Wzór?** Dwa wyrazy z minusem: różnica kwadratów. Trzy wyrazy: sprawdź kwadrat sumy lub różnicy.\n3. **Cztery wyrazy?** Grupuj w pary.\n4. **Koniec?** Sprawdź każdy nawias jeszcze raz od punktu 1.\n\nPrzykład, w którym potrzebne są dwa narzędzia:\n\n\n$$\n3x^3-12x^2+12x=3x(x^2-4x+4)=3x(x-2)^2.\n$$\n\n\nNajpierw wspólny czynnik $3x$, potem kwadrat różnicy w nawiasie.\n\n**Na koniec zawsze sprawdź:** wymnóż czynniki (albo podstaw za $x$ jakąś liczbę, np. $x=1$, do obu postaci – muszą dać ten sam wynik). Dla $x=1$: $3-12+12=3$ i $3\\cdot1\\cdot(1-2)^2=3$. Zgadza się.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kolejność",
+      "czynnik → wzór → grupowanie",
+      "najpierw najprostsze narzędzie"
+     ],
+     [
+      "dwa narzędzia",
+      "$2x^3-8x=2x(x^2-4)=2x(x-2)(x+2)$",
+      "wyłączenie, potem różnica kwadratów"
+     ],
+     [
+      "sprawdzenie liczbą",
+      "$W(1)=\\text{iloczyn dla }x=1$",
+      "obie postacie muszą dać ten sam wynik"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Mieszanka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi wielomiany, które wymagają różnych narzędzi (czasem dwóch naraz), np. 5x² − 20, x³ + 2x² + x, x³ − x² − 4x + 4. Najpierw pytaj, od czego zacznę."
+    },
+    {
+     "label": "Sprawdzanie rozkładu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie sprawdzać rozkład przez podstawienie liczby za x. Pokaż przykład dobrego i złego rozkładu, a potem daj mi 4 rozkłady do sprawdzenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Od czego zaczniesz rozkład $4x^2-36$?",
+     "options": [
+      "od grupowania",
+      "od wyłączenia $4$",
+      "od kwadratu różnicy",
+      "nie da się rozłożyć"
+     ],
+     "answer": 1,
+     "explanation": "$4x^2-36=4(x^2-9)=4(x-3)(x+3)$. Najpierw wspólny czynnik."
+    },
+    {
+     "id": "q5-2",
+     "question": "Pełny rozkład $x^3+6x^2+9x$ to",
+     "options": [
+      "$x(x^2+6x+9)$",
+      "$x(x+3)^2$",
+      "$x(x-3)(x+3)$",
+      "$(x+3)^3$"
+     ],
+     "answer": 1,
+     "explanation": "$x(x^2+6x+9)=x(x+3)^2$. Postać $x(x^2+6x+9)$ nie jest pełna."
+    },
+    {
+     "id": "q5-3",
+     "question": "Który rozkład jest **błędny**? Sprawdź dla $x=1$.",
+     "options": [
+      "$x^2-1=(x-1)(x+1)$",
+      "$x^2+2x=x(x+2)$",
+      "$x^2-4x+4=(x-2)^2$",
+      "$x^2-2x-3=(x+3)(x-1)$"
+     ],
+     "answer": 3,
+     "explanation": "Dla $x=1$: $1-2-3=-4$, a $(1+3)(1-1)=0$. Dobrze: $(x-3)(x+1)$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: rozkład na czynniki wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ciekawostki-rozklad.svg",
+     "alt": "Trzy ramki: liczby pierwsze 60 = 2·2·3·5; szyfrowanie oparte na trudności rozkładu wielkich liczb; sprytne liczenie 37·13 + 37·87 = 37·100 = 3700.",
+     "caption": "Rozkładanie na czynniki to jedna z najstarszych idei matematyki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Liczby jak wielomiany.** Liczbę $60$ rozkładamy na czynniki pierwsze: $60=2\\cdot2\\cdot3\\cdot5$. Wielomian rozkładamy tak samo – na „najprostsze” czynniki, których już nie da się rozłożyć.\n- **Szyfry w bankach.** Popularny szyfr RSA opiera się na tym, że pomnożenie dwóch wielkich liczb pierwszych jest łatwe, a rozłożenie wyniku na czynniki zajęłoby komputerom tysiące lat.\n- **Sprytne liczenie.** $37\\cdot13+37\\cdot87=37\\cdot(13+87)=3700$ – to wyłączanie wspólnego czynnika na liczbach.\n- **Różnica kwadratów w pamięci.** $53^2-47^2=(53-47)(53+47)=6\\cdot100=600$.\n- **Inżynieria.** Postać iloczynowa wielomianu pokazuje, kiedy wielkość (np. wysokość lecącej piłki) jest zerem – piłka startuje i ląduje w miejscach zerowych.",
+   "aiPrompts": [
+    {
+     "label": "Liczby i wielomiany",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi podobieństwa między rozkładem liczby na czynniki pierwsze a rozkładem wielomianu. Daj mi po 3 przykłady z każdego."
+    },
+    {
+     "label": "Sprytne liczenie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 rachunków do policzenia w pamięci przez wyłączanie wspólnego czynnika lub różnicę kwadratów (np. 19·7 + 19·3, 71² − 29²). Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Ile wynosi $25\\cdot17+25\\cdot83$?",
+     "options": [
+      "$2500$",
+      "$2100$",
+      "$2525$",
+      "$1750$"
+     ],
+     "answer": 0,
+     "explanation": "$25\\cdot(17+83)=25\\cdot100=2500$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Ile wynosi $61^2-39^2$?",
+     "options": [
+      "$484$",
+      "$2200$",
+      "$1000$",
+      "$22$"
+     ],
+     "answer": 1,
+     "explanation": "$(61-39)(61+39)=22\\cdot100=2200$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Rozkład liczby $36$ na czynniki pierwsze to",
+     "options": [
+      "$6\\cdot6$",
+      "$4\\cdot9$",
+      "$2\\cdot2\\cdot3\\cdot3$",
+      "$2\\cdot18$"
+     ],
+     "answer": 2,
+     "explanation": "Czynniki pierwsze: $36=2^2\\cdot3^2$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pulapki-rozklad.svg",
+     "alt": "Pięć błędów: x² + 9 = (x + 3)(x − 3) (dobrze: nie rozkłada się); 2x² + 4x = 2x(x + 4) (dobrze: 2x(x + 2)); x³ − x = x(x² − 1) i koniec (dobrze: x(x − 1)(x + 1)); x² − 6x + 9 = (x − 3)(x + 3) (dobrze: (x − 3)²); zgubiony minus przy grupowaniu.",
+     "caption": "Każdy rozkład możesz sprawdzić, wymnażając nawiasy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Najczęstsze pomyłki przy rozkładzie:\n\n1. **Suma kwadratów rozłożona jak różnica.** $x^2+9\\neq(x+3)(x-3)$. Iloczyn daje $x^2-9$.\n2. **Niepodzielony wyraz w nawiasie.** $2x^2+4x=2x(x+2)$, a nie $2x(x+4)$: każdy wyraz trzeba **podzielić** przez czynnik.\n3. **Zgubiona jedynka.** $3x^2+3x=3x(x+1)$, a nie $3x\\cdot x$.\n4. **Niedokończony rozkład.** $x^3-x=x(x^2-1)$ to dopiero połowa. Pełny rozkład: $x(x-1)(x+1)$.\n5. **Kwadrat różnicy pomylony z różnicą kwadratów.** $x^2-6x+9=(x-3)^2$, a nie $(x-3)(x+3)$.\n6. **Minus przy grupowaniu.** $-x+2=-(x-2)$, a nie $-(x+2)$. Sprawdzaj, wymnażając z powrotem.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x^2+16=(x+4)(x-4)$",
+      "nie rozkłada się",
+      "$(x+4)(x-4)=x^2-16$"
+     ],
+     [
+      "$6x^2-3x=3x(2x-3)$",
+      "$3x(2x-1)$",
+      "$3x:3x=1$"
+     ],
+     [
+      "$x^3-4x=x(x^2-4)$",
+      "$x(x-2)(x+2)$",
+      "nawias rozkłada się dalej"
+     ],
+     [
+      "$x^2-8x+16=(x-4)(x+4)$",
+      "$(x-4)^2$",
+      "to kwadrat różnicy"
+     ],
+     [
+      "$x^2(x-3)-4x+12=x^2(x-3)-4(x+3)$",
+      "$x^2(x-3)-4(x-3)$",
+      "$-4\\cdot(-3)=+12$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Polowanie na błędy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozkładzie wielomianu, czasem z typowym błędem (suma kwadratów, zgubiona jedynka, niedokończony rozkład, minus przy grupowaniu). Mam znaleźć błąd i poprawić. 8 rund."
+    },
+    {
+     "label": "Test jak na maturze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: rozkład wielomianu na czynniki: wyłączanie wspólnego czynnika, wzory skróconego mnożenia i grupowanie wyrazów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 5 zadań zamkniętych ABCD typu „wielomian W(x) = x³ − 4x² − x + 4 jest równy iloczynowi”. Błędne odpowiedzi z typowych pomyłek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Które przekształcenie jest poprawne?",
+     "options": [
+      "$x^2+4=(x+2)^2$",
+      "$x^2+4=(x-2)(x+2)$",
+      "$x^2-4=(x-2)(x+2)$",
+      "$x^2-4=(x-2)^2$"
+     ],
+     "answer": 2,
+     "explanation": "Tylko różnica kwadratów rozkłada się na $(a-b)(a+b)$."
+    },
+    {
+     "id": "q7-2",
+     "question": "Pełny rozkład $5x^3-5x$ to",
+     "options": [
+      "$5x(x^2-1)$",
+      "$5x(x-1)(x+1)$",
+      "$5(x^3-x)$",
+      "$5x(x-1)^2$"
+     ],
+     "answer": 1,
+     "explanation": "$5x(x^2-1)=5x(x-1)(x+1)$."
+    },
+    {
+     "id": "q7-3",
+     "question": "$8x^2+4x=$",
+     "options": [
+      "$4x(2x+1)$",
+      "$4x(2x)$",
+      "$4x(2x+4)$",
+      "$4(2x^2+4x)$"
+     ],
+     "answer": 0,
+     "explanation": "$8x^2:4x=2x$, $4x:4x=1$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Wyłączanie wspólnego czynnika",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=12x^{3}-8x^{2}+4x$.",
+   "steps": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $4x$.",
+     "work": "$12x^{3}-8x^{2}+4x=4x\\cdot 3x^{2}-4x\\cdot 2x+4x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=4x(3x^{2}-2x+1)$"
+    }
+   ],
+   "answer": "$4 x(3x^{2}-2x+1)$",
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "NWD(12, 8, 4) = 4",
+       "najniższa potęga: x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Różnica kwadratów",
+   "problem": "Rozłóż na czynniki $W(x)=25x^{2}-16$.",
+   "steps": [
+    {
+     "explain": "Dwa wyrazy z minusem między nimi, oba są kwadratami: $25x^{2}=(5x)^2$ i $16=4^2$. To różnica kwadratów.",
+     "work": "$25x^{2}-16=(5x)^2-4^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(5x-4)(5x+4)$"
+    }
+   ],
+   "answer": "$(5x+4)(5x-4)$",
+   "sketch": {
+    "alt": "Dwa kwadraty i minus",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "25x² = (5x)²",
+       "16 = 4²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Kwadrat różnicy czytany odwrotnie",
+   "problem": "Rozłóż na czynniki $W(x)=4x^{2}-12x+9$.",
+   "steps": [
+    {
+     "explain": "Trzy wyrazy. Skrajne są kwadratami: $4x^{2}=(2x)^2$ i $9=3^2$. Sprawdzamy środek: $2\\cdot 2x\\cdot 3=12x$ – zgadza się.",
+     "work": "$4x^{2}-12x+9=(2x)^2-2\\cdot 2x\\cdot 3+3^2$"
+    },
+    {
+     "explain": "To kwadrat różnicy, więc zwijamy wzór.",
+     "work": "$=(2x-3)^2$"
+    }
+   ],
+   "answer": "$(2x-3)^2$",
+   "sketch": {
+    "alt": "Skrajne kwadraty, środek 2ab",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x² = (2x)², 9 = 3²",
+       "2 · 2x · 3 = 12x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dwa narzędzia: czynnik i wzór",
+   "problem": "Rozłóż na czynniki $W(x)=2x^{3}-50x$.",
+   "steps": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $2x$.",
+     "work": "$2x^{3}-50x=2x\\cdot x^{2}-2x\\cdot 25$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=2x(x^{2}-25)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $25=5^2$. To różnica kwadratów.",
+     "work": "$x^{2}-25=x^2-5^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-5)(x+5)$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$2x^{3}-50x=2x(x+5)(x-5)$"
+    }
+   ],
+   "answer": "$2x(x+5)(x-5)$",
+   "sketch": {
+    "alt": "Najpierw czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ − 50x = 2x(x² − 25)",
+       "x² − 25 = (x − 5)(x + 5)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Grupowanie wyrazów",
+   "problem": "Rozłóż na czynniki $W(x)=x^{3}+3x^{2}-4x-12$.",
+   "steps": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}+3x^{2}-4x-12=(x^{3}+3x^{2})-(4x+12)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $4$",
+     "work": "$=x^{2}(x+3)-4(x+3)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x+3)$ przed nawias.",
+     "work": "$=(x+3)(x^{2}-4)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x+3)(x-2)(x+2)$"
+    }
+   ],
+   "answer": "$(x+3)(x+2)(x-2)$",
+   "sketch": {
+    "alt": "Pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x³ + 3x²) − (4x + 12)",
+       "x²(x + 3) − 4(x + 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Typ maturalny: równanie wielomianowe",
+   "problem": "Rozwiąż równanie $x^{3}-5x^{2}-9x+45=0$.",
+   "steps": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}-5x^{2}-9x+45=(x^{3}-5x^{2})-(9x-45)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $9$",
+     "work": "$=x^{2}(x-5)-9(x-5)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-5)$ przed nawias.",
+     "work": "$=(x-5)(x^{2}-9)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x-5)(x-3)(x+3)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+3=0\\ \\text{lub}\\ x-3=0\\ \\text{lub}\\ x-5=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-3,\\ 3,\\ 5\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-3, 3, 5\\}$",
+   "sketch": {
+    "alt": "Rozkład, potem każdy nawias = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 5)(x − 3)(x + 3) = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow",
+    "iloczyn-zero"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Wspólny nawias",
+   "problem": "Zapisz $x(x-2)-3(x-2)$ w postaci iloczynu i podaj, dla jakich $x$ wyrażenie jest równe zero.",
+   "steps": [
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-2)$ – jest w obu wyrazach.",
+     "work": "$x(x-2)-3(x-2)=(x-2)(x-3)$"
+    },
+    {
+     "explain": "Sprawdzamy, wymnażając.",
+     "work": "$(x-2)(x-3)=x^2-3x-2x+6=x^2-5x+6$"
+    },
+    {
+     "explain": "Iloczyn jest zerem dla $x=2$ lub $x=3$.",
+     "work": "$x-2=0\\ \\text{lub}\\ x-3=0$"
+    }
+   ],
+   "answer": "$(x-2)(x-3)$; zero dla $x=2$ i $x=3$",
+   "sketch": {
+    "alt": "Nawias jako czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(x − 2) − 3(x − 2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik",
+    "iloczyn-zero"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wielomian $W(x)=6x^{2}-18x$ jest równy",
+   "options": {
+    "A": "$6(x^{2}-3x)$",
+    "B": "$6x(x-3)$",
+    "C": "$6x(x-18)$",
+    "D": "$3x(2x-6)$"
+   },
+   "answer": "B",
+   "explanation": "$6x^{2}-18x=6x\\cdot x-6x\\cdot 3$ $=6x(x-3)$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6x² − 18x = 6x · x − 6x · 3",
+       "=6x(x-3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wielomian $W(x)=x^{2}-81$ jest równy",
+   "options": {
+    "A": "$(x-9)^2$",
+    "B": "$(x-81)(x+81)$",
+    "C": "$(x+9)^2$",
+    "D": "$(x+9)(x-9)$"
+   },
+   "answer": "D",
+   "explanation": "$x^{2}-81=x^2-9^2$ $=(x-9)(x+9)$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 81 = x² − 9²",
+       "=(x-9)(x+9)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wielomian $W(x)=x^{2}+14x+49$ jest równy",
+   "options": {
+    "A": "$(x-7)(x+7)$",
+    "B": "$(x+7)^2$",
+    "C": "$(x+7)(x+14)$",
+    "D": "$(x+49)^2$"
+   },
+   "answer": "B",
+   "explanation": "$x^{2}+14x+49=x^2+2\\cdot x\\cdot 7+7^2$ $=(x+7)^2$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 14x + 49 = x² + 2 · x · 7 + 7²",
+       "= (x + 7)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wielomian $W(x)=10x^{3}+5x^{2}$ jest równy",
+   "options": {
+    "A": "$5x^{2}(2x)$",
+    "B": "$5x(2x^{2}+x^{2})$",
+    "C": "$5x^{2}(2x+1)$",
+    "D": "$10x^{2}(x+5)$"
+   },
+   "answer": "C",
+   "explanation": "$10x^{3}+5x^{2}=5x^{2}\\cdot 2x+5x^{2}\\cdot 1$ $=5x^{2}(2x+1)$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10x³ + 5x² = 5x² · 2x + 5x² · 1",
+       "= 5x²(2x + 1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $W(x)=3x^{3}-27x$ jest równy",
+   "options": {
+    "A": "$3x(x+3)(x-3)$",
+    "B": "$3x(x^{2}-9)$",
+    "C": "$3x(x-3)^2$",
+    "D": "$3(x-3)(x+3)$"
+   },
+   "answer": "A",
+   "explanation": "$3x^{3}-27x=3x\\cdot x^{2}-3x\\cdot 9$ $=3x(x^{2}-9)$ $x^{2}-9=x^2-3^2$ $=(x-3)(x+3)$ $3x^{3}-27x=3x(x+3)(x-3)$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "=(x-3)(x+3)",
+       "3x³ − 27x = 3x(x + 3)(x − 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki (zadanie zamknięte). Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $W(x)=x^{3}+2x^{2}-x-2$ jest równy",
+   "options": {
+    "A": "$(x+2)(x^{2}+1)$",
+    "B": "$(x-2)(x-1)(x+1)$",
+    "C": "$(x+2)(x+1)(x-1)$",
+    "D": "$(x+2)(x-1)^2$"
+   },
+   "answer": "C",
+   "explanation": "$x^{3}+2x^{2}-x-2=(x^{3}+2x^{2})-(x+2)$ $=x^{2}(x+2)-(x+2)$ $=(x+2)(x^{2}-1)$ $=(x+2)(x-1)(x+1)$.",
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "= (x + 2)(x² − 1)",
+       "=(x+2)(x-1)(x+1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wielomian w postaci iloczynowej (np. maj 2023). Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Które wyrażenie **nie** rozkłada się na czynniki liniowe?",
+   "options": {
+    "A": "$x^{2}+25$",
+    "B": "$x^{2}-25$",
+    "C": "$x^{2}-10x+25$",
+    "D": "$x^{2}+10x+25$"
+   },
+   "answer": "A",
+   "explanation": "$x^2+25$ to suma kwadratów. Pozostałe: $(x-5)(x+5)$, $(x-5)^2$, $(x+5)^2$.",
+   "sketch": {
+    "alt": "Suma kwadratów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + b² – brak wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wyrażenie $x(x+5)-2(x+5)$ jest równe",
+   "options": {
+    "A": "$(x+5)(x+2)$",
+    "B": "$(x+5)(x-2)$",
+    "C": "$-2x(x+5)$",
+    "D": "$(x-5)(x-2)$"
+   },
+   "answer": "B",
+   "explanation": "Wspólny nawias $(x+5)$: $(x+5)(x-2)$.",
+   "sketch": {
+    "alt": "Wspólny nawias",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 5)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $W(x)=x^3-3x^2-4x+12$ można zapisać jako",
+   "options": {
+    "A": "$(x-3)(x^{2}+4)$",
+    "B": "$(x+3)(x-2)(x+2)$",
+    "C": "$(x-3)(x-2)^2$",
+    "D": "$(x-3)(x-2)(x+2)$"
+   },
+   "answer": "D",
+   "explanation": "$x^2(x-3)-4(x-3)=(x-3)(x^2-4)=(x-3)(x-2)(x+2)$.",
+   "sketch": {
+    "alt": "Grupowanie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x²(x − 3) − 4(x − 3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań równania $x(x-4)(x+1)=0$ jest",
+   "options": {
+    "A": "$\\{1,\\ 0,\\ -4\\}$",
+    "B": "$\\{-1,\\ 4\\}$",
+    "C": "$\\{-1,\\ 0,\\ 4\\}$",
+    "D": "$\\{0,\\ 4\\}$"
+   },
+   "answer": "C",
+   "explanation": "Każdy czynnik przyrównujemy do zera: $x=0$, $x=4$, $x=-1$. Nie zapominaj o czynniku $x$.",
+   "sketch": {
+    "alt": "Iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x = 0 lub x − 4 = 0 lub x + 1 = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie w postaci iloczynowej (np. maj 2024). Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $x^4-16$ rozłożony na czynniki to",
+   "options": {
+    "A": "$(x-2)(x+2)(x^{2}+4)$",
+    "B": "$(x-2)(x+2)(x^{2}-4)$",
+    "C": "$(x^{2}-4)^2$",
+    "D": "$(x-2)^2(x+2)^2$"
+   },
+   "answer": "A",
+   "explanation": "$x^4-16=(x^2-4)(x^2+4)=(x-2)(x+2)(x^2+4)$. Nawias $x^2+4$ już się nie rozkłada.",
+   "sketch": {
+    "alt": "Różnica kwadratów dwa razy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x⁴ − 16 = (x²)² − 4²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz w pamięci $43\\cdot58+43\\cdot42$.",
+   "answer": 4300,
+   "answerLatex": "$4300$",
+   "explanation": "$43\\cdot(58+42)=43\\cdot100=4300$.",
+   "sketch": {
+    "alt": "Wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "43 · (58 + 42)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz w pamięci $76^2-24^2$.",
+   "answer": 5200,
+   "answerLatex": "$5200$",
+   "explanation": "$(76-24)(76+24)=52\\cdot100=5200$.",
+   "sketch": {
+    "alt": "Różnica kwadratów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(76 − 24)(76 + 24)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "roznica-kwadratow"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wielomian $x^2-12x+36$ zapisano jako $(x-a)^2$. Podaj $a$.",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "$36=6^2$ i $2\\cdot x\\cdot6=12x$, więc $(x-6)^2$.",
+   "sketch": {
+    "alt": "Kwadrat różnicy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "36 = 6²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj największe rozwiązanie równania $x^3-4x^2-9x+36=0$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "$x^2(x-4)-9(x-4)=(x-4)(x-3)(x+3)$, rozwiązania $-3$, $3$, $4$.",
+   "sketch": {
+    "alt": "Grupowanie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 4)(x² − 9) = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $2x^{3}-x^{2}-18x+9=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$2x^{3}-x^{2}-18x+9=(2x^{3}-x^{2})-(18x-9)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $9$",
+     "work": "$=x^{2}(2x-1)-9(2x-1)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(2x-1)$ przed nawias.",
+     "work": "$=(2x-1)(x^{2}-9)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(2x-1)(x-3)(x+3)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+3=0\\ \\text{lub}\\ 2x-1=0\\ \\text{lub}\\ x-3=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-3,\\ \\frac{1}{2},\\ 3\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-3, \\frac{1}{2}, 3\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie lewej strony w postaci iloczynu, np. $(2x-1)(x^2-9)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Podanie wszystkich rozwiązań: $-3, \\frac{1}{2}, 3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-9$"
+      },
+      {
+       "text": "$2x-1$"
+      },
+      {
+       "text": "$2x+1$"
+      },
+      {
+       "text": "$x-9$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x-1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(2x-1)(x^{2}+9)$"
+      },
+      {
+       "text": "$(2x+1)(x^{2}-9)$"
+      },
+      {
+       "text": "$(x+3)(2x-1)(x-3)$"
+      },
+      {
+       "text": "$(x+3)(2x+1)(x-3)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x+3)(2x-1)(x-3)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jakie są rozwiązania równania?",
+     "options": [
+      {
+       "text": "$x\\in\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$x\\in\\{-3,\\ -\\tfrac{1}{2},\\ 3\\}$"
+      },
+      {
+       "text": "$x\\in\\{-3,\\ \\frac{1}{2},\\ 3\\}$"
+      },
+      {
+       "text": "$x\\in\\{-9,\\ \\tfrac12,\\ 9\\}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Grupowanie i iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x²(2x − 1) − 9(2x − 1) = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow",
+    "iloczyn-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe rozwiązywane grupowaniem (np. maj 2023, 2025). Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozłóż wielomian $W(x)=2x^{3}+12x^{2}+18x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $2x$.",
+     "work": "$2x^{3}+12x^{2}+18x=2x\\cdot x^{2}+2x\\cdot 6x+2x\\cdot 9$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=2x(x^{2}+6x+9)$"
+    },
+    {
+     "explain": "Trzy wyrazy. Skrajne są kwadratami: $x^{2}=x^2$ i $9=3^2$. Sprawdzamy środek: $2\\cdot x\\cdot 3=6x$ – zgadza się.",
+     "work": "$x^{2}+6x+9=x^2+2\\cdot x\\cdot 3+3^2$"
+    },
+    {
+     "explain": "To kwadrat sumy, więc zwijamy wzór.",
+     "work": "$=(x+3)^2$"
+    },
+    {
+     "explain": "Zapisujemy pełny rozkład.",
+     "work": "$2x^{3}+12x^{2}+18x=2x(x+3)^2$"
+    }
+   ],
+   "answer": "$2x(x+3)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyłączenie $2x$ przed nawias."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełny rozkład $2x(x+3)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$2x^{2}$"
+      },
+      {
+       "text": "$2x$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$2x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}+6x+10$"
+      },
+      {
+       "text": "$x^{2}+6x+9$"
+      },
+      {
+       "text": "$2x^{3}+12x^{2}+16x$"
+      },
+      {
+       "text": "$x^{3}+6x^{2}+9x$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x^{2}+6x+9)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład.",
+     "options": [
+      {
+       "text": "$2x(x^{2}+6x+9)$"
+      },
+      {
+       "text": "$2x(x-3)(x+3)$"
+      },
+      {
+       "text": "$2x(x+9)^2$"
+      },
+      {
+       "text": "$2x(x+3)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$2x(x+3)^2$.",
+     "step": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Czynnik, potem wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x(x² + 6x + 9)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik",
+    "kwadrat-sumy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $n^3-n$ jest podzielna przez $6$.",
+   "solution": [
+    {
+     "explain": "Wyłączamy $n$ przed nawias.",
+     "work": "$n^3-n=n(n^2-1)$"
+    },
+    {
+     "explain": "Nawias to różnica kwadratów.",
+     "work": "$=n(n-1)(n+1)=(n-1)\\cdot n\\cdot(n+1)$"
+    },
+    {
+     "explain": "To iloczyn trzech kolejnych liczb całkowitych. Wśród nich jest liczba parzysta i liczba podzielna przez $3$.",
+     "work": "$2\\mid(n-1)n(n+1),\\quad 3\\mid(n-1)n(n+1)$"
+    },
+    {
+     "explain": "Liczba podzielna przez $2$ i przez $3$ jest podzielna przez $6$.",
+     "work": "$6\\mid n^3-n$"
+    }
+   ],
+   "answer": "$n^3-n=(n-1)n(n+1)$ – iloczyn trzech kolejnych liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie $n^3-n=(n-1)n(n+1)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Uzasadnienie podzielności przez $2$ i przez $3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $n^3-n$ po wyłączeniu $n$?",
+     "options": [
+      {
+       "text": "$n(n^{2}-n)$"
+      },
+      {
+       "text": "$n^{2}(n-1)$"
+      },
+      {
+       "text": "$n(n^{2}-1)$"
+      },
+      {
+       "text": "$n(n-1)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$n^3:n=n^2$, $n:n=1$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki jest pełny rozkład?",
+     "options": [
+      {
+       "text": "$(n-1)n(n+1)$"
+      },
+      {
+       "text": "$n(n-1)^2$"
+      },
+      {
+       "text": "$n(n^{2}+1)$"
+      },
+      {
+       "text": "$(n-1)(n+1)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Różnica kwadratów $n^2-1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego iloczyn trzech kolejnych liczb dzieli się przez $6$?",
+     "options": [
+      {
+       "text": "$\\text{jest wśród nich liczba parzysta i liczba podzielna przez }3$"
+      },
+      {
+       "text": "$\\text{bo }n\\text{ jest parzyste}$"
+      },
+      {
+       "text": "$\\text{bo }n^3\\text{ dzieli się przez }6$"
+      },
+      {
+       "text": "$\\text{bo }1+2+3=6$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Co druga liczba jest parzysta, co trzecia dzieli się przez $3$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rozkład",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "n³ − n = (n − 1) · n · (n + 1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności z rozkładem na czynniki. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=8x^{2}-12x$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $4x$.",
+     "work": "$8x^{2}-12x=4x\\cdot 2x-4x\\cdot 3$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=4x(2x-3)$"
+    }
+   ],
+   "answer": "$4 x(2x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4 x(2x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$4x^{2}$"
+      },
+      {
+       "text": "$4x$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$2x-3$"
+      },
+      {
+       "text": "$2x-2$"
+      },
+      {
+       "text": "$8x^{2}-16x$"
+      },
+      {
+       "text": "$2x^{2}-3x$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(2x-3)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8x² − 12x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=15x^{3}+10x^{2}$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $5x^{2}$.",
+     "work": "$15x^{3}+10x^{2}=5x^{2}\\cdot 3x+5x^{2}\\cdot 2$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=5x^{2}(3x+2)$"
+    }
+   ],
+   "answer": "$5 x^{2}(3x+2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5 x^{2}(3x+2)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$5x$"
+      },
+      {
+       "text": "$5x^{3}$"
+      },
+      {
+       "text": "$5x^{2}$"
+      },
+      {
+       "text": "$5$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$5x^{2}$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$3x+3$"
+      },
+      {
+       "text": "$15x^{3}+5x^{2}$"
+      },
+      {
+       "text": "$3x^{2}+2x$"
+      },
+      {
+       "text": "$3x+2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(3x+2)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "15x³ + 10x²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=4x^{3}-6x^{2}+2x$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $2x$.",
+     "work": "$4x^{3}-6x^{2}+2x=2x\\cdot 2x^{2}-2x\\cdot 3x+2x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=2x(2x^{2}-3x+1)$"
+    }
+   ],
+   "answer": "$2 x(2x^{2}-3x+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2 x(2x^{2}-3x+1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$2x$"
+      },
+      {
+       "text": "$2x^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$2x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$2x^{2}-3x+2$"
+      },
+      {
+       "text": "$2x^{2}-3x+1$"
+      },
+      {
+       "text": "$4x^{3}-6x^{2}$"
+      },
+      {
+       "text": "$2x^{3}-3x^{2}+x$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x^{2}-3x+1)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x³ − 6x² + 2x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=9x^{4}-3x^{2}$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $3x^{2}$.",
+     "work": "$9x^{4}-3x^{2}=3x^{2}\\cdot 3x^{2}-3x^{2}\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=3x^{2}(3x^{2}-1)$"
+    }
+   ],
+   "answer": "$3 x^{2}(3x^{2}-1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3 x^{2}(3x^{2}-1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$3x$"
+      },
+      {
+       "text": "$3x^{3}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$3x^{2}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$3x^{2}$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$3x^{2}-1$"
+      },
+      {
+       "text": "$3x^{2}$"
+      },
+      {
+       "text": "$9x^{4}-6x^{2}$"
+      },
+      {
+       "text": "$3x^{3}-x$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(3x^{2}-1)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9x⁴ − 3x²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=14x^{2}+7x$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $7x$.",
+     "work": "$14x^{2}+7x=7x\\cdot 2x+7x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=7x(2x+1)$"
+    }
+   ],
+   "answer": "$7 x(2x+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7 x(2x+1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$7x$"
+      },
+      {
+       "text": "$7$"
+      },
+      {
+       "text": "$7x^{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$7x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$2x+2$"
+      },
+      {
+       "text": "$2x+1$"
+      },
+      {
+       "text": "$14x^{2}$"
+      },
+      {
+       "text": "$2x^{2}+x$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x+1)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "14x² + 7x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wyłączanie wspólnego czynnika. Dane i treść zmienione.",
+   "problem": "Rozłóż na czynniki wielomian $W(x)=20x^{3}-30x^{2}+10x$, wyłączając wspólny czynnik przed nawias.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $10x$.",
+     "work": "$20x^{3}-30x^{2}+10x=10x\\cdot 2x^{2}-10x\\cdot 3x+10x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=10x(2x^{2}-3x+1)$"
+    }
+   ],
+   "answer": "$10 x(2x^{2}-3x+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10 x(2x^{2}-3x+1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$10$"
+      },
+      {
+       "text": "$10x$"
+      },
+      {
+       "text": "$10x^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$10x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$2x^{2}-3x+2$"
+      },
+      {
+       "text": "$20x^{3}-30x^{2}$"
+      },
+      {
+       "text": "$2x^{3}-3x^{2}+x$"
+      },
+      {
+       "text": "$2x^{2}-3x+1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2x^{2}-3x+1)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik"
+   ],
+   "sketch": {
+    "alt": "NWD i najniższa potęga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "20x³ − 30x² + 10x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=x^{2}-100$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $100=(10)^2$. To różnica kwadratów.",
+     "work": "$x^{2}-100=x^2-(10)^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-10)(x+10)$"
+    }
+   ],
+   "answer": "$(x+10)(x-10)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+10)(x-10)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(x-10)^2$"
+      },
+      {
+       "text": "$(x+10)^2$"
+      },
+      {
+       "text": "$(x-10)(x+10)$"
+      },
+      {
+       "text": "$(x-100)(x+100)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x-10)(x+10)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 100"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=49x^{2}-1$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Dwa wyrazy z minusem między nimi, oba są kwadratami: $49x^{2}=(7x)^2$ i $1=1^2$. To różnica kwadratów.",
+     "work": "$49x^{2}-1=(7x)^2-1^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(7x-1)(7x+1)$"
+    }
+   ],
+   "answer": "$(7x+1)(7x-1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(7x+1)(7x-1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(7x-1)^2$"
+      },
+      {
+       "text": "$(7x+1)^2$"
+      },
+      {
+       "text": "$(7x-1)(7x+1)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(7x-1)(7x+1)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "49x² − 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=9x^{2}-64$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Dwa wyrazy z minusem między nimi, oba są kwadratami: $9x^{2}=(3x)^2$ i $64=8^2$. To różnica kwadratów.",
+     "work": "$9x^{2}-64=(3x)^2-8^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(3x-8)(3x+8)$"
+    }
+   ],
+   "answer": "$(3x+8)(3x-8)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3x+8)(3x-8)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(3x-8)^2$"
+      },
+      {
+       "text": "$(3x+8)^2$"
+      },
+      {
+       "text": "$(3x-8)(3x+8)$"
+      },
+      {
+       "text": "$(3x-64)(3x+64)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(3x-8)(3x+8)$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9x² − 64"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=x^{2}+16x+64$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Trzy wyrazy. Skrajne są kwadratami: $x^{2}=x^2$ i $64=8^2$. Sprawdzamy środek: $2\\cdot x\\cdot 8=16x$ – zgadza się.",
+     "work": "$x^{2}+16x+64=x^2+2\\cdot x\\cdot 8+8^2$"
+    },
+    {
+     "explain": "To kwadrat sumy, więc zwijamy wzór.",
+     "work": "$=(x+8)^2$"
+    }
+   ],
+   "answer": "$(x+8)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+8)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(x-8)(x+8)$"
+      },
+      {
+       "text": "$(x+8)^2$"
+      },
+      {
+       "text": "$(x-8)^2$"
+      },
+      {
+       "text": "$(x+64)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x+8)^2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 16x + 64"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=25x^{2}-10x+1$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Trzy wyrazy. Skrajne są kwadratami: $25x^{2}=(5x)^2$ i $1=1^2$. Sprawdzamy środek: $2\\cdot 5x\\cdot 1=10x$ – zgadza się.",
+     "work": "$25x^{2}-10x+1=(5x)^2-2\\cdot 5x\\cdot 1+1^2$"
+    },
+    {
+     "explain": "To kwadrat różnicy, więc zwijamy wzór.",
+     "work": "$=(5x-1)^2$"
+    }
+   ],
+   "answer": "$(5x-1)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(5x-1)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(5x-1)(5x+1)$"
+      },
+      {
+       "text": "$(5x-1)^2$"
+      },
+      {
+       "text": "$(5x+1)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(5x-1)^2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "25x² − 10x + 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wzory skróconego mnożenia w rozkładzie. Dane i treść zmienione.",
+   "problem": "Zapisz wielomian $W(x)=4x^{2}+20x+25$ w postaci iloczynu, korzystając ze wzoru skróconego mnożenia.",
+   "solution": [
+    {
+     "explain": "Trzy wyrazy. Skrajne są kwadratami: $4x^{2}=(2x)^2$ i $25=5^2$. Sprawdzamy środek: $2\\cdot 2x\\cdot 5=20x$ – zgadza się.",
+     "work": "$4x^{2}+20x+25=(2x)^2+2\\cdot 2x\\cdot 5+5^2$"
+    },
+    {
+     "explain": "To kwadrat sumy, więc zwijamy wzór.",
+     "work": "$=(2x+5)^2$"
+    }
+   ],
+   "answer": "$(2x+5)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(2x+5)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową.",
+     "options": [
+      {
+       "text": "$(2x-5)(2x+5)$"
+      },
+      {
+       "text": "$(2x-5)^2$"
+      },
+      {
+       "text": "$(2x+25)^2$"
+      },
+      {
+       "text": "$(2x+5)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2x+5)^2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Rozpoznaj wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x² + 20x + 25"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=5x^{3}-20x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $5x$.",
+     "work": "$5x^{3}-20x=5x\\cdot x^{2}-5x\\cdot 4$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=5x(x^{2}-4)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $4=2^2$. To różnica kwadratów.",
+     "work": "$x^{2}-4=x^2-2^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-2)(x+2)$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$5x^{3}-20x=5x(x+2)(x-2)$"
+    }
+   ],
+   "answer": "$5x(x+2)(x-2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $5x^{3}-20x=5x\\cdot x^{2}-5x\\cdot 4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5x(x+2)(x-2)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$5x$"
+      },
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$5x^{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$5x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}-4$"
+      },
+      {
+       "text": "$x^{2}-3$"
+      },
+      {
+       "text": "$5x^{3}-25x$"
+      },
+      {
+       "text": "$x^{3}-4x$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x^{2}-4)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$5x(x^{2}-4)$"
+      },
+      {
+       "text": "$5x(x+2)(x-2)$"
+      },
+      {
+       "text": "$(x+2)(x-2)$"
+      },
+      {
+       "text": "$5x(x^{2}-12)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$5x(x+2)(x-2)$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x³ − 20x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=3x^{3}-75x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $3x$.",
+     "work": "$3x^{3}-75x=3x\\cdot x^{2}-3x\\cdot 25$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=3x(x^{2}-25)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $25=5^2$. To różnica kwadratów.",
+     "work": "$x^{2}-25=x^2-5^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-5)(x+5)$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$3x^{3}-75x=3x(x+5)(x-5)$"
+    }
+   ],
+   "answer": "$3x(x+5)(x-5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $3x^{3}-75x=3x\\cdot x^{2}-3x\\cdot 25$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3x(x+5)(x-5)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$3x$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$3x^{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$3x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}-25$"
+      },
+      {
+       "text": "$x^{2}-24$"
+      },
+      {
+       "text": "$3x^{3}-78x$"
+      },
+      {
+       "text": "$x^{3}-25x$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x^{2}-25)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$3x(x^{2}-25)$"
+      },
+      {
+       "text": "$3x(x+5)(x-5)$"
+      },
+      {
+       "text": "$(x+5)(x-5)$"
+      },
+      {
+       "text": "$3x(x^{2}-75)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$3x(x+5)(x-5)$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ − 75x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=x^{4}-9x^{2}$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $x^{2}$.",
+     "work": "$x^{4}-9x^{2}=x^{2}\\cdot x^{2}-x^{2}\\cdot 9$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=x^{2}(x^{2}-9)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $9=3^2$. To różnica kwadratów.",
+     "work": "$x^{2}-9=x^2-3^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-3)(x+3)$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$x^{4}-9x^{2}=x^{2}(x+3)(x-3)$"
+    }
+   ],
+   "answer": "$x^{2}(x+3)(x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $x^{4}-9x^{2}=x^{2}\\cdot x^{2}-x^{2}\\cdot 9$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}(x+3)(x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$x$"
+      },
+      {
+       "text": "$x^{3}$"
+      },
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$x^{2}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$x^{2}$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}-8$"
+      },
+      {
+       "text": "$x^{2}-9$"
+      },
+      {
+       "text": "$x^{4}-10x^{2}$"
+      },
+      {
+       "text": "$x^{3}-9x$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x^{2}-9)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$x^{2}(x+3)(x-3)$"
+      },
+      {
+       "text": "$x^{2}(x^{2}-9)$"
+      },
+      {
+       "text": "$(x+3)(x-3)$"
+      },
+      {
+       "text": "$x^{2}(x^{2}-27)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^{2}(x+3)(x-3)$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x⁴ − 9x²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=2x^{3}-8x^{2}+8x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $2x$.",
+     "work": "$2x^{3}-8x^{2}+8x=2x\\cdot x^{2}-2x\\cdot 4x+2x\\cdot 4$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=2x(x^{2}-4x+4)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Trzy wyrazy. Skrajne są kwadratami: $x^{2}=x^2$ i $4=2^2$. Sprawdzamy środek: $2\\cdot x\\cdot 2=4x$ – zgadza się.",
+     "work": "$x^{2}-4x+4=x^2-2\\cdot x\\cdot 2+2^2$"
+    },
+    {
+     "explain": "To kwadrat różnicy, więc zwijamy wzór.",
+     "work": "$=(x-2)^2$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$2x^{3}-8x^{2}+8x=2x(x-2)^2$"
+    }
+   ],
+   "answer": "$2x(x-2)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2x^{3}-8x^{2}+8x=2x\\cdot x^{2}-2x\\cdot 4x+2x\\cdot 4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x(x-2)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$2x$"
+      },
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$2x^{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}-4x+5$"
+      },
+      {
+       "text": "$2x^{3}-8x^{2}+6x$"
+      },
+      {
+       "text": "$x^{3}-4x^{2}+4x$"
+      },
+      {
+       "text": "$x^{2}-4x+4$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x^{2}-4x+4)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$2x(x-2)^2$"
+      },
+      {
+       "text": "$2x(x^{2}-4x+4)$"
+      },
+      {
+       "text": "$(x-2)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x(x-2)^2$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "kwadrat-roznicy"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ − 8x² + 8x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=4x^{3}+4x^{2}+x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $x$.",
+     "work": "$4x^{3}+4x^{2}+x=x\\cdot 4x^{2}+x\\cdot 4x+x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=x(4x^{2}+4x+1)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Trzy wyrazy. Skrajne są kwadratami: $4x^{2}=(2x)^2$ i $1=1^2$. Sprawdzamy środek: $2\\cdot 2x\\cdot 1=4x$ – zgadza się.",
+     "work": "$4x^{2}+4x+1=(2x)^2+2\\cdot 2x\\cdot 1+1^2$"
+    },
+    {
+     "explain": "To kwadrat sumy, więc zwijamy wzór.",
+     "work": "$=(2x+1)^2$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$4x^{3}+4x^{2}+x=x(2x+1)^2$"
+    }
+   ],
+   "answer": "$x(2x+1)^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $4x^{3}+4x^{2}+x=x\\cdot 4x^{2}+x\\cdot 4x+x\\cdot 1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x(2x+1)^2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$x$"
+      },
+      {
+       "text": "$x^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$4x^{2}+4x+2$"
+      },
+      {
+       "text": "$4x^{3}+4x^{2}$"
+      },
+      {
+       "text": "$4x^{3}+4x^{2}+x$"
+      },
+      {
+       "text": "$4x^{2}+4x+1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(4x^{2}+4x+1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Skrajne wyrazy to kwadraty, środek to podwojony iloczyn.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$x(4x^{2}+4x+1)$"
+      },
+      {
+       "text": "$(2x+1)^2$"
+      },
+      {
+       "text": "$x(2x+1)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$x(2x+1)^2$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x³ + 4x² + x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu na czynniki. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=7x^{3}-7x$ na czynniki możliwie najniższego stopnia.",
+   "solution": [
+    {
+     "explain": "Szukamy czynnika, który jest w każdym wyrazie: największej liczby, przez którą dzielą się wszystkie współczynniki, i najniższej potęgi $x$. Tu jest to $7x$.",
+     "work": "$7x^{3}-7x=7x\\cdot x^{2}-7x\\cdot 1$"
+    },
+    {
+     "explain": "Wyłączamy wspólny czynnik przed nawias. W nawiasie zostaje to, co wyszło z dzielenia każdego wyrazu. Sprawdzenie: wymnóż z powrotem.",
+     "work": "$=7x(x^{2}-1)$"
+    },
+    {
+     "explain": "Patrzymy na nawias. Dwa wyrazy z minusem między nimi, oba są kwadratami: $x^{2}=x^2$ i $1=1^2$. To różnica kwadratów.",
+     "work": "$x^{2}-1=x^2-1^2$"
+    },
+    {
+     "explain": "Stosujemy wzór $a^2-b^2=(a-b)(a+b)$.",
+     "work": "$=(x-1)(x+1)$"
+    },
+    {
+     "explain": "Zapisujemy cały iloczyn: czynnik wyłączony na początku i rozłożony nawias.",
+     "work": "$7x^{3}-7x=7x(x+1)(x-1)$"
+    }
+   ],
+   "answer": "$7x(x+1)(x-1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $7x^{3}-7x=7x\\cdot x^{2}-7x\\cdot 1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7x(x+1)(x-1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki jest największy wspólny czynnik wszystkich wyrazów?",
+     "options": [
+      {
+       "text": "$7$"
+      },
+      {
+       "text": "$7x$"
+      },
+      {
+       "text": "$7x^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$7x$ dzieli każdy wyraz.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co zostaje w nawiasie?",
+     "options": [
+      {
+       "text": "$x^{2}$"
+      },
+      {
+       "text": "$7x^{3}-14x$"
+      },
+      {
+       "text": "$x^{3}-x$"
+      },
+      {
+       "text": "$x^{2}-1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x^{2}-1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór pasuje?",
+     "options": [
+      {
+       "text": "$(a-b)^2=a^2-2ab+b^2$"
+      },
+      {
+       "text": "$(a+b)^2=a^2+2ab+b^2$"
+      },
+      {
+       "text": "$a^2-b^2=(a-b)(a+b)$"
+      },
+      {
+       "text": "$a^2+b^2=(a+b)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Dwa kwadraty i minus między nimi.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz pełny rozkład wielomianu.",
+     "options": [
+      {
+       "text": "$7x(x^{2}-1)$"
+      },
+      {
+       "text": "$(x+1)(x-1)$"
+      },
+      {
+       "text": "$7x(x^{2}-3)$"
+      },
+      {
+       "text": "$7x(x+1)(x-1)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$7x(x+1)(x-1)$.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "wspolny-czynnik",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Najpierw wspólny czynnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7x³ − 7x"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=x^{3}-3x^{2}-4x+12$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}-3x^{2}-4x+12=(x^{3}-3x^{2})-(4x-12)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $4$",
+     "work": "$=x^{2}(x-3)-4(x-3)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-3)$ przed nawias.",
+     "work": "$=(x-3)(x^{2}-4)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x-3)(x-2)(x+2)$"
+    }
+   ],
+   "answer": "$(x+2)(x-2)(x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+2)(x-2)(x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-4$"
+      },
+      {
+       "text": "$x+3$"
+      },
+      {
+       "text": "$x-4$"
+      },
+      {
+       "text": "$x-3$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x-3)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x+2)(x-2)(x-3)$"
+      },
+      {
+       "text": "$(x-3)(x^{2}+4)$"
+      },
+      {
+       "text": "$(x+3)(x^{2}-4)$"
+      },
+      {
+       "text": "$(x+3)(x+2)(x-2)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x+2)(x-2)(x-3)$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 3x² − 4x + 12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=x^{3}+2x^{2}-9x-18$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}+2x^{2}-9x-18=(x^{3}+2x^{2})-(9x+18)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $9$",
+     "work": "$=x^{2}(x+2)-9(x+2)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x+2)$ przed nawias.",
+     "work": "$=(x+2)(x^{2}-9)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x+2)(x-3)(x+3)$"
+    }
+   ],
+   "answer": "$(x+3)(x+2)(x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+3)(x+2)(x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x+2$"
+      },
+      {
+       "text": "$x^{2}-9$"
+      },
+      {
+       "text": "$x-2$"
+      },
+      {
+       "text": "$x-9$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x+2)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x+2)(x^{2}+9)$"
+      },
+      {
+       "text": "$(x-2)(x^{2}-9)$"
+      },
+      {
+       "text": "$(x+3)(x-2)(x-3)$"
+      },
+      {
+       "text": "$(x+3)(x+2)(x-3)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+3)(x+2)(x-3)$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 2x² − 9x − 18"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=x^{3}-x^{2}-16x+16$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}-x^{2}-16x+16=(x^{3}-x^{2})-(16x-16)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $16$",
+     "work": "$=x^{2}(x-1)-16(x-1)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-1)$ przed nawias.",
+     "work": "$=(x-1)(x^{2}-16)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x-1)(x-4)(x+4)$"
+    }
+   ],
+   "answer": "$(x+4)(x-1)(x-4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+4)(x-1)(x-4)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-16$"
+      },
+      {
+       "text": "$x-1$"
+      },
+      {
+       "text": "$x+1$"
+      },
+      {
+       "text": "$x-16$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x-1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x-1)(x^{2}+16)$"
+      },
+      {
+       "text": "$(x+4)(x-1)(x-4)$"
+      },
+      {
+       "text": "$(x+1)(x^{2}-16)$"
+      },
+      {
+       "text": "$(x+4)(x+1)(x-4)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x+4)(x-1)(x-4)$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − x² − 16x + 16"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=2x^{3}+3x^{2}-2x-3$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$2x^{3}+3x^{2}-2x-3=(2x^{3}+3x^{2})-(2x+3)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, a drugą parę zostawiamy (wyłączamy z niej $1$ (z minusem przed nawiasem, żeby w nawiasie zostało to samo). W obu nawiasach jest ten sam dwumian.",
+     "work": "$=x^{2}(2x+3)-(2x+3)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(2x+3)$ przed nawias.",
+     "work": "$=(2x+3)(x^{2}-1)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(2x+3)(x-1)(x+1)$"
+    }
+   ],
+   "answer": "$(2x+3)(x+1)(x-1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(2x+3)(x+1)(x-1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-1$"
+      },
+      {
+       "text": "$2x+3$"
+      },
+      {
+       "text": "$2x-3$"
+      },
+      {
+       "text": "$x-1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x+3)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(2x+3)(x^{2}+1)$"
+      },
+      {
+       "text": "$(2x+3)(x+1)(x-1)$"
+      },
+      {
+       "text": "$(2x-3)(x^{2}-1)$"
+      },
+      {
+       "text": "$(x+1)(x-1)(2x-3)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x+3)(x+1)(x-1)$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ + 3x² − 2x − 3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=x^{3}+4x^{2}+x+4$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}+4x^{2}+x+4=(x^{3}+4x^{2})+(x+4)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, a drugą parę zostawiamy (wyłączamy z niej $1$. W obu nawiasach jest ten sam dwumian.",
+     "work": "$=x^{2}(x+4)+(x+4)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x+4)$ przed nawias.",
+     "work": "$=(x+4)(x^{2}+1)$"
+    }
+   ],
+   "answer": "$(x+4)(x^{2}+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+4)(x^{2}+1)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x+4$"
+      },
+      {
+       "text": "$x^{2}+1$"
+      },
+      {
+       "text": "$x-4$"
+      },
+      {
+       "text": "$x+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x+4)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x+4)(x^{2}+1)$"
+      },
+      {
+       "text": "$(x+4)(x^{2}-1)$"
+      },
+      {
+       "text": "$(x-4)(x^{2}+1)$"
+      },
+      {
+       "text": "$x^{2}(x+4)+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x+4)(x^{2}+1)$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "grupowanie"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 4x² + x + 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: rozkład wielomianu grupowaniem. Dane i treść zmienione.",
+   "problem": "Rozłóż wielomian $W(x)=3x^{3}-x^{2}-12x+4$ na czynniki metodą grupowania wyrazów.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$3x^{3}-x^{2}-12x+4=(3x^{3}-x^{2})-(12x-4)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $4$",
+     "work": "$=x^{2}(3x-1)-4(3x-1)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(3x-1)$ przed nawias.",
+     "work": "$=(3x-1)(x^{2}-4)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(3x-1)(x-2)(x+2)$"
+    }
+   ],
+   "answer": "$(x+2)(3x-1)(x-2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+2)(3x-1)(x-2)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-4$"
+      },
+      {
+       "text": "$3x-1$"
+      },
+      {
+       "text": "$3x+1$"
+      },
+      {
+       "text": "$x-4$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(3x-1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(3x-1)(x^{2}+4)$"
+      },
+      {
+       "text": "$(3x+1)(x^{2}-4)$"
+      },
+      {
+       "text": "$(x+2)(3x-1)(x-2)$"
+      },
+      {
+       "text": "$(x+2)(3x+1)(x-2)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x+2)(3x-1)(x-2)$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "roznica-kwadratow"
+   ],
+   "sketch": {
+    "alt": "Podziel na pary",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ − x² − 12x + 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $x^{3}-2x^{2}-25x+50=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}-2x^{2}-25x+50=(x^{3}-2x^{2})-(25x-50)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $25$",
+     "work": "$=x^{2}(x-2)-25(x-2)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-2)$ przed nawias.",
+     "work": "$=(x-2)(x^{2}-25)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x-2)(x-5)(x+5)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+5=0\\ \\text{lub}\\ x-2=0\\ \\text{lub}\\ x-5=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-5,\\ 2,\\ 5\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-5, 2, 5\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $x^{3}-2x^{2}-25x+50=(x^{3}-2x^{2})-(25x-50)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-5, 2, 5\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-25$"
+      },
+      {
+       "text": "$x+2$"
+      },
+      {
+       "text": "$x-25$"
+      },
+      {
+       "text": "$x-2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x-2)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x-2)(x^{2}+25)$"
+      },
+      {
+       "text": "$(x+2)(x^{2}-25)$"
+      },
+      {
+       "text": "$(x+5)(x+2)(x-5)$"
+      },
+      {
+       "text": "$(x+5)(x-2)(x-5)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+5)(x-2)(x-5)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-5,\\ -2,\\ 5\\}$"
+      },
+      {
+       "text": "$\\{2,\\ 5\\}$"
+      },
+      {
+       "text": "$\\{-5,\\ 2\\}$"
+      },
+      {
+       "text": "$\\{-5,\\ 2,\\ 5\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 2x² − 25x + 50 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $x^{3}+x^{2}-4x-4=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}+x^{2}-4x-4=(x^{3}+x^{2})-(4x+4)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $4$",
+     "work": "$=x^{2}(x+1)-4(x+1)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x+1)$ przed nawias.",
+     "work": "$=(x+1)(x^{2}-4)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x+1)(x-2)(x+2)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+2=0\\ \\text{lub}\\ x+1=0\\ \\text{lub}\\ x-2=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-2,\\ -1,\\ 2\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-2, -1, 2\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $x^{3}+x^{2}-4x-4=(x^{3}+x^{2})-(4x+4)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-2, -1, 2\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-4$"
+      },
+      {
+       "text": "$x-1$"
+      },
+      {
+       "text": "$x-4$"
+      },
+      {
+       "text": "$x+1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+1)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x+1)(x^{2}+4)$"
+      },
+      {
+       "text": "$(x-1)(x^{2}-4)$"
+      },
+      {
+       "text": "$(x+2)(x-1)(x-2)$"
+      },
+      {
+       "text": "$(x+2)(x+1)(x-2)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+2)(x+1)(x-2)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-2,\\ 1,\\ 2\\}$"
+      },
+      {
+       "text": "$\\{-2,\\ -1,\\ 2\\}$"
+      },
+      {
+       "text": "$\\{-1,\\ 2\\}$"
+      },
+      {
+       "text": "$\\{-2,\\ -1\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + x² − 4x − 4 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $x^{3}-6x^{2}-x+6=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}-6x^{2}-x+6=(x^{3}-6x^{2})-(x-6)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, a drugą parę zostawiamy (wyłączamy z niej $1$ (z minusem przed nawiasem, żeby w nawiasie zostało to samo). W obu nawiasach jest ten sam dwumian.",
+     "work": "$=x^{2}(x-6)-(x-6)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x-6)$ przed nawias.",
+     "work": "$=(x-6)(x^{2}-1)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x-6)(x-1)(x+1)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+1=0\\ \\text{lub}\\ x-1=0\\ \\text{lub}\\ x-6=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-1,\\ 1,\\ 6\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-1, 1, 6\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $x^{3}-6x^{2}-x+6=(x^{3}-6x^{2})-(x-6)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-1, 1, 6\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-1$"
+      },
+      {
+       "text": "$x+6$"
+      },
+      {
+       "text": "$x-1$"
+      },
+      {
+       "text": "$x-6$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x-6)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x-6)(x^{2}+1)$"
+      },
+      {
+       "text": "$(x+6)(x^{2}-1)$"
+      },
+      {
+       "text": "$(x+6)(x+1)(x-1)$"
+      },
+      {
+       "text": "$(x+1)(x-1)(x-6)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+1)(x-1)(x-6)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-6,\\ -1,\\ 1\\}$"
+      },
+      {
+       "text": "$\\{-1,\\ 1,\\ 6\\}$"
+      },
+      {
+       "text": "$\\{1,\\ 6\\}$"
+      },
+      {
+       "text": "$\\{-1,\\ 1\\}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 6x² − x + 6 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $2x^{3}+5x^{2}-18x-45=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$2x^{3}+5x^{2}-18x-45=(2x^{3}+5x^{2})-(18x+45)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $9$",
+     "work": "$=x^{2}(2x+5)-9(2x+5)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(2x+5)$ przed nawias.",
+     "work": "$=(2x+5)(x^{2}-9)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(2x+5)(x-3)(x+3)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+3=0\\ \\text{lub}\\ 2x+5=0\\ \\text{lub}\\ x-3=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-3,\\ - \\frac{5}{2},\\ 3\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-3, - \\frac{5}{2}, 3\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $2x^{3}+5x^{2}-18x-45=(2x^{3}+5x^{2})-(18x+45)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-3, - \\frac{5}{2}, 3\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-9$"
+      },
+      {
+       "text": "$2x+5$"
+      },
+      {
+       "text": "$2x-5$"
+      },
+      {
+       "text": "$x-9$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(2x+5)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(2x+5)(x^{2}+9)$"
+      },
+      {
+       "text": "$(2x-5)(x^{2}-9)$"
+      },
+      {
+       "text": "$(x+3)(2x+5)(x-3)$"
+      },
+      {
+       "text": "$(x+3)(2x-5)(x-3)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x+3)(2x+5)(x-3)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-3,\\ - \\frac{5}{2},\\ 3\\}$"
+      },
+      {
+       "text": "$\\{-3,\\ \\frac{5}{2},\\ 3\\}$"
+      },
+      {
+       "text": "$\\{- \\frac{5}{2},\\ 3\\}$"
+      },
+      {
+       "text": "$\\{-3,\\ - \\frac{5}{2}\\}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ + 5x² − 18x − 45 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $x^{3}+7x^{2}-9x-63=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$x^{3}+7x^{2}-9x-63=(x^{3}+7x^{2})-(9x+63)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, z drugiej liczbę $9$",
+     "work": "$=x^{2}(x+7)-9(x+7)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(x+7)$ przed nawias.",
+     "work": "$=(x+7)(x^{2}-9)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(x+7)(x-3)(x+3)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+7=0\\ \\text{lub}\\ x+3=0\\ \\text{lub}\\ x-3=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-7,\\ -3,\\ 3\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-7, -3, 3\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $x^{3}+7x^{2}-9x-63=(x^{3}+7x^{2})-(9x+63)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-7, -3, 3\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-9$"
+      },
+      {
+       "text": "$x-7$"
+      },
+      {
+       "text": "$x-9$"
+      },
+      {
+       "text": "$x+7$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+7)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(x+7)(x+3)(x-3)$"
+      },
+      {
+       "text": "$(x+7)(x^{2}+9)$"
+      },
+      {
+       "text": "$(x-7)(x^{2}-9)$"
+      },
+      {
+       "text": "$(x+3)(x-3)(x-7)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x+7)(x+3)(x-3)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-7,\\ -3,\\ 3\\}$"
+      },
+      {
+       "text": "$\\{-3,\\ 3,\\ 7\\}$"
+      },
+      {
+       "text": "$\\{-3,\\ 3\\}$"
+      },
+      {
+       "text": "$\\{-7,\\ -3\\}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 7x² − 9x − 63 = 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie wielomianowe (rozkład grupowaniem). Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $3x^{3}-2x^{2}-3x+2=0$.",
+   "solution": [
+    {
+     "explain": "Wielomian ma cztery wyrazy, a nie mają wspólnego czynnika. Dzielimy je na dwie pary.",
+     "work": "$3x^{3}-2x^{2}-3x+2=(3x^{3}-2x^{2})-(3x-2)$"
+    },
+    {
+     "explain": "Z pierwszej pary wyłączamy $x^{2}$, a drugą parę zostawiamy (wyłączamy z niej $1$ (z minusem przed nawiasem, żeby w nawiasie zostało to samo). W obu nawiasach jest ten sam dwumian.",
+     "work": "$=x^{2}(3x-2)-(3x-2)$"
+    },
+    {
+     "explain": "Wyłączamy wspólny nawias $(3x-2)$ przed nawias.",
+     "work": "$=(3x-2)(x^{2}-1)$"
+    },
+    {
+     "explain": "Drugi nawias to różnica kwadratów, więc rozkładamy go dalej.",
+     "work": "$=(3x-2)(x-1)(x+1)$"
+    },
+    {
+     "explain": "Iloczyn jest zerem, gdy któryś czynnik jest zerem. Każdy nawias przyrównujemy do zera.",
+     "work": "$x+1=0\\ \\text{lub}\\ 3x-2=0\\ \\text{lub}\\ x-1=0$"
+    },
+    {
+     "explain": "Rozwiązujemy proste równania.",
+     "work": "$x\\in\\{-1,\\ \\frac{2}{3},\\ 1\\}$"
+    }
+   ],
+   "answer": "$x\\in\\{-1, \\frac{2}{3}, 1\\}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $3x^{3}-2x^{2}-3x+2=(3x^{3}-2x^{2})-(3x-2)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x\\in\\{-1, \\frac{2}{3}, 1\\}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki wspólny nawias pojawia się po wyłączeniu czynników z obu par?",
+     "options": [
+      {
+       "text": "$x^{2}-1$"
+      },
+      {
+       "text": "$3x+2$"
+      },
+      {
+       "text": "$x-1$"
+      },
+      {
+       "text": "$3x-2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(3x-2)$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz postać iloczynową wielomianu.",
+     "options": [
+      {
+       "text": "$(3x-2)(x^{2}+1)$"
+      },
+      {
+       "text": "$(3x+2)(x^{2}-1)$"
+      },
+      {
+       "text": "$(x+1)(3x+2)(x-1)$"
+      },
+      {
+       "text": "$(x+1)(3x-2)(x-1)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+1)(3x-2)(x-1)$.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Podaj zbiór rozwiązań równania.",
+     "options": [
+      {
+       "text": "$\\{-1,\\ - \\frac{2}{3},\\ 1\\}$"
+      },
+      {
+       "text": "$\\{\\frac{2}{3},\\ 1\\}$"
+      },
+      {
+       "text": "$\\{-1,\\ \\frac{2}{3}\\}$"
+      },
+      {
+       "text": "$\\{-1,\\ \\frac{2}{3},\\ 1\\}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Każdy czynnik przyrównujemy do zera.",
+     "step": 5
+    }
+   ],
+   "formulas": [
+    "grupowanie",
+    "iloczyn-zero"
+   ],
+   "sketch": {
+    "alt": "Rozkład, potem iloczyn = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ − 2x² − 3x + 2 = 0"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}
