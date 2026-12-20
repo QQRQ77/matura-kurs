@@ -77,7 +77,7 @@ export type KrokSciezki = {
 };
 
 export const sciezka: KrokSciezki[] = [
-  { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: [] },
+  { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: ["matura-diagnoza"] },
   { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-zbiory-dzialania", "matura-potegi-pierwiastki", "matura-logarytmy", "matura-przedzialy"] },
   { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: [] },
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },

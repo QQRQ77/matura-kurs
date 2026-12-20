@@ -1,0 +1,1423 @@
+{
+ "schemaVersion": 1,
+ "id": "matura-diagnoza",
+ "sciezka": true,
+ "module": {
+  "number": 1,
+  "title": "Liczby rzeczywiste"
+ },
+ "title": "Diagnoza i narzędzia",
+ "estimatedMinutes": 150,
+ "examContext": "Ta lekcja nie uczy działu matematyki, tylko egzaminu: ile jest punktów i za co, jak korzystać z karty wzorów CKE i kalkulatora prostego, jak zdobywać punkty w zadaniach zamkniętych i jak rozplanować 180 minut. Na początku jest test startowy, który pokazuje, od którego kroku ścieżki zacząć.",
+ "goals": [
+  "Wiesz, które kroki ścieżki już umiesz, a od którego zacząć naukę (test startowy).",
+  "Znasz budowę matury podstawowej: 180 minut, 50 punktów, próg 15 punktów.",
+  "Szybko znajdujesz wzory na karcie „Wybrane wzory matematyczne” i wiesz, czego na niej nie ma.",
+  "Liczysz na kalkulatorze prostym bez błędów kolejności działań i sprawdzasz nim odpowiedzi.",
+  "Stosujesz sposoby na zadania zamknięte (podstawianie, wykreślanie, szacowanie) i plan na 180 minut."
+ ],
+ "formulas": {
+  "kolejnosc": {
+   "name": "Kolejność działań",
+   "tex": "\\text{nawiasy}\\ \\to\\ \\text{potęgi i pierwiastki}\\ \\to\\ \\cdot\\ :\\ \\to\\ +\\ -",
+   "note": "Kalkulator prosty jej nie zna: liczy po kolei, więc mnożenie wpisujesz pierwsze albo chowasz wynik w pamięci."
+  },
+  "procent": {
+   "name": "Procent liczby",
+   "tex": "p\\%\\ \\text{z}\\ a=\\frac{p}{100}\\cdot a",
+   "note": "15% z 240 to 0,15 · 240 = 36. Tego wzoru nie ma na karcie."
+  },
+  "geom_an": {
+   "name": "Ciąg geometryczny: n-ty wyraz (karta, dział Ciągi)",
+   "tex": "a_n=a_1\\cdot q^{\\,n-1}",
+   "note": "Pierwszy wyraz razy iloraz tyle razy, ile kroków dzieli wyraz od pierwszego."
+  },
+  "geom_sn": {
+   "name": "Ciąg geometryczny: suma n wyrazów (karta, dział Ciągi)",
+   "tex": "S_n=a_1\\cdot\\frac{1-q^{\\,n}}{1-q}\\quad (q\\ne1)",
+   "note": "Podstawiasz pierwszy wyraz, iloraz i liczbę wyrazów."
+  },
+  "arytm_an": {
+   "name": "Ciąg arytmetyczny: n-ty wyraz (karta, dział Ciągi)",
+   "tex": "a_n=a_1+(n-1)\\cdot r",
+   "note": "Pierwszy wyraz plus tyle różnic, ile kroków dzieli wyraz od pierwszego."
+  },
+  "stozek_v": {
+   "name": "Objętość stożka (karta, dział Stereometria)",
+   "tex": "V=\\frac13\\pi r^2h",
+   "note": "Jedna trzecia pola podstawy razy wysokość."
+  },
+  "walec": {
+   "name": "Walec: objętość i pole (karta, dział Stereometria)",
+   "tex": "V=\\pi r^2h,\\qquad P_c=2\\pi r^2+2\\pi rh",
+   "note": "Objętość = pole podstawy razy wysokość. Pole = dwie podstawy plus prostokąt boczny."
+  },
+  "bezwzgl": {
+   "name": "Nierówność z wartością bezwzględną (karta, dział 1)",
+   "tex": "|x-a|\\le r\\iff a-r\\le x\\le a+r",
+   "note": "Liczby odległe od $a$ najwyżej o $r$: odcinek od $a-r$ do $a+r$."
+  },
+  "pierwiastki": {
+   "name": "Wyłączanie czynnika przed pierwiastek",
+   "tex": "\\sqrt{a^2\\cdot b}=a\\sqrt b",
+   "note": "$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$."
+  },
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa (karta, dział Planimetria)",
+   "tex": "a^2+b^2=c^2",
+   "note": "Suma kwadratów przyprostokątnych = kwadrat przeciwprostokątnej."
+  },
+  "kolo": {
+   "name": "Koło: pole i obwód (karta, dział Planimetria)",
+   "tex": "P=\\pi r^2,\\qquad L=2\\pi r",
+   "note": "Na kalkulatorze prostym przyjmij $\\pi\\approx3{,}14$, jeśli zadanie każe podać przybliżenie."
+  }
+ },
+ "sections": [
+  {
+   "id": "test-startowy",
+   "title": "Test startowy: od czego zacząć",
+   "body": "Zanim zaczniesz się uczyć, sprawdź, co już umiesz. Test ma **23 pytania**: każde to inny typ zadania z matury podstawowej, a każdy typ ma swój krok na ścieżce maturalnej. Po teście zobaczysz tabelę: które kroki **umiesz**, które są **do powtórki**, a które **do nauki**, i od którego kroku zacząć.\n\nWynik zapisze się w tej przeglądarce i pojawi się przy krokach na stronie ścieżki maturalnej. Ten sam test warto zrobić jeszcze raz po etapie A, żeby zobaczyć postęp.\n\nNie przejmuj się słabym wynikiem. Ten kurs zaczyna od najprostszych zadań, a test jest po to, żebyś nie tracił czasu na to, co już umiesz.",
+   "widget": "test-startowy",
+   "aiPrompts": [
+    {
+     "label": "Ułóż mi plan nauki po teście",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Zrobiłem test startowy. Wypiszę Ci typy zadań, które umiem, i te, których nie umiem. Ułóż mi tygodniowy plan nauki na około 5 godzin tygodniowo, zaczynając od najłatwiejszych typów zadań, które dają najwięcej punktów. Zapytaj mnie najpierw, ile tygodni zostało mi do matury."
+    },
+    {
+     "label": "Sprawdź mnie jeszcze raz, ale inaczej",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Zadaj mi 10 krótkich pytań zamkniętych (ABCD) z różnych działów matury podstawowej: potęgi, logarytmy, procenty, średnia, prawdopodobieństwo, ciągi, funkcja liniowa, Pitagoras, objętość brył. Podawaj je po jednym i czekaj na moją odpowiedź. Na końcu powiedz, które działy wypadły najsłabiej."
+    }
+   ]
+  },
+  {
+   "id": "jak-wyglada-matura",
+   "title": "Jak wygląda matura podstawowa",
+   "figures": [
+    {
+     "src": "/rysunki/diagnoza/arkusz.svg",
+     "alt": "Pasek 50 punktów matury: około 27 punktów za zadania zamknięte (niebieskie), reszta za otwarte (pomarańczowe). Próg zdania 15 pkt, cel kursu 25 pkt.",
+     "caption": "Ponad połowa punktów to zadania zamknięte za 1 punkt."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Egzamin trwa **180 minut**, a za cały arkusz możesz dostać **50 punktów**. Zdajesz, gdy zdobędziesz **co najmniej 30%, czyli 15 punktów**. Cel tego kursu to około **25 punktów (50%)**.\n\nW arkuszu jest około 35 zadań:\n\n- **Zadania zamknięte za 1 punkt** (około 25–29): wybierasz odpowiedź A, B, C albo D, oceniasz zdania jako prawdziwe lub fałszywe albo dobierasz odpowiedzi. Liczy się tylko zaznaczenie, nie rachunek.\n- **Zadania otwarte za 2–4 punkty** (około 8–10): zapisujesz rozwiązanie. Egzaminator daje punkty za kolejne etapy, więc **dobry początek też jest wart punkt**, nawet bez końcowego wyniku.\n\nNa egzamin przynosisz czarny długopis, linijkę, cyrkiel i **kalkulator prosty**. Kartę „Wybrane wzory matematyczne” dostajesz na sali od zespołu nadzorującego.\n\nWniosek dla Ciebie: **próg zdania mieści się w zadaniach zamkniętych z zapasem.** Dlatego ścieżka maturalna zaczyna od szablonowych zadań zamkniętych, które powtarzają się co roku.",
+   "table": {
+    "headers": [
+     "Co",
+     "Ile",
+     "Co to dla Ciebie znaczy"
+    ],
+    "rows": [
+     [
+      "Czas",
+      "180 minut",
+      "około 2–3 minuty na zadanie zamknięte, reszta na otwarte i sprawdzenie"
+     ],
+     [
+      "Punkty",
+      "50",
+      "każdy punkt to 2% wyniku"
+     ],
+     [
+      "Próg zdania",
+      "15 pkt (30%)",
+      "wystarczy około połowy zadań zamkniętych"
+     ],
+     [
+      "Cel kursu",
+      "25 pkt (50%)",
+      "zamknięte z etapów A i B plus kilka punktów za początki zadań otwartych"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Policz ze mną, ile punktów potrzebuję",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Wytłumacz mi na przykładach, jak mogę zebrać 15 punktów (próg) i 25 punktów (50%) na maturze podstawowej, jeśli większość zadań zamkniętych jest za 1 punkt, a otwarte za 2–4 punkty. Pokaż mi 2–3 różne scenariusze i zapytaj, który jest dla mnie najbardziej realny."
+    },
+    {
+     "label": "Opowiedz mi, jak wygląda dzień matury",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Opowiedz mi krok po kroku, jak wygląda egzamin maturalny z matematyki na poziomie podstawowym: co przynieść, co dostaję na sali, ile trwa, jakie są rodzaje zadań. Na końcu zadaj mi 4 pytania sprawdzające, czy zapamiętałem najważniejsze rzeczy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile punktów trzeba zdobyć, żeby zdać maturę podstawową z matematyki?",
+     "options": [
+      "15 punktów (30%)",
+      "25 punktów (50%)",
+      "10 punktów (20%)",
+      "30 punktów (60%)"
+     ],
+     "answer": 0,
+     "explanation": "Próg zdania to 30% z 50 punktów, czyli 15 punktów. 25 punktów to cel tego kursu, nie próg."
+    },
+    {
+     "id": "q2-2",
+     "question": "Za zadanie zamknięte (ABCD) dostajesz punkt, gdy",
+     "options": [
+      "zapiszesz rachunek pod zadaniem",
+      "zaznaczysz poprawną odpowiedź",
+      "zaznaczysz dwie odpowiedzi, z których jedna jest dobra",
+      "napiszesz, dlaczego wybrałeś tę odpowiedź"
+     ],
+     "answer": 1,
+     "explanation": "W zadaniu zamkniętym liczy się tylko poprawne zaznaczenie. Dwie zaznaczone odpowiedzi to zero punktów."
+    },
+    {
+     "id": "q2-3",
+     "question": "W zadaniu otwartym za 3 punkty zrobiłeś dobrze tylko pierwszy krok. Ile możesz dostać?",
+     "options": [
+      "0 punktów, bo nie ma wyniku",
+      "zwykle 1 punkt za dobry początek",
+      "zawsze 3 punkty",
+      "pół punktu"
+     ],
+     "answer": 1,
+     "explanation": "Zadania otwarte ocenia się etapami. Dobry początek (np. poprawne zapisanie danych i wzoru, pierwsze przekształcenie) zwykle daje pierwszy punkt."
+    },
+    {
+     "id": "q2-4",
+     "question": "Którą z tych rzeczy dostajesz na sali egzaminacyjnej, a nie przynosisz sam?",
+     "options": [
+      "kalkulator prosty",
+      "linijkę",
+      "kartę „Wybrane wzory matematyczne”",
+      "cyrkiel"
+     ],
+     "answer": 2,
+     "explanation": "Kartę wzorów rozdaje zespół nadzorujący. Kalkulator, linijkę i cyrkiel przynosisz sam."
+    }
+   ]
+  },
+  {
+   "id": "karta-wzorow",
+   "title": "Karta wzorów CKE: Twoja legalna ściąga",
+   "figures": [
+    {
+     "src": "/rysunki/diagnoza/karta.svg",
+     "alt": "Siedemnaście działów karty wzorów CKE. Na zielono działy przydatne w całości, na żółto częściowo, na szaro tylko dla poziomu rozszerzonego: silnia, wzór Newtona i pochodna.",
+     "caption": "Karta jest wspólna dla poziomu podstawowego i rozszerzonego. Szare działy możesz pominąć."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na maturze dostajesz broszurę **„Wybrane wzory matematyczne”**. Ma 17 działów i ponad 30 stron, a część wzorów jest tylko dla poziomu rozszerzonego. Kto zna jej układ, znajduje wzór w kilka sekund. Kto nie zna, traci minuty na kartkowanie.\n\n**Jak z niej korzystać:**\n\n1. **Działy idą w stałej kolejności:** liczby (1–3), algebra i funkcja kwadratowa (6–7), ciągi (8), trygonometria (9), geometria (10–12), kombinatoryka, prawdopodobieństwo i statystyka (13–15), a na końcu tablica wartości sin, cos, tg (17).\n2. **Przepisz wzór na brudnopis** i dopiero wtedy podstaw liczby. Tak łatwiej nie pomylić liter.\n3. **Sprawdź oznaczenia** na rysunku karty: np. w stożku $l$ to tworząca, $r$ promień, $h$ wysokość.\n\n**Czego na karcie nie ma** (to musisz pamiętać sam): kolejność działań, procenty (poza procentem składanym), pola prostokąta i kwadratu, obwody, własności funkcji odczytywane z wykresu i sposób rozwiązywania prostych równań i nierówności.\n\nPobierz kartę ze strony CKE ([cke.gov.pl](https://cke.gov.pl), zakładka egzamin maturalny) i rozwiązuj z nią wszystkie zadania w tym kursie. Na maturze będzie jak znajoma książka.",
+   "table": {
+    "headers": [
+     "Czego szukasz",
+     "Dział karty",
+     "Uwaga"
+    ],
+    "rows": [
+     [
+      "prawa działań na potęgach, pierwiastki",
+      "2. Potęgi i pierwiastki",
+      "cały przydatny"
+     ],
+     [
+      "logarytm iloczynu, ilorazu, potęgi",
+      "3. Logarytmy",
+      "cały przydatny"
+     ],
+     [
+      "delta, wierzchołek paraboli",
+      "7. Funkcja kwadratowa",
+      "wzory Viète’a są dla rozszerzenia"
+     ],
+     [
+      "$a_n$ i $S_n$ ciągów, procent składany",
+      "8. Ciągi",
+      "granice i szereg są dla rozszerzenia"
+     ],
+     [
+      "Pitagoras, pola trójkątów, koło",
+      "10. Planimetria",
+      "długi dział: zapamiętaj kolejność"
+     ],
+     [
+      "środek i długość odcinka, proste",
+      "11. Geometria analityczna",
+      "wektory i przekształcenia rzadziej"
+     ],
+     [
+      "objętości i pola brył",
+      "12. Stereometria",
+      "cały przydatny"
+     ],
+     [
+      "średnia, mediana, odchylenie",
+      "15. Parametry danych statystycznych",
+      "średnie geometryczna i kwadratowa są dla rozszerzenia"
+     ],
+     [
+      "sin, cos, tg kąta w stopniach",
+      "17. Tablica wartości",
+      "ostatnia strona"
+     ]
+    ]
+   },
+   "widget": "karta-wzorow-szukaj",
+   "aiPrompts": [
+    {
+     "label": "Przepytaj mnie z karty wzorów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Mam przed sobą kartę „Wybrane wzory matematyczne” CKE. Podawaj mi po jednym hasło (np. „objętość ostrosłupa”, „suma wyrazów ciągu arytmetycznego”, „pole rombu”), a ja powiem, w którym dziale karty go szukam i jak wygląda wzór. Razem 10 haseł, licz moje dobre odpowiedzi."
+    },
+    {
+     "label": "Których wzorów muszę się nauczyć na pamięć?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Wypisz mi wzory i fakty potrzebne na maturze podstawowej, których NIE ma na karcie wzorów CKE (np. pole prostokąta, procenty, kolejność działań). Pogrupuj je według działów i do każdego daj jeden krótki przykład."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Gdzie na karcie wzorów szukasz wzoru na sumę $n$ początkowych wyrazów ciągu arytmetycznego?",
+     "options": [
+      "w dziale Ciągi",
+      "w dziale Funkcja kwadratowa",
+      "w dziale Kombinatoryka",
+      "nie ma go na karcie"
+     ],
+     "answer": 0,
+     "explanation": "Ciągi arytmetyczne i geometryczne (wyraz ogólny i suma) oraz procent składany są w dziale 8. Ciągi."
+    },
+    {
+     "id": "q3-2",
+     "question": "Którego wzoru **nie ma** na karcie wzorów?",
+     "options": [
+      "objętość kuli",
+      "pole prostokąta",
+      "twierdzenie Pitagorasa",
+      "wierzchołek paraboli"
+     ],
+     "answer": 1,
+     "explanation": "Pole prostokąta ($a\\cdot b$) trzeba znać na pamięć. Pozostałe wzory są na karcie."
+    },
+    {
+     "id": "q3-3",
+     "question": "W zadaniu jest kąt $40^\\circ$ i potrzebujesz $\\cos 40^\\circ$. Co robisz?",
+     "options": [
+      "liczę na kalkulatorze prostym",
+      "odczytuję z tablicy na końcu karty",
+      "zgaduję, że to około $0{,}5$",
+      "takie zadania pomijam"
+     ],
+     "answer": 1,
+     "explanation": "Kalkulator prosty nie ma funkcji trygonometrycznych. Wartość odczytujesz z tablicy wartości sin, cos, tg na ostatniej stronie karty: $\\cos40^\\circ\\approx0{,}7660$."
+    },
+    {
+     "id": "q3-4",
+     "question": "Który dział karty możesz na maturze podstawowej spokojnie pominąć?",
+     "options": [
+      "Logarytmy",
+      "Stereometria",
+      "Pochodna funkcji",
+      "Ciągi"
+     ],
+     "answer": 2,
+     "explanation": "Pochodna funkcji jest tylko na poziomie rozszerzonym. Logarytmy, stereometria i ciągi są w każdym arkuszu podstawowym."
+    }
+   ]
+  },
+  {
+   "id": "kalkulator",
+   "title": "Kalkulator prosty: co umie, a czego nie",
+   "body": "Na maturę wolno przynieść tylko **kalkulator prosty**: cztery działania, procent i pierwiastek kwadratowy (zwykle też pamięć M+, MR). Nie ma na nim potęg, sinusów ani logarytmów, a telefon i kalkulator naukowy są zabronione.\n\n**Najważniejsza pułapka:** kalkulator prosty **nie zna kolejności działań**. Liczy po kolei, tak jak naciskasz klawisze. „2 + 3 × 4 =” daje na nim 20, a poprawny wynik to 14.\n\n**Jak sobie radzić:**\n\n1. **Mnożenie i dzielenie wpisuj pierwsze**, dodawanie na końcu: „3 × 4 = + 2 =”.\n2. **Licznik i mianownik ułamka licz osobno.** Wynik mianownika schowaj w pamięci (M+), a potem podziel przez MR.\n3. **Potęgę** liczysz mnożeniem: $2{,}5^2$ to „2,5 × 2,5 =”.\n4. **Do czego kalkulator przydaje się najbardziej:** sprawdzanie rachunków, zamiana ułamków na dziesiętne, porównywanie odpowiedzi z pierwiastkami (np. czy $\\sqrt{50}-\\sqrt{18}$ to $2\\sqrt2$?) i podstawianie odpowiedzi do równania.\n\nKup kalkulator teraz i ćwicz na nim przez cały kurs. Na maturze ma być znajomy, a nie nowy.",
+   "table": {
+    "headers": [
+     "Klawisz",
+     "Co robi",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "√",
+      "pierwiastek kwadratowy z liczby na wyświetlaczu",
+      "50 √ → 7,071067812"
+     ],
+     [
+      "%",
+      "procent: po mnożeniu od razu daje wynik",
+      "240 × 15 % → 36"
+     ],
+     [
+      "M+ / M−",
+      "dodaje / odejmuje wynik od pamięci",
+      "2 + 1 = M+ zapamiętuje 3"
+     ],
+     [
+      "MR",
+      "pokazuje liczbę z pamięci",
+      "6 ÷ MR = → 2"
+     ],
+     [
+      "MC",
+      "czyści pamięć",
+      "przed nowym zadaniem"
+     ]
+    ]
+   },
+   "widget": "kalkulator-prosty",
+   "aiPrompts": [
+    {
+     "label": "Przećwicz ze mną kalkulator prosty",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Mam kalkulator prosty (cztery działania, %, √, pamięć M+, MR), który liczy działania po kolei, bez kolejności działań. Podawaj mi po jednym wyrażeniu do policzenia (np. $5+2\\cdot3$, $\\frac{18}{4+2}$, $\\sqrt{6^2+8^2}$, 12% z 350), a ja napiszę, jakie klawisze naciskam i jaki wyszedł wynik. Popraw mnie, jeśli kolejność klawiszy jest zła. 8 przykładów."
+    },
+    {
+     "label": "Jak sprawdzać odpowiedzi kalkulatorem?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Pokaż mi na 4 przykładach zadań zamkniętych z matury podstawowej (pierwiastki, ułamki, procenty, równanie), jak kalkulatorem prostym sprawdzić, która odpowiedź A–D jest dobra, bez rozwiązywania zadania od początku. Po każdym przykładzie daj mi podobne zadanie do samodzielnego sprawdzenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Na kalkulatorze prostym wpisujesz „2 + 3 × 4 =”. Co pokaże wyświetlacz?",
+     "options": [
+      "14",
+      "20",
+      "24",
+      "błąd"
+     ],
+     "answer": 1,
+     "explanation": "Kalkulator prosty liczy po kolei: najpierw 2 + 3 = 5, potem 5 × 4 = 20. Poprawny wynik wyrażenia to 14, więc mnożenie trzeba wpisać pierwsze."
+    },
+    {
+     "id": "q4-2",
+     "question": "Jak na kalkulatorze prostym policzyć $\\frac{20}{3+2}$?",
+     "options": [
+      "20 ÷ 3 + 2 =",
+      "3 + 2 = M+, potem 20 ÷ MR =",
+      "20 ÷ 3 ÷ 2 =",
+      "20 + 3 + 2 ÷ ="
+     ],
+     "answer": 1,
+     "explanation": "Najpierw mianownik: 3 + 2 = 5, schowany w pamięci. Potem 20 ÷ MR = 4. Wpisane „20 ÷ 3 + 2” da około 8,67."
+    },
+    {
+     "id": "q4-3",
+     "question": "Czego **nie** policzysz na kalkulatorze prostym jednym klawiszem?",
+     "options": [
+      "pierwiastka kwadratowego",
+      "15% liczby",
+      "$\\sin 30^\\circ$",
+      "dzielenia"
+     ],
+     "answer": 2,
+     "explanation": "Kalkulator prosty nie ma funkcji trygonometrycznych. Wartości sin, cos i tg odczytujesz z tablicy na karcie wzorów."
+    },
+    {
+     "id": "q4-4",
+     "question": "Kalkulator pokazuje $\\sqrt{50}\\approx7{,}071$, a $5\\sqrt2$ (klawisze „2 √ × 5 =”) też daje $7{,}071$. Co z tego wynika?",
+     "options": [
+      "że $\\sqrt{50}=5\\sqrt2$ (to ta sama liczba)",
+      "że kalkulator się pomylił",
+      "że $\\sqrt{50}=25$",
+      "nic"
+     ],
+     "answer": 0,
+     "explanation": "Te same przybliżenia to dobry znak, że liczby są równe. Tak szybko sprawdzasz odpowiedzi z pierwiastkami."
+    }
+   ]
+  },
+  {
+   "id": "zadania-zamkniete",
+   "title": "Zadania zamknięte: 5 sposobów na punkt",
+   "figures": [
+    {
+     "src": "/rysunki/diagnoza/strategia.svg",
+     "alt": "Schemat: jeśli umiesz policzyć, licz i sprawdź wynik w odpowiedziach; jeśli nie, podstaw odpowiedzi, wykreśl niemożliwe, oszacuj na kalkulatorze lub narysuj szkic. Na końcu zawsze zaznacz odpowiedź."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W zadaniu zamkniętym **odpowiedź już jest na kartce**. Nie musisz jej wymyślić, wystarczy ją rozpoznać. To ogromna przewaga.\n\n1. **Policz wprost**, jeśli umiesz, i sprawdź, czy Twój wynik jest wśród odpowiedzi. Nie ma? To znak, że gdzieś jest błąd.\n2. **Podstaw odpowiedzi.** Pytają o rozwiązanie równania? Wstaw każdą liczbę z odpowiedzi i sprawdź, czy lewa strona równa się prawej. Pytają o przedział? Wstaw jedną liczbę z niego.\n3. **Wykreśl to, co niemożliwe:** wynik ujemny, gdy liczysz długość; prawdopodobieństwo większe od 1; objętość bez $\\pi$ przy walcu; zły znak.\n4. **Oszacuj kalkulatorem.** Zamień odpowiedzi z pierwiastkami i ułamkami na liczby dziesiętne i porównaj z przybliżonym wynikiem.\n5. **Nigdy nie zostawiaj pustej odpowiedzi.** Za błędną nie tracisz punktów. Losowy strzał z 4 odpowiedzi to 25% szans, a po wykreśleniu dwóch już 50%.\n\n**Inne zadania za 1 punkt:**\n\n- **Prawda/fałsz (P/F):** oceniasz każde zdanie osobno. Często punkt jest tylko za wszystkie poprawne oceny w zadaniu, więc sprawdź każde zdanie.\n- **Dobieranie:** do każdej luki lub zdania wybierasz jedną odpowiedź z listy. Zaczynaj od tych, których jesteś pewien.\n\nNa koniec przenieś odpowiedzi dokładnie tak, jak mówi instrukcja na pierwszej stronie arkusza.",
+   "aiPrompts": [
+    {
+     "label": "Naucz mnie podstawiania odpowiedzi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Ułóż mi 5 zadań zamkniętych ABCD z matury podstawowej (równania, nierówności, układy równań, miejsca zerowe), które da się rozwiązać przez podstawienie odpowiedzi. Podawaj je po jednym. Najpierw pozwól mi spróbować samemu, a potem pokaż, jak szybko sprawdzić każdą odpowiedź."
+    },
+    {
+     "label": "Ćwiczenie: wykreśl niemożliwe",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Daj mi 6 zadań zamkniętych, w których dwie odpowiedzi można wykreślić bez liczenia (np. ujemna długość, prawdopodobieństwo większe od 1, zły znak, brak π). Po każdym moim wyborze wyjaśnij, które odpowiedzi były niemożliwe i dlaczego. Podawaj po jednym zadaniu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Zadanie: „Rozwiązaniem równania $4x-3=2x+5$ jest liczba A. 2 B. 4 C. 1 D. −4”. Najszybszy sposób sprawdzenia to",
+     "options": [
+      "podstawić odpowiedzi do równania",
+      "narysować wykres",
+      "policzyć deltę",
+      "zgadnąć"
+     ],
+     "answer": 0,
+     "explanation": "Wstawiasz $x=4$: $4\\cdot4-3=13$ i $2\\cdot4+5=13$. Zgadza się, więc odpowiedź B."
+    },
+    {
+     "id": "q5-2",
+     "question": "Liczysz prawdopodobieństwo. Którą odpowiedź możesz wykreślić bez liczenia?",
+     "options": [
+      "$\\frac{3}{8}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{5}{4}$",
+      "$\\frac{1}{8}$"
+     ],
+     "answer": 2,
+     "explanation": "Prawdopodobieństwo jest zawsze między 0 a 1, a $\\frac54>1$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Nie wiesz, jak rozwiązać zadanie zamknięte, a czas się kończy. Co robisz?",
+     "options": [
+      "zostawiam puste, żeby nie stracić punktów",
+      "zaznaczam dwie odpowiedzi",
+      "wykreślam niemożliwe i zaznaczam jedną z pozostałych",
+      "piszę obok „nie wiem”"
+     ],
+     "answer": 2,
+     "explanation": "Za błędną odpowiedź nie odejmuje się punktów. Puste pole to na pewno 0, a strzał po wykreśleniu daje realną szansę na punkt."
+    },
+    {
+     "id": "q5-4",
+     "question": "Pytają, który przedział jest zbiorem rozwiązań nierówności $|x-3|\\le2$. Szybki test to",
+     "options": [
+      "wstawić $x=0$ i wykreślić przedziały, które zawierają $0$",
+      "policzyć deltę",
+      "narysować parabolę",
+      "podnieść obie strony do kwadratu"
+     ],
+     "answer": 0,
+     "explanation": "$|0-3|=3$, a to nie jest $\\le2$. Więc $0$ nie należy do rozwiązań i przedziały z zerem odpadają. Zostaje $[1,\\ 5]$."
+    }
+   ]
+  },
+  {
+   "id": "plan-180-minut",
+   "title": "Zadania otwarte i plan na 180 minut",
+   "figures": [
+    {
+     "src": "/rysunki/diagnoza/plan.svg",
+     "alt": "Oś czasu 180 minut: 5 minut przeglądu, około 75 minut zadań zamkniętych, około 60 minut otwartych, 25 minut na pominięte i 15 minut na sprawdzenie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Nie musisz rozwiązywać zadań po kolei.** Zacznij od tych, które rozpoznajesz, a trudne oznacz kółkiem na marginesie i wróć do nich później. Jedno zadanie, nad którym siedzisz 15 minut, może Cię kosztować pięć łatwych punktów na końcu arkusza.\n\n**W zadaniach otwartych zbieraj punkty za każdy krok:**\n\n1. **Wypisz dane i to, czego szukasz**, zrób rysunek z oznaczeniami.\n2. **Przepisz wzór z karty** i podstaw liczby. Często już to jest pierwszy punkt.\n3. **Pisz wszystkie obliczenia**, nie tylko wynik. Sam wynik bez rozwiązania zwykle daje 0 punktów.\n4. **Zapisz odpowiedź** z jednostką albo zdaniem: „Objętość walca jest równa $20\\pi$ cm³.”\n5. **Nie skreślaj** rozwiązania, którego nie jesteś pewien, jeśli nie masz lepszego. Skreślone nie jest oceniane.\n\n**Brudnopis** nie jest oceniany. Pisz w nim rachunki pomocnicze, ale rozwiązanie zadania otwartego przepisz w miejsce na rozwiązanie.",
+   "aiPrompts": [
+    {
+     "label": "Naucz mnie zdobywać punkt za początek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Pokaż mi na 3 zadaniach otwartych z matury podstawowej (np. ciąg arytmetyczny, objętość bryły, układ równań), za co egzaminator daje pierwszy punkt. Dla każdego zadania zapytaj mnie najpierw, co bym napisał na początku, a potem powiedz, czy dostałbym za to punkt."
+    },
+    {
+     "label": "Ułóż mi plan dnia egzaminu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Pomóż mi ułożyć osobisty plan 180 minut na maturze podstawowej. Zapytaj mnie, które typy zadań umiem najlepiej, a które najsłabiej, i na tej podstawie ustal kolejność rozwiązywania i czas na każdą część."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Przez 12 minut nie możesz ruszyć zadania zamkniętego nr 7. Co robisz?",
+     "options": [
+      "siedzę nad nim do skutku",
+      "oznaczam je kółkiem, idę dalej i wracam na końcu",
+      "kończę egzamin",
+      "zaznaczam wszystkie odpowiedzi"
+     ],
+     "answer": 1,
+     "explanation": "Czas jest ograniczony. Rozwiąż najpierw zadania, które umiesz, a do trudnych wróć z resztą czasu."
+    },
+    {
+     "id": "q6-2",
+     "question": "W zadaniu otwartym zapisałeś tylko wynik „$V=20\\pi$”, bez obliczeń. Ile punktów najpewniej dostaniesz?",
+     "options": [
+      "wszystkie",
+      "zwykle 0, bo nie ma rozwiązania",
+      "połowę",
+      "1 punkt za ładne pismo"
+     ],
+     "answer": 1,
+     "explanation": "W zadaniach otwartych ocenia się rozwiązanie. Sam wynik bez obliczeń zwykle nie daje punktów."
+    },
+    {
+     "id": "q6-3",
+     "question": "Co jest dobrym pierwszym krokiem w zadaniu otwartym, którego nie umiesz skończyć?",
+     "options": [
+      "nic nie pisać",
+      "zapisać dane, rysunek i wzór z karty z podstawionymi liczbami",
+      "przepisać treść zadania",
+      "napisać „nie wiem”"
+     ],
+     "answer": 1,
+     "explanation": "Dane, rysunek i poprawnie podstawiony wzór to często pierwszy punkt w kryteriach oceniania."
+    },
+    {
+     "id": "q6-4",
+     "question": "Czy rachunki zapisane tylko w brudnopisie są oceniane?",
+     "options": [
+      "tak, zawsze",
+      "nie, brudnopis nie podlega ocenie",
+      "tylko wtedy, gdy są ładne",
+      "tylko w zadaniach zamkniętych"
+     ],
+     "answer": 1,
+     "explanation": "Brudnopis nie jest sprawdzany. Rozwiązanie zadania otwartego zapisz w miejscu na rozwiązanie pod zadaniem."
+    }
+   ]
+  },
+  {
+   "id": "najczestsze-bledy",
+   "title": "Najczęstsze błędy na egzaminie",
+   "body": "Te błędy kosztują uczniów punkty co roku, choć umieją policzyć zadanie:\n\n1. **Kalkulator bez kolejności działań.** ✗ „2 + 3 × 4 =” → 20. ✓ „3 × 4 = + 2 =” → 14.\n2. **Pusta odpowiedź w zadaniu zamkniętym.** ✗ „nie wiem, nie zaznaczę”. ✓ wykreśl niemożliwe i zaznacz jedną.\n3. **Pomylona litera przy przenoszeniu odpowiedzi.** ✗ policzone C, zaznaczone B. ✓ po zaznaczeniu przeczytaj jeszcze raz numer zadania i literę.\n4. **Zły wzór z karty.** ✗ wzór na pole zamiast objętości albo na sumę zamiast wyrazu ciągu. ✓ przeczytaj nazwę wzoru i oznaczenia na rysunku karty.\n5. **Sam wynik w zadaniu otwartym.** ✗ „$x=5$”. ✓ wszystkie przekształcenia i odpowiedź zdaniem.\n6. **Za dużo czasu na jedno zadanie.** ✗ 20 minut nad zadaniem za 1 punkt. ✓ kółko na marginesie i powrót na końcu.",
+   "aiPrompts": [
+    {
+     "label": "Sprawdź, czy wpadam w te pułapki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Jestem słabym uczniem i chcę zdać na około 50%. Tłumacz prostym językiem, krok po kroku. Daj mi 6 krótkich zadań z matury podstawowej, w których łatwo popełnić typowy błąd egzaminacyjny (kolejność działań na kalkulatorze, zły wzór z karty, zły znak, mylenie pola z objętością). Podawaj po jednym, a po mojej odpowiedzi powiedz, czy wpadłem w pułapkę."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "W zadaniu pytają o objętość stożka. Na karcie przy stożku są dwa wzory. Który wybierasz?",
+     "options": [
+      "$P_c=\\pi r^2+\\pi rl$",
+      "$V=\\frac13\\pi r^2h$",
+      "oba dodaję",
+      "żaden, liczę na oko"
+     ],
+     "answer": 1,
+     "explanation": "Objętość to $V$. $P_c$ to pole powierzchni całkowitej. Czytaj nazwę i literę wzoru."
+    },
+    {
+     "id": "q7-2",
+     "question": "Policzyłeś, że w zadaniu 12 odpowiedź to C. Co robisz zaraz po zaznaczeniu?",
+     "options": [
+      "nic",
+      "sprawdzam, czy zaznaczyłem C przy zadaniu 12, a nie 11 lub 13",
+      "zaznaczam też B na wszelki wypadek",
+      "skreślam rachunek"
+     ],
+     "answer": 1,
+     "explanation": "Pomyłka przy zaznaczaniu odbiera punkt za dobrze policzone zadanie. Kontrola trwa sekundę."
+    },
+    {
+     "id": "q7-3",
+     "question": "Jak policzysz $10-6:2$ na kalkulatorze prostym?",
+     "options": [
+      "10 − 6 ÷ 2 =",
+      "6 ÷ 2 = M+, potem 10 − MR =",
+      "10 ÷ 2 − 6 =",
+      "6 − 10 ÷ 2 ="
+     ],
+     "answer": 1,
+     "explanation": "Najpierw dzielenie: $6:2=3$, potem $10-3=7$. „10 − 6 ÷ 2 =” na kalkulatorze prostym da 2, a to błąd."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Przykład 1. Podstawianie odpowiedzi do równania",
+   "problem": "Rozwiązaniem równania $3(x-2)=x+4$ jest liczba\n\nA. $1$ B. $3$ C. $5$ D. $7$",
+   "steps": [
+    {
+     "explain": "Zamiast rozwiązywać równanie, sprawdzamy odpowiedzi. Zaczynamy od środkowych, bo często są poprawne lub blisko.",
+     "work": "$x=3:\\ \\ 3\\cdot(3-2)=3,\\quad 3+4=7$. Nie zgadza się."
+    },
+    {
+     "explain": "Następna odpowiedź.",
+     "work": "$x=5:\\ \\ 3\\cdot(5-2)=9,\\quad 5+4=9$. Zgadza się!"
+    },
+    {
+     "explain": "Dla pewności można też rozwiązać wprost: wymnażamy nawias i przenosimy $x$ na lewo.",
+     "work": "$3x-6=x+4\\ \\Rightarrow\\ 2x=10\\ \\Rightarrow\\ x=5$"
+    }
+   ],
+   "answer": "C. $5$",
+   "sketch": {
+    "alt": "Podstawianie odpowiedzi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3(x − 2) = x + 4",
+       "x = 3:  3 ≠ 7  ✗",
+       "x = 5:  9 = 9  ✓"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Przykład 2. Szacowanie kalkulatorem: pierwiastki",
+   "problem": "Liczba $\\sqrt{50}-\\sqrt{18}$ jest równa\n\nA. $\\sqrt{32}$ B. $2\\sqrt2$ C. $4\\sqrt2$ D. $8$",
+   "steps": [
+    {
+     "explain": "Liczymy przybliżenie wyrażenia na kalkulatorze: każdy pierwiastek osobno.",
+     "work": "$\\sqrt{50}\\approx7{,}071,\\quad \\sqrt{18}\\approx4{,}243,\\quad 7{,}071-4{,}243=2{,}828$"
+    },
+    {
+     "explain": "Liczymy przybliżenia odpowiedzi i szukamy takiej samej liczby.",
+     "work": "$\\sqrt{32}\\approx5{,}657,\\quad 2\\sqrt2\\approx2{,}828,\\quad 4\\sqrt2\\approx5{,}657,\\quad 8$"
+    },
+    {
+     "explain": "Sprawdzamy rachunkiem: wyłączamy czynnik przed pierwiastek.",
+     "work": "$\\sqrt{50}-\\sqrt{18}=5\\sqrt2-3\\sqrt2=2\\sqrt2$"
+    }
+   ],
+   "answer": "B. $2\\sqrt2$",
+   "sketch": {
+    "alt": "Szacowanie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "√50 − √18 ≈ 2,828",
+       "2√2 ≈ 2,828  ✓",
+       "√32 ≈ 5,657  ✗"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pierwiastki"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Przykład 3. Kalkulator prosty i kolejność działań",
+   "problem": "Oblicz na kalkulatorze prostym wartość wyrażenia $2{,}5+1{,}5\\cdot4$.",
+   "steps": [
+    {
+     "explain": "Kalkulator prosty liczy po kolei. Gdybyśmy wpisali wszystko od lewej, dostalibyśmy błędny wynik.",
+     "work": "„2,5 + 1,5 × 4 =” → $(2{,}5+1{,}5)\\cdot4=16$ ✗"
+    },
+    {
+     "explain": "Mnożenie ma pierwszeństwo, więc wpisujemy je pierwsze.",
+     "work": "„1,5 × 4 =” → $6$"
+    },
+    {
+     "explain": "Teraz dodajemy resztę.",
+     "work": "„+ 2,5 =” → $8{,}5$"
+    }
+   ],
+   "answer": "$8{,}5$",
+   "sketch": {
+    "alt": "Kolejność klawiszy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1,5 × 4 = 6",
+       "6 + 2,5 = 8,5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Przykład 4. Wzór z karty: ciąg geometryczny",
+   "problem": "Ciąg geometryczny $(a_n)$ ma pierwszy wyraz $a_1=2$ i iloraz $q=3$. Oblicz piąty wyraz tego ciągu.",
+   "steps": [
+    {
+     "explain": "Szukamy na karcie w dziale Ciągi wzoru na $n$-ty wyraz ciągu geometrycznego i przepisujemy go.",
+     "work": "$a_n=a_1\\cdot q^{\\,n-1}$"
+    },
+    {
+     "explain": "Podstawiamy $n=5$, $a_1=2$, $q=3$.",
+     "work": "$a_5=2\\cdot3^{4}$"
+    },
+    {
+     "explain": "Potęgę liczymy mnożeniem (kalkulator prosty nie ma klawisza potęgi).",
+     "work": "$3^4=3\\cdot3\\cdot3\\cdot3=81,\\quad a_5=2\\cdot81=162$"
+    }
+   ],
+   "answer": "$a_5=162$",
+   "sketch": {
+    "alt": "Ciąg geometryczny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 → 6 → 18 → 54 → 162",
+       "każdy krok: × 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "geom_an"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Przykład 5. Wzór z karty: objętość stożka",
+   "problem": "Stożek ma promień podstawy $r=3$ i wysokość $h=4$. Oblicz jego objętość.",
+   "steps": [
+    {
+     "explain": "W dziale Stereometria przy stożku są dwa wzory. Pytają o objętość, więc bierzemy wzór z literą $V$.",
+     "work": "$V=\\frac13\\pi r^2h$"
+    },
+    {
+     "explain": "Podstawiamy dane.",
+     "work": "$V=\\frac13\\pi\\cdot3^2\\cdot4$"
+    },
+    {
+     "explain": "Liczymy: $3^2=9$, $9\\cdot4=36$, a $\\frac13$ z $36$ to $12$.",
+     "work": "$V=12\\pi$"
+    }
+   ],
+   "answer": "$V=12\\pi$",
+   "sketch": {
+    "alt": "Stożek o promieniu 3 i wysokości 4",
+    "panels": [
+     {
+      "type": "stozek",
+      "r": 3,
+      "h": 4,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 4"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "stozek_v"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Przykład 6. Wykreślanie przez podstawienie liczby",
+   "problem": "Zbiorem rozwiązań nierówności $|x-3|\\le2$ jest przedział\n\nA. $[-1,\\ 5]$ B. $[1,\\ 5]$ C. $(-\\infty,\\ 1]\\cup[5,\\ +\\infty)$ D. $[-5,\\ 1]$",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, czy $0$ spełnia nierówność. Jeśli nie, wykreślamy odpowiedzi, które zawierają $0$.",
+     "work": "$|0-3|=3$, a $3\\le 2$ to fałsz. Więc $0$ nie jest rozwiązaniem: odpadają A i D, bo zawierają $0$."
+    },
+    {
+     "explain": "Dla pewności sprawdzamy jeszcze liczbę z C, np. $10$.",
+     "work": "$|10-3|=7$, a $7\\le 2$ to fałsz, więc C (zawiera $10$) też odpada. Zostaje B."
+    },
+    {
+     "explain": "Ze wzoru z karty: środek $3$, promień $2$.",
+     "work": "$3-2\\le x\\le3+2\\ \\Rightarrow\\ x\\in[1,\\ 5]$"
+    }
+   ],
+   "answer": "B. $[1,\\ 5]$",
+   "sketch": {
+    "alt": "Przedział od 1 do 5 na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "label": "|x − 3| ≤ 2",
+        "color": "wynik",
+        "parts": [
+         {
+          "a": 1,
+          "b": 5,
+          "ca": true,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       0,
+       1,
+       3,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bezwzgl"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rozwiązaniem równania $5x-4=3x+6$ jest liczba",
+   "options": {
+    "A": "$1$",
+    "B": "$-5$",
+    "C": "$5$",
+    "D": "$2$"
+   },
+   "answer": "C",
+   "explanation": "Podstaw $x=5$: $25-4=21$ i $15+6=21$. Zgadza się.",
+   "sketch": {
+    "alt": "Podstaw odpowiedzi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x − 4 = 3x + 6",
+       "x = 5:  21 = 21 ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ],
+   "note": "Sposób: podstaw odpowiedzi."
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Prawdopodobieństwo pewnego zdarzenia może być równe",
+   "options": {
+    "A": "$\\frac{7}{5}$",
+    "B": "$-\\frac{1}{3}$",
+    "C": "$1{,}2$",
+    "D": "$\\frac{2}{7}$"
+   },
+   "answer": "D",
+   "explanation": "Prawdopodobieństwo jest liczbą od $0$ do $1$. Tylko $\\frac27$ spełnia ten warunek.",
+   "sketch": {
+    "alt": "Wykreśl niemożliwe",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0 ≤ P(A) ≤ 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [],
+   "note": "Sposób: wykreśl niemożliwe."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $\\sqrt{72}-\\sqrt{8}$ jest równa",
+   "options": {
+    "A": "$8$",
+    "B": "$4\\sqrt2$",
+    "C": "$\\sqrt{64}$",
+    "D": "$6\\sqrt2$"
+   },
+   "answer": "B",
+   "explanation": "Kalkulator: $\\sqrt{72}\\approx8{,}485$, $\\sqrt8\\approx2{,}828$, różnica $\\approx5{,}657$, a $4\\sqrt2\\approx5{,}657$. Rachunkiem: $6\\sqrt2-2\\sqrt2=4\\sqrt2$.",
+   "sketch": {
+    "alt": "Szacowanie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "√72 ≈ 8,485",
+       "√8 ≈ 2,828",
+       "różnica ≈ ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pierwiastki"
+   ],
+   "note": "Sposób: oszacuj kalkulatorem."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Uczeń wpisał na kalkulatorze prostym „4 + 6 × 5 =”. Jaki wynik pokazał kalkulator?",
+   "answer": 50,
+   "answerLatex": "$50$",
+   "explanation": "Kalkulator prosty liczy po kolei: $4+6=10$, potem $10\\cdot5=50$. Poprawna wartość wyrażenia $4+6\\cdot5$ to $34$.",
+   "sketch": {
+    "alt": "Kalkulator liczy po kolei",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 + 6 = 10",
+       "10 × 5 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz wartość wyrażenia $4+6\\cdot5$ (tak, jak liczy się w matematyce).",
+   "answer": 34,
+   "answerLatex": "$34$",
+   "explanation": "Najpierw mnożenie: $6\\cdot5=30$, potem $4+30=34$. Na kalkulatorze prostym: „6 × 5 = + 4 =”.",
+   "sketch": {
+    "alt": "Kolejność działań",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 · 5 = 30",
+       "4 + 30 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz na kalkulatorze $\\dfrac{36}{7+5}$.",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Najpierw mianownik: $7+5=12$ (M+), potem $36:12=3$.",
+   "sketch": {
+    "alt": "Ułamek na kalkulatorze",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 + 5 = 12  → M+",
+       "36 ÷ MR = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile to jest $12\\%$ z liczby $350$?",
+   "answer": 42,
+   "answerLatex": "$42$",
+   "explanation": "$0{,}12\\cdot350=42$. Na kalkulatorze: „350 × 12 %”.",
+   "sketch": {
+    "alt": "Procent",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12% = 0,12",
+       "0,12 · 350 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W którym dziale karty wzorów znajdziesz wzór na objętość ostrosłupa?",
+   "options": {
+    "A": "Planimetria",
+    "B": "Stereometria",
+    "C": "Geometria analityczna",
+    "D": "nie ma go na karcie"
+   },
+   "answer": "B",
+   "explanation": "Pola i objętości brył są w dziale 12. Stereometria.",
+   "sketch": {
+    "alt": "Karta wzorów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10. Planimetria: figury płaskie",
+       "11. Geometria analityczna: układ współrzędnych",
+       "12. Stereometria: bryły"
+      ]
+     }
+    ]
+   },
+   "formulas": []
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Którą wartość odczytasz z tablicy na ostatniej stronie karty wzorów?",
+   "options": {
+    "A": "$\\sqrt{17}$",
+    "B": "$\\log_2 17$",
+    "C": "$\\sin17^\\circ$",
+    "D": "$17\\%$ z $200$"
+   },
+   "answer": "C",
+   "explanation": "Tablica na końcu karty podaje wartości sin, cos i tg kątów od 0° do 90°. Pierwiastek i procent policzysz na kalkulatorze prostym.",
+   "sketch": {
+    "alt": "Tablica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "sin, cos, tg",
+       "kąty 0°–90°"
+      ]
+     }
+    ]
+   },
+   "formulas": []
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny ma $a_1=7$ i różnicę $r=4$. Oblicz $a_{11}$, korzystając ze wzoru z karty.",
+   "answer": 47,
+   "answerLatex": "$47$",
+   "explanation": "$a_{11}=a_1+10r=7+40=47$.",
+   "sketch": {
+    "alt": "Ciąg arytmetyczny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a₁ = 7, r = 4",
+       "a₁₁ = a₁ + 10 · r"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "arytm_an"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem rozwiązań nierówności $|x+1|\\le3$ jest przedział",
+   "options": {
+    "A": "$[-2,\\ 4]$",
+    "B": "$[-4,\\ 2]$",
+    "C": "$(-4,\\ 2)$",
+    "D": "$[2,\\ 4]$"
+   },
+   "answer": "B",
+   "explanation": "Wstaw $x=3$: $|3+1|=4\\not\\le3$, więc A odpada. $x=2$: $|2+1|=3\\le3$, więc $2$ należy, więc C (nawias okrągły) odpada. Ze wzoru: środek $-1$, promień $3$: $[-4,\\ 2]$.",
+   "sketch": {
+    "alt": "Przedział od −4 do 2",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": -5,
+      "max": 5,
+      "points": [
+       {
+        "x": -1,
+        "label": "−1"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bezwzgl"
+   ],
+   "note": "Sposób: podstaw liczbę i wykreśl."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość walca o promieniu podstawy $3$ i wysokości $2$ jest równa",
+   "options": {
+    "A": "$6\\pi$",
+    "B": "$18\\pi$",
+    "C": "$12\\pi$",
+    "D": "$18$"
+   },
+   "answer": "B",
+   "explanation": "$V=\\pi r^2h=\\pi\\cdot9\\cdot2=18\\pi$. Odpowiedź bez $\\pi$ (D) od razu odpada.",
+   "sketch": {
+    "alt": "Walec r = 3, h = 2",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 3,
+      "h": 2,
+      "labels": {
+       "r": "r = 3",
+       "h": "h = 2"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "walec"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przeciwprostokątna trójkąta prostokątnego ma długość $13$, a jedna przyprostokątna $5$. Druga przyprostokątna ma długość",
+   "options": {
+    "A": "$12$",
+    "B": "$8$",
+    "C": "$18$",
+    "D": "$\\sqrt{194}$"
+   },
+   "answer": "A",
+   "explanation": "$5^2+b^2=13^2$, $b^2=144$, $b=12$. Szybciej: przyprostokątna musi być krótsza od $13$, a $5^2+12^2=169=13^2$, co łatwo sprawdzić podstawieniem.",
+   "sketch": {
+    "alt": "Pitagoras",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5² + b² = 13²",
+       "b < 13"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras"
+   ],
+   "note": "Sposób: wykreśl niemożliwe (18 > 13), podstaw resztę."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Pole koła o promieniu $5$ oblicz w przybliżeniu, przyjmując $\\pi\\approx3{,}14$.",
+   "answer": 78.5,
+   "answerLatex": "$78{,}5$",
+   "explanation": "$P=\\pi r^2\\approx3{,}14\\cdot25=78{,}5$. Na kalkulatorze: „5 × 5 = × 3,14 =”.",
+   "sketch": {
+    "alt": "Pole koła",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P = π · r²",
+       "r = 5,  π ≈ 3,14"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolo"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ ma pierwszy wyraz $a_1=3$ i iloraz $q=2$. Oblicz sumę sześciu początkowych wyrazów tego ciągu. Skorzystaj ze wzoru z karty wzorów.",
+   "solution": [
+    {
+     "explain": "Wybieramy z karty (dział Ciągi) wzór na sumę $n$ początkowych wyrazów ciągu geometrycznego.",
+     "work": "$S_n=a_1\\cdot\\frac{1-q^{\\,n}}{1-q}$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożeniem.",
+     "work": "$q^6=2^6=64$"
+    },
+    {
+     "explain": "Podstawiamy i liczymy (licznik i mianownik osobno).",
+     "work": "$S_6=3\\cdot\\frac{1-64}{1-2}=3\\cdot\\frac{-63}{-1}=3\\cdot63=189$"
+    }
+   ],
+   "answer": "$S_6=189$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne podstawienie do wzoru na sumę: $S_6=3\\cdot\\frac{1-2^6}{1-2}$ (albo wypisanie wyrazów $3, 6, 12, 24, 48, 96$)."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $S_6=189$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Który wzór z karty jest potrzebny?",
+     "options": [
+      {
+       "text": "$a_n=a_1\\cdot q^{\\,n-1}$"
+      },
+      {
+       "text": "$S_n=a_1\\cdot\\frac{1-q^{\\,n}}{1-q}$"
+      },
+      {
+       "text": "$S_n=\\frac{a_1+a_n}{2}\\cdot n$"
+      },
+      {
+       "text": "$a_n=a_1+(n-1)r$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Pytają o sumę wyrazów ciągu geometrycznego, więc $S_n$ z ilorazem $q$. Wzór z $(a_1+a_n)$ jest dla ciągu arytmetycznego.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $q^6$.",
+     "prefix": "$q^6=$",
+     "answer": 64,
+     "explain": "$2\\cdot2\\cdot2\\cdot2\\cdot2\\cdot2=64$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz sumę sześciu początkowych wyrazów.",
+     "prefix": "$S_6=$",
+     "answer": 189,
+     "explain": "$3\\cdot\\frac{1-64}{1-2}=3\\cdot63=189$. Sprawdzenie: $3+6+12+24+48+96=189$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ciąg geometryczny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3, 6, 12, 24, 48, 96",
+       "S₆ = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "geom_an",
+    "geom_sn"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Walec ma promień podstawy $r=2$ i wysokość $h=5$. Oblicz objętość i pole powierzchni całkowitej tego walca.",
+   "solution": [
+    {
+     "explain": "Objętość: pole podstawy razy wysokość (wzór z karty, Stereometria).",
+     "work": "$V=\\pi r^2h=\\pi\\cdot4\\cdot5=20\\pi$"
+    },
+    {
+     "explain": "Pole podstawy (jednej).",
+     "work": "$\\pi r^2=4\\pi$"
+    },
+    {
+     "explain": "Pole boczne: prostokąt o bokach $2\\pi r$ i $h$.",
+     "work": "$2\\pi rh=2\\pi\\cdot2\\cdot5=20\\pi$"
+    },
+    {
+     "explain": "Pole całkowite: dwie podstawy i powierzchnia boczna.",
+     "work": "$P_c=2\\cdot4\\pi+20\\pi=28\\pi$"
+    }
+   ],
+   "answer": "$V=20\\pi$, $P_c=28\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawna objętość $V=20\\pi$ albo poprawne pole $P_c=28\\pi$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obie wielkości poprawne."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość walca (wpisz liczbę przy $\\pi$).",
+     "prefix": "$V=$",
+     "suffix": "$\\pi$",
+     "answer": 20,
+     "explain": "$\\pi\\cdot2^2\\cdot5=20\\pi$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole jednej podstawy (liczba przy $\\pi$).",
+     "suffix": "$\\pi$",
+     "answer": 4,
+     "explain": "$\\pi\\cdot2^2=4\\pi$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej (liczba przy $\\pi$).",
+     "suffix": "$\\pi$",
+     "answer": 20,
+     "explain": "$2\\pi\\cdot2\\cdot5=20\\pi$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej (liczba przy $\\pi$).",
+     "prefix": "$P_c=$",
+     "suffix": "$\\pi$",
+     "answer": 28,
+     "explain": "$2\\cdot4\\pi+20\\pi=28\\pi$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Walec r = 2, h = 5",
+    "panels": [
+     {
+      "type": "walec",
+      "r": 2,
+      "h": 5,
+      "labels": {
+       "r": "r = 2",
+       "h": "h = 5"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "walec"
+   ]
+  }
+ ]
+}

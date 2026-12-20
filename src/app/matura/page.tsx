@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BanerDiagnozy, ZnaczekKroku } from "@/components/diagnoza/WynikNaSciezce";
 import { etapy, lekcjaPoId, moduly, sciezka } from "@/lib/kurs";
 
 export const metadata: Metadata = { title: "Ścieżka maturalna" };
@@ -7,6 +8,7 @@ export const metadata: Metadata = { title: "Ścieżka maturalna" };
 export default function MaturaPage() {
   const godziny = sciezka.reduce((s, k) => s + k.godziny, 0);
   const punkty = sciezka.reduce((s, k) => s + (k.punkty ?? 0), 0);
+  const diagnoza = lekcjaPoId("matura-diagnoza");
   return (
     <div>
       <h1 className="text-3xl font-bold">Ścieżka maturalna</h1>
@@ -16,6 +18,8 @@ export default function MaturaPage() {
         z 50. Wszystko z podstawy programowej znajdziesz w części{" "}
         <Link href="/moduly" className="font-semibold text-indigo-700 hover:underline">Cały materiał</Link>.
       </p>
+
+      {diagnoza && <BanerDiagnozy kroki={sciezka.map((k) => ({ numer: k.numer, tytul: k.tytul }))} href={diagnoza.href} />}
 
       <ol className="mt-8 grid gap-4">
         {sciezka.map((k, i) => {
@@ -34,7 +38,7 @@ export default function MaturaPage() {
                   {k.numer}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold">{k.tytul}</p>
+                  <p className="flex flex-wrap items-center gap-2 font-bold">{k.tytul} <ZnaczekKroku numer={k.numer} /></p>
                   <p className="text-slate-600">{k.opis}</p>
                   <p className="mt-1 text-sm text-slate-500">
                     ok. {k.godziny} h{k.punkty !== undefined && <> · cel: ok. {String(k.punkty).replace(".", ",")} pkt na maturze</>}
