@@ -42,3 +42,19 @@ Bez zmiennych środowiskowych strona działa jak dawniej, tylko bez przycisku �
 
 Kod: `src/lib/supabase/` (klienci i odświeżanie sesji), `src/proxy.ts`, `src/app/auth/` (akcje i potwierdzanie linku),
 strony `/logowanie`, `/rejestracja`, `/haslo`, `/haslo/nowe`, `/konto`.
+
+## Powtórki rozłożone w czasie
+
+Każde rozwiązane pytanie quizu po sekcji, zadanie „Sprawdź się” z lekcji i zadanie ze sprawdzianu (bazy `bank`) dostaje ocenę
+i kartę algorytmu [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) (następca SM-2 z SuperMemo, używany w Anki).
+Strona `/powtorki` pokazuje, co jest do powtórki dziś, a `/powtorki/<id lekcji>` prowadzi przez te zadania po kolei.
+
+- Ocena: zamknięte, liczbowe i quiz – pierwsza odpowiedź (dobra = Good, zła = Again); otwarte i sprawdzian – ułamek kroków
+  zrobionych samodzielnie lub punktów z samooceny (100% = Good, ≥ 50% = Hard, mniej = Again).
+- Zapis: zawsze w `localStorage` (`matura-powtorki`), a u zalogowanych także w tabeli `powtorki` w Supabase
+  (łączone przy każdym wczytaniu strony, wygrywa nowsza wersja karty).
+- **Konfiguracja:** Supabase → SQL Editor: uruchom `supabase/migrations/0002_powtorki.sql`. Bez tej tabeli powtórki
+  działają tylko w przeglądarce.
+
+Kod: `src/lib/powtorki.ts` (FSRS, zapis, synchronizacja), `src/lib/idPowtorki.ts`, `src/lib/elementyPowtorek.tsx`,
+`src/components/powtorki/`, strony `src/app/powtorki/`.

@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import PrzegladPowtorek from "@/components/powtorki/PrzegladPowtorek";
+import { lekcjePowtorek } from "@/lib/elementyPowtorek";
+import { supabaseSkonfigurowany } from "@/lib/supabase/config";
+import { aktualnyUzytkownik } from "@/lib/supabase/server";
+
+export const metadata: Metadata = { title: "Powtórki" };
+
+async function InfoKonta() {
+  if (!supabaseSkonfigurowany) return null;
+  const u = await aktualnyUzytkownik();
+  if (u) return <p className="mt-2 text-sm text-emerald-700">✓ Powtórki zapisują się na Twoim koncie, więc zobaczysz je też na innym urządzeniu.</p>;
+  return (
+    <p className="mt-2 text-sm text-slate-600">
+      Powtórki zapisują się w tej przeglądarce. <Link href="/logowanie?next=/powtorki" className="font-medium text-indigo-700 hover:underline">Zaloguj się</Link>, żeby
+      trzymać je na koncie i mieć je na każdym urządzeniu.
+    </p>
+  );
+}
+
+export default function PowtorkiPage() {
+  return (
+    <div>
+      <h1 className="text-3xl font-bold">Powtórki</h1>
+      <p className="mt-2 text-slate-600">
+        Każde pytanie z quizu, zadanie z lekcji i zadanie ze sprawdzianu, które rozwiążesz, trafia tutaj z oceną. System wylicza, kiedy
+        zaczniesz je zapominać, i wtedy daje Ci je do powtórki: źle rozwiązane wracają po kilku minutach i następnego dnia, dobrze
+        rozwiązane coraz rzadziej (po 2 dniach, tygodniu, miesiącu…). Wystarczy codziennie zrobić to, co jest na dziś.
+      </p>
+      <Suspense>
+        <InfoKonta />
+      </Suspense>
+      <details className="mt-3 text-sm text-slate-600">
+        <summary className="cursor-pointer font-medium text-indigo-700">Jak oceniamy zadania?</summary>
+        <ul className="mt-2 list-disc space-y-1 pl-6">
+          <li>Zadanie zamknięte, liczbowe i pytanie z quizu: liczy się pierwsza odpowiedź. Dobra = „dobrze”, zła = „nie umiem”.</li>
+          <li>Zadanie otwarte i zadanie ze sprawdzianu: liczy się, ile kroków zrobisz sam za pierwszym razem albo ile punktów przyznasz sobie wg kryteriów. Wszystko = „dobrze”, co najmniej połowa = „trudne”, mniej = „nie umiem”.</li>
+          <li>Terminy liczy algorytm FSRS (następca algorytmu SuperMemo, używany m.in. w Anki), tak żeby zadanie wracało, gdy szansa, że je pamiętasz, spada do około 90%.</li>
+        </ul>
+      </details>
+      <div className="mt-6">
+        <PrzegladPowtorek lekcje={lekcjePowtorek()} />
+      </div>
+    </div>
+  );
+}

@@ -24,7 +24,8 @@ async function DaneKonta({ searchParams }: { searchParams: PageProps<"/konto">["
         <dd className="font-medium">{u.email}</dd>
       </dl>
       <p className="mt-4 text-slate-600">
-        Wkrótce zobaczysz tu swoje postępy: przerobione lekcje i wyniki sprawdzianów.
+        Wyniki quizów, zadań i sprawdzianów zapisują się na Twoim koncie w{" "}
+        <Link href="/powtorki" className="font-medium text-indigo-700 hover:underline">powtórkach</Link>: zobaczysz tam, co powtórzyć dziś.
       </p>
       <div className="mt-6 flex flex-col gap-3">
         <Link href="/matura" className="rounded-lg bg-indigo-700 px-4 py-2 text-center font-semibold text-white hover:bg-indigo-800">
