@@ -26,15 +26,15 @@ async function DaneKonta({ searchParams }: { searchParams: PageProps<"/konto">["
       <p className="mt-4 text-slate-600">
         Wkrótce zobaczysz tu swoje postępy: przerobione lekcje i wyniki sprawdzianów.
       </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/matura" className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800">
+      <div className="mt-6 flex flex-col gap-3">
+        <Link href="/matura" className="rounded-lg bg-indigo-700 px-4 py-2 text-center font-semibold text-white hover:bg-indigo-800">
           Wróć do nauki
         </Link>
-        <Link href="/haslo/nowe" className="rounded-lg border border-slate-300 px-4 py-2 font-medium hover:bg-slate-50">
+        <Link href="/haslo/nowe" className="rounded-lg border text-center border-slate-300 px-4 py-2 font-medium hover:bg-slate-50">
           Zmień hasło
         </Link>
         <form action={wyloguj}>
-          <button type="submit" className="rounded-lg border border-slate-300 px-4 py-2 font-medium hover:bg-slate-50">
+          <button type="submit" className="w-full rounded-lg border border-slate-300 px-4 py-2 font-medium hover:bg-slate-50">
             Wyloguj się
           </button>
         </form>
