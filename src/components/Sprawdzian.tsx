@@ -32,7 +32,7 @@ function opcjeLiczby(n: number, ile: number) {
 
 /** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje kroki rozwiązane samodzielnie.
  *  `wybor` – uczeń sam wybiera, ile zadań wylosować (domyślnie `ile`). */
-export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = false }: { zadania: ZadanieBazy[]; ile: number; zrodla: string; wybor?: boolean }) {
+export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = false, baza }: { zadania: ZadanieBazy[]; ile: number; zrodla: string; wybor?: boolean; baza?: number }) {
   const [ile, setIle] = useState(Math.min(domyslnie, zadania.length));
   const [zestaw, setZestaw] = useState<number[] | null>(null);
   const [runda, setRunda] = useState(0);
@@ -50,7 +50,7 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
       {opcjeLiczby(zadania.length, domyslnie).map((k) => (
         <button key={k} type="button" aria-pressed={k === ile} onClick={() => setIle(k)}
           className={`rounded-lg border-2 px-3 py-1 text-sm font-semibold ${k === ile ? "border-indigo-700 bg-indigo-700 text-white" : "border-indigo-200 bg-white text-indigo-800 hover:border-indigo-400"}`}>
-          {k === zadania.length ? `wszystkie (${k})` : k}
+          {k === zadania.length ? (baza && baza > k ? k : `wszystkie (${k})`) : k}
         </button>
       ))}
     </div>
@@ -59,7 +59,7 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
   if (!zestaw)
     return (
       <div className="rounded-xl border-2 border-indigo-200 bg-white p-6">
-        <p className="text-lg font-semibold">Baza: {zadania.length} zadań wzorowanych na typach zadań z {zrodla}.</p>
+        <p className="text-lg font-semibold">Baza: {baza ?? zadania.length} zadań wzorowanych na typach zadań z {zrodla}.</p>
         <p className="mt-2 text-slate-600">
           Wylosujemy {ile} z nich. Rozwiąż każde na kartce, a potem wpisuj wyniki kolejnych kroków. Na końcu zobaczysz,
           ile kroków udało Ci się zrobić samodzielnie.

@@ -1,5 +1,8 @@
 import type { ComponentType } from "react";
 import BrylaObrotowa from "./BrylaObrotowa";
+import DowodPodzielnosci from "./DowodPodzielnosci";
+import Lokata from "./Lokata";
+import Procenty from "./Procenty";
 import KalkulatorProsty from "./KalkulatorProsty";
 import KartaWzorowSzukaj from "./KartaWzorowSzukaj";
 import KolejnoscDzialan from "./KolejnoscDzialan";
@@ -38,6 +41,12 @@ export const WIDZETY: Record<string, ComponentType> = {
   "wartosc-bezwzgledna-nierownosc": function WartoscBezwzglednaNierownosc() {
     return <WartoscBezwzgledna tryb="rownanie" znak="<=" />;
   },
+  "procenty-pasek": Procenty,
+  "procenty-zmiany": function ProcentyZmiany() {
+    return <Procenty tryb="zmiany" />;
+  },
+  lokata: Lokata,
+  "dowod-podzielnosci": DowodPodzielnosci,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },

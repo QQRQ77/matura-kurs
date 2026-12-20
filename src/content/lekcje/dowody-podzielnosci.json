@@ -1,0 +1,5768 @@
+{
+ "schemaVersion": 1,
+ "id": "liczby-dowody-podzielnosci",
+ "module": {
+  "number": 1,
+  "title": "Liczby rzeczywiste"
+ },
+ "title": "Dowód podzielności",
+ "estimatedMinutes": 120,
+ "ckeRequirements": [
+  "Liczby rzeczywiste: przeprowadza proste dowody dotyczące podzielności liczb całkowitych i reszt z dzielenia",
+  "Wyrażenia algebraiczne: stosuje wzory skróconego mnożenia $(a\\pm b)^2$ i $a^2-b^2$",
+  "Zapisuje liczby parzyste, nieparzyste, kolejne liczby całkowite i liczby z daną resztą za pomocą wyrażeń algebraicznych"
+ ],
+ "examContext": "Dowód podzielności jest w każdym arkuszu matury podstawowej formuły 2023 (maj 2023 zad. 3, maj 2024 zad. 3, maj 2025 zad. 5, a także sesje próbne, czerwcowe i sierpniowe) i daje $2$ punkty. Średnia łatwość tego zadania to około $40$–$55\\%$, bo wielu uczniów go nie zaczyna, a pierwszy punkt jest za sam zapis i przekształcenie. Prawie każdy taki dowód robi się według tego samego szablonu: zapis liczb wzorem, przekształcenie, wyłączenie dzielnika przed nawias i wniosek.",
+ "goals": [
+  "Zapisywać liczby parzyste, nieparzyste, kolejne, z resztą z dzielenia i dwucyfrowe za pomocą liter.",
+  "Wyjaśniać, co znaczy „podzielna przez $m$” i „daje resztę $r$”.",
+  "Przeprowadzać dowód podzielności według szablonu w czterech krokach.",
+  "Stosować wzory skróconego mnożenia i poprawnie opuszczać nawiasy z minusem.",
+  "Przeprowadzać dowody o resztach z dzielenia i o cyfrach liczb."
+ ],
+ "formulas": {
+  "parzysta": {
+   "name": "Liczba parzysta i nieparzysta",
+   "tex": "\\text{parzysta: }2k,\\qquad\\text{nieparzysta: }2k+1,\\quad k\\in\\mathbb{Z}",
+   "note": "każdą liczbę parzystą da się zapisać jako $2\\cdot$ coś, a nieparzysta to parzysta plus $1$"
+  },
+  "kolejne": {
+   "name": "Kolejne liczby całkowite",
+   "tex": "n,\\ n+1,\\ n+2,\\ \\ldots\\qquad 2n,\\ 2n+2\\ (\\text{parzyste}),\\qquad 2n+1,\\ 2n+3\\ (\\text{nieparzyste})",
+   "note": "kolejne liczby różnią się o $1$, kolejne parzyste i kolejne nieparzyste o $2$"
+  },
+  "podzielna": {
+   "name": "Liczba podzielna przez m",
+   "tex": "a=m\\cdot k,\\quad k\\in\\mathbb{Z}",
+   "note": "liczba jest podzielna przez $m$, gdy da się ją zapisać jako $m$ razy liczba całkowita"
+  },
+  "reszta": {
+   "name": "Reszta z dzielenia",
+   "tex": "a=m\\cdot k+r,\\quad k\\in\\mathbb{Z},\\ 0\\le r<m",
+   "note": "$17=5\\cdot3+2$: przy dzieleniu przez $5$ reszta to $2$; reszta jest mniejsza od dzielnika"
+  },
+  "kwadrat-sumy": {
+   "name": "Kwadrat sumy (karta CKE)",
+   "tex": "(a+b)^2=a^2+2ab+b^2",
+   "note": "kwadrat pierwszego, plus podwojony iloczyn, plus kwadrat drugiego"
+  },
+  "kwadrat-roznicy": {
+   "name": "Kwadrat różnicy (karta CKE)",
+   "tex": "(a-b)^2=a^2-2ab+b^2",
+   "note": "jak kwadrat sumy, tylko środkowy wyraz z minusem"
+  },
+  "roznica-kwadratow": {
+   "name": "Różnica kwadratów (karta CKE)",
+   "tex": "a^2-b^2=(a-b)(a+b)",
+   "note": "przydaje się, gdy w zadaniu jest różnica dwóch kwadratów"
+  },
+  "dwucyfrowa": {
+   "name": "Zapis liczby dwucyfrowej",
+   "tex": "\\overline{ab}=10a+b,\\quad a\\in\\{1,\\ldots,9\\},\\ b\\in\\{0,\\ldots,9\\}",
+   "note": "$47=10\\cdot4+7$: cyfra dziesiątek razy $10$ plus cyfra jedności"
+  },
+  "iloczyn-kolejnych": {
+   "name": "Iloczyn kolejnych liczb",
+   "tex": "n(n+1)\\ \\text{jest parzysty},\\qquad n(n+1)(n+2)\\ \\text{jest podzielny przez }6",
+   "note": "wśród dwóch kolejnych liczb jedna jest parzysta; wśród trzech jedna jest podzielna przez $3$"
+  },
+  "szablon": {
+   "name": "Szablon dowodu podzielności",
+   "tex": "\\text{1. zapis}\\ \\to\\ \\text{2. przekształcenie}\\ \\to\\ \\text{3. }m\\cdot(\\ldots)\\ \\to\\ \\text{4. wniosek}",
+   "note": "zapisz liczby wzorem, uprość, wyłącz dzielnik przed nawias, napisz zdanie z wnioskiem"
+  }
+ },
+ "sections": [
+  {
+   "id": "zapis-liczb",
+   "title": "Jak zapisać liczbę wzorem",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/zapis.svg",
+     "alt": "Tabela zapisów: liczba parzysta 2k (np. 8 = 2·4), nieparzysta 2k + 1 (np. 9 = 2·4 + 1), trzy kolejne liczby n, n + 1, n + 2, dwie kolejne parzyste 2n i 2n + 2, liczba dająca resztę 1 przy dzieleniu przez 3: 3k + 1 (np. 13 = 3·4 + 1), liczba dwucyfrowa 10a + b (np. 47 = 10·4 + 7).",
+     "caption": "Litera zastępuje dowolną liczbę całkowitą. Dzięki temu dowód działa dla wszystkich liczb naraz."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W dowodzie nie sprawdzasz pojedynczych liczb. Musisz pokazać, że coś jest prawdą **dla każdej** liczby. Dlatego zamiast liczb piszesz litery, np. $n$ albo $k$, które oznaczają **dowolną liczbę całkowitą**.\n\nNajważniejsze zapisy:\n\n- **liczba parzysta**: $2k$ (np. $14=2\\cdot7$), **nieparzysta**: $2k+1$ (np. $15=2\\cdot7+1$),\n- **kolejne liczby całkowite**: $n,\\ n+1,\\ n+2$ (różnią się o $1$),\n- **kolejne liczby parzyste**: $2n,\\ 2n+2,\\ 2n+4$, **kolejne nieparzyste**: $2n+1,\\ 2n+3,\\ 2n+5$ (różnią się o $2$),\n- **liczba dająca resztę $r$ przy dzieleniu przez $m$**: $mk+r$, np. reszta $2$ przy dzieleniu przez $5$: $5k+2$,\n- **liczba dwucyfrowa** o cyfrze dziesiątek $a$ i jedności $b$: $10a+b$ (np. $47=10\\cdot4+7$).\n\n**Uwaga:** gdy w zadaniu są **dwie dowolne** liczby (np. „dwie liczby nieparzyste”, nie „kolejne”), każda dostaje swoją literę: $2k+1$ i $2l+1$. Ta sama litera oznaczałaby, że to ta sama liczba.",
+   "table": {
+    "headers": [
+     "Co zapisujesz",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "liczba parzysta / nieparzysta",
+      "$2k$ / $2k+1$",
+      "dwa razy liczba całkowita (plus jeden)"
+     ],
+     [
+      "trzy kolejne liczby",
+      "$n,\\ n+1,\\ n+2$",
+      "każda następna o $1$ większa"
+     ],
+     [
+      "reszta $r$ z dzielenia przez $m$",
+      "$mk+r$",
+      "wielokrotność $m$ i jeszcze $r$"
+     ],
+     [
+      "liczba dwucyfrowa",
+      "$10a+b$",
+      "cyfra dziesiątek razy $10$ plus cyfra jedności"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening zapisu liczb",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Podawaj mi po jednym opisie liczb (np. „trzy kolejne liczby nieparzyste”, „liczba, która przy dzieleniu przez 7 daje resztę 3”, „dwie dowolne liczby parzyste”, „liczba trzycyfrowa”), a ja zapisuję je wzorem. 10 rund z poprawianiem."
+    },
+    {
+     "label": "Dlaczego litery, a nie przykłady?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Wyjaśnij mi prostymi słowami, dlaczego w dowodzie nie wystarczy sprawdzić kilku liczb i po co zapisuje się liczbę jako 2k+1 albo 3k+2. Podaj przykład zdania, które jest prawdziwe dla pierwszych kilku liczb, a potem przestaje działać."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Który zapis oznacza dowolną liczbę nieparzystą ($k$ – liczba całkowita)?",
+     "options": [
+      "$2k$",
+      "$k+1$",
+      "$2k+1$",
+      "$k^2$"
+     ],
+     "answer": 2,
+     "explanation": "Liczba nieparzysta to liczba parzysta plus $1$: $2k+1$. Zapis $k+1$ może być parzysty, np. dla $k=1$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Trzy kolejne liczby parzyste to",
+     "options": [
+      "$n,\\ n+1,\\ n+2$",
+      "$2n,\\ 2n+1,\\ 2n+2$",
+      "$2n,\\ 2n+2,\\ 2n+4$",
+      "$2n,\\ 4n,\\ 6n$"
+     ],
+     "answer": 2,
+     "explanation": "Kolejne liczby parzyste różnią się o $2$. Zapis $2n,\\ 4n,\\ 6n$ to np. $2,\\ 4,\\ 6$ dla $n=1$, ale już $4,\\ 8,\\ 12$ dla $n=2$ – nie są kolejne."
+    },
+    {
+     "id": "q1-3",
+     "question": "Liczba, która przy dzieleniu przez $4$ daje resztę $3$, to",
+     "options": [
+      "$3k+4$",
+      "$4k+3$",
+      "$4k-3$",
+      "$7k$"
+     ],
+     "answer": 1,
+     "explanation": "Wielokrotność dzielnika plus reszta: $4k+3$, np. $11=4\\cdot2+3$."
+    },
+    {
+     "id": "q1-4",
+     "question": "Liczba dwucyfrowa o cyfrze dziesiątek $a$ i cyfrze jedności $b$ to",
+     "options": [
+      "$ab$",
+      "$a+b$",
+      "$10a+b$",
+      "$10b+a$"
+     ],
+     "answer": 2,
+     "explanation": "$47=10\\cdot4+7$. Zapis $ab$ w algebrze oznacza iloczyn $a\\cdot b$, a nie liczbę dwucyfrową."
+    }
+   ]
+  },
+  {
+   "id": "podzielnosc",
+   "title": "Co znaczy „podzielna przez m”",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/podzielnosc.svg",
+     "alt": "Kropki ułożone w grupy po 4: 12 kropek to dokładnie 3 grupy, więc 12 = 4·3 jest podzielne przez 4. 14 kropek to 3 grupy i 2 kropki zostają: 14 = 4·3 + 2, reszta 2. Pod spodem: 4n + 8 = 4·(n + 2) – zawsze pełne grupy po 4.",
+     "caption": "Liczba jest podzielna przez $m$, gdy da się ją zapisać jako $m\\cdot(\\text{liczba całkowita})$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Liczba $12$ jest podzielna przez $4$, bo $12=4\\cdot3$. Liczba $14$ nie jest, bo $14=4\\cdot3+2$ – zostaje **reszta** $2$.\n\nTo jest klucz do każdego dowodu: **liczba jest podzielna przez $m$, gdy da się ją zapisać jako $m$ razy liczba całkowita**:\n\n\n$$\n\\text{podzielna przez } m\\iff \\text{liczba}=m\\cdot(\\text{liczba całkowita}).\n$$\n\n\nNa przykład $4n+8=4\\cdot(n+2)$. Dla każdej całkowitej $n$ w nawiasie jest liczba całkowita, więc $4n+8$ jest zawsze podzielne przez $4$. Sztuka polega na tym, żeby **wyłączyć dzielnik przed nawias**.\n\n**Reszta z dzielenia.** Liczba daje resztę $r$ przy dzieleniu przez $m$, gdy da się ją zapisać jako $m\\cdot(\\text{liczba całkowita})+r$, przy czym $0\\le r<m$. Na przykład $3n^2+2=3\\cdot n^2+2$ daje resztę $2$ przy dzieleniu przez $3$.\n\n**Dwa przydatne fakty** (czasem trzeba je dopisać w dowodzie):\n\n- iloczyn dwóch kolejnych liczb $n(n+1)$ jest **parzysty**, bo jedna z nich jest parzysta,\n- iloczyn trzech kolejnych liczb $n(n+1)(n+2)$ jest podzielny przez $2$ i przez $3$, czyli przez $6$.\n\nSprawdź w widżecie, jak wyglądają wartości wyrażeń dla wielu $n$, ale pamiętaj: tabelka to nie dowód.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "podzielność przez $m$",
+      "$a=m\\cdot k$",
+      "da się podzielić na $m$ równych części bez reszty"
+     ],
+     [
+      "reszta $r$ z dzielenia przez $m$",
+      "$a=m\\cdot k+r,\\ 0\\le r<m$",
+      "pełne grupy po $m$ i $r$ zostaje"
+     ],
+     [
+      "iloczyn dwóch kolejnych liczb",
+      "$n(n+1)=2t$",
+      "jedna z liczb jest parzysta"
+     ]
+    ]
+   },
+   "widget": "dowod-podzielnosci",
+   "aiPrompts": [
+    {
+     "label": "Ćwiczenie: wyłącz dzielnik",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Podawaj mi wyrażenia typu 6n+18, 10n²−15n, 8n+12 i pytaj, czy są podzielne przez podaną liczbę (np. przez 3, przez 5, przez 4). Mam to pokazać, wyłączając liczbę przed nawias. 8 rund."
+    },
+    {
+     "label": "Reszty z dzielenia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Wyjaśnij mi resztę z dzielenia na przykładzie kropek ułożonych w grupy. Potem daj mi 6 wyrażeń typu 5n+7 i każ podać resztę z dzielenia przez 5 (z zapisem 5·(…)+r)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Które wyrażenie jest podzielne przez $3$ dla każdej liczby całkowitej $n$?",
+     "options": [
+      "$3n+1$",
+      "$6n+9$",
+      "$n+3$",
+      "$3n+4$"
+     ],
+     "answer": 1,
+     "explanation": "$6n+9=3\\cdot(2n+3)$. W pozostałych po wyłączeniu $3$ zostaje reszta albo nie da się wyłączyć $3$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jaką resztę daje liczba $5n+12$ przy dzieleniu przez $5$?",
+     "options": [
+      "$12$",
+      "$0$",
+      "$2$",
+      "$5$"
+     ],
+     "answer": 2,
+     "explanation": "$5n+12=5n+10+2=5\\cdot(n+2)+2$. Reszta musi być mniejsza od $5$, więc $12$ to nie reszta."
+    },
+    {
+     "id": "q2-3",
+     "question": "Dlaczego $n(n+1)$ jest zawsze parzyste?",
+     "options": [
+      "bo $n$ jest parzyste",
+      "bo jedna z dwóch kolejnych liczb jest parzysta",
+      "bo $n+1$ jest nieparzyste",
+      "bo kwadrat jest parzysty"
+     ],
+     "answer": 1,
+     "explanation": "Z dwóch kolejnych liczb całkowitych zawsze jedna jest parzysta, a iloczyn z liczbą parzystą jest parzysty."
+    },
+    {
+     "id": "q2-4",
+     "question": "Zapis $4n+6=4\\cdot(n+1)+2$ pokazuje, że $4n+6$",
+     "options": [
+      "jest podzielne przez $4$",
+      "daje resztę $2$ przy dzieleniu przez $4$",
+      "daje resztę $6$ przy dzieleniu przez $4$",
+      "jest nieparzyste"
+     ],
+     "answer": 1,
+     "explanation": "Wielokrotność $4$ plus $2$: reszta $2$. (Liczba jest parzysta, ale nie dzieli się przez $4$.)"
+    }
+   ]
+  },
+  {
+   "id": "szablon",
+   "title": "Szablon dowodu w czterech krokach",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/szablon.svg",
+     "alt": "Cztery ponumerowane bloczki ze strzałkami. 1. Zapis: trzy kolejne liczby n, n + 1, n + 2. 2. Przekształcenie: n + (n + 1) + (n + 2) = 3n + 3. 3. Dzielnik przed nawias: 3n + 3 = 3(n + 1). 4. Wniosek: n + 1 jest całkowite, więc suma jest podzielna przez 3.",
+     "caption": "Ten sam szablon działa w prawie każdym dowodzie podzielności z matury."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Dowód podzielności jest w **każdym** arkuszu matury podstawowej formuły 2023 i daje $2$ punkty. Prawie zawsze robi się go według tego samego szablonu.\n\n**Teza:** suma trzech kolejnych liczb całkowitych jest podzielna przez $3$.\n\n1. **Zapis.** Oznacz liczby literą: $n,\\ n+1,\\ n+2$, gdzie $n$ jest liczbą całkowitą.\n2. **Przekształcenie.** Zapisz wyrażenie z treści i uprość je: $n+(n+1)+(n+2)=3n+3$.\n3. **Dzielnik przed nawias.** Wyłącz liczbę z tezy: $3n+3=3\\cdot(n+1)$.\n4. **Wniosek zdaniem.** „Liczba $n+1$ jest całkowita, więc suma trzech kolejnych liczb całkowitych jest podzielna przez $3$.”\n\n**Jak CKE przyznaje punkty** (typowo): **1 punkt** za poprawny zapis i przekształcenie wyrażenia do postaci, z której widać podzielność (np. $3n+3$ albo $4n^2+4n$), **2 punkty** za pełny dowód z zapisem $m\\cdot(\\ldots)$ i wnioskiem. Nawet jeśli nie wiesz, jak skończyć, **zapisz liczby i uprość wyrażenie** – to często daje już punkt.\n\nPisz pełnymi zdaniami, co oznaczają litery. Sprawdzenie kilku przykładów nie daje punktów.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co piszesz",
+     "Po co"
+    ],
+    "rows": [
+     [
+      "1. zapis",
+      "$n,\\ n+1,\\ n+2$; $n\\in\\mathbb{Z}$",
+      "dowód dla wszystkich liczb naraz"
+     ],
+     [
+      "2. przekształcenie",
+      "$n+(n+1)+(n+2)=3n+3$",
+      "upraszczasz wyrażenie z tezy"
+     ],
+     [
+      "3. dzielnik przed nawias",
+      "$3n+3=3\\cdot(n+1)$",
+      "postać „$m$ razy liczba całkowita”"
+     ],
+     [
+      "4. wniosek",
+      "„… więc liczba jest podzielna przez 3”",
+      "bez wniosku dowód jest niepełny"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przeprowadź mnie przez dowód",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Daj mi jedno łatwe zadanie typu „Wykaż, że suma … jest podzielna przez …”. Prowadź mnie po kolei przez 4 kroki szablonu (zapis, przekształcenie, dzielnik przed nawias, wniosek), pytając o każdy krok osobno i czekając na moją odpowiedź."
+    },
+    {
+     "label": "Oceń mój dowód jak egzaminator",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Za chwilę wkleję swój dowód podzielności. Oceń go jak egzaminator CKE w skali 0–2 punkty, powiedz, czego brakuje do pełnych punktów, i pokaż, jak to dopisać."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Który krok jest pierwszy w dowodzie podzielności?",
+     "options": [
+      "wniosek",
+      "zapis liczb wzorem z literą",
+      "sprawdzenie dla $n=1$",
+      "wyłączenie dzielnika"
+     ],
+     "answer": 1,
+     "explanation": "Najpierw zapisujesz liczby wzorem (np. $n,\\ n+1$), bo dowód ma działać dla każdej liczby."
+    },
+    {
+     "id": "q3-2",
+     "question": "Uczeń zapisał $2n+(2n+2)=4n+2$ i na tym skończył. Teza: suma dwóch kolejnych liczb parzystych daje resztę $2$ przy dzieleniu przez $4$. Czego brakuje?",
+     "options": [
+      "niczego",
+      "postaci $4\\cdot n+2$ i wniosku",
+      "sprawdzenia dla $n=1$",
+      "rysunku"
+     ],
+     "answer": 1,
+     "explanation": "Trzeba zapisać $4n+2=4\\cdot n+2$ i dopisać wniosek. Za samo przekształcenie jest zwykle $1$ punkt."
+    },
+    {
+     "id": "q3-3",
+     "question": "Za co zwykle przyznaje się pierwszy punkt w dowodzie podzielności?",
+     "options": [
+      "za przepisanie tezy",
+      "za poprawny zapis i przekształcenie wyrażenia",
+      "za sprawdzenie dwóch przykładów",
+      "za wniosek bez obliczeń"
+     ],
+     "answer": 1,
+     "explanation": "Pierwszy punkt jest za początek: zapis liczb wzorem i uproszczenie wyrażenia."
+    }
+   ]
+  },
+  {
+   "id": "wzory-skroconego",
+   "title": "Narzędzia: wzory skróconego mnożenia",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/wzory.svg",
+     "alt": "Kwadrat o boku a + b podzielony na cztery części: a², dwa prostokąty ab i b². Pod spodem trzy wzory: (a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², a² − b² = (a − b)(a + b), oraz przykład (2n + 1)² = 4n² + 4n + 1.",
+     "caption": "Kwadrat sumy to nie suma kwadratów: brakowałoby dwóch prostokątów $ab$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W wielu dowodach wyrażenie ma kwadraty, np. $(2n+1)^2-1$ albo $(n+3)^2-(n+1)^2$. Żeby je uprościć, potrzebujesz wzorów skróconego mnożenia. Są na **karcie wzorów CKE**:\n\n\n$$\n(a+b)^2=a^2+2ab+b^2,\\qquad (a-b)^2=a^2-2ab+b^2,\\qquad a^2-b^2=(a-b)(a+b).\n$$\n\n\n**Przykład:** $(2n+1)^2$. Tu $a=2n$, $b=1$:\n\n\n$$\n(2n+1)^2=(2n)^2+2\\cdot2n\\cdot1+1^2=4n^2+4n+1.\n$$\n\n\nNajczęstsze błędy: $(2n+1)^2=4n^2+1$ (brak środkowego wyrazu) i $(2n)^2=2n^2$ (do kwadratu idzie też $2$).\n\n**Minus przed nawiasem** zmienia znaki wszystkich wyrazów w środku:\n\n\n$$\n(n+3)^2-(n+1)^2=(n^2+6n+9)-(n^2+2n+1)=n^2+6n+9-n^2-2n-1=4n+8.\n$$\n\n\nCzasem szybciej jest użyć różnicy kwadratów: $(n+3)^2-(n+1)^2=(n+3-n-1)(n+3+n+1)=2\\cdot(2n+4)=4n+8$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwadrat sumy",
+      "$(a+b)^2=a^2+2ab+b^2$",
+      "kwadrat pierwszego, podwojony iloczyn, kwadrat drugiego"
+     ],
+     [
+      "kwadrat różnicy",
+      "$(a-b)^2=a^2-2ab+b^2$",
+      "środkowy wyraz z minusem"
+     ],
+     [
+      "różnica kwadratów",
+      "$a^2-b^2=(a-b)(a+b)$",
+      "różnica razy suma"
+     ],
+     [
+      "minus przed nawiasem",
+      "$-(x+y)=-x-y$",
+      "zmieniasz znak każdego wyrazu"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening wzorów skróconego mnożenia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Podawaj mi po jednym wyrażeniu do rozwinięcia: (n+4)², (3n−1)², (2n+5)², (n+2)²−(n−2)². Czekaj na moją odpowiedź i sprawdzaj każdy wyraz osobno. 8 rund."
+    },
+    {
+     "label": "Wyjaśnij mi wzór na kwadrat sumy obrazkiem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Wyjaśnij mi wzór (a+b)² = a² + 2ab + b² na rysunku kwadratu podzielonego na części. Potem pokaż, dlaczego (a+b)² to nie a² + b², na przykładzie liczb."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$(n+5)^2$ to",
+     "options": [
+      "$n^2+25$",
+      "$n^2+10n+25$",
+      "$n^2+5n+25$",
+      "$n^2+10n+10$"
+     ],
+     "answer": 1,
+     "explanation": "$n^2+2\\cdot n\\cdot5+25=n^2+10n+25$. Odpowiedź $n^2+25$ gubi podwojony iloczyn."
+    },
+    {
+     "id": "q4-2",
+     "question": "$(3n)^2$ to",
+     "options": [
+      "$3n^2$",
+      "$9n^2$",
+      "$6n^2$",
+      "$9n$"
+     ],
+     "answer": 1,
+     "explanation": "Do kwadratu podnosisz i $3$, i $n$: $9n^2$."
+    },
+    {
+     "id": "q4-3",
+     "question": "$(n+2)^2-(n-2)^2$ po uproszczeniu to",
+     "options": [
+      "$0$",
+      "$8$",
+      "$8n$",
+      "$2n^2+8$"
+     ],
+     "answer": 2,
+     "explanation": "$(n^2+4n+4)-(n^2-4n+4)=8n$. Minus przed nawiasem zmienia znak także przy $-4n$."
+    }
+   ]
+  },
+  {
+   "id": "reszty",
+   "title": "Dowody o resztach i o cyfrach",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/reszty.svg",
+     "alt": "Liczby od 0 do 14 ułożone w trzech kolumnach według reszty z dzielenia przez 3: kolumna reszta 0 (0, 3, 6, 9, 12), reszta 1 (1, 4, 7, 10, 13), reszta 2 (2, 5, 8, 11, 14). Pod spodem: liczba dwucyfrowa 47 i odwrócona 74, suma 121 = 11·11.",
+     "caption": "Liczba z kolumny „reszta 1” to $3k+1$, z kolumny „reszta 2” to $3k+2$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Teza o reszcie.** „Liczba $n$ przy dzieleniu przez $3$ daje resztę $2$. Wykaż, że $n^2$ przy dzieleniu przez $3$ daje resztę $1$.”\n\n1. Zapis: $n=3k+2$, gdzie $k$ jest liczbą całkowitą.\n2. Przekształcenie: $n^2=(3k+2)^2=9k^2+12k+4$.\n3. Szukamy postaci $3\\cdot(\\ldots)+1$. Rozbijamy $4=3+1$: $9k^2+12k+3+1=3\\cdot(3k^2+4k+1)+1$.\n4. Wniosek: liczba w nawiasie jest całkowita, więc $n^2$ daje resztę $1$ przy dzieleniu przez $3$.\n\nPamiętaj, że reszta musi być **mniejsza od dzielnika**. Zapis $3\\cdot(3k^2+4k)+4$ jest prawdziwy, ale nie pokazuje reszty, bo $4>3$.\n\n**Teza o cyfrach.** „Suma liczby dwucyfrowej i liczby zapisanej tymi samymi cyframi w odwrotnej kolejności jest podzielna przez $11$.”\n\nZapis: $10a+b$ i $10b+a$. Suma: $10a+b+10b+a=11a+11b=11\\cdot(a+b)$. Liczba $a+b$ jest całkowita, więc suma jest podzielna przez $11$. Na przykład $47+74=121=11\\cdot11$.",
+   "table": {
+    "headers": [
+     "Co zapisujesz",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "reszta $r$ przy dzieleniu przez $m$",
+      "$m\\cdot(\\ldots)+r$, $0\\le r<m$",
+      "reszta musi być mniejsza od dzielnika"
+     ],
+     [
+      "rozbicie stałej",
+      "$4=3+1$",
+      "część stałej dokładasz do wielokrotności $m$"
+     ],
+     [
+      "dwie liczby z resztami",
+      "$a=3k+1,\\ b=3l+2$",
+      "dwie różne litery dla dwóch różnych liczb"
+     ],
+     [
+      "liczba o odwróconych cyfrach",
+      "$10b+a$",
+      "cyfry zamieniają się rolami"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dowody o resztach krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Daj mi 3 zadania typu „liczba n przy dzieleniu przez m daje resztę r; wykaż, że n² (albo 2n+1, albo n+5) daje resztę …”. Prowadź mnie przez szablon, pytając o każdy krok osobno. Szczególnie pilnuj, żebym rozbił stałą tak, by reszta była mniejsza od dzielnika."
+    },
+    {
+     "label": "Ciekawe dowody o cyfrach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Pokaż mi 3 krótkie dowody o cyfrach liczb (np. różnica liczby dwucyfrowej i odwróconej jest podzielna przez 9, liczba abab jest podzielna przez 101). Przy każdym najpierw daj mi spróbować samemu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Liczba $n$ daje resztę $1$ przy dzieleniu przez $5$. Jak ją zapisać?",
+     "options": [
+      "$5k$",
+      "$5k+1$",
+      "$k+5$",
+      "$5k-5$"
+     ],
+     "answer": 1,
+     "explanation": "Wielokrotność $5$ plus reszta $1$: $5k+1$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Który zapis pokazuje resztę z dzielenia przez $3$?",
+     "options": [
+      "$3\\cdot(k+1)+5$",
+      "$3\\cdot(k+2)+2$",
+      "$3\\cdot k+3$",
+      "$3\\cdot(k-1)+4$"
+     ],
+     "answer": 1,
+     "explanation": "Reszta musi być mniejsza od $3$: tylko $3\\cdot(k+2)+2$ ma resztę $2<3$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Różnica liczby dwucyfrowej $10a+b$ i liczby $10b+a$ to",
+     "options": [
+      "$9a-9b$",
+      "$11a-11b$",
+      "$9a+9b$",
+      "$a-b$"
+     ],
+     "answer": 0,
+     "explanation": "$10a+b-10b-a=9a-9b=9\\cdot(a-b)$, więc jest podzielna przez $9$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: podzielność wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/ciekawostki.svg",
+     "alt": "Trzy ramki. Cecha podzielności przez 9: 7 254 → 7 + 2 + 5 + 4 = 18, podzielne przez 9. Kłódka szyfrowa: RSA opiera się na tym, że trudno rozłożyć ogromną liczbę na czynniki pierwsze. Pesel: ostatnia cyfra kontrolna liczona z reszty z dzielenia przez 10.",
+     "caption": "Reszty z dzielenia chronią karty bankowe, numery PESEL i szyfrowanie w internecie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem: nie trzeba jej znać na maturę, ale pokazuje, po co ludzie dowodzą podzielności.\n\n- **Cecha podzielności przez $9$** (liczba jest podzielna przez $9$, gdy suma jej cyfr jest podzielna przez $9$) ma krótki dowód: dla liczby dwucyfrowej $10a+b=9a+(a+b)$. Część $9a$ zawsze dzieli się przez $9$, więc wszystko zależy od $a+b$.\n- **Cyfry kontrolne.** Ostatnia cyfra numeru PESEL, numeru konta (IBAN) czy kodu kreskowego jest liczona z reszty z dzielenia. Gdy pomylisz jedną cyfrę, reszta się nie zgadza i system od razu wykrywa błąd.\n- **Szyfrowanie RSA**, które chroni płatności w internecie, opiera się na resztach z dzielenia ogromnych liczb i na tym, że bardzo trudno rozłożyć liczbę mającą kilkaset cyfr na czynniki pierwsze.\n- **Kalendarz.** Dzień tygodnia za $100$ dni? $100=7\\cdot14+2$, więc będzie to dzień tygodnia o $2$ dalej niż dziś.\n- **Zdanie, które długo „działa”.** Wyrażenie $n^2+n+41$ daje liczbę pierwszą dla $n=0,\\ 1,\\ \\ldots,\\ 39$, ale dla $n=40$ daje $1681=41^2$. Dlatego sprawdzanie przykładów to nie dowód.",
+   "aiPrompts": [
+    {
+     "label": "Cechy podzielności z dowodem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Pokaż mi cechy podzielności przez 2, 3, 4, 5, 9 i 11 i przy każdej krótki dowód dla liczby dwucyfrowej lub trzycyfrowej (zapis 10a+b albo 100a+10b+c). Potem zadaj mi 5 pytań, czy dana liczba jest podzielna."
+    },
+    {
+     "label": "Gdzie w życiu są reszty z dzielenia?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Podaj mi 5 zastosowań reszty z dzielenia w życiu (zegar, kalendarz, PESEL, IBAN, szyfrowanie). Przy każdym daj mi jedno proste obliczenie do zrobienia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Dziś jest środa. Jaki dzień tygodnia będzie za $30$ dni?",
+     "options": [
+      "środa",
+      "piątek",
+      "sobota",
+      "poniedziałek"
+     ],
+     "answer": 1,
+     "explanation": "$30=7\\cdot4+2$. Pełne tygodnie nic nie zmieniają, zostają $2$ dni: środa, czwartek, piątek."
+    },
+    {
+     "id": "q6-2",
+     "question": "Czy liczba $4581$ jest podzielna przez $9$?",
+     "options": [
+      "tak, bo suma cyfr to $18$",
+      "nie, bo jest nieparzysta",
+      "tak, bo kończy się na $1$",
+      "nie, bo suma cyfr to $17$"
+     ],
+     "answer": 0,
+     "explanation": "$4+5+8+1=18$, a $18$ dzieli się przez $9$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Wyrażenie $n^2+n+41$ daje liczbę pierwszą dla $n=0,\\ 1,\\ \\ldots,\\ 39$. Co z tego wynika?",
+     "options": [
+      "że zawsze daje liczbę pierwszą",
+      "nic pewnego dla innych $n$ – trzeba dowodu",
+      "że dla $n=40$ też",
+      "że jest podzielne przez $41$"
+     ],
+     "answer": 1,
+     "explanation": "Dla $n=40$ wychodzi $41^2$ – nie jest pierwsza. Przykłady nie zastąpią dowodu."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/dowody/pulapki.svg",
+     "alt": "Pięć błędów: sprawdzenie dla n = 1, 2, 3 zamiast dowodu; ta sama litera dla dwóch różnych liczb nieparzystych; (2n + 1)² = 4n² + 1; reszta większa od dzielnika, np. 3(k + 1) + 4; brak zdania z wnioskiem.",
+     "caption": "Dowód musi działać dla każdej liczby i kończyć się wnioskiem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Egzaminatorzy najczęściej odejmują punkty za te błędy:\n\n1. **Przykłady zamiast dowodu.** „Dla $n=1$: $8$, dla $n=2$: $24$… dzieli się przez $8$” – to $0$ punktów. Trzeba pokazać ogólnie, z literą.\n2. **Ta sama litera dla różnych liczb.** Dwie dowolne liczby nieparzyste to $2k+1$ i $2l+1$, a nie $2k+1$ i $2k+1$.\n3. **Zły wzór skróconego mnożenia.** $(2n+1)^2=4n^2+4n+1$, a nie $4n^2+1$.\n4. **Minus przed nawiasem.** $-(n^2+2n+1)=-n^2-2n-1$. Zapomniany znak psuje cały wynik.\n5. **Reszta większa od dzielnika.** $3\\cdot(k+1)+4$ nie pokazuje reszty z dzielenia przez $3$. Trzeba $3\\cdot(k+2)+1$.\n6. **Brak wniosku albo „w nawiasie nie wiadomo co”.** Napisz, że liczba w nawiasie jest całkowita, i powtórz tezę w zdaniu.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "sprawdzenie dla $n=1,2,3$",
+      "zapis z literą $n$",
+      "dowód dla wszystkich liczb"
+     ],
+     [
+      "$2k+1$ i $2k+1$",
+      "$2k+1$ i $2l+1$",
+      "to mogą być różne liczby"
+     ],
+     [
+      "$(2n+1)^2=4n^2+1$",
+      "$(2n+1)^2=4n^2+4n+1$",
+      "brak podwojonego iloczynu"
+     ],
+     [
+      "$3\\cdot(k+1)+4$",
+      "$3\\cdot(k+2)+1$",
+      "reszta mniejsza od dzielnika"
+     ],
+     [
+      "brak zdania na końcu",
+      "„… więc liczba jest podzielna przez $m$”",
+      "wniosek daje drugi punkt"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd w dowodzie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Pokazuj mi po jednym krótkim dowodzie podzielności, czasem poprawnym, czasem z typowym błędem (przykłady zamiast dowodu, ta sama litera, zły wzór skróconego mnożenia, zgubiony minus, reszta większa od dzielnika, brak wniosku). Ja oceniam i poprawiam. 6 rund."
+    },
+    {
+     "label": "Oceń mój dowód",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się dowodów podzielności (zadanie za 2 punkty, które jest w każdym arkuszu). Tłumacz prostym językiem, krok po kroku, według szablonu: 1) zapis liczb wzorem, 2) przekształcenie, 3) wyłączenie dzielnika przed nawias, 4) wniosek zdaniem. Wkleję swój dowód podzielności. Wskaż każdy błąd z listy typowych błędów i oceń dowód jak egzaminator CKE w skali 0–2."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Uczeń sprawdził, że $(2n+1)^2-1$ dzieli się przez $8$ dla $n=1,\\ 2,\\ 3,\\ 4$. Ile punktów dostanie za taki „dowód”?",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "zależy od egzaminatora"
+     ],
+     "answer": 0,
+     "explanation": "Przykłady nie są dowodem. Trzeba zapisać wyrażenie ogólnie i przekształcić."
+    },
+    {
+     "id": "q7-2",
+     "question": "Jak zapisać dwie dowolne liczby parzyste?",
+     "options": [
+      "$2k$ i $2k$",
+      "$2k$ i $2k+2$",
+      "$2k$ i $2l$",
+      "$k$ i $l$"
+     ],
+     "answer": 2,
+     "explanation": "Dowolne (nie kolejne) liczby dostają osobne litery. $2k$ i $2k+2$ to liczby kolejne."
+    },
+    {
+     "id": "q7-3",
+     "question": "$-(n-3)^2$ po wymnożeniu to",
+     "options": [
+      "$-n^2-6n+9$",
+      "$-n^2+6n-9$",
+      "$n^2-6n+9$",
+      "$-n^2-9$"
+     ],
+     "answer": 1,
+     "explanation": "$(n-3)^2=n^2-6n+9$, a minus przed nawiasem zmienia wszystkie znaki: $-n^2+6n-9$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Kolejne liczby",
+   "problem": "Wykaż, że suma trzech kolejnych liczb całkowitych jest podzielna przez $3$.",
+   "steps": [
+    {
+     "explain": "Oznaczamy trzy kolejne liczby całkowite: najmniejsza to $n$, każda następna o $1$ większa.",
+     "work": "$n,\\ n+1,\\ n+2$, gdzie $n$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$n+(n+1)+(n+2)=3n+3$"
+    },
+    {
+     "explain": "Wyłączamy $3$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=3\\cdot (n+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc suma trzech kolejnych liczb całkowitych jest podzielna przez $3$."
+    }
+   ],
+   "answer": "suma $=3\\cdot(n+1)$, więc dzieli się przez $3$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (n + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne",
+    "podzielna",
+    "szablon"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Kolejne liczby nieparzyste",
+   "problem": "Wykaż, że suma dwóch kolejnych liczb nieparzystych jest podzielna przez $4$.",
+   "steps": [
+    {
+     "explain": "Liczba nieparzysta to $2n+1$, a następna nieparzysta jest o $2$ większa.",
+     "work": "$2n+1,\\ 2n+3$, gdzie $n$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(2n+1)+(2n+3)=4n+4$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc suma dwóch kolejnych liczb nieparzystych jest podzielna przez $4$."
+    }
+   ],
+   "answer": "suma $=4\\cdot(n+1)$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (n + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne",
+    "parzysta",
+    "podzielna"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Kwadrat i iloczyn kolejnych liczb",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(2n+1)^2-1$ jest podzielna przez $8$.",
+   "steps": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(2n+1)^2-1$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(2n+1)^2-1=4n^2+4n+1-1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=4n^2+4n$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n^2+n)$"
+    },
+    {
+     "explain": "Mamy już podzielność przez $4$, a teza mówi o $8$. Zauważ, że $n^2+n=n(n+1)$ to iloczyn dwóch kolejnych liczb, więc jest parzysty.",
+     "work": "$n^2+n=n(n+1)=2t$, gdzie $t$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Podstawiamy i piszemy wniosek.",
+     "work": "$(2n+1)^2-1=4\\cdot2t=8t$, więc liczba jest podzielna przez $8$."
+    }
+   ],
+   "answer": "$(2n+1)^2-1=4n(n+1)=8t$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4n(n + 1) = 8t",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "iloczyn-kolejnych",
+    "podzielna"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Różnica kwadratów",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+3)^2-(n+1)^2$ jest podzielna przez $4$.",
+   "steps": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+3)^2-(n+1)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+3)^2-(n+1)^2=n^2+6n+9-(n^2+2n+1)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=4n+8$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n+2)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+2$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+    }
+   ],
+   "answer": "$4\\cdot (n+2)$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (n + 2)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Reszta z dzielenia",
+   "problem": "Liczba $n$ przy dzieleniu przez $3$ daje resztę $2$. Wykaż, że $n^2$ przy dzieleniu przez $3$ daje resztę $1$.",
+   "steps": [
+    {
+     "explain": "Liczba z resztą $2$ przy dzieleniu przez $3$ to wielokrotność $3$ plus $2$.",
+     "work": "$n=3k+2$, gdzie $k$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$n^2=(3k+2)^2=9k^2+12k+4$"
+    },
+    {
+     "explain": "Chcemy postaci $3\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $3$ przed nawias.",
+     "work": "$=3\\cdot (3k^2+4k+1)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $3k^2+4k+1$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $3$ daje resztę $1$."
+    }
+   ],
+   "answer": "$n^2=3\\cdot (3k^2+4k+1)+1$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta",
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Cyfry liczby",
+   "problem": "Wykaż, że suma liczby dwucyfrowej i liczby zapisanej tymi samymi cyframi w odwrotnej kolejności jest podzielna przez $11$.",
+   "steps": [
+    {
+     "explain": "Cyfra dziesiątek to $a$, cyfra jedności to $b$. Po odwróceniu cyfry zamieniają się rolami.",
+     "work": "$10a+b$ oraz $10b+a$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(10a+b)+(10b+a)=11a+11b$"
+    },
+    {
+     "explain": "Wyłączamy $11$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=11\\cdot (a+b)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $a+b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta suma jest podzielna przez $11$."
+    }
+   ],
+   "answer": "$11\\cdot (a+b)$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 11 · (a + b)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Suma kwadratów i reszta",
+   "problem": "Wykaż, że suma kwadratów dwóch kolejnych liczb nieparzystych przy dzieleniu przez $8$ daje resztę $2$.",
+   "steps": [
+    {
+     "explain": "Dwie kolejne liczby nieparzyste różnią się o $2$.",
+     "work": "$2n+1,\\ 2n+3$, gdzie $n$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(2n+1)^2+(2n+3)^2=4n^2+4n+1+4n^2+12n+9$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=8n^2+16n+10$"
+    },
+    {
+     "explain": "Chcemy postaci $8\\cdot(\\text{liczba całkowita})+2$. Odkładamy $2$ na bok, a z reszty wyłączamy $8$ przed nawias.",
+     "work": "$=8\\cdot (n^2+2n+1)+2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2+2n+1$ jest całkowita (bo $n$ jest całkowite), więc ta suma kwadratów przy dzieleniu przez $8$ daje resztę $2$."
+    }
+   ],
+   "answer": "$8\\cdot (n^2+2n+1)+2$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 8 · (…) + 2",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "reszta"
+   ]
+  },
+  {
+   "id": "p8",
+   "title": "Dwie różne liczby",
+   "problem": "Wykaż, że jeśli liczba całkowita $a$ przy dzieleniu przez $3$ daje resztę $1$, a liczba całkowita $b$ daje resztę $2$, to suma $a+b$ jest podzielna przez $3$.",
+   "steps": [
+    {
+     "explain": "Każda liczba dostaje własną literę, bo to mogą być zupełnie różne liczby.",
+     "work": "$a=3k+1,\\ b=3l+2$, gdzie $k,\\ l$ są liczbami całkowitymi"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$a+b=(3k+1)+(3l+2)=3k+3l+3$"
+    },
+    {
+     "explain": "Wyłączamy $3$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=3\\cdot (k+l+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $k+l+1$ jest całkowita (bo $k$ i $l$ są całkowite), więc suma $a+b$ jest podzielna przez $3$."
+    }
+   ],
+   "answer": "$a+b=3\\cdot (k+l+1)$",
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (k + l + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta",
+    "podzielna"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczbą nieparzystą dla każdej liczby całkowitej $k$ jest",
+   "options": {
+    "A": "$2k+4$",
+    "B": "$2k+5$",
+    "C": "$k+1$",
+    "D": "$3k$"
+   },
+   "answer": "B",
+   "explanation": "$2k+5=2(k+2)+1$ – parzysta plus $1$. $k+1$ i $3k$ zależą od $k$.",
+   "sketch": {
+    "alt": "Parzysta + 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2k + 5 = 2(k + 2) + 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "parzysta"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Trzy kolejne liczby nieparzyste to ($n$ – liczba całkowita)",
+   "options": {
+    "A": "$2n+1,\\ 2n+2,\\ 2n+3$",
+    "B": "$n+1,\\ n+3,\\ n+5$",
+    "C": "$2n-1,\\ 2n,\\ 2n+1$",
+    "D": "$2n+1,\\ 2n+3,\\ 2n+5$"
+   },
+   "answer": "D",
+   "explanation": "Kolejne nieparzyste różnią się o $2$ i każda ma postać $2(\\ldots)+1$. $n+1,\\ n+3,\\ n+5$ mogą być parzyste (np. dla $n=1$).",
+   "sketch": {
+    "alt": "Co 2",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2n + 1, 2n + 3, 2n + 5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $7k+3$, gdzie $k$ jest liczbą całkowitą, przy dzieleniu przez $7$ daje resztę",
+   "options": {
+    "A": "$0$",
+    "B": "$3$",
+    "C": "$7$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "explanation": "$7k$ dzieli się przez $7$, zostaje $3$.",
+   "sketch": {
+    "alt": "Reszta",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 · k + 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Które wyrażenie jest podzielne przez $5$ dla każdej liczby całkowitej $n$?",
+   "options": {
+    "A": "$5n+4$",
+    "B": "$n+5$",
+    "C": "$5n+15$",
+    "D": "$10n+1$"
+   },
+   "answer": "C",
+   "explanation": "$5n+15=5\\cdot(n+3)$.",
+   "sketch": {
+    "alt": "Wyłącz 5",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5n + 15 = 5 · (…)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podzielna"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczbę $9k^2+6k+4$ zapisano w postaci pokazującej resztę z dzielenia przez $3$. Poprawny zapis to",
+   "options": {
+    "A": "$3\\cdot(3k^2+2k+1)+1$",
+    "B": "$3\\cdot(3k^2+2k)+4$",
+    "C": "$3\\cdot(3k^2+2k+4)$",
+    "D": "$3\\cdot(9k^2+6k+1)+1$"
+   },
+   "answer": "A",
+   "explanation": "$4=3+1$, więc $9k^2+6k+3+1=3\\cdot(3k^2+2k+1)+1$. Zapis z $+4$ nie pokazuje reszty, bo $4>3$.",
+   "sketch": {
+    "alt": "Rozbij stałą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 = 3 + 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reszta z dzielenia w dowodzie. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "$(2n+3)^2$ jest równe",
+   "options": {
+    "A": "$4n^2+9$",
+    "B": "$2n^2+12n+9$",
+    "C": "$4n^2+12n+9$",
+    "D": "$4n^2+6n+9$"
+   },
+   "answer": "C",
+   "explanation": "$(2n)^2+2\\cdot2n\\cdot3+3^2=4n^2+12n+9$.",
+   "sketch": {
+    "alt": "Kwadrat sumy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2n)² + 2·2n·3 + 3²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Uczeń chce wykazać, że suma dwóch dowolnych liczb parzystych jest parzysta. Poprawny początek dowodu to",
+   "options": {
+    "A": "$2k+2l=2(k+l)$",
+    "B": "$2k+2k=4k$",
+    "C": "$2+4=6$",
+    "D": "$k+l$"
+   },
+   "answer": "A",
+   "explanation": "Dwie dowolne liczby dostają różne litery: $2k$ i $2l$. Zapis $2k+2k$ dotyczy tylko jednej liczby wziętej dwa razy.",
+   "sketch": {
+    "alt": "Dwie litery",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2k i 2l"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "parzysta"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Iloczyn $n(n+1)$ dla każdej liczby całkowitej $n$ jest",
+   "options": {
+    "A": "liczbą nieparzystą",
+    "B": "liczbą parzystą",
+    "C": "liczbą podzielną przez $3$",
+    "D": "kwadratem liczby całkowitej"
+   },
+   "answer": "B",
+   "explanation": "Z dwóch kolejnych liczb jedna jest parzysta.",
+   "sketch": {
+    "alt": "Kolejne liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "n i n + 1",
+       "jedna parzysta"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-kolejnych"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "$(n+4)^2-(n+1)^2$ po uproszczeniu to",
+   "options": {
+    "A": "$6n+17$",
+    "B": "$15$",
+    "C": "$2n^2+10n+17$",
+    "D": "$6n+15$"
+   },
+   "answer": "D",
+   "explanation": "$(n^2+8n+16)-(n^2+2n+1)=6n+15=3\\cdot(2n+5)$.",
+   "sketch": {
+    "alt": "Minus przed nawiasem",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−(n² + 2n + 1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Jaką resztę daje liczba $4n+11$ przy dzieleniu przez $4$ ($n$ – liczba całkowita)?",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "$4n+11=4n+8+3=4\\cdot(n+2)+3$.",
+   "sketch": {
+    "alt": "Rozbij 11",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "11 = 8 + 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $n$ przy dzieleniu przez $5$ daje resztę $3$. Jaką resztę przy dzieleniu przez $5$ daje liczba $n^2$?",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "$n=5k+3$, $n^2=25k^2+30k+9=5\\cdot(5k^2+6k+1)+4$.",
+   "sketch": {
+    "alt": "Zapis",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "n = 5k + 3",
+       "n² = 25k² + 30k + 9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "reszta",
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Suma liczby dwucyfrowej $10a+b$ i liczby $10b+a$ jest równa $11\\cdot(a+b)$. Ile wynosi suma liczb $38$ i $83$ podzielona przez $11$?",
+   "answer": 11,
+   "answerLatex": "$11$",
+   "explanation": "$a+b=3+8=11$. Sprawdzenie: $38+83=121=11\\cdot11$.",
+   "sketch": {
+    "alt": "11 · (a + b)",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = 3, b = 8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dwucyfrowa"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Po uproszczeniu $(n+5)^2-(n-5)^2=c\\cdot n$. Ile wynosi $c$?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "$(n^2+10n+25)-(n^2-10n+25)=20n$.",
+   "sketch": {
+    "alt": "Dwa kwadraty",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "n² + 10n + 25",
+       "n² − 10n + 25"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Jaką resztę przy dzieleniu przez $8$ daje kwadrat dowolnej liczby nieparzystej? (Wskazówka: $(2n+1)^2=4n(n+1)+1$.)",
+   "answer": 1,
+   "answerLatex": "$1$",
+   "explanation": "$n(n+1)=2t$, więc $(2n+1)^2=8t+1$: reszta $1$.",
+   "sketch": {
+    "alt": "Iloczyn kolejnych",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4n(n + 1) = 8t"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-kolejnych",
+    "reszta"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykaż, że suma czterech kolejnych liczb całkowitych przy dzieleniu przez $4$ daje resztę $2$.",
+   "solution": [
+    {
+     "explain": "Cztery kolejne liczby całkowite: $n$ i trzy następne.",
+     "work": "$n,\\ n+1,\\ n+2,\\ n+3$, gdzie $n$ jest liczbą całkowitą"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$n+(n+1)+(n+2)+(n+3)=4n+6$"
+    },
+    {
+     "explain": "Chcemy postaci $4\\cdot(\\text{liczba całkowita})+2$. Odkładamy $2$ na bok, a z reszty wyłączamy $4$ przed nawias.",
+     "work": "$=4\\cdot (n+1)+2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc suma czterech kolejnych liczb całkowitych przy dzieleniu przez $4$ daje resztę $2$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n+1)+2$; Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc suma czterech kolejnych liczb całkowitych przy dzieleniu przez $4$ daje resztę $2$.",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n+6$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n+1)+2$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n,\\ 2n,\\ 3n,\\ 4n$"
+      },
+      {
+       "text": "$n,\\ n+2,\\ n+4,\\ n+6$"
+      },
+      {
+       "text": "$n,\\ n+1,\\ n+2,\\ n+3$, gdzie $n$ jest liczbą całkowitą"
+      }
+     ],
+     "answer": 2,
+     "explain": "Cztery kolejne liczby całkowite: $n$ i trzy następne.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n-6$"
+      },
+      {
+       "text": "$-4n+6$"
+      },
+      {
+       "text": "$4n+6$"
+      },
+      {
+       "text": "$4n+7$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$n+(n+1)+(n+2)+(n+3)=4n+6$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n+2)+2$"
+      },
+      {
+       "text": "$4\\cdot (n+1)+2$"
+      },
+      {
+       "text": "$4\\cdot n+2$"
+      },
+      {
+       "text": "$4\\cdot(4n+4)+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4n+6=4\\cdot (n+1)+2$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc suma czterech kolejnych liczb całkowitych przy dzieleniu przez $4$ daje resztę $2$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (n + 1) + 2",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne",
+    "reszta",
+    "szablon"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(3n+2)^2-(3n-2)^2$ jest podzielna przez $24$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(3n+2)^2-(3n-2)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(3n+2)^2-(3n-2)^2=9n^2+12n+4-(9n^2-12n+4)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=24n$"
+    },
+    {
+     "explain": "Wyłączamy $24$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=24\\cdot n$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "$n$ jest liczbą całkowitą, więc ta liczba jest podzielna przez $24$."
+    }
+   ],
+   "answer": "$\\ldots=24\\cdot n$; $n$ jest liczbą całkowitą, więc ta liczba jest podzielna przez $24$.",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $24n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $24\\cdot n$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$24n+2$"
+      },
+      {
+       "text": "$24n$"
+      },
+      {
+       "text": "$-24n$"
+      },
+      {
+       "text": "$48n+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(3n+2)^2-(3n-2)^2=24n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $24$ przed nawias?",
+     "options": [
+      {
+       "text": "$24\\cdot (n+1)$"
+      },
+      {
+       "text": "$24\\cdot (n+2)$"
+      },
+      {
+       "text": "$24\\cdot n$"
+      },
+      {
+       "text": "$24\\cdot24n$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$24n=24\\cdot n$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "$n$ jest liczbą całkowitą, więc ta liczba jest podzielna przez $24$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 24 · n",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "podzielna"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 3 (dowód podzielności). Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykaż, że różnica liczby dwucyfrowej i liczby zapisanej tymi samymi cyframi w odwrotnej kolejności jest podzielna przez $9$.",
+   "solution": [
+    {
+     "explain": "Cyfra dziesiątek $a$, cyfra jedności $b$.",
+     "work": "$10a+b$ oraz $10b+a$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(10a+b)-(10b+a)=9a-9b$"
+    },
+    {
+     "explain": "Wyłączamy $9$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=9\\cdot (a-b)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $a-b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta różnica jest podzielna przez $9$."
+    }
+   ],
+   "answer": "$\\ldots=9\\cdot (a-b)$; Liczba $a-b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta różnica jest podzielna przez $9$.",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $9a-9b$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $9\\cdot (a-b)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$ab$ oraz $ba$"
+      },
+      {
+       "text": "$a+b$ oraz $b+a$"
+      },
+      {
+       "text": "$10a+b$ oraz $10b+a$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Cyfra dziesiątek $a$, cyfra jedności $b$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$9a-9b$"
+      },
+      {
+       "text": "$9a-9b+2$"
+      },
+      {
+       "text": "$-9a-9b$"
+      },
+      {
+       "text": "$18a-9b+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(10a+b)-(10b+a)=9a-9b$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $9$ przed nawias?",
+     "options": [
+      {
+       "text": "$9\\cdot (a-b+1)$"
+      },
+      {
+       "text": "$9\\cdot (a-b+2)$"
+      },
+      {
+       "text": "$9\\cdot(9a-9b)$"
+      },
+      {
+       "text": "$9\\cdot (a-b)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$9a-9b=9\\cdot (a-b)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $a-b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta różnica jest podzielna przez $9$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 9 · (a − b)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód o cyfrach liczby. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że suma pięciu kolejnych liczb całkowitych jest podzielna przez $5$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$n,\\ n+1,\\ n+2,\\ n+3,\\ n+4$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$n+(n+1)+(n+2)+(n+3)+(n+4)=5n+10$"
+    },
+    {
+     "explain": "Wyłączamy $5$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=5\\cdot (n+2)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+2$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $5$."
+    }
+   ],
+   "answer": "$\\ldots=5\\cdot (n+2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $5n+10$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $5\\cdot (n+2)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n,\\ 2n,\\ 3n,\\ 4n,\\ 5n$"
+      },
+      {
+       "text": "$n,\\ n+1,\\ n+2,\\ n+3,\\ n+4$"
+      },
+      {
+       "text": "$n,\\ n+2,\\ n+4,\\ n+6,\\ n+8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$5n-10$"
+      },
+      {
+       "text": "$5n+10$"
+      },
+      {
+       "text": "$-5n+10$"
+      },
+      {
+       "text": "$10n+11$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$n+(n+1)+(n+2)+(n+3)+(n+4)=5n+10$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $5$ przed nawias?",
+     "options": [
+      {
+       "text": "$5\\cdot (n+3)$"
+      },
+      {
+       "text": "$5\\cdot n$"
+      },
+      {
+       "text": "$5\\cdot (n+2)$"
+      },
+      {
+       "text": "$5\\cdot(5n+10)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$5n+10=5\\cdot (n+2)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $n+2$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $5$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 5 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że suma trzech kolejnych liczb parzystych jest podzielna przez $6$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n,\\ 2n+2,\\ 2n+4$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$2n+(2n+2)+(2n+4)=6n+6$"
+    },
+    {
+     "explain": "Wyłączamy $6$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=6\\cdot (n+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $6$."
+    }
+   ],
+   "answer": "$\\ldots=6\\cdot (n+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $6n+6$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $6\\cdot (n+1)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n,\\ 2n+1,\\ 2n+2$"
+      },
+      {
+       "text": "$2n,\\ 2n+2,\\ 2n+4$"
+      },
+      {
+       "text": "$n,\\ n+2,\\ n+4$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$6n-6$"
+      },
+      {
+       "text": "$-6n+6$"
+      },
+      {
+       "text": "$6n+6$"
+      },
+      {
+       "text": "$12n+7$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$2n+(2n+2)+(2n+4)=6n+6$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $6$ przed nawias?",
+     "options": [
+      {
+       "text": "$6\\cdot (n+2)$"
+      },
+      {
+       "text": "$6\\cdot (n+1)$"
+      },
+      {
+       "text": "$6\\cdot n$"
+      },
+      {
+       "text": "$6\\cdot(6n+6)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$6n+6=6\\cdot (n+1)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $6$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 6 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że suma trzech kolejnych liczb nieparzystych jest podzielna przez $3$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n+1,\\ 2n+3,\\ 2n+5$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(2n+1)+(2n+3)+(2n+5)=6n+9$"
+    },
+    {
+     "explain": "Wyłączamy $3$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=3\\cdot (2n+3)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $2n+3$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $3$."
+    }
+   ],
+   "answer": "$\\ldots=3\\cdot (2n+3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $6n+9$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $3\\cdot (2n+3)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n+1,\\ 2n+3,\\ 2n+5$"
+      },
+      {
+       "text": "$2n+1,\\ 2n+2,\\ 2n+3$"
+      },
+      {
+       "text": "$n+1,\\ n+3,\\ n+5$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$6n-9$"
+      },
+      {
+       "text": "$-6n+9$"
+      },
+      {
+       "text": "$9n+10$"
+      },
+      {
+       "text": "$6n+9$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2n+1)+(2n+3)+(2n+5)=6n+9$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $3$ przed nawias?",
+     "options": [
+      {
+       "text": "$3\\cdot (2n+3)$"
+      },
+      {
+       "text": "$3\\cdot (2n+4)$"
+      },
+      {
+       "text": "$3\\cdot 2n$"
+      },
+      {
+       "text": "$3\\cdot(6n+9)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$6n+9=3\\cdot (2n+3)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $2n+3$ jest całkowita (bo $n$ jest całkowite), więc ta suma jest podzielna przez $3$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 3 (dowód podzielności). Dane i treść zmienione.",
+   "problem": "Wykaż, że różnica kwadratów dwóch kolejnych liczb nieparzystych (większej i mniejszej) jest podzielna przez $8$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n+1,\\ 2n+3$"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(2n+3)^2-(2n+1)^2=4n^2+12n+9-(4n^2+4n+1)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=8n+8$"
+    },
+    {
+     "explain": "Wyłączamy $8$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=8\\cdot (n+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta różnica jest podzielna przez $8$."
+    }
+   ],
+   "answer": "$\\ldots=8\\cdot (n+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $8n+8$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $8\\cdot (n+1)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n+1,\\ 2n+2$"
+      },
+      {
+       "text": "$2n+1,\\ 2n+3$"
+      },
+      {
+       "text": "$n,\\ n+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$8n+8$"
+      },
+      {
+       "text": "$8n-8$"
+      },
+      {
+       "text": "$-8n+8$"
+      },
+      {
+       "text": "$16n+9$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(2n+3)^2-(2n+1)^2=8n+8$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $8$ przed nawias?",
+     "options": [
+      {
+       "text": "$8\\cdot (n+2)$"
+      },
+      {
+       "text": "$8\\cdot n$"
+      },
+      {
+       "text": "$8\\cdot(8n+8)$"
+      },
+      {
+       "text": "$8\\cdot (n+1)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$8n+8=8\\cdot (n+1)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta różnica jest podzielna przez $8$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 8 · (n + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że różnica kwadratów dwóch kolejnych liczb całkowitych (większej i mniejszej) jest liczbą nieparzystą.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$n,\\ n+1$"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+1)^2-n^2=n^2+2n+1-n^2$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=2n+1$"
+    },
+    {
+     "explain": "Chcemy postaci $2\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $2$ przed nawias.",
+     "work": "$=2\\cdot n+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "$n$ jest liczbą całkowitą, więc różnica ma postać $2\\cdot n+1$, czyli jest liczbą nieparzystą."
+    }
+   ],
+   "answer": "$\\ldots=2\\cdot n+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $2n+1$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $2\\cdot n+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n,\\ n+1$"
+      },
+      {
+       "text": "$n,\\ n+2$"
+      },
+      {
+       "text": "$2n,\\ 2n+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$2n-1$"
+      },
+      {
+       "text": "$2n+1$"
+      },
+      {
+       "text": "$-2n+1$"
+      },
+      {
+       "text": "$2n+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(n+1)^2-n^2=2n+1$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $2$ przed nawias?",
+     "options": [
+      {
+       "text": "$2\\cdot (n+1)+1$"
+      },
+      {
+       "text": "$2\\cdot (n+2)+1$"
+      },
+      {
+       "text": "$2\\cdot n+1$"
+      },
+      {
+       "text": "$2\\cdot2n+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$2n+1=2\\cdot n+1$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "$n$ jest liczbą całkowitą, więc różnica ma postać $2\\cdot n+1$, czyli jest liczbą nieparzystą."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "parzysta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 2 · n + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2025, zad. 5 (dowód podzielności). Dane i treść zmienione.",
+   "problem": "Wykaż, że suma kwadratów trzech kolejnych liczb całkowitych przy dzieleniu przez $3$ daje resztę $2$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$n-1,\\ n,\\ n+1$"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n-1)^2+n^2+(n+1)^2=n^2-2n+1+n^2+n^2+2n+1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=3n^2+2$"
+    },
+    {
+     "explain": "Chcemy postaci $3\\cdot(\\text{liczba całkowita})+2$. Odkładamy $2$ na bok, a z reszty wyłączamy $3$ przed nawias.",
+     "work": "$=3\\cdot n^2+2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc ta suma kwadratów przy dzieleniu przez $3$ daje resztę $2$."
+    }
+   ],
+   "answer": "$\\ldots=3\\cdot n^2+2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $3n^2+2$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $3\\cdot n^2+2$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n,\\ 2n,\\ 3n$"
+      },
+      {
+       "text": "$n-1,\\ n+1,\\ n+3$"
+      },
+      {
+       "text": "$n-1,\\ n,\\ n+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$3n^2-2$"
+      },
+      {
+       "text": "$3n^2+2n+2$"
+      },
+      {
+       "text": "$3n^2+2$"
+      },
+      {
+       "text": "$5n^2+2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(n-1)^2+n^2+(n+1)^2=3n^2+2$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $3$ przed nawias?",
+     "options": [
+      {
+       "text": "$3\\cdot (n^2+1)+2$"
+      },
+      {
+       "text": "$3\\cdot n^2+2$"
+      },
+      {
+       "text": "$3\\cdot (n^2+2)+2$"
+      },
+      {
+       "text": "$3\\cdot3n^2+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$3n^2+2=3\\cdot n^2+2$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc ta suma kwadratów przy dzieleniu przez $3$ daje resztę $2$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "kwadrat-sumy",
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · n² + 2",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że kwadrat każdej liczby nieparzystej przy dzieleniu przez $4$ daje resztę $1$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n+1$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$(2n+1)^2=4n^2+4n+1$"
+    },
+    {
+     "explain": "Chcemy postaci $4\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $4$ przed nawias.",
+     "work": "$=4\\cdot (n^2+n)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2+n$ jest całkowita (bo $n$ jest całkowite), więc kwadrat liczby nieparzystej przy dzieleniu przez $4$ daje resztę $1$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n^2+n)+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n^2+4n+1$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n^2+n)+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n$"
+      },
+      {
+       "text": "$2n+1$"
+      },
+      {
+       "text": "$n+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n^2+4n-1$"
+      },
+      {
+       "text": "$4n^2-4n+1$"
+      },
+      {
+       "text": "$6n^2+4n+1$"
+      },
+      {
+       "text": "$4n^2+4n+1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2n+1)^2=4n^2+4n+1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n^2+n)+1$"
+      },
+      {
+       "text": "$4\\cdot (n^2+n+1)+1$"
+      },
+      {
+       "text": "$4\\cdot (n^2+n+2)+1$"
+      },
+      {
+       "text": "$4\\cdot(4n^2+4n)+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$4n^2+4n+1=4\\cdot (n^2+n)+1$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n^2+n$ jest całkowita (bo $n$ jest całkowite), więc kwadrat liczby nieparzystej przy dzieleniu przez $4$ daje resztę $1$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "parzysta",
+    "kwadrat-sumy",
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że kwadrat każdej liczby parzystej jest podzielny przez $4$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$(2n)^2=4n^2$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot n^2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc kwadrat liczby parzystej jest podzielna przez $4$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot n^2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n^2$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot n^2$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n$"
+      },
+      {
+       "text": "$n+2$"
+      },
+      {
+       "text": "$2n+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n^2$"
+      },
+      {
+       "text": "$4n^2+2$"
+      },
+      {
+       "text": "$4n^2+2n$"
+      },
+      {
+       "text": "$6n^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(2n)^2=4n^2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n^2+1)$"
+      },
+      {
+       "text": "$4\\cdot (n^2+2)$"
+      },
+      {
+       "text": "$4\\cdot4n^2$"
+      },
+      {
+       "text": "$4\\cdot n^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$4n^2=4\\cdot n^2$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc kwadrat liczby parzystej jest podzielna przez $4$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "parzysta",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · n²",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że iloczyn dwóch kolejnych liczb parzystych jest podzielny przez $8$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n,\\ 2n+2$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$2n(2n+2)=4n^2+4n$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n^2+n)$"
+    },
+    {
+     "explain": "Teza mówi o $8$. $n^2+n=n(n+1)$ to iloczyn dwóch kolejnych liczb, więc jest parzysty.",
+     "work": "$n(n+1)=2t$, $t$ – liczba całkowita"
+    },
+    {
+     "explain": "Podstawiamy i piszemy wniosek.",
+     "work": "$2n(2n+2)=4\\cdot2t=8t$, więc iloczyn jest podzielny przez $8$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n^2+n)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n^2+4n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n^2+n)$ i uzasadnienie dodatkowej podzielności z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n,\\ 2n+1$"
+      },
+      {
+       "text": "$2n,\\ 2n+2$"
+      },
+      {
+       "text": "$n,\\ n+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n^2+4n+2$"
+      },
+      {
+       "text": "$4n^2+4n$"
+      },
+      {
+       "text": "$4n^2-4n$"
+      },
+      {
+       "text": "$6n^2+4n$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$2n(2n+2)=4n^2+4n$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n^2+n+1)$"
+      },
+      {
+       "text": "$4\\cdot (n^2+n+2)$"
+      },
+      {
+       "text": "$4\\cdot (n^2+n)$"
+      },
+      {
+       "text": "$4\\cdot(4n^2+4n)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4n^2+4n=4\\cdot (n^2+n)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "$n(n+1)$ jest parzyste, więc $4n(n+1)=8t$ i iloczyn jest podzielny przez $8$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "iloczyn-kolejnych"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4n(n + 1) = 8t",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (kolejne liczby). Dane i treść zmienione.",
+   "problem": "Wykaż, że suma dwóch kolejnych liczb parzystych przy dzieleniu przez $4$ daje resztę $2$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "work": "$2n,\\ 2n+2$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$2n+(2n+2)=4n+2$"
+    },
+    {
+     "explain": "Chcemy postaci $4\\cdot(\\text{liczba całkowita})+2$. Odkładamy $2$ na bok, a z reszty wyłączamy $4$ przed nawias.",
+     "work": "$=4\\cdot n+2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "$n$ jest liczbą całkowitą, więc ta suma przy dzieleniu przez $4$ daje resztę $2$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot n+2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n+2$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot n+2$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$2n,\\ 2n+2$"
+      },
+      {
+       "text": "$2n,\\ 2n+1$"
+      },
+      {
+       "text": "$n,\\ n+2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczby z treści wzorem z literą $n$ (dowolna liczba całkowita).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n-2$"
+      },
+      {
+       "text": "$-4n+2$"
+      },
+      {
+       "text": "$4n+3$"
+      },
+      {
+       "text": "$4n+2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$2n+(2n+2)=4n+2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot n+2$"
+      },
+      {
+       "text": "$4\\cdot (n+1)+2$"
+      },
+      {
+       "text": "$4\\cdot (n+2)+2$"
+      },
+      {
+       "text": "$4\\cdot4n+2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$4n+2=4\\cdot n+2$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "$n$ jest liczbą całkowitą, więc ta suma przy dzieleniu przez $4$ daje resztę $2$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "kolejne",
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · n + 2",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2023, zad. 3 (dowód podzielności). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+5)^2-(n-5)^2$ jest podzielna przez $20$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+5)^2-(n-5)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+5)^2-(n-5)^2=n^2+10n+25-(n^2-10n+25)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=20n$"
+    },
+    {
+     "explain": "Wyłączamy $20$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=20\\cdot n$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "$n$ jest liczbą całkowitą, więc ta liczba jest podzielna przez $20$."
+    }
+   ],
+   "answer": "$\\ldots=20\\cdot n$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $20n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $20\\cdot n$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$20n+2$"
+      },
+      {
+       "text": "$-20n$"
+      },
+      {
+       "text": "$20n$"
+      },
+      {
+       "text": "$40n+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(n+5)^2-(n-5)^2=20n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $20$ przed nawias?",
+     "options": [
+      {
+       "text": "$20\\cdot (n+1)$"
+      },
+      {
+       "text": "$20\\cdot n$"
+      },
+      {
+       "text": "$20\\cdot (n+2)$"
+      },
+      {
+       "text": "$20\\cdot20n$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$20n=20\\cdot n$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "$n$ jest liczbą całkowitą, więc ta liczba jest podzielna przez $20$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 20 · n",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(3n+1)^2-1$ jest podzielna przez $3$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(3n+1)^2-1$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(3n+1)^2-1=9n^2+6n+1-1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=9n^2+6n$"
+    },
+    {
+     "explain": "Wyłączamy $3$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=3\\cdot (3n^2+2n)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $3n^2+2n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $3$."
+    }
+   ],
+   "answer": "$\\ldots=3\\cdot (3n^2+2n)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $9n^2+6n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $3\\cdot (3n^2+2n)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$9n^2+6n+2$"
+      },
+      {
+       "text": "$9n^2+6n$"
+      },
+      {
+       "text": "$9n^2-6n$"
+      },
+      {
+       "text": "$11n^2+6n$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(3n+1)^2-1=9n^2+6n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $3$ przed nawias?",
+     "options": [
+      {
+       "text": "$3\\cdot (3n^2+2n+1)$"
+      },
+      {
+       "text": "$3\\cdot (3n^2+2n+2)$"
+      },
+      {
+       "text": "$3\\cdot (3n^2+2n)$"
+      },
+      {
+       "text": "$3\\cdot(9n^2+6n)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$9n^2+6n=3\\cdot (3n^2+2n)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $3n^2+2n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $3$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+2)^2-n^2$ jest podzielna przez $4$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+2)^2-n^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+2)^2-n^2=n^2+4n+4-n^2$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=4n+4$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n+4$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n+1)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n+4$"
+      },
+      {
+       "text": "$4n-4$"
+      },
+      {
+       "text": "$-4n+4$"
+      },
+      {
+       "text": "$8n+5$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(n+2)^2-n^2=4n+4$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n+2)$"
+      },
+      {
+       "text": "$4\\cdot n$"
+      },
+      {
+       "text": "$4\\cdot(4n+4)$"
+      },
+      {
+       "text": "$4\\cdot (n+1)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$4n+4=4\\cdot (n+1)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n+1$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (n + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(2n+3)^2-9$ jest podzielna przez $4$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(2n+3)^2-9$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(2n+3)^2-9=4n^2+12n+9-9$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=4n^2+12n$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n^2+3n)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2+3n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n^2+3n)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n^2+12n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n^2+3n)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n^2+12n+2$"
+      },
+      {
+       "text": "$4n^2-12n$"
+      },
+      {
+       "text": "$6n^2+12n$"
+      },
+      {
+       "text": "$4n^2+12n$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2n+3)^2-9=4n^2+12n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n^2+3n)$"
+      },
+      {
+       "text": "$4\\cdot (n^2+3n+1)$"
+      },
+      {
+       "text": "$4\\cdot (n^2+3n+2)$"
+      },
+      {
+       "text": "$4\\cdot(4n^2+12n)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$4n^2+12n=4\\cdot (n^2+3n)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $n^2+3n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(5n+2)^2-4$ jest podzielna przez $5$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(5n+2)^2-4$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(5n+2)^2-4=25n^2+20n+4-4$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=25n^2+20n$"
+    },
+    {
+     "explain": "Wyłączamy $5$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=5\\cdot (5n^2+4n)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $5n^2+4n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $5$."
+    }
+   ],
+   "answer": "$\\ldots=5\\cdot (5n^2+4n)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $25n^2+20n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $5\\cdot (5n^2+4n)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$25n^2+20n+2$"
+      },
+      {
+       "text": "$25n^2-20n$"
+      },
+      {
+       "text": "$25n^2+20n$"
+      },
+      {
+       "text": "$27n^2+20n$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(5n+2)^2-4=25n^2+20n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $5$ przed nawias?",
+     "options": [
+      {
+       "text": "$5\\cdot (5n^2+4n+1)$"
+      },
+      {
+       "text": "$5\\cdot (5n^2+4n)$"
+      },
+      {
+       "text": "$5\\cdot (5n^2+4n+2)$"
+      },
+      {
+       "text": "$5\\cdot(25n^2+20n)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$25n^2+20n=5\\cdot (5n^2+4n)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $5n^2+4n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $5$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 5 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $4n^2+12n+9$ przy dzieleniu przez $4$ daje resztę $1$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$4n^2+12n+9$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wyrażenie jest już uproszczone: ma postać wielomianu bez nawiasów.",
+     "work": "$4n^2+12n+9$"
+    },
+    {
+     "explain": "Chcemy postaci $4\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $4$ przed nawias.",
+     "work": "$=4\\cdot (n^2+3n+2)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2+3n+2$ jest całkowita (bo $n$ jest całkowite), więc ta liczba przy dzieleniu przez $4$ daje resztę $1$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n^2+3n+2)+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n^2+12n+9$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n^2+3n+2)+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n^2+12n-9$"
+      },
+      {
+       "text": "$4n^2+12n+9$"
+      },
+      {
+       "text": "$4n^2-12n+9$"
+      },
+      {
+       "text": "$6n^2+12n+9$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4n^2+12n+9=4n^2+12n+9$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n^2+3n+3)+1$"
+      },
+      {
+       "text": "$4\\cdot (n^2+3n)+1$"
+      },
+      {
+       "text": "$4\\cdot (n^2+3n+2)+1$"
+      },
+      {
+       "text": "$4\\cdot(4n^2+12n+8)+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4n^2+12n+9=4\\cdot (n^2+3n+2)+1$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $n^2+3n+2$ jest całkowita (bo $n$ jest całkowite), więc ta liczba przy dzieleniu przez $4$ daje resztę $1$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+1)^3-n^3-1$ jest podzielna przez $3$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+1)^3-n^3-1$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+1)^3-n^3-1=n^3+3n^2+3n+1-n^3-1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=3n^2+3n$"
+    },
+    {
+     "explain": "Wyłączamy $3$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=3\\cdot (n^2+n)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2+n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $3$."
+    }
+   ],
+   "answer": "$\\ldots=3\\cdot (n^2+n)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $3n^2+3n$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $3\\cdot (n^2+n)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$3n^2+3n$"
+      },
+      {
+       "text": "$3n^2+3n+2$"
+      },
+      {
+       "text": "$3n^2-3n$"
+      },
+      {
+       "text": "$5n^2+3n$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(n+1)^3-n^3-1=3n^2+3n$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $3$ przed nawias?",
+     "options": [
+      {
+       "text": "$3\\cdot (n^2+n+1)$"
+      },
+      {
+       "text": "$3\\cdot (n^2+n+2)$"
+      },
+      {
+       "text": "$3\\cdot(3n^2+3n)$"
+      },
+      {
+       "text": "$3\\cdot (n^2+n)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$3n^2+3n=3\\cdot (n^2+n)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $n^2+n$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $3$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (…)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(2n+1)^2+(2n-1)^2$ przy dzieleniu przez $8$ daje resztę $2$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(2n+1)^2+(2n-1)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(2n+1)^2+(2n-1)^2=4n^2+4n+1+4n^2-4n+1$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=8n^2+2$"
+    },
+    {
+     "explain": "Chcemy postaci $8\\cdot(\\text{liczba całkowita})+2$. Odkładamy $2$ na bok, a z reszty wyłączamy $8$ przed nawias.",
+     "work": "$=8\\cdot n^2+2$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc ta liczba przy dzieleniu przez $8$ daje resztę $2$."
+    }
+   ],
+   "answer": "$\\ldots=8\\cdot n^2+2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $8n^2+2$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $8\\cdot n^2+2$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$8n^2-2$"
+      },
+      {
+       "text": "$8n^2+2n+2$"
+      },
+      {
+       "text": "$10n^2+2$"
+      },
+      {
+       "text": "$8n^2+2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(2n+1)^2+(2n-1)^2=8n^2+2$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $8$ przed nawias?",
+     "options": [
+      {
+       "text": "$8\\cdot n^2+2$"
+      },
+      {
+       "text": "$8\\cdot (n^2+1)+2$"
+      },
+      {
+       "text": "$8\\cdot (n^2+2)+2$"
+      },
+      {
+       "text": "$8\\cdot8n^2+2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$8n^2+2=8\\cdot n^2+2$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $n^2$ jest całkowita (bo $n$ jest całkowite), więc ta liczba przy dzieleniu przez $8$ daje resztę $2$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 8 · n² + 2",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód podzielności (wyrażenie z n). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+4)^2-(n+2)^2$ jest podzielna przez $4$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+4)^2-(n+2)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+4)^2-(n+2)^2=n^2+8n+16-(n^2+4n+4)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=4n+12$"
+    },
+    {
+     "explain": "Wyłączamy $4$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=4\\cdot (n+3)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+3$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (n+3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $4n+12$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (n+3)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$4n-12$"
+      },
+      {
+       "text": "$-4n+12$"
+      },
+      {
+       "text": "$4n+12$"
+      },
+      {
+       "text": "$8n+13$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(n+4)^2-(n+2)^2=4n+12$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (n+4)$"
+      },
+      {
+       "text": "$4\\cdot (n+3)$"
+      },
+      {
+       "text": "$4\\cdot n$"
+      },
+      {
+       "text": "$4\\cdot(4n+12)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4n+12=4\\cdot (n+3)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $n+3$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $4$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (n + 3)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 3 (dowód podzielności). Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby całkowitej $n$ liczba $(n+7)^2-(n+1)^2$ jest podzielna przez $12$.",
+   "solution": [
+    {
+     "explain": "Zmienna $n$ to dowolna liczba całkowita. Wyrażenie mamy już zapisane wzorem, więc od razu je przekształcamy.",
+     "work": "$(n+7)^2-(n+1)^2$, $n$ – liczba całkowita"
+    },
+    {
+     "explain": "Wymnażamy nawiasy (wzory skróconego mnożenia są na karcie CKE). Uważaj na minus przed nawiasem: zmienia wszystkie znaki w środku.",
+     "work": "$(n+7)^2-(n+1)^2=n^2+14n+49-(n^2+2n+1)$"
+    },
+    {
+     "explain": "Redukujemy wyrazy podobne.",
+     "work": "$=12n+48$"
+    },
+    {
+     "explain": "Wyłączamy $12$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=12\\cdot (n+4)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $n+4$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $12$."
+    }
+   ],
+   "answer": "$\\ldots=12\\cdot (n+4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $12n+48$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $12\\cdot (n+4)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$12n-48$"
+      },
+      {
+       "text": "$-12n+48$"
+      },
+      {
+       "text": "$12n+48$"
+      },
+      {
+       "text": "$24n+49$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(n+7)^2-(n+1)^2=12n+48$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $12$ przed nawias?",
+     "options": [
+      {
+       "text": "$12\\cdot (n+5)$"
+      },
+      {
+       "text": "$12\\cdot (n+4)$"
+      },
+      {
+       "text": "$12\\cdot n$"
+      },
+      {
+       "text": "$12\\cdot(12n+48)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$12n+48=12\\cdot (n+4)$, a w nawiasie jest liczba całkowita.",
+     "step": 3
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $n+4$ jest całkowita (bo $n$ jest całkowite), więc ta liczba jest podzielna przez $12$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 4
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 12 · (n + 4)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba $n$ przy dzieleniu przez $3$ daje resztę $1$. Wykaż, że $n^2$ przy dzieleniu przez $3$ daje resztę $1$.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$n=3k+1$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$n^2=(3k+1)^2=9k^2+6k+1$"
+    },
+    {
+     "explain": "Chcemy postaci $3\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $3$ przed nawias.",
+     "work": "$=3\\cdot (3k^2+2k)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $3k^2+2k$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $3$ daje resztę $1$."
+    }
+   ],
+   "answer": "$\\ldots=3\\cdot (3k^2+2k)+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $9k^2+6k+1$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $3\\cdot (3k^2+2k)+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n=k+3$"
+      },
+      {
+       "text": "$n=3k+1$"
+      },
+      {
+       "text": "$n=3k$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$9k^2+6k-1$"
+      },
+      {
+       "text": "$9k^2-6k+1$"
+      },
+      {
+       "text": "$11k^2+6k+1$"
+      },
+      {
+       "text": "$9k^2+6k+1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$n^2=(3k+1)^2=9k^2+6k+1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $3$ przed nawias?",
+     "options": [
+      {
+       "text": "$3\\cdot (3k^2+2k)+1$"
+      },
+      {
+       "text": "$3\\cdot (3k^2+2k+1)+1$"
+      },
+      {
+       "text": "$3\\cdot (3k^2+2k+2)+1$"
+      },
+      {
+       "text": "$3\\cdot(9k^2+6k)+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$9k^2+6k+1=3\\cdot (3k^2+2k)+1$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $3k^2+2k$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $3$ daje resztę $1$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 3 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba $n$ przy dzieleniu przez $5$ daje resztę $2$. Wykaż, że $n^2$ przy dzieleniu przez $5$ daje resztę $4$.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$n=5k+2$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$n^2=(5k+2)^2=25k^2+20k+4$"
+    },
+    {
+     "explain": "Chcemy postaci $5\\cdot(\\text{liczba całkowita})+4$. Odkładamy $4$ na bok, a z reszty wyłączamy $5$ przed nawias.",
+     "work": "$=5\\cdot (5k^2+4k)+4$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $5k^2+4k$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $5$ daje resztę $4$."
+    }
+   ],
+   "answer": "$\\ldots=5\\cdot (5k^2+4k)+4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $25k^2+20k+4$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $5\\cdot (5k^2+4k)+4$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n=5k+2$"
+      },
+      {
+       "text": "$n=2k+5$"
+      },
+      {
+       "text": "$n=5k$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$25k^2+20k+4$"
+      },
+      {
+       "text": "$25k^2+20k-4$"
+      },
+      {
+       "text": "$25k^2-20k+4$"
+      },
+      {
+       "text": "$27k^2+20k+4$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$n^2=(5k+2)^2=25k^2+20k+4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $5$ przed nawias?",
+     "options": [
+      {
+       "text": "$5\\cdot (5k^2+4k+1)+4$"
+      },
+      {
+       "text": "$5\\cdot (5k^2+4k+2)+4$"
+      },
+      {
+       "text": "$5\\cdot(25k^2+20k)+4$"
+      },
+      {
+       "text": "$5\\cdot (5k^2+4k)+4$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$25k^2+20k+4=5\\cdot (5k^2+4k)+4$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $5k^2+4k$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $5$ daje resztę $4$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 5 · (…) + 4",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba $n$ przy dzieleniu przez $4$ daje resztę $3$. Wykaż, że $n^2$ przy dzieleniu przez $4$ daje resztę $1$.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$n=4k+3$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$n^2=(4k+3)^2=16k^2+24k+9$"
+    },
+    {
+     "explain": "Chcemy postaci $4\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $4$ przed nawias.",
+     "work": "$=4\\cdot (4k^2+6k+2)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $4k^2+6k+2$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $4$ daje resztę $1$."
+    }
+   ],
+   "answer": "$\\ldots=4\\cdot (4k^2+6k+2)+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $16k^2+24k+9$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $4\\cdot (4k^2+6k+2)+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n=4k+3$"
+      },
+      {
+       "text": "$n=3k+4$"
+      },
+      {
+       "text": "$n=4k$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$16k^2+24k-9$"
+      },
+      {
+       "text": "$16k^2+24k+9$"
+      },
+      {
+       "text": "$16k^2-24k+9$"
+      },
+      {
+       "text": "$18k^2+24k+9$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$n^2=(4k+3)^2=16k^2+24k+9$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $4$ przed nawias?",
+     "options": [
+      {
+       "text": "$4\\cdot (4k^2+6k+3)+1$"
+      },
+      {
+       "text": "$4\\cdot (4k^2+6k)+1$"
+      },
+      {
+       "text": "$4\\cdot (4k^2+6k+2)+1$"
+      },
+      {
+       "text": "$4\\cdot(16k^2+24k+8)+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$16k^2+24k+9=4\\cdot (4k^2+6k+2)+1$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Liczba $4k^2+6k+2$ jest całkowita (bo $k$ jest całkowite), więc liczba $n^2$ przy dzieleniu przez $4$ daje resztę $1$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 4 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba całkowita $a$ przy dzieleniu przez $5$ daje resztę $2$, a liczba całkowita $b$ – resztę $3$. Wykaż, że $a+b$ jest podzielna przez $5$.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$a=5k+2,\\ b=5l+3$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$a+b=(5k+2)+(5l+3)=5k+5l+5$"
+    },
+    {
+     "explain": "Wyłączamy $5$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=5\\cdot (k+l+1)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $k+l+1$ jest całkowita (bo $k$ i $l$ są całkowite), więc suma $a+b$ jest podzielna przez $5$."
+    }
+   ],
+   "answer": "$\\ldots=5\\cdot (k+l+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $5k+5l+5$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $5\\cdot (k+l+1)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$a=5k+2,\\ b=5k+3$"
+      },
+      {
+       "text": "$a=k+2,\\ b=l+3$"
+      },
+      {
+       "text": "$a=5k+2,\\ b=5l+3$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$5k+5l-5$"
+      },
+      {
+       "text": "$-5k+5l+5$"
+      },
+      {
+       "text": "$5k+5l+5$"
+      },
+      {
+       "text": "$10k+5l+6$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$a+b=(5k+2)+(5l+3)=5k+5l+5$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $5$ przed nawias?",
+     "options": [
+      {
+       "text": "$5\\cdot (k+l+2)$"
+      },
+      {
+       "text": "$5\\cdot (k+l+1)$"
+      },
+      {
+       "text": "$5\\cdot (k+l)$"
+      },
+      {
+       "text": "$5\\cdot(5k+5l+5)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$5k+5l+5=5\\cdot (k+l+1)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $k+l+1$ jest całkowita (bo $k$ i $l$ są całkowite), więc suma $a+b$ jest podzielna przez $5$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 5 · (k + l + 1)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba całkowita $a$ przy dzieleniu przez $5$ daje resztę $2$, a liczba całkowita $b$ – resztę $3$. Wykaż, że iloczyn $ab$ przy dzieleniu przez $5$ daje resztę $1$.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$a=5k+2,\\ b=5l+3$"
+    },
+    {
+     "explain": "Wymnażamy nawias ze wzoru skróconego mnożenia (karta CKE).",
+     "work": "$ab=(5k+2)(5l+3)=25kl+15k+10l+6$"
+    },
+    {
+     "explain": "Chcemy postaci $5\\cdot(\\text{liczba całkowita})+1$. Odkładamy $1$ na bok, a z reszty wyłączamy $5$ przed nawias.",
+     "work": "$=5\\cdot (5kl+3k+2l+1)+1$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $5kl+3k+2l+1$ jest całkowita (bo $k$ i $l$ są całkowite), więc iloczyn $ab$ przy dzieleniu przez $5$ daje resztę $1$."
+    }
+   ],
+   "answer": "$\\ldots=5\\cdot (5kl+3k+2l+1)+1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $25kl+15k+10l+6$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $5\\cdot (5kl+3k+2l+1)+1$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$a=5k+2,\\ b=5l+3$"
+      },
+      {
+       "text": "$a=5k+2,\\ b=5k+3$"
+      },
+      {
+       "text": "$a=k+2,\\ b=l+3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$25kl+15k+10l-6$"
+      },
+      {
+       "text": "$-25kl-15k+10l+6$"
+      },
+      {
+       "text": "$25kl+15k+10l+7$"
+      },
+      {
+       "text": "$25kl+15k+10l+6$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$ab=(5k+2)(5l+3)=25kl+15k+10l+6$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $5$ przed nawias?",
+     "options": [
+      {
+       "text": "$5\\cdot (5kl+3k+2l+1)+1$"
+      },
+      {
+       "text": "$5\\cdot (5kl+3k+2l+2)+1$"
+      },
+      {
+       "text": "$5\\cdot (5kl+3k+2l)+1$"
+      },
+      {
+       "text": "$5\\cdot(25kl+15k+10l+5)+1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$25kl+15k+10l+6=5\\cdot (5kl+3k+2l+1)+1$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $5kl+3k+2l+1$ jest całkowita (bo $k$ i $l$ są całkowite), więc iloczyn $ab$ przy dzieleniu przez $5$ daje resztę $1$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 5 · (…) + 1",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód o reszcie z dzielenia. Dane i treść zmienione.",
+   "problem": "Liczba $n$ przy dzieleniu przez $6$ daje resztę $4$. Wykaż, że $n$ jest liczbą parzystą.",
+   "solution": [
+    {
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "work": "$n=6k+4$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$n=6k+4=6k+4$"
+    },
+    {
+     "explain": "Wyłączamy $2$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=2\\cdot (3k+2)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $3k+2$ jest całkowita (bo $k$ jest całkowite), więc liczba $n$ jest podzielna przez $2$."
+    }
+   ],
+   "answer": "$\\ldots=2\\cdot (3k+2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $6k+4$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $2\\cdot (3k+2)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$n=4k+6$"
+      },
+      {
+       "text": "$n=6k+4$"
+      },
+      {
+       "text": "$n=6k$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Liczba z resztą przy dzieleniu to wielokrotność dzielnika plus reszta. Każda liczba z treści dostaje własną literę.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$6k+4$"
+      },
+      {
+       "text": "$6k-4$"
+      },
+      {
+       "text": "$-6k+4$"
+      },
+      {
+       "text": "$8k+5$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$n=6k+4=6k+4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $2$ przed nawias?",
+     "options": [
+      {
+       "text": "$2\\cdot (3k+3)$"
+      },
+      {
+       "text": "$2\\cdot 3k$"
+      },
+      {
+       "text": "$2\\cdot(6k+4)$"
+      },
+      {
+       "text": "$2\\cdot (3k+2)$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$6k+4=2\\cdot (3k+2)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $3k+2$ jest całkowita (bo $k$ jest całkowite), więc liczba $n$ jest podzielna przez $2$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "reszta",
+    "parzysta"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 2 · (3k + 2)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód o cyfrach liczby. Dane i treść zmienione.",
+   "problem": "Wykaż, że liczba dwucyfrowa pomniejszona o sumę swoich cyfr jest podzielna przez $9$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "work": "$10a+b$, suma cyfr $a+b$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(10a+b)-(a+b)=9a$"
+    },
+    {
+     "explain": "Wyłączamy $9$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=9\\cdot a$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "$a$ jest liczbą całkowitą, więc ta różnica jest podzielna przez $9$."
+    }
+   ],
+   "answer": "$\\ldots=9\\cdot a$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $9a$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $9\\cdot a$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$ab$, suma cyfr $a+b$"
+      },
+      {
+       "text": "$a+b$, suma cyfr $ab$"
+      },
+      {
+       "text": "$10a+b$, suma cyfr $a+b$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$9a+2$"
+      },
+      {
+       "text": "$9a$"
+      },
+      {
+       "text": "$-9a$"
+      },
+      {
+       "text": "$18a+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(10a+b)-(a+b)=9a$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $9$ przed nawias?",
+     "options": [
+      {
+       "text": "$9\\cdot (a+1)$"
+      },
+      {
+       "text": "$9\\cdot (a+2)$"
+      },
+      {
+       "text": "$9\\cdot a$"
+      },
+      {
+       "text": "$9\\cdot9a$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$9a=9\\cdot a$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "$a$ jest liczbą całkowitą, więc ta różnica jest podzielna przez $9$."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 1,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 9 · a",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód o cyfrach liczby. Dane i treść zmienione.",
+   "problem": "Wykaż, że każda liczba trzycyfrowa o trzech jednakowych cyfrach jest podzielna przez $37$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "work": "$100a+10a+a$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$100a+10a+a=111a$"
+    },
+    {
+     "explain": "Wyłączamy $37$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=37\\cdot 3a$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $3a$ jest całkowita (bo $a$ jest całkowite), więc ta liczba jest podzielna przez $37$."
+    }
+   ],
+   "answer": "$\\ldots=37\\cdot 3a$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $111a$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $37\\cdot 3a$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$100a+10a+a$"
+      },
+      {
+       "text": "$3a$"
+      },
+      {
+       "text": "$aaa=a^3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$111a+2$"
+      },
+      {
+       "text": "$-111a$"
+      },
+      {
+       "text": "$111a$"
+      },
+      {
+       "text": "$148a+1$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$100a+10a+a=111a$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $37$ przed nawias?",
+     "options": [
+      {
+       "text": "$37\\cdot (3a+1)$"
+      },
+      {
+       "text": "$37\\cdot 3a$"
+      },
+      {
+       "text": "$37\\cdot (3a+2)$"
+      },
+      {
+       "text": "$37\\cdot111a$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$111a=37\\cdot 3a$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $3a$ jest całkowita (bo $a$ jest całkowite), więc ta liczba jest podzielna przez $37$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 37 · 3a",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: dowód o cyfrach liczby. Dane i treść zmienione.",
+   "problem": "Wykaż, że każda liczba czterocyfrowa postaci $\\overline{abab}$ (np. $4747$) jest podzielna przez $101$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "work": "$1000a+100b+10a+b$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$1000a+100b+10a+b=1010a+101b$"
+    },
+    {
+     "explain": "Wyłączamy $101$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=101\\cdot (10a+b)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $10a+b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta liczba jest podzielna przez $101$."
+    }
+   ],
+   "answer": "$\\ldots=101\\cdot (10a+b)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $1010a+101b$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $101\\cdot (10a+b)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$1000a+100b+10a+b$"
+      },
+      {
+       "text": "$abab=a^2b^2$"
+      },
+      {
+       "text": "$10a+b+10a+b$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$1010a+101b+2$"
+      },
+      {
+       "text": "$-1010a+101b$"
+      },
+      {
+       "text": "$1111a+101b+1$"
+      },
+      {
+       "text": "$1010a+101b$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$1000a+100b+10a+b=1010a+101b$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $101$ przed nawias?",
+     "options": [
+      {
+       "text": "$101\\cdot (10a+b)$"
+      },
+      {
+       "text": "$101\\cdot (10a+b+1)$"
+      },
+      {
+       "text": "$101\\cdot (10a+b+2)$"
+      },
+      {
+       "text": "$101\\cdot(1010a+101b)$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$1010a+101b=101\\cdot (10a+b)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Liczba $10a+b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta liczba jest podzielna przez $101$."
+      },
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      }
+     ],
+     "answer": 0,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 101 · (10a + b)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód o cyfrach liczby. Dane i treść zmienione.",
+   "problem": "Wykaż, że suma liczby dwucyfrowej i liczby zapisanej tymi samymi cyframi w odwrotnej kolejności jest podzielna przez $11$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "work": "$10a+b$ oraz $10b+a$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$(10a+b)+(10b+a)=11a+11b$"
+    },
+    {
+     "explain": "Wyłączamy $11$ przed nawias. Sprawdź, wymnażając z powrotem.",
+     "work": "$=11\\cdot (a+b)$"
+    },
+    {
+     "explain": "**Wniosek** – zdanie kończące dowód. Bez niego dowód nie jest pełny.",
+     "work": "Liczba $a+b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta suma jest podzielna przez $11$."
+    }
+   ],
+   "answer": "$\\ldots=11\\cdot (a+b)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zapis liczb i przekształcenie wyrażenia do postaci $11a+11b$ (albo równoważnej)."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapis w postaci $11\\cdot (a+b)$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać liczby z treści zadania?",
+     "options": [
+      {
+       "text": "$10a+b$ oraz $10b+a$"
+      },
+      {
+       "text": "$ab$ oraz $ba$"
+      },
+      {
+       "text": "$a+b$ oraz $b+a$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zapisujemy liczbę za pomocą cyfr: każda cyfra razy wartość jej miejsca (jedności, dziesiątki, setki…).",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Do jakiej postaci upraszcza się wyrażenie?",
+     "options": [
+      {
+       "text": "$11a+11b+2$"
+      },
+      {
+       "text": "$11a+11b$"
+      },
+      {
+       "text": "$-11a+11b$"
+      },
+      {
+       "text": "$22a+11b+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(10a+b)+(10b+a)=11a+11b$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Który zapis otrzymasz po wyłączeniu $11$ przed nawias?",
+     "options": [
+      {
+       "text": "$11\\cdot (a+b+1)$"
+      },
+      {
+       "text": "$11\\cdot (a+b+2)$"
+      },
+      {
+       "text": "$11\\cdot (a+b)$"
+      },
+      {
+       "text": "$11\\cdot(11a+11b)$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$11a+11b=11\\cdot (a+b)$, a w nawiasie jest liczba całkowita.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jak zakończyć dowód?",
+     "options": [
+      {
+       "text": "Sprawdziłem dla $n=1$, $n=2$ i $n=3$ i zawsze wychodzi, więc to prawda."
+      },
+      {
+       "text": "Wyrażenie jest dodatnie, więc jest podzielne."
+      },
+      {
+       "text": "Liczba $a+b$ jest całkowita (bo $a$ i $b$ są całkowite), więc ta suma jest podzielna przez $11$."
+      }
+     ],
+     "answer": 2,
+     "explain": "Sprawdzenie kilku przykładów nie jest dowodem. Wniosek musi wynikać z zapisu z nawiasem.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "dwucyfrowa",
+    "podzielna"
+   ],
+   "sketch": {
+    "alt": "Szablon",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1. zapis",
+       "2. przekształcenie",
+       "3. 11 · (a + b)",
+       "4. wniosek"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}

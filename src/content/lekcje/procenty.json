@@ -1,0 +1,3562 @@
+{
+ "schemaVersion": 1,
+ "id": "liczby-procenty",
+ "module": {
+  "number": 1,
+  "title": "Liczby rzeczywiste"
+ },
+ "title": "Procenty",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "Liczby rzeczywiste: stosuje obliczenia procentowe, w tym oblicza procent danej liczby, liczbę na podstawie danego jej procentu oraz jakim procentem jednej liczby jest druga",
+  "Posługuje się pojęciem punktu procentowego",
+  "Stosuje procenty w zadaniach z życia codziennego: podwyżki i obniżki, stężenia, porównywanie wielkości"
+ ],
+ "examContext": "Procenty są w prawie każdym arkuszu matury podstawowej formuły 2023, zwykle jako zadanie zamknięte za 1 punkt (np. maj 2024, zad. 10): cena przed podwyżką, kolejne zmiany ceny albo „o ile procent więcej”. Odpowiedzi są tak dobrane, żeby złapać procent liczony od złej kwoty. Wzorów na procenty nie ma na karcie wzorów CKE, ale wszystko sprowadza się do jednej myśli: procent to setna część, a zmiana o $p\\%$ to mnożenie przez $1\\pm\\frac{p}{100}$. Procenty wracają też w zadaniach o lokatach (osobna lekcja) i w statystyce.",
+ "goals": [
+  "Zamieniać procenty na ułamki i odwrotnie.",
+  "Obliczać procent z liczby, jakim procentem jest jedna liczba drugiej i całość z jej procentu.",
+  "Liczyć ceny po podwyżce i obniżce oraz cenę przed zmianą, także przy kilku zmianach po kolei.",
+  "Odpowiadać na pytanie „o ile procent więcej (mniej)” i odróżniać punkty procentowe od procentów."
+ ],
+ "formulas": {
+  "procent": {
+   "name": "Procent to setna część",
+   "tex": "p\\%=\\frac{p}{100}",
+   "note": "$1\\%=\\frac1{100}=0{,}01$, $25\\%=\\frac{25}{100}=\\frac14$, $150\\%=1{,}5$"
+  },
+  "procent-z-liczby": {
+   "name": "Procent z liczby",
+   "tex": "p\\%\\text{ z }a=\\frac{p}{100}\\cdot a",
+   "note": "zamień procent na ułamek i pomnóż przez całość: $30\\%$ z $80$ to $0{,}3\\cdot80=24$"
+  },
+  "jaki-procent": {
+   "name": "Jakim procentem liczby a jest liczba b",
+   "tex": "\\frac{b}{a}\\cdot100\\%",
+   "note": "część dzielona przez całość, razy $100\\%$: $\\frac{12}{48}\\cdot100\\%=25\\%$"
+  },
+  "liczba-z-procentu": {
+   "name": "Cała liczba, gdy znasz jej procent",
+   "tex": "p\\%\\text{ liczby }a\\text{ to }b\\ \\Rightarrow\\ a=b:\\frac{p}{100}",
+   "note": "gdy $20\\%$ liczby to $14$, to cała liczba to $14:0{,}2=70$"
+  },
+  "podwyzka": {
+   "name": "Podwyżka o p%",
+   "tex": "a\\cdot\\left(1+\\frac{p}{100}\\right)",
+   "note": "nowa cena to $100\\%+p\\%$ starej: podwyżka o $20\\%$ to mnożenie przez $1{,}2$"
+  },
+  "obnizka": {
+   "name": "Obniżka o p%",
+   "tex": "a\\cdot\\left(1-\\frac{p}{100}\\right)",
+   "note": "zostaje $100\\%-p\\%$ ceny: obniżka o $30\\%$ to mnożenie przez $0{,}7$"
+  },
+  "przed-zmiana": {
+   "name": "Cena przed zmianą",
+   "tex": "a=\\frac{\\text{nowa cena}}{1\\pm\\frac{p}{100}}",
+   "note": "cofamy zmianę dzieleniem przez mnożnik, a nie odejmowaniem procentu od nowej ceny"
+  },
+  "kolejne": {
+   "name": "Kilka zmian po kolei",
+   "tex": "a\\cdot\\left(1+\\frac{p}{100}\\right)\\cdot\\left(1+\\frac{q}{100}\\right)",
+   "note": "mnożniki się mnoży, a nie dodaje procenty: $+20\\%$ i $-20\\%$ to $1{,}2\\cdot0{,}8=0{,}96$"
+  },
+  "o-ile-procent": {
+   "name": "O ile procent więcej lub mniej",
+   "tex": "\\frac{b-a}{a}\\cdot100\\%",
+   "note": "różnica dzielona przez liczbę, **z którą** porównujemy (po słowie „od”)"
+  },
+  "punkty-procentowe": {
+   "name": "Punkty procentowe",
+   "tex": "p_2\\%-p_1\\%=(p_2-p_1)\\text{ punktów procentowych}",
+   "note": "z $10\\%$ na $12\\%$ to wzrost o $2$ punkty procentowe, czyli o $20\\%$"
+  },
+  "stezenie": {
+   "name": "Stężenie procentowe",
+   "tex": "\\text{stężenie}=\\frac{\\text{masa substancji}}{\\text{masa roztworu}}\\cdot100\\%",
+   "note": "masa roztworu to substancja razem z wodą"
+  }
+ },
+ "sections": [
+  {
+   "id": "procent-to-setna",
+   "title": "Procent to setna część",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/siatka.svg",
+     "alt": "Kwadrat podzielony na 100 kratek, z których 25 jest zamalowanych. Obok: 1% = 1/100 = 0,01, 10% = 1/10 = 0,1, 25% = 1/4 = 0,25, 50% = 1/2 = 0,5, 75% = 3/4 = 0,75, 100% = 1 – całość.",
+     "caption": "$25$ kratek ze $100$ to $25\\%$, czyli $\\frac14$ całego kwadratu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Słowo **procent** pochodzi z łaciny: *per centum*, czyli „na sto”. Gdy mówisz „$25\\%$ klasy”, myślisz: „z każdych $100$ osób $25$”. Procent to po prostu **setna część całości**:\n\n\n$$\n1\\%=\\frac{1}{100}=0{,}01,\\qquad p\\%=\\frac{p}{100}.\n$$\n\n\n**Jak zamienić procent na liczbę:** przesuń przecinek o dwa miejsca w lewo. $35\\%=0{,}35$, $7\\%=0{,}07$, $150\\%=1{,}5$, $0{,}5\\%=0{,}005$.\n\n**Jak zamienić liczbę na procent:** pomnóż przez $100\\%$, czyli przesuń przecinek o dwa miejsca w prawo. $0{,}4=40\\%$, $\\frac38=0{,}375=37{,}5\\%$.\n\nKilka procentów warto znać na pamięć, bo skracają liczenie: $50\\%$ to połowa, $25\\%$ to ćwiartka, $10\\%$ to jedna dziesiąta, a $1\\%$ to jedna setna. $100\\%$ to cała wielkość, a więcej niż $100\\%$ oznacza więcej niż całość (np. $120\\%$ ceny to cena z podwyżką).\n\nWzorów na procenty **nie ma** na karcie wzorów CKE, więc te zamiany musisz mieć w głowie.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "procent jako ułamek",
+      "$p\\%=\\frac{p}{100}$",
+      "procent to setna część: dzielisz przez $100$"
+     ],
+     [
+      "procent → liczba dziesiętna",
+      "$35\\%=0{,}35$",
+      "przecinek o dwa miejsca w lewo"
+     ],
+     [
+      "liczba → procent",
+      "$0{,}4=0{,}4\\cdot100\\%=40\\%$",
+      "mnożysz przez $100\\%$: przecinek o dwa miejsca w prawo"
+     ],
+     [
+      "całość",
+      "$100\\%=1$",
+      "cała wielkość, od której liczysz procent"
+     ]
+    ]
+   },
+   "widget": "procenty-pasek",
+   "aiPrompts": [
+    {
+     "label": "Szybki trening zamian",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Podawaj mi po jednej liczbie do zamiany: raz procent na ułamek dziesiętny (np. 4%, 62,5%, 120%), raz ułamek na procent (np. 0,07, 3/5, 1,3). Zrób 10 pytań, czekaj na moją odpowiedź i poprawiaj błędy."
+    },
+    {
+     "label": "Wyjaśnij mi procenty na przykładach z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Wyjaśnij mi, czym jest procent, na 4 przykładach z życia (wynik testu, bateria w telefonie, skład soku, frekwencja). Przy każdym pokaż, co jest całością (100%). Na końcu zadaj mi 3 pytania sprawdzające."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile to jest $8\\%$ zapisane jako ułamek dziesiętny?",
+     "options": [
+      "$0{,}8$",
+      "$0{,}08$",
+      "$8{,}0$",
+      "$0{,}008$"
+     ],
+     "answer": 1,
+     "explanation": "$8\\%=\\frac{8}{100}=0{,}08$. Odpowiedź $0{,}8$ to $80\\%$ – przecinek przesunięty tylko o jedno miejsce."
+    },
+    {
+     "id": "q1-2",
+     "question": "Liczba $0{,}6$ to",
+     "options": [
+      "$6\\%$",
+      "$0{,}6\\%$",
+      "$60\\%$",
+      "$600\\%$"
+     ],
+     "answer": 2,
+     "explanation": "$0{,}6\\cdot100\\%=60\\%$. Przecinek o dwa miejsca w prawo."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ułamek $\\frac34$ to",
+     "options": [
+      "$34\\%$",
+      "$75\\%$",
+      "$43\\%$",
+      "$0{,}75\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac34=0{,}75=75\\%$. Licznik i mianownik to nie „cyfry procentu”."
+    },
+    {
+     "id": "q1-4",
+     "question": "Co oznacza $130\\%$ pewnej kwoty?",
+     "options": [
+      "mniej niż cała kwota",
+      "dokładnie całą kwotę",
+      "całą kwotę i jeszcze $30\\%$ jej wartości",
+      "$30\\%$ kwoty"
+     ],
+     "answer": 2,
+     "explanation": "$130\\%=100\\%+30\\%$, czyli $1{,}3$ kwoty. Procent większy od $100$ oznacza więcej niż całość."
+    }
+   ]
+  },
+  {
+   "id": "trzy-pytania",
+   "title": "Trzy podstawowe pytania o procent",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/trzy-pytania.svg",
+     "alt": "Trzy paski. Pierwszy: całość 80, szukamy 30% – wynik 24. Drugi: całość 48, część 12 – jakim to procentem? 25%. Trzeci: 20% to 14, szukamy całości – 70. Pod każdym paskiem działanie: mnożenie, dzielenie części przez całość, dzielenie przez ułamek.",
+     "caption": "Zawsze najpierw ustal, co jest całością ($100\\%$)."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Prawie każde zadanie z procentów to jedno z trzech pytań. W każdym występują trzy wielkości: **całość** ($100\\%$), **część** i **procent**. Znasz dwie, liczysz trzecią.\n\n**1. Ile to jest $p\\%$ z liczby $a$?** Zamień procent na ułamek i pomnóż:\n\n\n$$\n30\\%\\text{ z }80=0{,}3\\cdot80=24.\n$$\n\n\n**2. Jakim procentem liczby $a$ jest liczba $b$?** Podziel część przez całość i pomnóż przez $100\\%$:\n\n\n$$\n\\frac{12}{48}\\cdot100\\%=0{,}25\\cdot100\\%=25\\%.\n$$\n\n\n**3. Jaka jest cała liczba, jeśli $p\\%$ z niej to $b$?** Zapisz równanie i podziel przez ułamek:\n\n\n$$\n0{,}2\\cdot a=14\\ \\Rightarrow\\ a=14:0{,}2=70.\n$$\n\n\n**Jak poznać całość?** To liczba po słowach „z”, „od”, „liczby”, „wszystkich”: „$25\\%$ **uczniów klasy**”, „jakim procentem **ceny** jest rabat”. Gdy nie jesteś pewien, sprawdź, czy wynik ma sens: część zwykle jest mniejsza od całości.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "$p\\%$ z liczby $a$",
+      "$\\frac{p}{100}\\cdot a$",
+      "ułamek razy całość"
+     ],
+     [
+      "jakim procentem $a$ jest $b$",
+      "$\\frac{b}{a}\\cdot100\\%$",
+      "część przez całość, razy $100\\%$"
+     ],
+     [
+      "całość, gdy $p\\%$ to $b$",
+      "$a=b:\\frac{p}{100}$",
+      "część dzielisz przez ułamek, który ona stanowi"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przećwicz ze mną trzy typy pytań",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Daj mi 9 krótkich zadań tekstowych z procentów, po 3 z każdego typu: ile to p% z a, jakim procentem a jest b, jaka jest całość, gdy p% to b. Pomieszaj kolejność, podawaj po jednym i przy każdym najpierw zapytaj mnie, co jest całością."
+    },
+    {
+     "label": "Pomóż mi rozpoznać, co jest całością",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Często nie wiem, przez co dzielić w zadaniach z procentów. Podaj mi 6 zdań typu „Rabat wyniósł 15 zł, co stanowiło…”, a ja mam tylko wskazać, co jest całością (100%). Po każdej mojej odpowiedzi wyjaśnij, po jakich słowach to poznać."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile to jest $15\\%$ z $60$?",
+     "options": [
+      "$4$",
+      "$9$",
+      "$45$",
+      "$75$"
+     ],
+     "answer": 1,
+     "explanation": "$0{,}15\\cdot60=9$. Odpowiedź $4$ to $60:15$ – dzielenie zamiast mnożenia."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jakim procentem liczby $40$ jest liczba $10$?",
+     "options": [
+      "$4\\%$",
+      "$25\\%$",
+      "$40\\%$",
+      "$400\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{10}{40}\\cdot100\\%=25\\%$. Odpowiedź $400\\%$ to $\\frac{40}{10}$ – odwrócony ułamek."
+    },
+    {
+     "id": "q2-3",
+     "question": "$10\\%$ pewnej liczby to $7$. Ta liczba to",
+     "options": [
+      "$0{,}7$",
+      "$17$",
+      "$70$",
+      "$700$"
+     ],
+     "answer": 2,
+     "explanation": "$0{,}1\\cdot a=7$, więc $a=70$. Część ($7$) jest mniejsza od całości."
+    },
+    {
+     "id": "q2-4",
+     "question": "W klasie jest $30$ uczniów, $12$ z nich gra w piłkę. Co jest całością w pytaniu „jaki procent klasy gra w piłkę”?",
+     "options": [
+      "$12$",
+      "$30$",
+      "$100$",
+      "$42$"
+     ],
+     "answer": 1,
+     "explanation": "Całość to cała klasa, $30$ uczniów. $12$ to część: $\\frac{12}{30}=40\\%$."
+    }
+   ]
+  },
+  {
+   "id": "podwyzki-obnizki",
+   "title": "Podwyżki i obniżki: mnożnik",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/mnoznik.svg",
+     "alt": "Cena 100 zł. Podwyżka o 20%: strzałka razy 1,2 do 120 zł. Obniżka o 20%: strzałka razy 0,8 do 80 zł. Dwie zmiany po kolei: 100 zł razy 1,2 to 120 zł, potem razy 0,8 to 96 zł, a nie 100 zł.",
+     "caption": "Podwyżka o $p\\%$ to mnożenie przez $1+\\frac{p}{100}$, obniżka przez $1-\\frac{p}{100}$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Kurtka kosztowała $200$ zł i podrożała o $15\\%$. Możesz liczyć w dwóch krokach: $15\\%$ z $200$ to $30$ zł, więc nowa cena to $230$ zł. Szybciej jest od razu: nowa cena to $100\\%+15\\%=115\\%$ starej, czyli\n\n\n$$\n200\\cdot1{,}15=230\\text{ zł}.\n$$\n\n\nLiczbę $1{,}15$ nazywamy **mnożnikiem**. Przy obniżce o $p\\%$ zostaje $100\\%-p\\%$ ceny: obniżka o $30\\%$ to mnożenie przez $0{,}7$.\n\n**Cena przed zmianą.** Gdy znasz cenę **po** podwyżce, nie odejmuj procentu od nowej ceny! Procent liczono od starej ceny $x$, więc $x\\cdot1{,}15=230$, czyli\n\n\n$$\nx=230:1{,}15=200\\text{ zł}.\n$$\n\n\nOdjęcie $15\\%$ od $230$ dałoby $195{,}50$ zł – błąd, na który łapie wiele odpowiedzi w zadaniach zamkniętych.\n\n**Kilka zmian po kolei.** Druga zmiana liczy się od ceny po pierwszej. Mnożniki się **mnoży**: podwyżka o $20\\%$, a potem obniżka o $20\\%$ to $1{,}2\\cdot0{,}8=0{,}96$. Cena spadła o $4\\%$, a nie wróciła do początku. Sprawdź to w widżecie poniżej.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "cena po podwyżce o $p\\%$",
+      "$a\\cdot\\left(1+\\frac{p}{100}\\right)$",
+      "$100\\%+p\\%$ starej ceny"
+     ],
+     [
+      "cena po obniżce o $p\\%$",
+      "$a\\cdot\\left(1-\\frac{p}{100}\\right)$",
+      "$100\\%-p\\%$ starej ceny"
+     ],
+     [
+      "cena przed zmianą",
+      "$a=\\text{nowa}:\\left(1\\pm\\frac{p}{100}\\right)$",
+      "zmianę cofasz dzieleniem przez mnożnik"
+     ],
+     [
+      "dwie zmiany po kolei",
+      "$a\\cdot\\left(1+\\frac{p}{100}\\right)\\left(1+\\frac{q}{100}\\right)$",
+      "mnożniki mnożysz, procentów nie dodajesz"
+     ]
+    ]
+   },
+   "widget": "procenty-zmiany",
+   "aiPrompts": [
+    {
+     "label": "Trening mnożników",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Podawaj mi po jednej zmianie procentowej (np. podwyżka o 8%, obniżka o 35%, podwyżka o 150%, obniżka o 2,5%), a ja mam podać mnożnik. Zrób 10 rund, potem 3 zadania z dwiema zmianami po kolei."
+    },
+    {
+     "label": "Dlaczego +20% i −20% to nie zero?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Wyjaśnij mi na pieniądzach, dlaczego po podwyżce o 20% i obniżce o 20% cena jest niższa niż na początku. Potem wyjaśnij, dlaczego ceny sprzed podwyżki nie liczy się, odejmując procent od nowej ceny. Na końcu daj mi 2 zadania do sprawdzenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Przez jaką liczbę mnożysz cenę przy obniżce o $15\\%$?",
+     "options": [
+      "$0{,}15$",
+      "$1{,}15$",
+      "$0{,}85$",
+      "$-0{,}15$"
+     ],
+     "answer": 2,
+     "explanation": "Zostaje $100\\%-15\\%=85\\%$ ceny, czyli $0{,}85$. Przez $0{,}15$ policzyłbyś samą obniżkę, a nie nową cenę."
+    },
+    {
+     "id": "q3-2",
+     "question": "Po podwyżce o $25\\%$ bilet kosztuje $50$ zł. Ile kosztował przed podwyżką?",
+     "options": [
+      "$37{,}50$ zł",
+      "$40$ zł",
+      "$62{,}50$ zł",
+      "$25$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$x\\cdot1{,}25=50$, więc $x=40$ zł. Odpowiedź $37{,}50$ zł to $50$ zł minus $25\\%$ z $50$ – procent liczony od złej kwoty."
+    },
+    {
+     "id": "q3-3",
+     "question": "Cenę podniesiono o $10\\%$, a potem jeszcze raz o $10\\%$. Łącznie cena wzrosła o",
+     "options": [
+      "$20\\%$",
+      "$21\\%$",
+      "$11\\%$",
+      "$100\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$1{,}1\\cdot1{,}1=1{,}21$, czyli wzrost o $21\\%$. Druga podwyżka liczy się od wyższej ceny."
+    },
+    {
+     "id": "q3-4",
+     "question": "Cenę obniżono o $50\\%$. O ile procent trzeba ją teraz podnieść, żeby wróciła do początkowej?",
+     "options": [
+      "$50\\%$",
+      "$100\\%$",
+      "$150\\%$",
+      "$200\\%$"
+     ],
+     "answer": 1,
+     "explanation": "Ze $100$ zł zostaje $50$ zł. Żeby wrócić do $100$ zł, trzeba dodać $50$ zł, czyli $100\\%$ z $50$ zł."
+    }
+   ]
+  },
+  {
+   "id": "o-ile-procent",
+   "title": "O ile procent więcej, o ile procent mniej",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/o-ile.svg",
+     "alt": "Dwa słupki: 80 i 100. Różnica 20. 100 jest o 25% większe od 80 (20 dzielone przez 80). 80 jest o 20% mniejsze od 100 (20 dzielone przez 100).",
+     "caption": "Ta sama różnica, inne procenty: zależy, **z czym** porównujesz."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ola zarabia $4000$ zł, a Kuba $5000$ zł. O ile procent Kuba zarabia więcej niż Ola? A o ile procent Ola zarabia mniej niż Kuba? Różnica jest ta sama, $1000$ zł, ale **odpowiedzi są różne**:\n\n- Kuba więcej **od Oli**: porównujemy z pensją Oli, $\\frac{1000}{4000}=25\\%$,\n- Ola mniej **od Kuby**: porównujemy z pensją Kuby, $\\frac{1000}{5000}=20\\%$.\n\nPrzepis: **różnicę dzielisz przez liczbę, z którą porównujesz** (stoi po słowie „od” albo „niż”), a wynik mnożysz przez $100\\%$:\n\n\n$$\n\\frac{b-a}{a}\\cdot100\\%.\n$$\n\n\nGdy wynik wyjdzie ujemny, to znaczy „o tyle procent mniej”.\n\n**Zdanie z niewiadomą.** „Liczba $a$ jest o $25\\%$ większa od $b$” zapisujesz jako $a=1{,}25\\cdot b$. „Liczba $a$ jest o $20\\%$ mniejsza od $b$” to $a=0{,}8\\cdot b$. Mnożnik zawsze stoi przy liczbie, z którą porównujemy.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "o ile procent $b$ różni się od $a$",
+      "$\\frac{b-a}{a}\\cdot100\\%$",
+      "różnica przez liczbę, z którą porównujesz"
+     ],
+     [
+      "$a$ o $p\\%$ większe od $b$",
+      "$a=\\left(1+\\frac{p}{100}\\right)b$",
+      "mnożnik przy liczbie po słowie „od”"
+     ],
+     [
+      "$a$ o $p\\%$ mniejsze od $b$",
+      "$a=\\left(1-\\frac{p}{100}\\right)b$",
+      "zostaje $100\\%-p\\%$ liczby $b$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przećwicz „o ile procent”",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Daj mi 6 par liczb (np. ceny, pensje, wyniki) i przy każdej pytaj raz „o ile procent większa”, raz „o ile procent mniejsza”. Czekaj na moją odpowiedź i zawsze pytaj, przez co podzieliłem różnicę."
+    },
+    {
+     "label": "Zamiana zdań na równania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Podawaj mi zdania typu „Liczba a jest o 40% większa od liczby b” albo „Cena w sklepie A jest o 15% niższa niż w sklepie B”, a ja zapisuję je wzorem z mnożnikiem. 8 zdań, po jednym, z poprawianiem błędów."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Liczba $60$ jest większa od $50$ o",
+     "options": [
+      "$10\\%$",
+      "$16\\frac23\\%$",
+      "$20\\%$",
+      "$120\\%$"
+     ],
+     "answer": 2,
+     "explanation": "Różnica $10$, porównujemy z $50$: $\\frac{10}{50}=20\\%$. Odpowiedź $16\\frac23\\%$ to $\\frac{10}{60}$ – dzielenie przez złą liczbę."
+    },
+    {
+     "id": "q4-2",
+     "question": "Liczba $50$ jest mniejsza od $60$ o (w przybliżeniu)",
+     "options": [
+      "$16{,}7\\%$",
+      "$20\\%$",
+      "$10\\%$",
+      "$83{,}3\\%$"
+     ],
+     "answer": 0,
+     "explanation": "Porównujemy z $60$: $\\frac{10}{60}\\approx16{,}7\\%$. Ta sama różnica, ale inna podstawa niż w poprzednim pytaniu."
+    },
+    {
+     "id": "q4-3",
+     "question": "„Liczba $x$ jest o $30\\%$ mniejsza od liczby $y$.” Który zapis jest poprawny?",
+     "options": [
+      "$y=0{,}7x$",
+      "$x=0{,}7y$",
+      "$x=y-30$",
+      "$x=1{,}3y$"
+     ],
+     "answer": 1,
+     "explanation": "Porównujemy z $y$, więc mnożnik stoi przy $y$: $x=0{,}7y$."
+    }
+   ]
+  },
+  {
+   "id": "punkty-procentowe",
+   "title": "Punkty procentowe i stężenia",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/punkty-procentowe.svg",
+     "alt": "Dwa słupki poparcia: 10% i 12%. Wzrost o 2 punkty procentowe (12 − 10). Ten sam wzrost to 20% w stosunku do 10%. Obok szklanka: 30 g soli w 200 g roztworu, stężenie 15%.",
+     "caption": "Punkty procentowe to różnica procentów, a procent zmiany liczysz względem starej wartości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Punkty procentowe.** Poparcie partii wzrosło z $10\\%$ do $12\\%$. Czy wzrosło o $2\\%$? Nie! Wzrosło o **$2$ punkty procentowe**, bo punkty procentowe to zwykła różnica procentów: $12-10=2$. Gdybyś zapytał „o ile procent wzrosło poparcie”, liczysz jak w poprzedniej części:\n\n\n$$\n\\frac{12-10}{10}\\cdot100\\%=20\\%.\n$$\n\n\nTak samo z oprocentowaniem kredytu: wzrost z $5\\%$ do $6\\%$ to wzrost o $1$ punkt procentowy, ale aż o $20\\%$.\n\n**Stężenie procentowe** mówi, jakim procentem masy roztworu jest masa substancji (np. soli albo cukru):\n\n\n$$\n\\text{stężenie}=\\frac{\\text{masa substancji}}{\\text{masa roztworu}}\\cdot100\\%.\n$$\n\n\nUwaga: masa roztworu to substancja **razem z wodą**. $30$ g soli w $170$ g wody to $200$ g roztworu, więc stężenie to $\\frac{30}{200}=15\\%$, a nie $\\frac{30}{170}$. Gdy dolewasz wody, masa soli się nie zmienia, rośnie tylko masa roztworu.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "zmiana w punktach procentowych",
+      "$p_2-p_1$",
+      "zwykła różnica procentów"
+     ],
+     [
+      "zmiana w procentach",
+      "$\\frac{p_2-p_1}{p_1}\\cdot100\\%$",
+      "różnica względem starej wartości"
+     ],
+     [
+      "stężenie procentowe",
+      "$\\frac{m_s}{m_r}\\cdot100\\%$",
+      "masa substancji przez masę całego roztworu (z wodą)"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wyjaśnij mi punkty procentowe",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Wyjaśnij mi różnicę między „wzrosło o 3 punkty procentowe” a „wzrosło o 3%” na przykładach z wiadomości (sondaże, stopy procentowe, bezrobocie). Potem daj mi 5 pytań, w których mam policzyć obie wielkości."
+    },
+    {
+     "label": "Zadania ze stężeniem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Daj mi 5 prostych zadań o stężeniu procentowym (sól, cukier, sok), w tym 2 z dolewaniem wody. Podawaj po jednym i przy każdym najpierw zapytaj mnie, ile wynosi masa całego roztworu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Bezrobocie spadło z $8\\%$ do $6\\%$. Spadło o",
+     "options": [
+      "$2\\%$",
+      "$2$ punkty procentowe",
+      "$33\\%$",
+      "$6$ punktów procentowych"
+     ],
+     "answer": 1,
+     "explanation": "Różnica procentów to $8-6=2$ punkty procentowe. W procentach to spadek o $\\frac28=25\\%$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Oprocentowanie wzrosło z $4\\%$ do $5\\%$. O ile procent wzrosło?",
+     "options": [
+      "$1\\%$",
+      "$20\\%$",
+      "$25\\%$",
+      "$5\\%$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{5-4}{4}\\cdot100\\%=25\\%$. To jednocześnie wzrost o $1$ punkt procentowy."
+    },
+    {
+     "id": "q5-3",
+     "question": "W $80$ g wody rozpuszczono $20$ g cukru. Stężenie roztworu to",
+     "options": [
+      "$25\\%$",
+      "$20\\%$",
+      "$80\\%$",
+      "$4\\%$"
+     ],
+     "answer": 1,
+     "explanation": "Roztwór waży $80+20=100$ g, więc $\\frac{20}{100}=20\\%$. Wynik $25\\%$ to $\\frac{20}{80}$ – zapomniana masa cukru w roztworze."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: procenty wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/ciekawostki.svg",
+     "alt": "Trzy ramki. Promocja: −30% i dodatkowe −20% przy kasie to razem −44%, bo 0,7 razy 0,8 to 0,56. Paragon: cena netto 100 zł, VAT 23%, cena brutto 123 zł. Znak %: z włoskiego per cento, skrót „p cento” zamienił się z czasem w %.",
+     "caption": "Mnożniki działają w sklepie, na paragonie i w banku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem: nie ma jej na maturze wprost, ale pokazuje, że procenty są wszędzie.\n\n- **„−30% i dodatkowe −20% przy kasie”** to nie $-50\\%$. Druga obniżka liczy się od ceny po pierwszej: $0{,}7\\cdot0{,}8=0{,}56$, więc płacisz $56\\%$ ceny, a rabat to $44\\%$.\n- **VAT.** Na paragonie cena „brutto” to cena „netto” plus $23\\%$ podatku (na większość towarów): $100$ zł netto to $123$ zł brutto. Żeby z ceny brutto wyliczyć netto, dzielisz przez $1{,}23$ – dokładnie jak przy cenie przed podwyżką.\n- **Inflacja $5\\%$** znaczy, że koszyk zakupów za $200$ zł po roku kosztuje około $210$ zł. Pensja, która nie wzrosła, „kupuje” mniej.\n- **Skąd znak %?** Włoscy kupcy pisali *per cento* („na sto”). Skrót „p cento” w rękopisach z XV wieku zmieniał się, aż zostały kółko, kreska i kółko.\n- **„Promil”** (‰) to tysięczna część: 1 promil $=\\frac{1}{1000}=0{,}1\\%$. Używa się go np. przy zawartości alkoholu we krwi.\n\nPobaw się widżetem z części 3: ustaw $-30\\%$ i $-20\\%$ i zobacz, ile naprawdę wynosi rabat.",
+   "aiPrompts": [
+    {
+     "label": "Procenty w sklepie i w wiadomościach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Podaj mi 5 przykładów z życia (promocje, VAT, inflacja, sondaże, raty), w których ludzie często źle liczą procenty. Przy każdym zapytaj mnie najpierw, jak bym policzył, a potem pokaż poprawny rachunek."
+    },
+    {
+     "label": "Sprawdź, czy promocja się opłaca",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Daj mi 4 pary promocji do porównania (np. „−25%” albo „2+1 gratis”, „−20% i dodatkowe −10%” albo „−30%”). Po jednej parze, czekaj na moją decyzję i rachunek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Kurtka jest przeceniona o $40\\%$, a przy kasie dostajesz jeszcze $-10\\%$. Ile procent ceny wyjściowej płacisz?",
+     "options": [
+      "$50\\%$",
+      "$54\\%$",
+      "$46\\%$",
+      "$60\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$0{,}6\\cdot0{,}9=0{,}54$, czyli $54\\%$ ceny. Rabaty się nie dodają."
+    },
+    {
+     "id": "q6-2",
+     "question": "Cena brutto to $246$ zł (z VAT $23\\%$). Cena netto to",
+     "options": [
+      "$189{,}42$ zł",
+      "$200$ zł",
+      "$223$ zł",
+      "$302{,}58$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$246:1{,}23=200$ zł. Odpowiedź $189{,}42$ zł to $246$ zł minus $23\\%$ z $246$ zł – procent od złej kwoty."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ile to 5 promili (5‰)?",
+     "options": [
+      "$5\\%$",
+      "$0{,}5\\%$",
+      "$50\\%$",
+      "$0{,}05\\%$"
+     ],
+     "answer": 1,
+     "explanation": "Promil to tysięczna część: 5 promili $=\\frac{5}{1000}=0{,}005=0{,}5\\%$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/procenty/pulapki.svg",
+     "alt": "Pięć błędów: cena przed podwyżką liczona odejmowaniem procentu od nowej ceny; dodawanie procentów kolejnych zmian; dzielenie przez złą liczbę w „o ile procent”; mylenie punktów procentowych z procentami; 8% zapisane jako 0,8.",
+     "caption": "Większość błędów to procent liczony od złej całości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Odpowiedzi w zadaniach zamkniętych z procentów są układane tak, żeby złapać te pomyłki:\n\n1. **Cena przed zmianą liczona od nowej ceny.** Źle: po podwyżce o $20\\%$ jest $120$ zł, więc wcześniej $120-24=96$ zł. Dobrze: $x\\cdot1{,}2=120$, $x=100$ zł.\n2. **Dodawanie procentów kolejnych zmian.** Źle: $+10\\%$ i $-10\\%$ daje $0\\%$. Dobrze: $1{,}1\\cdot0{,}9=0{,}99$, czyli spadek o $1\\%$.\n3. **Zła podstawa w „o ile procent”.** $50$ jest o $20\\%$ mniejsze od $62{,}5$, ale $62{,}5$ jest o $25\\%$ większe od $50$. Dziel przez liczbę po słowie „od”.\n4. **Punkty procentowe mylone z procentami.** Z $4\\%$ na $6\\%$ to $2$ punkty procentowe, ale aż $50\\%$ wzrostu.\n5. **Przecinek przesunięty o jedno miejsce.** $8\\%=0{,}08$, a nie $0{,}8$.\n6. **Stężenie liczone od masy wody** zamiast od masy całego roztworu.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$120-20\\%\\cdot120=96$",
+      "$120:1{,}2=100$",
+      "procent liczono od starej ceny"
+     ],
+     [
+      "$+10\\%-10\\%=0\\%$",
+      "$1{,}1\\cdot0{,}9=0{,}99$",
+      "druga zmiana od nowej ceny"
+     ],
+     [
+      "$62{,}5$ większe od $50$ o $20\\%$",
+      "o $25\\%$",
+      "dzielimy przez $50$"
+     ],
+     [
+      "$4\\%\\to6\\%$: wzrost o $2\\%$",
+      "o $2$ punkty procentowe, o $50\\%$",
+      "punkty to różnica"
+     ],
+     [
+      "$8\\%=0{,}8$",
+      "$8\\%=0{,}08$",
+      "dzielimy przez $100$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Pokazuj mi po jednym rozwiązaniu zadania z procentów, czasem poprawnym, czasem z typowym błędem (procent od złej kwoty, dodawanie procentów, zła podstawa w „o ile procent”, punkty procentowe). Ja mówię, czy jest dobrze, a jeśli nie, poprawiam. 8 rund."
+    },
+    {
+     "label": "Szybki test z pułapkami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentów od podstaw. Tłumacz prostym językiem, krok po kroku, na przykładach z zakupów, pensji i rachunków. Procent zamieniaj na ułamek dziesiętny, a zmiany procentowe na mnożnik (np. +20% to ·1,2). Zrób mi test 6 pytań ABCD z procentów na poziomie matury podstawowej, z błędnymi odpowiedziami z typowych pomyłek. Po jednym, a na końcu powiedz, nad czym mam popracować."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Po obniżce o $20\\%$ telefon kosztuje $640$ zł. Przed obniżką kosztował",
+     "options": [
+      "$768$ zł",
+      "$800$ zł",
+      "$660$ zł",
+      "$512$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$x\\cdot0{,}8=640$, więc $x=800$ zł. $768$ zł to $640$ zł plus $20\\%$ z $640$ zł – procent od złej kwoty."
+    },
+    {
+     "id": "q7-2",
+     "question": "Cenę podniesiono o $30\\%$, a potem obniżono o $30\\%$. Cena końcowa jest",
+     "options": [
+      "równa początkowej",
+      "o $9\\%$ niższa od początkowej",
+      "o $9\\%$ wyższa od początkowej",
+      "o $30\\%$ niższa od początkowej"
+     ],
+     "answer": 1,
+     "explanation": "$1{,}3\\cdot0{,}7=0{,}91$, czyli o $9\\%$ mniej."
+    },
+    {
+     "id": "q7-3",
+     "question": "Liczba $75$ jest mniejsza od liczby $100$ o",
+     "options": [
+      "$25\\%$",
+      "$33\\frac13\\%$",
+      "$75\\%$",
+      "$125\\%$"
+     ],
+     "answer": 0,
+     "explanation": "Porównujemy ze $100$: $\\frac{25}{100}=25\\%$. Natomiast $100$ jest większe od $75$ o $33\\frac13\\%$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Procent z liczby",
+   "problem": "W szkole uczy się $240$ uczniów, a $35\\%$ z nich dojeżdża autobusem. Ilu uczniów dojeżdża autobusem?",
+   "steps": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny: dzielimy przez $100$.",
+     "work": "$35\\%=0{,}35$"
+    },
+    {
+     "explain": "Procent z liczby to mnożenie ułamka przez całość.",
+     "work": "$0{,}35\\cdot 240=84$"
+    }
+   ],
+   "answer": "$84$ uczniów",
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: 240 uczniów",
+       "35% = 0,35",
+       "0,35 · 240 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent",
+    "procent-z-liczby"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Jakim procentem jest",
+   "problem": "Na sprawdzianie można było zdobyć $45$ punktów. Ania zdobyła $18$. Jaki to procent punktów?",
+   "steps": [
+    {
+     "explain": "Dzielimy część przez całość. Całość to liczba, **od której** liczymy procent.",
+     "work": "$\\frac{18}{45}=0{,}4$"
+    },
+    {
+     "explain": "Mnożymy przez $100\\%$, żeby z ułamka zrobić procent.",
+     "work": "$0{,}4\\cdot100\\%=40\\%$"
+    }
+   ],
+   "answer": "$40\\%$",
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "część: 18 pkt",
+       "całość: 45 pkt",
+       "18 : 45 · 100% = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "jaki-procent"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Cała liczba z procentu",
+   "problem": "Rabat wyniósł $36$ zł, co stanowiło $15\\%$ ceny. Jaka była cena przed rabatem?",
+   "steps": [
+    {
+     "explain": "Wiemy, że $15\\%$ całej liczby $a$ to $36$. Zapisujemy to równaniem.",
+     "work": "$0{,}15\\cdot a=36$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez ułamek, żeby dostać całą liczbę.",
+     "work": "$a=36:0{,}15=240$"
+    }
+   ],
+   "answer": "$240$ zł",
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "15% ceny = 36 zł",
+       "0,15 · x = 36",
+       "x = 36 : 0,15"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczba-z-procentu"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Obniżka",
+   "problem": "Buty kosztowały $320$ zł. W promocji cenę obniżono o $25\\%$. Ile kosztują buty w promocji?",
+   "steps": [
+    {
+     "explain": "Po obniżce o $25\\%$ nowa cena to $75\\%$ starej. Zamieniamy to na mnożnik.",
+     "work": "$100\\%-25\\%=75\\%=0{,}75$"
+    },
+    {
+     "explain": "Mnożymy starą cenę przez mnożnik.",
+     "work": "$320\\cdot0{,}75=240\\text{ zł}$"
+    }
+   ],
+   "answer": "$240$ zł",
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "obniżka o 25%",
+       "zostaje 75% = 0,75",
+       "320 · 0,75 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "obnizka"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Cena przed podwyżką",
+   "problem": "Po podwyżce o $15\\%$ abonament kosztuje $437$ zł. Ile kosztował przed podwyżką?",
+   "steps": [
+    {
+     "explain": "Nie znamy starej ceny $x$. Po podwyżce o $15\\%$ jest ona mnożona przez $1{,}15$.",
+     "work": "$x\\cdot1{,}15=437$"
+    },
+    {
+     "explain": "Cofamy zmianę: dzielimy nową cenę przez mnożnik. (Odejmowanie procentu od nowej ceny dałoby zły wynik, bo procent liczono od starej ceny.)",
+     "work": "$x=437:1{,}15=380\\text{ zł}$"
+    }
+   ],
+   "answer": "$380$ zł",
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 1,15 = 437",
+       "x = 437 : 1,15"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-zmiana",
+    "podwyzka"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "O ile procent mniej",
+   "problem": "Rower kosztuje w sklepie A $2400$ zł, a w sklepie B $3000$ zł. O ile procent rower w sklepie A jest tańszy niż w sklepie B?",
+   "steps": [
+    {
+     "explain": "Liczymy różnicę.",
+     "work": "$2\\,400-3\\,000=-600$"
+    },
+    {
+     "explain": "Porównujemy z liczbą po słowie „od”, czyli z $3\\,000$: dzielimy różnicę przez nią.",
+     "work": "$\\frac{600}{3\\,000}\\cdot100\\%=20\\%$"
+    },
+    {
+     "explain": "Znak różnicy mówi, czy więcej, czy mniej.",
+     "work": "o $20\\%$ mniej"
+    }
+   ],
+   "answer": "o $20\\%$",
+   "sketch": {
+    "alt": "Porównujemy ze sklepem B",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "różnica: 600 zł",
+       "600 : 3000 · 100% = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "o-ile-procent"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Dwie zmiany po kolei",
+   "problem": "Cenę gry ($400$ zł) podniesiono o $25\\%$, a po miesiącu obniżono o $20\\%$. Ile kosztuje gra? O ile procent zmieniła się cena?",
+   "steps": [
+    {
+     "explain": "Każdą zmianę zamieniamy na mnożnik.",
+     "work": "$+25\\%\\ \\to\\ 1{,}25,\\qquad -20\\%\\ \\to\\ 0{,}8$"
+    },
+    {
+     "explain": "Druga zmiana liczy się od ceny **po** pierwszej, więc mnożniki mnożymy.",
+     "work": "$400\\cdot1{,}25\\cdot0{,}8=400\\text{ zł}$"
+    },
+    {
+     "explain": "Łączna zmiana: mnożnik razem minus $1$.",
+     "work": "$1{,}25\\cdot0{,}8=1$, czyli bez zmiany"
+    }
+   ],
+   "answer": "$400$ zł, bez zmiany",
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,25",
+       "· 0,8",
+       "1,25 · 0,8 = 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne"
+   ]
+  },
+  {
+   "id": "p8",
+   "title": "Punkty procentowe",
+   "problem": "Oprocentowanie lokaty wzrosło z $12\\%$ do $15\\%$. O ile punktów procentowych i o ile procent wzrosło?",
+   "steps": [
+    {
+     "explain": "Punkty procentowe to zwykła różnica procentów.",
+     "work": "$15\\%-12\\%=3$ punkty procentowe"
+    },
+    {
+     "explain": "Procent zmiany liczymy względem starej wartości $12\\%$.",
+     "work": "$\\frac{3}{12}\\cdot100\\%=25\\%$"
+    }
+   ],
+   "answer": "o $3$ punkty procentowe, czyli o $25\\%$",
+   "sketch": {
+    "alt": "Dwie różne wielkości",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "15 − 12 = 3 punkty procentowe",
+       "3 : 12 · 100% = 25%"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkty-procentowe"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $4\\%$ zapisana jako ułamek dziesiętny to",
+   "options": {
+    "A": "$0{,}4$",
+    "B": "$0{,}04$",
+    "C": "$4{,}0$",
+    "D": "$0{,}004$"
+   },
+   "answer": "B",
+   "explanation": "$4\\%=\\frac{4}{100}=0{,}04$.",
+   "sketch": {
+    "alt": "Przecinek o dwa miejsca w lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4% → 0,04"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "$20\\%$ liczby $350$ to",
+   "options": {
+    "A": "$17{,}5$",
+    "B": "$330$",
+    "C": "$7$",
+    "D": "$70$"
+   },
+   "answer": "D",
+   "explanation": "$0{,}2\\cdot350=70$. Szybciej: $10\\%$ to $35$, więc $20\\%$ to $70$.",
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0,2 · 350"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-z-liczby"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $12$ stanowi jaki procent liczby $60$?",
+   "options": {
+    "A": "$5\\%$",
+    "B": "$20\\%$",
+    "C": "$12\\%$",
+    "D": "$500\\%$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac{12}{60}\\cdot100\\%=20\\%$. $500\\%$ to odwrócony ułamek $\\frac{60}{12}$.",
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 : 60"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "jaki-procent"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "$30\\%$ pewnej liczby jest równe $27$. Ta liczba to",
+   "options": {
+    "A": "$8{,}1$",
+    "B": "$81$",
+    "C": "$90$",
+    "D": "$57$"
+   },
+   "answer": "C",
+   "explanation": "$0{,}3\\cdot a=27$, więc $a=27:0{,}3=90$.",
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0,3 · a = 27"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczba-z-procentu"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obliczanie liczby, gdy dany jest jej procent. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Cenę towaru równą $180$ zł obniżono o $15\\%$. Nowa cena to",
+   "options": {
+    "A": "$153$ zł",
+    "B": "$165$ zł",
+    "C": "$207$ zł",
+    "D": "$27$ zł"
+   },
+   "answer": "A",
+   "explanation": "$180\\cdot0{,}85=153$ zł. $27$ zł to sama obniżka, a $165$ zł to odjęcie $15$ zł zamiast $15\\%$.",
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,85"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "obnizka"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Po podwyżce o $8\\%$ bilet kosztuje $54$ zł. Przed podwyżką kosztował",
+   "options": {
+    "A": "$49{,}68$ zł",
+    "B": "$46$ zł",
+    "C": "$50$ zł",
+    "D": "$58{,}32$ zł"
+   },
+   "answer": "C",
+   "explanation": "$x\\cdot1{,}08=54$, więc $x=54:1{,}08=50$ zł. $49{,}68$ zł to $54$ zł minus $8\\%$ z $54$ zł.",
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 1,08 = 54"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-zmiana"
+   ],
+   "note": "Wzorowane na typie zadania CKE: cena przed podwyżką. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Cenę podniesiono o $20\\%$, a następnie nową cenę obniżono o $25\\%$. W porównaniu z ceną początkową cena końcowa jest",
+   "options": {
+    "A": "niższa o $10\\%$",
+    "B": "niższa o $5\\%$",
+    "C": "równa cenie początkowej",
+    "D": "wyższa o $5\\%$"
+   },
+   "answer": "A",
+   "explanation": "$1{,}2\\cdot0{,}75=0{,}9$, czyli $90\\%$ ceny początkowej: o $10\\%$ mniej.",
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1,2 · 0,75 = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwie kolejne zmiany procentowe. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $a$ jest o $25\\%$ większa od liczby $b$. Wynika z tego, że",
+   "options": {
+    "A": "$b=1{,}25a$",
+    "B": "$a=1{,}25b$",
+    "C": "$b=0{,}75a$",
+    "D": "$a=b+25$"
+   },
+   "answer": "B",
+   "explanation": "Porównujemy z $b$, więc mnożnik stoi przy $b$: $a=1{,}25b$. (Wtedy $b=0{,}8a$, a nie $0{,}75a$.)",
+   "sketch": {
+    "alt": "Mnożnik przy liczbie po „od”",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = 1,25 · b"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "o-ile-procent",
+    "podwyzka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zależność procentowa między liczbami. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $36$ jest mniejsza od liczby $48$ o",
+   "options": {
+    "A": "$12\\%$",
+    "B": "$33\\frac13\\%$",
+    "C": "$75\\%$",
+    "D": "$25\\%$"
+   },
+   "answer": "D",
+   "explanation": "Różnica $12$, porównujemy z $48$: $\\frac{12}{48}=25\\%$.",
+   "sketch": {
+    "alt": "Różnica przez 48",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 : 48"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "o-ile-procent"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Poparcie dla kandydata wzrosło z $15\\%$ do $18\\%$. Oznacza to wzrost o",
+   "options": {
+    "A": "$3\\%$",
+    "B": "$18$ punktów procentowych",
+    "C": "$3$ punkty procentowe",
+    "D": "$15\\%$"
+   },
+   "answer": "C",
+   "explanation": "Różnica procentów to $18-15=3$ punkty procentowe (w procentach: $\\frac3{15}=20\\%$).",
+   "sketch": {
+    "alt": "Punkty procentowe",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "18 − 15"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkty-procentowe"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz $12\\%$ liczby $450$.",
+   "answer": 54,
+   "answerLatex": "$54$",
+   "explanation": "$0{,}12\\cdot450=54$.",
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0,12 · 450"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-z-liczby"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Spodnie kosztowały $150$ zł. Po obniżce kosztują $120$ zł. O ile procent obniżono cenę?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Obniżka $30$ zł, porównujemy ze starą ceną: $\\frac{30}{150}=20\\%$.",
+   "sketch": {
+    "alt": "Obniżka przez starą cenę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "30 : 150"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "o-ile-procent"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procentowa obniżka ceny. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Po obniżce o $35\\%$ kurtka kosztuje $260$ zł. Ile złotych kosztowała przed obniżką?",
+   "answer": 400,
+   "answerLatex": "$400$",
+   "explanation": "$x\\cdot0{,}65=260$, więc $x=400$ zł.",
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 0,65 = 260"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-zmiana",
+    "obnizka"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Do $170$ g wody wsypano $30$ g soli. Oblicz stężenie procentowe roztworu (wpisz samą liczbę).",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Roztwór: $170+30=200$ g. $\\frac{30}{200}\\cdot100\\%=15\\%$.",
+   "sketch": {
+    "alt": "Masa roztworu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "woda + sól = 200 g"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "stezenie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Cena wynosiła $500$ zł. Najpierw podniesiono ją o $10\\%$, potem obniżono o $10\\%$. Ile złotych wynosi cena końcowa?",
+   "answer": 495,
+   "answerLatex": "$495$",
+   "explanation": "$500\\cdot1{,}1\\cdot0{,}9=500\\cdot0{,}99=495$ zł.",
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "500 · 1,1 · 0,9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W klasie jest $25$ uczniów, $40\\%$ z nich to chłopcy. Ile jest dziewcząt?",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Chłopcy: $0{,}4\\cdot25=10$, dziewczęta: $25-10=15$ (albo od razu $60\\%$ z $25$).",
+   "sketch": {
+    "alt": "Reszta to 60%",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "100% − 40% = 60%",
+       "0,6 · 25"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-z-liczby"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Cenę towaru podniesiono o $25\\%$, a po tygodniu nową cenę obniżono o $20\\%$. Teraz towar kosztuje $360$ zł. Oblicz cenę towaru przed obiema zmianami.",
+   "solution": [
+    {
+     "explain": "Nie znamy ceny początkowej $x$. Podwyżka o $25\\%$ to mnożnik $1{,}25$, obniżka o $20\\%$ to mnożnik $0{,}8$.",
+     "work": "$x\\cdot1{,}25\\cdot0{,}8=360$"
+    },
+    {
+     "explain": "Mnożymy mnożniki.",
+     "work": "$1{,}25\\cdot0{,}8=1$, więc $x\\cdot1=360$"
+    },
+    {
+     "explain": "Cena końcowa jest równa początkowej.",
+     "work": "$x=360$ zł"
+    }
+   ],
+   "answer": "$360$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie równania $x\\cdot1{,}25\\cdot0{,}8=360$ (albo poprawne cofnięcie jednej zmiany)."
+    },
+    {
+     "points": 2,
+     "criterion": "Cena początkowa $360$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$x\\cdot1{,}25\\cdot0{,}8=360$"
+      },
+      {
+       "text": "$x\\cdot(1+0{,}25-0{,}2)=360$"
+      },
+      {
+       "text": "$x=360\\cdot1{,}25\\cdot0{,}8$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Każda zmiana to mnożnik, a mnożniki się mnoży.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mnożnik łączny $1{,}25\\cdot0{,}8$?",
+     "answer": 1,
+     "explain": "$1{,}25\\cdot0{,}8=1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych kosztował towar na początku?",
+     "answer": 360,
+     "explain": "$x=360$ zł.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie zmiany",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 1,25 · 0,8 = 360"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejne",
+    "przed-zmiana"
+   ],
+   "note": "Wzorowane na typie zadania CKE: cena przed kilkoma zmianami procentowymi. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Marek zarabia o $20\\%$ więcej niż Ewa. Razem zarabiają $8800$ zł. Oblicz pensję każdego z nich i o ile procent Ewa zarabia mniej niż Marek (wynik zaokrąglij do części dziesiątych procentu).",
+   "solution": [
+    {
+     "explain": "Pensja Marka jest o $20\\%$ wyższa od pensji Ewy $e$, więc stoi przy niej mnożnik $1{,}2$.",
+     "work": "$m=1{,}2e$"
+    },
+    {
+     "explain": "Razem zarabiają $8800$ zł.",
+     "work": "$e+1{,}2e=8800\\ \\Rightarrow\\ 2{,}2e=8800$"
+    },
+    {
+     "explain": "Dzielimy przez $2{,}2$.",
+     "work": "$e=4000$ zł, $m=1{,}2\\cdot4000=4800$ zł"
+    },
+    {
+     "explain": "Ewa zarabia mniej od Marka o $800$ zł. Porównujemy z pensją Marka.",
+     "work": "$\\frac{800}{4800}\\cdot100\\%=16\\frac23\\%\\approx16{,}7\\%$"
+    }
+   ],
+   "answer": "Ewa $4000$ zł, Marek $4800$ zł, Ewa zarabia mniej o ok. $16{,}7\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie równania $e+1{,}2e=8800$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pensje $4000$ zł i $4800$ zł."
+    },
+    {
+     "points": 3,
+     "criterion": "Dodatkowo poprawny procent $\\approx16{,}7\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać pensję Marka $m$ przez pensję Ewy $e$?",
+     "options": [
+      {
+       "text": "$m=1{,}2e$"
+      },
+      {
+       "text": "$e=1{,}2m$"
+      },
+      {
+       "text": "$m=e+20$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Porównujemy z pensją Ewy, więc mnożnik stoi przy $e$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych zarabia Ewa?",
+     "answer": 4000,
+     "explain": "$2{,}2e=8800$, $e=4000$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych zarabia Marek?",
+     "answer": 4800,
+     "explain": "$1{,}2\\cdot4000=4800$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent Ewa zarabia mniej niż Marek? Zaokrąglij do części dziesiątych.",
+     "answer": 16.7,
+     "explain": "$\\frac{800}{4800}\\cdot100\\%\\approx16{,}7\\%$.",
+     "step": 3,
+     "suffix": "$\\%$",
+     "tolerance": 0.05
+    }
+   ],
+   "sketch": {
+    "alt": "Mnożnik przy Ewie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "m = 1,2 · e",
+       "e + m = 8800"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "o-ile-procent",
+    "podwyzka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zadanie tekstowe z zależnością procentową. Dane i treść zmienione."
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Mamy $300$ g roztworu soli o stężeniu $10\\%$. Dolano $100$ g wody. Oblicz stężenie procentowe otrzymanego roztworu.",
+   "solution": [
+    {
+     "explain": "Liczymy masę soli w roztworze. Ona się nie zmieni po dolaniu wody.",
+     "work": "$0{,}1\\cdot300=30$ g soli"
+    },
+    {
+     "explain": "Po dolaniu $100$ g wody roztwór waży więcej.",
+     "work": "$300+100=400$ g"
+    },
+    {
+     "explain": "Nowe stężenie: sól przez cały roztwór.",
+     "work": "$\\frac{30}{400}\\cdot100\\%=7{,}5\\%$"
+    }
+   ],
+   "answer": "$7{,}5\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie masy soli ($30$ g) i masy nowego roztworu ($400$ g)."
+    },
+    {
+     "points": 2,
+     "criterion": "Stężenie $7{,}5\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile gramów soli jest w roztworze?",
+     "answer": 30,
+     "explain": "$10\\%$ z $300$ g to $30$ g.",
+     "step": 0,
+     "suffix": "$\\text{ g}$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile gramów waży roztwór po dolaniu wody?",
+     "answer": 400,
+     "explain": "$300+100=400$ g.",
+     "step": 1,
+     "suffix": "$\\text{ g}$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz nowe stężenie (wpisz samą liczbę).",
+     "answer": 7.5,
+     "explain": "$\\frac{30}{400}\\cdot100\\%=7{,}5\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "sketch": {
+    "alt": "Sól się nie zmienia",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "sól: 30 g",
+       "roztwór: 300 g → 400 g"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "stezenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: stężenie procentowe roztworu. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent danej liczby. Dane i treść zmienione.",
+   "problem": "W kinie jest $340$ miejsc. Podczas seansu zajętych było $15\\%$ miejsc. Ile miejsc było zajętych?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny: dzielimy przez $100$.",
+     "work": "$15\\%=0{,}15$"
+    },
+    {
+     "explain": "Procent z liczby to mnożenie ułamka przez całość.",
+     "work": "$0{,}15\\cdot 340=51$"
+    }
+   ],
+   "answer": "$51$ miejsc",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $51$ miejsc."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Zapisz $15\\%$ jako ułamek dziesiętny.",
+     "answer": 0.15,
+     "explain": "$15\\%=0{,}15$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $15\\%$ z $340$.",
+     "answer": 51,
+     "explain": "$0{,}15\\cdot340=51$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "procent",
+    "procent-z-liczby"
+   ],
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "15% z 340"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent danej liczby. Dane i treść zmienione.",
+   "problem": "Pan Adam zarabia $2750$ zł miesięcznie i odkłada $8\\%$ pensji. Ile złotych odkłada co miesiąc?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny: dzielimy przez $100$.",
+     "work": "$8\\%=0{,}08$"
+    },
+    {
+     "explain": "Procent z liczby to mnożenie ułamka przez całość.",
+     "work": "$0{,}08\\cdot 2\\,750=220$"
+    }
+   ],
+   "answer": "$220$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $220$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Zapisz $8\\%$ jako ułamek dziesiętny.",
+     "answer": 0.08,
+     "explain": "$8\\%=0{,}08$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $8\\%$ z $2\\,750$.",
+     "answer": 220,
+     "explain": "$0{,}08\\cdot2\\,750=220$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "procent",
+    "procent-z-liczby"
+   ],
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8% z 2 750"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent danej liczby. Dane i treść zmienione.",
+   "problem": "Sad ma $160$ drzew, z czego $45\\%$ to jabłonie. Ile jest jabłoni?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny: dzielimy przez $100$.",
+     "work": "$45\\%=0{,}45$"
+    },
+    {
+     "explain": "Procent z liczby to mnożenie ułamka przez całość.",
+     "work": "$0{,}45\\cdot 160=72$"
+    }
+   ],
+   "answer": "$72$ jabłoni",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $72$ jabłoni."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Zapisz $45\\%$ jako ułamek dziesiętny.",
+     "answer": 0.45,
+     "explain": "$45\\%=0{,}45$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $45\\%$ z $160$.",
+     "answer": 72,
+     "explain": "$0{,}45\\cdot160=72$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "procent",
+    "procent-z-liczby"
+   ],
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "45% z 160"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent danej liczby. Dane i treść zmienione.",
+   "problem": "Bateria traci $2{,}5\\%$ pojemności $1200$ mAh na każde $100$ cykli ładowania. Ile mAh traci na $100$ cykli?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny: dzielimy przez $100$.",
+     "work": "$2{,}5\\%=0{,}025$"
+    },
+    {
+     "explain": "Procent z liczby to mnożenie ułamka przez całość.",
+     "work": "$0{,}025\\cdot 1\\,200=30$"
+    }
+   ],
+   "answer": "$30$ mAh",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ mAh."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Zapisz $2{,}5\\%$ jako ułamek dziesiętny.",
+     "answer": 0.025,
+     "explain": "$2{,}5\\%=0{,}025$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $2{,}5\\%$ z $1\\,200$.",
+     "answer": 30,
+     "explain": "$0{,}025\\cdot1\\,200=30$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "procent",
+    "procent-z-liczby"
+   ],
+   "sketch": {
+    "alt": "Procent z liczby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2,5% z 1 200"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: jakim procentem jednej liczby jest druga liczba. Dane i treść zmienione.",
+   "problem": "Kasia odpowiedziała poprawnie na $21$ z $28$ pytań testu. Jakim procentem wszystkich pytań były dobre odpowiedzi?",
+   "solution": [
+    {
+     "explain": "Dzielimy część przez całość. Całość to liczba, **od której** liczymy procent.",
+     "work": "$\\frac{21}{28}=0{,}75$"
+    },
+    {
+     "explain": "Mnożymy przez $100\\%$, żeby z ułamka zrobić procent.",
+     "work": "$0{,}75\\cdot100\\%=75\\%$"
+    }
+   ],
+   "answer": "$75\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $75\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Co jest całością (mianownikiem ułamka)?",
+     "options": [
+      {
+       "text": "$28$"
+      },
+      {
+       "text": "$21$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Całość to $28$, a $21$ to jej część.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile to procent? Wpisz samą liczbę.",
+     "answer": 75,
+     "explain": "$\\frac{21}{28}\\cdot100\\%=75\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "jaki-procent"
+   ],
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "21 : 28 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: jakim procentem jednej liczby jest druga liczba. Dane i treść zmienione.",
+   "problem": "Z $360$ ankietowanych $54$ osoby wybrały odpowiedź „nie wiem”. Jaki procent ankietowanych wybrał tę odpowiedź?",
+   "solution": [
+    {
+     "explain": "Dzielimy część przez całość. Całość to liczba, **od której** liczymy procent.",
+     "work": "$\\frac{54}{360}=0{,}15$"
+    },
+    {
+     "explain": "Mnożymy przez $100\\%$, żeby z ułamka zrobić procent.",
+     "work": "$0{,}15\\cdot100\\%=15\\%$"
+    }
+   ],
+   "answer": "$15\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $15\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Co jest całością (mianownikiem ułamka)?",
+     "options": [
+      {
+       "text": "$360$"
+      },
+      {
+       "text": "$54$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Całość to $360$, a $54$ to jej część.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile to procent? Wpisz samą liczbę.",
+     "answer": 15,
+     "explain": "$\\frac{54}{360}\\cdot100\\%=15\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "jaki-procent"
+   ],
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "54 : 360 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: jakim procentem jednej liczby jest druga liczba. Dane i treść zmienione.",
+   "problem": "Na $12$ meczów drużyna wygrała $9$. Jaki procent meczów wygrała?",
+   "solution": [
+    {
+     "explain": "Dzielimy część przez całość. Całość to liczba, **od której** liczymy procent.",
+     "work": "$\\frac{9}{12}=0{,}75$"
+    },
+    {
+     "explain": "Mnożymy przez $100\\%$, żeby z ułamka zrobić procent.",
+     "work": "$0{,}75\\cdot100\\%=75\\%$"
+    }
+   ],
+   "answer": "$75\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $75\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Co jest całością (mianownikiem ułamka)?",
+     "options": [
+      {
+       "text": "$12$"
+      },
+      {
+       "text": "$9$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Całość to $12$, a $9$ to jej część.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile to procent? Wpisz samą liczbę.",
+     "answer": 75,
+     "explain": "$\\frac{9}{12}\\cdot100\\%=75\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "jaki-procent"
+   ],
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9 : 12 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: jakim procentem jednej liczby jest druga liczba. Dane i treść zmienione.",
+   "problem": "Z budżetu $520$ zł Ola wydała $130$ zł na książki. Jaki procent budżetu wydała na książki?",
+   "solution": [
+    {
+     "explain": "Dzielimy część przez całość. Całość to liczba, **od której** liczymy procent.",
+     "work": "$\\frac{130}{520}=0{,}25$"
+    },
+    {
+     "explain": "Mnożymy przez $100\\%$, żeby z ułamka zrobić procent.",
+     "work": "$0{,}25\\cdot100\\%=25\\%$"
+    }
+   ],
+   "answer": "$25\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $25\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Co jest całością (mianownikiem ułamka)?",
+     "options": [
+      {
+       "text": "$520$"
+      },
+      {
+       "text": "$130$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Całość to $520$, a $130$ to jej część.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile to procent? Wpisz samą liczbę.",
+     "answer": 25,
+     "explain": "$\\frac{130}{520}\\cdot100\\%=25\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "jaki-procent"
+   ],
+   "sketch": {
+    "alt": "Część przez całość",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "130 : 520 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: obliczanie liczby, gdy dany jest jej procent. Dane i treść zmienione.",
+   "problem": "Zniżka na bilet wynosi $45$ zł, co stanowi $25\\%$ ceny biletu. Ile kosztuje bilet bez zniżki?",
+   "solution": [
+    {
+     "explain": "Wiemy, że $25\\%$ całej liczby $a$ to $45$. Zapisujemy to równaniem.",
+     "work": "$0{,}25\\cdot a=45$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez ułamek, żeby dostać całą liczbę.",
+     "work": "$a=45:0{,}25=180$"
+    },
+    {
+     "explain": "Sprawdzenie innym sposobem: $25\\%$ to $\\frac{1}{4}$ całości, więc całość jest $4$ razy większa.",
+     "work": "$4\\cdot 45=180$"
+    }
+   ],
+   "answer": "$180$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $180$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$0{,}25\\cdot a=45$"
+      },
+      {
+       "text": "$a=0{,}25\\cdot45$"
+      },
+      {
+       "text": "$a=45+0{,}25$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$25\\%$ **liczby** $a$ to $0{,}25\\cdot a$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz całą liczbę $a$.",
+     "answer": 180,
+     "explain": "$a=45:0{,}25=180$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "liczba-z-procentu"
+   ],
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "25% · x = 45"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: obliczanie liczby, gdy dany jest jej procent. Dane i treść zmienione.",
+   "problem": "W szkole $18$ uczniów, czyli $12\\%$ wszystkich, startuje w konkursie. Ilu uczniów liczy szkoła?",
+   "solution": [
+    {
+     "explain": "Wiemy, że $12\\%$ całej liczby $a$ to $18$. Zapisujemy to równaniem.",
+     "work": "$0{,}12\\cdot a=18$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez ułamek, żeby dostać całą liczbę.",
+     "work": "$a=18:0{,}12=150$"
+    }
+   ],
+   "answer": "$150$ uczniów",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $150$ uczniów."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$0{,}12\\cdot a=18$"
+      },
+      {
+       "text": "$a=0{,}12\\cdot18$"
+      },
+      {
+       "text": "$a=18+0{,}12$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$12\\%$ **liczby** $a$ to $0{,}12\\cdot a$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz całą liczbę $a$.",
+     "answer": 150,
+     "explain": "$a=18:0{,}12=150$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "liczba-z-procentu"
+   ],
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12% · x = 18"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: obliczanie liczby, gdy dany jest jej procent. Dane i treść zmienione.",
+   "problem": "Pan Jan przejechał już $96$ km, czyli $40\\%$ trasy. Jak długa jest cała trasa?",
+   "solution": [
+    {
+     "explain": "Wiemy, że $40\\%$ całej liczby $a$ to $96$. Zapisujemy to równaniem.",
+     "work": "$0{,}4\\cdot a=96$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez ułamek, żeby dostać całą liczbę.",
+     "work": "$a=96:0{,}4=240$"
+    }
+   ],
+   "answer": "$240$ km",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ km."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$0{,}4\\cdot a=96$"
+      },
+      {
+       "text": "$a=0{,}4\\cdot96$"
+      },
+      {
+       "text": "$a=96+0{,}4$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$40\\%$ **liczby** $a$ to $0{,}4\\cdot a$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz całą liczbę $a$.",
+     "answer": 240,
+     "explain": "$a=96:0{,}4=240$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "liczba-z-procentu"
+   ],
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "40% · x = 96"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: obliczanie liczby, gdy dany jest jej procent. Dane i treść zmienione.",
+   "problem": "Odsetki za rok wyniosły $13$ zł, co stanowi $5\\%$ wpłaconej kwoty. Ile złotych wpłacono?",
+   "solution": [
+    {
+     "explain": "Wiemy, że $5\\%$ całej liczby $a$ to $13$. Zapisujemy to równaniem.",
+     "work": "$0{,}05\\cdot a=13$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez ułamek, żeby dostać całą liczbę.",
+     "work": "$a=13:0{,}05=260$"
+    },
+    {
+     "explain": "Sprawdzenie innym sposobem: $5\\%$ to $\\frac{1}{20}$ całości, więc całość jest $20$ razy większa.",
+     "work": "$20\\cdot 13=260$"
+    }
+   ],
+   "answer": "$260$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $260$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$0{,}05\\cdot a=13$"
+      },
+      {
+       "text": "$a=0{,}05\\cdot13$"
+      },
+      {
+       "text": "$a=13+0{,}05$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$5\\%$ **liczby** $a$ to $0{,}05\\cdot a$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz całą liczbę $a$.",
+     "answer": 260,
+     "explain": "$a=13:0{,}05=260$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "liczba-z-procentu"
+   ],
+   "sketch": {
+    "alt": "Całość z części",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5% · x = 13"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: cena po zmianie procentowej. Dane i treść zmienione.",
+   "problem": "Rower kosztował $240$ zł. Cenę podniesiono o $15\\%$. Ile kosztuje rower po podwyżce?",
+   "solution": [
+    {
+     "explain": "Po podwyżce o $15\\%$ nowa cena to $115\\%$ starej. Zamieniamy to na mnożnik.",
+     "work": "$100\\%+15\\%=115\\%=1{,}15$"
+    },
+    {
+     "explain": "Mnożymy starą cenę przez mnożnik.",
+     "work": "$240\\cdot1{,}15=276\\text{ zł}$"
+    }
+   ],
+   "answer": "$276$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $276$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik (przez ile mnożysz starą cenę).",
+     "answer": 1.15,
+     "explain": "$100\\%+15\\%=115\\%=1{,}15$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz nową cenę.",
+     "answer": 276,
+     "explain": "$240\\cdot1{,}15=276$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "podwyzka"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,15"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: cena po zmianie procentowej. Dane i treść zmienione.",
+   "problem": "Telewizor kosztował $860$ zł. W wyprzedaży cenę obniżono o $35\\%$. Ile kosztuje telewizor w wyprzedaży?",
+   "solution": [
+    {
+     "explain": "Po obniżce o $35\\%$ nowa cena to $65\\%$ starej. Zamieniamy to na mnożnik.",
+     "work": "$100\\%-35\\%=65\\%=0{,}65$"
+    },
+    {
+     "explain": "Mnożymy starą cenę przez mnożnik.",
+     "work": "$860\\cdot0{,}65=559\\text{ zł}$"
+    }
+   ],
+   "answer": "$559$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $559$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik (przez ile mnożysz starą cenę).",
+     "answer": 0.65,
+     "explain": "$100\\%-35\\%=65\\%=0{,}65$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz nową cenę.",
+     "answer": 559,
+     "explain": "$860\\cdot0{,}65=559$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "obnizka"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,65"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: cena po zmianie procentowej. Dane i treść zmienione.",
+   "problem": "Bilet miesięczny kosztował $45$ zł i zdrożał o $12\\%$. Ile kosztuje teraz?",
+   "solution": [
+    {
+     "explain": "Po podwyżce o $12\\%$ nowa cena to $112\\%$ starej. Zamieniamy to na mnożnik.",
+     "work": "$100\\%+12\\%=112\\%=1{,}12$"
+    },
+    {
+     "explain": "Mnożymy starą cenę przez mnożnik.",
+     "work": "$45\\cdot1{,}12=50{,}40\\text{ zł}$"
+    }
+   ],
+   "answer": "$50{,}40$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $50{,}40$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik (przez ile mnożysz starą cenę).",
+     "answer": 1.12,
+     "explain": "$100\\%+12\\%=112\\%=1{,}12$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz nową cenę.",
+     "answer": 50.4,
+     "explain": "$45\\cdot1{,}12=50{,}40$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "podwyzka"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: cena po zmianie procentowej. Dane i treść zmienione.",
+   "problem": "Laptop kosztował $1250$ zł. Cenę obniżono o $8\\%$. Ile kosztuje laptop po obniżce?",
+   "solution": [
+    {
+     "explain": "Po obniżce o $8\\%$ nowa cena to $92\\%$ starej. Zamieniamy to na mnożnik.",
+     "work": "$100\\%-8\\%=92\\%=0{,}92$"
+    },
+    {
+     "explain": "Mnożymy starą cenę przez mnożnik.",
+     "work": "$1\\,250\\cdot0{,}92=1\\,150\\text{ zł}$"
+    }
+   ],
+   "answer": "$1\\,150$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1\\,150$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik (przez ile mnożysz starą cenę).",
+     "answer": 0.92,
+     "explain": "$100\\%-8\\%=92\\%=0{,}92$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz nową cenę.",
+     "answer": 1150,
+     "explain": "$1\\,250\\cdot0{,}92=1\\,150$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "obnizka"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,92"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: cena przed zmianą procentową. Dane i treść zmienione.",
+   "problem": "Po podwyżce o $15\\%$ karnet na basen kosztuje $92$ zł. Ile kosztował przed podwyżką?",
+   "solution": [
+    {
+     "explain": "Nie znamy starej ceny $x$. Po podwyżce o $15\\%$ jest ona mnożona przez $1{,}15$.",
+     "work": "$x\\cdot1{,}15=92$"
+    },
+    {
+     "explain": "Cofamy zmianę: dzielimy nową cenę przez mnożnik. (Odejmowanie procentu od nowej ceny dałoby zły wynik, bo procent liczono od starej ceny.)",
+     "work": "$x=92:1{,}15=80\\text{ zł}$"
+    }
+   ],
+   "answer": "$80$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $80$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$x\\cdot1{,}15=92$"
+      },
+      {
+       "text": "$x=92\\cdot1{,}15$"
+      },
+      {
+       "text": "$x=92-0{,}15\\cdot92$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Procent liczono od starej ceny $x$, więc to $x$ mnożymy przez $1{,}15$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę przed zmianą.",
+     "answer": 80,
+     "explain": "$x=92:1{,}15=80$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przed-zmiana"
+   ],
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 1,15 = 92"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 10 (procenty). Dane i treść zmienione.",
+   "problem": "Po obniżce o $15\\%$ buty kosztują $204$ zł. Ile kosztowały przed obniżką?",
+   "solution": [
+    {
+     "explain": "Nie znamy starej ceny $x$. Po obniżce o $15\\%$ jest ona mnożona przez $0{,}85$.",
+     "work": "$x\\cdot0{,}85=204$"
+    },
+    {
+     "explain": "Cofamy zmianę: dzielimy nową cenę przez mnożnik. (Odejmowanie procentu od nowej ceny dałoby zły wynik, bo procent liczono od starej ceny.)",
+     "work": "$x=204:0{,}85=240\\text{ zł}$"
+    }
+   ],
+   "answer": "$240$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$x\\cdot0{,}85=204$"
+      },
+      {
+       "text": "$x=204\\cdot0{,}85$"
+      },
+      {
+       "text": "$x=204+0{,}15\\cdot204$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Procent liczono od starej ceny $x$, więc to $x$ mnożymy przez $0{,}85$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę przed zmianą.",
+     "answer": 240,
+     "explain": "$x=204:0{,}85=240$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przed-zmiana"
+   ],
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 0,85 = 204"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: cena przed zmianą procentową. Dane i treść zmienione.",
+   "problem": "Po podwyżce o $8\\%$ czynsz wynosi $1350$ zł. Ile wynosił przed podwyżką?",
+   "solution": [
+    {
+     "explain": "Nie znamy starej ceny $x$. Po podwyżce o $8\\%$ jest ona mnożona przez $1{,}08$.",
+     "work": "$x\\cdot1{,}08=1\\,350$"
+    },
+    {
+     "explain": "Cofamy zmianę: dzielimy nową cenę przez mnożnik. (Odejmowanie procentu od nowej ceny dałoby zły wynik, bo procent liczono od starej ceny.)",
+     "work": "$x=1\\,350:1{,}08=1\\,250\\text{ zł}$"
+    }
+   ],
+   "answer": "$1\\,250$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1\\,250$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$x\\cdot1{,}08=1\\,350$"
+      },
+      {
+       "text": "$x=1\\,350\\cdot1{,}08$"
+      },
+      {
+       "text": "$x=1\\,350-0{,}08\\cdot1\\,350$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Procent liczono od starej ceny $x$, więc to $x$ mnożymy przez $1{,}08$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę przed zmianą.",
+     "answer": 1250,
+     "explain": "$x=1\\,350:1{,}08=1\\,250$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przed-zmiana"
+   ],
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 1,08 = 1350"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: cena przed zmianą procentową. Dane i treść zmienione.",
+   "problem": "Po obniżce o $10\\%$ kurtka kosztuje $378$ zł. Ile kosztowała przed obniżką?",
+   "solution": [
+    {
+     "explain": "Nie znamy starej ceny $x$. Po obniżce o $10\\%$ jest ona mnożona przez $0{,}9$.",
+     "work": "$x\\cdot0{,}9=378$"
+    },
+    {
+     "explain": "Cofamy zmianę: dzielimy nową cenę przez mnożnik. (Odejmowanie procentu od nowej ceny dałoby zły wynik, bo procent liczono od starej ceny.)",
+     "work": "$x=378:0{,}9=420\\text{ zł}$"
+    }
+   ],
+   "answer": "$420$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $420$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje zadanie?",
+     "options": [
+      {
+       "text": "$x\\cdot0{,}9=378$"
+      },
+      {
+       "text": "$x=378\\cdot0{,}9$"
+      },
+      {
+       "text": "$x=378+0{,}1\\cdot378$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Procent liczono od starej ceny $x$, więc to $x$ mnożymy przez $0{,}9$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę przed zmianą.",
+     "answer": 420,
+     "explain": "$x=378:0{,}9=420$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przed-zmiana"
+   ],
+   "sketch": {
+    "alt": "Cofamy zmianę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 0,9 = 378"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: o ile procent jedna wielkość jest większa lub mniejsza od drugiej. Dane i treść zmienione.",
+   "problem": "W sklepie A książka kosztuje $63$ zł, a w sklepie B $70$ zł. O ile procent książka w sklepie A jest tańsza niż w sklepie B?",
+   "solution": [
+    {
+     "explain": "Liczymy różnicę.",
+     "work": "$63-70=-7$"
+    },
+    {
+     "explain": "Porównujemy z liczbą po słowie „od”, czyli z $70$: dzielimy różnicę przez nią.",
+     "work": "$\\frac{7}{70}\\cdot100\\%=10\\%$"
+    },
+    {
+     "explain": "Znak różnicy mówi, czy więcej, czy mniej.",
+     "work": "o $10\\%$ mniej"
+    }
+   ],
+   "answer": "o $10\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: o $10\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Przez którą liczbę dzielisz różnicę?",
+     "options": [
+      {
+       "text": "$70$"
+      },
+      {
+       "text": "$63$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Porównujemy **z** $70$ (po słowie „od”).",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent? Wpisz samą liczbę (bez znaku).",
+     "answer": 10,
+     "explain": "$\\frac{7}{70}\\cdot100\\%=10\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "o-ile-procent"
+   ],
+   "sketch": {
+    "alt": "Różnica przez liczbę po „od”",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 : 70 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: o ile procent jedna wielkość jest większa lub mniejsza od drugiej. Dane i treść zmienione.",
+   "problem": "W sklepie A książka kosztuje $63$ zł, a w sklepie B $70$ zł. O ile procent książka w sklepie B jest droższa niż w sklepie A? Zaokrąglij do części dziesiątych procentu.",
+   "solution": [
+    {
+     "explain": "Liczymy różnicę.",
+     "work": "$70-63=7$"
+    },
+    {
+     "explain": "Porównujemy z liczbą po słowie „od”, czyli z $63$: dzielimy różnicę przez nią.",
+     "work": "$\\frac{7}{63}\\cdot100\\%\\approx11{,}11\\%$"
+    },
+    {
+     "explain": "Znak różnicy mówi, czy więcej, czy mniej.",
+     "work": "o $11{,}11\\%$ więcej"
+    }
+   ],
+   "answer": "o $11{,}1\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: o $11{,}1\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Przez którą liczbę dzielisz różnicę?",
+     "options": [
+      {
+       "text": "$63$"
+      },
+      {
+       "text": "$70$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Porównujemy **z** $63$ (po słowie „od”).",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent? Wpisz samą liczbę (bez znaku).",
+     "answer": 11.1,
+     "explain": "$\\frac{7}{63}\\cdot100\\%=11{,}11\\%$.",
+     "step": 1,
+     "suffix": "$\\%$",
+     "tolerance": 0.05
+    }
+   ],
+   "formulas": [
+    "o-ile-procent"
+   ],
+   "sketch": {
+    "alt": "Różnica przez liczbę po „od”",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 : 63 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: o ile procent jedna wielkość jest większa lub mniejsza od drugiej. Dane i treść zmienione.",
+   "problem": "Pensja wzrosła z $3000$ zł do $3600$ zł. O ile procent wzrosła?",
+   "solution": [
+    {
+     "explain": "Liczymy różnicę.",
+     "work": "$3\\,600-3\\,000=600$"
+    },
+    {
+     "explain": "Porównujemy z liczbą po słowie „od”, czyli z $3\\,000$: dzielimy różnicę przez nią.",
+     "work": "$\\frac{600}{3\\,000}\\cdot100\\%=20\\%$"
+    },
+    {
+     "explain": "Znak różnicy mówi, czy więcej, czy mniej.",
+     "work": "o $20\\%$ więcej"
+    }
+   ],
+   "answer": "o $20\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: o $20\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Przez którą liczbę dzielisz różnicę?",
+     "options": [
+      {
+       "text": "$3\\,000$"
+      },
+      {
+       "text": "$3\\,600$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Porównujemy **z** $3\\,000$ (po słowie „od”).",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent? Wpisz samą liczbę (bez znaku).",
+     "answer": 20,
+     "explain": "$\\frac{600}{3\\,000}\\cdot100\\%=20\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "o-ile-procent"
+   ],
+   "sketch": {
+    "alt": "Różnica przez liczbę po „od”",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "600 : 3000 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: o ile procent jedna wielkość jest większa lub mniejsza od drugiej. Dane i treść zmienione.",
+   "problem": "Liczba uczniów koła spadła z $65$ do $52$. O ile procent spadła?",
+   "solution": [
+    {
+     "explain": "Liczymy różnicę.",
+     "work": "$52-65=-13$"
+    },
+    {
+     "explain": "Porównujemy z liczbą po słowie „od”, czyli z $65$: dzielimy różnicę przez nią.",
+     "work": "$\\frac{13}{65}\\cdot100\\%=20\\%$"
+    },
+    {
+     "explain": "Znak różnicy mówi, czy więcej, czy mniej.",
+     "work": "o $20\\%$ mniej"
+    }
+   ],
+   "answer": "o $20\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: o $20\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Przez którą liczbę dzielisz różnicę?",
+     "options": [
+      {
+       "text": "$65$"
+      },
+      {
+       "text": "$52$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Porównujemy **z** $65$ (po słowie „od”).",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent? Wpisz samą liczbę (bez znaku).",
+     "answer": 20,
+     "explain": "$\\frac{13}{65}\\cdot100\\%=20\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "o-ile-procent"
+   ],
+   "sketch": {
+    "alt": "Różnica przez liczbę po „od”",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "13 : 65 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kolejne zmiany procentowe. Dane i treść zmienione.",
+   "problem": "Cenę kurtki ($300$ zł) podniesiono o $20\\%$, a potem obniżono o $10\\%$. Ile kosztuje kurtka? O ile procent zmieniła się cena w stosunku do początkowej?",
+   "solution": [
+    {
+     "explain": "Każdą zmianę zamieniamy na mnożnik.",
+     "work": "$+20\\%\\ \\to\\ 1{,}2,\\qquad -10\\%\\ \\to\\ 0{,}9$"
+    },
+    {
+     "explain": "Druga zmiana liczy się od ceny **po** pierwszej, więc mnożniki mnożymy.",
+     "work": "$300\\cdot1{,}2\\cdot0{,}9=324\\text{ zł}$"
+    },
+    {
+     "explain": "Łączna zmiana: mnożnik razem minus $1$.",
+     "work": "$1{,}2\\cdot0{,}9=1{,}08$, czyli wzrost o $8\\%$"
+    }
+   ],
+   "answer": "$324$ zł, wzrost o $8\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $324$ zł, wzrost o $8\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Pomnóż oba mnożniki. Ile wynosi mnożnik łączny?",
+     "answer": 1.08,
+     "explain": "$1{,}2\\cdot0{,}9=1{,}08$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę po obu zmianach.",
+     "answer": 324,
+     "explain": "$300\\cdot1{,}08=324$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent łącznie zmieniła się cena? Wpisz liczbę bez znaku.",
+     "answer": 8,
+     "explain": "$1{,}08-1$ to zmiana o $8\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "kolejne"
+   ],
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,2",
+       "· 0,9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kolejne zmiany procentowe. Dane i treść zmienione.",
+   "problem": "Cenę roweru ($800$ zł) obniżono o $25\\%$, a po miesiącu nową cenę obniżono jeszcze o $20\\%$. Ile kosztuje rower i o ile procent jest tańszy niż na początku?",
+   "solution": [
+    {
+     "explain": "Każdą zmianę zamieniamy na mnożnik.",
+     "work": "$-25\\%\\ \\to\\ 0{,}75,\\qquad -20\\%\\ \\to\\ 0{,}8$"
+    },
+    {
+     "explain": "Druga zmiana liczy się od ceny **po** pierwszej, więc mnożniki mnożymy.",
+     "work": "$800\\cdot0{,}75\\cdot0{,}8=480\\text{ zł}$"
+    },
+    {
+     "explain": "Łączna zmiana: mnożnik razem minus $1$.",
+     "work": "$0{,}75\\cdot0{,}8=0{,}6$, czyli spadek o $40\\%$"
+    }
+   ],
+   "answer": "$480$ zł, spadek o $40\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $480$ zł, spadek o $40\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Pomnóż oba mnożniki. Ile wynosi mnożnik łączny?",
+     "answer": 0.6,
+     "explain": "$0{,}75\\cdot0{,}8=0{,}6$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę po obu zmianach.",
+     "answer": 480,
+     "explain": "$800\\cdot0{,}6=480$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent łącznie zmieniła się cena? Wpisz liczbę bez znaku.",
+     "answer": 40,
+     "explain": "$0{,}6-1$ to zmiana o $40\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "kolejne"
+   ],
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,75",
+       "· 0,8"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kolejne zmiany procentowe. Dane i treść zmienione.",
+   "problem": "Akcje warte $250$ zł zdrożały o $10\\%$, a następnego dnia znowu o $10\\%$. Ile są warte? O ile procent zdrożały łącznie?",
+   "solution": [
+    {
+     "explain": "Każdą zmianę zamieniamy na mnożnik.",
+     "work": "$+10\\%\\ \\to\\ 1{,}1,\\qquad +10\\%\\ \\to\\ 1{,}1$"
+    },
+    {
+     "explain": "Druga zmiana liczy się od ceny **po** pierwszej, więc mnożniki mnożymy.",
+     "work": "$250\\cdot1{,}1\\cdot1{,}1=302{,}50\\text{ zł}$"
+    },
+    {
+     "explain": "Łączna zmiana: mnożnik razem minus $1$.",
+     "work": "$1{,}1\\cdot1{,}1=1{,}21$, czyli wzrost o $21\\%$"
+    }
+   ],
+   "answer": "$302{,}50$ zł, wzrost o $21\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $302{,}50$ zł, wzrost o $21\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Pomnóż oba mnożniki. Ile wynosi mnożnik łączny?",
+     "answer": 1.21,
+     "explain": "$1{,}1\\cdot1{,}1=1{,}21$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz cenę po obu zmianach.",
+     "answer": 302.5,
+     "explain": "$250\\cdot1{,}21=302{,}50$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent łącznie zmieniła się cena? Wpisz liczbę bez znaku.",
+     "answer": 21,
+     "explain": "$1{,}21-1$ to zmiana o $21\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "kolejne"
+   ],
+   "sketch": {
+    "alt": "Mnożniki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,1",
+       "· 1,1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: punkty procentowe a procenty. Dane i treść zmienione.",
+   "problem": "Stopa bezrobocia w powiecie wzrosła z $6\\%$ do $9\\%$. O ile punktów procentowych i o ile procent wzrosła?",
+   "solution": [
+    {
+     "explain": "Punkty procentowe to zwykła różnica procentów.",
+     "work": "$9\\%-6\\%=3$ punkty procentowe"
+    },
+    {
+     "explain": "Procent zmiany liczymy względem starej wartości $6\\%$.",
+     "work": "$\\frac{3}{6}\\cdot100\\%=50\\%$"
+    }
+   ],
+   "answer": "o $3$ punkty procentowe, czyli o $50\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: o $3$ punkty procentowe, czyli o $50\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "O ile punktów procentowych zmieniła się wartość? (Spadek wpisz z minusem.)",
+     "answer": 3,
+     "explain": "$9-6=3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent zmieniła się wartość? Wpisz liczbę bez znaku.",
+     "answer": 50,
+     "explain": "$\\frac{3}{6}\\cdot100\\%=50\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "punkty-procentowe"
+   ],
+   "sketch": {
+    "alt": "Dwie wielkości",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9 − 6 = punkty procentowe",
+       "różnica : 6 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: punkty procentowe a procenty. Dane i treść zmienione.",
+   "problem": "Poparcie dla projektu spadło z $25\\%$ do $20\\%$ ankietowanych. O ile punktów procentowych i o ile procent spadło?",
+   "solution": [
+    {
+     "explain": "Punkty procentowe to zwykła różnica procentów.",
+     "work": "$20\\%-25\\%=-5$ punktów procentowych"
+    },
+    {
+     "explain": "Procent zmiany liczymy względem starej wartości $25\\%$.",
+     "work": "$\\frac{5}{25}\\cdot100\\%=20\\%$"
+    }
+   ],
+   "answer": "o $5$ punktów procentowych, czyli o $20\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: o $5$ punktów procentowych, czyli o $20\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "O ile punktów procentowych zmieniła się wartość? (Spadek wpisz z minusem.)",
+     "answer": -5,
+     "explain": "$20-25=-5$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent zmieniła się wartość? Wpisz liczbę bez znaku.",
+     "answer": 20,
+     "explain": "$\\frac{5}{25}\\cdot100\\%=20\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "punkty-procentowe"
+   ],
+   "sketch": {
+    "alt": "Dwie wielkości",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "20 − 25 = punkty procentowe",
+       "różnica : 25 · 100%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: punkty procentowe a procenty. Dane i treść zmienione.",
+   "problem": "Oprocentowanie kredytu wzrosło z $4\\%$ do $5\\%$. O ile punktów procentowych i o ile procent wzrosło?",
+   "solution": [
+    {
+     "explain": "Punkty procentowe to zwykła różnica procentów.",
+     "work": "$5\\%-4\\%=1$ punkt procentowy"
+    },
+    {
+     "explain": "Procent zmiany liczymy względem starej wartości $4\\%$.",
+     "work": "$\\frac{1}{4}\\cdot100\\%=25\\%$"
+    }
+   ],
+   "answer": "o $1$ punkt procentowy, czyli o $25\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: o $1$ punkt procentowy, czyli o $25\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "O ile punktów procentowych zmieniła się wartość? (Spadek wpisz z minusem.)",
+     "answer": 1,
+     "explain": "$5-4=1$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "O ile procent zmieniła się wartość? Wpisz liczbę bez znaku.",
+     "answer": 25,
+     "explain": "$\\frac{1}{4}\\cdot100\\%=25\\%$.",
+     "step": 1,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "punkty-procentowe"
+   ],
+   "sketch": {
+    "alt": "Dwie wielkości",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 − 4 = punkty procentowe",
+       "różnica : 4 · 100%"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}
