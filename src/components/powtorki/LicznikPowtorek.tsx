@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
-import { doPowtorkiDzis, synchronizujPowtorki, useStanPowtorek } from "@/lib/powtorki";
+import { czyFiszka } from "@/lib/idPowtorki";
+import { doPowtorkiDzis, synchronizujPowtorki, teoriaNaDzis, useStanPowtorek, type StanPowtorek } from "@/lib/powtorki";
 
 function subskrybujMinute(cb: () => void) {
   const t = setInterval(cb, 30_000);
@@ -27,20 +28,34 @@ function Ikona() {
   );
 }
 
+type FiszkaSpis = { id: string; lekcje: string[] };
+
+/** Ile jest na dziś: zadania z terminem do końca dnia i fiszki teorii (zaległe + nowe do limitu). */
+export function naDzis(stan: StanPowtorek, fiszki: FiszkaSpis[], teraz: Date) {
+  const zadania = doPowtorkiDzis(stan, teraz, (id) => !czyFiszka(id));
+  const { stare, nowe } = teoriaNaDzis(stan, fiszki, teraz);
+  return { zadania, teoria: [...stare, ...nowe], nowe };
+}
+
 const odmianaPowtorek = (n: number) => (n === 1 ? "powtórka" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "powtórki" : "powtórek");
 
 /** Wyróżniony odnośnik „Powtórki” w nagłówku z liczbą powtórek zaplanowanych na dziś.
  *  Pomarańczowy, gdy coś czeka; zielony z ✓, gdy na dziś wszystko zrobione. Przy wczytaniu strony łączy powtórki z kontem. */
-export default function LicznikPowtorek() {
+export default function LicznikPowtorek({ fiszki }: { fiszki: FiszkaSpis[] }) {
   const stan = useStanPowtorek();
   const minuta = useMinuta();
   useEffect(() => {
     void synchronizujPowtorki();
   }, []);
   const gotowe = stan !== null && minuta > 0;
-  const ile = gotowe ? doPowtorkiDzis(stan, new Date(minuta * 60_000)).length : 0;
+  const dzis = gotowe ? naDzis(stan, fiszki, new Date(minuta * 60_000)) : null;
+  const ile = dzis ? dzis.zadania.length + dzis.teoria.length : 0;
   const czeka = gotowe && ile > 0;
-  const opis = !gotowe ? "Powtórki" : czeka ? `Powtórki: ${ile} ${odmianaPowtorek(ile)} na dziś` : "Powtórki: na dziś wszystko zrobione";
+  const opis = !dzis
+    ? "Powtórki"
+    : czeka
+      ? `Powtórki: ${ile} ${odmianaPowtorek(ile)} na dziś (zadania: ${dzis.zadania.length}, teoria: ${dzis.teoria.length})`
+      : "Powtórki: na dziś wszystko zrobione";
   const styl = czeka
     ? "bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md shadow-orange-200 hover:from-amber-500 hover:to-orange-600"
     : gotowe

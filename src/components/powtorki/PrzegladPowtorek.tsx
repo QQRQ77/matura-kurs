@@ -1,22 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { rozbierzIdPowtorki } from "@/lib/idPowtorki";
-import { doPowtorkiDzis, koniecDnia, opanowany, termin, useStanPowtorek } from "@/lib/powtorki";
-import { useMinuta } from "./LicznikPowtorek";
+import { czyFiszka, rozbierzIdPowtorki } from "@/lib/idPowtorki";
+import { koniecDnia, NOWE_FISZKI_DZIENNIE, opanowany, teoriaNaDzis, termin, useStanPowtorek } from "@/lib/powtorki";
+import { naDzis as policzNaDzis, useMinuta } from "./LicznikPowtorek";
 
 type Lekcja = { id: string; tytul: string; sciezka: boolean; dzial: string; href: string; ile: number };
 
 const DNI = 7;
 
 /** Lista powtórek: ile na dziś, plan na najbliższy tydzień i lekcje z zadaniami do powtórzenia. */
-export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
+export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[]; fiszki: { id: string; lekcje: string[] }[] }) {
   const stan = useStanPowtorek();
   const minuta = useMinuta();
   if (!stan || !minuta) return <p className="text-slate-500">Wczytuję powtórki…</p>;
   const teraz = new Date(minuta * 60_000);
 
-  const wpisy = Object.entries(stan.karty).filter(([id]) => lekcje.some((l) => l.id === rozbierzIdPowtorki(id)?.lekcja));
+  const idsFiszek = new Set(fiszki.map((f) => f.id));
+  const wpisy = Object.entries(stan.karty).filter(([id]) => !czyFiszka(id) && lekcje.some((l) => l.id === rozbierzIdPowtorki(id)?.lekcja));
+  const wpisyTeorii = Object.entries(stan.karty).filter(([id]) => idsFiszek.has(id));
   if (wpisy.length === 0)
     return (
       <div className="rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-slate-700">
@@ -29,7 +31,9 @@ export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
       </div>
     );
 
-  const naDzis = doPowtorkiDzis(stan, teraz);
+  const dzis = policzNaDzis(stan, fiszki, teraz);
+  const naDzis = dzis.zadania;
+  const teoria = teoriaNaDzis(stan, fiszki, teraz);
   const dzienKonca = (i: number) => {
     const d = new Date(teraz);
     d.setDate(d.getDate() + i);
@@ -42,11 +46,11 @@ export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
     d.setDate(d.getDate() + i);
     return {
       etykieta: i === 0 ? "dziś" : i === 1 ? "jutro" : d.toLocaleDateString("pl-PL", { weekday: "short" }),
-      ile: wpisy.filter(([, w]) => termin(w).getTime() > od && termin(w).getTime() <= doo).length,
+      ile: [...wpisy, ...wpisyTeorii].filter(([, w]) => termin(w).getTime() > od && termin(w).getTime() <= doo).length,
     };
   });
   const maks = Math.max(1, ...plan.map((p) => p.ile));
-  const opanowane = wpisy.filter(([, w]) => opanowany(w)).length;
+  const opanowane = [...wpisy, ...wpisyTeorii].filter(([, w]) => opanowany(w)).length;
 
   const wiersze = lekcje
     .map((l) => {
@@ -62,11 +66,13 @@ export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-amber-50 p-4 text-amber-900">
           <p className="text-sm font-semibold">Na dziś</p>
-          <p className="text-3xl font-bold">{naDzis.length}</p>
+          <p className="text-3xl font-bold">{naDzis.length + dzis.teoria.length}</p>
+          <p className="text-xs">zadania: {naDzis.length} · teoria: {dzis.teoria.length}</p>
         </div>
         <div className="rounded-xl bg-indigo-50 p-4 text-indigo-900">
           <p className="text-sm font-semibold">W powtórkach</p>
-          <p className="text-3xl font-bold">{wpisy.length}</p>
+          <p className="text-3xl font-bold">{wpisy.length + wpisyTeorii.length}</p>
+          <p className="text-xs">zadania: {wpisy.length} · fiszki: {wpisyTeorii.length}</p>
         </div>
         <div className="rounded-xl bg-emerald-50 p-4 text-emerald-900">
           <p className="text-sm font-semibold">Opanowane</p>
@@ -77,11 +83,29 @@ export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
 
       {pierwsza ? (
         <Link href={`/powtorki/${pierwsza.id}`} className="mt-5 inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
-          🔁 Zacznij powtórkę: {pierwsza.tytul} ({pierwsza.dzis})
+          🔁 Zacznij powtórkę zadań: {pierwsza.tytul} ({pierwsza.dzis})
         </Link>
       ) : (
-        <p className="mt-5 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-900">Na dziś wszystko powtórzone. Wróć jutro!</p>
+        <p className="mt-5 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-900">Zadania na dziś powtórzone.{dzis.teoria.length === 0 && " Wróć jutro!"}</p>
       )}
+
+      <h2 className="mt-8 text-xl font-bold">Teoria: fiszki</h2>
+      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border-2 border-teal-200 bg-teal-50/50 p-4">
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-teal-900">🃏 Wzory, pojęcia, pułapki i karta wzorów CKE</p>
+          <p className="text-sm text-slate-600">
+            Na dziś: {teoria.stare.length} do powtórki i {teoria.nowe.length} nowych. W powtórkach: {wpisyTeorii.length} z {fiszki.length} fiszek.
+            {teoria.czekajace > teoria.nowe.length && ` Kolejne nowe fiszki dojdą jutro (do ${NOWE_FISZKI_DZIENNIE} dziennie).`}
+          </p>
+        </div>
+        {teoria.stare.length + teoria.nowe.length > 0 ? (
+          <Link href="/powtorki/teoria" className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">
+            Powtórz teorię ({teoria.stare.length + teoria.nowe.length})
+          </Link>
+        ) : (
+          <span className="text-sm text-emerald-700">✓ na dziś gotowe</span>
+        )}
+      </div>
 
       <h2 className="mt-8 text-xl font-bold">Plan na tydzień</h2>
       <div className="mt-3 flex h-36 items-end gap-2 rounded-xl border border-slate-200 bg-white p-4" role="list" aria-label="Liczba powtórek w kolejnych dniach">
@@ -94,7 +118,7 @@ export default function PrzegladPowtorek({ lekcje }: { lekcje: Lekcja[] }) {
         ))}
       </div>
 
-      <h2 className="mt-8 text-xl font-bold">Lekcje</h2>
+      <h2 className="mt-8 text-xl font-bold">Zadania z lekcji</h2>
       <ul className="mt-3 space-y-2" style={{ listStyle: "none", paddingLeft: 0 }}>
         {wiersze.map((l) => (
           <li key={l.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
