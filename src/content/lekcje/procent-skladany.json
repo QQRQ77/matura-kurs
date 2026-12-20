@@ -1,0 +1,3558 @@
+{
+ "schemaVersion": 1,
+ "id": "liczby-procent-skladany",
+ "module": {
+  "number": 1,
+  "title": "Liczby rzeczywiste"
+ },
+ "title": "Procent składany, lokaty i kredyty",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "Liczby rzeczywiste: stosuje obliczenia procentowe w sytuacjach praktycznych, w tym oblicza odsetki, kwotę lokaty po kilku okresach kapitalizacji i koszt kredytu",
+  "Stosuje wzór na procent składany (karta wzorów CKE), także przy kapitalizacji częstszej niż roczna",
+  "Rozwiązuje zadania o spadku wartości o stały procent"
+ ],
+ "examContext": "Zadanie o lokacie albo kolejnych zmianach procentowych jest w większości arkuszy matury podstawowej formuły 2023, zwykle jako zadanie zamknięte za 1 punkt (np. maj 2024, zad. 10, a także arkusze próbne i czerwcowe). Wzór na procent składany $K_n=K\\left(1+\\frac{p}{100}\\right)^n$ jest na karcie wzorów CKE, ale trzeba wiedzieć, co wstawić: mnożnik, liczbę okresów, podział procentu przy kapitalizacji kwartalnej. Ten sam mechanizm wraca w ciągu geometrycznym i w zadaniach o spadku wartości.",
+ "goals": [
+  "Obliczać odsetki z lokaty rocznej, także po podatku $19\\%$.",
+  "Stosować wzór na procent składany z karty CKE i liczyć potęgę mnożnika na prostym kalkulatorze.",
+  "Liczyć lokaty z kapitalizacją półroczną, kwartalną i miesięczną.",
+  "Wyznaczać kapitał początkowy, oprocentowanie i liczbę lat.",
+  "Liczyć spadek wartości o stały procent i koszt kredytu."
+ ],
+ "formulas": {
+  "procent": {
+   "name": "Procent to setna część",
+   "tex": "p\\%=\\frac{p}{100}",
+   "note": "$1\\%=\\frac1{100}=0{,}01$, $25\\%=\\frac{25}{100}=\\frac14$, $150\\%=1{,}5$"
+  },
+  "odsetki": {
+   "name": "Odsetki za jeden okres",
+   "tex": "\\text{odsetki}=K\\cdot\\frac{p}{100}",
+   "note": "bank dopisuje $p\\%$ kapitału $K$; po roku masz $K\\cdot\\left(1+\\frac{p}{100}\\right)$"
+  },
+  "podatek": {
+   "name": "Podatek od zysków (19%)",
+   "tex": "\\text{zysk netto}=0{,}81\\cdot\\text{odsetki}",
+   "note": "podatek zabiera $19\\%$ odsetek, zostaje $81\\%$; kapitału podatek nie dotyczy"
+  },
+  "procent-skladany": {
+   "name": "Procent składany (karta CKE)",
+   "tex": "K_n=K\\cdot\\left(1+\\frac{p}{100}\\right)^n",
+   "note": "co rok kapitał mnoży się przez ten sam mnożnik; odsetki zarabiają kolejne odsetki"
+  },
+  "kapitalizacja": {
+   "name": "Kapitalizacja k razy w roku",
+   "tex": "K_n=K\\cdot\\left(1+\\frac{p}{100\\cdot k}\\right)^{k\\cdot n}",
+   "note": "procent roczny dzielisz na $k$ okresów, a okresów jest $k$ razy więcej niż lat (kwartalna: $k=4$, miesięczna: $k=12$)"
+  },
+  "kapital-poczatkowy": {
+   "name": "Kapitał początkowy",
+   "tex": "K=\\frac{K_n}{\\left(1+\\frac{p}{100}\\right)^n}",
+   "note": "cofamy lata lokaty: dzielimy przez mnożnik tyle razy, ile było okresów"
+  },
+  "spadek": {
+   "name": "Spadek wartości o p% rocznie",
+   "tex": "W_n=W\\cdot\\left(1-\\frac{p}{100}\\right)^n",
+   "note": "jak procent składany, ale mnożnik jest mniejszy od $1$: samochód tracący $20\\%$ rocznie to mnożenie przez $0{,}8$ co rok"
+  },
+  "kolejne": {
+   "name": "Kilka zmian po kolei",
+   "tex": "a\\cdot\\left(1+\\frac{p}{100}\\right)\\cdot\\left(1+\\frac{q}{100}\\right)",
+   "note": "mnożniki się mnoży, a nie dodaje procenty: $+20\\%$ i $-20\\%$ to $1{,}2\\cdot0{,}8=0{,}96$"
+  }
+ },
+ "sections": [
+  {
+   "id": "odsetki",
+   "title": "Lokata na rok: odsetki",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/odsetki.svg",
+     "alt": "Skarbonka z kwotą 2000 zł. Strzałka „po roku, 5%”: bank dopisuje 100 zł odsetek, razem 2100 zł. Obok: podatek 19% zabiera 19 zł z odsetek, zostaje 81 zł.",
+     "caption": "Odsetki to procent wpłaconej kwoty. Podatek liczy się tylko od odsetek."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wpłacasz do banku $2000$ zł na lokatę roczną oprocentowaną na $5\\%$ w skali roku. Po roku bank dopisuje **odsetki**, czyli $5\\%$ wpłaconej kwoty:\n\n\n$$\n2000\\cdot0{,}05=100\\text{ zł}.\n$$\n\n\nNa koncie masz $2000+100=2100$ zł. Szybciej: $2000\\cdot1{,}05=2100$ zł – to ten sam mnożnik co przy podwyżce ceny.\n\nKilka słów, które pojawiają się w zadaniach:\n\n- **kapitał** $K$ – kwota, którą wpłacasz,\n- **oprocentowanie** $p\\%$ **w skali roku** – ile procent kapitału bank dopisze za cały rok,\n- **kapitalizacja** – moment, w którym bank dopisuje odsetki do kapitału (co rok, co kwartał, co miesiąc),\n- **podatek od zysków kapitałowych** (tzw. podatek Belki) – $19\\%$ **odsetek** zabiera państwo. Zostaje $81\\%$ odsetek.\n\nW zadaniu maturalnym zwykle jest napisane, czy podatek uwzględniamy. Gdy nic o nim nie ma, liczysz bez podatku.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "odsetki za rok",
+      "$K\\cdot\\frac{p}{100}$",
+      "$p\\%$ kapitału"
+     ],
+     [
+      "kwota po roku",
+      "$K\\cdot\\left(1+\\frac{p}{100}\\right)$",
+      "kapitał plus odsetki: mnożnik jak przy podwyżce"
+     ],
+     [
+      "odsetki po podatku",
+      "$0{,}81\\cdot\\text{odsetki}$",
+      "podatek $19\\%$ tylko od zysku"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wyjaśnij mi, jak działa lokata",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Wyjaśnij mi prostymi słowami, czym są kapitał, oprocentowanie w skali roku, odsetki, kapitalizacja i podatek od odsetek. Pokaż wszystko na jednej lokacie 3000 zł na 4% na rok. Na końcu zadaj mi 3 pytania."
+    },
+    {
+     "label": "Policz ze mną odsetki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 5 lokat rocznych (różne kwoty i oprocentowania). Przy każdej pytaj mnie po kolei: ile wynoszą odsetki, ile zostanie po podatku 19%, ile będzie na koncie. Podawaj po jednej i czekaj na odpowiedzi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Lokata $1500$ zł na $4\\%$ w skali roku. Ile wynoszą odsetki po roku (bez podatku)?",
+     "options": [
+      "$6$ zł",
+      "$60$ zł",
+      "$600$ zł",
+      "$1560$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$1500\\cdot0{,}04=60$ zł. $1560$ zł to cała kwota na koncie, a nie odsetki."
+    },
+    {
+     "id": "q1-2",
+     "question": "Odsetki wyniosły $200$ zł. Ile zostanie po podatku $19\\%$?",
+     "options": [
+      "$38$ zł",
+      "$162$ zł",
+      "$181$ zł",
+      "$219$ zł"
+     ],
+     "answer": 1,
+     "explanation": "Zostaje $81\\%$ odsetek: $200\\cdot0{,}81=162$ zł. $38$ zł to sam podatek."
+    },
+    {
+     "id": "q1-3",
+     "question": "Od czego liczy się podatek od lokaty?",
+     "options": [
+      "od wpłaconej kwoty",
+      "od odsetek",
+      "od całej kwoty na koncie",
+      "od oprocentowania"
+     ],
+     "answer": 1,
+     "explanation": "Podatek zabiera część zysku, czyli odsetek. Wpłacone pieniądze są i tak Twoje."
+    }
+   ]
+  },
+  {
+   "id": "procent-skladany",
+   "title": "Procent składany: odsetki od odsetek",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/skladany.svg",
+     "alt": "Wykres słupkowy przez 5 lat dla 1000 zł na 10%. Procent składany: 1000, 1100, 1210, 1331, 1464,10, 1610,51. Procent prosty (odsetki tylko od 1000 zł): 1000, 1100, 1200, 1300, 1400, 1500. Różnica rośnie z każdym rokiem.",
+     "caption": "Przy procencie składanym co rok mnożysz przez ten sam mnożnik, więc odsetki też zarabiają."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zostawiasz pieniądze w banku na kilka lat, a odsetki są co rok **dopisywane do kapitału**. W kolejnym roku bank liczy procent już od większej kwoty. To jest **procent składany**: odsetki zarabiają kolejne odsetki.\n\nPrzykład: $1000$ zł na $10\\%$ rocznie.\n\n- po 1 roku: $1000\\cdot1{,}1=1100$ zł,\n- po 2 latach: $1100\\cdot1{,}1=1210$ zł (a nie $1200$ zł!),\n- po 3 latach: $1210\\cdot1{,}1=1331$ zł.\n\nCo rok mnożysz przez ten sam mnożnik $1{,}1$, więc po $n$ latach mnożysz przez $1{,}1^n$. Ten wzór jest na **karcie wzorów CKE**:\n\n\n$$\nK_n=K\\cdot\\left(1+\\frac{p}{100}\\right)^n.\n$$\n\n\n$K$ to kapitał na początku, $p\\%$ to oprocentowanie roczne, $n$ to liczba lat, a $K_n$ to kwota po $n$ latach. Potęgę policzysz na prostym kalkulatorze, mnożąc kilka razy przez mnożnik (na wielu kalkulatorach wystarczy wpisać $1{,}1$, nacisnąć $\\times$, a potem kilka razy $=$).\n\nKwoty pieniędzy zaokrąglamy **do grosza** dopiero na końcu. Porównaj w widżecie procent składany z prostym, w którym odsetki liczy się zawsze od kwoty początkowej.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwota po $n$ latach (karta CKE)",
+      "$K_n=K\\left(1+\\frac{p}{100}\\right)^n$",
+      "$n$ razy mnożysz przez ten sam mnożnik"
+     ],
+     [
+      "zysk z lokaty",
+      "$K_n-K$",
+      "kwota końcowa minus wpłata"
+     ],
+     [
+      "procent prosty (dla porównania)",
+      "$K+n\\cdot K\\cdot\\frac{p}{100}$",
+      "co rok te same odsetki od kwoty początkowej"
+     ]
+    ]
+   },
+   "widget": "lokata",
+   "aiPrompts": [
+    {
+     "label": "Pokaż mi procent składany rok po roku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Rozpisz mi lokatę 5000 zł na 6% rocznie z kapitalizacją roczną na 4 lata: rok po roku, ile jest odsetek i ile na koncie. Potem pokaż, że to samo daje wzór K_n = K(1 + p/100)^n. Na końcu daj mi podobną lokatę do policzenia samodzielnie."
+    },
+    {
+     "label": "Trening wzoru z karty",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 6 lokat z kapitalizacją roczną (kwota, procent, liczba lat). Przy każdej najpierw zapytaj o mnożnik, potem o wykładnik, a na końcu o wynik zaokrąglony do grosza. Po jednej lokacie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$2000$ zł na $5\\%$ rocznie, kapitalizacja roczna. Ile będzie po $2$ latach?",
+     "options": [
+      "$2200$ zł",
+      "$2205$ zł",
+      "$2100$ zł",
+      "$2010$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$2000\\cdot1{,}05^2=2000\\cdot1{,}1025=2205$ zł. $2200$ zł to procent prosty – bez odsetek od odsetek."
+    },
+    {
+     "id": "q2-2",
+     "question": "Które wyrażenie oznacza kwotę po $3$ latach z $800$ zł na $4\\%$ rocznie?",
+     "options": [
+      "$800\\cdot1{,}04\\cdot3$",
+      "$800\\cdot1{,}04^3$",
+      "$800\\cdot1{,}4^3$",
+      "$800\\cdot0{,}04^3$"
+     ],
+     "answer": 1,
+     "explanation": "Mnożnik $1{,}04$ trzy razy: $800\\cdot1{,}04^3$. $1{,}4$ to $40\\%$, a $0{,}04^3$ to same odsetki podniesione do potęgi."
+    },
+    {
+     "id": "q2-3",
+     "question": "Dlaczego po $2$ latach na $10\\%$ z $1000$ zł jest $1210$ zł, a nie $1200$ zł?",
+     "options": [
+      "bank pobiera opłatę",
+      "w drugim roku procent liczy się też od odsetek z pierwszego roku",
+      "oprocentowanie rośnie",
+      "to błąd zaokrąglenia"
+     ],
+     "answer": 1,
+     "explanation": "W drugim roku bank liczy $10\\%$ od $1100$ zł, czyli $110$ zł, a nie $100$ zł."
+    }
+   ]
+  },
+  {
+   "id": "kapitalizacja",
+   "title": "Kapitalizacja co kwartał i co miesiąc",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/kapitalizacja.svg",
+     "alt": "Oś roku podzielona na 4 kwartały. Oprocentowanie roczne 8%, w każdym kwartale bank dopisuje 2%. W ciągu 3 lat jest 12 kwartałów, więc mnożnik 1,02 do potęgi 12.",
+     "caption": "Procent roczny dzielisz na okresy, a okresów jest więcej niż lat."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Bank może dopisywać odsetki częściej niż raz w roku. Oprocentowanie jest zawsze podane **w skali roku**, więc:\n\n1. **dzielisz procent roczny** przez liczbę okresów w roku $k$: kwartalnie $k=4$, co pół roku $k=2$, co miesiąc $k=12$,\n2. **mnożysz liczbę lat** przez $k$, żeby dostać liczbę okresów.\n\nPrzykład: $5000$ zł na $8\\%$ rocznie z kapitalizacją kwartalną na $3$ lata. Na kwartał przypada $8\\%:4=2\\%$, a kwartałów jest $3\\cdot4=12$:\n\n\n$$\nK=5000\\cdot1{,}02^{12}\\approx6341{,}21\\text{ zł}.\n$$\n\n\nPrzy kapitalizacji rocznej byłoby $5000\\cdot1{,}08^3\\approx6298{,}56$ zł. Częstsza kapitalizacja daje trochę więcej, bo odsetki szybciej zaczynają zarabiać.\n\nWzór ogólny (nie ma go na karcie, ale wynika z wzoru z karty):\n\n\n$$\nK_n=K\\cdot\\left(1+\\frac{p}{100\\cdot k}\\right)^{k\\cdot n}.\n$$\n",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "procent na jeden okres",
+      "$\\frac{p}{k}\\,\\%$",
+      "roczny procent podzielony na okresy"
+     ],
+     [
+      "liczba okresów",
+      "$k\\cdot n$",
+      "okresy w roku razy liczba lat"
+     ],
+     [
+      "kwota końcowa",
+      "$K\\left(1+\\frac{p}{100k}\\right)^{kn}$",
+      "mnożnik okresu tyle razy, ile okresów"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wyjaśnij mi kapitalizację",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Wyjaśnij mi, czym różni się kapitalizacja roczna, półroczna, kwartalna i miesięczna. Na przykładzie 10 000 zł na 6% rocznie na 2 lata policz wszystkie cztery wyniki i pokaż, który jest najkorzystniejszy i dlaczego."
+    },
+    {
+     "label": "Ćwiczenie: procent na okres i liczba okresów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Podawaj mi lokaty typu „9% rocznie, kapitalizacja kwartalna, 2 lata”, a ja mam podać procent na okres i liczbę okresów. 8 rund, potem 2 pełne obliczenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Lokata na $6\\%$ w skali roku z kapitalizacją kwartalną. Ile procent bank dopisuje co kwartał?",
+     "options": [
+      "$6\\%$",
+      "$1{,}5\\%$",
+      "$2\\%$",
+      "$24\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$6\\%:4=1{,}5\\%$. Rok ma $4$ kwartały."
+    },
+    {
+     "id": "q3-2",
+     "question": "Ile okresów kapitalizacji ma lokata na $2$ lata z kapitalizacją miesięczną?",
+     "options": [
+      "$2$",
+      "$12$",
+      "$24$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "$2\\cdot12=24$ miesiące."
+    },
+    {
+     "id": "q3-3",
+     "question": "Które wyrażenie opisuje $1000$ zł po roku na $4\\%$ z kapitalizacją półroczną?",
+     "options": [
+      "$1000\\cdot1{,}04^2$",
+      "$1000\\cdot1{,}02^2$",
+      "$1000\\cdot1{,}02$",
+      "$1000\\cdot1{,}2^2$"
+     ],
+     "answer": 1,
+     "explanation": "Na pół roku $2\\%$, w roku są $2$ półrocza: $1000\\cdot1{,}02^2=1040{,}40$ zł."
+    }
+   ]
+  },
+  {
+   "id": "odwrotnie",
+   "title": "Zadania odwrotne: kapitał i oprocentowanie",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/odwrotnie.svg",
+     "alt": "Dwie strzałki. W prawo: kapitał K razy 1,05 do potęgi 3 daje K_3. W lewo: K_3 dzielone przez 1,05 do potęgi 3 daje K. Pod spodem: 10 000 razy m kwadrat = 11 025, więc m kwadrat = 1,1025, m = 1,05, oprocentowanie 5%.",
+     "caption": "Gdy szukasz kapitału, dzielisz. Gdy szukasz oprocentowania, wyznaczasz mnożnik."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem znasz kwotę końcową, a pytanie dotyczy tego, co było na początku albo jakie było oprocentowanie. Zawsze zaczynasz od wzoru z karty i wstawiasz to, co wiesz.\n\n**Szukasz kapitału początkowego $K$.** Ile trzeba wpłacić na $5\\%$ rocznie, żeby po $2$ latach mieć $11\\,025$ zł?\n\n\n$$\nK\\cdot1{,}05^2=11\\,025\\ \\Rightarrow\\ K=11\\,025:1{,}1025=10\\,000\\text{ zł}.\n$$\n\n\n**Szukasz oprocentowania.** Z $10\\,000$ zł po $2$ latach zrobiło się $10\\,816$ zł. Oznacz mnożnik przez $m$:\n\n\n$$\n10\\,000\\cdot m^2=10\\,816\\ \\Rightarrow\\ m^2=1{,}0816\\ \\Rightarrow\\ m=1{,}04.\n$$\n\n\nMnożnik $1{,}04$ oznacza oprocentowanie $4\\%$.\n\n**Szukasz liczby lat.** Ile lat musi leżeć $1000$ zł na $10\\%$, żeby było ponad $1500$ zł? Mnożysz kolejno: $1100$, $1210$, $1331$, $1464{,}10$, $1610{,}51$. Odpowiedź: $5$ lat.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kapitał początkowy",
+      "$K=\\frac{K_n}{\\left(1+\\frac{p}{100}\\right)^n}$",
+      "cofasz lata: dzielisz przez mnożnik do potęgi"
+     ],
+     [
+      "mnożnik z dwóch lat",
+      "$m=\\sqrt{\\frac{K_2}{K}}$",
+      "pierwiastek z ilorazu kwot"
+     ],
+     [
+      "oprocentowanie z mnożnika",
+      "$p\\%=(m-1)\\cdot100\\%$",
+      "mnożnik $1{,}04$ to $4\\%$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadania odwrotne krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 3 zadania, w których trzeba wyznaczyć kapitał początkowy, i 3, w których trzeba wyznaczyć oprocentowanie lokaty dwuletniej (ładne liczby, kapitalizacja roczna). Podawaj po jednym i prowadź mnie pytaniami, nie podając od razu wyniku."
+    },
+    {
+     "label": "Ile lat trzeba czekać?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 3 zadania typu „po ilu latach kwota przekroczy…”. Pokaż, jak to policzyć na prostym kalkulatorze, mnożąc rok po roku."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile trzeba wpłacić na $10\\%$ rocznie (kapitalizacja roczna), żeby po $2$ latach mieć $6050$ zł?",
+     "options": [
+      "$4840$ zł",
+      "$5000$ zł",
+      "$5445$ zł",
+      "$5500$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$K\\cdot1{,}21=6050$, więc $K=5000$ zł. $4840$ zł to $6050$ zł minus $20\\%$ – zła metoda."
+    },
+    {
+     "id": "q4-2",
+     "question": "Kwota $2500$ zł po $2$ latach urosła do $2704$ zł (kapitalizacja roczna). Oprocentowanie to",
+     "options": [
+      "$4\\%$",
+      "$8\\%$",
+      "$2\\%$",
+      "$4{,}16\\%$"
+     ],
+     "answer": 0,
+     "explanation": "$m^2=2704:2500=1{,}0816$, $m=1{,}04$, czyli $4\\%$. $8\\%$ to cały zysk z dwóch lat podzielony przez $2500$ zł."
+    },
+    {
+     "id": "q4-3",
+     "question": "Mnożnik roczny wynosi $1{,}035$. Jakie jest oprocentowanie?",
+     "options": [
+      "$35\\%$",
+      "$3{,}5\\%$",
+      "$0{,}35\\%$",
+      "$103{,}5\\%$"
+     ],
+     "answer": 1,
+     "explanation": "$1{,}035-1=0{,}035=3{,}5\\%$."
+    }
+   ]
+  },
+  {
+   "id": "spadek-kredyty",
+   "title": "Spadek wartości i kredyty",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/spadek.svg",
+     "alt": "Wykres słupkowy wartości samochodu: 60 000 zł, potem 48 000, 38 400, 30 720 zł – co rok o 20% mniej, czyli razy 0,8. Obok kredyt: pożyczasz 5000 zł, oddajesz 12 rat po 450 zł, czyli 5400 zł; koszt kredytu 400 zł.",
+     "caption": "Spadek o $p\\%$ rocznie to mnożnik mniejszy od $1$. Koszt kredytu to wszystko, co oddasz, minus to, co pożyczyłeś."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Spadek wartości.** Nowy samochód za $60\\,000$ zł traci co rok $20\\%$ wartości. Po roku jest wart $60\\,000\\cdot0{,}8=48\\,000$ zł. W drugim roku traci $20\\%$ z $48\\,000$ zł, a nie z $60\\,000$ zł. To ten sam mechanizm co procent składany, tylko mnożnik jest **mniejszy od 1**:\n\n\n$$\nW_n=W\\cdot\\left(1-\\frac{p}{100}\\right)^n,\\qquad 60\\,000\\cdot0{,}8^3=30\\,720\\text{ zł}.\n$$\n\n\nTak samo liczy się np. zanik leku w organizmie albo liczbę bakterii, które co godzinę giną.\n\n**Kredyt i pożyczka.** Bank pożycza pieniądze i dolicza odsetki. Gdy pożyczkę spłacasz jednorazowo po kilku latach z odsetkami składanymi, liczysz dokładnie jak lokatę: $2000$ zł na $10\\%$ rocznie na $2$ lata to $2000\\cdot1{,}21=2420$ zł do oddania.\n\nGdy spłacasz w ratach, **koszt kredytu** to suma wszystkich rat minus pożyczona kwota. Pożyczasz $5000$ zł i oddajesz $12$ rat po $450$ zł:\n\n\n$$\n12\\cdot450-5000=5400-5000=400\\text{ zł},\n$$\n\n\nczyli $\\frac{400}{5000}=8\\%$ pożyczonej kwoty.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wartość po $n$ latach spadku",
+      "$W\\left(1-\\frac{p}{100}\\right)^n$",
+      "co rok zostaje $100\\%-p\\%$ wartości z poprzedniego roku"
+     ],
+     [
+      "dług po $n$ latach",
+      "$K\\left(1+\\frac{p}{100}\\right)^n$",
+      "jak lokata, tylko to Ty płacisz odsetki"
+     ],
+     [
+      "koszt kredytu w ratach",
+      "$\\text{suma rat}-\\text{pożyczka}$",
+      "ile oddajesz ponad to, co dostałeś"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Spadek wartości na przykładach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 4 zadania o spadku wartości (samochód, telefon, lek w organizmie, liczba bakterii) z ładnymi liczbami. Przy każdym najpierw zapytaj o mnożnik, potem o wynik. Wyjaśnij, dlaczego nie można po prostu odjąć n·p%."
+    },
+    {
+     "label": "Policz ze mną koszt kredytu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Daj mi 3 oferty pożyczki (kwota, liczba rat, wysokość raty) i każ mi policzyć koszt kredytu w złotych i w procentach pożyczonej kwoty. Na końcu zapytaj, która oferta jest najtańsza."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Telefon za $2000$ zł traci co rok $25\\%$ wartości. Ile jest wart po $2$ latach?",
+     "options": [
+      "$1000$ zł",
+      "$1125$ zł",
+      "$1500$ zł",
+      "$1250$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$2000\\cdot0{,}75^2=2000\\cdot0{,}5625=1125$ zł. $1000$ zł to odjęcie $2\\cdot25\\%$ od ceny początkowej."
+    },
+    {
+     "id": "q5-2",
+     "question": "Mnożnik przy spadku wartości o $12\\%$ rocznie to",
+     "options": [
+      "$1{,}12$",
+      "$0{,}12$",
+      "$0{,}88$",
+      "$-0{,}12$"
+     ],
+     "answer": 2,
+     "explanation": "Zostaje $100\\%-12\\%=88\\%$, czyli $0{,}88$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Pożyczka $3000$ zł, spłata w $10$ ratach po $330$ zł. Koszt kredytu to",
+     "options": [
+      "$30$ zł",
+      "$300$ zł",
+      "$330$ zł",
+      "$3300$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$10\\cdot330-3000=3300-3000=300$ zł."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: siła procentu składanego",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/ciekawostki.svg",
+     "alt": "Trzy ramki. Reguła 72: przy 6% rocznie kwota podwaja się po około 72 : 6 = 12 latach. Grosz z naszej ery: 1 grosz na 1% rocznie przez 2000 lat to ponad 4 biliony złotych. Kredyt w karcie: 20% rocznie przez 5 lat podwaja dług z nawiązką (1,2 do piątej ≈ 2,49).",
+     "caption": "Mały procent przez długi czas daje ogromne liczby – w obie strony."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem: nie ma jej na maturze wprost, ale pomaga zrozumieć, dlaczego procent składany jest tak ważny.\n\n- **Reguła 72.** Żeby z grubsza sprawdzić, po ilu latach kwota się podwoi, podziel $72$ przez oprocentowanie. Przy $6\\%$: $72:6=12$ lat. Sprawdź: $1{,}06^{12}\\approx2{,}01$.\n- **Grosz z początku naszej ery.** Gdyby ktoś w roku $1$ wpłacił $1$ grosz na $1\\%$ rocznie z kapitalizacją roczną, po $2000$ latach byłoby $0{,}01\\cdot1{,}01^{2000}\\approx4{,}4\\cdot10^{6}$ zł, czyli ponad $4$ miliony złotych. Przy $2\\%$ byłoby to już około $1{,}6\\cdot10^{15}$ zł.\n- **Długi rosną tak samo.** Zadłużenie na karcie kredytowej na $20\\%$ rocznie po $5$ latach bez spłat rośnie $1{,}2^5\\approx2{,}49$ raza.\n- **Inflacja** działa jak spadek wartości pieniądza: przy inflacji $5\\%$ rocznie $100$ zł po $10$ latach „kupuje” tyle, co dziś około $61$ zł ($100:1{,}05^{10}$).\n- **Albert Einstein** miał podobno nazwać procent składany ósmym cudem świata – ale nie ma na to dowodu. To prawdopodobnie legenda.\n\nSprawdź w widżecie z części 2, jak bardzo rosną słupki przy długiej lokacie.",
+   "aiPrompts": [
+    {
+     "label": "Reguła 72 w praktyce",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Wyjaśnij mi regułę 72 i daj 5 oprocentowań do sprawdzenia: najpierw szacuję regułą, potem liczymy dokładnie na kalkulatorze. Porównaj wyniki."
+    },
+    {
+     "label": "Procent składany w życiu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Podaj mi 4 sytuacje z życia (oszczędzanie na emeryturę, kredyt na karcie, inflacja, raty 0%), w których procent składany ma duże znaczenie. Przy każdej daj mi jedno proste obliczenie do zrobienia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Według reguły $72$ kwota na $8\\%$ rocznie podwoi się po około",
+     "options": [
+      "$8$ latach",
+      "$9$ latach",
+      "$64$ latach",
+      "$80$ latach"
+     ],
+     "answer": 1,
+     "explanation": "$72:8=9$ lat. Sprawdzenie: $1{,}08^9\\approx2{,}0$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Dług $1000$ zł rośnie o $20\\%$ rocznie. Ile wynosi po $2$ latach bez spłat?",
+     "options": [
+      "$1400$ zł",
+      "$1440$ zł",
+      "$1200$ zł",
+      "$2400$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$1000\\cdot1{,}2^2=1440$ zł."
+    },
+    {
+     "id": "q6-3",
+     "question": "Inflacja wynosi $10\\%$ rocznie. Ile mniej więcej są warte dzisiejsze $121$ zł za $2$ lata (w dzisiejszych pieniądzach)?",
+     "options": [
+      "$100$ zł",
+      "$101$ zł",
+      "$97$ zł",
+      "$146$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$121:1{,}1^2=121:1{,}21=100$ zł."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/procent-skladany/pulapki.svg",
+     "alt": "Pięć błędów: procent prosty zamiast składanego (1000 + 2·100 zamiast 1000·1,1²); procent roczny bez dzielenia przy kapitalizacji kwartalnej; podatek liczony od całej kwoty; spadek o 20% przez 3 lata liczony jako 60%; zaokrąglanie w trakcie obliczeń.",
+     "caption": "Co okres mnożysz przez mnożnik. Zaokrąglasz dopiero na końcu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W zadaniach z lokat odpowiedzi zamknięte często pokazują wyniki z typowych pomyłek:\n\n1. **Procent prosty zamiast składanego.** Źle: $1000$ zł na $10\\%$ przez $2$ lata to $1000+2\\cdot100=1200$ zł. Dobrze: $1000\\cdot1{,}1^2=1210$ zł.\n2. **Brak dzielenia przy częstszej kapitalizacji.** Źle: $8\\%$ kwartalnie przez $12$ kwartałów, $1{,}08^{12}$. Dobrze: $2\\%$ na kwartał, $1{,}02^{12}$.\n3. **Podatek od całej kwoty.** Podatek $19\\%$ liczy się tylko od odsetek, nie od kapitału.\n4. **Spadki dodane.** Źle: trzy spadki po $20\\%$ to $60\\%$, więc zostaje $40\\%$. Dobrze: $0{,}8^3=0{,}512$, zostaje $51{,}2\\%$.\n5. **Zaokrąglanie po drodze.** Licz z pełnymi liczbami i zaokrąglij tylko wynik końcowy (do grosza).\n6. **Mnożnik $1{,}5$ zamiast $1{,}05$.** $5\\%$ to $0{,}05$, więc mnożnik to $1{,}05$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$1000+2\\cdot100=1200$",
+      "$1000\\cdot1{,}1^2=1210$",
+      "odsetki od odsetek"
+     ],
+     [
+      "$1{,}08^{12}$ (kwartalnie)",
+      "$1{,}02^{12}$",
+      "$8\\%:4=2\\%$ na kwartał"
+     ],
+     [
+      "podatek $19\\%$ od $K_n$",
+      "podatek $19\\%$ od $K_n-K$",
+      "podatek tylko od zysku"
+     ],
+     [
+      "$3\\cdot20\\%=60\\%$ spadku",
+      "$0{,}8^3=0{,}512$",
+      "każdy spadek od nowej wartości"
+     ],
+     [
+      "$5\\%\\to1{,}5$",
+      "$5\\%\\to1{,}05$",
+      "$5\\%=0{,}05$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd w obliczeniach lokaty",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Pokazuj mi po jednym rozwiązaniu zadania z lokatą lub spadkiem wartości, czasem poprawnym, czasem z typowym błędem (procent prosty, brak dzielenia przy kapitalizacji, podatek od całej kwoty, dodane spadki). Ja oceniam i poprawiam. 6 rund."
+    },
+    {
+     "label": "Test z lokat",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się procentu składanego: lokat, kredytów i spadku wartości. Tłumacz prostym językiem, krok po kroku, na przykładach z banku. Zmiany procentowe zapisuj jako mnożnik (np. 5% rocznie to ·1,05 co rok), a obliczenia rób tak, jak na prostym kalkulatorze. Zrób mi test 6 pytań ABCD z procentu składanego na poziomie matury podstawowej, z błędnymi odpowiedziami z typowych pomyłek. Po jednym, a na końcu podsumuj moje błędy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "$4000$ zł na $5\\%$ rocznie, kapitalizacja roczna, $2$ lata. Ile będzie na koncie?",
+     "options": [
+      "$4400$ zł",
+      "$4410$ zł",
+      "$4200$ zł",
+      "$9000$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$4000\\cdot1{,}05^2=4000\\cdot1{,}1025=4410$ zł."
+    },
+    {
+     "id": "q7-2",
+     "question": "Wartość maszyny spada co rok o $10\\%$. Po $2$ latach maszyna jest warta",
+     "options": [
+      "$80\\%$ wartości początkowej",
+      "$81\\%$ wartości początkowej",
+      "$90\\%$ wartości początkowej",
+      "$19\\%$ wartości początkowej"
+     ],
+     "answer": 1,
+     "explanation": "$0{,}9^2=0{,}81$, czyli $81\\%$."
+    },
+    {
+     "id": "q7-3",
+     "question": "Lokata: $3000$ zł, zysk przed podatkiem $150$ zł. Ile wynosi podatek $19\\%$?",
+     "options": [
+      "$28{,}50$ zł",
+      "$570$ zł",
+      "$598{,}50$ zł",
+      "$121{,}50$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$0{,}19\\cdot150=28{,}50$ zł. $570$ zł to podatek od kapitału – błąd."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Lokata roczna z podatkiem",
+   "problem": "Pani Ewa wpłaciła $4000$ zł na lokatę roczną oprocentowaną na $3\\%$ w skali roku. Od odsetek pobierany jest podatek $19\\%$. Ile pieniędzy wypłaci po roku?",
+   "steps": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$4\\,000\\cdot0{,}03=120\\text{ zł}$"
+    },
+    {
+     "explain": "Podatek zabiera $19\\%$ odsetek, więc zostaje $81\\%$ odsetek. Kapitału podatek nie dotyczy.",
+     "work": "$120\\cdot0{,}81=97{,}20\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki po podatku.",
+     "work": "$4\\,000+97{,}20=4\\,097{,}20\\text{ zł}$"
+    }
+   ],
+   "answer": "$4\\,097{,}20$ zł",
+   "sketch": {
+    "alt": "Lokata roczna",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki: 4000 · 0,03",
+       "po podatku: · 0,81",
+       "kapitał + odsetki"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odsetki",
+    "podatek"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Procent składany ze wzoru z karty",
+   "problem": "Na lokatę z kapitalizacją roczną wpłacono $5000$ zł na $6\\%$ w skali roku. Ile będzie na lokacie po $3$ latach (bez podatku)?",
+   "steps": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}06=1{,}06$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $3$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{3}=5\\,000\\cdot1{,}06^{3}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$K_{3}=5\\,955{,}08\\text{ zł}$"
+    }
+   ],
+   "answer": "$5\\,955{,}08$ zł",
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K = 5000, p = 6, n = 3",
+       "5000 · 1,06³"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Kapitalizacja kwartalna",
+   "problem": "Pan Tomasz wpłacił $8000$ zł na lokatę dwuletnią oprocentowaną na $6\\%$ w skali roku z kapitalizacją kwartalną. Ile będzie na lokacie po $2$ latach?",
+   "steps": [
+    {
+     "explain": "Kapitalizacja kwartalna: w każdym okresie bank dopisuje $6\\%:4=1{,}5\\%$. Okresów jest $2\\cdot4=8$.",
+     "work": "$\\text{procent na okres}=1{,}5\\%,\\quad \\text{okresów}=8$"
+    },
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}015=1{,}015$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $8$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{2}=8\\,000\\cdot1{,}015^{8}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{2}\\approx9\\,011{,}94\\text{ zł}$"
+    }
+   ],
+   "answer": "$9\\,011{,}94$ zł",
+   "sketch": {
+    "alt": "Kwartały",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6% : 4 = 1,5% na kwartał",
+       "2 · 4 = 8 kwartałów",
+       "8000 · 1,015⁸"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapitalizacja"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Ile trzeba wpłacić?",
+   "problem": "Ile trzeba wpłacić na lokatę oprocentowaną na $10\\%$ w skali roku z kapitalizacją roczną, żeby po $2$ latach mieć $14\\,520$ zł?",
+   "steps": [
+    {
+     "explain": "Nie znamy kapitału $K$. Zapisujemy wzór na procent składany z niewiadomą.",
+     "work": "$K\\cdot1{,}1^{2}=14\\,520$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożnika.",
+     "work": "$1{,}1^{2}=1{,}21$"
+    },
+    {
+     "explain": "Dzielimy kwotę końcową przez tę potęgę.",
+     "work": "$K=14\\,520:1{,}21=12\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$12\\,000$ zł",
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,1² = 14 520",
+       "K = 14 520 : 1,21"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapital-poczatkowy"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Jakie było oprocentowanie?",
+   "problem": "Po $2$ latach na lokacie z kapitalizacją roczną kwota $12\\,500$ zł wzrosła do $13\\,520$ zł. Oblicz oprocentowanie lokaty.",
+   "steps": [
+    {
+     "explain": "Zapisujemy wzór na procent składany. Niewiadomą jest mnożnik $m=1+\\frac{p}{100}$.",
+     "work": "$12\\,500\\cdot m^2=13\\,520$"
+    },
+    {
+     "explain": "Dzielimy przez kapitał początkowy.",
+     "work": "$m^2=13\\,520:12\\,500=1{,}0816$"
+    },
+    {
+     "explain": "Mnożnik jest dodatni, więc bierzemy pierwiastek.",
+     "work": "$m=\\sqrt{1{,}0816}=1{,}04$"
+    },
+    {
+     "explain": "Mnożnik minus $1$ to oprocentowanie.",
+     "work": "$1{,}04-1=0{,}04=4\\%$"
+    }
+   ],
+   "answer": "$4\\%$",
+   "sketch": {
+    "alt": "Mnożnik z dwóch lat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 500 · m² = 13 520",
+       "m = √1,0816"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Spadek wartości",
+   "problem": "Samochód kupiony za $45\\,000$ zł traci co roku $15\\%$ swojej wartości z poprzedniego roku. Ile będzie wart po $3$ latach?",
+   "steps": [
+    {
+     "explain": "Co rok wartość spada o $15\\%$, więc zostaje $85\\%$ wartości z poprzedniego roku: mnożnik $0{,}85$.",
+     "work": "$1-0{,}15=0{,}85$"
+    },
+    {
+     "explain": "Po $3$ latach mnożymy $3$ razy (spadki nie odejmują się od ceny początkowej, tylko od ceny z poprzedniego roku).",
+     "work": "$W_{3}=45\\,000\\cdot0{,}85^{3}$"
+    },
+    {
+     "explain": "Liczymy i zaokrąglamy.",
+     "work": "$W_{3}\\approx27\\,635{,}63\\text{ zł}$"
+    }
+   ],
+   "answer": "$27\\,635{,}63$ zł",
+   "sketch": {
+    "alt": "Mnożnik mniejszy od 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,85 co rok",
+       "45 000 · 0,85³"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "spadek"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Koszt kredytu",
+   "problem": "Pan Jan pożyczył $15\\,000$ zł i spłacił je w $24$ ratach po $650$ zł. Ile wyniósł koszt kredytu i jakim procentem pożyczonej kwoty jest ten koszt?",
+   "steps": [
+    {
+     "explain": "Liczymy, ile wszystkich pieniędzy oddasz bankowi.",
+     "work": "$24\\cdot650=15\\,600\\text{ zł}$"
+    },
+    {
+     "explain": "Koszt kredytu to nadwyżka ponad pożyczoną kwotę.",
+     "work": "$15\\,600-15\\,000=600\\text{ zł}$"
+    },
+    {
+     "explain": "Jakim procentem pożyczonej kwoty jest koszt? Część przez całość.",
+     "work": "$\\frac{600}{15\\,000}\\cdot100\\%=4\\%$"
+    }
+   ],
+   "answer": "$600$ zł, czyli $4\\%$",
+   "sketch": {
+    "alt": "Koszt kredytu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma rat: 24 · 650",
+       "minus pożyczka 15 000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ]
+  },
+  {
+   "id": "p8",
+   "title": "Po ilu latach?",
+   "problem": "Ile pełnych lat trzeba trzymać $2000$ zł na lokacie oprocentowanej na $8\\%$ w skali roku z kapitalizacją roczną, żeby kwota przekroczyła $2800$ zł?",
+   "steps": [
+    {
+     "explain": "Liczymy kwotę rok po roku, mnożąc przez $1{,}08$.",
+     "work": "$2000\\to2160\\to2332{,}80\\to2519{,}42\\to2720{,}98\\to2938{,}66$"
+    },
+    {
+     "explain": "Po $4$ latach jest jeszcze mniej niż $2800$ zł, po $5$ latach już więcej.",
+     "work": "$2000\\cdot1{,}08^4\\approx2720{,}98<2800,\\qquad 2000\\cdot1{,}08^5\\approx2938{,}66>2800$"
+    },
+    {
+     "explain": "Odpowiedź: trzeba czekać pełne $5$ lat.",
+     "work": "$n=5$"
+    }
+   ],
+   "answer": "$5$ lat",
+   "sketch": {
+    "alt": "Rok po roku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,08",
+       "· 1,08",
+       "… aż ponad 2800"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Lokata $2500$ zł na $4\\%$ w skali roku. Odsetki po roku (bez podatku) wynoszą",
+   "options": {
+    "A": "$10$ zł",
+    "B": "$100$ zł",
+    "C": "$2600$ zł",
+    "D": "$1000$ zł"
+   },
+   "answer": "B",
+   "explanation": "$2500\\cdot0{,}04=100$ zł.",
+   "sketch": {
+    "alt": "Odsetki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2500 · 0,04"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odsetki"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Kwotę $K$ wpłacono na $3$ lata na $7\\%$ w skali roku z kapitalizacją roczną. Kwota po $3$ latach to",
+   "options": {
+    "A": "$K\\cdot1{,}7^3$",
+    "B": "$K\\cdot1{,}07\\cdot3$",
+    "C": "$K\\cdot0{,}07^3$",
+    "D": "$K\\cdot1{,}07^3$"
+   },
+   "answer": "D",
+   "explanation": "Mnożnik $1{,}07$ trzy razy: $K\\cdot1{,}07^3$.",
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · (1 + p/100)ⁿ"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany – wybór wyrażenia. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na lokatę z kapitalizacją roczną wpłacono $10\\,000$ zł na $5\\%$ w skali roku. Po $2$ latach na lokacie będzie",
+   "options": {
+    "A": "$11\\,000$ zł",
+    "B": "$11\\,025$ zł",
+    "C": "$10\\,500$ zł",
+    "D": "$12\\,500$ zł"
+   },
+   "answer": "B",
+   "explanation": "$10\\,000\\cdot1{,}05^2=10\\,000\\cdot1{,}1025=11\\,025$ zł. $11\\,000$ zł to procent prosty.",
+   "sketch": {
+    "alt": "Dwa lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10 000 · 1,05²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 10 (procenty i lokaty). Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oprocentowanie lokaty wynosi $12\\%$ w skali roku, a kapitalizacja jest miesięczna. W każdym miesiącu kapitał rośnie o",
+   "options": {
+    "A": "$12\\%$",
+    "B": "$0{,}12\\%$",
+    "C": "$1\\%$",
+    "D": "$1{,}2\\%$"
+   },
+   "answer": "C",
+   "explanation": "$12\\%:12=1\\%$ na miesiąc.",
+   "sketch": {
+    "alt": "Procent na okres",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12% : 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapitalizacja"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Odsetki z lokaty wyniosły $300$ zł. Po pobraniu podatku $19\\%$ zostanie z nich",
+   "options": {
+    "A": "$243$ zł",
+    "B": "$57$ zł",
+    "C": "$281$ zł",
+    "D": "$319$ zł"
+   },
+   "answer": "A",
+   "explanation": "$300\\cdot0{,}81=243$ zł. $57$ zł to sam podatek.",
+   "sketch": {
+    "alt": "Podatek od odsetek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "300 · 0,81"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podatek"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wartość komputera spada co roku o $30\\%$ wartości z poprzedniego roku. Po $2$ latach komputer jest wart $2450$ zł. Ile kosztował nowy?",
+   "options": {
+    "A": "$6125$ zł",
+    "B": "$4165$ zł",
+    "C": "$5000$ zł",
+    "D": "$3500$ zł"
+   },
+   "answer": "C",
+   "explanation": "$x\\cdot0{,}7^2=2450$, $x=2450:0{,}49=5000$ zł. $6125$ zł to $2450:0{,}4$ – spadki dodane zamiast pomnożonych.",
+   "sketch": {
+    "alt": "Cofamy spadek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x · 0,7² = 2450"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "spadek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: spadek wartości o stały procent. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kwota na lokacie z kapitalizacją roczną wzrosła w ciągu $2$ lat z $5000$ zł do $5618$ zł. Oprocentowanie lokaty to",
+   "options": {
+    "A": "$6\\%$",
+    "B": "$12{,}36\\%$",
+    "C": "$6{,}18\\%$",
+    "D": "$3\\%$"
+   },
+   "answer": "A",
+   "explanation": "$m^2=5618:5000=1{,}1236$, $m=1{,}06$, czyli $6\\%$. $12{,}36\\%$ to zysk z dwóch lat razem.",
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "m² = 1,1236"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Pożyczka $4000$ zł spłacona w $10$ ratach po $420$ zł. Koszt pożyczki to",
+   "options": {
+    "A": "$420$ zł",
+    "B": "$200$ zł",
+    "C": "$20$ zł",
+    "D": "$4200$ zł"
+   },
+   "answer": "B",
+   "explanation": "$10\\cdot420-4000=200$ zł.",
+   "sketch": {
+    "alt": "Koszt kredytu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10 · 420 − 4000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Która lokata da najwięcej po roku z $1000$ zł oprocentowanych na $8\\%$ w skali roku?",
+   "options": {
+    "A": "z kapitalizacją roczną",
+    "B": "z kapitalizacją półroczną",
+    "C": "z kapitalizacją kwartalną",
+    "D": "z kapitalizacją miesięczną"
+   },
+   "answer": "D",
+   "explanation": "Im częstsza kapitalizacja, tym szybciej odsetki zaczynają zarabiać: $1000\\cdot\\left(1+\\frac{0{,}08}{12}\\right)^{12}\\approx1083$ zł, a przy rocznej $1080$ zł.",
+   "sketch": {
+    "alt": "Częściej = więcej",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "roczna: 1080",
+       "miesięczna: ≈ 1083"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapitalizacja"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na lokatę roczną wpłacono $6000$ zł na $2{,}5\\%$ w skali roku. Ile złotych odsetek dopisze bank po roku (bez podatku)?",
+   "answer": 150,
+   "answerLatex": "$150$",
+   "explanation": "$6000\\cdot0{,}025=150$ zł.",
+   "sketch": {
+    "alt": "Odsetki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6000 · 0,025"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odsetki"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Kwotę $2000$ zł wpłacono na $10\\%$ w skali roku z kapitalizacją roczną. Ile złotych będzie na lokacie po $3$ latach?",
+   "answer": 2662,
+   "answerLatex": "$2662$",
+   "explanation": "$2000\\cdot1{,}1^3=2000\\cdot1{,}331=2662$ zł.",
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2000 · 1,1³"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile złotych trzeba wpłacić na lokatę z kapitalizacją roczną oprocentowaną na $20\\%$ w skali roku, aby po $2$ latach mieć $5040$ zł?",
+   "answer": 3500,
+   "answerLatex": "$3500$",
+   "explanation": "$K\\cdot1{,}2^2=5040$, $K=5040:1{,}44=3500$ zł.",
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,44 = 5040"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapital-poczatkowy"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Maszyna kosztowała $80\\,000$ zł i co roku traci $25\\%$ wartości z poprzedniego roku. Ile złotych będzie warta po $2$ latach?",
+   "answer": 45000,
+   "answerLatex": "$45\\,000$",
+   "explanation": "$80\\,000\\cdot0{,}75^2=80\\,000\\cdot0{,}5625=45\\,000$ zł.",
+   "sketch": {
+    "alt": "Spadek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "80 000 · 0,75²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "spadek"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kwotę $10\\,000$ zł wpłacono na lokatę oprocentowaną na $8\\%$ w skali roku z kapitalizacją półroczną. Ile złotych będzie na lokacie po roku?",
+   "answer": 10816,
+   "answerLatex": "$10\\,816$",
+   "explanation": "Na półrocze $4\\%$, dwa półrocza: $10\\,000\\cdot1{,}04^2=10\\,816$ zł.",
+   "sketch": {
+    "alt": "Półrocza",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8% : 2 = 4%",
+       "10 000 · 1,04²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kapitalizacja"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Lokata dwuletnia z kapitalizacją roczną: z $8000$ zł zrobiło się $8820$ zł. Jakie było oprocentowanie w skali roku (w procentach)?",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "$m^2=8820:8000=1{,}1025$, $m=1{,}05$, czyli $5\\%$.",
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "m² = 1,1025"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pan Marek wpłacił $5000$ zł na lokatę roczną oprocentowaną na $4\\%$ w skali roku. Od odsetek pobrano podatek $19\\%$. Ile złotych zarobił na czysto?",
+   "answer": 162,
+   "answerLatex": "$162$",
+   "explanation": "Odsetki $5000\\cdot0{,}04=200$ zł, po podatku $200\\cdot0{,}81=162$ zł.",
+   "sketch": {
+    "alt": "Zysk netto",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "200 · 0,81"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odsetki",
+    "podatek"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Anna chce wpłacić $20\\,000$ zł na $2$ lata. Bank A daje $4\\%$ w skali roku z kapitalizacją roczną, bank B – $4\\%$ w skali roku z kapitalizacją półroczną. Oblicz, ile będzie miała po $2$ latach w każdym banku, i wskaż korzystniejszą ofertę.",
+   "solution": [
+    {
+     "explain": "Bank A: kapitalizacja roczna, $4\\%$ na rok, $2$ okresy.",
+     "work": "$20\\,000\\cdot1{,}04^2=21\\,632\\text{ zł}$"
+    },
+    {
+     "explain": "Bank B: kapitalizacja półroczna. Procent roczny dzielimy na $2$, a okresów jest $2\\cdot2=4$.",
+     "work": "$4\\%:2=2\\%,\\qquad 20\\,000\\cdot1{,}02^4$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$20\\,000\\cdot1{,}02^4\\approx21\\,648{,}64\\text{ zł}$"
+    },
+    {
+     "explain": "Porównujemy wyniki.",
+     "work": "$21\\,648{,}64-21\\,632=16{,}64\\text{ zł}$ więcej w banku B"
+    }
+   ],
+   "answer": "A: $21\\,632$ zł, B: $21\\,648{,}64$ zł; korzystniejszy bank B",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawna kwota w jednym banku (A: $21\\,632$ zł albo B: $21\\,648{,}64$ zł)."
+    },
+    {
+     "points": 2,
+     "criterion": "Obie kwoty i wybór banku B."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie w banku A po 2 latach?",
+     "answer": 21632,
+     "explain": "$20\\,000\\cdot1{,}0816=21\\,632$.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile okresów kapitalizacji będzie w banku B?",
+     "answer": 4,
+     "explain": "$2$ lata po $2$ półrocza.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie w banku B po 2 latach (do grosza)?",
+     "answer": 21648.64,
+     "explain": "$20\\,000\\cdot1{,}02^4\\approx21\\,648{,}64$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    },
+    {
+     "kind": "choice",
+     "question": "Który bank jest korzystniejszy?",
+     "options": [
+      {
+       "text": "bank A"
+      },
+      {
+       "text": "bank B"
+      },
+      {
+       "text": "oba dają tyle samo"
+      }
+     ],
+     "answer": 1,
+     "explain": "Częstsza kapitalizacja daje więcej.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie lokaty",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A: 20 000 · 1,04²",
+       "B: 20 000 · 1,02⁴"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany",
+    "kapitalizacja"
+   ],
+   "note": "Wzorowane na typie zadania CKE: porównanie lokat z różną kapitalizacją. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dług w wysokości $4000$ zł rośnie co roku o $25\\%$ (odsetki doliczane są do długu raz w roku). Po ilu pełnych latach dług przekroczy $8000$ zł?",
+   "solution": [
+    {
+     "explain": "Dług rośnie co rok o $25\\%$, czyli mnożymy przez $1{,}25$. Liczymy rok po roku.",
+     "work": "$4000\\to5000\\to6250\\to7812{,}50\\to9765{,}63$"
+    },
+    {
+     "explain": "Po $3$ latach dług jest mniejszy niż $8000$ zł, po $4$ latach większy.",
+     "work": "$4000\\cdot1{,}25^3=7812{,}50<8000,\\qquad 4000\\cdot1{,}25^4\\approx9765{,}63>8000$"
+    },
+    {
+     "explain": "Dług przekroczy dwukrotność po $4$ latach.",
+     "work": "$n=4$"
+    }
+   ],
+   "answer": "po $4$ latach",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie mnożnika $1{,}25$ i obliczenie długu po co najmniej $2$ latach."
+    },
+    {
+     "points": 2,
+     "criterion": "Odpowiedź: po $4$ latach, z uzasadnieniem (po $3$ latach $7812{,}50$ zł)."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik roczny.",
+     "answer": 1.25,
+     "explain": "$1+0{,}25=1{,}25$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi dług po 3 latach?",
+     "answer": 7812.5,
+     "explain": "$4000\\cdot1{,}25^3=7812{,}50$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Po ilu pełnych latach dług przekroczy $8000$ zł?",
+     "answer": 4,
+     "explain": "Po $4$ latach: $\\approx9765{,}63$ zł.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rok po roku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 1,25",
+       "aż ponad 8000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany – liczba lat. Dane i treść zmienione."
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pan Piotr wpłacił $12\\,000$ zł na lokatę dwuletnią oprocentowaną na $5\\%$ w skali roku z kapitalizacją roczną. Przy wypłacie bank pobiera podatek $19\\%$ od zysku. Ile pieniędzy wypłaci pan Piotr?",
+   "solution": [
+    {
+     "explain": "Najpierw kwota po $2$ latach z procentu składanego.",
+     "work": "$12\\,000\\cdot1{,}05^2=12\\,000\\cdot1{,}1025=13\\,230\\text{ zł}$"
+    },
+    {
+     "explain": "Zysk to kwota końcowa minus wpłata.",
+     "work": "$13\\,230-12\\,000=1\\,230\\text{ zł}$"
+    },
+    {
+     "explain": "Podatek $19\\%$ pobiera się od zysku, zostaje $81\\%$ zysku.",
+     "work": "$1\\,230\\cdot0{,}81=996{,}30\\text{ zł}$"
+    },
+    {
+     "explain": "Do wypłaty: wpłata plus zysk po podatku.",
+     "work": "$12\\,000+996{,}30=12\\,996{,}30\\text{ zł}$"
+    }
+   ],
+   "answer": "$12\\,996{,}30$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie kwoty po $2$ latach ($13\\,230$ zł) i zysku."
+    },
+    {
+     "points": 2,
+     "criterion": "Kwota do wypłaty $12\\,996{,}30$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie na lokacie po 2 latach (przed podatkiem)?",
+     "answer": 13230,
+     "explain": "$13\\,230$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi zysk przed podatkiem?",
+     "answer": 1230,
+     "explain": "$1\\,230$ zł.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wypłaci klient po pobraniu podatku?",
+     "answer": 12996.3,
+     "explain": "$12\\,996{,}30$ zł.",
+     "step": 3,
+     "suffix": "\\text{ zł}"
+    }
+   ],
+   "sketch": {
+    "alt": "Lokata i podatek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 000 · 1,05²",
+       "zysk · 0,81",
+       "wpłata + zysk netto"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent-skladany",
+    "podatek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: lokata z podatkiem od zysku. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: lokata roczna. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $3\\,500$ zł na $4\\%$ w skali roku. Ile złotych będzie na lokacie po roku (bez podatku)?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$3\\,500\\cdot0{,}04=140\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki.",
+     "work": "$3\\,500+140=3\\,640\\text{ zł}$"
+    }
+   ],
+   "answer": "$3\\,640$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\,640$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 140,
+     "explain": "$4\\%$ z $3\\,500$ to $140$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie na koncie po roku?",
+     "answer": 3640,
+     "explain": "$3\\,500+140=3\\,640$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    }
+   ],
+   "formulas": [
+    "odsetki"
+   ],
+   "sketch": {
+    "alt": "Lokata roczna",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki: 3 500 · 0,04"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: lokata roczna. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $12\\,000$ zł na $2{,}5\\%$ w skali roku. Ile złotych będzie na lokacie po roku (bez podatku)?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$12\\,000\\cdot0{,}025=300\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki.",
+     "work": "$12\\,000+300=12\\,300\\text{ zł}$"
+    }
+   ],
+   "answer": "$12\\,300$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12\\,300$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 300,
+     "explain": "$2{,}5\\%$ z $12\\,000$ to $300$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie na koncie po roku?",
+     "answer": 12300,
+     "explain": "$12\\,000+300=12\\,300$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    }
+   ],
+   "formulas": [
+    "odsetki"
+   ],
+   "sketch": {
+    "alt": "Lokata roczna",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki: 12 000 · 0,025"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: lokata roczna. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $800$ zł na $6\\%$ w skali roku. Ile złotych będzie na lokacie po roku (bez podatku)?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$800\\cdot0{,}06=48\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki.",
+     "work": "$800+48=848\\text{ zł}$"
+    }
+   ],
+   "answer": "$848$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $848$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 48,
+     "explain": "$6\\%$ z $800$ to $48$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych będzie na koncie po roku?",
+     "answer": 848,
+     "explain": "$800+48=848$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    }
+   ],
+   "formulas": [
+    "odsetki"
+   ],
+   "sketch": {
+    "alt": "Lokata roczna",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki: 800 · 0,06"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z podatkiem od odsetek. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $5\\,000$ zł na $3\\%$ w skali roku. Od odsetek pobierany jest podatek $19\\%$. Ile złotych wypłaci klient po roku?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$5\\,000\\cdot0{,}03=150\\text{ zł}$"
+    },
+    {
+     "explain": "Podatek zabiera $19\\%$ odsetek, więc zostaje $81\\%$ odsetek. Kapitału podatek nie dotyczy.",
+     "work": "$150\\cdot0{,}81=121{,}50\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki po podatku.",
+     "work": "$5\\,000+121{,}50=5\\,121{,}50\\text{ zł}$"
+    }
+   ],
+   "answer": "$5\\,121{,}50$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5\\,121{,}50$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 150,
+     "explain": "$3\\%$ z $5\\,000$ to $150$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek zostanie po podatku (do grosza)?",
+     "answer": 121.5,
+     "explain": "$150\\cdot0{,}81=121{,}50$.",
+     "step": 1,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "odsetki",
+    "podatek"
+   ],
+   "sketch": {
+    "alt": "Podatek od odsetek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki · 0,81"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z podatkiem od odsetek. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $20\\,000$ zł na $4\\%$ w skali roku. Od odsetek pobierany jest podatek $19\\%$. Ile złotych wypłaci klient po roku?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$20\\,000\\cdot0{,}04=800\\text{ zł}$"
+    },
+    {
+     "explain": "Podatek zabiera $19\\%$ odsetek, więc zostaje $81\\%$ odsetek. Kapitału podatek nie dotyczy.",
+     "work": "$800\\cdot0{,}81=648\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki po podatku.",
+     "work": "$20\\,000+648=20\\,648\\text{ zł}$"
+    }
+   ],
+   "answer": "$20\\,648$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20\\,648$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 800,
+     "explain": "$4\\%$ z $20\\,000$ to $800$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek zostanie po podatku (do grosza)?",
+     "answer": 648,
+     "explain": "$800\\cdot0{,}81=648$.",
+     "step": 1,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "odsetki",
+    "podatek"
+   ],
+   "sketch": {
+    "alt": "Podatek od odsetek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki · 0,81"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z podatkiem od odsetek. Dane i treść zmienione.",
+   "problem": "Na lokatę roczną wpłacono $7\\,500$ zł na $2\\%$ w skali roku. Od odsetek pobierany jest podatek $19\\%$. Ile złotych wypłaci klient po roku?",
+   "solution": [
+    {
+     "explain": "Odsetki za rok to $p\\%$ wpłaconej kwoty.",
+     "work": "$7\\,500\\cdot0{,}02=150\\text{ zł}$"
+    },
+    {
+     "explain": "Podatek zabiera $19\\%$ odsetek, więc zostaje $81\\%$ odsetek. Kapitału podatek nie dotyczy.",
+     "work": "$150\\cdot0{,}81=121{,}50\\text{ zł}$"
+    },
+    {
+     "explain": "Na koncie będzie kapitał plus odsetki po podatku.",
+     "work": "$7\\,500+121{,}50=7\\,621{,}50\\text{ zł}$"
+    }
+   ],
+   "answer": "$7\\,621{,}50$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7\\,621{,}50$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek dopisze bank (przed podatkiem)?",
+     "answer": 150,
+     "explain": "$2\\%$ z $7\\,500$ to $150$ zł.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych odsetek zostanie po podatku (do grosza)?",
+     "answer": 121.5,
+     "explain": "$150\\cdot0{,}81=121{,}50$.",
+     "step": 1,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "odsetki",
+    "podatek"
+   ],
+   "sketch": {
+    "alt": "Podatek od odsetek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "odsetki · 0,81"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024, zad. 10 (procenty i lokaty). Dane i treść zmienione.",
+   "problem": "Kwotę $4\\,000$ zł wpłacono na lokatę z kapitalizacją roczną oprocentowaną na $5\\%$ w skali roku. Ile złotych będzie na lokacie po $2$ latach? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}05=1{,}05$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $2$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{2}=4\\,000\\cdot1{,}05^{2}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$K_{2}=4\\,410\\text{ zł}$"
+    }
+   ],
+   "answer": "$4\\,410$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\,410$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.05,
+     "explain": "$1+0{,}05=1{,}05$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 4410,
+     "explain": "$4\\,000\\cdot1{,}05^{2}=4\\,410$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 000 · 1,05²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent składany (lokata wieloletnia). Dane i treść zmienione.",
+   "problem": "Kwotę $10\\,000$ zł wpłacono na lokatę z kapitalizacją roczną oprocentowaną na $3\\%$ w skali roku. Ile złotych będzie na lokacie po $3$ latach? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}03=1{,}03$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $3$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{3}=10\\,000\\cdot1{,}03^{3}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$K_{3}=10\\,927{,}27\\text{ zł}$"
+    }
+   ],
+   "answer": "$10\\,927{,}27$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10\\,927{,}27$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.03,
+     "explain": "$1+0{,}03=1{,}03$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 10927.27,
+     "explain": "$10\\,000\\cdot1{,}03^{3}=10\\,927{,}27$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10 000 · 1,03³"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent składany (lokata wieloletnia). Dane i treść zmienione.",
+   "problem": "Kwotę $2\\,500$ zł wpłacono na lokatę z kapitalizacją roczną oprocentowaną na $8\\%$ w skali roku. Ile złotych będzie na lokacie po $2$ latach? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}08=1{,}08$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $2$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{2}=2\\,500\\cdot1{,}08^{2}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$K_{2}=2\\,916\\text{ zł}$"
+    }
+   ],
+   "answer": "$2\\,916$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\,916$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.08,
+     "explain": "$1+0{,}08=1{,}08$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 2916,
+     "explain": "$2\\,500\\cdot1{,}08^{2}=2\\,916$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 500 · 1,08²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent składany (lokata wieloletnia). Dane i treść zmienione.",
+   "problem": "Kwotę $6\\,000$ zł wpłacono na lokatę z kapitalizacją roczną oprocentowaną na $4\\%$ w skali roku. Ile złotych będzie na lokacie po $3$ latach? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}04=1{,}04$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $3$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{3}=6\\,000\\cdot1{,}04^{3}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{3}\\approx6\\,749{,}18\\text{ zł}$"
+    }
+   ],
+   "answer": "$6\\,749{,}18$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6\\,749{,}18$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.04,
+     "explain": "$1+0{,}04=1{,}04$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 6749.18,
+     "explain": "$6\\,000\\cdot1{,}04^{3}\\approx6\\,749{,}18$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 000 · 1,04³"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: procent składany (lokata wieloletnia). Dane i treść zmienione.",
+   "problem": "Kwotę $15\\,000$ zł wpłacono na lokatę z kapitalizacją roczną oprocentowaną na $2\\%$ w skali roku. Ile złotych będzie na lokacie po $4$ latach? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}02=1{,}02$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $4$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{4}=15\\,000\\cdot1{,}02^{4}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{4}\\approx16\\,236{,}48\\text{ zł}$"
+    }
+   ],
+   "answer": "$16\\,236{,}48$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16\\,236{,}48$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.02,
+     "explain": "$1+0{,}02=1{,}02$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 16236.48,
+     "explain": "$15\\,000\\cdot1{,}02^{4}\\approx16\\,236{,}48$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Karta CKE",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "15 000 · 1,02⁴"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z kapitalizacją częstszą niż roczna. Dane i treść zmienione.",
+   "problem": "Kwotę $6\\,000$ zł wpłacono na $2$ lata na lokatę oprocentowaną na $8\\%$ w skali roku z kapitalizacją kwartalną. Ile złotych będzie na lokacie na koniec? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Kapitalizacja kwartalna: w każdym okresie bank dopisuje $8\\%:4=2\\%$. Okresów jest $2\\cdot4=8$.",
+     "work": "$\\text{procent na okres}=2\\%,\\quad \\text{okresów}=8$"
+    },
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}02=1{,}02$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $8$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{2}=6\\,000\\cdot1{,}02^{8}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{2}\\approx7\\,029{,}96\\text{ zł}$"
+    }
+   ],
+   "answer": "$7\\,029{,}96$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7\\,029{,}96$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile okresów kapitalizacji minie?",
+     "answer": 8,
+     "explain": "$2\\cdot4=8$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.02,
+     "explain": "$1+0{,}02=1{,}02$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 7029.96,
+     "explain": "$6\\,000\\cdot1{,}02^{8}\\approx7\\,029{,}96$.",
+     "step": 3,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapitalizacja"
+   ],
+   "sketch": {
+    "alt": "Okresy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8% : 4 na okres",
+       "2 · 4 = 8 okresów"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z kapitalizacją częstszą niż roczna. Dane i treść zmienione.",
+   "problem": "Kwotę $10\\,000$ zł wpłacono na $1$ rok na lokatę oprocentowaną na $6\\%$ w skali roku z kapitalizacją miesięczną. Ile złotych będzie na lokacie na koniec? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Kapitalizacja miesięczna: w każdym okresie bank dopisuje $6\\%:12=0{,}5\\%$. Okresów jest $1\\cdot12=12$.",
+     "work": "$\\text{procent na okres}=0{,}5\\%,\\quad \\text{okresów}=12$"
+    },
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}005=1{,}005$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $12$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{1}=10\\,000\\cdot1{,}005^{12}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{1}\\approx10\\,616{,}78\\text{ zł}$"
+    }
+   ],
+   "answer": "$10\\,616{,}78$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10\\,616{,}78$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile okresów kapitalizacji minie?",
+     "answer": 12,
+     "explain": "$1\\cdot12=12$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.005,
+     "explain": "$1+0{,}005=1{,}005$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 10616.78,
+     "explain": "$10\\,000\\cdot1{,}005^{12}\\approx10\\,616{,}78$.",
+     "step": 3,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapitalizacja"
+   ],
+   "sketch": {
+    "alt": "Okresy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6% : 12 na okres",
+       "1 · 12 = 12 okresów"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z kapitalizacją częstszą niż roczna. Dane i treść zmienione.",
+   "problem": "Kwotę $5\\,000$ zł wpłacono na $3$ lata na lokatę oprocentowaną na $4\\%$ w skali roku z kapitalizacją półroczną. Ile złotych będzie na lokacie na koniec? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Kapitalizacja półroczna: w każdym okresie bank dopisuje $4\\%:2=2\\%$. Okresów jest $3\\cdot2=6$.",
+     "work": "$\\text{procent na okres}=2\\%,\\quad \\text{okresów}=6$"
+    },
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}02=1{,}02$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $6$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{3}=5\\,000\\cdot1{,}02^{6}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{3}\\approx5\\,630{,}81\\text{ zł}$"
+    }
+   ],
+   "answer": "$5\\,630{,}81$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5\\,630{,}81$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile okresów kapitalizacji minie?",
+     "answer": 6,
+     "explain": "$3\\cdot2=6$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.02,
+     "explain": "$1+0{,}02=1{,}02$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 5630.81,
+     "explain": "$5\\,000\\cdot1{,}02^{6}\\approx5\\,630{,}81$.",
+     "step": 3,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapitalizacja"
+   ],
+   "sketch": {
+    "alt": "Okresy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4% : 2 na okres",
+       "3 · 2 = 6 okresów"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: lokata z kapitalizacją częstszą niż roczna. Dane i treść zmienione.",
+   "problem": "Kwotę $12\\,000$ zł wpłacono na $1$ rok na lokatę oprocentowaną na $12\\%$ w skali roku z kapitalizacją kwartalną. Ile złotych będzie na lokacie na koniec? Wynik zaokrąglij do grosza.",
+   "solution": [
+    {
+     "explain": "Kapitalizacja kwartalna: w każdym okresie bank dopisuje $12\\%:4=3\\%$. Okresów jest $1\\cdot4=4$.",
+     "work": "$\\text{procent na okres}=3\\%,\\quad \\text{okresów}=4$"
+    },
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}03=1{,}03$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $4$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{1}=12\\,000\\cdot1{,}03^{4}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze i zaokrąglamy do grosza.",
+     "work": "$K_{1}\\approx13\\,506{,}11\\text{ zł}$"
+    }
+   ],
+   "answer": "$13\\,506{,}11$ zł",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $13\\,506{,}11$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile okresów kapitalizacji minie?",
+     "answer": 4,
+     "explain": "$1\\cdot4=4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.03,
+     "explain": "$1+0{,}03=1{,}03$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 13506.11,
+     "explain": "$12\\,000\\cdot1{,}03^{4}\\approx13\\,506{,}11$.",
+     "step": 3,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapitalizacja"
+   ],
+   "sketch": {
+    "alt": "Okresy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12% : 4 na okres",
+       "1 · 4 = 4 okresów"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie kapitału początkowego. Dane i treść zmienione.",
+   "problem": "Ile złotych trzeba wpłacić na lokatę z kapitalizacją roczną oprocentowaną na $10\\%$ w skali roku, aby po $2$ latach mieć $6\\,050$ zł?",
+   "solution": [
+    {
+     "explain": "Nie znamy kapitału $K$. Zapisujemy wzór na procent składany z niewiadomą.",
+     "work": "$K\\cdot1{,}1^{2}=6\\,050$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożnika.",
+     "work": "$1{,}1^{2}=1{,}21$"
+    },
+    {
+     "explain": "Dzielimy kwotę końcową przez tę potęgę.",
+     "work": "$K=6\\,050:1{,}21=5\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$5\\,000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5\\,000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $1{,}1^{2}$.",
+     "answer": 1.21,
+     "explain": "$1{,}1^{2}=1{,}21$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kapitał początkowy (do grosza).",
+     "answer": 5000,
+     "explain": "$K=6\\,050:1{,}21=5\\,000$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapital-poczatkowy"
+   ],
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,1² = 6 050"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie kapitału początkowego. Dane i treść zmienione.",
+   "problem": "Ile złotych trzeba wpłacić na lokatę z kapitalizacją roczną oprocentowaną na $5\\%$ w skali roku, aby po $2$ latach mieć $8\\,820$ zł?",
+   "solution": [
+    {
+     "explain": "Nie znamy kapitału $K$. Zapisujemy wzór na procent składany z niewiadomą.",
+     "work": "$K\\cdot1{,}05^{2}=8\\,820$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożnika.",
+     "work": "$1{,}05^{2}=1{,}1025$"
+    },
+    {
+     "explain": "Dzielimy kwotę końcową przez tę potęgę.",
+     "work": "$K=8\\,820:1{,}1025=8\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$8\\,000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8\\,000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $1{,}05^{2}$.",
+     "answer": 1.1025,
+     "explain": "$1{,}05^{2}=1{,}1025$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kapitał początkowy (do grosza).",
+     "answer": 8000,
+     "explain": "$K=8\\,820:1{,}1025=8\\,000$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapital-poczatkowy"
+   ],
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,05² = 8 820"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie kapitału początkowego. Dane i treść zmienione.",
+   "problem": "Ile złotych trzeba wpłacić na lokatę z kapitalizacją roczną oprocentowaną na $20\\%$ w skali roku, aby po $2$ latach mieć $2\\,880$ zł?",
+   "solution": [
+    {
+     "explain": "Nie znamy kapitału $K$. Zapisujemy wzór na procent składany z niewiadomą.",
+     "work": "$K\\cdot1{,}2^{2}=2\\,880$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożnika.",
+     "work": "$1{,}2^{2}=1{,}44$"
+    },
+    {
+     "explain": "Dzielimy kwotę końcową przez tę potęgę.",
+     "work": "$K=2\\,880:1{,}44=2\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$2\\,000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\,000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $1{,}2^{2}$.",
+     "answer": 1.44,
+     "explain": "$1{,}2^{2}=1{,}44$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kapitał początkowy (do grosza).",
+     "answer": 2000,
+     "explain": "$K=2\\,880:1{,}44=2\\,000$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapital-poczatkowy"
+   ],
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,2² = 2 880"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie kapitału początkowego. Dane i treść zmienione.",
+   "problem": "Ile złotych trzeba wpłacić na lokatę z kapitalizacją roczną oprocentowaną na $4\\%$ w skali roku, aby po $2$ latach mieć $27\\,040$ zł?",
+   "solution": [
+    {
+     "explain": "Nie znamy kapitału $K$. Zapisujemy wzór na procent składany z niewiadomą.",
+     "work": "$K\\cdot1{,}04^{2}=27\\,040$"
+    },
+    {
+     "explain": "Liczymy potęgę mnożnika.",
+     "work": "$1{,}04^{2}=1{,}0816$"
+    },
+    {
+     "explain": "Dzielimy kwotę końcową przez tę potęgę.",
+     "work": "$K=27\\,040:1{,}0816=25\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$25\\,000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $25\\,000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $1{,}04^{2}$.",
+     "answer": 1.0816,
+     "explain": "$1{,}04^{2}=1{,}0816$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kapitał początkowy (do grosza).",
+     "answer": 25000,
+     "explain": "$K=27\\,040:1{,}0816=25\\,000$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "kapital-poczatkowy"
+   ],
+   "sketch": {
+    "alt": "Cofamy lata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K · 1,04² = 27 040"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie oprocentowania lokaty. Dane i treść zmienione.",
+   "problem": "Po $2$ latach na lokacie z kapitalizacją roczną kwota $5\\,000$ zł wzrosła do $5\\,408$ zł. Oblicz oprocentowanie lokaty w skali roku.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na procent składany. Niewiadomą jest mnożnik $m=1+\\frac{p}{100}$.",
+     "work": "$5\\,000\\cdot m^2=5\\,408$"
+    },
+    {
+     "explain": "Dzielimy przez kapitał początkowy.",
+     "work": "$m^2=5\\,408:5\\,000=1{,}0816$"
+    },
+    {
+     "explain": "Mnożnik jest dodatni, więc bierzemy pierwiastek.",
+     "work": "$m=\\sqrt{1{,}0816}=1{,}04$"
+    },
+    {
+     "explain": "Mnożnik minus $1$ to oprocentowanie.",
+     "work": "$1{,}04-1=0{,}04=4\\%$"
+    }
+   ],
+   "answer": "$4\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $m^2$, czyli kwota końcowa podzielona przez początkową?",
+     "answer": 1.0816,
+     "explain": "$5\\,408:5\\,000=1{,}0816$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mnożnik $m$?",
+     "answer": 1.04,
+     "explain": "$\\sqrt{1{,}0816}=1{,}04$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile procent wynosi oprocentowanie roczne?",
+     "answer": 4,
+     "explain": "$1{,}04-1=4\\%$.",
+     "step": 3,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 000 · m² = 5 408"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie oprocentowania lokaty. Dane i treść zmienione.",
+   "problem": "Po $2$ latach na lokacie z kapitalizacją roczną kwota $20\\,000$ zł wzrosła do $23\\,328$ zł. Oblicz oprocentowanie lokaty w skali roku.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na procent składany. Niewiadomą jest mnożnik $m=1+\\frac{p}{100}$.",
+     "work": "$20\\,000\\cdot m^2=23\\,328$"
+    },
+    {
+     "explain": "Dzielimy przez kapitał początkowy.",
+     "work": "$m^2=23\\,328:20\\,000=1{,}1664$"
+    },
+    {
+     "explain": "Mnożnik jest dodatni, więc bierzemy pierwiastek.",
+     "work": "$m=\\sqrt{1{,}1664}=1{,}08$"
+    },
+    {
+     "explain": "Mnożnik minus $1$ to oprocentowanie.",
+     "work": "$1{,}08-1=0{,}08=8\\%$"
+    }
+   ],
+   "answer": "$8\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $m^2$, czyli kwota końcowa podzielona przez początkową?",
+     "answer": 1.1664,
+     "explain": "$23\\,328:20\\,000=1{,}1664$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mnożnik $m$?",
+     "answer": 1.08,
+     "explain": "$\\sqrt{1{,}1664}=1{,}08$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile procent wynosi oprocentowanie roczne?",
+     "answer": 8,
+     "explain": "$1{,}08-1=8\\%$.",
+     "step": 3,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "20 000 · m² = 23 328"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyznaczanie oprocentowania lokaty. Dane i treść zmienione.",
+   "problem": "Po $2$ latach na lokacie z kapitalizacją roczną kwota $4\\,000$ zł wzrosła do $4\\,410$ zł. Oblicz oprocentowanie lokaty w skali roku.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na procent składany. Niewiadomą jest mnożnik $m=1+\\frac{p}{100}$.",
+     "work": "$4\\,000\\cdot m^2=4\\,410$"
+    },
+    {
+     "explain": "Dzielimy przez kapitał początkowy.",
+     "work": "$m^2=4\\,410:4\\,000=1{,}1025$"
+    },
+    {
+     "explain": "Mnożnik jest dodatni, więc bierzemy pierwiastek.",
+     "work": "$m=\\sqrt{1{,}1025}=1{,}05$"
+    },
+    {
+     "explain": "Mnożnik minus $1$ to oprocentowanie.",
+     "work": "$1{,}05-1=0{,}05=5\\%$"
+    }
+   ],
+   "answer": "$5\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi $m^2$, czyli kwota końcowa podzielona przez początkową?",
+     "answer": 1.1025,
+     "explain": "$4\\,410:4\\,000=1{,}1025$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi mnożnik $m$?",
+     "answer": 1.05,
+     "explain": "$\\sqrt{1{,}1025}=1{,}05$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile procent wynosi oprocentowanie roczne?",
+     "answer": 5,
+     "explain": "$1{,}05-1=5\\%$.",
+     "step": 3,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Mnożnik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 000 · m² = 4 410"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: spadek wartości o stały procent. Dane i treść zmienione.",
+   "problem": "Samochód kupiony za $50\\,000$ zł co roku traci $20\\%$ wartości z poprzedniego roku. Ile złotych będzie wart po $2$ latach?",
+   "solution": [
+    {
+     "explain": "Co rok wartość spada o $20\\%$, więc zostaje $80\\%$ wartości z poprzedniego roku: mnożnik $0{,}8$.",
+     "work": "$1-0{,}2=0{,}8$"
+    },
+    {
+     "explain": "Po $2$ latach mnożymy $2$ razy (spadki nie odejmują się od ceny początkowej, tylko od ceny z poprzedniego roku).",
+     "work": "$W_{2}=50\\,000\\cdot0{,}8^{2}$"
+    },
+    {
+     "explain": "Liczymy i zaokrąglamy.",
+     "work": "$W_{2}=32\\,000\\text{ zł}$"
+    }
+   ],
+   "answer": "$32\\,000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $32\\,000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego roku.",
+     "answer": 0.8,
+     "explain": "$1-0{,}2=0{,}8$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość po $2$ latach (do grosza).",
+     "answer": 32000,
+     "explain": "$50\\,000\\cdot0{,}8^{2}=32\\,000$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "spadek"
+   ],
+   "sketch": {
+    "alt": "Mnożnik < 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,8 co rok"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: spadek wartości o stały procent. Dane i treść zmienione.",
+   "problem": "Laptop kupiony za $3\\,200$ zł co roku traci $25\\%$ wartości z poprzedniego roku. Ile złotych będzie wart po $3$ latach?",
+   "solution": [
+    {
+     "explain": "Co rok wartość spada o $25\\%$, więc zostaje $75\\%$ wartości z poprzedniego roku: mnożnik $0{,}75$.",
+     "work": "$1-0{,}25=0{,}75$"
+    },
+    {
+     "explain": "Po $3$ latach mnożymy $3$ razy (spadki nie odejmują się od ceny początkowej, tylko od ceny z poprzedniego roku).",
+     "work": "$W_{3}=3\\,200\\cdot0{,}75^{3}$"
+    },
+    {
+     "explain": "Liczymy i zaokrąglamy.",
+     "work": "$W_{3}=1\\,350\\text{ zł}$"
+    }
+   ],
+   "answer": "$1\\,350$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1\\,350$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego roku.",
+     "answer": 0.75,
+     "explain": "$1-0{,}25=0{,}75$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość po $3$ latach (do grosza).",
+     "answer": 1350,
+     "explain": "$3\\,200\\cdot0{,}75^{3}=1\\,350$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "spadek"
+   ],
+   "sketch": {
+    "alt": "Mnożnik < 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,75 co rok"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: spadek wartości o stały procent. Dane i treść zmienione.",
+   "problem": "Maszyna kupiona za $120\\,000$ zł co roku traci $10\\%$ wartości z poprzedniego roku. Ile złotych będzie wart po $3$ latach?",
+   "solution": [
+    {
+     "explain": "Co rok wartość spada o $10\\%$, więc zostaje $90\\%$ wartości z poprzedniego roku: mnożnik $0{,}9$.",
+     "work": "$1-0{,}1=0{,}9$"
+    },
+    {
+     "explain": "Po $3$ latach mnożymy $3$ razy (spadki nie odejmują się od ceny początkowej, tylko od ceny z poprzedniego roku).",
+     "work": "$W_{3}=120\\,000\\cdot0{,}9^{3}$"
+    },
+    {
+     "explain": "Liczymy i zaokrąglamy.",
+     "work": "$W_{3}=87\\,480\\text{ zł}$"
+    }
+   ],
+   "answer": "$87\\,480$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $87\\,480$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego roku.",
+     "answer": 0.9,
+     "explain": "$1-0{,}1=0{,}9$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość po $3$ latach (do grosza).",
+     "answer": 87480,
+     "explain": "$120\\,000\\cdot0{,}9^{3}=87\\,480$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "spadek"
+   ],
+   "sketch": {
+    "alt": "Mnożnik < 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,9 co rok"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: spadek wartości o stały procent. Dane i treść zmienione.",
+   "problem": "Rower kupiony za $2\\,000$ zł co roku traci $15\\%$ wartości z poprzedniego roku. Ile złotych będzie wart po $2$ latach?",
+   "solution": [
+    {
+     "explain": "Co rok wartość spada o $15\\%$, więc zostaje $85\\%$ wartości z poprzedniego roku: mnożnik $0{,}85$.",
+     "work": "$1-0{,}15=0{,}85$"
+    },
+    {
+     "explain": "Po $2$ latach mnożymy $2$ razy (spadki nie odejmują się od ceny początkowej, tylko od ceny z poprzedniego roku).",
+     "work": "$W_{2}=2\\,000\\cdot0{,}85^{2}$"
+    },
+    {
+     "explain": "Liczymy i zaokrąglamy.",
+     "work": "$W_{2}=1\\,445\\text{ zł}$"
+    }
+   ],
+   "answer": "$1\\,445$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1\\,445$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego roku.",
+     "answer": 0.85,
+     "explain": "$1-0{,}15=0{,}85$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość po $2$ latach (do grosza).",
+     "answer": 1445,
+     "explain": "$2\\,000\\cdot0{,}85^{2}=1\\,445$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "spadek"
+   ],
+   "sketch": {
+    "alt": "Mnożnik < 1",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "· 0,85 co rok"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: koszt kredytu spłacanego w ratach. Dane i treść zmienione.",
+   "problem": "Pożyczkę $6\\,000$ zł spłacono w $12$ ratach po $520$ zł. Oblicz koszt pożyczki i jakim procentem pożyczonej kwoty jest ten koszt.",
+   "solution": [
+    {
+     "explain": "Suma wszystkich rat.",
+     "work": "$12\\cdot520=6\\,240\\text{ zł}$"
+    },
+    {
+     "explain": "Koszt kredytu: suma rat minus pożyczona kwota.",
+     "work": "$6\\,240-6\\,000=240\\text{ zł}$"
+    },
+    {
+     "explain": "Jakim procentem pożyczki jest koszt: część przez całość.",
+     "work": "$\\frac{240}{6\\,000}\\cdot100\\%=4\\%$"
+    }
+   ],
+   "answer": "$240$ zł, $4\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ zł, $4\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi suma rat?",
+     "answer": 6240,
+     "explain": "$12\\cdot520=6\\,240$.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi koszt kredytu?",
+     "answer": 240,
+     "explain": "$6\\,240-6\\,000=240$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Jakim procentem pożyczki jest koszt?",
+     "answer": 4,
+     "explain": "$4\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent"
+   ],
+   "sketch": {
+    "alt": "Koszt kredytu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 · 520 − 6 000"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: koszt kredytu spłacanego w ratach. Dane i treść zmienione.",
+   "problem": "Pożyczkę $10\\,000$ zł spłacono w $24$ ratach po $450$ zł. Oblicz koszt pożyczki i jakim procentem pożyczonej kwoty jest ten koszt.",
+   "solution": [
+    {
+     "explain": "Suma wszystkich rat.",
+     "work": "$24\\cdot450=10\\,800\\text{ zł}$"
+    },
+    {
+     "explain": "Koszt kredytu: suma rat minus pożyczona kwota.",
+     "work": "$10\\,800-10\\,000=800\\text{ zł}$"
+    },
+    {
+     "explain": "Jakim procentem pożyczki jest koszt: część przez całość.",
+     "work": "$\\frac{800}{10\\,000}\\cdot100\\%=8\\%$"
+    }
+   ],
+   "answer": "$800$ zł, $8\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $800$ zł, $8\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi suma rat?",
+     "answer": 10800,
+     "explain": "$24\\cdot450=10\\,800$.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi koszt kredytu?",
+     "answer": 800,
+     "explain": "$10\\,800-10\\,000=800$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Jakim procentem pożyczki jest koszt?",
+     "answer": 8,
+     "explain": "$8\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent"
+   ],
+   "sketch": {
+    "alt": "Koszt kredytu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "24 · 450 − 10 000"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: koszt kredytu spłacanego w ratach. Dane i treść zmienione.",
+   "problem": "Pożyczkę $2\\,400$ zł spłacono w $6$ ratach po $410$ zł. Oblicz koszt pożyczki i jakim procentem pożyczonej kwoty jest ten koszt.",
+   "solution": [
+    {
+     "explain": "Suma wszystkich rat.",
+     "work": "$6\\cdot410=2\\,460\\text{ zł}$"
+    },
+    {
+     "explain": "Koszt kredytu: suma rat minus pożyczona kwota.",
+     "work": "$2\\,460-2\\,400=60\\text{ zł}$"
+    },
+    {
+     "explain": "Jakim procentem pożyczki jest koszt: część przez całość.",
+     "work": "$\\frac{60}{2\\,400}\\cdot100\\%=2{,}5\\%$"
+    }
+   ],
+   "answer": "$60$ zł, $2{,}5\\%$",
+   "scoring": [
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ zł, $2{,}5\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi suma rat?",
+     "answer": 2460,
+     "explain": "$6\\cdot410=2\\,460$.",
+     "step": 0,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile złotych wynosi koszt kredytu?",
+     "answer": 60,
+     "explain": "$2\\,460-2\\,400=60$.",
+     "step": 1,
+     "suffix": "\\text{ zł}"
+    },
+    {
+     "kind": "numeric",
+     "question": "Jakim procentem pożyczki jest koszt?",
+     "answer": 2.5,
+     "explain": "$2{,}5\\%$.",
+     "step": 2,
+     "suffix": "$\\%$"
+    }
+   ],
+   "formulas": [
+    "procent"
+   ],
+   "sketch": {
+    "alt": "Koszt kredytu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 · 410 − 2 400"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: pożyczka z odsetkami składanymi. Dane i treść zmienione.",
+   "problem": "Pani Zofia pożyczyła $3000$ zł na $2$ lata. Pożyczka jest oprocentowana na $10\\%$ w skali roku, odsetki doliczane są raz w roku, a całość spłaca się jednorazowo na końcu. Ile złotych odda pani Zofia?",
+   "solution": [
+    {
+     "explain": "Mnożnik jednego okresu to $1$ plus procent na okres.",
+     "work": "$1+0{,}1=1{,}1$"
+    },
+    {
+     "explain": "Procent składany: kapitał mnożymy przez mnożnik $2$ razy, bo odsetki co okres doliczają się do kapitału.",
+     "work": "$K_{2}=3\\,000\\cdot1{,}1^{2}$"
+    },
+    {
+     "explain": "Liczymy na kalkulatorze.",
+     "work": "$K_{2}=3\\,630\\text{ zł}$"
+    }
+   ],
+   "answer": "$3\\,630$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\,630$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mnożnik jednego okresu.",
+     "answer": 1.1,
+     "explain": "$1+0{,}1=1{,}1$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwotę na koniec lokaty (zaokrąglij do grosza).",
+     "answer": 3630,
+     "explain": "$3\\,000\\cdot1{,}1^{2}=3\\,630$.",
+     "step": 2,
+     "suffix": "\\text{ zł}",
+     "tolerance": 0.01
+    }
+   ],
+   "formulas": [
+    "procent-skladany"
+   ],
+   "sketch": {
+    "alt": "Jak lokata",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3000 · 1,1²"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}

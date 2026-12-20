@@ -78,7 +78,7 @@ export type KrokSciezki = {
 
 export const sciezka: KrokSciezki[] = [
   { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: ["matura-diagnoza"] },
-  { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały i nierówność liniowa.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-zbiory-dzialania", "matura-potegi-pierwiastki", "matura-logarytmy", "matura-przedzialy", "matura-wartosc-bezwzgledna"] },
+  { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały, nierówność liniowa i procenty.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-zbiory-dzialania", "matura-potegi-pierwiastki", "matura-logarytmy", "matura-przedzialy", "matura-wartosc-bezwzgledna", "matura-procenty"] },
   { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: [] },
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
   { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
@@ -88,7 +88,7 @@ export const sciezka: KrokSciezki[] = [
   { numer: 8, tytul: "Ciąg arytmetyczny", opis: "n-ty wyraz i suma ze wzorów z karty.", godziny: 3, etap: "B", punkty: 1, dzialy: ["ciagi"], lekcje: [] },
   { numer: 9, tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B", punkty: 3, dzialy: ["trygonometria", "planimetria"], lekcje: [] },
   { numer: 10, tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B", punkty: 2, dzialy: ["stereometria"], lekcje: ["matura-bryly-obrotowe"] },
-  { numer: 11, tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C", punkty: 1.5, dzialy: ["optymalizacja", "wyrazenia-algebraiczne"], lekcje: [] },
+  { numer: 11, tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C", punkty: 1.5, dzialy: ["optymalizacja", "wyrazenia-algebraiczne", "liczby"], lekcje: ["matura-dowod-podzielnosci"] },
   { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
 ];
 

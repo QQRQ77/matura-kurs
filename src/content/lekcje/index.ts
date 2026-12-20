@@ -14,6 +14,11 @@ import maturaPrzedzialy from "./matura-przedzialy.json";
 import maturaDiagnoza from "./matura-diagnoza.json";
 import wartoscBezwzgledna from "./wartosc-bezwzgledna.json";
 import maturaWartoscBezwzgledna from "./matura-wartosc-bezwzgledna.json";
+import procenty from "./procenty.json";
+import procentSkladany from "./procent-skladany.json";
+import dowodyPodzielnosci from "./dowody-podzielnosci.json";
+import maturaProcenty from "./matura-procenty.json";
+import maturaDowodPodzielnosci from "./matura-dowod-podzielnosci.json";
 import { funkcjaLiniowa } from "./przyklady";
 
-export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaDiagnoza as Lekcja];
+export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, procenty as Lekcja, procentSkladany as Lekcja, dowodyPodzielnosci as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaProcenty as Lekcja, maturaDowodPodzielnosci as Lekcja, maturaDiagnoza as Lekcja];
