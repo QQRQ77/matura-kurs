@@ -1,0 +1,5409 @@
+{
+ "schemaVersion": 1,
+ "id": "matura-wartosc-bezwzgledna",
+ "sciezka": true,
+ "fullLessons": [
+  "liczby-wartosc-bezwzgledna"
+ ],
+ "module": {
+  "number": 1,
+  "title": "Liczby rzeczywiste"
+ },
+ "title": "Wartość bezwzględna na maturze",
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "Liczby rzeczywiste: posługuje się pojęciem wartości bezwzględnej i jej interpretacją geometryczną",
+  "Zaznacza na osi liczbowej zbiory opisane nierównościami typu $|x-a|\\le b$, $|x-a|\\ge b$"
+ ],
+ "examContext": "Wartość bezwzględna jest w prawie każdym arkuszu matury podstawowej formuły 2023, najczęściej jako zadanie 1 za 1 punkt: nierówność $|x-a|\\le r$ lub $|x-a|\\ge r$ i rysunek osi (maj 2023 i 2024, a także sesje czerwcowe i sierpniowe). Rzadziej: wartość wyrażenia z pierwiastkiem, równanie albo wyrażenie z kreskami dla $x$ z przedziału. Wzory na nierówności są na karcie wzorów CKE. Ta lekcja daje przepis na każdy typ.",
+ "goals": [
+  "Obliczać wartość wyrażeń z kreskami, także z pierwiastkiem, po sprawdzeniu znaku.",
+  "Rozwiązywać równania $|x-a|=r$ i $|kx+m|=r$.",
+  "Zaznaczać na osi zbiory rozwiązań $|x-a|\\le r$ i $|x-a|\\ge r$ i odczytywać nierówność z osi.",
+  "Upraszczać wyrażenia z kreskami, gdy wiesz, gdzie leży $x$."
+ ],
+ "formulas": {
+  "definicja": {
+   "name": "Definicja wartości bezwzględnej (karta CKE)",
+   "tex": "|x|=\\begin{cases}x, & x\\ge 0\\\\ -x, & x<0\\end{cases}",
+   "note": "liczba nieujemna zostaje bez zmian, liczbie ujemnej zmieniamy znak; wynik nigdy nie jest ujemny"
+  },
+  "znak": {
+   "name": "Zdejmowanie wartości bezwzględnej",
+   "tex": "x>0\\Rightarrow |x|=x,\\qquad x<0\\Rightarrow |x|=-x",
+   "note": "najpierw sprawdź znak liczby w środku; gdy jest ujemna, zamień kolejność: $|\\sqrt5-3|=3-\\sqrt5$"
+  },
+  "pierwiastek": {
+   "name": "Pierwiastek z kwadratu",
+   "tex": "\\sqrt{x^2}=|x|",
+   "note": "pierwiastek z kwadratu liczby to jej wartość bezwzględna: $\\sqrt{(-3)^2}=3$, a nie $-3$"
+  },
+  "pierwiastki": {
+   "name": "Szacowanie pierwiastka",
+   "tex": "\\sqrt{9}<\\sqrt{10}<\\sqrt{16}\\ \\Rightarrow\\ 3<\\sqrt{10}<4",
+   "note": "szukaj najbliższych kwadratów liczb całkowitych"
+  },
+  "odleglosc": {
+   "name": "Odległość dwóch liczb na osi",
+   "tex": "|a-b|=\\text{odległość } a \\text{ od } b",
+   "note": "$|x-3|$ to odległość $x$ od $3$, a $|x+2|=|x-(-2)|$ to odległość $x$ od $-2$"
+  },
+  "rownanie": {
+   "name": "Równanie z wartością bezwzględną",
+   "tex": "|x-a|=r:\\quad r>0\\Rightarrow x=a-r\\ \\text{lub}\\ x=a+r;\\quad r=0\\Rightarrow x=a;\\quad r<0\\Rightarrow\\text{brak}",
+   "note": "dwie liczby leżą w odległości $r$ od $a$: jedna po lewej, druga po prawej"
+  },
+  "przypadki": {
+   "name": "Równanie: dwa przypadki",
+   "tex": "|W|=r,\\ r>0\\iff W=r\\ \\text{lub}\\ W=-r",
+   "note": "gdy przy $x$ stoi liczba, np. $|2x-6|=4$, rozwiąż dwa zwykłe równania"
+  },
+  "mniejsze": {
+   "name": "Nierówność „blisko” (karta CKE)",
+   "tex": "|x-a|\\le r\\iff a-r\\le x\\le a+r",
+   "note": "liczby oddalone od $a$ o co najwyżej $r$: jeden odcinek $[a-r,\\ a+r]$"
+  },
+  "wieksze": {
+   "name": "Nierówność „daleko” (karta CKE)",
+   "tex": "|x-a|\\ge r\\iff x\\le a-r\\ \\text{lub}\\ x\\ge a+r",
+   "note": "liczby oddalone od $a$ o co najmniej $r$: dwie strzałki $(-\\infty,\\ a-r]\\cup[a+r,\\ +\\infty)$"
+  },
+  "srodek": {
+   "name": "Z osi do nierówności",
+   "tex": "\\text{końce } p<q:\\quad a=\\frac{p+q}{2},\\quad r=\\frac{q-p}{2}",
+   "note": "środek to średnia końców, promień to połowa odległości między nimi"
+  },
+  "calkowite": {
+   "name": "Liczby całkowite w przedziale",
+   "tex": "[a,b]\\ \\text{dla całkowitych } a,b:\\ \\ b-a+1\\ \\text{liczb}",
+   "note": "zaokrąglaj końce do środka przedziału; koniec z nawiasem okrągłym nie należy"
+  }
+ },
+ "sections": [
+  {
+   "id": "typ-1",
+   "title": "Typ 1: oblicz wartość wyrażenia z kreskami",
+   "fullLesson": {
+    "id": "liczby-wartosc-bezwzgledna",
+    "anchor": "liczenie",
+    "label": "Wartość bezwzględna wyrażenia: najpierw znak"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/wartosc-bezwzgledna/znak.svg",
+     "alt": "Cztery kroki: oszacuj liczbę w środku, sprawdź znak, ujemną zamień (|√5 − 3| = 3 − √5), dodatnią zostaw (|√5 − 2| = √5 − 2).",
+     "caption": "Najpierw znak liczby w środku, potem zdejmujesz kreski."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „Liczba $|\\sqrt{10}-4|+|\\sqrt{10}-3|$ jest równa…” albo „Wartość wyrażenia $|\\pi-4|$ to…”. W kreskach jest liczba albo pierwiastek, w odpowiedziach liczby lub wyrażenia z pierwiastkiem.\n\n**Przepis:**\n\n1. **Same liczby w kreskach?** Policz środek, potem weź wynik bez minusa: $|3-10|=|-7|=7$.\n2. **Pierwiastek albo $\\pi$?** Oszacuj: $\\sqrt{10}\\approx3{,}16$ (bo $9<10<16$), $\\pi\\approx3{,}14$.\n3. **Dodatnia** w środku: kreski znikają bez zmian. **Ujemna:** kreski znikają i **zamieniasz kolejność odejmowania**: $|\\sqrt{10}-4|=4-\\sqrt{10}$.\n4. **Dodaj** i zredukuj pierwiastki. W zadaniach maturalnych często znikają i zostaje liczba całkowita.\n\n**Sposób na zadanie zamknięte:** wynik wartości bezwzględnej nie może być ujemny. Odpowiedzi typu $\\sqrt3-2$ (to liczba ujemna) od razu skreślaj.",
+   "table": {
+    "headers": [
+     "Sytuacja",
+     "Co robisz",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "w środku liczba dodatnia",
+      "zdejmujesz kreski",
+      "$|\\sqrt{10}-3|=\\sqrt{10}-3$"
+     ],
+     [
+      "w środku liczba ujemna",
+      "zamieniasz kolejność",
+      "$|\\sqrt{10}-4|=4-\\sqrt{10}$"
+     ],
+     [
+      "pierwiastek z kwadratu",
+      "$\\sqrt{x^2}=|x|$",
+      "$\\sqrt{(1-\\sqrt3)^2}=\\sqrt3-1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przećwicz ze mną zdejmowanie kresek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Daj mi 6 zadań typu |√8 − 3| + |√8 − 2| albo |π − 4| + |π − 2|, od łatwych do trudniejszych. Podawaj po jednym, czekaj na moją odpowiedź i przy błędzie pokaż, jak oszacować liczbę w środku."
+    },
+    {
+     "label": "Ułóż mi zadania zamknięte",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Ułóż mi 5 zadań ABCD w stylu matury: „Liczba |…| jest równa”. Błędne odpowiedzi niech wynikają z typowych pomyłek (zły znak po zdjęciu kresek). Podawaj po jednym i czekaj na odpowiedź."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Liczba $|\\sqrt{6}-2|$ jest równa",
+     "options": [
+      "$2-\\sqrt6$",
+      "$\\sqrt6-2$",
+      "$\\sqrt6+2$",
+      "$-\\sqrt6-2$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt6\\approx2{,}45>2$: w środku liczba dodatnia, kreski znikają bez zmian."
+    },
+    {
+     "id": "q1-2",
+     "question": "Liczba $|\\sqrt{6}-3|$ jest równa",
+     "options": [
+      "$3-\\sqrt6$",
+      "$\\sqrt6-3$",
+      "$3+\\sqrt6$",
+      "$\\sqrt6$"
+     ],
+     "answer": 0,
+     "explanation": "$\\sqrt6\\approx2{,}45<3$: w środku liczba ujemna, zamieniamy kolejność."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ile wynosi $|5-12|-|-2|$?",
+     "options": [
+      "$9$",
+      "$5$",
+      "$-9$",
+      "$15$"
+     ],
+     "answer": 1,
+     "explanation": "$|5-12|=|-7|=7$, $|-2|=2$, więc $7-2=5$."
+    }
+   ]
+  },
+  {
+   "id": "typ-2",
+   "title": "Typ 2: równanie z wartością bezwzględną",
+   "fullLesson": {
+    "id": "liczby-wartosc-bezwzgledna",
+    "anchor": "rownania",
+    "label": "Równanie |x − a| = r"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/wartosc-bezwzgledna/rownanie.svg",
+     "alt": "Równanie |x − 1| = 3: od środka 1 o 3 w lewo do −2 i o 3 w prawo do 4. Tabela: r > 0 dwa rozwiązania, r = 0 jedno, r < 0 brak.",
+     "caption": "Od środka idziesz o $r$ w lewo i w prawo."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „Rozwiązaniami równania $|x+2|=5$ są liczby…”, „Suma rozwiązań równania…”, „Równanie $|x-3|=-1$ ma…”.\n\n**Przepis:**\n\n1. **Spójrz na prawą stronę.** Liczba ujemna: **brak rozwiązań**. Zero: jedno rozwiązanie (środek).\n2. **Odczytaj środek** $a$: liczba z przeciwnym znakiem niż w kreskach. W $|x+2|$ środek to $-2$.\n3. **Dwa rozwiązania:** $x=a-r$ i $x=a+r$. Dla $|x+2|=5$: $-7$ i $3$.\n4. **Gdy przy $x$ stoi liczba** ($|2x-6|=4$): rozwiąż dwa zwykłe równania $2x-6=4$ i $2x-6=-4$.\n\n**Sprawdzenie:** podstaw wynik do równania. Ta minuta chroni przed złym znakiem środka.",
+   "table": {
+    "headers": [
+     "Równanie",
+     "Rozwiązania",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$|x-a|=r$, $r>0$",
+      "$x=a-r$ lub $x=a+r$",
+      "dwie liczby w odległości $r$ od $a$"
+     ],
+     [
+      "$|x-a|=0$",
+      "$x=a$",
+      "tylko sam środek"
+     ],
+     [
+      "$|x-a|=r$, $r<0$",
+      "brak",
+      "odległość nie jest ujemna"
+     ],
+     [
+      "$|kx+m|=r$",
+      "$kx+m=r$ lub $kx+m=-r$",
+      "dwa przypadki"
+     ]
+    ]
+   },
+   "widget": "wartosc-bezwzgledna-rownanie",
+   "aiPrompts": [
+    {
+     "label": "Trening: równania z wartością bezwzględną",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Daj mi 8 równań: typu |x − 4| = 3, |x + 5| = 2, |x − 1| = 0, |x + 2| = −4 i typu |3x − 6| = 9. Podawaj po jednym i czekaj na moją odpowiedź. Przy błędzie narysuj tekstowo oś."
+    },
+    {
+     "label": "Zrób mi zadania o liczbę i sumę rozwiązań",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Ułóż mi 5 pytań maturalnych typu „Ile rozwiązań ma równanie…?” albo „Suma rozwiązań równania … jest równa”. Po jednym, z odpowiedziami ABCD."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Rozwiązaniami równania $|x-5|=2$ są",
+     "options": [
+      "$3$ i $7$",
+      "$-3$ i $7$",
+      "$-7$ i $-3$",
+      "tylko $7$"
+     ],
+     "answer": 0,
+     "explanation": "Środek $5$, odległość $2$: $5-2=3$ i $5+2=7$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Rozwiązaniami równania $|x+1|=4$ są",
+     "options": [
+      "$3$ i $5$",
+      "$-5$ i $3$",
+      "$-3$ i $5$",
+      "$-4$ i $4$"
+     ],
+     "answer": 1,
+     "explanation": "$|x+1|=|x-(-1)|$: środek $-1$. $-1-4=-5$, $-1+4=3$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Równanie $|x-7|=-7$",
+     "options": [
+      "ma rozwiązanie $0$",
+      "ma rozwiązania $0$ i $14$",
+      "nie ma rozwiązań",
+      "ma rozwiązanie $14$"
+     ],
+     "answer": 2,
+     "explanation": "Wartość bezwzględna nie może być równa liczbie ujemnej."
+    }
+   ]
+  },
+  {
+   "id": "typ-3",
+   "title": "Typ 3: nierówność z wartością bezwzględną na osi",
+   "fullLesson": {
+    "id": "liczby-wartosc-bezwzgledna",
+    "anchor": "nierownosci",
+    "label": "Nierówności |x − a| ≤ r i |x − a| ≥ r"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/przedzialy/wartosc-bezwzgledna.svg",
+     "alt": "|x − 2| ≤ 3 to odcinek [−1, 5], |x − 2| ≥ 3 to dwie strzałki (−∞, −1] ∪ [5, +∞).",
+     "caption": "„Mniejsze” to blisko środka (odcinek), „większe” to daleko (dwie strzałki)."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "To **najczęstsze** zadanie z wartością bezwzględną: otwierało arkusze w maju 2023 i 2024 (zad. 1, za 1 punkt).\n\n**Jak rozpoznać:** „Na którym rysunku zaznaczono zbiór rozwiązań nierówności $|x-1|\\ge3$?” albo odwrotnie: „Zbiór zaznaczony na osi jest zbiorem rozwiązań nierówności…”.\n\n**Przepis (od nierówności do osi):**\n\n1. **Środek** $a$: znak przeciwny niż w kreskach. **Promień** $r$: liczba po prawej.\n2. **Końce:** $a-r$ i $a+r$.\n3. **$\\le$ lub $<$:** odcinek między końcami. **$\\ge$ lub $>$:** dwie strzałki na zewnątrz.\n4. **Kropki:** pełne przy $\\le$, $\\ge$, puste przy $<$, $>$.\n\n**Przepis (od osi do nierówności):** środek $a=\\frac{p+q}{2}$, promień $r=\\frac{q-p}{2}$, gdzie $p$, $q$ to końce. Odcinek daje $\\le$, dwie strzałki $\\ge$.\n\n**Sposób na zadanie zamknięte:** sprawdź jedną liczbę. Środek $a$ spełnia $|x-a|\\le r$, więc musi należeć do dobrego zbioru przy „$\\le$”, a nie może należeć przy „$\\ge$”.\n\n**Liczby całkowite:** gdy pytają, ile liczb całkowitych spełnia nierówność, wyznacz odcinek i wypisz je po kolei.",
+   "table": {
+    "headers": [
+     "Nierówność",
+     "Zbiór",
+     "Na osi"
+    ],
+    "rows": [
+     [
+      "$|x-a|\\le r$",
+      "$[a-r,\\ a+r]$",
+      "odcinek, kropki pełne"
+     ],
+     [
+      "$|x-a|<r$",
+      "$(a-r,\\ a+r)$",
+      "odcinek, kropki puste"
+     ],
+     [
+      "$|x-a|\\ge r$",
+      "$(-\\infty,\\ a-r]\\cup[a+r,\\ +\\infty)$",
+      "dwie strzałki, kropki pełne"
+     ],
+     [
+      "$|x-a|>r$",
+      "$(-\\infty,\\ a-r)\\cup(a+r,\\ +\\infty)$",
+      "dwie strzałki, kropki puste"
+     ]
+    ]
+   },
+   "widget": "wartosc-bezwzgledna-nierownosc",
+   "aiPrompts": [
+    {
+     "label": "Trening: nierówność na osi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Podawaj mi po jednej nierówności typu |x − 3| ≤ 2, |x + 1| > 4, |x − 0,5| ≥ 1,5 i proś o zbiór rozwiązań. Potem opisz mi oś (końce i rodzaj kropek), a ja podam nierówność z wartością bezwzględną. Razem 8 pytań."
+    },
+    {
+     "label": "Ułóż mi zadania jak z matury",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Ułóż mi 5 zadań ABCD w stylu pierwszego zadania z matury 2023/2024: nierówność z wartością bezwzględną i cztery opisy osi (odcinek albo dwie strzałki, kropki pełne albo puste). Po jednym, czekaj na moją odpowiedź."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Zbiorem rozwiązań nierówności $|x-3|<2$ jest",
+     "options": [
+      "$[1,\\ 5]$",
+      "$(1,\\ 5)$",
+      "$(-5,\\ -1)$",
+      "$(-\\infty,\\ 1)\\cup(5,\\ +\\infty)$"
+     ],
+     "answer": 1,
+     "explanation": "Środek $3$, promień $2$, znak $<$: odcinek od $1$ do $5$ z kropkami pustymi."
+    },
+    {
+     "id": "q3-2",
+     "question": "Na osi zaznaczono dwie strzałki: od $-4$ w lewo i od $2$ w prawo, kropki pełne. To zbiór rozwiązań nierówności",
+     "options": [
+      "$|x+1|\\ge3$",
+      "$|x-1|\\ge3$",
+      "$|x+1|\\le3$",
+      "$|x+3|\\ge1$"
+     ],
+     "answer": 0,
+     "explanation": "Środek $\\frac{-4+2}{2}=-1$, promień $3$. Dwie strzałki: $\\ge$. $|x-(-1)|=|x+1|$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Ile liczb całkowitych spełnia nierówność $|x+2|\\le1$?",
+     "options": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$4$"
+     ],
+     "answer": 1,
+     "explanation": "$|x+2|\\le1\\iff x\\in[-3,\\ -1]$: liczby $-3,\\ -2,\\ -1$."
+    }
+   ]
+  },
+  {
+   "id": "typ-4",
+   "title": "Typ 4: wyrażenie z kreskami, gdy wiesz, gdzie leży x",
+   "fullLesson": {
+    "id": "liczby-wartosc-bezwzgledna",
+    "anchor": "liczenie",
+    "label": "Wartość bezwzględna wyrażenia: najpierw znak"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/wartosc-bezwzgledna/upraszczanie.svg",
+     "alt": "Oś z zaznaczonym przedziałem od 2 do 5, w którym leży x. x − 2 > 0, więc |x − 2| = x − 2. x − 5 < 0, więc |x − 5| = 5 − x. Suma (x − 2) + (5 − x) = 3.",
+     "caption": "Znak każdej liczby w kreskach odczytasz z osi: czy $x$ jest na prawo, czy na lewo od tej liczby."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „Dla każdej liczby $x$ z przedziału $(2,\\ 5)$ wyrażenie $|x-2|+|x-5|$ jest równe…”. W odpowiedziach są wyrażenia z $x$ albo liczby.\n\n**Przepis:**\n\n1. **Narysuj oś** i zaznacz, gdzie leży $x$.\n2. **Znak każdej liczby w kreskach:** $x-2$ jest dodatnie, gdy $x$ leży **na prawo** od $2$, i ujemne, gdy **na lewo**.\n3. **Zdejmij kreski:** dodatnie bez zmian, ujemne ze zmianą znaku ($|x-5|=5-x$).\n4. **Zredukuj** wyrazy podobne. Gdy $x$ leży między liczbami, iksy się redukują i zostaje odległość między nimi.\n\n**Sposób na zadanie zamknięte:** podstaw dowolną liczbę z przedziału, np. $x=3$: $|3-2|+|3-5|=1+2=3$, i sprawdź, która odpowiedź daje ten sam wynik.\n\nPodobnie $\\sqrt{(x-4)^2}=|x-4|$: pierwiastek z kwadratu zamień na kreski i zdejmij je tym samym przepisem.",
+   "table": {
+    "headers": [
+     "Gdzie leży x",
+     "Znak $x-a$",
+     "Bez kresek"
+    ],
+    "rows": [
+     [
+      "na prawo od $a$ ($x>a$)",
+      "dodatni",
+      "$|x-a|=x-a$"
+     ],
+     [
+      "na lewo od $a$ ($x<a$)",
+      "ujemny",
+      "$|x-a|=a-x$"
+     ],
+     [
+      "między $p$ a $q$",
+      "$x-p>0$, $x-q<0$",
+      "$|x-p|+|x-q|=q-p$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przećwicz upraszczanie z kreskami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Daj mi 5 zadań typu „dla x z przedziału (1, 4) zapisz |x − 1| + |x − 4| bez wartości bezwzględnej”, także z x na lewo lub na prawo od obu liczb. Po jednym, czekaj na moją odpowiedź i sprawdzaj znaki."
+    },
+    {
+     "label": "Wyjaśnij mi trik z podstawianiem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Wyjaśnij mi, jak w zadaniu zamkniętym sprawdzić odpowiedź, podstawiając liczbę z przedziału zamiast liczyć na literach. Pokaż na przykładzie |x + 1| + |x − 3| dla x > 3."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Dla $x>4$ wyrażenie $|x-4|$ jest równe",
+     "options": [
+      "$4-x$",
+      "$x-4$",
+      "$x+4$",
+      "$-x-4$"
+     ],
+     "answer": 1,
+     "explanation": "$x$ leży na prawo od $4$, więc $x-4>0$ i kreski znikają bez zmian."
+    },
+    {
+     "id": "q4-2",
+     "question": "Dla $x<1$ wyrażenie $|x-1|$ jest równe",
+     "options": [
+      "$x-1$",
+      "$1-x$",
+      "$x+1$",
+      "$1+x$"
+     ],
+     "answer": 1,
+     "explanation": "$x-1<0$, więc zamieniamy kolejność: $1-x$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Dla $x\\in(0,\\ 3)$ wyrażenie $|x|+|x-3|$ jest równe",
+     "options": [
+      "$2x-3$",
+      "$3$",
+      "$-3$",
+      "$3-2x$"
+     ],
+     "answer": 1,
+     "explanation": "$|x|=x$, $|x-3|=3-x$, razem $3$. Sprawdzenie dla $x=1$: $1+2=3$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "fullLesson": {
+    "id": "liczby-wartosc-bezwzgledna",
+    "anchor": "pulapki",
+    "label": "Najczęstsze błędy"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/wartosc-bezwzgledna/pulapki.svg",
+     "alt": "Pięć błędów: |√3 − 2| zapisane jako √3 − 2, środek 3 w |x + 3|, rozwiązania równania z ujemną prawą stroną, odcinek zamiast dwóch strzałek przy ≥, √((−5)²) = −5.",
+     "caption": "Każda z tych pomyłek jest wśród błędnych odpowiedzi w zadaniach zamkniętych."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W zadaniach zamkniętych błędne odpowiedzi są ułożone z typowych pomyłek. Zanim zaznaczysz, sprawdź:\n\n1. **Znak przed zdjęciem kresek.** $|\\sqrt3-2|=2-\\sqrt3$, bo $\\sqrt3<2$.\n2. **Znak środka.** W $|x+3|$ środek to $-3$. Najczęstsza pułapka w zadaniu z osią!\n3. **Ujemna prawa strona.** $|x-2|=-4$: brak rozwiązań. $|x-2|<-1$: zbiór pusty.\n4. **Odcinek czy strzałki.** $\\le$ to odcinek, $\\ge$ to dwie strzałki. Nie odwrotnie.\n5. **Kropki.** $\\le$, $\\ge$: pełne. $<$, $>$: puste.\n6. **Pierwiastek z kwadratu.** $\\sqrt{(-5)^2}=5$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze"
+    ],
+    "rows": [
+     [
+      "$|\\sqrt3-2|=\\sqrt3-2$",
+      "$|\\sqrt3-2|=2-\\sqrt3$"
+     ],
+     [
+      "$|x+3|\\le1\\Rightarrow[2,\\ 4]$",
+      "$[-4,\\ -2]$"
+     ],
+     [
+      "$|x-2|=-4\\Rightarrow x=-2$ lub $x=6$",
+      "brak rozwiązań"
+     ],
+     [
+      "$|x-1|\\ge2\\Rightarrow[-1,\\ 3]$",
+      "$(-\\infty,\\ -1]\\cup[3,\\ +\\infty)$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Sprawdź mnie z pułapek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Pokazuj mi po jednym rozwiązaniu zadania z wartością bezwzględną, czasem poprawnym, czasem z typowym błędem (znak przy zdejmowaniu kresek, znak środka, odcinek zamiast strzałek, kropki). Ja oceniam i poprawiam. 8 rund."
+    },
+    {
+     "label": "Zrób mi mini-sprawdzian",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i ćwiczę zadania z wartością bezwzględną. Tłumacz prostym językiem, krok po kroku. Zależy mi na tym, żeby szybko i bez błędów rozwiązywać typowe zadania maturalne. |x − a| traktuj jako odległość x od a na osi. Przedziały zapisuj jak CKE: [ ] gdy koniec należy, ( ) gdy nie należy. Zrób mi 6 zadań ABCD z wartości bezwzględnej w stylu matury podstawowej (po jednym z każdego typu: wartość wyrażenia, równanie, nierówność na osi, oś do nierówności, upraszczanie). Na końcu podsumuj moje błędy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Zbiorem rozwiązań nierówności $|x+4|\\le2$ jest",
+     "options": [
+      "$[2,\\ 6]$",
+      "$[-6,\\ -2]$",
+      "$(-\\infty,\\ -6]\\cup[-2,\\ +\\infty)$",
+      "$(-6,\\ -2)$"
+     ],
+     "answer": 1,
+     "explanation": "Środek $-4$, promień $2$: $[-6,\\ -2]$. Odpowiedź A to pomylony znak środka."
+    },
+    {
+     "id": "q5-2",
+     "question": "Liczba $|2-\\sqrt5|$ jest równa",
+     "options": [
+      "$2-\\sqrt5$",
+      "$\\sqrt5-2$",
+      "$2+\\sqrt5$",
+      "$-2-\\sqrt5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt5\\approx2{,}24>2$, więc $2-\\sqrt5<0$. Zamieniamy kolejność."
+    },
+    {
+     "id": "q5-3",
+     "question": "Zbiorem rozwiązań nierówności $|x-1|<-2$ jest",
+     "options": [
+      "$(-1,\\ 3)$",
+      "$\\varnothing$",
+      "$\\mathbb{R}$",
+      "$(-3,\\ 1)$"
+     ],
+     "answer": 1,
+     "explanation": "Odległość nie może być mniejsza od liczby ujemnej: żadna liczba nie spełnia nierówności."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Wartość wyrażenia z pierwiastkiem",
+   "problem": "Oblicz $|\\sqrt{10}-3|+|\\sqrt{10}-4|$.",
+   "steps": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$9<10<16$, więc $3<\\sqrt{10}<4$, czyli $\\sqrt{10}\\approx3{,}16$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{10}>3$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{10}-3|=\\sqrt{10}-3$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{10}<4$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{10}-4|=4-\\sqrt{10}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{10}-3+4-\\sqrt{10}=1$"
+    }
+   ],
+   "answer": "$1$",
+   "sketch": {
+    "alt": "√10 ≈ 3,16 leży między 3 a 4",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": 2,
+      "max": 5,
+      "points": [
+       {
+        "x": 3,
+        "label": "3"
+       },
+       {
+        "x": 3.16,
+        "label": "√10"
+       },
+       {
+        "x": 4,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Równanie jako odległość",
+   "problem": "Rozwiąż równanie $|x+2|=5$.",
+   "steps": [
+    {
+     "explain": "$|x+2|$ to odległość $x$ od $-2$ (bo $x+2=x-(-2)$). Szukamy liczb oddalonych od $-2$ dokładnie o $5$.",
+     "work": "środek $-2$, odległość $5$"
+    },
+    {
+     "explain": "Idziemy od środka o tę odległość w lewo i w prawo.",
+     "work": "$x=-2-5=-7\\quad\\text{lub}\\quad x=-2+5=3$"
+    }
+   ],
+   "answer": "$x=-7\\quad\\text{lub}\\quad x=3$",
+   "sketch": {
+    "alt": "Środek −2",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": -8,
+      "max": 4,
+      "points": [
+       {
+        "x": -7,
+        "label": "−7"
+       },
+       {
+        "x": -2,
+        "label": "−2"
+       },
+       {
+        "x": 3,
+        "label": "3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownanie",
+    "odleglosc"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Równanie z liczbą przy x",
+   "problem": "Rozwiąż równanie $|2x-6|=4$.",
+   "steps": [
+    {
+     "explain": "Liczba, której wartość bezwzględna jest równa $4$, to $4$ albo $-4$. Rozpatrujemy dwa przypadki.",
+     "work": "$2x-6=4\\quad\\text{lub}\\quad 2x-6=-4$"
+    },
+    {
+     "explain": "Pierwszy przypadek: przenosimy liczbę na prawą stronę i dzielimy przez współczynnik przy $x$.",
+     "work": "$2x=10\\ \\Rightarrow\\ x=5$"
+    },
+    {
+     "explain": "Drugi przypadek: tak samo.",
+     "work": "$2x=2\\ \\Rightarrow\\ x=1$"
+    }
+   ],
+   "answer": "$x=1\\quad\\text{lub}\\quad x=5$",
+   "sketch": {
+    "alt": "Dwa przypadki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x − 6 = 4",
+       "lub",
+       "2x − 6 = −4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przypadki"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Nierówność na osi (jak maj 2024, zad. 1)",
+   "problem": "Wyznacz zbiór rozwiązań nierówności $|x-1|\\ge 3$ i opisz, jak wygląda na osi.",
+   "steps": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=1$. Szukamy liczb oddalonych od $1$ o co najmniej $3$.",
+     "work": "środek $1$, promień $3$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$1-3=-2,\\quad 1+3=4$"
+    },
+    {
+     "explain": "Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $\\ge$ daje nawiasy kwadratowe.",
+     "work": "$x\\in(-\\infty,\\ -2]\\cup [4,\\ +\\infty)$"
+    },
+    {
+     "explain": "Na osi: dwie strzałki, w lewo od pełnej kropki przy $-2$ i w prawo od pełnej kropki przy $4$.",
+     "work": "dwie strzałki, kropki pełne"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -2]\\cup [4,\\ +\\infty)$",
+   "sketch": {
+    "alt": "Dwie strzałki od −2 i od 4",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -2,
+          "ca": false,
+          "cb": true
+         },
+         {
+          "a": 4,
+          "b": null,
+          "ca": true,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -2,
+       1,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wieksze"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Z osi do nierówności (jak maj 2023, zad. 1)",
+   "problem": "Na osi zaznaczono zbiór $(-\\infty,\\ -3]\\cup[4,\\ +\\infty)$. Zapisz go jako zbiór rozwiązań nierówności z wartością bezwzględną.",
+   "steps": [
+    {
+     "explain": "Środek to średnia końców.",
+     "work": "$a=\\frac{-3+4}{2}=\\frac12$"
+    },
+    {
+     "explain": "Promień to połowa odległości między końcami.",
+     "work": "$r=\\frac{4-(-3)}{2}=\\frac72$"
+    },
+    {
+     "explain": "Dwie strzałki to liczby daleko od środka, kropki pełne: znak $\\ge$.",
+     "work": "$\\left|x-\\frac12\\right|\\ge\\frac72$"
+    }
+   ],
+   "answer": "$\\left|x-\\frac12\\right|\\ge\\frac72$, czyli $|x-0{,}5|\\ge3{,}5$",
+   "sketch": {
+    "alt": "Dwie strzałki od −3 i od 4",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -3,
+          "ca": false,
+          "cb": true
+         },
+         {
+          "a": 4,
+          "b": null,
+          "ca": true,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -3,
+       0.5,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wieksze"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Upraszczanie, gdy znasz położenie x",
+   "problem": "Zapisz wyrażenie $|x+1|+|x-3|$ bez wartości bezwzględnej, jeśli $-1<x<3$.",
+   "steps": [
+    {
+     "explain": "Sprawdzamy znak pierwszej liczby: $x+1$ jest **dodatnia**, bo $x>-1$.",
+     "work": "$|x+1|=x+1$"
+    },
+    {
+     "explain": "Sprawdzamy znak drugiej liczby: $x-3$ jest **ujemna**, bo $x<3$.",
+     "work": "$|x-3|=-(x-3)=-x+3$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$|x+1|+|x-3|=4$"
+    }
+   ],
+   "answer": "$4$",
+   "sketch": {
+    "alt": "x leży między −1 a 3",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": -1,
+          "b": 3,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -1,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $|7-13|$ jest równa",
+   "options": {
+    "A": "$-6$",
+    "B": "$6$",
+    "C": "$20$",
+    "D": "$-20$"
+   },
+   "answer": "B",
+   "explanation": "$7-13=-6$, a $|-6|=6$.",
+   "sketch": {
+    "alt": "Najpierw środek",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 − 13 = −6",
+       "|−6| = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "definicja"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $|\\sqrt{11}-3|$ jest równa",
+   "options": {
+    "A": "$3-\\sqrt{11}$",
+    "B": "$\\sqrt{11}+3$",
+    "C": "$-\\sqrt{11}-3$",
+    "D": "$\\sqrt{11}-3$"
+   },
+   "answer": "D",
+   "explanation": "$9<11<16$, więc $\\sqrt{11}\\approx3{,}32>3$. W środku liczba dodatnia, kreski znikają bez zmian.",
+   "sketch": {
+    "alt": "√11 ≈ 3,32 leży na prawo od 3",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": 2,
+      "max": 5,
+      "points": [
+       {
+        "x": 3,
+        "label": "3"
+       },
+       {
+        "x": 3.32,
+        "label": "√11"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość bezwzględna liczby z pierwiastkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $|\\sqrt{20}-4|+|\\sqrt{20}-5|$ jest równa",
+   "options": {
+    "A": "$2\\sqrt{20}-9$",
+    "B": "$1$",
+    "C": "$9-2\\sqrt{20}$",
+    "D": "$-1$"
+   },
+   "answer": "B",
+   "explanation": "$\\sqrt{20}\\approx4{,}47$: $|\\sqrt{20}-4|=\\sqrt{20}-4$, $|\\sqrt{20}-5|=5-\\sqrt{20}$. Razem $1$.",
+   "sketch": {
+    "alt": "√20 ≈ 4,47",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": 3,
+      "max": 6,
+      "points": [
+       {
+        "x": 4,
+        "label": "4"
+       },
+       {
+        "x": 4.47,
+        "label": "√20"
+       },
+       {
+        "x": 5,
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczba $\\sqrt{\\left(1-\\sqrt3\\right)^2}+1$ jest równa",
+   "options": {
+    "A": "$2-\\sqrt3$",
+    "B": "$2+\\sqrt3$",
+    "C": "$\\sqrt3$",
+    "D": "$-\\sqrt3$"
+   },
+   "answer": "C",
+   "explanation": "$\\sqrt{(1-\\sqrt3)^2}=|1-\\sqrt3|=\\sqrt3-1$, bo $\\sqrt3>1$. Plus $1$ daje $\\sqrt3$.",
+   "sketch": {
+    "alt": "√(x²) = |x|",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|1 − √3| = √3 − 1",
+       "+ 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pierwiastek",
+    "znak"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwiastek z kwadratu liczby. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rozwiązaniami równania $|x-4|=6$ są liczby",
+   "options": {
+    "A": "$-2$ i $10$",
+    "B": "$2$ i $10$",
+    "C": "$-10$ i $2$",
+    "D": "tylko $10$"
+   },
+   "answer": "A",
+   "explanation": "Środek $4$, odległość $6$: $4-6=-2$, $4+6=10$.",
+   "sketch": {
+    "alt": "Środek 4",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": -4,
+      "max": 12,
+      "points": [
+       {
+        "x": -2,
+        "label": "−2"
+       },
+       {
+        "x": 4,
+        "label": "4"
+       },
+       {
+        "x": 10,
+        "label": "10"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile rozwiązań ma równanie $|x+6|=0$?",
+   "options": {
+    "A": "dwa",
+    "B": "zero",
+    "C": "jedno",
+    "D": "nieskończenie wiele"
+   },
+   "answer": "C",
+   "explanation": "Odległość $x$ od $-6$ równa zero: tylko $x=-6$.",
+   "sketch": {
+    "alt": "Odległość zero",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|x + 6| = 0",
+       "x = −6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownanie"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Suma wszystkich rozwiązań równania $|x+5|=3$ jest równa",
+   "options": {
+    "A": "$-10$",
+    "B": "$10$",
+    "C": "$-6$",
+    "D": "$6$"
+   },
+   "answer": "A",
+   "explanation": "Rozwiązania $-8$ i $-2$, suma $-10$. Uwaga: suma rozwiązań $|x-a|=r$ to zawsze $2a$.",
+   "sketch": {
+    "alt": "Środek −5",
+    "panels": [
+     {
+      "type": "os-liczbowa",
+      "min": -10,
+      "max": 1,
+      "points": [
+       {
+        "x": -8,
+        "label": "−8"
+       },
+       {
+        "x": -5,
+        "label": "−5"
+       },
+       {
+        "x": -2,
+        "label": "−2"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "rownanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na którym rysunku zaznaczono zbiór wszystkich liczb rzeczywistych spełniających nierówność $|x-2|\\ge 3$?",
+   "options": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   },
+   "answer": "B",
+   "explanation": "Środek $2$, promień $3$. Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $\\ge$ daje nawiasy kwadratowe. Wynik: $(-\\infty,\\ -1]\\cup [5,\\ +\\infty)$.",
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|x − a| ≥ r",
+       "środek a, promień r",
+       "końce: a − r i a + r"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wieksze"
+   ],
+   "optionSketches": {
+    "A": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": -1,
+           "b": 5,
+           "ca": true,
+           "cb": true
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "min": -7,
+       "max": 7
+      }
+     ]
+    },
+    "B": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": null,
+           "b": -1,
+           "ca": false,
+           "cb": true
+          },
+          {
+           "a": 5,
+           "b": null,
+           "ca": true,
+           "cb": false
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "min": -7,
+       "max": 7
+      }
+     ]
+    },
+    "C": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": null,
+           "b": -5,
+           "ca": false,
+           "cb": true
+          },
+          {
+           "a": 1,
+           "b": null,
+           "ca": true,
+           "cb": false
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "min": -7,
+       "max": 7
+      }
+     ]
+    },
+    "D": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": null,
+           "b": -1,
+           "ca": false,
+           "cb": false
+          },
+          {
+           "a": 5,
+           "b": null,
+           "ca": false,
+           "cb": false
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "min": -7,
+       "max": 7
+      }
+     ]
+    }
+   },
+   "note": "Wzorowane na: matura maj 2024, zad. 1. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na którym rysunku zaznaczono zbiór wszystkich liczb rzeczywistych spełniających nierówność $|x+1|\\le 2$?",
+   "options": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   },
+   "answer": "D",
+   "explanation": "Środek $-1$, promień $2$. Liczby blisko środka tworzą jeden odcinek. Znak $\\le$ daje nawiasy kwadratowe. Wynik: $[-3,\\ 1]$.",
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|x − a| ≤ r",
+       "środek a, promień r",
+       "końce: a − r i a + r"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mniejsze"
+   ],
+   "optionSketches": {
+    "A": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": null,
+           "b": -3,
+           "ca": false,
+           "cb": true
+          },
+          {
+           "a": 1,
+           "b": null,
+           "ca": true,
+           "cb": false
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "min": -5,
+       "max": 5
+      }
+     ]
+    },
+    "B": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": -1,
+           "b": 3,
+           "ca": true,
+           "cb": true
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "min": -5,
+       "max": 5
+      }
+     ]
+    },
+    "C": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": -3,
+           "b": 1,
+           "ca": false,
+           "cb": false
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "min": -5,
+       "max": 5
+      }
+     ]
+    },
+    "D": {
+     "alt": "Odpowiedź",
+     "panels": [
+      {
+       "type": "przedzialy",
+       "bands": [
+        {
+         "color": "h",
+         "parts": [
+          {
+           "a": -3,
+           "b": 1,
+           "ca": true,
+           "cb": true
+          }
+         ]
+        }
+       ],
+       "ticks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+       ],
+       "min": -5,
+       "max": 5
+      }
+     ]
+    }
+   },
+   "note": "Wzorowane na: matura maj 2024, zad. 1. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $|x-3|>1$ jest",
+   "options": {
+    "A": "$(2,\\ 4)$",
+    "B": "$(-\\infty,\\ -4)\\cup (-2,\\ +\\infty)$",
+    "C": "$(-\\infty,\\ 2)\\cup (4,\\ +\\infty)$",
+    "D": "$(-\\infty,\\ 2]\\cup [4,\\ +\\infty)$"
+   },
+   "answer": "C",
+   "explanation": "Środek $3$, promień $1$. Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $>$ daje nawiasy okrągłe. Wynik: $(-\\infty,\\ 2)\\cup (4,\\ +\\infty)$.",
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|x − a| ≥ r",
+       "środek a, promień r",
+       "końce: a − r i a + r"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wieksze"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $|x+2|<5$ jest",
+   "options": {
+    "A": "$(-7,\\ 3)$",
+    "B": "$(-\\infty,\\ -7)\\cup (3,\\ +\\infty)$",
+    "C": "$(-3,\\ 7)$",
+    "D": "$[-7,\\ 3]$"
+   },
+   "answer": "A",
+   "explanation": "Środek $-2$, promień $5$. Liczby blisko środka tworzą jeden odcinek. Znak $<$ daje nawiasy okrągłe. Wynik: $(-7,\\ 3)$.",
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|x − a| ≤ r",
+       "środek a, promień r",
+       "końce: a − r i a + r"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mniejsze"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na osi zaznaczono zbiór $(-\\infty,\\ -1]\\cup[5,\\ +\\infty)$. Jest to zbiór wszystkich rozwiązań nierówności",
+   "options": {
+    "A": "$|x+2|\\ge3$",
+    "B": "$|x-2|\\le3$",
+    "C": "$|x-2|\\ge3$",
+    "D": "$|x-3|\\ge2$"
+   },
+   "answer": "C",
+   "explanation": "Środek $\\frac{-1+5}{2}=2$, promień $\\frac{5-(-1)}{2}=3$, dwie strzałki: $\\ge$.",
+   "sketch": {
+    "alt": "Dwie strzałki od −1 i od 5",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -1,
+          "ca": false,
+          "cb": true
+         },
+         {
+          "a": 5,
+          "b": null,
+          "ca": true,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -1,
+        "label": "−1"
+       },
+       {
+        "x": 5,
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wieksze"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 1. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla każdej liczby $x$ z przedziału $(1,\\ 6)$ wyrażenie $|x-1|+|x-6|$ jest równe",
+   "options": {
+    "A": "$5$",
+    "B": "$2x-7$",
+    "C": "$7-2x$",
+    "D": "$-5$"
+   },
+   "answer": "A",
+   "explanation": "$|x-1|=x-1$ (bo $x>1$), $|x-6|=6-x$ (bo $x<6$). Razem $5$. Sprawdzenie dla $x=2$: $1+4=5$.",
+   "sketch": {
+    "alt": "x leży między 1 a 6",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": 1,
+          "b": 6,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       1,
+       6
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyrażenie z wartościami bezwzględnymi dla x z przedziału. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz $|6-15|-2\\cdot |-3|$.",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "$|6-15|=|-9|=9$ i $|-3|=3$, więc $9-2\\cdot3=3$.",
+   "sketch": {
+    "alt": "Kreski",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "|6 − 15| = 9",
+       "|−3| = 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "definicja"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile liczb całkowitych spełnia nierówność $|x+1|<4$?",
+   "answer": 7,
+   "answerLatex": "$7$",
+   "explanation": "$|x+1|<4\\iff x\\in(-5,\\ 3)$: $-4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2$, czyli $7$.",
+   "sketch": {
+    "alt": "Przedział (−5, 3)",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": -5,
+          "b": 3,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -5,
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby całkowite spełniające nierówność z wartością bezwzględną. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $|2x+3|=7$.",
+   "solution": [
+    {
+     "explain": "Liczba, której wartość bezwzględna jest równa $7$, to $7$ albo $-7$. Rozpatrujemy dwa przypadki.",
+     "work": "$2x+3=7\\quad\\text{lub}\\quad 2x+3=-7$"
+    },
+    {
+     "explain": "Pierwszy przypadek: przenosimy liczbę na prawą stronę i dzielimy przez współczynnik przy $x$.",
+     "work": "$2x=4\\ \\Rightarrow\\ x=2$"
+    },
+    {
+     "explain": "Drugi przypadek: tak samo.",
+     "work": "$2x=-10\\ \\Rightarrow\\ x=-5$"
+    }
+   ],
+   "answer": "$x=-5\\quad\\text{lub}\\quad x=2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie dwóch przypadków $2x+3=7$ lub $2x+3=-7$ albo poprawne rozwiązanie jednego z nich."
+    },
+    {
+     "points": 2,
+     "criterion": "Oba rozwiązania: $x=-5$ lub $x=2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $2x+3=7$. Ile wynosi $x$?",
+     "answer": 2,
+     "explain": "$x=2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $2x+3=-7$. Ile wynosi $x$?",
+     "answer": -5,
+     "explain": "$x=-5$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa przypadki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x + 3 = 7",
+       "lub",
+       "2x + 3 = −7"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przypadki"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wyznacz zbiór rozwiązań nierówności $|x+2|\\le 3$. Oblicz sumę wszystkich liczb całkowitych, które spełniają tę nierówność.",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=-2$, bo $x+2=x-(-2)$. Szukamy liczb oddalonych od $-2$ o co najwyżej $3$.",
+     "work": "środek $-2$, promień $3$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$-2-3=-5,\\quad -2+3=1$"
+    },
+    {
+     "explain": "Liczby blisko środka tworzą jeden odcinek. Znak $\\le$ daje nawiasy kwadratowe.",
+     "work": "$x\\in[-5,\\ 1]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z odcinka i dodajemy je.",
+     "work": "$-5,\\ -4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1$, suma $-14$"
+    }
+   ],
+   "answer": "$[-5,\\ 1]$, suma liczb całkowitych: $-14$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny zbiór rozwiązań $[-5,\\ 1]$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny zbiór i suma $-14$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi środek $a$?",
+     "answer": -2,
+     "explain": "$|x+2|=|x-(-2)|$, środek $-2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz zbiór rozwiązań.",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ -5]\\cup [1,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-5,\\ 1]$"
+      },
+      {
+       "text": "$[-1,\\ 5]$"
+      },
+      {
+       "text": "$(-5,\\ 1)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$[-5,\\ 1]$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz sumę wszystkich liczb całkowitych spełniających nierówność.",
+     "answer": -14,
+     "explain": "$-5,\\ -4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Odcinek od −5 do 1",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": -5,
+          "b": 1,
+          "ca": true,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -5,
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "note": "Wzorowane na typie zadania CKE: nierówność z wartością bezwzględną. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość bezwzględna liczby. Dane i treść zmienione.",
+   "problem": "Oblicz $|-9|-|2-6|$.",
+   "solution": [
+    {
+     "explain": "Liczymy środek każdych kresek i bierzemy wartość bezwzględną.",
+     "work": "$|-9|=9,\\quad |2-6|=|-4|=4$"
+    },
+    {
+     "explain": "Liczymy całe wyrażenie (najpierw mnożenie).",
+     "work": "$|-9|-|2-6|=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 5,
+     "explain": "$5$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "definicja"
+   ],
+   "sketch": {
+    "alt": "Kolejność",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek kresek",
+       "wartość bezwzględna",
+       "reszta działań"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość bezwzględna liczby. Dane i treść zmienione.",
+   "problem": "Oblicz $|3-11|+|-5|$.",
+   "solution": [
+    {
+     "explain": "Liczymy środek każdych kresek i bierzemy wartość bezwzględną.",
+     "work": "$|3-11|=|-8|=8,\\quad |-5|=5$"
+    },
+    {
+     "explain": "Liczymy całe wyrażenie (najpierw mnożenie).",
+     "work": "$|3-11|+|-5|=13$"
+    }
+   ],
+   "answer": "$13$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $13$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 13,
+     "explain": "$13$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "definicja"
+   ],
+   "sketch": {
+    "alt": "Kolejność",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek kresek",
+       "wartość bezwzględna",
+       "reszta działań"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość bezwzględna liczby. Dane i treść zmienione.",
+   "problem": "Oblicz $3\\cdot |-2|-|8-3|$.",
+   "solution": [
+    {
+     "explain": "Liczymy środek każdych kresek i bierzemy wartość bezwzględną.",
+     "work": "$|-2|=2,\\quad |8-3|=|5|=5$"
+    },
+    {
+     "explain": "Liczymy całe wyrażenie (najpierw mnożenie).",
+     "work": "$3\\cdot |-2|-|8-3|=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 1,
+     "explain": "$1$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "definicja"
+   ],
+   "sketch": {
+    "alt": "Kolejność",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek kresek",
+       "wartość bezwzględna",
+       "reszta działań"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość bezwzględna liczby. Dane i treść zmienione.",
+   "problem": "Oblicz $-|-6|+2\\cdot |1-7|$.",
+   "solution": [
+    {
+     "explain": "Liczymy środek każdych kresek i bierzemy wartość bezwzględną.",
+     "work": "$|-6|=6,\\quad |1-7|=|-6|=6$"
+    },
+    {
+     "explain": "Liczymy całe wyrażenie (najpierw mnożenie).",
+     "work": "$-|-6|+2\\cdot |1-7|=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 6,
+     "explain": "$6$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "definicja"
+   ],
+   "sketch": {
+    "alt": "Kolejność",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek kresek",
+       "wartość bezwzględna",
+       "reszta działań"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{5}-2|+|\\sqrt{5}-3|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$4<5<9$, więc $2<\\sqrt{5}<3$, czyli $\\sqrt{5}\\approx2{,}24$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{5}>2$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{5}-2|=\\sqrt{5}-2$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{5}<3$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{5}-3|=3-\\sqrt{5}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{5}-2+3-\\sqrt{5}=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{5}-2$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{5}\\approx2{,}24>2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{5}-3$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{5}\\approx2{,}24<3$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 1,
+     "explain": "$(\\sqrt{5}-2)+(3-\\sqrt{5})=1$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{12}-3|+|\\sqrt{12}-5|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$9<12<16$, więc $3<\\sqrt{12}<4$, czyli $\\sqrt{12}\\approx3{,}46$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{12}>3$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{12}-3|=\\sqrt{12}-3$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{12}<5$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{12}-5|=5-\\sqrt{12}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{12}-3+5-\\sqrt{12}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{12}-3$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{12}\\approx3{,}46>3$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{12}-5$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{12}\\approx3{,}46<5$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 2,
+     "explain": "$(\\sqrt{12}-3)+(5-\\sqrt{12})=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{40}-6|+|\\sqrt{40}-8|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$36<40<49$, więc $6<\\sqrt{40}<7$, czyli $\\sqrt{40}\\approx6{,}32$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{40}>6$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{40}-6|=\\sqrt{40}-6$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{40}<8$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{40}-8|=8-\\sqrt{40}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{40}-6+8-\\sqrt{40}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{40}-6$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{40}\\approx6{,}32>6$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{40}-8$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{40}\\approx6{,}32<8$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 2,
+     "explain": "$(\\sqrt{40}-6)+(8-\\sqrt{40})=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{3}-1|+|\\sqrt{3}-4|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$1<3<4$, więc $1<\\sqrt{3}<2$, czyli $\\sqrt{3}\\approx1{,}73$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{3}>1$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{3}-1|=\\sqrt{3}-1$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{3}<4$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{3}-4|=4-\\sqrt{3}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{3}-1+4-\\sqrt{3}=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{3}-1$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{3}\\approx1{,}73>1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{3}-4$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{3}\\approx1{,}73<4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 3,
+     "explain": "$(\\sqrt{3}-1)+(4-\\sqrt{3})=3$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{50}-7|+|\\sqrt{50}-9|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$49<50<64$, więc $7<\\sqrt{50}<8$, czyli $\\sqrt{50}\\approx7{,}07$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{50}>7$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{50}-7|=\\sqrt{50}-7$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{50}<9$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{50}-9|=9-\\sqrt{50}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{50}-7+9-\\sqrt{50}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{50}-7$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{50}\\approx7{,}07>7$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{50}-9$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{50}\\approx7{,}07<9$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 2,
+     "explain": "$(\\sqrt{50}-7)+(9-\\sqrt{50})=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z wartościami bezwzględnymi i pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $|\\sqrt{8}-2|+|\\sqrt{8}-6|$.",
+   "solution": [
+    {
+     "explain": "Szacujemy pierwiastek: wciskamy go między kwadraty liczb całkowitych.",
+     "work": "$4<8<9$, więc $2<\\sqrt{8}<3$, czyli $\\sqrt{8}\\approx2{,}83$"
+    },
+    {
+     "explain": "Pierwsza liczba w środku jest **dodatnia** ($\\sqrt{8}>2$), więc wartość bezwzględna jej nie zmienia.",
+     "work": "$|\\sqrt{8}-2|=\\sqrt{8}-2$"
+    },
+    {
+     "explain": "Druga liczba jest **ujemna** ($\\sqrt{8}<6$), więc wartość bezwzględna zmienia jej znak na przeciwny.",
+     "work": "$|\\sqrt{8}-6|=6-\\sqrt{8}$"
+    },
+    {
+     "explain": "Dodajemy. Pierwiastki się redukują.",
+     "work": "$\\sqrt{8}-2+6-\\sqrt{8}=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{8}-2$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\sqrt{8}\\approx2{,}83>2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma liczba $\\sqrt{8}-6$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "to zero"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\sqrt{8}\\approx2{,}83<6$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość całego wyrażenia.",
+     "answer": 4,
+     "explain": "$(\\sqrt{8}-2)+(6-\\sqrt{8})=4$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "znak",
+    "pierwiastki"
+   ],
+   "sketch": {
+    "alt": "Najpierw znak",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oszacuj pierwiastek",
+       "dodatnia → bez zmian",
+       "ujemna → zamień kolejność"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|x-5|=3$.",
+   "solution": [
+    {
+     "explain": "$|x-5|$ to odległość $x$ od $5$. Szukamy liczb oddalonych od $5$ dokładnie o $3$.",
+     "work": "środek $5$, odległość $3$"
+    },
+    {
+     "explain": "Idziemy od środka o tę odległość w lewo i w prawo.",
+     "work": "$x=5-3=2\\quad\\text{lub}\\quad x=5+3=8$"
+    }
+   ],
+   "answer": "$x=2\\quad\\text{lub}\\quad x=8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=2\\quad\\text{lub}\\quad x=8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mniejsze rozwiązanie.",
+     "answer": 2,
+     "explain": "$5-3=2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj większe rozwiązanie.",
+     "answer": 8,
+     "explain": "$5+3=8$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownanie"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|x+4|=6$.",
+   "solution": [
+    {
+     "explain": "$|x+4|$ to odległość $x$ od $-4$ (bo $x+4=x-(-4)$). Szukamy liczb oddalonych od $-4$ dokładnie o $6$.",
+     "work": "środek $-4$, odległość $6$"
+    },
+    {
+     "explain": "Idziemy od środka o tę odległość w lewo i w prawo.",
+     "work": "$x=-4-6=-10\\quad\\text{lub}\\quad x=-4+6=2$"
+    }
+   ],
+   "answer": "$x=-10\\quad\\text{lub}\\quad x=2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-10\\quad\\text{lub}\\quad x=2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mniejsze rozwiązanie.",
+     "answer": -10,
+     "explain": "$-4-6=-10$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj większe rozwiązanie.",
+     "answer": 2,
+     "explain": "$-4+6=2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownanie"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|x+7|=2$.",
+   "solution": [
+    {
+     "explain": "$|x+7|$ to odległość $x$ od $-7$ (bo $x+7=x-(-7)$). Szukamy liczb oddalonych od $-7$ dokładnie o $2$.",
+     "work": "środek $-7$, odległość $2$"
+    },
+    {
+     "explain": "Idziemy od środka o tę odległość w lewo i w prawo.",
+     "work": "$x=-7-2=-9\\quad\\text{lub}\\quad x=-7+2=-5$"
+    }
+   ],
+   "answer": "$x=-9\\quad\\text{lub}\\quad x=-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-9\\quad\\text{lub}\\quad x=-5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj mniejsze rozwiązanie.",
+     "answer": -9,
+     "explain": "$-7-2=-9$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj większe rozwiązanie.",
+     "answer": -5,
+     "explain": "$-7+2=-5$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "rownanie"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|x-2|=-5$.",
+   "solution": [
+    {
+     "explain": "Wartość bezwzględna to odległość, więc nigdy nie jest ujemna. Po prawej stronie stoi liczba ujemna.",
+     "work": "$|x-2|\\ge 0>-5$"
+    },
+    {
+     "explain": "Żadna liczba nie spełnia równania.",
+     "work": "brak rozwiązań"
+    }
+   ],
+   "answer": "brak rozwiązań",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: brak rozwiązań."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Ile rozwiązań ma to równanie?",
+     "options": [
+      {
+       "text": "zero"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 0,
+     "explain": "Wartość bezwzględna nie może być ujemna.",
+     "step": 0
+    }
+   ],
+   "formulas": [
+    "rownanie"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|2x-2|=8$.",
+   "solution": [
+    {
+     "explain": "Liczba, której wartość bezwzględna jest równa $8$, to $8$ albo $-8$. Rozpatrujemy dwa przypadki.",
+     "work": "$2x-2=8\\quad\\text{lub}\\quad 2x-2=-8$"
+    },
+    {
+     "explain": "Pierwszy przypadek: przenosimy liczbę na prawą stronę i dzielimy przez współczynnik przy $x$.",
+     "work": "$2x=10\\ \\Rightarrow\\ x=5$"
+    },
+    {
+     "explain": "Drugi przypadek: tak samo.",
+     "work": "$2x=-6\\ \\Rightarrow\\ x=-3$"
+    }
+   ],
+   "answer": "$x=-3\\quad\\text{lub}\\quad x=5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3\\quad\\text{lub}\\quad x=5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $2x-2=8$. Ile wynosi $x$?",
+     "answer": 5,
+     "explain": "$x=5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $2x-2=-8$. Ile wynosi $x$?",
+     "answer": -3,
+     "explain": "$x=-3$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przypadki"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|3x-9|=6$.",
+   "solution": [
+    {
+     "explain": "Liczba, której wartość bezwzględna jest równa $6$, to $6$ albo $-6$. Rozpatrujemy dwa przypadki.",
+     "work": "$3x-9=6\\quad\\text{lub}\\quad 3x-9=-6$"
+    },
+    {
+     "explain": "Pierwszy przypadek: przenosimy liczbę na prawą stronę i dzielimy przez współczynnik przy $x$.",
+     "work": "$3x=15\\ \\Rightarrow\\ x=5$"
+    },
+    {
+     "explain": "Drugi przypadek: tak samo.",
+     "work": "$3x=3\\ \\Rightarrow\\ x=1$"
+    }
+   ],
+   "answer": "$x=1\\quad\\text{lub}\\quad x=5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=1\\quad\\text{lub}\\quad x=5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $3x-9=6$. Ile wynosi $x$?",
+     "answer": 5,
+     "explain": "$x=5$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Rozwiąż przypadek $3x-9=-6$. Ile wynosi $x$?",
+     "answer": 1,
+     "explain": "$x=1$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przypadki"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: równanie z wartością bezwzględną. Dane i treść zmienione.",
+   "problem": "Rozwiąż równanie $|x+3|=0$.",
+   "solution": [
+    {
+     "explain": "Odległość równa zero ma tylko sam środek.",
+     "work": "$|x+3|=0\\iff x=-3$"
+    }
+   ],
+   "answer": "$x=-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj rozwiązanie równania.",
+     "answer": -3,
+     "explain": "$x=-3$.",
+     "step": 0
+    }
+   ],
+   "formulas": [
+    "rownanie"
+   ],
+   "sketch": {
+    "alt": "Równanie |W| = r",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r > 0: dwa rozwiązania",
+       "r = 0: jedno",
+       "r < 0: brak"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: nierówność z wartością bezwzględną na osi liczbowej. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x-1|\\le 2$, i zapisz ten zbiór. Ile liczb całkowitych spełnia tę nierówność?",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=1$. Szukamy liczb oddalonych od $1$ o co najwyżej $2$.",
+     "work": "środek $1$, promień $2$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$1-2=-1,\\quad 1+2=3$"
+    },
+    {
+     "explain": "Liczby blisko środka tworzą jeden odcinek. Znak $\\le$ daje nawiasy kwadratowe.",
+     "work": "$x\\in[-1,\\ 3]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z odcinka.",
+     "work": "$-1,\\ 0,\\ 1,\\ 2,\\ 3$: 5 liczb całkowitych"
+    }
+   ],
+   "answer": "$[-1,\\ 3]$, 5 liczb całkowitych",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-1,\\ 3]$, 5 liczb całkowitych."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": 1,
+     "explain": "Środek to $1$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -1,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 3,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4
+          ],
+          "min": -5,
+          "max": 5
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -3,
+              "b": 1,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4
+          ],
+          "min": -5,
+          "max": 5
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -1,
+              "b": 3,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4
+          ],
+          "min": -5,
+          "max": 5
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -1,
+              "b": 3,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4
+          ],
+          "min": -5,
+          "max": 5
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 3,
+     "explain": "$[-1,\\ 3]$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile liczb całkowitych spełnia tę nierówność?",
+     "answer": 5,
+     "explain": "$-1,\\ 0,\\ 1,\\ 2,\\ 3$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 1. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x+2|\\ge 3$, i zapisz ten zbiór.",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=-2$, bo $x+2=x-(-2)$. Szukamy liczb oddalonych od $-2$ o co najmniej $3$.",
+     "work": "środek $-2$, promień $3$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$-2-3=-5,\\quad -2+3=1$"
+    },
+    {
+     "explain": "Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $\\ge$ daje nawiasy kwadratowe.",
+     "work": "$x\\in(-\\infty,\\ -5]\\cup [1,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -5]\\cup [1,\\ +\\infty)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -5]\\cup [1,\\ +\\infty)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": -2,
+     "explain": "Środek to $-2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -5,
+              "b": 1,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -1,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 5,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -5,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 1,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -5,
+              "ca": false,
+              "cb": false
+             },
+             {
+              "a": 1,
+              "b": null,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 2,
+     "explain": "$(-\\infty,\\ -5]\\cup [1,\\ +\\infty)$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wieksze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: nierówność z wartością bezwzględną na osi liczbowej. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x-3|<4$, i zapisz ten zbiór. Ile liczb całkowitych spełnia tę nierówność?",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=3$. Szukamy liczb oddalonych od $3$ o mniej niż $4$.",
+     "work": "środek $3$, promień $4$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$3-4=-1,\\quad 3+4=7$"
+    },
+    {
+     "explain": "Liczby blisko środka tworzą jeden odcinek. Znak $<$ daje nawiasy okrągłe.",
+     "work": "$x\\in(-1,\\ 7)$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z odcinka. Końce nie należą.",
+     "work": "$0,\\ 1,\\ 2,\\ 3,\\ 4,\\ 5,\\ 6$: 7 liczb całkowitych"
+    }
+   ],
+   "answer": "$(-1,\\ 7)$, 7 liczb całkowitych",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-1,\\ 7)$, 7 liczb całkowitych."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": 3,
+     "explain": "Środek to $3$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -1,
+              "b": 7,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -1,
+              "ca": false,
+              "cb": false
+             },
+             {
+              "a": 7,
+              "b": null,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -7,
+              "b": 1,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -1,
+              "b": 7,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 0,
+     "explain": "$(-1,\\ 7)$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile liczb całkowitych spełnia tę nierówność?",
+     "answer": 7,
+     "explain": "$0,\\ 1,\\ 2,\\ 3,\\ 4,\\ 5,\\ 6$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 1. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x|>3$, i zapisz ten zbiór.",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=0$. Szukamy liczb oddalonych od $0$ o więcej niż $3$.",
+     "work": "środek $0$, promień $3$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$0-3=-3,\\quad 0+3=3$"
+    },
+    {
+     "explain": "Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $>$ daje nawiasy okrągłe.",
+     "work": "$x\\in(-\\infty,\\ -3)\\cup (3,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -3)\\cup (3,\\ +\\infty)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -3)\\cup (3,\\ +\\infty)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": 0,
+     "explain": "Środek to $0$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -3,
+              "b": 3,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ],
+          "min": -8,
+          "max": 8
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -3,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 3,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ],
+          "min": -8,
+          "max": 8
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -6,
+              "ca": false,
+              "cb": false
+             },
+             {
+              "a": 6,
+              "b": null,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ],
+          "min": -8,
+          "max": 8
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -3,
+              "ca": false,
+              "cb": false
+             },
+             {
+              "a": 3,
+              "b": null,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ],
+          "min": -8,
+          "max": 8
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 3,
+     "explain": "$(-\\infty,\\ -3)\\cup (3,\\ +\\infty)$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wieksze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: nierówność z wartością bezwzględną na osi liczbowej. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x+4|\\le 1$, i zapisz ten zbiór. Ile liczb całkowitych spełnia tę nierówność?",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=-4$, bo $x+4=x-(-4)$. Szukamy liczb oddalonych od $-4$ o co najwyżej $1$.",
+     "work": "środek $-4$, promień $1$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$-4-1=-5,\\quad -4+1=-3$"
+    },
+    {
+     "explain": "Liczby blisko środka tworzą jeden odcinek. Znak $\\le$ daje nawiasy kwadratowe.",
+     "work": "$x\\in[-5,\\ -3]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z odcinka.",
+     "work": "$-5,\\ -4,\\ -3$: 3 liczby całkowite"
+    }
+   ],
+   "answer": "$[-5,\\ -3]$, 3 liczby całkowite",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-5,\\ -3]$, 3 liczby całkowite."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": -4,
+     "explain": "Środek to $-4$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -5,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": -3,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -5,
+              "b": -3,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": 3,
+              "b": 5,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -5,
+              "b": -3,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "min": -7,
+          "max": 7
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 1,
+     "explain": "$[-5,\\ -3]$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile liczb całkowitych spełnia tę nierówność?",
+     "answer": 3,
+     "explain": "$-5,\\ -4,\\ -3$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2024, zad. 1. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x-2|\\ge 5$, i zapisz ten zbiór.",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=2$. Szukamy liczb oddalonych od $2$ o co najmniej $5$.",
+     "work": "środek $2$, promień $5$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$2-5=-3,\\quad 2+5=7$"
+    },
+    {
+     "explain": "Liczby daleko od środka leżą na zewnątrz: dwie strzałki. Znak $\\ge$ daje nawiasy kwadratowe.",
+     "work": "$x\\in(-\\infty,\\ -3]\\cup [7,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -3]\\cup [7,\\ +\\infty)$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -3]\\cup [7,\\ +\\infty)$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": 2,
+     "explain": "Środek to $2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -3,
+              "b": 7,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -7,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 3,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -3,
+              "ca": false,
+              "cb": false
+             },
+             {
+              "a": 7,
+              "b": null,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -3,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 7,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -8,
+           -7,
+           -6,
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8
+          ],
+          "min": -9,
+          "max": 9
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 3,
+     "explain": "$(-\\infty,\\ -3]\\cup [7,\\ +\\infty)$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "wieksze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: nierówność z wartością bezwzględną na osi liczbowej. Dane i treść zmienione.",
+   "problem": "Wskaż rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x+1|\\le 3$, i zapisz ten zbiór. Ile liczb całkowitych spełnia tę nierówność?",
+   "solution": [
+    {
+     "explain": "Czytamy $|x-a|$ jako odległość $x$ od $a$ na osi. Tu $a=-1$, bo $x+1=x-(-1)$. Szukamy liczb oddalonych od $-1$ o co najwyżej $3$.",
+     "work": "środek $-1$, promień $3$"
+    },
+    {
+     "explain": "Końce to środek minus promień i środek plus promień.",
+     "work": "$-1-3=-4,\\quad -1+3=2$"
+    },
+    {
+     "explain": "Liczby blisko środka tworzą jeden odcinek. Znak $\\le$ daje nawiasy kwadratowe.",
+     "work": "$x\\in[-4,\\ 2]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z odcinka.",
+     "work": "$-4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2$: 7 liczb całkowitych"
+    }
+   ],
+   "answer": "$[-4,\\ 2]$, 7 liczb całkowitych",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-4,\\ 2]$, 7 liczb całkowitych."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Jaki jest środek (liczba $a$ w $|x-a|$)?",
+     "answer": -1,
+     "explain": "Środek to $-1$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Na którym rysunku zaznaczono zbiór rozwiązań?",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": null,
+              "b": -4,
+              "ca": false,
+              "cb": true
+             },
+             {
+              "a": 2,
+              "b": null,
+              "ca": true,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "min": -6,
+          "max": 6
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -4,
+              "b": 2,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "min": -6,
+          "max": 6
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -2,
+              "b": 4,
+              "ca": true,
+              "cb": true
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "min": -6,
+          "max": 6
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Odpowiedź",
+        "panels": [
+         {
+          "type": "przedzialy",
+          "bands": [
+           {
+            "color": "h",
+            "parts": [
+             {
+              "a": -4,
+              "b": 2,
+              "ca": false,
+              "cb": false
+             }
+            ]
+           }
+          ],
+          "ticks": [
+           -5,
+           -4,
+           -3,
+           -2,
+           -1,
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "min": -6,
+          "max": 6
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 1,
+     "explain": "$[-4,\\ 2]$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile liczb całkowitych spełnia tę nierówność?",
+     "answer": 7,
+     "explain": "$-4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "mniejsze",
+    "calkowite"
+   ],
+   "sketch": {
+    "alt": "Odległość od środka",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "środek a, promień r",
+       "≤ → odcinek,  ≥ → dwie strzałki"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2023, zad. 1. Dane i treść zmienione.",
+   "problem": "Na osi liczbowej zaznaczono zbiór $(-\\infty,\\ -3]\\cup [5,\\ +\\infty)$. Zapisz go jako zbiór rozwiązań nierówności z wartością bezwzględną.",
+   "solution": [
+    {
+     "explain": "Środek to średnia końców.",
+     "work": "$a=\\frac{-3+5}{2}=1$"
+    },
+    {
+     "explain": "Promień to połowa odległości między końcami.",
+     "work": "$r=\\frac{5-(-3)}{2}=4$"
+    },
+    {
+     "explain": "Dwie strzałki to liczby daleko od środka: znak $\\ge$. Końce należą, więc nierówność nieostra.",
+     "work": "$|x-1|\\ge 4$"
+    }
+   ],
+   "answer": "$|x-1|\\ge 4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $|x-1|\\ge 4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi środek $a$?",
+     "answer": 1,
+     "explain": "$a=1$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi promień $r$?",
+     "answer": 4,
+     "explain": "$r=4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz nierówność.",
+     "options": [
+      {
+       "text": "$|x+1|\\ge 4$"
+      },
+      {
+       "text": "$|x-1|\\ge 4$"
+      },
+      {
+       "text": "$|x-1|\\le 4$"
+      },
+      {
+       "text": "$|x-1|\\ge 8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$|x-1|\\ge 4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "srodek"
+   ],
+   "sketch": {
+    "alt": "Zbiór na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -3,
+          "ca": false,
+          "cb": true
+         },
+         {
+          "a": 5,
+          "b": null,
+          "ca": true,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -3,
+        "label": "−3"
+       },
+       {
+        "x": 5,
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2023, zad. 1. Dane i treść zmienione.",
+   "problem": "Na osi liczbowej zaznaczono zbiór $[-6,\\ 0]$. Zapisz go jako zbiór rozwiązań nierówności z wartością bezwzględną.",
+   "solution": [
+    {
+     "explain": "Środek to średnia końców.",
+     "work": "$a=\\frac{-6+0}{2}=-3$"
+    },
+    {
+     "explain": "Promień to połowa odległości między końcami.",
+     "work": "$r=\\frac{0-(-6)}{2}=3$"
+    },
+    {
+     "explain": "Odcinek to liczby blisko środka: znak $\\le$. Końce należą, więc nierówność nieostra.",
+     "work": "$|x+3|\\le 3$"
+    }
+   ],
+   "answer": "$|x+3|\\le 3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $|x+3|\\le 3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi środek $a$?",
+     "answer": -3,
+     "explain": "$a=-3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi promień $r$?",
+     "answer": 3,
+     "explain": "$r=3$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz nierówność.",
+     "options": [
+      {
+       "text": "$|x-3|\\le 3$"
+      },
+      {
+       "text": "$|x+3|\\ge 3$"
+      },
+      {
+       "text": "$|x+3|\\le 6$"
+      },
+      {
+       "text": "$|x+3|\\le 3$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$|x+3|\\le 3$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "srodek"
+   ],
+   "sketch": {
+    "alt": "Zbiór na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": -6,
+          "b": 0,
+          "ca": true,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -6,
+        "label": "−6"
+       },
+       {
+        "x": 0,
+        "label": "0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2023, zad. 1. Dane i treść zmienione.",
+   "problem": "Na osi liczbowej zaznaczono zbiór $(-\\infty,\\ -1]\\cup [4,\\ +\\infty)$. Zapisz go jako zbiór rozwiązań nierówności z wartością bezwzględną.",
+   "solution": [
+    {
+     "explain": "Środek to średnia końców.",
+     "work": "$a=\\frac{-1+4}{2}=\\frac{3}{2}$"
+    },
+    {
+     "explain": "Promień to połowa odległości między końcami.",
+     "work": "$r=\\frac{4-(-1)}{2}=\\frac{5}{2}$"
+    },
+    {
+     "explain": "Dwie strzałki to liczby daleko od środka: znak $\\ge$. Końce należą, więc nierówność nieostra.",
+     "work": "$|x-\\frac{3}{2}|\\ge \\frac{5}{2}$"
+    }
+   ],
+   "answer": "$|x-\\frac{3}{2}|\\ge \\frac{5}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $|x-\\frac{3}{2}|\\ge \\frac{5}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi środek $a$? Ułamek wpisz jako a/b.",
+     "answer": 1.5,
+     "explain": "$a=\\frac{3}{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi promień $r$? Ułamek wpisz jako a/b.",
+     "answer": 2.5,
+     "explain": "$r=\\frac{5}{2}$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz nierówność.",
+     "options": [
+      {
+       "text": "$|x+\\frac{3}{2}|\\ge \\frac{5}{2}$"
+      },
+      {
+       "text": "$|x-\\frac{3}{2}|\\ge \\frac{5}{2}$"
+      },
+      {
+       "text": "$|x-\\frac{3}{2}|\\le \\frac{5}{2}$"
+      },
+      {
+       "text": "$|x-\\frac{3}{2}|\\ge 5$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$|x-\\frac{3}{2}|\\ge \\frac{5}{2}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "srodek"
+   ],
+   "sketch": {
+    "alt": "Zbiór na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -1,
+          "ca": false,
+          "cb": true
+         },
+         {
+          "a": 4,
+          "b": null,
+          "ca": true,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -1,
+        "label": "−1"
+       },
+       {
+        "x": 4,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyrażenie z wartościami bezwzględnymi dla x z przedziału. Dane i treść zmienione.",
+   "problem": "Wiadomo, że $2<x<7$. Zapisz wyrażenie $|x-2|+|x-7|$ bez wartości bezwzględnej.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy znak pierwszej liczby: $x-2$ jest **dodatnia**, bo $x>2$.",
+     "work": "$|x-2|=x-2$"
+    },
+    {
+     "explain": "Sprawdzamy znak drugiej liczby: $x-7$ jest **ujemna**, bo $x<7$.",
+     "work": "$|x-7|=-(x-7)=-x+7$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$|x-2|+|x-7|=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x-2$, gdy $2<x<7$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x>2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x-7$, gdy $2<x<7$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x<7$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wyrażenie bez wartości bezwzględnej.",
+     "options": [
+      {
+       "text": "$2x-9$"
+      },
+      {
+       "text": "$-2x+9$"
+      },
+      {
+       "text": "$-5$"
+      },
+      {
+       "text": "$5$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$|x-2|+|x-7|=5$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "znak"
+   ],
+   "sketch": {
+    "alt": "Gdzie leży x",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": 2,
+          "b": 7,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       2,
+       7
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyrażenie z wartościami bezwzględnymi dla x z przedziału. Dane i treść zmienione.",
+   "problem": "Wiadomo, że $x<-3$. Zapisz wyrażenie $|x+3|+|x-1|$ bez wartości bezwzględnej.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy znak pierwszej liczby: $x+3$ jest **ujemna**, bo $x<-3$.",
+     "work": "$|x+3|=-(x+3)=-x-3$"
+    },
+    {
+     "explain": "Sprawdzamy znak drugiej liczby: $x-1$ jest **ujemna**, bo $x<1$.",
+     "work": "$|x-1|=-(x-1)=-x+1$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$|x+3|+|x-1|=-2x-2$"
+    }
+   ],
+   "answer": "$-2x-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2x-2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x+3$, gdy $x<-3$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x<-3$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x-1$, gdy $x<-3$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 1,
+     "explain": "$x<1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wyrażenie bez wartości bezwzględnej.",
+     "options": [
+      {
+       "text": "$-2x-2$"
+      },
+      {
+       "text": "$2x+2$"
+      },
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$-4$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$|x+3|+|x-1|=-2x-2$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "znak"
+   ],
+   "sketch": {
+    "alt": "Gdzie leży x",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": null,
+          "b": -3,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -3,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: wyrażenie z wartościami bezwzględnymi dla x z przedziału. Dane i treść zmienione.",
+   "problem": "Wiadomo, że $x>2$. Zapisz wyrażenie $|x+1|+|x-2|$ bez wartości bezwzględnej.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy znak pierwszej liczby: $x+1$ jest **dodatnia**, bo $x>-1$.",
+     "work": "$|x+1|=x+1$"
+    },
+    {
+     "explain": "Sprawdzamy znak drugiej liczby: $x-2$ jest **dodatnia**, bo $x>2$.",
+     "work": "$|x-2|=x-2$"
+    },
+    {
+     "explain": "Dodajemy i redukujemy wyrazy podobne.",
+     "work": "$|x+1|+|x-2|=2x-1$"
+    }
+   ],
+   "answer": "$2x-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2x-1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x+1$, gdy $x>2$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x>-1$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki znak ma $x-2$, gdy $x>2$?",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x>2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Wybierz wyrażenie bez wartości bezwzględnej.",
+     "options": [
+      {
+       "text": "$2x-1$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$-2x+1$"
+      },
+      {
+       "text": "$-3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$|x+1|+|x-2|=2x-1$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "znak"
+   ],
+   "sketch": {
+    "alt": "Gdzie leży x",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "h",
+        "parts": [
+         {
+          "a": 2,
+          "b": null,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       -1,
+       2
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}
