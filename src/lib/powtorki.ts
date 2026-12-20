@@ -27,6 +27,8 @@ export type Wpis = {
   t?: string;
   /** ostatnie oceny */
   h: OcenaZapis[];
+  /** kiedy element trafił do powtórek (ISO) – do dziennego limitu nowych fiszek */
+  u?: string;
 };
 
 export type StanPowtorek = { wersja: 1; wlasciciel?: string | null; karty: Record<string, Wpis> };
@@ -153,6 +155,7 @@ export function zapiszOcene(id: string, wynik: number, token: string, nadpisz = 
     p: poprzednia,
     t: token,
     h: [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100 }].slice(-HISTORIA),
+    u: stary?.u ?? stary?.h[0]?.d ?? teraz.toISOString(),
   };
   zapisz({ ...stan, karty: { ...stan.karty, [id]: wpis } });
   void wyslij([[id, wpis]]);
@@ -194,6 +197,39 @@ export function doPowtorkiDzis(stan: StanPowtorek, teraz: Date, filtr?: (id: str
     .filter(([id, w]) => termin(w).getTime() <= granica && (!filtr || filtr(id)))
     .sort((a, b) => termin(a[1]).getTime() - termin(b[1]).getTime())
     .map(([id]) => id);
+}
+
+/** Ile nowych fiszek teorii dziennie (jak w Anki: nowe dochodzą stopniowo, a nie wszystkie naraz). */
+export const NOWE_FISZKI_DZIENNIE = 15;
+
+/** Lekcje, w których uczeń rozwiązał już jakieś zadanie lub pytanie quizu. */
+export function zaczeteLekcje(stan: StanPowtorek) {
+  const lekcje = new Set<string>();
+  for (const id of Object.keys(stan.karty)) {
+    const m = id.match(/^(.+)#[qzb]:/);
+    if (m) lekcje.add(m[1]);
+  }
+  return lekcje;
+}
+
+/**
+ * Fiszki teorii na dziś: `stare` – już w powtórkach z terminem do końca dnia (najpierw zaległe),
+ * `nowe` – jeszcze nieoglądane fiszki z zaczętych lekcji, do dziennego limitu.
+ */
+export function teoriaNaDzis(stan: StanPowtorek, fiszki: { id: string; lekcje: string[] }[], teraz: Date) {
+  const ids = new Set(fiszki.map((f) => f.id));
+  const stare = doPowtorkiDzis(stan, teraz, (id) => ids.has(id));
+  const poczatek = new Date(teraz);
+  poczatek.setHours(0, 0, 0, 0);
+  const noweDzis = fiszki.filter((f) => {
+    const w = stan.karty[f.id];
+    const od = w && (w.u ?? w.h[0]?.d);
+    return od && new Date(od) >= poczatek;
+  }).length;
+  const zaczete = zaczeteLekcje(stan);
+  const dostepne = fiszki.filter((f) => !stan.karty[f.id] && f.lekcje.some((l) => zaczete.has(l))).map((f) => f.id);
+  const nowe = dostepne.slice(0, Math.max(0, NOWE_FISZKI_DZIENNIE - noweDzis));
+  return { stare, nowe, czekajace: dostepne.length };
 }
 
 const odmiana = (n: number, jeden: string, kilka: string, wiele: string) => {

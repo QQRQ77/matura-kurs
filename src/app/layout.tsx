@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { MenuKonta } from "@/components/konto/MenuKonta";
 import LicznikPowtorek from "@/components/powtorki/LicznikPowtorek";
+import { fiszkiSpis } from "@/lib/fiszki";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/moduly" className="font-medium hover:text-indigo-700">
                 Cały materiał
               </Link>
-              <LicznikPowtorek />
+              <LicznikPowtorek fiszki={fiszkiSpis()} />
               <Suspense>
                 <MenuKonta />
               </Suspense>
