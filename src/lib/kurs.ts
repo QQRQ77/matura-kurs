@@ -103,6 +103,14 @@ export const sciezka: KrokSciezki[] = [
   { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
 ];
 
+/** Ile elementów lekcji trafia do powtórek i liczy się do opanowania: pytania quizów, zadania i zadania sprawdzianu. */
+export function liczbaElementowLekcji(l: Lekcja) {
+  return l.sections.reduce((n, s) => n + (s.quiz?.length ?? 0), 0) + l.exercises.length + (l.bank?.length ?? 0);
+}
+
+/** Lekcje do znaczków opanowania: id i liczba elementów. */
+export const doOpanowania = (ls: Lekcja[]) => ls.map((l) => ({ id: l.id, ile: liczbaElementowLekcji(l) }));
+
 /** Pełne lekcje działu (lekcje ścieżki maturalnej mają własne adresy pod /matura). */
 export function lekcjeModulu(m: Modul) {
   return wszystkieLekcje.filter((l) => l.module.number === m.numer && !l.sciezka);
