@@ -1,10 +1,63 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { useOcena } from "@/lib/powtorki";
+import TerminPowtorki from "./powtorki/TerminPowtorki";
 
 const LITERY = ["A", "B", "C", "D"];
 
-export type PytanieWidok = { tresc: ReactNode; opcje: ReactNode[]; poprawna: number; wyjasnienie: ReactNode };
+export type PytanieWidok = { tresc: ReactNode; opcje: ReactNode[]; poprawna: number; wyjasnienie: ReactNode; idPowtorki?: string };
+
+/** Jedno pytanie quizu: wybór odpowiedzi, od razu wyjaśnienie; wynik trafia do powtórek. */
+export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: PytanieWidok; nr?: number; wybrana: number | null; onWybor: (j: number) => void; pokazTermin?: boolean }) {
+  const { ocen, wpis } = useOcena(p.idPowtorki);
+  const w = wybrana;
+  return (
+    <>
+      <div className="mb-3 font-medium">
+        {nr !== undefined && <span className="mr-1 text-violet-700">{nr}.</span>} {p.tresc}
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {p.opcje.map((o, j) => {
+          let styl = "border-slate-300 hover:border-violet-400 hover:bg-violet-50";
+          if (w !== null && j === p.poprawna) styl = "border-emerald-500 bg-emerald-50";
+          else if (w !== null && j === w) styl = "border-rose-500 bg-rose-50";
+          else if (w !== null) styl = "border-slate-200 opacity-60";
+          return (
+            <button key={j} type="button" disabled={w !== null}
+              onClick={() => { onWybor(j); ocen(j === p.poprawna ? 1 : 0); }}
+              className={`flex items-center gap-3 rounded-lg border-2 px-3 py-2 text-left transition ${styl}`}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
+              <span>{o}</span>
+            </button>
+          );
+        })}
+      </div>
+      {w !== null && (
+        <div role="status" className={`mt-3 rounded-md p-3 text-sm ${w === p.poprawna ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
+          <b>{w === p.poprawna ? "Dobrze! " : `Nie. Poprawna odpowiedź to ${LITERY[p.poprawna]}. `}</b>
+          {p.wyjasnienie}
+        </div>
+      )}
+      {pokazTermin && <TerminPowtorki wpis={wpis} className="mt-3" />}
+    </>
+  );
+}
+
+/** Pytanie quizu jako osobne zadanie (w powtórkach). */
+export function PytanieSolo({ p, etykieta, pomoc }: { p: PytanieWidok; etykieta: string; pomoc?: ReactNode }) {
+  const [wybrana, setWybrana] = useState<number | null>(null);
+  return (
+    <div className="my-6 rounded-xl border-2 border-violet-200 bg-white p-5 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-violet-700">
+        <span className="rounded bg-violet-100 px-2 py-0.5">{etykieta}</span>
+        {pomoc && <span className="ml-auto">{pomoc}</span>}
+      </div>
+      <Pytanie p={p} wybrana={wybrana} onWybor={setWybrana} pokazTermin />
+    </div>
+  );
+}
 
 /** Mini-quiz po sekcji teorii: odpowiedź od razu z wyjaśnieniem, na końcu wynik. */
 export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania: PytanieWidok[]; pomoc?: ReactNode }) {
@@ -28,31 +81,7 @@ export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania
           const w = wybory[i];
           return (
             <li key={i} className="rounded-lg bg-white p-4 shadow-sm">
-              <div className="mb-3 font-medium">
-                <span className="mr-1 text-violet-700">{i + 1}.</span> {p.tresc}
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {p.opcje.map((o, j) => {
-                  let styl = "border-slate-300 hover:border-violet-400 hover:bg-violet-50";
-                  if (w !== null && j === p.poprawna) styl = "border-emerald-500 bg-emerald-50";
-                  else if (w !== null && j === w) styl = "border-rose-500 bg-rose-50";
-                  else if (w !== null) styl = "border-slate-200 opacity-60";
-                  return (
-                    <button key={j} type="button" disabled={w !== null}
-                      onClick={() => setWybory((ws) => ws.map((x, k) => (k === i ? j : x)))}
-                      className={`flex items-center gap-3 rounded-lg border-2 px-3 py-2 text-left transition ${styl}`}>
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
-                      <span>{o}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              {w !== null && (
-                <div role="status" className={`mt-3 rounded-md p-3 text-sm ${w === p.poprawna ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-                  <b>{w === p.poprawna ? "Dobrze! " : `Nie. Poprawna odpowiedź to ${LITERY[p.poprawna]}. `}</b>
-                  {p.wyjasnienie}
-                </div>
-              )}
+              <Pytanie p={p} nr={i + 1} wybrana={w} onWybor={(j) => setWybory((ws) => ws.map((x, k) => (k === i ? j : x)))} />
             </li>
           );
         })}
@@ -68,6 +97,9 @@ export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania
                 ? "Nieźle. Przeczytaj wyjaśnienia przy błędnych odpowiedziach."
                 : "Wróć jeszcze raz do tej części i spróbuj ponownie."}
           </p>
+          {pytania.some((p) => p.idPowtorki) && (
+            <p className="w-full text-xs text-slate-500">🔁 Odpowiedzi zapisaliśmy w <Link href="/powtorki" className="font-medium text-indigo-700 hover:underline">powtórkach</Link>. Pytania wrócą, zanim zdążysz je zapomnieć.</p>
+          )}
           <button type="button" onClick={() => setWybory(pytania.map(() => null))}
             className="ml-auto rounded-lg border-2 border-violet-700 px-3 py-1.5 text-sm font-semibold text-violet-800">
             Spróbuj jeszcze raz

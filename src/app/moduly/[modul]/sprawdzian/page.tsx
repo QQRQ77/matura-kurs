@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ListaWzorow, KrokWidok, etapWidok, maTryg, przyciskTryg } from "@/components/LekcjaWidok";
 import Md from "@/components/Md";
+import { idPowtorki } from "@/lib/idPowtorki";
 import Sprawdzian, { type ZadanieBazy } from "@/components/Sprawdzian";
 import Szkic from "@/components/Szkic";
 import { lekcjeModulu, moduly, znajdzModul } from "@/lib/kurs";
@@ -66,6 +67,7 @@ async function Pula({ slug, ile, baza }: { slug: string; ile: number; baza: numb
   const zadania: ZadanieBazy[] = lekcje.flatMap((l) =>
     potasuj(l.bank!).slice(0, naLekcje).map((z) => {
       const meta = {
+        idPowtorki: idPowtorki(l.id, "b", z.id),
         punkty: z.points,
         trudnosc: z.difficulty,
         uwaga: z.note && <Md inline>{z.note}</Md>,

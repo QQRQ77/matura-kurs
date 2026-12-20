@@ -3,10 +3,12 @@
 import { useState, type ReactNode } from "react";
 import Prowadzone, { liczba, type EtapWidok } from "./Prowadzone";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
+import TerminPowtorki from "./powtorki/TerminPowtorki";
+import { useOcena, type Wpis } from "@/lib/powtorki";
 
 const LITERY = ["A", "B", "C", "D"] as const;
 
-function Ramka({ meta, tresc, children }: { meta: Meta; tresc: ReactNode; children: ReactNode }) {
+function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: ReactNode; children: ReactNode; wpis?: Wpis | null }) {
   const [rysunek, setRysunek] = useState(false);
   const [wzory, setWzory] = useState(false);
   return (
@@ -25,6 +27,7 @@ function Ramka({ meta, tresc, children }: { meta: Meta; tresc: ReactNode; childr
       {wzory && meta.wzory && <RamkaWzorow>{meta.wzory}</RamkaWzorow>}
       {rysunek && meta.rysunek && <RamkaRysunku>{meta.rysunek}</RamkaRysunku>}
       {children}
+      <TerminPowtorki wpis={wpis} className="mt-3" />
     </div>
   );
 }
@@ -52,12 +55,16 @@ export type Meta = {
   rysunek?: ReactNode;
   /** wzory potrzebne w zadaniu, pokazywane przyciskiem „Pokaż wzory” */
   wzory?: ReactNode;
+  /** id w systemie powtórek – wynik rozwiązania zapisuje się i wyznacza termin następnej powtórki */
+  idPowtorki?: string;
+  /** napis zamiast „Zadanie N” (np. w powtórkach: „Zadanie 4 z lekcji”) */
+  etykieta?: string;
 };
 
-function Naglowek({ numer, punkty, trudnosc, uwaga }: Meta) {
+function Naglowek({ numer, punkty, trudnosc, uwaga, etykieta }: Meta) {
   return (
     <>
-      <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">Zadanie {numer}</span>
+      <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">{etykieta ?? `Zadanie ${numer}`}</span>
       <span>{punkty} pkt</span>
       <span title="Trudność">{"●".repeat(trudnosc)}{"○".repeat(Math.max(0, 3 - trudnosc))}</span>
       {uwaga && <span className="font-normal italic">{uwaga}</span>}
@@ -68,9 +75,10 @@ function Naglowek({ numer, punkty, trudnosc, uwaga }: Meta) {
 /** Zadanie zamknięte ABCD z natychmiastową informacją zwrotną. */
 export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string, ReactNode>; poprawna: string; wyjasnienie: ReactNode }) {
   const [wybrana, setWybrana] = useState<string | null>(null);
+  const { ocen, wpis } = useOcena(props.idPowtorki);
   const sprawdzone = wybrana !== null;
   return (
-    <Ramka meta={props} tresc={props.tresc}>
+    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
       <div className="grid gap-2 sm:grid-cols-2">
         {LITERY.map((l) => {
           let styl = "border-slate-300 hover:border-indigo-400 hover:bg-indigo-50";
@@ -78,7 +86,7 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
           else if (sprawdzone && l === wybrana) styl = "border-rose-500 bg-rose-50";
           else if (sprawdzone) styl = "border-slate-200 opacity-60";
           return (
-            <button key={l} type="button" disabled={sprawdzone} onClick={() => setWybrana(l)}
+            <button key={l} type="button" disabled={sprawdzone} onClick={() => { setWybrana(l); ocen(l === props.poprawna ? 1 : 0); }}
               className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{l}</span>
               <span className="min-w-0 flex-1">{props.opcje[l]}</span>
@@ -100,12 +108,15 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
 export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; odpowiedzTex: ReactNode; wyjasnienie: ReactNode }) {
   const [wpis, setWpis] = useState("");
   const [wynik, setWynik] = useState<boolean | null>(null);
+  const ocena = useOcena(props.idPowtorki);
   const sprawdz = () => {
     const x = liczba(wpis);
-    setWynik(x !== null && Math.abs(x - props.odpowiedz) < 1e-6);
+    const dobrze = x !== null && Math.abs(x - props.odpowiedz) < 1e-6;
+    setWynik(dobrze);
+    ocena.ocen(dobrze ? 1 : 0);
   };
   return (
-    <Ramka meta={props} tresc={props.tresc}>
+    <Ramka meta={props} tresc={props.tresc} wpis={ocena.wpis}>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); sprawdz(); }}>
         <input value={wpis} onChange={(e) => setWpis(e.target.value)} disabled={wynik !== null} inputMode="decimal"
           placeholder="Twoja odpowiedź" aria-label="Twoja odpowiedź"
@@ -128,16 +139,17 @@ export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; od
 export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; odpowiedz: ReactNode; kryteria: { punkty: number; opis: ReactNode }[]; etapy?: EtapWidok[] }) {
   const [odsloniete, setOdsloniete] = useState(false);
   const [ocena, setOcena] = useState<number | null>(null);
+  const { ocen, wpis } = useOcena(props.idPowtorki);
   const przycisk = (napis: string) => (
     <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
       {napis}
     </button>
   );
   return (
-    <Ramka meta={props} tresc={props.tresc}>
+    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
       {props.etapy && (
         <div className="mb-4">
-          <Prowadzone etapy={props.etapy} naKoniec={() => !odsloniete && przycisk("Sprawdź całe rozwiązanie i oceń się")} />
+          <Prowadzone etapy={props.etapy} onKoniec={(s) => ocen(s / props.etapy!.length)} naKoniec={() => !odsloniete && przycisk("Sprawdź całe rozwiązanie i oceń się")} />
         </div>
       )}
       {!odsloniete ? (
@@ -150,7 +162,7 @@ export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; od
             <legend className="px-1 text-sm font-semibold">Oceń się jak egzaminator CKE</legend>
             {[{ punkty: 0, opis: <>Brak postępu lub błędna metoda.</> }, ...props.kryteria].map((k) => (
               <label key={k.punkty} className="flex cursor-pointer gap-3 py-1">
-                <input type="radio" name={`ocena-${props.numer}`} checked={ocena === k.punkty} onChange={() => setOcena(k.punkty)} />
+                <input type="radio" name={`ocena-${props.numer}`} checked={ocena === k.punkty} onChange={() => { setOcena(k.punkty); ocen(props.punkty ? k.punkty / props.punkty : 0, true); }} />
                 <span><b>{k.punkty} pkt</b> – {k.opis}</span>
               </label>
             ))}
@@ -163,11 +175,12 @@ export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; od
 }
 
 /** Zadanie w sprawdzianie modułu: tylko kroki prowadzone, a po nich pełne rozwiązanie do wglądu. */
-export function ZadanieSprawdzianu(props: Meta & { tresc: ReactNode; etapy: EtapWidok[]; kroki: ReactNode[]; odpowiedz: ReactNode; onKoniec: (samodzielnie: number) => void }) {
+export function ZadanieSprawdzianu(props: Meta & { tresc: ReactNode; etapy: EtapWidok[]; kroki: ReactNode[]; odpowiedz: ReactNode; onKoniec?: (samodzielnie: number) => void }) {
   const [odsloniete, setOdsloniete] = useState(false);
+  const { ocen, wpis } = useOcena(props.idPowtorki);
   return (
-    <Ramka meta={props} tresc={props.tresc}>
-      <Prowadzone etapy={props.etapy} bezWstepu onKoniec={props.onKoniec}
+    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
+      <Prowadzone etapy={props.etapy} bezWstepu onKoniec={(s) => { ocen(props.etapy.length ? s / props.etapy.length : 0); props.onKoniec?.(s); }}
         naKoniec={() => !odsloniete && (
           <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
             Pokaż całe rozwiązanie

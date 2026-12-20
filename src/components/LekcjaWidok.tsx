@@ -10,6 +10,7 @@ import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
 import { lekcjaPoId } from "@/lib/kurs";
+import { idPowtorki } from "@/lib/idPowtorki";
 
 /** Odnośnik z lekcji ścieżki maturalnej do teorii w pełnej lekcji działu (pokazuje się tylko, gdy ta lekcja istnieje). */
 function OdnosnikTeorii({ odn }: { odn: NonNullable<Sekcja["fullLesson"]> }) {
@@ -79,9 +80,12 @@ export function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
   };
 }
 
-function ZadanieWidok({ z, numer, katalog }: { z: Zadanie; numer: number; katalog?: Record<string, Wzor> }) {
+/** Zadanie z lekcji („Sprawdź się”); z `lekcjaId` wynik trafia do powtórek. */
+export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zadanie; numer: number; katalog?: Record<string, Wzor>; lekcjaId?: string; etykieta?: string }) {
   const meta = {
     numer,
+    etykieta,
+    idPowtorki: lekcjaId ? idPowtorki(lekcjaId, "z", z.id) : undefined,
     punkty: z.points,
     trudnosc: z.difficulty,
     uwaga: z.note && <Md inline>{z.note}</Md>,
@@ -213,6 +217,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
                 opcje: q.options.map((o, j) => <Md inline key={j}>{o}</Md>),
                 poprawna: q.answer,
                 wyjasnienie: <Md inline>{q.explanation}</Md>,
+                idPowtorki: idPowtorki(lekcja.id, "q", q.id),
               }))} />
           )}
         </section>
@@ -240,7 +245,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
         <>
           <div id="zadania" className="scroll-mt-4"><H2>Sprawdź się</H2></div>
           <p className="text-slate-600">{lekcja.exercises.length} zadań, łącznie {sumaPkt} pkt.</p>
-          {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} katalog={lekcja.formulas} />)}
+          {lekcja.exercises.map((z, i) => <ZadanieWidok key={z.id} z={z} numer={i + 1} katalog={lekcja.formulas} lekcjaId={lekcja.id} />)}
         </>
       )}
     </div>
