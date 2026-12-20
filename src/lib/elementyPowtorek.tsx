@@ -6,7 +6,7 @@ import { PytanieSolo } from "@/components/Quiz";
 import { ZadanieSprawdzianu } from "@/components/zadania";
 import { zadaniaBazy } from "./bank";
 import { idPowtorki } from "./idPowtorki";
-import { lekcjaPoId } from "./kurs";
+import { lekcjaPoId, liczbaElementowLekcji } from "./kurs";
 import { lekcje } from "@/content/lekcje";
 import type { Lekcja } from "./typy";
 
@@ -15,8 +15,7 @@ export type ElementPowtorki = { id: string; widok: ReactNode };
 /** Lekcja w spisie powtórek: tytuł, adresy i liczba elementów, które mogą trafić do powtórek. */
 export type LekcjaPowtorek = { id: string; tytul: string; sciezka: boolean; dzial: string; href: string; ile: number };
 
-const liczbaElementow = (l: Lekcja) =>
-  l.sections.reduce((n, s) => n + (s.quiz?.length ?? 0), 0) + l.exercises.length + (l.bank?.length ?? 0);
+const liczbaElementow = liczbaElementowLekcji;
 
 export function lekcjePowtorek(): LekcjaPowtorek[] {
   return lekcje

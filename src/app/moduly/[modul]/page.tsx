@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { lekcjeModulu, moduly, slugLekcji, znajdzModul } from "@/lib/kurs";
+import { LegendaOpanowania, PasekOpanowania, ZnaczekOpanowania } from "@/components/powtorki/Opanowanie";
+import { doOpanowania, lekcjeModulu, moduly, slugLekcji, znajdzModul } from "@/lib/kurs";
 
 export function generateStaticParams() {
   return moduly.map((m) => ({ modul: m.slug }));
@@ -34,6 +35,13 @@ export default async function ModulPage(props: PageProps<"/moduly/[modul]">) {
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Dział {modul.numer} podstawy programowej</p>
       <h1 className="text-3xl font-bold">{modul.tytul}</h1>
       <p className="mt-2 text-slate-600">{modul.opis}</p>
+      {lekcje.length > 0 && (
+        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+          <p className="mb-2 text-sm font-semibold text-slate-700">Twoje opanowanie działu</p>
+          <PasekOpanowania lekcje={doOpanowania(lekcje)} />
+        </div>
+      )}
+      {lekcje.length > 0 && <LegendaOpanowania />}
       {pozycje.length === 0 ? (
         <p className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-slate-600">
           Lekcje do tego modułu są w przygotowaniu.
@@ -58,8 +66,9 @@ export default async function ModulPage(props: PageProps<"/moduly/[modul]">) {
                       <span className="font-semibold">{l.title}</span>
                       {p && <span className="mt-1 block text-sm text-slate-600">Po lekcji: {p.opis}.</span>}
                     </span>
-                    <span className="shrink-0 text-sm text-slate-500">
-                      {l.estimatedMinutes} min · zadania: {l.exercises.length}
+                    <span className="flex shrink-0 flex-col items-end gap-1 text-sm text-slate-500">
+                      <ZnaczekOpanowania lekcje={doOpanowania([l])} />
+                      <span>{l.estimatedMinutes} min · zadania: {l.exercises.length}</span>
                     </span>
                   </Link>
                 </li>

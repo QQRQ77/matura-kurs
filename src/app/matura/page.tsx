@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BanerDiagnozy, ZnaczekKroku } from "@/components/diagnoza/WynikNaSciezce";
-import { etapy, lekcjaPoId, moduly, sciezka } from "@/lib/kurs";
+import { KropkaOpanowania, LegendaOpanowania, PasekOpanowania } from "@/components/powtorki/Opanowanie";
+import { doOpanowania, etapy, lekcjaPoId, moduly, sciezka } from "@/lib/kurs";
 
 export const metadata: Metadata = { title: "Ścieżka maturalna" };
 
@@ -21,7 +22,9 @@ export default function MaturaPage() {
 
       {diagnoza && <BanerDiagnozy kroki={sciezka.map((k) => ({ numer: k.numer, tytul: k.tytul }))} href={diagnoza.href} />}
 
-      <ol className="mt-8 grid gap-4">
+      <LegendaOpanowania />
+
+      <ol className="mt-6 grid gap-4">
         {sciezka.map((k, i) => {
           const lekcje = k.lekcje.map(lekcjaPoId).filter((x) => x !== undefined);
           return (
@@ -43,11 +46,13 @@ export default function MaturaPage() {
                   <p className="mt-1 text-sm text-slate-500">
                     ok. {k.godziny} h{k.punkty !== undefined && <> · cel: ok. {String(k.punkty).replace(".", ",")} pkt na maturze</>}
                   </p>
+                  {lekcje.length > 0 && <PasekOpanowania lekcje={doOpanowania(lekcje.map((l) => l.lekcja))} className="mt-3" />}
                   {lekcje.length > 0 ? (
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {lekcje.map((l) => (
                         <li key={l.lekcja.id}>
-                          <Link href={l.href} className="inline-block rounded-lg bg-indigo-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-800">
+                          <Link href={l.href} className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-800">
+                            <span className="rounded-full bg-white p-0.5 leading-none"><KropkaOpanowania lekcje={doOpanowania([l.lekcja])} /></span>
                             {l.lekcja.title} →
                           </Link>
                         </li>

@@ -9,8 +9,9 @@ import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
 import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
-import { lekcjaPoId } from "@/lib/kurs";
 import { idPowtorki } from "@/lib/idPowtorki";
+import { KropkaOpanowania, PasekOpanowania } from "./powtorki/Opanowanie";
+import { doOpanowania, lekcjaPoId } from "@/lib/kurs";
 
 /** Odnośnik z lekcji ścieżki maturalnej do teorii w pełnej lekcji działu (pokazuje się tylko, gdy ta lekcja istnieje). */
 function OdnosnikTeorii({ odn }: { odn: NonNullable<Sekcja["fullLesson"]> }) {
@@ -167,19 +168,25 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
 
       <nav aria-label="Plan lekcji" className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
         <p className="font-semibold">Plan lekcji</p>
+        <PasekOpanowania lekcje={doOpanowania([lekcja])} className="mt-2" />
         <ol className="mt-2 space-y-1">
           {lekcja.sections.map((s, i) => (
             <li key={s.id} className="flex flex-wrap items-baseline gap-x-2">
-              <span className="w-16 shrink-0 text-sm text-slate-500">Część {i + 1}</span>
+              <span className="w-20 shrink-0 text-sm text-slate-500">
+                {s.quiz ? <KropkaOpanowania ids={s.quiz.map((q) => idPowtorki(lekcja.id, "q", q.id))} /> : <span className="inline-block w-2.5" />} Część {i + 1}
+              </span>
               <a href={`#${s.id}`} className="text-indigo-700 hover:underline">{s.title}</a>
               {s.quiz && <span className="text-xs text-violet-700">+ quiz ({s.quiz.length} pyt.)</span>}
             </li>
           ))}
           {lekcja.examples.length > 0 && (
-            <li className="flex gap-x-2"><span className="w-16 shrink-0" /><a href="#przyklady" className="text-indigo-700 hover:underline">Przykłady krok po kroku</a></li>
+            <li className="flex gap-x-2"><span className="w-20 shrink-0" /><a href="#przyklady" className="text-indigo-700 hover:underline">Przykłady krok po kroku</a></li>
           )}
           {lekcja.exercises.length > 0 && (
-            <li className="flex gap-x-2"><span className="w-16 shrink-0" /><a href="#zadania" className="text-indigo-700 hover:underline">Sprawdź się: zadania maturalne</a></li>
+            <li className="flex gap-x-2">
+              <span className="w-20 shrink-0"><KropkaOpanowania ids={lekcja.exercises.map((z) => idPowtorki(lekcja.id, "z", z.id))} /></span>
+              <a href="#zadania" className="text-indigo-700 hover:underline">Sprawdź się: zadania maturalne</a>
+            </li>
           )}
         </ol>
       </nav>
