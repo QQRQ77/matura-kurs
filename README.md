@@ -53,10 +53,10 @@ Strona `/powtorki` pokazuje, co jest do powtórki dziś, a `/powtorki/<id lekcji
   zrobionych samodzielnie lub punktów z samooceny (100% = Good, ≥ 50% = Hard, mniej = Again).
 - Zapis: zawsze w `localStorage` (`matura-powtorki`), a u zalogowanych także w tabeli `powtorki` w Supabase
   (łączone przy każdym wczytaniu strony, wygrywa nowsza wersja karty).
-- Fiszki teorii (`/powtorki/teoria`): wzory z katalogów `formulas` lekcji (ten sam wzór w kilku lekcjach = jedna fiszka)
-  oraz ręczne pojęcia, pułapki „prawda czy fałsz” i pytania o dział karty wzorów CKE w `src/content/fiszki.ts`.
-  Fiszki lekcji dochodzą, gdy uczeń rozwiąże w niej cokolwiek; nowych najwyżej 15 dziennie. Samoocena:
-  „Nie pamiętałem” = Again, „Z trudem” = Hard, „Wiedziałem” = Good.
+- Quizy z teorii (`/powtorki/teoria`), pytania ABCD oceniane automatycznie: „Który wzór to…?” z katalogów `formulas` lekcji
+  (ten sam wzór w kilku lekcjach = jedno pytanie, błędne odpowiedzi = inne wzory z tych samych lekcji) oraz ręczne
+  pytania o pojęcia, pułapki i dział karty wzorów CKE w `src/content/fiszki.ts` (`dobra` + trzy `zle`).
+  Pytania lekcji dochodzą, gdy uczeń rozwiąże w niej cokolwiek; nowych najwyżej 15 dziennie.
 - **Konfiguracja:** Supabase → SQL Editor: uruchom `supabase/migrations/0002_powtorki.sql`. Bez tej tabeli powtórki
   działają tylko w przeglądarce.
 

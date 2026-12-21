@@ -46,7 +46,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
         </p>
         <p className="mt-2 text-slate-600">
           {teoria
-            ? <>W powtórkach jest {wSystemie.length} z {elementy.length} fiszek. Nowe fiszki dochodzą z lekcji, które już zaczynasz (do 15 dziennie).</>
+            ? <>W powtórkach jest {wSystemie.length} z {elementy.length} pytań z teorii. Nowe pytania dochodzą z lekcji, które już zaczynasz (do 15 dziennie).</>
             : <>W powtórkach z tej lekcji jest {wSystemie.length} z {elementy.length} pytań i zadań.</>}
           {naDzis.length === 0 && nastepny && <> Następna powtórka: <b>{kiedy(nastepny, new Date())}</b> ({dataKrotko(nastepny)}).</>}
         </p>
@@ -110,7 +110,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
     <div>
       <div className="flex flex-wrap items-center gap-3 rounded-xl bg-indigo-50 p-4">
         <p className="font-semibold text-indigo-900">
-          {sesja.runda > 1 && `Runda ${sesja.runda} · `}{teoria ? "Fiszka" : "Zadanie"} {nr + 1} z {kolejka.length}
+          {sesja.runda > 1 && `Runda ${sesja.runda} · `}{teoria ? "Pytanie" : "Zadanie"} {nr + 1} z {kolejka.length}
         </p>
         <div className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-indigo-100" aria-hidden>
           <div className="h-full bg-indigo-600 transition-all" style={{ width: `${(100 * nr) / kolejka.length}%` }} />
@@ -122,7 +122,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
           className={gotowe ? "rounded-lg bg-indigo-700 px-5 py-2.5 font-semibold text-white hover:bg-indigo-800" : "rounded-lg border-2 border-slate-300 px-4 py-2 font-medium text-slate-600 hover:bg-slate-50"}>
           {gotowe ? (nr + 1 < kolejka.length ? "Dalej →" : "Zakończ rundę") : "Pomiń"}
         </button>
-        {!gotowe && <span className="text-sm text-slate-500">{teoria ? "Odpowiedz i oceń się: wynik sam trafi do powtórek." : "Rozwiąż zadanie: wynik sam trafi do powtórek."}</span>}
+        {!gotowe && <span className="text-sm text-slate-500">{teoria ? "Wybierz odpowiedź: wynik sam trafi do powtórek." : "Rozwiąż zadanie: wynik sam trafi do powtórek."}</span>}
       </div>
     </div>
   );

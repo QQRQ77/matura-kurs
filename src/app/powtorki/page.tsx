@@ -27,7 +27,7 @@ export default function PowtorkiPage() {
       <h1 className="text-3xl font-bold">Powtórki</h1>
       <p className="mt-2 text-slate-600">
         Każde pytanie z quizu, zadanie z lekcji i zadanie ze sprawdzianu, które rozwiążesz, trafia tutaj z oceną. Do tego dochodzą
-        fiszki z teorią (wzory, pojęcia, pułapki) z lekcji, które zaczynasz. System wylicza, kiedy
+        quizy z teorii (wzory, pojęcia, pułapki) z lekcji, które zaczynasz. System wylicza, kiedy
         zaczniesz je zapominać, i wtedy daje Ci je do powtórki: źle rozwiązane wracają po kilku minutach i następnego dnia, dobrze
         rozwiązane coraz rzadziej (po 2 dniach, tygodniu, miesiącu…). Wystarczy codziennie zrobić to, co jest na dziś.
       </p>
@@ -39,7 +39,7 @@ export default function PowtorkiPage() {
         <ul className="mt-2 list-disc space-y-1 pl-6">
           <li>Zadanie zamknięte, liczbowe i pytanie z quizu: liczy się pierwsza odpowiedź. Dobra = „dobrze”, zła = „nie umiem”.</li>
           <li>Zadanie otwarte i zadanie ze sprawdzianu: liczy się, ile kroków zrobisz sam za pierwszym razem albo ile punktów przyznasz sobie wg kryteriów. Wszystko = „dobrze”, co najmniej połowa = „trudne”, mniej = „nie umiem”.</li>
-          <li>Fiszka z teorią: najpierw przypomnij sobie odpowiedź, potem ją odsłoń i oceń się: „Nie pamiętałem”, „Z trudem” albo „Wiedziałem”. Pytania „prawda czy fałsz” i o kartę wzorów oceniamy same.</li>
+          <li>Quiz z teorii: wybierasz jedną z czterech odpowiedzi. Dobra = „dobrze”, zła = „nie umiem”, a po odpowiedzi widzisz wyjaśnienie.</li>
           <li>Terminy liczy algorytm FSRS (następca algorytmu SuperMemo, używany m.in. w Anki), tak żeby zadanie wracało, gdy szansa, że je pamiętasz, spada do około 90%.</li>
         </ul>
       </details>
