@@ -3,6 +3,7 @@
  * Każdy rysunek to jeden lub kilka paneli obok siebie; proporcje brył wynikają z liczb r i h,
  * a podpisy (np. „r = 3”, „h = ?”) są dowolnym tekstem.
  */
+import SzkicBryla from "./SzkicBryla";
 import type { Panel, PasekPrzedzialow, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
 
 const W = 240; // szerokość panelu
@@ -417,7 +418,7 @@ export default function Szkic({ szkic }: { szkic: SzkicDane }) {
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
         <g key={i} transform={`translate(${x[i]},0)`}>
-          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : <PanelSvg p={p} />}
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : <PanelSvg p={p} />}
           {p.caption && (
             <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}

@@ -1,0 +1,5205 @@
+{
+ "schemaVersion": 1,
+ "id": "stereometria-ostroslupy",
+ "module": {
+  "number": 10,
+  "title": "Stereometria"
+ },
+ "title": "Ostrosłupy: pole i objętość",
+ "estimatedMinutes": 120,
+ "ckeRequirements": [
+  "X.5) oblicza objętości i pola powierzchni graniastosłupów, ostrosłupów, walca, stożka i kuli, również z wykorzystaniem trygonometrii i poznanych twierdzeń"
+ ],
+ "examContext": "Ostrosłup prawidłowy czworokątny to bohater zadań otwartych za 4–5 pkt (maj 2019 zad. 34, maj 2020 zad. 34, maj 2023 zad. 26). Zadanie zamknięte o liczbie wierzchołków i krawędzi (maj 2023 zad. 27) rozwiązało 88% zdających.",
+ "goals": [
+  "rozpoznajesz ostrosłup prawidłowy i liczysz jego wierzchołki, krawędzie i ściany",
+  "znajdujesz trzy trójkąty prostokątne w ostrosłupie i liczysz $H$, $h_b$, $b$",
+  "liczysz objętość $V=\\frac13P_pH$, także odwrotnie",
+  "liczysz pole powierzchni z wysokości ściany bocznej"
+ ],
+ "sections": [
+  {
+   "id": "budowa",
+   "title": "Co to jest ostrosłup",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/ostroslupy-rodzaje.svg",
+     "alt": "Trzy ostrosłupy prawidłowe: trójkątny, czworokątny i sześciokątny, z wierzchołkiem S, środkiem podstawy O i wysokością H.",
+     "caption": "Jedna podstawa i trójkątne ściany boczne zbiegające się w wierzchołku S."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Piramida w Egipcie, dach namiotowy wieży, szklana piramida w Luwrze – to **ostrosłupy**.\n\nOstrosłup ma:\n\n- **jedną podstawę** – wielokąt,\n- **ściany boczne** – trójkąty o wspólnym wierzchołku $S$ (wierzchołek ostrosłupa),\n- **wysokość $H$** – odcinek $SO$ prostopadły do podstawy.\n\n**Ostrosłup prawidłowy** ma w podstawie wielokąt foremny, a spodek wysokości $O$ leży w **środku** podstawy. Wtedy wszystkie krawędzie boczne są równe, a ściany boczne to jednakowe trójkąty równoramienne.\n\n**Czworościan foremny** – wszystkie $6$ krawędzi równe, wszystkie $4$ ściany to trójkąty równoboczne.\n\n**Liczenie elementów** (podstawa $n$-kąt): wierzchołki $W=n+1$, krawędzie $K=2n$ ($n$ w podstawie i $n$ bocznych), ściany $S=n+1$. Na maturze 2023 trzeba było z ilorazu $\\frac WK=\\frac35$ odgadnąć podstawę: $\\frac{n+1}{2n}=\\frac35$ daje $n=5$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wierzchołki",
+      "$W=n+1$",
+      "wierzchołki podstawy i $S$"
+     ],
+     [
+      "krawędzie",
+      "$K=2n$",
+      "$n$ w podstawie i $n$ bocznych"
+     ],
+     [
+      "ściany",
+      "$S=n+1$",
+      "$n$ ścian bocznych i podstawa"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Graniastosłup czy ostrosłup?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 8 przedmiotów lub budowli i pytaj, czy to graniastosłup, ostrosłup, czy żadna z tych brył. Przy ostrosłupie pytaj o podstawę."
+    },
+    {
+     "label": "Liczenie wierzchołków i krawędzi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi zadania typu: ostrosłup ma 16 krawędzi, ile ma wierzchołków? albo: W/K = 3/5, jaka jest podstawa? Po jednym, z wyjaśnieniem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile krawędzi ma ostrosłup sześciokątny?",
+     "options": [
+      "$7$",
+      "$12$",
+      "$18$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "$K=2n=12$. $7$ to liczba wierzchołków (i ścian)."
+    },
+    {
+     "id": "q1-2",
+     "question": "W ostrosłupie prawidłowym czworokątnym spodek wysokości leży",
+     "options": [
+      "w wierzchołku podstawy",
+      "w środku krawędzi podstawy",
+      "w punkcie przecięcia przekątnych podstawy",
+      "poza podstawą"
+     ],
+     "answer": 2,
+     "explanation": "W ostrosłupie prawidłowym spodek wysokości to środek podstawy; w kwadracie – przecięcie przekątnych."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ostrosłup ma $10$ wierzchołków. Ile ma ścian?",
+     "options": [
+      "$9$",
+      "$10$",
+      "$11$",
+      "$18$"
+     ],
+     "answer": 1,
+     "explanation": "$W=n+1=10$, więc $n=9$ i $S=n+1=10$. $18$ to liczba krawędzi."
+    },
+    {
+     "id": "q1-4",
+     "question": "Czworościan foremny ma",
+     "options": [
+      "4 ściany i 4 krawędzie",
+      "4 ściany i 6 krawędzi",
+      "6 ścian i 4 krawędzie",
+      "4 ściany i 8 krawędzi"
+     ],
+     "answer": 1,
+     "explanation": "Ostrosłup trójkątny: $S=4$, $K=2\\cdot3=6$."
+    }
+   ]
+  },
+  {
+   "id": "trojkaty",
+   "title": "Trzy trójkąty prostokątne w ostrosłupie",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/trzy-trojkaty.svg",
+     "alt": "Ostrosłup prawidłowy czworokątny z trzema trójkątami prostokątnymi: SOB (H, R, b), SOE (H, r, hb) i SEB w ścianie bocznej (a/2, hb, b).",
+     "caption": "Prawie każde zadanie z ostrosłupa rozwiązujesz w jednym z tych trójkątów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "widget": "ostroslup-katy",
+   "body": "W ostrosłupie prawidłowym są **trzy trójkąty prostokątne**, w których liczysz brakujące długości twierdzeniem Pitagorasa (a kąty – trygonometrią):\n\n1. **Trójkąt z krawędzią boczną** $SOB$: wysokość $H$, odcinek $R=OB$ (od środka podstawy do wierzchołka), krawędź boczna $b$:\n\n\n$$\nH^2+R^2=b^2.\n$$\n\n\n2. **Trójkąt z wysokością ściany** $SOE$ ($E$ – środek krawędzi podstawy): wysokość $H$, odcinek $r=OE$ (od środka podstawy do środka boku), wysokość ściany bocznej $h_b$:\n\n\n$$\nH^2+r^2=h_b^2.\n$$\n\n\n3. **Trójkąt w ścianie bocznej** $SEC$: połowa krawędzi podstawy $\\frac a2$, wysokość ściany $h_b$, krawędź boczna $b$:\n\n\n$$\n\\left(\\tfrac a2\\right)^2+h_b^2=b^2.\n$$\n\n\nIle wynoszą $R$ i $r$, zależy od podstawy:\n\n- **kwadrat**: $R=\\frac{a\\sqrt2}{2}$ (połowa przekątnej), $r=\\frac a2$,\n- **trójkąt równoboczny**: $R=\\frac23h=\\frac{a\\sqrt3}{3}$, $r=\\frac13h=\\frac{a\\sqrt3}{6}$ ($h$ – wysokość trójkąta),\n- **sześciokąt foremny**: $R=a$, $r=\\frac{a\\sqrt3}{2}$.\n\nW widżecie przełączaj trójkąty i zmieniaj wymiary. Zobacz, że **$h_b$ i $b$ to różne odcinki** – to najczęstsza pomyłka.",
+   "table": {
+    "headers": [
+     "Trójkąt",
+     "Boki",
+     "Pitagoras"
+    ],
+    "rows": [
+     [
+      "$SOB$ (krawędź boczna)",
+      "$H$, $R$, $b$",
+      "$H^2+R^2=b^2$"
+     ],
+     [
+      "$SOE$ (wysokość ściany)",
+      "$H$, $r$, $h_b$",
+      "$H^2+r^2=h_b^2$"
+     ],
+     [
+      "$SEC$ (w ścianie)",
+      "$\\frac a2$, $h_b$, $b$",
+      "$\\left(\\frac a2\\right)^2+h_b^2=b^2$"
+     ],
+     [
+      "kwadrat w podstawie",
+      "$R=\\frac{a\\sqrt2}2,\\ r=\\frac a2$",
+      "połowa przekątnej, połowa boku"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Który trójkąt?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi dane ostrosłupa prawidłowego czworokątnego (np. a i b, H i h_b, a i H) i pytaj, w którym z trzech trójkątów (SOB, SOE, w ścianie) policzyć brakujący odcinek. Po jednym."
+    },
+    {
+     "label": "R i r w trójkącie równobocznym",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego środek trójkąta równobocznego dzieli wysokość w stosunku 2 : 1 i skąd R = a√3/3 oraz r = a√3/6. Potem 3 pytania sprawdzające."
+    },
+    {
+     "label": "Trening Pitagorasa w ostrosłupie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi 6 zadań: oblicz H, h_b albo b w ostrosłupie prawidłowym czworokątnym z ładnymi liczbami (trójki pitagorejskie). Po jednym, czekaj na wynik."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Wysokość ściany bocznej to",
+     "options": [
+      "$5$",
+      "$\\sqrt{34}$",
+      "$2\\sqrt{13}$",
+      "$\\sqrt{52}$"
+     ],
+     "answer": 0,
+     "explanation": "$r=3$, $h_b=\\sqrt{16+9}=5$. $\\sqrt{34}$ to krawędź boczna ($R=3\\sqrt2$)."
+    },
+    {
+     "id": "q2-2",
+     "question": "W ostrosłupie prawidłowym czworokątnym krawędź boczna ma długość $5$, a krawędź podstawy $6$. Wysokość ściany bocznej to",
+     "options": [
+      "$4$",
+      "$\\sqrt{34}$",
+      "$\\sqrt{7}$",
+      "$\\sqrt{61}$"
+     ],
+     "answer": 0,
+     "explanation": "Trójkąt w ścianie: $h_b=\\sqrt{25-9}=4$."
+    },
+    {
+     "id": "q2-3",
+     "question": "W ostrosłupie prawidłowym trójkątnym o krawędzi podstawy $6$ odcinek $R$ (od środka podstawy do wierzchołka) ma długość",
+     "options": [
+      "$3\\sqrt3$",
+      "$2\\sqrt3$",
+      "$\\sqrt3$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "$h=3\\sqrt3$, $R=\\frac23h=2\\sqrt3$. $\\sqrt3$ to $r$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Która równość jest prawdziwa w każdym ostrosłupie prawidłowym?",
+     "options": [
+      "$h_b>b$",
+      "$h_b=b$",
+      "$h_b<b$",
+      "$H>h_b$"
+     ],
+     "answer": 2,
+     "explanation": "$h_b$ i $b$ są bokami trójkąta w ścianie; $b$ jest przeciwprostokątną, więc dłuższy."
+    }
+   ]
+  },
+  {
+   "id": "objetosc",
+   "title": "Objętość: jedna trzecia graniastosłupa",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/objetosc-ostr.svg",
+     "alt": "Sześcian z wpisanym ostrosłupem o podstawie ABCD i wierzchołku G; trzy takie ostrosłupy wypełniają sześcian.",
+     "caption": "Ostrosłup ma jedną trzecią objętości graniastosłupa o tej samej podstawie i wysokości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Napełnij piaskiem ostrosłup i przesypuj go do graniastosłupa o tej samej podstawie i wysokości. Potrzebujesz **dokładnie trzech** ostrosłupów. Dlatego:\n\n\n$$\nV=\\frac13P_p\\cdot H.\n$$\n\n\nSłowami: **jedna trzecia pola podstawy razy wysokość**. Na rysunku sześcian dzieli się na trzy jednakowe ostrosłupy o wspólnym wierzchołku $G$.\n\nKolejność pracy:\n\n1. policz **pole podstawy** (kwadrat, trójkąt równoboczny, sześciokąt…),\n2. policz **wysokość $H$** – często z twierdzenia Pitagorasa w jednym z trzech trójkątów,\n3. pomnóż i podziel przez $3$.\n\n**Odwrotnie:** z objętości i wysokości wyliczysz pole podstawy: $P_p=\\frac{3V}{H}$. Np. $V=64$, $H=12$: $P_p=\\frac{192}{12}=16$, więc krawędź kwadratu to $4$ (typ zadania z matury 2024).\n\nDla ciekawych: czworościan foremny o krawędzi $a$ ma objętość $\\frac{a^3\\sqrt2}{12}$ – ale lepiej policzyć ją krok po kroku.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "objętość ostrosłupa (karta CKE)",
+      "$V=\\frac13P_p\\cdot H$",
+      "trzy ostrosłupy = jeden graniastosłup"
+     ],
+     [
+      "pole podstawy z objętości",
+      "$P_p=\\frac{3V}{H}$",
+      "pomnóż objętość przez $3$ i podziel przez $H$"
+     ],
+     [
+      "wysokość z objętości",
+      "$H=\\frac{3V}{P_p}$",
+      "jak wyżej"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dlaczego jedna trzecia?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi obrazowo, dlaczego objętość ostrosłupa to 1/3 objętości graniastosłupa (piasek, podział sześcianu na 3 ostrosłupy). Potem zadaj 2 pytania."
+    },
+    {
+     "label": "Zadania odwrotne",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań typu: objętość ostrosłupa prawidłowego czworokątnego to V, wysokość H, oblicz krawędź podstawy (i odwrotnie). Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Ostrosłup ma pole podstawy $15$ i wysokość $4$. Jego objętość to",
+     "options": [
+      "$60$",
+      "$20$",
+      "$19$",
+      "$5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac13\\cdot15\\cdot4=20$. $60$ – zapomniana $\\frac13$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $48$, a wysokość $9$. Krawędź podstawy to",
+     "options": [
+      "$4$",
+      "$16$",
+      "$\\frac{16}{3}$",
+      "$2$"
+     ],
+     "answer": 0,
+     "explanation": "$P_p=\\frac{3\\cdot48}{9}=16$, $a=4$. $16$ to pole podstawy."
+    },
+    {
+     "id": "q3-3",
+     "question": "Ostrosłup i graniastosłup mają tę samą podstawę i wysokość. Objętość ostrosłupa jest",
+     "options": [
+      "taka sama",
+      "2 razy mniejsza",
+      "3 razy mniejsza",
+      "3 razy większa"
+     ],
+     "answer": 2,
+     "explanation": "$V_o=\\frac13P_pH$, $V_g=P_pH$."
+    }
+   ]
+  },
+  {
+   "id": "pole",
+   "title": "Pole powierzchni ostrosłupa",
+   "widget": "siatka-ostroslupa",
+   "body": "Siatka ostrosłupa to **jedna podstawa** i **trójkąty** – ściany boczne (rozłóż ostrosłup suwakiem w widżecie).\n\n\n$$\nP_c=P_p+P_b.\n$$\n\n\nW ostrosłupie prawidłowym o podstawie $n$-kąta ściany boczne to $n$ jednakowych trójkątów równoramiennych o podstawie $a$ i wysokości $h_b$:\n\n\n$$\nP_b=n\\cdot\\frac12\\cdot a\\cdot h_b.\n$$\n\n\n**Najważniejsze:** do pola ściany potrzebujesz **wysokości ściany $h_b$**, a nie wysokości ostrosłupa $H$ ani krawędzi bocznej $b$. Jeśli jej nie masz, policz ją z Pitagorasa w trójkącie $SOE$ albo w ścianie.\n\n**Przykład.** Ostrosłup prawidłowy czworokątny: $a=6$, $H=4$. Najpierw $h_b=\\sqrt{4^2+3^2}=5$. Potem $P_p=36$, $P_b=4\\cdot\\frac12\\cdot6\\cdot5=60$, $P_c=96$.\n\nW **czworościanie foremnym** wszystkie cztery ściany to trójkąty równoboczne: $P_c=4\\cdot\\frac{a^2\\sqrt3}{4}=a^2\\sqrt3$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "pole całkowite",
+      "$P_c=P_p+P_b$",
+      "jedna podstawa (graniastosłup ma dwie)"
+     ],
+     [
+      "pole boczne (prawidłowy)",
+      "$P_b=n\\cdot\\frac12 a h_b$",
+      "$n$ trójkątów o podstawie $a$ i wysokości $h_b$"
+     ],
+     [
+      "czworościan foremny",
+      "$P_c=a^2\\sqrt3$",
+      "4 trójkąty równoboczne"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Pole ostrosłupa krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie: ostrosłup prawidłowy czworokątny, znam krawędź podstawy i wysokość, oblicz pole całkowite. Prowadź mnie pytaniami: najpierw h_b, potem pola."
+    },
+    {
+     "label": "h_b czy b?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 5 zadań, w których łatwo pomylić wysokość ściany bocznej z krawędzią boczną albo z wysokością ostrosłupa. Pytaj, którego odcinka potrzebuję."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $4$ i wysokość ściany bocznej $5$. Pole powierzchni bocznej to",
+     "options": [
+      "$20$",
+      "$40$",
+      "$80$",
+      "$56$"
+     ],
+     "answer": 1,
+     "explanation": "$4\\cdot\\frac12\\cdot4\\cdot5=40$. $56$ to pole całkowite."
+    },
+    {
+     "id": "q4-2",
+     "question": "Pole powierzchni całkowitej czworościanu foremnego o krawędzi $2$ to",
+     "options": [
+      "$\\sqrt3$",
+      "$4\\sqrt3$",
+      "$2\\sqrt3$",
+      "$16\\sqrt3$"
+     ],
+     "answer": 1,
+     "explanation": "$a^2\\sqrt3=4\\sqrt3$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Do obliczenia pola ściany bocznej ostrosłupa potrzebujesz",
+     "options": [
+      "wysokości ostrosłupa $H$",
+      "krawędzi bocznej $b$",
+      "wysokości ściany bocznej $h_b$",
+      "przekątnej podstawy"
+     ],
+     "answer": 2,
+     "explanation": "Pole trójkąta to $\\frac12\\cdot a\\cdot h_b$."
+    },
+    {
+     "id": "q4-4",
+     "question": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $6$ i wysokość ściany bocznej $4$. Pole boczne to",
+     "options": [
+      "$12$",
+      "$24$",
+      "$36$",
+      "$72$"
+     ],
+     "answer": 2,
+     "explanation": "$3\\cdot\\frac12\\cdot6\\cdot4=36$."
+    }
+   ]
+  },
+  {
+   "id": "trojkatny",
+   "title": "Ostrosłup trójkątny i czworościan foremny",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/ostroslup-trojkatny.svg",
+     "alt": "Podstawa ostrosłupa trójkątnego: trójkąt równoboczny, środek O dzieli wysokość CM w stosunku 2 do 1; ostrosłup trójkątny z wysokością SO.",
+     "caption": "W trójkącie równobocznym środek leży na 2/3 wysokości od wierzchołka."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W ostrosłupie prawidłowym **trójkątnym** podstawą jest trójkąt równoboczny o boku $a$. Jego wysokość to $h=\\frac{a\\sqrt3}{2}$. Środek $O$ (spodek wysokości ostrosłupa) dzieli każdą wysokość trójkąta w stosunku $2:1$:\n\n- $R=\\frac23h=\\frac{a\\sqrt3}{3}$ – od $O$ do wierzchołka (w trójkącie z krawędzią boczną),\n- $r=\\frac13h=\\frac{a\\sqrt3}{6}$ – od $O$ do środka boku (w trójkącie z wysokością ściany).\n\n**Przykład.** $a=6$: $h=3\\sqrt3$, $R=2\\sqrt3$, $r=\\sqrt3$.\n\n**Czworościan foremny** o krawędzi $a$ to ostrosłup trójkątny, w którym krawędź boczna też ma długość $a$. Wysokość z Pitagorasa w trójkącie $SOC$:\n\n\n$$\nH^2=a^2-R^2=a^2-\\frac{a^2}{3}=\\frac{2a^2}{3},\\qquad H=\\frac{a\\sqrt6}{3}.\n$$\n\n\nDla $a=6$: $R=2\\sqrt3$, $H=\\sqrt{36-12}=\\sqrt{24}=2\\sqrt6$, $V=\\frac13\\cdot9\\sqrt3\\cdot2\\sqrt6=6\\sqrt{18}=18\\sqrt2$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wysokość podstawy",
+      "$h=\\frac{a\\sqrt3}{2}$",
+      "karta CKE"
+     ],
+     [
+      "od środka do wierzchołka",
+      "$R=\\frac23h=\\frac{a\\sqrt3}3$",
+      "dwie trzecie wysokości"
+     ],
+     [
+      "od środka do boku",
+      "$r=\\frac13h=\\frac{a\\sqrt3}6$",
+      "jedna trzecia wysokości"
+     ],
+     [
+      "wysokość czworościanu foremnego",
+      "$H=\\frac{a\\sqrt6}{3}$",
+      "Pitagoras: $a^2-R^2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Czworościan foremny",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Policz ze mną krok po kroku wysokość, pole i objętość czworościanu foremnego o krawędzi 6. Pytaj mnie o każdy krok."
+    },
+    {
+     "label": "Ostrosłup trójkątny – trening",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania z ostrosłupa prawidłowego trójkątnego (dane a i H albo a i h_b), po jednym. Sprawdzaj, czy dobrze biorę R i r."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Trójkąt równoboczny ma wysokość $9$. Odległość jego środka od wierzchołka to",
+     "options": [
+      "$3$",
+      "$6$",
+      "$4{,}5$",
+      "$9$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac23\\cdot9=6$. $3$ to odległość od boku."
+    },
+    {
+     "id": "q5-2",
+     "question": "W ostrosłupie prawidłowym trójkątnym $a=6$, $H=1$. Wysokość ściany bocznej to",
+     "options": [
+      "$2$",
+      "$\\sqrt{13}$",
+      "$\\sqrt{28}$",
+      "$4$"
+     ],
+     "answer": 0,
+     "explanation": "$r=\\sqrt3$, $h_b=\\sqrt{1+3}=2$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Wszystkie ściany czworościanu foremnego to",
+     "options": [
+      "kwadraty",
+      "trójkąty prostokątne",
+      "trójkąty równoboczne",
+      "trójkąty równoramienne, ale nie równoboczne"
+     ],
+     "answer": 2,
+     "explanation": "Wszystkie krawędzie są równe."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: piramidy i czworościany",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/ciekawostki-ostr.svg",
+     "alt": "Piramida Cheopsa: podstawa kwadrat o boku około 230 m, wysokość około 146 m; szklana piramida w Luwrze: bok 35 m, wysokość 21,6 m.",
+     "caption": "Dwie słynne piramidy – prawie te same proporcje."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Piramida Cheopsa** w Gizie miała podstawę kwadratową o boku ok. $230$ m i wysokość ok. $146$ m. Objętość: $\\frac13\\cdot230^2\\cdot146\\approx2{,}6$ mln $\\text{m}^3$ – to ok. $2{,}3$ mln kamiennych bloków.\n- Kąt nachylenia jej ścian do podstawy to ok. $52^\\circ$: $\\operatorname{tg}\\beta=\\frac{146}{115}\\approx1{,}27$.\n- **Szklana piramida w Luwrze** (Paryż) ma bok $35$ m i wysokość ok. $21{,}6$ m – proporcje bardzo podobne do Cheopsa.\n- **Pierwsze kartony na mleko** (lata 50. XX w.) miały kształt **czworościanu**. Łatwo je było wyprodukować z rury papieru, ale trudno ułożyć w skrzynce.\n- **Kryształy diamentu** mają budowę opartą na czworościanach: każdy atom węgla jest połączony z czterema sąsiadami ustawionymi w wierzchołkach czworościanu foremnego.",
+   "aiPrompts": [
+    {
+     "label": "Policz piramidę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi zadanie o piramidzie Cheopsa (bok 230 m, wysokość 146 m): objętość, wysokość ściany, pole ścian. Prowadź mnie pytaniami."
+    },
+    {
+     "label": "Czworościan w chemii",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi prosto, dlaczego cząsteczka metanu ma kształt czworościanu i jaki to ma związek z geometrią. Krótko, z jednym pytaniem na koniec."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Piramida o podstawie kwadratu o boku $30$ m i wysokości $20$ m ma objętość",
+     "options": [
+      "$18\\,000\\text{ m}^3$",
+      "$6000\\text{ m}^3$",
+      "$600\\text{ m}^3$",
+      "$12\\,000\\text{ m}^3$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac13\\cdot900\\cdot20=6000$. $18\\,000$ – bez $\\frac13$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Karton w kształcie czworościanu ma ile ścian?",
+     "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "Czworościan = cztery ściany."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ostrosłup prawidłowy czworokątny o $a=6$ i $H=4$ ma wysokość ściany",
+     "options": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$\\sqrt{34}$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt{16+9}=5$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/pulapki-ostr.svg",
+     "alt": "Ostrosłup z trzema różnymi odcinkami: wysokość H, wysokość ściany hb i krawędź boczna b.",
+     "caption": "Do objętości wysokość ostrosłupa, do pola ściany – wysokość ściany."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Błędne odpowiedzi w zadaniach zamkniętych biorą się zwykle z tych pomyłek:\n\n1. **Brak $\\frac13$** w objętości. Ostrosłup to nie graniastosłup.\n2. **$h_b$ zamiast $H$** w objętości albo **$H$ zamiast $h_b$** w polu ściany.\n3. **$b$ zamiast $h_b$** w polu ściany. Krawędź boczna jest dłuższa niż wysokość ściany.\n4. **Zły odcinek w podstawie.** W trójkącie z $h_b$ jest $r=\\frac a2$ (połowa boku), a w trójkącie z $b$ – $R=\\frac{a\\sqrt2}2$ (połowa przekątnej).\n5. **Dwie podstawy w polu.** Ostrosłup ma jedną: $P_c=P_p+P_b$.\n6. **Trójkąt równoboczny w podstawie:** $R=\\frac23h$, a nie $\\frac12h$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$V=P_pH$",
+      "$V=\\frac13P_pH$",
+      "ostrosłup"
+     ],
+     [
+      "$P_{\\text{ściany}}=\\frac12aH$",
+      "$P_{\\text{ściany}}=\\frac12ah_b$",
+      "wysokość trójkąta-ściany"
+     ],
+     [
+      "$H^2+\\left(\\frac a2\\right)^2=b^2$",
+      "$H^2+\\left(\\frac{a\\sqrt2}2\\right)^2=b^2$",
+      "do wierzchołka – połowa przekątnej"
+     ],
+     [
+      "$P_c=2P_p+P_b$",
+      "$P_c=P_p+P_b$",
+      "jedna podstawa"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań z ostrosłupów, czasem z typowym błędem (brak 1/3, h_b zamiast H, R zamiast r). Mam wskazać błąd i poprawić. 8 rund."
+    },
+    {
+     "label": "Test ABCD",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ostrosłupy: budowa, trzy trójkąty prostokątne w ostrosłupie prawidłowym, pole powierzchni i objętość. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 6 zadań zamkniętych ABCD z ostrosłupów prawidłowych jak na maturze; błędne odpowiedzi z typowych pomyłek. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Ostrosłup prawidłowy czworokątny ma $a=6$ i $H=4$. Jego objętość to",
+     "options": [
+      "$144$",
+      "$48$",
+      "$60$",
+      "$96$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac13\\cdot36\\cdot4=48$. $144$ – bez $\\frac13$; $60$ – wzięte $h_b=5$ zamiast $H$."
+    },
+    {
+     "id": "q7-2",
+     "question": "Ostrosłup prawidłowy czworokątny ma $a=8$ i krawędź boczną $b=4\\sqrt3$. Jego wysokość to",
+     "options": [
+      "$4$",
+      "$4\\sqrt2$",
+      "$8$",
+      "$\\sqrt{32}$"
+     ],
+     "answer": 0,
+     "explanation": "$R=4\\sqrt2$, $H=\\sqrt{48-32}=4$. $4\\sqrt2$ – wzięte $r=4$ zamiast $R$."
+    },
+    {
+     "id": "q7-3",
+     "question": "Ostrosłup prawidłowy czworokątny: $a=2$, $h_b=3$. Pole całkowite to",
+     "options": [
+      "$12$",
+      "$16$",
+      "$14$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$4+4\\cdot\\frac12\\cdot2\\cdot3=4+12=16$. $12$ to tylko pole boczne."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Ostrosłup czworokątny: h_b, objętość i pole",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "steps": [
+    {
+     "explain": "Objętość: jedna trzecia pola podstawy razy wysokość.",
+     "work": "$V=\\frac13\\cdot36\\cdot4=48$"
+    },
+    {
+     "explain": "Do pola ściany potrzebna jest wysokość ściany $h_b$. Liczymy ją w trójkącie $SOE$, gdzie $OE=\\frac a2=3$.",
+     "work": "$h_b=\\sqrt{4^2+3^2}=5$"
+    },
+    {
+     "explain": "Pole boczne: cztery trójkąty o podstawie $6$ i wysokości $5$.",
+     "work": "$P_b=4\\cdot\\frac12\\cdot6\\cdot5=60$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i pole boczne.",
+     "work": "$P_c=36+60=96$"
+    }
+   ],
+   "answer": "$V=48$, $P_c=96$",
+   "sketch": {
+    "alt": "Ostrosłup a = 6, H = 4",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.67,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pb",
+    "ostr-Pc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Krawędź podstawy z objętości",
+   "problem": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $64$, a jego wysokość $12$. Oblicz długość krawędzi podstawy.",
+   "steps": [
+    {
+     "explain": "Ze wzoru na objętość wyznaczamy pole podstawy.",
+     "work": "$\\frac13\\cdot P_p\\cdot12=64\\ \\Rightarrow\\ 4P_p=64\\ \\Rightarrow\\ P_p=16$"
+    },
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$a^2=16\\ \\Rightarrow\\ a=4$"
+    }
+   ],
+   "answer": "$a=4$",
+   "sketch": {
+    "alt": "Ostrosłup V = 64, H = 12",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 6,
+      "caption": "V = 64",
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "12",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Z krawędzi bocznej: wysokość ściany i pole boczne",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i krawędź boczną $5$. Oblicz pole powierzchni bocznej i wysokość ostrosłupa.",
+   "steps": [
+    {
+     "explain": "Wysokość ściany w trójkącie w ścianie bocznej: połowa krawędzi podstawy $3$ i krawędź boczna $5$.",
+     "work": "$h_b=\\sqrt{5^2-3^2}=4$"
+    },
+    {
+     "explain": "Pole boczne.",
+     "work": "$P_b=4\\cdot\\frac12\\cdot6\\cdot4=48$"
+    },
+    {
+     "explain": "Wysokość ostrosłupa w trójkącie $SOE$: $OE=3$.",
+     "work": "$H=\\sqrt{4^2-3^2}=\\sqrt7$"
+    }
+   ],
+   "answer": "$P_b=48$, $H=\\sqrt7$",
+   "sketch": {
+    "alt": "Ostrosłup a = 6, b = 5",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.76,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "E",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "C",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "h",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "E",
+        "from": "C",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "E",
+       "C"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-Pb"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Ostrosłup prawidłowy trójkątny",
+   "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $6$, a wysokość jego ściany bocznej jest równa $2$. Oblicz wysokość i objętość ostrosłupa.",
+   "steps": [
+    {
+     "explain": "Odcinek od środka podstawy do środka boku to jedna trzecia wysokości trójkąta równobocznego.",
+     "work": "$h=3\\sqrt3,\\quad r=\\frac13h=\\sqrt3$"
+    },
+    {
+     "explain": "Wysokość ostrosłupa w trójkącie $SOE$.",
+     "work": "$H=\\sqrt{2^2-(\\sqrt3)^2}=\\sqrt{4-3}=1$"
+    },
+    {
+     "explain": "Pole podstawy i objętość.",
+     "work": "$P_p=\\frac{36\\sqrt3}{4}=9\\sqrt3,\\quad V=\\frac13\\cdot9\\sqrt3\\cdot1=3\\sqrt3$"
+    }
+   ],
+   "answer": "$H=1$, $V=3\\sqrt3$",
+   "sketch": {
+    "alt": "Ostrosłup trójkątny a = 6, hb = 2",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 1.6,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "r"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "2"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-3",
+    "ostr-trojkaty",
+    "P-rownobocznego",
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Czworościan foremny",
+   "problem": "Oblicz objętość czworościanu foremnego o krawędzi $6$.",
+   "steps": [
+    {
+     "explain": "Podstawa to trójkąt równoboczny o boku $6$; odcinek od środka do wierzchołka to $\\frac23$ wysokości.",
+     "work": "$h=3\\sqrt3,\\quad R=2\\sqrt3$"
+    },
+    {
+     "explain": "Wysokość w trójkącie $SOC$: krawędź boczna też ma długość $6$.",
+     "work": "$H=\\sqrt{36-12}=\\sqrt{24}=2\\sqrt6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot9\\sqrt3\\cdot2\\sqrt6=6\\sqrt{18}=18\\sqrt2$"
+    }
+   ],
+   "answer": "$18\\sqrt2$",
+   "sketch": {
+    "alt": "Czworościan foremny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 3.27,
+      "fills": [
+       [
+        "S",
+        "O",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "C",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "r",
+        "label": "6"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "C",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "C"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-3",
+    "ostr-trojkaty",
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Pole całkowite 4 razy większe od pola podstawy",
+   "problem": "Krawędź podstawy ostrosłupa prawidłowego czworokątnego jest równa $6$. Pole powierzchni całkowitej jest cztery razy większe od pola podstawy. Oblicz objętość ostrosłupa.",
+   "steps": [
+    {
+     "explain": "Pole podstawy i pole całkowite.",
+     "work": "$P_p=36,\\quad P_c=144$"
+    },
+    {
+     "explain": "Pole boczne i wysokość ściany.",
+     "work": "$P_b=144-36=108=4\\cdot\\frac12\\cdot6\\cdot h_b\\ \\Rightarrow\\ h_b=9$"
+    },
+    {
+     "explain": "Wysokość ostrosłupa w trójkącie $SOE$ ($OE=3$).",
+     "work": "$H=\\sqrt{81-9}=\\sqrt{72}=6\\sqrt2$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot36\\cdot6\\sqrt2=72\\sqrt2$"
+    }
+   ],
+   "answer": "$72\\sqrt2$",
+   "sketch": {
+    "alt": "Ostrosłup a = 6",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5.6,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-Pc",
+    "ostr-Pb",
+    "ostr-trojkaty",
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Ostrosłup sześciokątny",
+   "problem": "Ostrosłup prawidłowy sześciokątny ma krawędź podstawy $2$ i wysokość $3$. Oblicz jego objętość.",
+   "steps": [
+    {
+     "explain": "Podstawa: sześć trójkątów równobocznych o boku $2$.",
+     "work": "$P_p=6\\cdot\\frac{4\\sqrt3}{4}=6\\sqrt3$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot6\\sqrt3\\cdot3=6\\sqrt3$"
+    }
+   ],
+   "answer": "$6\\sqrt3$",
+   "sketch": {
+    "alt": "Ostrosłup sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup6",
+      "a": 2,
+      "h": 3,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-szesciokata",
+    "ostr-V"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ostrosłup ma $14$ krawędzi. Jego podstawą jest",
+   "options": {
+    "A": "$\\text{czternastokąt}$",
+    "B": "$\\text{siedmiokąt}$",
+    "C": "$\\text{sześciokąt}$",
+    "D": "$\\text{ośmiokąt}$"
+   },
+   "answer": "B",
+   "explanation": "$K=2n=14$, więc $n=7$.",
+   "sketch": {
+    "alt": "Ostrosłup, K = 14",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K = 2n",
+       "n = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-ostr"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pewnym ostrosłupie stosunek liczby wierzchołków do liczby krawędzi jest równy $\\frac{4}{7}$. Podstawą tego ostrosłupa jest",
+   "options": {
+    "A": "$\\text{czworokąt}$",
+    "B": "$\\text{sześciokąt}$",
+    "C": "$\\text{ośmiokąt}$",
+    "D": "$\\text{siedmiokąt}$"
+   },
+   "answer": "D",
+   "explanation": "$\\frac{n+1}{2n}=\\frac47$, $7n+7=8n$, $n=7$.",
+   "sketch": {
+    "alt": "W : K = 4 : 7",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "W = n + 1, K = 2n",
+       "(n + 1) : 2n = 4 : 7"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość ostrosłupa o polu podstawy $27$ i wysokości $5$ jest równa",
+   "options": {
+    "A": "$135$",
+    "B": "$45$",
+    "C": "$32$",
+    "D": "$15$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac13\\cdot27\\cdot5=45$. $135$ – bez $\\frac13$.",
+   "sketch": {
+    "alt": "Ostrosłup Pp = 27, H = 5",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "5",
+        "dash": true
+       }
+      ],
+      "texts": [
+       {
+        "at": "mid(O,B)",
+        "text": "Pp = 27"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $96$, a wysokość $8$. Krawędź podstawy ma długość",
+   "options": {
+    "A": "$12$",
+    "B": "$36$",
+    "C": "$6$",
+    "D": "$2\\sqrt3$"
+   },
+   "answer": "C",
+   "explanation": "$P_p=\\frac{3\\cdot96}{8}=36$, $a=6$. $2\\sqrt3$ – zapomniana $\\frac13$ ($P_p=12$).",
+   "sketch": {
+    "alt": "Ostrosłup V = 96, H = 8",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "8",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i wysokość $12$. Wysokość ściany bocznej jest równa",
+   "options": {
+    "A": "$13$",
+    "B": "$\\sqrt{194}$",
+    "C": "$\\sqrt{119}$",
+    "D": "$17$"
+   },
+   "answer": "A",
+   "explanation": "$h_b=\\sqrt{144+25}=13$. $\\sqrt{194}$ to krawędź boczna ($R=5\\sqrt2$).",
+   "sketch": {
+    "alt": "Ostrosłup a = 10, H = 12",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4.8,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "12",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-trojkaty"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $4$ i krawędź boczną $6$. Wysokość ostrosłupa jest równa",
+   "options": {
+    "A": "$4\\sqrt2$",
+    "B": "$2\\sqrt{10}$",
+    "C": "$2\\sqrt7$",
+    "D": "$\\sqrt{32}$"
+   },
+   "answer": "C",
+   "explanation": "$R=2\\sqrt2$, $H=\\sqrt{36-8}=\\sqrt{28}=2\\sqrt7$. $4\\sqrt2$ – wzięte $r=2$ zamiast $R$.",
+   "sketch": {
+    "alt": "Ostrosłup a = 4, b = 6",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5.3,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-4",
+    "ostr-trojkaty"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Pole powierzchni bocznej ostrosłupa prawidłowego trójkątnego o krawędzi podstawy $8$ i wysokości ściany bocznej $5$ jest równe",
+   "options": {
+    "A": "$60$",
+    "B": "$120$",
+    "C": "$20$",
+    "D": "$40$"
+   },
+   "answer": "A",
+   "explanation": "$3\\cdot\\frac12\\cdot8\\cdot5=60$. $120$ – bez $\\frac12$.",
+   "sketch": {
+    "alt": "Ostrosłup trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "8"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "l",
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-Pb"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole powierzchni całkowitej czworościanu foremnego o krawędzi $4$ jest równe",
+   "options": {
+    "A": "$4\\sqrt3$",
+    "B": "$16\\sqrt3$",
+    "C": "$64\\sqrt3$",
+    "D": "$12\\sqrt3$"
+   },
+   "answer": "B",
+   "explanation": "$4\\cdot\\frac{16\\sqrt3}{4}=16\\sqrt3$. $12\\sqrt3$ to pole trzech ścian (bez podstawy).",
+   "sketch": {
+    "alt": "Czworościan foremny a = 4",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 3.27,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rownobocznego",
+    "ostr-Pc"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W ostrosłupie prawidłowym trójkątnym krawędź podstawy ma długość $6\\sqrt3$. Odległość spodka wysokości ostrosłupa od wierzchołka podstawy jest równa",
+   "options": {
+    "A": "$3$",
+    "B": "$9$",
+    "C": "$3\\sqrt3$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "$h=\\frac{6\\sqrt3\\cdot\\sqrt3}{2}=9$, $R=\\frac23\\cdot9=6$. $3$ to $r$.",
+   "sketch": {
+    "alt": "Podstawa: trójkąt równoboczny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-rownoboczny",
+      "a": 4,
+      "h": 5,
+      "named": {
+       "M": "mid(A,B)"
+      },
+      "segments": [
+       {
+        "from": "C",
+        "to": "O",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "O",
+        "to": "M",
+        "color": "r",
+        "label": "r"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "O"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-3",
+    "h-rownobocznego"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy sześciokątny ma krawędź podstawy $4$ i wysokość $3$. Jego objętość jest równa",
+   "options": {
+    "A": "$72\\sqrt3$",
+    "B": "$8\\sqrt3$",
+    "C": "$24\\sqrt3$",
+    "D": "$12\\sqrt3$"
+   },
+   "answer": "C",
+   "explanation": "$P_p=6\\cdot4\\sqrt3=24\\sqrt3$, $V=\\frac13\\cdot24\\sqrt3\\cdot3=24\\sqrt3$. $72\\sqrt3$ – bez $\\frac13$.",
+   "sketch": {
+    "alt": "Ostrosłup sześciokątny a = 4, H = 3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup6",
+      "a": 2,
+      "h": 3,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-szesciokata",
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile wierzchołków ma ostrosłup, który ma $9$ ścian?",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "$S=n+1=9$, $n=8$, $W=n+1=9$.",
+   "sketch": {
+    "alt": "Ostrosłup, S = 9",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "S = n + 1",
+       "W = n + 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-ostr"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i wysokość $3$. Oblicz jego objętość.",
+   "answer": 64,
+   "answerLatex": "$64$",
+   "explanation": "$\\frac13\\cdot64\\cdot3=64$.",
+   "sketch": {
+    "alt": "Ostrosłup a = 8, H = 3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.5,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $16$ i wysokość ściany bocznej $10$. Oblicz wysokość ostrosłupa.",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "$OE=8$, $H=\\sqrt{100-64}=6$.",
+   "sketch": {
+    "alt": "Trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 8.0,
+      "h": 6.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "8"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "10"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "E",
+       "B": "O",
+       "C": "S"
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-trojkaty"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Oblicz pole powierzchni całkowitej.",
+   "answer": 96,
+   "answerLatex": "$96$",
+   "explanation": "$h_b=5$, $P_c=36+4\\cdot\\frac12\\cdot6\\cdot5=96$.",
+   "sketch": {
+    "alt": "Ostrosłup a = 6, H = 4",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.67,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Sześcian ma krawędź $6$. Wierzchołki $A$, $B$, $C$, $D$ dolnej podstawy i wierzchołek $G$ górnej podstawy wyznaczają ostrosłup $ABCDG$. Oblicz objętość tego ostrosłupa.",
+   "answer": 72,
+   "answerLatex": "$72$",
+   "explanation": "Podstawa $36$, wysokość $CG=6$: $V=\\frac13\\cdot36\\cdot6=72$ (jedna trzecia sześcianu).",
+   "sketch": {
+    "alt": "Ostrosłup w sześcianie",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "D",
+        "to": "G",
+        "color": "r"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-V"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i krawędź boczną $4\\sqrt3$. Oblicz objętość tego ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Odcinek od środka podstawy do wierzchołka to połowa przekątnej kwadratu.",
+     "work": "$R=\\frac{8\\sqrt2}{2}=4\\sqrt2$"
+    },
+    {
+     "explain": "Wysokość w trójkącie $SOB$.",
+     "work": "$H=\\sqrt{(4\\sqrt3)^2-(4\\sqrt2)^2}=\\sqrt{48-32}=4$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot64\\cdot4=\\frac{256}{3}$"
+    }
+   ],
+   "answer": "$V=\\frac{256}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie $R=4\\sqrt2$ (połowa przekątnej podstawy)."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie wysokości $H=4$."
+    },
+    {
+     "points": 3,
+     "criterion": "Poprawny wynik $V=\\frac{256}3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz odcinek $R=OB$.",
+     "options": [
+      {
+       "text": "$R=4$"
+      },
+      {
+       "text": "$R=8\\sqrt{2}$"
+      },
+      {
+       "text": "$R=4\\sqrt{2}$"
+      },
+      {
+       "text": "$R=2\\sqrt{2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{8\\sqrt2}2=4\\sqrt2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "answer": 4,
+     "explain": "$\\sqrt{48-32}=4$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 85.33333333333333,
+     "explain": "$\\frac13\\cdot64\\cdot4=\\frac{256}3$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ostrosłup a = 8, b = 4√3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "B",
+        "color": "r",
+        "label": "4√3"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "B",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-4",
+    "ostr-trojkaty",
+    "ostr-V"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $6$ i wysokość $\\sqrt6$. Oblicz pole powierzchni bocznej tego ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Odcinek od środka podstawy do środka boku.",
+     "work": "$h=3\\sqrt3,\\quad r=\\frac13h=\\sqrt3$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$.",
+     "work": "$h_b=\\sqrt{6+3}=3$"
+    },
+    {
+     "explain": "Pole boczne: trzy trójkąty.",
+     "work": "$P_b=3\\cdot\\frac12\\cdot6\\cdot3=27$"
+    }
+   ],
+   "answer": "$P_b=27$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie $r=\\sqrt3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=3$."
+    },
+    {
+     "points": 3,
+     "criterion": "Poprawny wynik $P_b=27$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz odcinek $r=OE$.",
+     "options": [
+      {
+       "text": "$r=2\\sqrt{3}$"
+      },
+      {
+       "text": "$r=3\\sqrt{3}$"
+      },
+      {
+       "text": "$r=3$"
+      },
+      {
+       "text": "$r=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac13\\cdot3\\sqrt3=\\sqrt3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 3,
+     "explain": "$\\sqrt{6+3}=3$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 27,
+     "explain": "$3\\cdot\\frac12\\cdot6\\cdot3=27$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ostrosłup trójkątny a = 6, H = √6",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 2.2,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "√6",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "r"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ostr-3",
+    "ostr-trojkaty",
+    "ostr-Pb"
+   ],
+   "note": "Wzorowane na: matura maj 2017, zad. 34. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $4$. Oblicz objętość i pole powierzchni całkowitej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot36\\cdot4=48$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$, $OE=3$.",
+     "work": "$h_b=\\sqrt{4^2+3^2}=5$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i cztery trójkąty.",
+     "work": "$P_c=36+4\\cdot\\frac12\\cdot6\\cdot5=36+60=96$"
+    }
+   ],
+   "answer": "$V=48$, $P_c=96$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości $V=48$ albo $h_b=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=5$ i pola bocznego $60$."
+    },
+    {
+     "points": 3,
+     "criterion": "Oba wyniki: $V=48$, $P_c=96$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 48,
+     "explain": "$\\frac13\\cdot36\\cdot4=48$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 5,
+     "explain": "$\\sqrt{16+9}=5$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 96,
+     "explain": "$36+60=96$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.6666666666666665,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i wysokość $3$. Oblicz objętość i pole powierzchni całkowitej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot64\\cdot3=64$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$, $OE=4$.",
+     "work": "$h_b=\\sqrt{3^2+4^2}=5$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i cztery trójkąty.",
+     "work": "$P_c=64+4\\cdot\\frac12\\cdot8\\cdot5=64+80=144$"
+    }
+   ],
+   "answer": "$V=64$, $P_c=144$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości $V=64$ albo $h_b=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=5$ i pola bocznego $80$."
+    },
+    {
+     "points": 3,
+     "criterion": "Oba wyniki: $V=64$, $P_c=144$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 64,
+     "explain": "$\\frac13\\cdot64\\cdot3=64$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 5,
+     "explain": "$\\sqrt{9+16}=5$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 144,
+     "explain": "$64+80=144$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.5,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "4"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i wysokość $12$. Oblicz objętość i pole powierzchni całkowitej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot100\\cdot12=400$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$, $OE=5$.",
+     "work": "$h_b=\\sqrt{12^2+5^2}=13$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i cztery trójkąty.",
+     "work": "$P_c=100+4\\cdot\\frac12\\cdot10\\cdot13=100+260=360$"
+    }
+   ],
+   "answer": "$V=400$, $P_c=360$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości $V=400$ albo $h_b=13$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=13$ i pola bocznego $260$."
+    },
+    {
+     "points": 3,
+     "criterion": "Oba wyniki: $V=400$, $P_c=360$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 400,
+     "explain": "$\\frac13\\cdot100\\cdot12=400$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 13,
+     "explain": "$\\sqrt{144+25}=13$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 360,
+     "explain": "$100+260=360$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4.8,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "12",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $16$ i wysokość $6$. Oblicz objętość i pole powierzchni całkowitej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot256\\cdot6=512$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$, $OE=8$.",
+     "work": "$h_b=\\sqrt{6^2+8^2}=10$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i cztery trójkąty.",
+     "work": "$P_c=256+4\\cdot\\frac12\\cdot16\\cdot10=256+320=576$"
+    }
+   ],
+   "answer": "$V=512$, $P_c=576$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości $V=512$ albo $h_b=10$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=10$ i pola bocznego $320$."
+    },
+    {
+     "points": 3,
+     "criterion": "Oba wyniki: $V=512$, $P_c=576$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 512,
+     "explain": "$\\frac13\\cdot256\\cdot6=512$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 10,
+     "explain": "$\\sqrt{36+64}=10$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 576,
+     "explain": "$256+320=576$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.5,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "6",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "8"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $24$ i wysokość $5$. Oblicz objętość i pole powierzchni całkowitej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot576\\cdot5=960$"
+    },
+    {
+     "explain": "Wysokość ściany w trójkącie $SOE$, $OE=12$.",
+     "work": "$h_b=\\sqrt{5^2+12^2}=13$"
+    },
+    {
+     "explain": "Pole całkowite: podstawa i cztery trójkąty.",
+     "work": "$P_c=576+4\\cdot\\frac12\\cdot24\\cdot13=576+624=1200$"
+    }
+   ],
+   "answer": "$V=960$, $P_c=1200$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie objętości $V=960$ albo $h_b=13$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=13$ i pola bocznego $624$."
+    },
+    {
+     "points": 3,
+     "criterion": "Oba wyniki: $V=960$, $P_c=1200$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 960,
+     "explain": "$\\frac13\\cdot576\\cdot5=960$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 13,
+     "explain": "$\\sqrt{25+144}=13$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 1200,
+     "explain": "$576+624=1200$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V",
+    "ostr-trojkaty",
+    "ostr-Pc"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 0.8333333333333334,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "5",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "12"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 28. Dane i treść zmienione.",
+   "problem": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $48$, a jego wysokość $9$. Oblicz długość krawędzi podstawy.",
+   "solution": [
+    {
+     "explain": "Pole podstawy ze wzoru na objętość.",
+     "work": "$\\frac13P_p\\cdot9=48\\ \\Rightarrow\\ P_p=\\frac{3\\cdot48}{9}=16$"
+    },
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$a=\\sqrt{16}=4$"
+    }
+   ],
+   "answer": "$a=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 16,
+     "explain": "$\\frac{144}{9}=16$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź podstawy.",
+     "answer": 4,
+     "explain": "$\\sqrt{16}=4$.",
+     "step": 1,
+     "prefix": "$a=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "caption": "V = 48",
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "9",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 28. Dane i treść zmienione.",
+   "problem": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $100$, a jego wysokość $3$. Oblicz długość krawędzi podstawy.",
+   "solution": [
+    {
+     "explain": "Pole podstawy ze wzoru na objętość.",
+     "work": "$\\frac13P_p\\cdot3=100\\ \\Rightarrow\\ P_p=\\frac{3\\cdot100}{3}=100$"
+    },
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$a=\\sqrt{100}=10$"
+    }
+   ],
+   "answer": "$a=10$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=10$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 100,
+     "explain": "$\\frac{300}{3}=100$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź podstawy.",
+     "answer": 10,
+     "explain": "$\\sqrt{100}=10$.",
+     "step": 1,
+     "prefix": "$a=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "caption": "V = 100",
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 28. Dane i treść zmienione.",
+   "problem": "Objętość ostrosłupa prawidłowego czworokątnego jest równa $12$, a jego wysokość $4$. Oblicz długość krawędzi podstawy.",
+   "solution": [
+    {
+     "explain": "Pole podstawy ze wzoru na objętość.",
+     "work": "$\\frac13P_p\\cdot4=12\\ \\Rightarrow\\ P_p=\\frac{3\\cdot12}{4}=9$"
+    },
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$a=\\sqrt{9}=3$"
+    }
+   ],
+   "answer": "$a=3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 9,
+     "explain": "$\\frac{36}{4}=9$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź podstawy.",
+     "answer": 3,
+     "explain": "$\\sqrt{9}=3$.",
+     "step": 1,
+     "prefix": "$a=$"
+    }
+   ],
+   "formulas": [
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "caption": "V = 12",
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: pole powierzchni bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i krawędź boczną $5$. Oblicz pole powierzchni bocznej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość ściany w trójkącie w ścianie: połowa krawędzi podstawy $3$ i krawędź boczna $5$.",
+     "work": "$h_b=\\sqrt{5^2-3^2}=4$"
+    },
+    {
+     "explain": "Pole boczne: cztery trójkąty.",
+     "work": "$P_b=4\\cdot\\frac12\\cdot6\\cdot4=48$"
+    }
+   ],
+   "answer": "$P_b=48$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $h_b=\\sqrt{5^2-3^2}=4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_b=48$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 4,
+     "explain": "$\\sqrt{25-9}=4$.",
+     "step": 0,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 48,
+     "explain": "$2\\cdot6\\cdot4=48$.",
+     "step": 1,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-Pb"
+   ],
+   "sketch": {
+    "alt": "Ściana boczna",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "E",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "C",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "h",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "E",
+        "from": "C",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "E",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: pole powierzchni bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i krawędź boczną $13$. Oblicz pole powierzchni bocznej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość ściany w trójkącie w ścianie: połowa krawędzi podstawy $5$ i krawędź boczna $13$.",
+     "work": "$h_b=\\sqrt{13^2-5^2}=12$"
+    },
+    {
+     "explain": "Pole boczne: cztery trójkąty.",
+     "work": "$P_b=4\\cdot\\frac12\\cdot10\\cdot12=240$"
+    }
+   ],
+   "answer": "$P_b=240$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $h_b=\\sqrt{13^2-5^2}=12$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_b=240$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 12,
+     "explain": "$\\sqrt{169-25}=12$.",
+     "step": 0,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 240,
+     "explain": "$2\\cdot10\\cdot12=240$.",
+     "step": 1,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-Pb"
+   ],
+   "sketch": {
+    "alt": "Ściana boczna",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "E",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "C",
+        "color": "l",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "h",
+        "label": "13"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "E",
+        "from": "C",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "E",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: pole powierzchni bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $16$ i krawędź boczną $10$. Oblicz pole powierzchni bocznej ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość ściany w trójkącie w ścianie: połowa krawędzi podstawy $8$ i krawędź boczna $10$.",
+     "work": "$h_b=\\sqrt{10^2-8^2}=6$"
+    },
+    {
+     "explain": "Pole boczne: cztery trójkąty.",
+     "work": "$P_b=4\\cdot\\frac12\\cdot16\\cdot6=192$"
+    }
+   ],
+   "answer": "$P_b=192$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $h_b=\\sqrt{10^2-8^2}=6$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_b=192$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 6,
+     "explain": "$\\sqrt{100-64}=6$.",
+     "step": 0,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 192,
+     "explain": "$2\\cdot16\\cdot6=192$.",
+     "step": 1,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-Pb"
+   ],
+   "sketch": {
+    "alt": "Ściana boczna",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "E",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "E",
+        "to": "C",
+        "color": "l",
+        "label": "8"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "h",
+        "label": "10"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "rights": [
+       {
+        "at": "E",
+        "from": "C",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "E",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość ściany bocznej $5$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość w trójkącie $SOE$, $OE=3$.",
+     "work": "$H=\\sqrt{5^2-3^2}=4$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot36\\cdot4=48$"
+    }
+   ],
+   "answer": "$V=48$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $H=\\sqrt{5^2-3^2}=4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=48$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "answer": 4,
+     "explain": "$\\sqrt{25-9}=4$.",
+     "step": 0,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 48,
+     "explain": "$\\frac13\\cdot36\\cdot4=48$.",
+     "step": 1,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 3.0,
+      "h": 4.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "3"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "5"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "E",
+       "B": "O",
+       "C": "S"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $12$ i wysokość ściany bocznej $10$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość w trójkącie $SOE$, $OE=6$.",
+     "work": "$H=\\sqrt{10^2-6^2}=8$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot144\\cdot8=384$"
+    }
+   ],
+   "answer": "$V=384$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $H=\\sqrt{10^2-6^2}=8$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=384$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "answer": 8,
+     "explain": "$\\sqrt{100-36}=8$.",
+     "step": 0,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 384,
+     "explain": "$\\frac13\\cdot144\\cdot8=384$.",
+     "step": 1,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 6.0,
+      "h": 8.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "10"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "E",
+       "B": "O",
+       "C": "S"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i wysokość ściany bocznej $13$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Wysokość w trójkącie $SOE$, $OE=5$.",
+     "work": "$H=\\sqrt{13^2-5^2}=12$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot100\\cdot12=400$"
+    }
+   ],
+   "answer": "$V=400$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $H=\\sqrt{13^2-5^2}=12$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=400$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "answer": 12,
+     "explain": "$\\sqrt{169-25}=12$.",
+     "step": 0,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 400,
+     "explain": "$\\frac13\\cdot100\\cdot12=400$.",
+     "step": 1,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 5.0,
+      "h": 12.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "13"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "E",
+       "B": "O",
+       "C": "S"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $6$ i wysokość $2$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{36\\sqrt3}{4}=9\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot9\\sqrt{3}\\cdot2=6\\sqrt{3}$"
+    }
+   ],
+   "answer": "$V=6\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=6\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=36\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=9\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=18\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=18$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$9\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=18\\sqrt{3}$"
+      },
+      {
+       "text": "$V=24\\sqrt{3}$"
+      },
+      {
+       "text": "$V=6\\sqrt{3}$"
+      },
+      {
+       "text": "$V=3\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac13\\cdot9\\sqrt{3}\\cdot2=6\\sqrt{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 1.3333333333333333,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "2",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $4$ i wysokość $3$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{16\\sqrt3}{4}=4\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot4\\sqrt{3}\\cdot3=4\\sqrt{3}$"
+    }
+   ],
+   "answer": "$V=4\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=4\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=16\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=8\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=8$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=4\\sqrt{3}$"
+      },
+      {
+       "text": "$V=12\\sqrt{3}$"
+      },
+      {
+       "text": "$V=16\\sqrt{3}$"
+      },
+      {
+       "text": "$V=2\\sqrt{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\frac13\\cdot4\\sqrt{3}\\cdot3=4\\sqrt{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 3.0,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy trójkątny ma krawędź podstawy $2$ i wysokość $6$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{4\\sqrt3}{4}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot\\sqrt{3}\\cdot6=2\\sqrt{3}$"
+    }
+   ],
+   "answer": "$V=2\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=2\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=2\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=2$"
+      },
+      {
+       "text": "$P_p=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=6\\sqrt{3}$"
+      },
+      {
+       "text": "$V=8\\sqrt{3}$"
+      },
+      {
+       "text": "$V=2\\sqrt{3}$"
+      },
+      {
+       "text": "$V=\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac13\\cdot\\sqrt{3}\\cdot6=2\\sqrt{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 6,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "6",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: czworościan foremny. Dane i treść zmienione.",
+   "problem": "Oblicz wysokość i objętość czworościanu foremnego o krawędzi $3$.",
+   "solution": [
+    {
+     "explain": "Odcinek od środka podstawy do wierzchołka: dwie trzecie wysokości trójkąta.",
+     "work": "$R=\\frac{3\\sqrt3}{3}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Wysokość w trójkącie $SOC$ (krawędź boczna też ma długość $a$).",
+     "work": "$H=\\sqrt{3^2-(\\sqrt{3})^2}=\\sqrt{6}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot\\frac{9\\sqrt{3}}{4}\\cdot\\sqrt{6}=\\frac{9\\sqrt{2}}{4}$"
+    }
+   ],
+   "answer": "$H=\\sqrt{6}$, $V=\\frac{9\\sqrt{2}}{4}$",
+   "scoring": [
+    {
+     "points": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $H=\\sqrt{6}$, $V=\\frac{9\\sqrt{2}}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz $R$.",
+     "options": [
+      {
+       "text": "$R=\\frac{3\\sqrt{3}}{2}$"
+      },
+      {
+       "text": "$R=\\frac{\\sqrt{3}}{2}$"
+      },
+      {
+       "text": "$R=\\frac{3\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$R=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz wysokość czworościanu.",
+     "options": [
+      {
+       "text": "$H=\\frac{3\\sqrt{3}}{2}$"
+      },
+      {
+       "text": "$H=\\frac{3\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$H=2\\sqrt{3}$"
+      },
+      {
+       "text": "$H=\\sqrt{6}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\sqrt{6}$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=\\frac{27\\sqrt{2}}{4}$"
+      },
+      {
+       "text": "$V=\\frac{9\\sqrt{2}}{4}$"
+      },
+      {
+       "text": "$V=\\frac{9\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$V=\\frac{9\\sqrt{6}}{4}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{9\\sqrt{2}}{4}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "ostr-3",
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Czworościan foremny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 3.27,
+      "fills": [
+       [
+        "S",
+        "O",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "C",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "r",
+        "label": "3"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: czworościan foremny. Dane i treść zmienione.",
+   "problem": "Oblicz wysokość i objętość czworościanu foremnego o krawędzi $6$.",
+   "solution": [
+    {
+     "explain": "Odcinek od środka podstawy do wierzchołka: dwie trzecie wysokości trójkąta.",
+     "work": "$R=\\frac{6\\sqrt3}{3}=2\\sqrt{3}$"
+    },
+    {
+     "explain": "Wysokość w trójkącie $SOC$ (krawędź boczna też ma długość $a$).",
+     "work": "$H=\\sqrt{6^2-(2\\sqrt{3})^2}=2\\sqrt{6}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot9\\sqrt{3}\\cdot2\\sqrt{6}=18\\sqrt{2}$"
+    }
+   ],
+   "answer": "$H=2\\sqrt{6}$, $V=18\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $H=2\\sqrt{6}$, $V=18\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz $R$.",
+     "options": [
+      {
+       "text": "$R=2\\sqrt{3}$"
+      },
+      {
+       "text": "$R=3\\sqrt{3}$"
+      },
+      {
+       "text": "$R=\\sqrt{3}$"
+      },
+      {
+       "text": "$R=3\\sqrt{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz wysokość czworościanu.",
+     "options": [
+      {
+       "text": "$H=3\\sqrt{3}$"
+      },
+      {
+       "text": "$H=3\\sqrt{2}$"
+      },
+      {
+       "text": "$H=4\\sqrt{3}$"
+      },
+      {
+       "text": "$H=2\\sqrt{6}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$2\\sqrt{6}$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=18\\sqrt{2}$"
+      },
+      {
+       "text": "$V=54\\sqrt{2}$"
+      },
+      {
+       "text": "$V=36\\sqrt{2}$"
+      },
+      {
+       "text": "$V=18\\sqrt{6}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$18\\sqrt{2}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "ostr-3",
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Czworościan foremny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup3",
+      "a": 4,
+      "h": 3.27,
+      "fills": [
+       [
+        "S",
+        "O",
+        "C"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "C",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "C",
+        "color": "r",
+        "label": "6"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy sześciokątny. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy sześciokątny ma krawędź podstawy $2$ i wysokość $5$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Podstawa: sześć trójkątów równobocznych.",
+     "work": "$P_p=6\\cdot\\frac{4\\sqrt3}{4}=6\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot6\\sqrt{3}\\cdot5=10\\sqrt{3}$"
+    }
+   ],
+   "answer": "$V=10\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=10\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=6\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=12\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=24\\sqrt{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$6\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=30\\sqrt{3}$"
+      },
+      {
+       "text": "$V=10\\sqrt{3}$"
+      },
+      {
+       "text": "$V=5\\sqrt{3}$"
+      },
+      {
+       "text": "$V=20\\sqrt{3}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$10\\sqrt{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "P-szesciokata",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup6",
+      "a": 2,
+      "h": 6.0,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "5",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy sześciokątny. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy sześciokątny ma krawędź podstawy $4$ i wysokość $2$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Podstawa: sześć trójkątów równobocznych.",
+     "work": "$P_p=6\\cdot\\frac{16\\sqrt3}{4}=24\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot24\\sqrt{3}\\cdot2=16\\sqrt{3}$"
+    }
+   ],
+   "answer": "$V=16\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=16\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=48\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=24\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=96\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$24\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=48\\sqrt{3}$"
+      },
+      {
+       "text": "$V=8\\sqrt{3}$"
+      },
+      {
+       "text": "$V=32\\sqrt{3}$"
+      },
+      {
+       "text": "$V=16\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$16\\sqrt{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "P-szesciokata",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup6",
+      "a": 2,
+      "h": 2.0,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "2",
+        "dash": true
+       },
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: liczba elementów ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup ma $20$ krawędzi. Ile ma wierzchołków i ile ścian?",
+   "solution": [
+    {
+     "explain": "Krawędzie: $2n$.",
+     "work": "$2n=20\\ \\Rightarrow\\ n=10$"
+    },
+    {
+     "explain": "Wierzchołki i ściany.",
+     "work": "$W=n+1=11,\\quad S=n+1=11$"
+    }
+   ],
+   "answer": "$W=11$, $S=11$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W=11$, $S=11$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile boków ma podstawa?",
+     "answer": 10,
+     "explain": "$20:2=10$.",
+     "step": 0,
+     "prefix": "$n=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wierzchołków ma ostrosłup?",
+     "answer": 11,
+     "explain": "$10+1$.",
+     "step": 1,
+     "prefix": "$W=$"
+    }
+   ],
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup, K = 20",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K = 2n",
+       "W = n + 1",
+       "S = n + 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: liczba elementów ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup ma $13$ wierzchołków. Ile ma krawędzi?",
+   "solution": [
+    {
+     "explain": "Wierzchołki: $n+1$.",
+     "work": "$n+1=13\\ \\Rightarrow\\ n=12$"
+    },
+    {
+     "explain": "Krawędzie.",
+     "work": "$K=2\\cdot12=24$"
+    }
+   ],
+   "answer": "$K=24$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $K=24$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile boków ma podstawa?",
+     "answer": 12,
+     "explain": "$13-1$.",
+     "step": 0,
+     "prefix": "$n=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ma ostrosłup?",
+     "answer": 24,
+     "explain": "$2\\cdot12$.",
+     "step": 1,
+     "prefix": "$K=$"
+    }
+   ],
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup, W = 13",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "W = n + 1",
+       "K = 2n"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2023, zad. 27. Dane i treść zmienione.",
+   "problem": "W pewnym ostrosłupie stosunek liczby wierzchołków do liczby krawędzi jest równy $\\frac58$. Ile boków ma podstawa tego ostrosłupa?",
+   "solution": [
+    {
+     "explain": "Zapisujemy stosunek wzorami.",
+     "work": "$\\frac{n+1}{2n}=\\frac58$"
+    },
+    {
+     "explain": "Mnożymy na krzyż.",
+     "work": "$8n+8=10n\\ \\Rightarrow\\ n=4$"
+    }
+   ],
+   "answer": "$n=4$ (czworokąt)",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=4$ (czworokąt)."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które równanie opisuje sytuację?",
+     "options": [
+      {
+       "text": "$\\frac{n+1}{2n}=\\frac58$"
+      },
+      {
+       "text": "$\\frac{2n}{n+1}=\\frac58$"
+      },
+      {
+       "text": "$\\frac{n}{2n}=\\frac58$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$W=n+1$, $K=2n$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz liczbę boków podstawy.",
+     "answer": 4,
+     "explain": "$8n+8=10n$, $n=4$.",
+     "step": 1,
+     "prefix": "$n=$"
+    }
+   ],
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "sketch": {
+    "alt": "W : K = 5 : 8",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "W = n + 1",
+       "K = 2n"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma wysokość $4$ i krawędź boczną $5$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "W trójkącie $SOB$ liczymy $R=OB$.",
+     "work": "$R=\\sqrt{5^2-4^2}=3$"
+    },
+    {
+     "explain": "$R$ to połowa przekątnej kwadratu, więc przekątna to $2R$; pole kwadratu z przekątnej $\\frac{d^2}{2}$.",
+     "work": "$d=6,\\quad P_p=\\frac{36}{2}=18$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot18\\cdot4=24$"
+    }
+   ],
+   "answer": "$V=24$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie $R=3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie pola podstawy $18$ (lub krawędzi $3\\sqrt{2}$)."
+    },
+    {
+     "points": 3,
+     "criterion": "Poprawny wynik $V=24$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $R=OB$.",
+     "answer": 3,
+     "explain": "$\\sqrt{25-16}=3$.",
+     "step": 0,
+     "prefix": "$R=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 18,
+     "explain": "$\\frac{36}2=18$.",
+     "step": 1,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 24,
+     "explain": "$24$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-4",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.771236166328254,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup prawidłowy czworokątny: objętość i pole. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma wysokość $12$ i krawędź boczną $13$. Oblicz objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "W trójkącie $SOB$ liczymy $R=OB$.",
+     "work": "$R=\\sqrt{13^2-12^2}=5$"
+    },
+    {
+     "explain": "$R$ to połowa przekątnej kwadratu, więc przekątna to $2R$; pole kwadratu z przekątnej $\\frac{d^2}{2}$.",
+     "work": "$d=10,\\quad P_p=\\frac{100}{2}=50$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot50\\cdot12=200$"
+    }
+   ],
+   "answer": "$V=200$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie $R=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie pola podstawy $50$ (lub krawędzi $5\\sqrt{2}$)."
+    },
+    {
+     "points": 3,
+     "criterion": "Poprawny wynik $V=200$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $R=OB$.",
+     "answer": 5,
+     "explain": "$\\sqrt{169-144}=5$.",
+     "step": 0,
+     "prefix": "$R=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 50,
+     "explain": "$\\frac{100}2=50$.",
+     "step": 1,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 200,
+     "explain": "$200$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "ostr-trojkaty",
+    "ostr-4",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 6.788225099390856,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "12",
+        "dash": true
+       },
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "R"
+       },
+       {
+        "from": "S",
+        "to": "B",
+        "color": "r",
+        "label": "13"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 3,
+   "note": "Wzorowane na: matura maj 2019, zad. 34. Dane i treść zmienione.",
+   "problem": "Krawędź podstawy ostrosłupa prawidłowego czworokątnego jest równa $6$. Pole powierzchni całkowitej jest $4$ razy większe od pola podstawy. Oblicz wysokość ściany bocznej i objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy, całkowite i boczne.",
+     "work": "$P_p=36,\\ P_c=144,\\ P_b=108$"
+    },
+    {
+     "explain": "Wysokość ściany z pola bocznego.",
+     "work": "$4\\cdot\\frac12\\cdot6\\cdot h_b=108\\ \\Rightarrow\\ h_b=9$"
+    },
+    {
+     "explain": "Wysokość ostrosłupa w trójkącie $SOE$, $OE=3$.",
+     "work": "$H=\\sqrt{(9)^2-3^2}=6\\sqrt{2}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot36\\cdot6\\sqrt{2}=72\\sqrt{2}$"
+    }
+   ],
+   "answer": "$h_b=9$, $V=72\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie pola bocznego $108$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=9$."
+    },
+    {
+     "points": 3,
+     "criterion": "Obliczenie $H=6\\sqrt{2}$."
+    },
+    {
+     "points": 4,
+     "criterion": "Poprawny wynik $V=72\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 108,
+     "explain": "$144-36=108$.",
+     "step": 0,
+     "prefix": "$P_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 9,
+     "explain": "$108:12=9$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "options": [
+      {
+       "text": "$H=9$"
+      },
+      {
+       "text": "$H=12\\sqrt{2}$"
+      },
+      {
+       "text": "$H=6\\sqrt{2}$"
+      },
+      {
+       "text": "$H=3\\sqrt{10}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$6\\sqrt{2}$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=216\\sqrt{2}$"
+      },
+      {
+       "text": "$V=72\\sqrt{2}$"
+      },
+      {
+       "text": "$V=36\\sqrt{2}$"
+      },
+      {
+       "text": "$V=144$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$72\\sqrt{2}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "ostr-Pc",
+    "ostr-Pb",
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "l",
+        "label": "h_b"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 3,
+   "note": "Wzorowane na: matura maj 2019, zad. 34. Dane i treść zmienione.",
+   "problem": "Krawędź podstawy ostrosłupa prawidłowego czworokątnego jest równa $8$. Pole powierzchni całkowitej jest $3$ razy większe od pola podstawy. Oblicz wysokość ściany bocznej i objętość ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy, całkowite i boczne.",
+     "work": "$P_p=64,\\ P_c=192,\\ P_b=128$"
+    },
+    {
+     "explain": "Wysokość ściany z pola bocznego.",
+     "work": "$4\\cdot\\frac12\\cdot8\\cdot h_b=128\\ \\Rightarrow\\ h_b=8$"
+    },
+    {
+     "explain": "Wysokość ostrosłupa w trójkącie $SOE$, $OE=4$.",
+     "work": "$H=\\sqrt{(8)^2-4^2}=4\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\frac13\\cdot64\\cdot4\\sqrt{3}=\\frac{256\\sqrt{3}}{3}$"
+    }
+   ],
+   "answer": "$h_b=8$, $V=\\frac{256\\sqrt{3}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie pola bocznego $128$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $h_b=8$."
+    },
+    {
+     "points": 3,
+     "criterion": "Obliczenie $H=4\\sqrt{3}$."
+    },
+    {
+     "points": 4,
+     "criterion": "Poprawny wynik $V=\\frac{256\\sqrt{3}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 128,
+     "explain": "$192-64=128$.",
+     "step": 0,
+     "prefix": "$P_b=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 8,
+     "explain": "$128:16=8$.",
+     "step": 1,
+     "prefix": "$h_b=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "options": [
+      {
+       "text": "$H=8$"
+      },
+      {
+       "text": "$H=4\\sqrt{3}$"
+      },
+      {
+       "text": "$H=8\\sqrt{3}$"
+      },
+      {
+       "text": "$H=4\\sqrt{5}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4\\sqrt{3}$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=256\\sqrt{3}$"
+      },
+      {
+       "text": "$V=\\frac{128\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$V=\\frac{256\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$V=\\frac{256\\sqrt{6}}{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{256\\sqrt{3}}{3}$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "ostr-Pc",
+    "ostr-Pb",
+    "ostr-trojkaty",
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "8"
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "l",
+        "label": "h_b"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2022, zad. 26. Dane i treść zmienione.",
+   "problem": "Sześcian $ABCDEFGH$ ma krawędź $3$. Oblicz objętość ostrosłupa $ABCDG$ i jaką częścią objętości sześcianu ona jest.",
+   "solution": [
+    {
+     "explain": "Podstawą ostrosłupa jest podstawa sześcianu, a wysokością krawędź $CG$.",
+     "work": "$P_p=9,\\quad H=3$"
+    },
+    {
+     "explain": "Objętość ostrosłupa i porównanie.",
+     "work": "$V=\\frac13\\cdot9\\cdot3=9$, to $\\frac13$ objętości sześcianu $27$"
+    }
+   ],
+   "answer": "$V=9$, czyli $\\frac13$ sześcianu",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=9$, czyli $\\frac13$ sześcianu."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość ostrosłupa.",
+     "answer": 9,
+     "explain": "$\\frac13\\cdot27=9$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Jaką częścią sześcianu jest ten ostrosłup?",
+     "options": [
+      {
+       "text": "$\\frac13$"
+      },
+      {
+       "text": "$\\frac12$"
+      },
+      {
+       "text": "$\\frac16$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ta sama podstawa i wysokość.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup ABCDG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "D",
+        "to": "G",
+        "color": "r"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "G"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2022, zad. 26. Dane i treść zmienione.",
+   "problem": "Sześcian $ABCDEFGH$ ma krawędź $9$. Oblicz objętość ostrosłupa $ABCDG$ i jaką częścią objętości sześcianu ona jest.",
+   "solution": [
+    {
+     "explain": "Podstawą ostrosłupa jest podstawa sześcianu, a wysokością krawędź $CG$.",
+     "work": "$P_p=81,\\quad H=9$"
+    },
+    {
+     "explain": "Objętość ostrosłupa i porównanie.",
+     "work": "$V=\\frac13\\cdot81\\cdot9=243$, to $\\frac13$ objętości sześcianu $729$"
+    }
+   ],
+   "answer": "$V=243$, czyli $\\frac13$ sześcianu",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=243$, czyli $\\frac13$ sześcianu."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość ostrosłupa.",
+     "answer": 243,
+     "explain": "$\\frac13\\cdot729=243$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Jaką częścią sześcianu jest ten ostrosłup?",
+     "options": [
+      {
+       "text": "$\\frac13$"
+      },
+      {
+       "text": "$\\frac12$"
+      },
+      {
+       "text": "$\\frac16$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ta sama podstawa i wysokość.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "ostr-V"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup ABCDG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "D",
+        "to": "G",
+        "color": "r"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "G"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "h-rownobocznego": {
+   "name": "Wysokość trójkąta równobocznego",
+   "tex": "h=\\frac{a\\sqrt3}{2}",
+   "note": "bok razy pierwiastek z trzech, przez dwa"
+  },
+  "P-rownobocznego": {
+   "name": "Pole trójkąta równobocznego",
+   "tex": "P=\\frac{a^2\\sqrt3}{4}",
+   "note": "kwadrat boku razy pierwiastek z trzech, przez cztery"
+  },
+  "P-szesciokata": {
+   "name": "Pole sześciokąta foremnego",
+   "tex": "P=6\\cdot\\frac{a^2\\sqrt3}{4}=\\frac{3a^2\\sqrt3}{2}",
+   "note": "sześć trójkątów równobocznych o boku $a$"
+  },
+  "ostr-V": {
+   "name": "Ostrosłup: objętość",
+   "tex": "V=\\frac13P_p\\cdot H",
+   "note": "jedna trzecia objętości graniastosłupa o tej samej podstawie i wysokości"
+  },
+  "ostr-Pc": {
+   "name": "Ostrosłup: pole całkowite",
+   "tex": "P_c=P_p+P_b",
+   "note": "jedna podstawa plus ściany boczne (trójkąty)"
+  },
+  "ostr-Pb": {
+   "name": "Ostrosłup prawidłowy: pole boczne",
+   "tex": "P_b=n\\cdot\\frac12 a\\cdot h_b",
+   "note": "$n$ jednakowych trójkątów o podstawie $a$ i wysokości $h_b$ (wysokość ściany bocznej)"
+  },
+  "ostr-trojkaty": {
+   "name": "Trójkąty w ostrosłupie prawidłowym",
+   "tex": "H^2+R^2=b^2,\\qquad H^2+r^2=h_b^2,\\qquad h_b^2+\\left(\\tfrac a2\\right)^2=b^2",
+   "note": "$R$ – od środka podstawy do wierzchołka, $r$ – od środka podstawy do środka boku"
+  },
+  "ostr-4": {
+   "name": "Ostrosłup prawidłowy czworokątny",
+   "tex": "R=\\frac{a\\sqrt2}{2},\\qquad r=\\frac a2",
+   "note": "$R$ to połowa przekątnej kwadratu, $r$ to połowa boku"
+  },
+  "ostr-3": {
+   "name": "Ostrosłup prawidłowy trójkątny",
+   "tex": "R=\\frac23h=\\frac{a\\sqrt3}{3},\\qquad r=\\frac13h=\\frac{a\\sqrt3}{6}",
+   "note": "środek trójkąta równobocznego dzieli wysokość $h$ w stosunku $2:1$"
+  },
+  "liczenie-ostr": {
+   "name": "Ostrosłup o podstawie n-kąta",
+   "tex": "W=n+1,\\quad K=2n,\\quad S=n+1",
+   "note": "wierzchołki podstawy i wierzchołek $S$; $n$ krawędzi podstawy i $n$ bocznych"
+  }
+ }
+}

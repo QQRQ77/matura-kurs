@@ -1,0 +1,3547 @@
+{
+ "schemaVersion": 1,
+ "id": "stereometria-bryly-podobne",
+ "module": {
+  "number": 10,
+  "title": "Stereometria"
+ },
+ "title": "Bryły podobne",
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "X.6) wykorzystuje związek między objętościami brył podobnych"
+ ],
+ "examContext": "Zadanie zamknięte za 1 pkt: stosunek objętości lub pól brył podobnych (np. maj 2024 zad. 26). Wystarczy zapamiętać: długości razy $k$, pola razy $k^2$, objętości razy $k^3$.",
+ "goals": [
+  "rozpoznajesz bryły podobne i wyznaczasz skalę $k$",
+  "wiesz, że pola rosną $k^2$, a objętości $k^3$ razy",
+  "wyznaczasz skalę ze stosunku objętości lub pól",
+  "rozwiązujesz zadania z życia: masa, farba, modele"
+ ],
+ "sections": [
+  {
+   "id": "skala",
+   "title": "Co to znaczy, że bryły są podobne",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-skala.svg",
+     "alt": "Dwa ostrosłupy prawidłowe czworokątne: mały o krawędzi a i wysokości H oraz duży, w którym każda długość jest dwa razy większa.",
+     "caption": "Bryły podobne: ten sam kształt, wszystkie długości pomnożone przez tę samą liczbę k."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Model samochodu, zabawkowa piramida i prawdziwa piramida – mają **ten sam kształt**, ale inną wielkość. Takie bryły nazywamy **podobnymi**.\n\nDwie bryły są podobne w **skali $k$**, gdy **każdą** długość pierwszej (krawędź, wysokość, przekątną, promień) mnożysz przez tę samą liczbę $k>0$ i dostajesz odpowiednią długość drugiej:\n\n\n$$\nk=\\frac{\\text{długość w bryle 2}}{\\text{długość w bryle 1}}.\n$$\n\n\n- $k>1$ – powiększenie, $k<1$ – pomniejszenie, $k=1$ – bryły przystające.\n- **Każde dwa sześciany** są podobne (i każde dwie kule). Skala to stosunek krawędzi (promieni).\n- Dwa prostopadłościany **nie muszą** być podobne: $1\\times2\\times3$ i $2\\times4\\times5$ nie są, bo $\\frac21=\\frac42\\ne\\frac53$.\n\n**Przykład.** Ostrosłupy o krawędziach podstawy $3$ i $6$ oraz wysokościach $4$ i $8$ są podobne w skali $k=2$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "skala podobieństwa",
+      "$k=\\frac{l_2}{l_1}$",
+      "dowolna długość drugiej bryły przez odpowiednią długość pierwszej"
+     ],
+     [
+      "długości",
+      "$l_2=k\\cdot l_1$",
+      "każda długość rośnie $k$ razy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Podobne czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi pary brył (sześciany, prostopadłościany, ostrosłupy, walce z wymiarami) i pytaj, czy są podobne, a jeśli tak – w jakiej skali. Po jednej parze."
+    },
+    {
+     "label": "Skala w życiu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 przykładów skali z życia (modele, makiety, mapy) i dla każdego zapytaj, ile razy większy jest oryginał."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Sześcian o krawędzi $3$ i sześcian o krawędzi $12$ są podobne w skali",
+     "options": [
+      "$k=4$",
+      "$k=9$",
+      "$k=16$",
+      "$k=64$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{12}{3}=4$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Które prostopadłościany są podobne?",
+     "options": [
+      "$1\\times2\\times3$ i $2\\times4\\times5$",
+      "$2\\times3\\times4$ i $4\\times6\\times8$",
+      "$1\\times1\\times2$ i $2\\times2\\times3$",
+      "$2\\times2\\times2$ i $2\\times4\\times8$"
+     ],
+     "answer": 1,
+     "explanation": "Każdy wymiar razy $2$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Bryła 2 jest podobna do bryły 1 w skali $k=\\frac12$. Wysokość bryły 1 to $10$. Wysokość bryły 2 to",
+     "options": [
+      "$20$",
+      "$2{,}5$",
+      "$5$",
+      "$\\frac{1}{10}$"
+     ],
+     "answer": 2,
+     "explanation": "$10\\cdot\\frac12=5$."
+    }
+   ]
+  },
+  {
+   "id": "pola-objetosci",
+   "title": "Pola rosną k², objętości k³",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-kostki.svg",
+     "alt": "Mały sześcian o krawędzi a i duży o krawędzi 2a: duży ma 4 razy większą ścianę i mieści 8 małych sześcianów.",
+     "caption": "Krawędź ×2, ściana ×4, objętość ×8."
+    }
+   ],
+   "figuresPlacement": "top",
+   "widget": "bryly-podobne",
+   "body": "Powiększ sześcian dwa razy. Każda ściana dużego składa się z $2\\cdot2=4$ ścian małego, a w środku zmieści się $2\\cdot2\\cdot2=8$ małych sześcianów.\n\nTak jest w **każdej** parze brył podobnych w skali $k$:\n\n\n$$\n\\frac{P_2}{P_1}=k^2,\\qquad \\frac{V_2}{V_1}=k^3.\n$$\n\n\nSłowami:\n\n- **długości** razy $k$,\n- **pola** (pole podstawy, pole boczne, pole całkowite) razy $k^2$ – bo pole to „długość razy długość”,\n- **objętość** razy $k^3$ – bo objętość to „długość razy długość razy długość”.\n\n**Przykład.** Ostrosłup ma objętość $5$. Ostrosłup podobny w skali $3$ ma objętość $5\\cdot27=135$, a pole – $9$ razy większe.\n\nW widżecie zmieniaj skalę $k$ i licz kwadraciki na ścianie oraz małe sześciany w środku.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "stosunek pól",
+      "$\\frac{P_2}{P_1}=k^2$",
+      "pole rośnie tyle razy, ile kwadrat skali"
+     ],
+     [
+      "stosunek objętości",
+      "$\\frac{V_2}{V_1}=k^3$",
+      "objętość rośnie tyle razy, ile sześcian skali"
+     ],
+     [
+      "przykład $k=2$",
+      "$\\times2,\\ \\times4,\\ \\times8$",
+      "długości, pola, objętości"
+     ],
+     [
+      "przykład $k=3$",
+      "$\\times3,\\ \\times9,\\ \\times27$",
+      "długości, pola, objętości"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dlaczego k³?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na klockach, dlaczego objętość bryły podobnej w skali k rośnie k³ razy, a pole k² razy. Potem 3 pytania sprawdzające."
+    },
+    {
+     "label": "Trening skali",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 8 szybkich pytań: skala k, pole lub objętość jednej bryły – oblicz dla drugiej. Mieszaj k > 1 i k < 1."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Bryły są podobne w skali $k=3$. Objętość większej jest większa",
+     "options": [
+      "$3$ razy",
+      "$9$ razy",
+      "$27$ razy",
+      "$6$ razy"
+     ],
+     "answer": 2,
+     "explanation": "$k^3=27$. $9$ – to stosunek pól."
+    },
+    {
+     "id": "q2-2",
+     "question": "Sześcian ma pole powierzchni $24$. Sześcian o $2$ razy dłuższej krawędzi ma pole",
+     "options": [
+      "$48$",
+      "$96$",
+      "$192$",
+      "$576$"
+     ],
+     "answer": 1,
+     "explanation": "$24\\cdot4=96$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Bryły są podobne w skali $k=\\frac12$. Objętość większej to $40$. Objętość mniejszej to",
+     "options": [
+      "$20$",
+      "$10$",
+      "$5$",
+      "$\\frac{1}{8}$"
+     ],
+     "answer": 2,
+     "explanation": "$40\\cdot\\frac18=5$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Dwa ostrosłupy podobne w skali $k=2$. Stosunek ich wysokości to",
+     "options": [
+      "$2$",
+      "$4$",
+      "$8$",
+      "$\\sqrt2$"
+     ],
+     "answer": 0,
+     "explanation": "Wysokość to długość – razy $k$."
+    }
+   ]
+  },
+  {
+   "id": "odwrotnie",
+   "title": "Skala z pól lub objętości",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-odwrotnie.svg",
+     "alt": "Schemat: ze stosunku objętości liczysz pierwiastek trzeciego stopnia, ze stosunku pól – pierwiastek kwadratowy, i dostajesz skalę k.",
+     "caption": "Najpierw skala k, potem wszystko inne."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Często znasz **objętości** (albo **pola**) dwóch brył podobnych i masz znaleźć skalę albo inny stosunek. Najpierw policz $k$:\n\n\n$$\nk=\\sqrt[3]{\\frac{V_2}{V_1}},\\qquad k=\\sqrt{\\frac{P_2}{P_1}}.\n$$\n\n\nPotem zamieniasz $k$ na to, czego szukasz: długości razy $k$, pola razy $k^2$, objętości razy $k^3$.\n\n**Przykład 1.** Objętości dwóch ostrosłupów podobnych to $27$ i $216$. Stosunek $\\frac{216}{27}=8$, więc $k=\\sqrt[3]8=2$. Krawędź większego jest $2$ razy dłuższa, a pole $4$ razy większe.\n\n**Przykład 2.** Pola powierzchni dwóch sześcianów to $2$ i $50$. Stosunek $25$, więc $k=5$, a stosunek objętości $125$.\n\nWażne: stosunku objętości **nie** liczy się z pól mnożeniem przez $\\frac32$ ani podobnie – zawsze przez $k$.",
+   "table": {
+    "headers": [
+     "Znasz",
+     "Najpierw",
+     "Potem"
+    ],
+    "rows": [
+     [
+      "$\\frac{V_2}{V_1}$",
+      "$k=\\sqrt[3]{\\frac{V_2}{V_1}}$",
+      "pola: $k^2$"
+     ],
+     [
+      "$\\frac{P_2}{P_1}$",
+      "$k=\\sqrt{\\frac{P_2}{P_1}}$",
+      "objętości: $k^3$"
+     ],
+     [
+      "stosunek długości",
+      "$k$",
+      "pola $k^2$, objętości $k^3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Pierwiastki trzeciego stopnia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Przećwicz ze mną pierwiastki trzeciego stopnia z 8, 27, 64, 125, 216, 1000 i ułamków (8/27, 1/64). Potem 4 zadania z bryłami podobnymi."
+    },
+    {
+     "label": "Z pól do objętości",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań: znam stosunek pól dwóch brył podobnych, mam podać stosunek objętości (i odwrotnie). Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Objętości dwóch sześcianów to $8$ i $64$. Stosunek ich krawędzi to",
+     "options": [
+      "$8$",
+      "$4$",
+      "$2$",
+      "$\\sqrt8$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{64}8=8$, $k=\\sqrt[3]8=2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Pola dwóch brył podobnych są w stosunku $9:4$. Ich objętości są w stosunku",
+     "options": [
+      "$27:8$",
+      "$9:4$",
+      "$81:16$",
+      "$3:2$"
+     ],
+     "answer": 0,
+     "explanation": "$k=\\frac32$, $k^3=\\frac{27}8$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Objętość jednej kuli jest $125$ razy większa od objętości drugiej. Promień większej jest większy",
+     "options": [
+      "$125$ razy",
+      "$25$ razy",
+      "$5$ razy",
+      "$\\sqrt{125}$ razy"
+     ],
+     "answer": 2,
+     "explanation": "$\\sqrt[3]{125}=5$."
+    }
+   ]
+  },
+  {
+   "id": "zastosowania",
+   "title": "Modele, masa i farba",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-zastosowania.svg",
+     "alt": "Dwie figurki z tego samego materiału: druga dwa razy wyższa potrzebuje 4 razy więcej farby i jest 8 razy cięższa.",
+     "caption": "Farba zależy od pola, masa od objętości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W zadaniach z życia zapytaj siebie: **czy to długość, pole czy objętość?**\n\n- **Farba, papier do oklejenia, blacha** – zależą od **pola**: razy $k^2$.\n- **Masa** (ten sam materiał), **pojemność**, ilość wody – zależą od **objętości**: razy $k^3$.\n- **Wysokość, obwód, długość krawędzi** – razy $k$.\n\n**Model w skali $1:n$** jest podobny do oryginału w skali $k=\\frac1n$. Długości oryginału są $n$ razy większe, pola $n^2$ razy, objętości $n^3$ razy.\n\n**Przykład.** Mała figurka z brązu waży $0{,}5$ kg, a do jej pomalowania zużyto $10$ ml farby. Figurka $3$ razy wyższa (ten sam kształt) waży $0{,}5\\cdot27=13{,}5$ kg i potrzebuje $10\\cdot9=90$ ml farby.",
+   "table": {
+    "headers": [
+     "Wielkość",
+     "Rośnie razy",
+     "Przykłady"
+    ],
+    "rows": [
+     [
+      "długość",
+      "$k$",
+      "wysokość, krawędź, obwód"
+     ],
+     [
+      "pole",
+      "$k^2$",
+      "farba, papier, blacha"
+     ],
+     [
+      "objętość",
+      "$k^3$",
+      "masa, pojemność, woda"
+     ],
+     [
+      "model $1:n$",
+      "$k=\\frac1n$",
+      "oryginał: pola $\\times n^2$, objętość $\\times n^3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Długość, pole czy objętość?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wielkości z życia (masa rzeźby, farba na dom, długość mostu na makiecie, woda w akwarium) i pytaj, czy rosną jak k, k² czy k³."
+    },
+    {
+     "label": "Makieta",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi zadanie o makiecie budynku w skali 1:100: znane wymiary makiety, oblicz pole i objętość budynku. Prowadź mnie pytaniami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Garnek ma pojemność $2$ l. Garnek podobny, $2$ razy wyższy, ma pojemność",
+     "options": [
+      "$4$ l",
+      "$8$ l",
+      "$16$ l",
+      "$6$ l"
+     ],
+     "answer": 2,
+     "explanation": "Pojemność to objętość: $2\\cdot2^3=16$ l. $8$ l – pomnożone przez $k^2$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Do pomalowania kostki zużyto $5$ ml farby. Kostka o krawędzi $3$ razy dłuższej potrzebuje",
+     "options": [
+      "$15$ ml",
+      "$135$ ml",
+      "$45$ ml",
+      "$25$ ml"
+     ],
+     "answer": 2,
+     "explanation": "Farba to pole: $5\\cdot9=45$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Model w skali $1:10$ ma objętość $3$ dm³. Oryginał ma objętość",
+     "options": [
+      "$30$ dm³",
+      "$300$ dm³",
+      "$3000$ dm³",
+      "$900$ dm³"
+     ],
+     "answer": 2,
+     "explanation": "$3\\cdot10^3=3000$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: dlaczego słoń ma grube nogi",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-ciekawostki.svg",
+     "alt": "Mały i duży sześcian: duży w skali 10 ma 100 razy większe pole i 1000 razy większą objętość.",
+     "caption": "Objętość rośnie szybciej niż pole."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Prawo kwadratu i sześcianu** (Galileusz, 1638): gdy zwierzę rośnie $k$ razy, jego masa rośnie $k^3$ razy, a przekrój kości (pole) tylko $k^2$ razy. Dlatego słoń ma znacznie grubsze nogi niż „powiększona gazela”, a mrówka może nieść ciężar wielokrotnie większy od siebie.\n- **Guliwer** w krainie Liliputów był $12$ razy wyższy od mieszkańców. Liliputy wyliczyli, że potrzebuje $12^3=1728$ ich porcji jedzenia – Jonathan Swift dobrze znał matematykę.\n- **Małe dzieci marzną szybciej** niż dorośli: mają większą powierzchnię skóry w stosunku do masy ciała. Tak samo mała filiżanka herbaty stygnie szybciej niż duży kubek.\n- **Pizza** o średnicy $40$ cm ma $\\left(\\frac{40}{30}\\right)^2\\approx1{,}8$ razy więcej ciasta niż pizza $30$ cm – opłaca się porównać ceny.",
+   "aiPrompts": [
+    {
+     "label": "Prawo kwadratu i sześcianu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi prosto prawo kwadratu i sześcianu na przykładach zwierząt i dlaczego nie istnieją gigantyczne owady. Na końcu 2 pytania z obliczeniami."
+    },
+    {
+     "label": "Pizza i skala",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Policz ze mną, która pizza bardziej się opłaca: 30 cm za 25 zł czy 40 cm za 40 zł. Prowadź pytaniami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Zwierzę urosło $2$ razy (wszystkie wymiary). Jego masa wzrosła około",
+     "options": [
+      "$2$ razy",
+      "$4$ razy",
+      "$8$ razy",
+      "$6$ razy"
+     ],
+     "answer": 2,
+     "explanation": "Masa ~ objętość: $2^3=8$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Guliwer jest $12$ razy wyższy od Liliputa. Ile razy większa jest jego skóra (pole)?",
+     "options": [
+      "$12$",
+      "$24$",
+      "$144$",
+      "$1728$"
+     ],
+     "answer": 2,
+     "explanation": "$12^2=144$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Pizza o średnicy $2$ razy większej ma ciasta (ta sama grubość)",
+     "options": [
+      "$2$ razy więcej",
+      "$4$ razy więcej",
+      "$8$ razy więcej",
+      "$\\pi$ razy więcej"
+     ],
+     "answer": 1,
+     "explanation": "Pole: $2^2=4$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podobne-pulapki.svg",
+     "alt": "Schemat: przy skali 3 długość rośnie 3 razy, pole 9 razy, objętość 27 razy; błędem jest mnożenie pola lub objętości tylko przez 3.",
+     "caption": "Najpierw ustal, czy to długość, pole czy objętość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Błędne odpowiedzi w zadaniach zamkniętych biorą się zwykle z tych pomyłek:\n\n1. **Pole lub objętość razy $k$.** Pole rośnie $k^2$, objętość $k^3$ razy.\n2. **Pierwiastek kwadratowy ze stosunku objętości.** Ze stosunku objętości liczysz pierwiastek **trzeciego** stopnia.\n3. **Stosunek odwrotny.** Jeśli $k=\\frac12$, to mniejsza bryła ma objętość $\\frac18$ większej, a większa – $8$ razy większą od mniejszej. Zawsze napisz, która bryła jest „druga”.\n4. **Podobieństwo bez sprawdzenia.** Prostopadłościany czy ostrosłupy nie zawsze są podobne – wszystkie wymiary muszą mieć ten sam stosunek.\n5. **Model $1:n$:** objętość oryginału jest $n^3$ razy większa, nie $n$ razy.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$k=3\\Rightarrow V_2=3V_1$",
+      "$V_2=27V_1$",
+      "objętość: $k^3$"
+     ],
+     [
+      "$\\frac{V_2}{V_1}=8\\Rightarrow k=\\sqrt8$",
+      "$k=\\sqrt[3]8=2$",
+      "pierwiastek trzeciego stopnia"
+     ],
+     [
+      "$\\frac{P_2}{P_1}=4\\Rightarrow\\frac{V_2}{V_1}=6$",
+      "$\\frac{V_2}{V_1}=8$",
+      "najpierw $k=2$, potem $k^3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań z bryłami podobnymi, czasem z typowym błędem (pole razy k, pierwiastek kwadratowy z objętości, odwrócona skala). Mam znaleźć błąd. 8 rund."
+    },
+    {
+     "label": "Test ABCD",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: bryły podobne: skala podobieństwa k, stosunek pól k², stosunek objętości k³. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 6 zadań zamkniętych ABCD z brył podobnych, jak na maturze. Błędne odpowiedzi z typowych pomyłek. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Objętości dwóch ostrosłupów podobnych to $2$ i $54$. Skala podobieństwa (większy do mniejszego) to",
+     "options": [
+      "$27$",
+      "$3$",
+      "$\\sqrt{27}$",
+      "$9$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{54}2=27$, $k=\\sqrt[3]{27}=3$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Krawędź sześcianu zwiększono $4$ razy. Objętość wzrosła",
+     "options": [
+      "$4$ razy",
+      "$16$ razy",
+      "$12$ razy",
+      "$64$ razy"
+     ],
+     "answer": 3,
+     "explanation": "$4^3=64$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Pola dwóch brył podobnych są w stosunku $1:4$. Ich objętości są w stosunku",
+     "options": [
+      "$1:4$",
+      "$1:8$",
+      "$1:16$",
+      "$1:2$"
+     ],
+     "answer": 1,
+     "explanation": "$k=2$, $k^3=8$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Sześcian powiększony dwa razy",
+   "problem": "Sześcian ma krawędź $3$. Krawędź drugiego sześcianu jest $2$ razy dłuższa. Oblicz pola powierzchni i objętości obu sześcianów i porównaj je.",
+   "steps": [
+    {
+     "explain": "Pierwszy sześcian.",
+     "work": "$P_1=6\\cdot9=54,\\qquad V_1=27$"
+    },
+    {
+     "explain": "Drugi sześcian ma krawędź $6$.",
+     "work": "$P_2=6\\cdot36=216,\\qquad V_2=216$"
+    },
+    {
+     "explain": "Porównujemy: pole wzrosło $k^2=4$ razy, objętość $k^3=8$ razy.",
+     "work": "$\\frac{216}{54}=4,\\qquad \\frac{216}{27}=8$"
+    }
+   ],
+   "answer": "pole $\\times4$, objętość $\\times8$",
+   "sketch": {
+    "alt": "Dwa sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 2,
+      "h": 5,
+      "caption": "a = 3",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a = 6",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian",
+    "podobne"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Objętość bryły podobnej",
+   "problem": "Ostrosłup ma objętość $10$. Oblicz objętość ostrosłupa do niego podobnego w skali $k=3$.",
+   "steps": [
+    {
+     "explain": "Objętość rośnie $k^3$ razy.",
+     "work": "$k^3=27$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=10\\cdot27=270$"
+    }
+   ],
+   "answer": "$270$",
+   "sketch": {
+    "alt": "Ostrosłupy w skali 3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 1.5,
+      "h": 2,
+      "caption": "V = 10",
+      "skala": 20
+     },
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4.5,
+      "h": 6,
+      "caption": "k = 3",
+      "skala": 20
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Skala ze stosunku objętości",
+   "problem": "Objętości dwóch brył podobnych są równe $16$ i $54$. Oblicz skalę podobieństwa (większej do mniejszej) i stosunek pól ich powierzchni.",
+   "steps": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{54}{16}=\\frac{27}{8}$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{\\frac{27}{8}}=\\frac32$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=\\frac94$"
+    }
+   ],
+   "answer": "$k=\\frac32$, pola $\\frac94$",
+   "sketch": {
+    "alt": "Stosunek objętości",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₂ : V₁ = 27 : 8",
+       "k = 3 : 2",
+       "P₂ : P₁ = 9 : 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Czy prostopadłościany są podobne?",
+   "problem": "Prostopadłościany mają wymiary $2\\times3\\times4$ i $6\\times9\\times12$. Sprawdź, czy są podobne, i oblicz stosunek objętości.",
+   "steps": [
+    {
+     "explain": "Dzielimy odpowiednie wymiary.",
+     "work": "$\\frac62=\\frac93=\\frac{12}4=3$"
+    },
+    {
+     "explain": "Wszystkie ilorazy równe – bryły podobne, $k=3$.",
+     "work": "$\\frac{V_2}{V_1}=27$"
+    },
+    {
+     "explain": "Sprawdzenie bezpośrednie.",
+     "work": "$V_1=24,\\quad V_2=648=24\\cdot27$"
+    }
+   ],
+   "answer": "podobne, $27$",
+   "sketch": {
+    "alt": "Prostopadłościany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 2,
+      "h": 2.68,
+      "b": 1.5,
+      "caption": "2 × 3 × 4",
+      "skala": 20
+     },
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.5,
+      "h": 6,
+      "b": 3.4,
+      "caption": "6 × 9 × 12",
+      "skala": 20
+     }
+    ]
+   },
+   "formulas": [
+    "prost-V",
+    "podobne"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Model w skali",
+   "problem": "Model ostrosłupa w skali $1:10$ ma pole powierzchni $30\\ \\text{dm}^2$ i objętość $4\\ \\text{dm}^3$. Oblicz pole i objętość oryginału.",
+   "steps": [
+    {
+     "explain": "Oryginał jest podobny do modelu w skali $k=10$.",
+     "work": "$k^2=100,\\qquad k^3=1000$"
+    },
+    {
+     "explain": "Pole i objętość.",
+     "work": "$P=30\\cdot100=3000\\ \\text{dm}^2,\\qquad V=4\\cdot1000=4000\\ \\text{dm}^3$"
+    }
+   ],
+   "answer": "$3000\\ \\text{dm}^2$, $4000\\ \\text{dm}^3$",
+   "sketch": {
+    "alt": "Model 1 : 10",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "długości × 10",
+       "pola × 100",
+       "objętości × 1000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ze stosunku pól do objętości",
+   "problem": "Pole powierzchni jednej kuli jest $9$ razy większe od pola drugiej. Ile razy większa jest jej objętość?",
+   "steps": [
+    {
+     "explain": "Skala z pól: pierwiastek kwadratowy.",
+     "work": "$k=\\sqrt9=3$"
+    },
+    {
+     "explain": "Objętość: $k^3$.",
+     "work": "$\\frac{V_2}{V_1}=27$"
+    }
+   ],
+   "answer": "$27$ razy",
+   "sketch": {
+    "alt": "Kule",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₂ : P₁ = 9",
+       "k = 3",
+       "V₂ : V₁ = 27"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Masa figurki",
+   "problem": "Dwie figurki o tym samym kształcie odlano z tego samego metalu. Mniejsza waży $2$ kg. Większa jest $3$ razy wyższa. Ile waży większa figurka?",
+   "steps": [
+    {
+     "explain": "Ten sam materiał: masa jest proporcjonalna do objętości.",
+     "work": "$\\frac{m_2}{m_1}=k^3=27$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$m_2=2\\cdot27=54\\ \\text{kg}$"
+    }
+   ],
+   "answer": "$54$ kg",
+   "sketch": {
+    "alt": "Figurki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wysokość × 3",
+       "masa × 27"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Sześcian o krawędzi $2$ i sześcian o krawędzi $10$ są podobne w skali",
+   "options": {
+    "A": "$8$",
+    "B": "$5$",
+    "C": "$25$",
+    "D": "$125$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac{10}2=5$.",
+   "sketch": {
+    "alt": "Dwa sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 1.2,
+      "h": 5,
+      "caption": "a = 2",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a = 10",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Bryły są podobne w skali $k=2$. Objętość mniejszej jest równa $7$. Objętość większej jest równa",
+   "options": {
+    "A": "$14$",
+    "B": "$28$",
+    "C": "$49$",
+    "D": "$56$"
+   },
+   "answer": "D",
+   "explanation": "$7\\cdot8=56$. $28$ – razy $k^2$.",
+   "sketch": {
+    "alt": "Skala 2",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V × k³"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Bryły są podobne w skali $k=4$. Pole powierzchni mniejszej jest równe $3$. Pole powierzchni większej jest równe",
+   "options": {
+    "A": "$12$",
+    "B": "$48$",
+    "C": "$192$",
+    "D": "$64$"
+   },
+   "answer": "B",
+   "explanation": "$3\\cdot16=48$. $192$ – razy $k^3$.",
+   "sketch": {
+    "alt": "Skala 4",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P × k²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętości dwóch ostrosłupów podobnych są równe $27$ i $216$. Skala podobieństwa większego ostrosłupa do mniejszego jest równa",
+   "options": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$2$",
+    "D": "$2\\sqrt2$"
+   },
+   "answer": "C",
+   "explanation": "$\\frac{216}{27}=8$, $k=\\sqrt[3]8=2$. $2\\sqrt2$ – pierwiastek kwadratowy.",
+   "sketch": {
+    "alt": "Ostrosłupy podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 27, V₂ = 216",
+       "k = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pola powierzchni dwóch sześcianów są w stosunku $4:9$. Objętości tych sześcianów są w stosunku",
+   "options": {
+    "A": "$8:27$",
+    "B": "$4:9$",
+    "C": "$16:81$",
+    "D": "$2:3$"
+   },
+   "answer": "A",
+   "explanation": "$k=\\frac23$, $k^3=\\frac8{27}$.",
+   "sketch": {
+    "alt": "Sześciany",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ : P₂ = 4 : 9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Które prostopadłościany są podobne?",
+   "options": {
+    "A": "$2\\times5\\times6\\ \\text{i}\\ 4\\times10\\times11$",
+    "B": "$1\\times2\\times3\\ \\text{i}\\ 2\\times3\\times4$",
+    "C": "$2\\times5\\times6\\ \\text{i}\\ 3\\times7{,}5\\times9$",
+    "D": "$3\\times3\\times4\\ \\text{i}\\ 6\\times6\\times4$"
+   },
+   "answer": "C",
+   "explanation": "Każdy wymiar razy $1{,}5$.",
+   "sketch": {
+    "alt": "Prostopadłościany",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "podobne ⇔ wszystkie wymiary × k"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Krawędź sześcianu zmniejszono $2$ razy. Objętość sześcianu zmniejszyła się",
+   "options": {
+    "A": "$8\\ \\text{razy}$",
+    "B": "$2\\ \\text{razy}$",
+    "C": "$4\\ \\text{razy}$",
+    "D": "$6\\ \\text{razy}$"
+   },
+   "answer": "A",
+   "explanation": "$k=\\frac12$, $k^3=\\frac18$.",
+   "sketch": {
+    "alt": "Sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 2,
+      "h": 5,
+      "caption": "a/2",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Model budynku wykonano w skali $1:100$. Powierzchnia dachu na modelu to $0{,}5\\ \\text{m}^2$. Powierzchnia prawdziwego dachu to",
+   "options": {
+    "A": "$50\\ \\text{m}^2$",
+    "B": "$5000\\ \\text{m}^2$",
+    "C": "$500\\,000\\ \\text{m}^2$",
+    "D": "$500\\ \\text{m}^2$"
+   },
+   "answer": "B",
+   "explanation": "Pole: $0{,}5\\cdot100^2=5000$.",
+   "sketch": {
+    "alt": "Model 1 : 100",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pola × 10 000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ostrosłup ma objętość $4$. Oblicz objętość ostrosłupa do niego podobnego w skali $k=3$.",
+   "answer": 108,
+   "answerLatex": "$108$",
+   "explanation": "$4\\cdot27=108$.",
+   "sketch": {
+    "alt": "Skala 3",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V × 27"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość jednej kuli jest $64$ razy większa od objętości drugiej. Ile razy dłuższy jest promień większej kuli?",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "$\\sqrt[3]{64}=4$.",
+   "sketch": {
+    "alt": "Kule",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₂ : V₁ = 64",
+       "k = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole powierzchni bryły jest $25$ razy większe od pola powierzchni bryły do niej podobnej. Ile razy większa jest jej objętość?",
+   "answer": 125,
+   "answerLatex": "$125$",
+   "explanation": "$k=5$, $k^3=125$.",
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₂ : P₁ = 25"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Do pomalowania figurki zużyto $12$ ml farby. Ile mililitrów farby potrzeba na figurkę podobną, $2$ razy wyższą?",
+   "answer": 48,
+   "answerLatex": "$48$",
+   "explanation": "Farba to pole: $12\\cdot4=48$.",
+   "sketch": {
+    "alt": "Figurki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wysokość × 2",
+       "farba × 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup o objętości $40$ przecięto płaszczyzną równoległą do podstawy w połowie wysokości. Odcięty mały ostrosłup jest podobny do dużego. Oblicz jego objętość.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "$k=\\frac12$, $40\\cdot\\frac18=5$.",
+   "sketch": {
+    "alt": "Ostrosłup przecięty w połowie",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "mid(A,S)",
+        "to": "mid(B,S)",
+        "color": "r"
+       },
+       {
+        "from": "mid(B,S)",
+        "to": "mid(C,S)",
+        "color": "r"
+       },
+       {
+        "from": "mid(C,S)",
+        "to": "mid(D,S)",
+        "color": "r",
+        "dash": true
+       },
+       {
+        "from": "mid(D,S)",
+        "to": "mid(A,S)",
+        "color": "r",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Prostopadłościan o wymiarach $1\\times2\\times3$ powiększono w skali $k=2$. Oblicz objętość powiększonego prostopadłościanu.",
+   "answer": 48,
+   "answerLatex": "$48$",
+   "explanation": "$V_1=6$, $6\\cdot8=48$ (albo $2\\cdot4\\cdot6=48$).",
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 2,
+      "h": 3,
+      "b": 1.3,
+      "caption": "1 × 2 × 3"
+     }
+    ]
+   },
+   "formulas": [
+    "prost-V",
+    "podobne"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Dwie figurki o tym samym kształcie wykonano z tego samego materiału. Mniejsza ma wysokość $10$ cm i masę $0{,}4$ kg, a większa ma masę $10{,}8$ kg. Oblicz wysokość większej figurki.",
+   "solution": [
+    {
+     "explain": "Masa jest proporcjonalna do objętości.",
+     "work": "$\\frac{m_2}{m_1}=\\frac{10{,}8}{0{,}4}=27$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{27}=3$"
+    },
+    {
+     "explain": "Wysokość.",
+     "work": "$h_2=3\\cdot10=30$ cm"
+    }
+   ],
+   "answer": "$30$ cm",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zauważenie, że masa rośnie jak objętość ($27$ razy)."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie skali $k=3$."
+    },
+    {
+     "points": 3,
+     "criterion": "Poprawny wynik $30$ cm."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile razy większa jest masa (objętość) większej figurki?",
+     "answer": 27,
+     "explain": "$10{,}8:0{,}4=27$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 3,
+     "explain": "$\\sqrt[3]{27}=3$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość większej figurki.",
+     "answer": 30,
+     "explain": "$3\\cdot10=30$.",
+     "step": 2,
+     "prefix": "$h_2=$",
+     "suffix": " cm"
+    }
+   ],
+   "sketch": {
+    "alt": "Figurki",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "m₁ = 0,4 kg, m₂ = 10,8 kg",
+       "h₁ = 10 cm, h₂ = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Objętości dwóch ostrosłupów podobnych są równe $8$ i $125$. Pole powierzchni mniejszego jest równe $12$. Oblicz pole powierzchni większego ostrosłupa.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości i skala.",
+     "work": "$\\frac{125}{8},\\qquad k=\\sqrt[3]{\\frac{125}{8}}=\\frac52$"
+    },
+    {
+     "explain": "Stosunek pól.",
+     "work": "$k^2=\\frac{25}{4}$"
+    },
+    {
+     "explain": "Pole większego.",
+     "work": "$P_2=12\\cdot\\frac{25}{4}=75$"
+    }
+   ],
+   "answer": "$75$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie skali $k=\\frac52$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $P_2=75$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa (większy do mniejszego).",
+     "answer": 2.5,
+     "explain": "$\\sqrt[3]{\\frac{125}8}=\\frac52$.",
+     "step": 0,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 6.25,
+     "explain": "$\\left(\\frac52\\right)^2=\\frac{25}4$.",
+     "step": 1,
+     "prefix": "$k^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole większego ostrosłupa.",
+     "answer": 75,
+     "explain": "$12\\cdot\\frac{25}4=75$.",
+     "step": 2,
+     "prefix": "$P_2=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ostrosłupy podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 8, V₂ = 125",
+       "P₁ = 12, P₂ = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma objętość $54$. Przecięto go płaszczyzną równoległą do podstawy tak, że odcięty mały ostrosłup ma wysokość równą $\\frac13$ wysokości dużego. Oblicz objętość odciętego ostrosłupa i objętość pozostałej części.",
+   "solution": [
+    {
+     "explain": "Mały ostrosłup jest podobny do dużego w skali $k=\\frac13$.",
+     "work": "$k^3=\\frac{1}{27}$"
+    },
+    {
+     "explain": "Objętość małego.",
+     "work": "$V_m=54\\cdot\\frac1{27}=2$"
+    },
+    {
+     "explain": "Pozostała część.",
+     "work": "$54-2=52$"
+    }
+   ],
+   "answer": "$2$ i $52$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zauważenie podobieństwa w skali $\\frac13$ i obliczenie $V_m=2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik: $2$ i $52$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$ (jako ułamek).",
+     "answer": 0.037037037037037035,
+     "explain": "$\\left(\\frac13\\right)^3=\\frac1{27}$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość odciętego ostrosłupa.",
+     "answer": 2,
+     "explain": "$54:27=2$.",
+     "step": 1,
+     "prefix": "$V_m=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość pozostałej części.",
+     "answer": 52,
+     "explain": "$54-2=52$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ostrosłup przecięty",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5,
+      "caption": "odcięta górna część: ⅓ H",
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podobne"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $5$. Oblicz objętość bryły do niej podobnej w skali $k=2$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=8$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=5\\cdot8=40$"
+    }
+   ],
+   "answer": "$40$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $40$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 8,
+     "explain": "$\\left(2\\right)^3=8$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 40,
+     "explain": "$40$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 5",
+       "k = 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $3$. Oblicz objętość bryły do niej podobnej w skali $k=3$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=27$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=3\\cdot27=81$"
+    }
+   ],
+   "answer": "$81$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $81$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 27,
+     "explain": "$\\left(3\\right)^3=27$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 81,
+     "explain": "$81$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 3",
+       "k = 3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $2$. Oblicz objętość bryły do niej podobnej w skali $k=4$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=64$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=2\\cdot64=128$"
+    }
+   ],
+   "answer": "$128$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $128$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 64,
+     "explain": "$\\left(4\\right)^3=64$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 128,
+     "explain": "$128$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 2",
+       "k = 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $10$. Oblicz objętość bryły do niej podobnej w skali $k=2$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=8$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=10\\cdot8=80$"
+    }
+   ],
+   "answer": "$80$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $80$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 8,
+     "explain": "$\\left(2\\right)^3=8$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 80,
+     "explain": "$80$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 10",
+       "k = 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $54$. Oblicz objętość bryły do niej podobnej w skali $k=\\frac{1}{3}$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=\\frac{1}{27}$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=54\\cdot\\frac{1}{27}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 0.037037037037037035,
+     "explain": "$\\left(\\frac{1}{3}\\right)^3=\\frac{1}{27}$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 2,
+     "explain": "$2$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 54",
+       "k = 1/3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Bryła ma objętość $64$. Oblicz objętość bryły do niej podobnej w skali $k=\\frac{1}{2}$.",
+   "solution": [
+    {
+     "explain": "Objętość zmienia się $k^3$ razy.",
+     "work": "$k^3=\\frac{1}{8}$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$V_2=64\\cdot\\frac{1}{8}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^3$.",
+     "answer": 0.125,
+     "explain": "$\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}$.",
+     "step": 0,
+     "prefix": "$k^3=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość drugiej bryły.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 64",
+       "k = 1/2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: pole bryły podobnej. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bryły jest równe $6$. Oblicz pole powierzchni bryły do niej podobnej w skali $k=2$.",
+   "solution": [
+    {
+     "explain": "Pole zmienia się $k^2$ razy.",
+     "work": "$k^2=4$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$P_2=6\\cdot4=24$"
+    }
+   ],
+   "answer": "$24$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^2$.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 0,
+     "prefix": "$k^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole drugiej bryły.",
+     "answer": 24,
+     "explain": "$24$.",
+     "step": 1,
+     "prefix": "$P_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 6",
+       "k = 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: pole bryły podobnej. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bryły jest równe $5$. Oblicz pole powierzchni bryły do niej podobnej w skali $k=3$.",
+   "solution": [
+    {
+     "explain": "Pole zmienia się $k^2$ razy.",
+     "work": "$k^2=9$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$P_2=5\\cdot9=45$"
+    }
+   ],
+   "answer": "$45$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $45$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^2$.",
+     "answer": 9,
+     "explain": "$9$.",
+     "step": 0,
+     "prefix": "$k^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole drugiej bryły.",
+     "answer": 45,
+     "explain": "$45$.",
+     "step": 1,
+     "prefix": "$P_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 5",
+       "k = 3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: pole bryły podobnej. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bryły jest równe $48$. Oblicz pole powierzchni bryły do niej podobnej w skali $k=\\frac{1}{2}$.",
+   "solution": [
+    {
+     "explain": "Pole zmienia się $k^2$ razy.",
+     "work": "$k^2=\\frac{1}{4}$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$P_2=48\\cdot\\frac{1}{4}=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^2$.",
+     "answer": 0.25,
+     "explain": "$\\frac{1}{4}$.",
+     "step": 0,
+     "prefix": "$k^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole drugiej bryły.",
+     "answer": 12,
+     "explain": "$12$.",
+     "step": 1,
+     "prefix": "$P_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 48",
+       "k = 1/2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: pole bryły podobnej. Dane i treść zmienione.",
+   "problem": "Pole powierzchni bryły jest równe $2$. Oblicz pole powierzchni bryły do niej podobnej w skali $k=5$.",
+   "solution": [
+    {
+     "explain": "Pole zmienia się $k^2$ razy.",
+     "work": "$k^2=25$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$P_2=2\\cdot25=50$"
+    }
+   ],
+   "answer": "$50$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $50$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz $k^2$.",
+     "answer": 25,
+     "explain": "$25$.",
+     "step": 0,
+     "prefix": "$k^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole drugiej bryły.",
+     "answer": 50,
+     "explain": "$50$.",
+     "step": 1,
+     "prefix": "$P_2=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala k",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 2",
+       "k = 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024, zad. 26. Dane i treść zmienione.",
+   "problem": "Objętości dwóch brył podobnych są równe $16$ i $128$. Oblicz skalę podobieństwa większej bryły do mniejszej oraz stosunek ich pól powierzchni.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{128}{16}=8$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{8}=2$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=4$"
+    }
+   ],
+   "answer": "$k=2$, pola $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{128}{16}=8$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $k=2$, pola $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 2,
+     "explain": "$\\sqrt[3]{8}=2$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 16, V₂ = 128"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Objętości dwóch brył podobnych są równe $2$ i $54$. Oblicz skalę podobieństwa większej bryły do mniejszej oraz stosunek ich pól powierzchni.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{54}{2}=27$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{27}=3$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=9$"
+    }
+   ],
+   "answer": "$k=3$, pola $9$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{54}{2}=27$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $k=3$, pola $9$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 27,
+     "explain": "$27$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 3,
+     "explain": "$\\sqrt[3]{27}=3$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 9,
+     "explain": "$9$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 2, V₂ = 54"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Objętości dwóch brył podobnych są równe $3$ i $375$. Oblicz skalę podobieństwa większej bryły do mniejszej oraz stosunek ich pól powierzchni.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{375}{3}=125$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{125}=5$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=25$"
+    }
+   ],
+   "answer": "$k=5$, pola $25$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{375}{3}=125$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $k=5$, pola $25$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 125,
+     "explain": "$125$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 5,
+     "explain": "$\\sqrt[3]{125}=5$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 25,
+     "explain": "$25$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 3, V₂ = 375"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Objętości dwóch brył podobnych są równe $8$ i $27$. Oblicz skalę podobieństwa większej bryły do mniejszej oraz stosunek ich pól powierzchni.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{27}{8}=\\frac{27}{8}$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{\\frac{27}{8}}=\\frac{3}{2}$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=\\frac{9}{4}$"
+    }
+   ],
+   "answer": "$k=\\frac{3}{2}$, pola $\\frac{9}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{27}{8}=\\frac{27}{8}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $k=\\frac{3}{2}$, pola $\\frac{9}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 3.375,
+     "explain": "$\\frac{27}{8}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 1.5,
+     "explain": "$\\sqrt[3]{\\frac{27}{8}}=\\frac{3}{2}$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 2.25,
+     "explain": "$\\frac{9}{4}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 8, V₂ = 27"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Objętości dwóch brył podobnych są równe $5$ i $40$. Oblicz skalę podobieństwa większej bryły do mniejszej oraz stosunek ich pól powierzchni.",
+   "solution": [
+    {
+     "explain": "Stosunek objętości.",
+     "work": "$\\frac{40}{5}=8$"
+    },
+    {
+     "explain": "Skala: pierwiastek trzeciego stopnia.",
+     "work": "$k=\\sqrt[3]{8}=2$"
+    },
+    {
+     "explain": "Stosunek pól: $k^2$.",
+     "work": "$\\frac{P_2}{P_1}=4$"
+    }
+   ],
+   "answer": "$k=2$, pola $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{40}{5}=8$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $k=2$, pola $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 2,
+     "explain": "$\\sqrt[3]{8}=2$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek pól.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V₁ = 5, V₂ = 40"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Pola powierzchni dwóch brył podobnych są równe $3$ i $12$. Ile razy objętość większej bryły jest większa od objętości mniejszej?",
+   "solution": [
+    {
+     "explain": "Stosunek pól.",
+     "work": "$\\frac{12}{3}=4$"
+    },
+    {
+     "explain": "Skala: pierwiastek kwadratowy.",
+     "work": "$k=\\sqrt{4}=2$"
+    },
+    {
+     "explain": "Stosunek objętości: $k^3$.",
+     "work": "$\\frac{V_2}{V_1}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{12}{3}=4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 2,
+     "explain": "$\\sqrt{4}=2$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 3, P₂ = 12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Pola powierzchni dwóch brył podobnych są równe $4$ i $36$. Ile razy objętość większej bryły jest większa od objętości mniejszej?",
+   "solution": [
+    {
+     "explain": "Stosunek pól.",
+     "work": "$\\frac{36}{4}=9$"
+    },
+    {
+     "explain": "Skala: pierwiastek kwadratowy.",
+     "work": "$k=\\sqrt{9}=3$"
+    },
+    {
+     "explain": "Stosunek objętości: $k^3$.",
+     "work": "$\\frac{V_2}{V_1}=27$"
+    }
+   ],
+   "answer": "$27$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{36}{4}=9$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $27$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 3,
+     "explain": "$\\sqrt{9}=3$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 27,
+     "explain": "$27$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 4, P₂ = 36"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Pola powierzchni dwóch brył podobnych są równe $2$ i $50$. Ile razy objętość większej bryły jest większa od objętości mniejszej?",
+   "solution": [
+    {
+     "explain": "Stosunek pól.",
+     "work": "$\\frac{50}{2}=25$"
+    },
+    {
+     "explain": "Skala: pierwiastek kwadratowy.",
+     "work": "$k=\\sqrt{25}=5$"
+    },
+    {
+     "explain": "Stosunek objętości: $k^3$.",
+     "work": "$\\frac{V_2}{V_1}=125$"
+    }
+   ],
+   "answer": "$125$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{50}{2}=25$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $125$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 5,
+     "explain": "$\\sqrt{25}=5$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 125,
+     "explain": "$125$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 2, P₂ = 50"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: skala podobieństwa z objętości lub pól. Dane i treść zmienione.",
+   "problem": "Pola powierzchni dwóch brył podobnych są równe $9$ i $16$. Ile razy objętość większej bryły jest większa od objętości mniejszej?",
+   "solution": [
+    {
+     "explain": "Stosunek pól.",
+     "work": "$\\frac{16}{9}=\\frac{16}{9}$"
+    },
+    {
+     "explain": "Skala: pierwiastek kwadratowy.",
+     "work": "$k=\\sqrt{\\frac{16}{9}}=\\frac{4}{3}$"
+    },
+    {
+     "explain": "Stosunek objętości: $k^3$.",
+     "work": "$\\frac{V_2}{V_1}=\\frac{64}{27}$"
+    }
+   ],
+   "answer": "$\\frac{64}{27}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{16}{9}=\\frac{16}{9}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{64}{27}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę podobieństwa.",
+     "answer": 1.3333333333333333,
+     "explain": "$\\sqrt{\\frac{16}{9}}=\\frac{4}{3}$.",
+     "step": 1,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz stosunek objętości.",
+     "answer": 2.3703703703703702,
+     "explain": "$\\frac{64}{27}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podobne",
+    "podobne-odwrotnie"
+   ],
+   "sketch": {
+    "alt": "Bryły podobne",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P₁ = 9, P₂ = 16"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: sześciany podobne. Dane i treść zmienione.",
+   "problem": "Sześcian o krawędzi $2$ zastąpiono sześcianem o krawędzi $6$. Ile razy zmieniło się pole powierzchni, a ile razy objętość?",
+   "solution": [
+    {
+     "explain": "Skala podobieństwa.",
+     "work": "$k=\\frac{6}{2}=3$"
+    },
+    {
+     "explain": "Pole: $k^2$, objętość: $k^3$.",
+     "work": "$k^2=9,\\qquad k^3=27$"
+    }
+   ],
+   "answer": "pole $\\times9$, objętość $\\times27$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: pole $\\times9$, objętość $\\times27$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę.",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 0,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniło się pole?",
+     "answer": 9,
+     "explain": "$9$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniła się objętość?",
+     "answer": 27,
+     "explain": "$27$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "szescian",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 2,
+      "h": 5,
+      "caption": "a = 2",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a = 6",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: sześciany podobne. Dane i treść zmienione.",
+   "problem": "Sześcian o krawędzi $3$ zastąpiono sześcianem o krawędzi $15$. Ile razy zmieniło się pole powierzchni, a ile razy objętość?",
+   "solution": [
+    {
+     "explain": "Skala podobieństwa.",
+     "work": "$k=\\frac{15}{3}=5$"
+    },
+    {
+     "explain": "Pole: $k^2$, objętość: $k^3$.",
+     "work": "$k^2=25,\\qquad k^3=125$"
+    }
+   ],
+   "answer": "pole $\\times25$, objętość $\\times125$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: pole $\\times25$, objętość $\\times125$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę.",
+     "answer": 5,
+     "explain": "$5$.",
+     "step": 0,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniło się pole?",
+     "answer": 25,
+     "explain": "$25$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniła się objętość?",
+     "answer": 125,
+     "explain": "$125$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "szescian",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 2,
+      "h": 5,
+      "caption": "a = 3",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a = 15",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: sześciany podobne. Dane i treść zmienione.",
+   "problem": "Sześcian o krawędzi $4$ zastąpiono sześcianem o krawędzi $2$. Ile razy zmieniło się pole powierzchni, a ile razy objętość?",
+   "solution": [
+    {
+     "explain": "Skala podobieństwa.",
+     "work": "$k=\\frac{2}{4}=\\frac{1}{2}$"
+    },
+    {
+     "explain": "Pole: $k^2$, objętość: $k^3$.",
+     "work": "$k^2=\\frac{1}{4},\\qquad k^3=\\frac{1}{8}$"
+    }
+   ],
+   "answer": "pole $\\times\\frac{1}{4}$, objętość $\\times\\frac{1}{8}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: pole $\\times\\frac{1}{4}$, objętość $\\times\\frac{1}{8}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz skalę.",
+     "answer": 0.5,
+     "explain": "$\\frac{1}{2}$.",
+     "step": 0,
+     "prefix": "$k=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniło się pole?",
+     "answer": 0.25,
+     "explain": "$\\frac{1}{4}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile razy zmieniła się objętość?",
+     "answer": 0.125,
+     "explain": "$\\frac{1}{8}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "szescian",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Sześciany",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "a = 4",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       }
+      ]
+     },
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 2,
+      "h": 5,
+      "caption": "a = 2",
+      "skala": 24,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "k·a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Prostopadłościan o wymiarach $1\\times2\\times4$ przekształcono w skali $k=3$. Podaj wymiary nowego prostopadłościanu i oblicz jego objętość na dwa sposoby.",
+   "solution": [
+    {
+     "explain": "Każdy wymiar razy $k$.",
+     "work": "$3\\times6\\times12$"
+    },
+    {
+     "explain": "Objętość z wymiarów.",
+     "work": "$V_2=3\\cdot6\\cdot12=216$"
+    },
+    {
+     "explain": "Sprawdzenie: $V_1\\cdot k^3$.",
+     "work": "$8\\cdot27=216$"
+    }
+   ],
+   "answer": "$216$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $216$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość danego prostopadłościanu.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 0,
+     "prefix": "$V_1=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość nowego prostopadłościanu.",
+     "answer": 216,
+     "explain": "$216$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "prost-V",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 3,
+      "b": 2,
+      "caption": "1 × 2 × 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Prostopadłościan o wymiarach $2\\times3\\times5$ przekształcono w skali $k=2$. Podaj wymiary nowego prostopadłościanu i oblicz jego objętość na dwa sposoby.",
+   "solution": [
+    {
+     "explain": "Każdy wymiar razy $k$.",
+     "work": "$4\\times6\\times10$"
+    },
+    {
+     "explain": "Objętość z wymiarów.",
+     "work": "$V_2=4\\cdot6\\cdot10=240$"
+    },
+    {
+     "explain": "Sprawdzenie: $V_1\\cdot k^3$.",
+     "work": "$30\\cdot8=240$"
+    }
+   ],
+   "answer": "$240$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość danego prostopadłościanu.",
+     "answer": 30,
+     "explain": "$30$.",
+     "step": 0,
+     "prefix": "$V_1=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość nowego prostopadłościanu.",
+     "answer": 240,
+     "explain": "$240$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "prost-V",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 3,
+      "b": 2,
+      "caption": "2 × 3 × 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość bryły podobnej. Dane i treść zmienione.",
+   "problem": "Prostopadłościan o wymiarach $4\\times6\\times10$ przekształcono w skali $k=\\frac{1}{2}$. Podaj wymiary nowego prostopadłościanu i oblicz jego objętość na dwa sposoby.",
+   "solution": [
+    {
+     "explain": "Każdy wymiar razy $k$.",
+     "work": "$2\\times3\\times5$"
+    },
+    {
+     "explain": "Objętość z wymiarów.",
+     "work": "$V_2=2\\cdot3\\cdot5=30$"
+    },
+    {
+     "explain": "Sprawdzenie: $V_1\\cdot k^3$.",
+     "work": "$240\\cdot\\frac{1}{8}=30$"
+    }
+   ],
+   "answer": "$30$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość danego prostopadłościanu.",
+     "answer": 240,
+     "explain": "$240$.",
+     "step": 0,
+     "prefix": "$V_1=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość nowego prostopadłościanu.",
+     "answer": 30,
+     "explain": "$30$.",
+     "step": 1,
+     "prefix": "$V_2=$"
+    }
+   ],
+   "formulas": [
+    "prost-V",
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 3,
+      "b": 2,
+      "caption": "4 × 6 × 10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryły podobne w zadaniu z życia. Dane i treść zmienione.",
+   "problem": "Figurka z drewna waży $0{,}3$ kg. Ile waży figurka podobna z tego samego drewna, $4$ razy wyższa?",
+   "solution": [
+    {
+     "explain": "Ta wielkość zależy od objętości: razy $k^3$.",
+     "work": "$k^3=64$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$0{,}3\\cdot64=19{,}2$"
+    }
+   ],
+   "answer": "$19{,}2$ kg",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $19{,}2$ kg."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Czy ta wielkość rośnie jak długość, pole, czy objętość?",
+     "options": [
+      {
+       "text": "jak długość ($k$)"
+      },
+      {
+       "text": "jak pole ($k^2$)"
+      },
+      {
+       "text": "jak objętość ($k^3$)"
+      }
+     ],
+     "answer": 2,
+     "explain": "Masa i pojemność – objętość; papier, farba – pole.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wynik.",
+     "answer": 19.2,
+     "explain": "$19{,}2$.",
+     "step": 1,
+     "suffix": " kg"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "k = 4",
+       "masa, pojemność: × k³"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryły podobne w zadaniu z życia. Dane i treść zmienione.",
+   "problem": "Do oklejenia pudełka zużyto $0{,}5\\ \\text{m}^2$ papieru. Ile papieru potrzeba na pudełko podobne o $3$ razy dłuższych krawędziach?",
+   "solution": [
+    {
+     "explain": "Ta wielkość zależy od pola: razy $k^2$.",
+     "work": "$k^2=9$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$0{,}5\\cdot9=4{,}5$"
+    }
+   ],
+   "answer": "$4{,}5$ m²",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4{,}5$ m²."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Czy ta wielkość rośnie jak długość, pole, czy objętość?",
+     "options": [
+      {
+       "text": "jak długość ($k$)"
+      },
+      {
+       "text": "jak pole ($k^2$)"
+      },
+      {
+       "text": "jak objętość ($k^3$)"
+      }
+     ],
+     "answer": 1,
+     "explain": "Masa i pojemność – objętość; papier, farba – pole.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wynik.",
+     "answer": 4.5,
+     "explain": "$4{,}5$.",
+     "step": 1,
+     "suffix": " m²"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "k = 3",
+       "papier, farba: × k²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: bryły podobne w zadaniu z życia. Dane i treść zmienione.",
+   "problem": "Akwarium ma pojemność $20$ l. Ile litrów mieści akwarium podobne o $1{,}5$ raza dłuższych krawędziach?",
+   "solution": [
+    {
+     "explain": "Ta wielkość zależy od objętości: razy $k^3$.",
+     "work": "$k^3=3{,}375$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$20\\cdot3{,}375=67{,}5$"
+    }
+   ],
+   "answer": "$67{,}5$ l",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $67{,}5$ l."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Czy ta wielkość rośnie jak długość, pole, czy objętość?",
+     "options": [
+      {
+       "text": "jak długość ($k$)"
+      },
+      {
+       "text": "jak pole ($k^2$)"
+      },
+      {
+       "text": "jak objętość ($k^3$)"
+      }
+     ],
+     "answer": 2,
+     "explain": "Masa i pojemność – objętość; papier, farba – pole.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wynik.",
+     "answer": 67.5,
+     "explain": "$67{,}5$.",
+     "step": 1,
+     "suffix": " l"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Skala",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "k = 3/2",
+       "masa, pojemność: × k³"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup przecięty płaszczyzną równoległą do podstawy. Dane i treść zmienione.",
+   "problem": "Ostrosłup o objętości $81$ przecięto płaszczyzną równoległą do podstawy. Odcięty mały ostrosłup ma wysokość $3$ razy mniejszą niż cały ostrosłup. Oblicz objętość odciętego ostrosłupa i pozostałej części.",
+   "solution": [
+    {
+     "explain": "Mały ostrosłup jest podobny do dużego w skali $k=\\frac1{3}$.",
+     "work": "$k^3=\\frac{1}{27}$"
+    },
+    {
+     "explain": "Objętość małego.",
+     "work": "$V_m=81\\cdot\\frac{1}{27}=3$"
+    },
+    {
+     "explain": "Pozostała część.",
+     "work": "$81-3=78$"
+    }
+   ],
+   "answer": "$3$ i $78$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $k^3=\\frac{1}{27}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$ i $78$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość odciętego ostrosłupa.",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 1,
+     "prefix": "$V_m=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość pozostałej części.",
+     "answer": 78,
+     "explain": "$78$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup przecięty",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: ostrosłup przecięty płaszczyzną równoległą do podstawy. Dane i treść zmienione.",
+   "problem": "Ostrosłup o objętości $128$ przecięto płaszczyzną równoległą do podstawy. Odcięty mały ostrosłup ma wysokość $2$ razy mniejszą niż cały ostrosłup. Oblicz objętość odciętego ostrosłupa i pozostałej części.",
+   "solution": [
+    {
+     "explain": "Mały ostrosłup jest podobny do dużego w skali $k=\\frac1{2}$.",
+     "work": "$k^3=\\frac{1}{8}$"
+    },
+    {
+     "explain": "Objętość małego.",
+     "work": "$V_m=128\\cdot\\frac{1}{8}=16$"
+    },
+    {
+     "explain": "Pozostała część.",
+     "work": "$128-16=112$"
+    }
+   ],
+   "answer": "$16$ i $112$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $k^3=\\frac{1}{8}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$ i $112$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość odciętego ostrosłupa.",
+     "answer": 16,
+     "explain": "$16$.",
+     "step": 1,
+     "prefix": "$V_m=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość pozostałej części.",
+     "answer": 112,
+     "explain": "$112$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "podobne"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup przecięty",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "prost-V": {
+   "name": "Prostopadłościan: objętość i pole",
+   "tex": "V=abc,\\qquad P_c=2ab+2bc+2ac",
+   "note": "iloczyn trzech wymiarów; pole to trzy pary jednakowych prostokątów"
+  },
+  "szescian": {
+   "name": "Sześcian",
+   "tex": "V=a^3,\\quad P_c=6a^2,\\quad d_s=a\\sqrt2,\\quad d=a\\sqrt3",
+   "note": "$d_s$ – przekątna ściany, $d$ – przekątna sześcianu"
+  },
+  "podobne": {
+   "name": "Bryły podobne w skali k",
+   "tex": "\\frac{P_2}{P_1}=k^2,\\qquad \\frac{V_2}{V_1}=k^3",
+   "note": "długości razy $k$, pola razy $k^2$, objętości razy $k^3$"
+  },
+  "podobne-odwrotnie": {
+   "name": "Skala z objętości lub pola",
+   "tex": "k=\\sqrt[3]{\\frac{V_2}{V_1}},\\qquad k=\\sqrt{\\frac{P_2}{P_1}}",
+   "note": "z objętości pierwiastek trzeciego stopnia, z pola – kwadratowy"
+  }
+ }
+}
