@@ -8,12 +8,16 @@
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { zwinHistorie } from "./postepy";
 import { supabasePrzegladarka } from "./supabase/klient";
 
 type KartaZapis = Omit<Card, "due" | "last_review"> & { due: string; last_review?: string };
 
-/** Jedna ocena w historii: data (ISO), ocena FSRS (1 nie umiem, 2 trudne, 3 dobrze) i wynik 0–1. */
-export type OcenaZapis = { d: string; r: number; w: number };
+/**
+ * Jedna ocena w historii: data (ISO), ocena FSRS (1 nie umiem, 2 trudne, 3 dobrze) i wynik 0–1.
+ * r = 0 to archiwum starszych ocen (gdy historia się zapełni): x = zdobyte w nich XP, s = dni nauki (zob. postepy.ts).
+ */
+export type OcenaZapis = { d: string; r: number; w: number; x?: number; s?: string[] };
 
 /** Element w systemie powtórek. */
 export type Wpis = {
@@ -154,7 +158,7 @@ export function zapiszOcene(id: string, wynik: number, token: string, nadpisz = 
     z: teraz.toISOString(),
     p: poprzednia,
     t: token,
-    h: [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100 }].slice(-HISTORIA),
+    h: zwinHistorie(id, [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100 }], HISTORIA),
     u: stary?.u ?? stary?.h[0]?.d ?? teraz.toISOString(),
   };
   zapisz({ ...stan, karty: { ...stan.karty, [id]: wpis } });

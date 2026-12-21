@@ -27,7 +27,7 @@ function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: Reac
       {wzory && meta.wzory && <RamkaWzorow>{meta.wzory}</RamkaWzorow>}
       {rysunek && meta.rysunek && <RamkaRysunku>{meta.rysunek}</RamkaRysunku>}
       {children}
-      <TerminPowtorki wpis={wpis} className="mt-3" />
+      <TerminPowtorki wpis={wpis} id={meta.idPowtorki} className="mt-3" />
     </div>
   );
 }
