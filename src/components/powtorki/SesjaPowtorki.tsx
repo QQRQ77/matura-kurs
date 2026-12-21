@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { rozbierzIdPowtorki } from "@/lib/idPowtorki";
+import { xpOstatniejOceny } from "@/lib/postepy";
 import { dataKrotko, doPowtorkiDzis, kiedy, teoriaNaDzis, termin, useStanPowtorek, type StanPowtorek } from "@/lib/powtorki";
 
 type Element = { id: string; widok: ReactNode };
@@ -73,6 +74,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
   if (nr >= kolejka.length) {
     const ocenione = kolejka.filter(ocenioneTeraz);
     const dobrze = ocenione.filter((id) => stan.karty[id].h.at(-1)?.r === 3).length;
+    const xp = ocenione.reduce((s, id) => s + xpOstatniejOceny(id, stan.karty[id].h), 0);
     const zostalo = kolejkaDzis(stan, ids, teoria);
     const inna = teoria ? undefined : lekcje.find((l) => l.id !== lekcjaId && doPowtorkiDzis(stan, new Date(), (id) => rozbierzIdPowtorki(id)?.lekcja === l.id).length > 0);
     return (
@@ -80,6 +82,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
         <p className="text-xl font-bold">Koniec rundy!</p>
         <p className="mt-2">
           Rozwiązane: {ocenione.length} z {kolejka.length}, w tym bez błędu: {dobrze}.
+          {xp > 0 && <> Zdobyte punkty: <Link href="/postepy" className="font-bold underline">+{xp} XP</Link>.</>}
           {zostalo.length > 0
             ? ` Na dziś zostało jeszcze ${zostalo.length}: pominięte i te z błędami. Zadania z błędami najlepiej zrobić jeszcze raz za kilka minut.`
             : teoria ? " Na dziś cała teoria jest powtórzona." : " Na dziś wszystko z tej lekcji jest powtórzone."}

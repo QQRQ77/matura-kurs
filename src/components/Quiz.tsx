@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { useOcena } from "@/lib/powtorki";
+import { dzien, xpHistorii } from "@/lib/postepy";
+import { useOcena, useStanPowtorek } from "@/lib/powtorki";
 import TerminPowtorki from "./powtorki/TerminPowtorki";
 
 const LITERY = ["A", "B", "C", "D"];
@@ -40,7 +41,7 @@ export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: P
           {p.wyjasnienie}
         </div>
       )}
-      {pokazTermin && <TerminPowtorki wpis={wpis} className="mt-3" />}
+      {pokazTermin && <TerminPowtorki wpis={wpis} id={p.idPowtorki} className="mt-3" />}
     </>
   );
 }
@@ -65,6 +66,17 @@ export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania
   const odpowiedziane = wybory.filter((w) => w !== null).length;
   const dobre = wybory.filter((w, i) => w === pytania[i].poprawna).length;
   const koniec = odpowiedziane === pytania.length;
+  const stan = useStanPowtorek();
+  // XP zdobyte dziś za pytania tego quizu (każde pytanie liczy się raz dziennie)
+  const xp = koniec && stan
+    ? pytania.reduce((s, p) => {
+        const w = p.idPowtorki ? stan.karty[p.idPowtorki] : undefined;
+        if (!w) return s;
+        const xp = xpHistorii(p.idPowtorki!, w.h);
+        const dzis = dzien(new Date());
+        return s + w.h.reduce((t, o, i) => t + (o.r > 0 && dzien(new Date(o.d)) === dzis ? xp[i] : 0), 0);
+      }, 0)
+    : 0;
 
   return (
     <div className="mt-8 rounded-xl border-2 border-violet-200 bg-violet-50/60 p-5">
@@ -97,6 +109,9 @@ export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania
                 ? "Nieźle. Przeczytaj wyjaśnienia przy błędnych odpowiedziach."
                 : "Wróć jeszcze raz do tej części i spróbuj ponownie."}
           </p>
+          {xp > 0 && (
+            <Link href="/postepy" className="rounded-full bg-amber-100 px-2.5 py-0.5 text-sm font-bold text-amber-800 hover:bg-amber-200">+{xp} XP</Link>
+          )}
           {pytania.some((p) => p.idPowtorki) && (
             <p className="w-full text-xs text-slate-500">🔁 Odpowiedzi zapisaliśmy w <Link href="/powtorki" className="font-medium text-indigo-700 hover:underline">powtórkach</Link>. Pytania wrócą, zanim zdążysz je zapomnieć.</p>
           )}

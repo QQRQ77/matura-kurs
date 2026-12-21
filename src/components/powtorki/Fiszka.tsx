@@ -38,7 +38,7 @@ export default function Fiszka({ id, etykieta, przod, tyl, opcje, poprawna }: {
           <b>{wybor === poprawna ? "Dobrze! " : `Nie. Poprawna odpowiedź to ${LITERY[poprawna]}. `}</b>{tyl}
         </div>
       )}
-      <TerminPowtorki wpis={wpis} className="mt-3" />
+      <TerminPowtorki wpis={wpis} id={id} className="mt-3" />
     </div>
   );
 }
