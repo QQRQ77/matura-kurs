@@ -72,7 +72,7 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
         <div className="rounded-xl bg-indigo-50 p-4 text-indigo-900">
           <p className="text-sm font-semibold">W powtórkach</p>
           <p className="text-3xl font-bold">{wpisy.length + wpisyTeorii.length}</p>
-          <p className="text-xs">zadania: {wpisy.length} · fiszki: {wpisyTeorii.length}</p>
+          <p className="text-xs">zadania: {wpisy.length} · teoria: {wpisyTeorii.length}</p>
         </div>
         <div className="rounded-xl bg-emerald-50 p-4 text-emerald-900">
           <p className="text-sm font-semibold">Opanowane</p>
@@ -89,13 +89,13 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
         <p className="mt-5 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-900">Zadania na dziś powtórzone.{dzis.teoria.length === 0 && " Wróć jutro!"}</p>
       )}
 
-      <h2 className="mt-8 text-xl font-bold">Teoria: fiszki</h2>
+      <h2 className="mt-8 text-xl font-bold">Teoria: quizy</h2>
       <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border-2 border-teal-200 bg-teal-50/50 p-4">
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-teal-900">🃏 Wzory, pojęcia, pułapki i karta wzorów CKE</p>
+          <p className="font-semibold text-teal-900">🧠 Wzory, pojęcia, pułapki i karta wzorów CKE</p>
           <p className="text-sm text-slate-600">
-            Na dziś: {teoria.stare.length} do powtórki i {teoria.nowe.length} nowych. W powtórkach: {wpisyTeorii.length} z {fiszki.length} fiszek.
-            {teoria.czekajace > teoria.nowe.length && ` Kolejne nowe fiszki dojdą jutro (do ${NOWE_FISZKI_DZIENNIE} dziennie).`}
+            Na dziś: {teoria.stare.length} do powtórki i {teoria.nowe.length} nowych. W powtórkach: {wpisyTeorii.length} z {fiszki.length} pytań.
+            {teoria.czekajace > teoria.nowe.length && ` Kolejne nowe pytania dojdą jutro (do ${NOWE_FISZKI_DZIENNIE} dziennie).`}
           </p>
         </div>
         {teoria.stare.length + teoria.nowe.length > 0 ? (

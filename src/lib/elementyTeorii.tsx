@@ -1,9 +1,9 @@
-// Fiszki teorii wyrenderowane na serwerze (KaTeX) do sesji powtórki teorii.
+// Pytania teorii (quiz ABCD) wyrenderowane na serwerze (KaTeX) do sesji powtórki teorii.
 import Fiszka from "@/components/powtorki/Fiszka";
 import Md from "@/components/Md";
 import { DZIALY_KARTY, NIE_MA_NA_KARCIE } from "@/content/fiszki";
 import type { ElementPowtorki } from "./elementyPowtorek";
-import { wszystkieFiszki } from "./fiszki";
+import { potasuj, wszystkieFiszki } from "./fiszki";
 
 export function elementyTeorii(): ElementPowtorki[] {
   return wszystkieFiszki().map((f) => {
@@ -12,24 +12,20 @@ export function elementyTeorii(): ElementPowtorki[] {
       case "wzor":
         widok = (
           <Fiszka id={f.id} etykieta={`Wzór · ${f.temat}`}
-            przod={<>Jak wygląda wzór: <b><Md inline>{f.nazwa}</Md></b>?</>}
-            tyl={
-              <>
-                <div className="overflow-x-auto py-1 text-lg"><Md inline>{`$\\displaystyle ${f.tex}$`}</Md></div>
-                {f.note && <p className="mt-2 text-slate-700"><b>Słowami:</b> <Md inline>{f.note}</Md></p>}
-              </>
-            } />
+            przod={<>Który wzór to: <b><Md inline>{f.nazwa}</Md></b>?</>}
+            opcje={f.opcje.map((t, j) => <span key={j} className="block overflow-x-auto py-0.5"><Md inline>{`$\\displaystyle ${t}$`}</Md></span>)}
+            poprawna={f.poprawna}
+            tyl={f.note ? <><b>Słowami:</b> <Md inline>{f.note}</Md></> : <>To wzór: <Md inline>{`$${f.tex}$`}</Md></>} />
         );
         break;
-      case "pojecie":
-        widok = <Fiszka id={f.id} etykieta={`Pojęcie · ${f.temat}`} przod={<Md inline>{f.przod}</Md>} tyl={<Md inline>{f.tyl}</Md>} />;
-        break;
-      case "pulapka":
+      case "pytanie": {
+        const opcje = potasuj([f.dobra, ...f.zle], f.id);
         widok = (
-          <Fiszka id={f.id} etykieta={`Prawda czy fałsz? · ${f.temat}`} przod={<Md inline>{f.przod}</Md>}
-            opcje={["Prawda", "Fałsz"]} poprawna={f.prawda ? 0 : 1} tyl={<Md inline>{f.tyl}</Md>} />
+          <Fiszka id={f.id} etykieta={f.temat} przod={<Md inline>{f.przod}</Md>}
+            opcje={opcje.map((o, j) => <Md inline key={j}>{o}</Md>)} poprawna={opcje.indexOf(f.dobra)} tyl={<Md inline>{f.tyl}</Md>} />
         );
         break;
+      }
       case "karta":
         widok = (
           <Fiszka id={f.id} etykieta="Karta wzorów CKE" przod={<Md inline>{f.przod}</Md>}

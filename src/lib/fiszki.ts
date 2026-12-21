@@ -1,9 +1,11 @@
-// Fiszki teorii: wzory z katalogów `formulas` lekcji (bez powtórzeń między lekcjami) i fiszki napisane ręcznie.
+// Pytania teorii (quiz ABCD): wzory z katalogów `formulas` lekcji (bez powtórzeń między lekcjami) i pytania napisane ręcznie.
 import { fiszkiReczne, type FiszkaReczna } from "@/content/fiszki";
 import { lekcje } from "@/content/lekcje";
 import { idPowtorki } from "./idPowtorki";
 
-type FiszkaWzoru = { id: string; lekcje: string[]; temat: string; rodzaj: "wzor"; nazwa: string; tex: string; note?: string };
+type FiszkaWzoru = { id: string; lekcje: string[]; temat: string; rodzaj: "wzor"; nazwa: string; tex: string; note?: string;
+  /** odpowiedzi ABCD (wzory w LaTeX-u) i indeks dobrej */
+  opcje: string[]; poprawna: number };
 export type Fiszka = FiszkaWzoru | FiszkaReczna;
 
 /** Temat lekcji do podpisu fiszki: tytuł pełnej lekcji, a gdy jej nie ma – lekcji ścieżki. */
@@ -22,8 +24,18 @@ export function wszystkieFiszki(): Fiszka[] {
         if (!jest.lekcje.includes(l.id)) jest.lekcje.push(l.id);
         continue;
       }
-      wzory.set(kl, { id: idPowtorki(l.id, "f", k), lekcje: [l.id], temat: tematLekcji(l.id), rodzaj: "wzor", nazwa: w.name, tex: w.tex, note: w.note });
+      wzory.set(kl, { id: idPowtorki(l.id, "f", k), lekcje: [l.id], temat: tematLekcji(l.id), rodzaj: "wzor", nazwa: w.name, tex: w.tex, note: w.note, opcje: [], poprawna: 0 });
     }
+  }
+  // Błędne odpowiedzi: inne wzory z tych samych lekcji (gdy za mało – z całego kursu), wybierane na stałe po id.
+  const lista = [...wzory.values()];
+  for (const f of lista) {
+    const bliskie = lista.filter((g) => g !== f && g.lekcje.some((l) => f.lekcje.includes(l)));
+    const pula = bliskie.length >= 3 ? bliskie : [...bliskie, ...lista.filter((g) => g !== f && !bliskie.includes(g))];
+    const zle = potasuj(pula, f.id).slice(0, 3).map((g) => g.tex);
+    const opcje = potasuj([f.tex, ...zle], f.id + "#o");
+    f.opcje = opcje;
+    f.poprawna = opcje.indexOf(f.tex);
   }
   const reczne: Fiszka[] = fiszkiReczne.map((f) => ({ ...f, id: idPowtorki(f.lekcje[0], "t", f.id) }));
   return przeplec([...wzory.values(), ...reczne]);
@@ -48,6 +60,25 @@ function przeplec(fiszki: Fiszka[]): Fiszka[] {
       }
       return wynik;
     });
+}
+
+/** Liczba z tekstu (FNV-1a) – do losowania na stałe. */
+function skrot(t: string) {
+  let h = 2166136261;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** Tasowanie zawsze takie samo dla tego samego klucza (kolejność odpowiedzi nie zmienia się między wizytami). */
+export function potasuj<T>(t: T[], klucz: string): T[] {
+  const a = [...t];
+  let x = skrot(klucz) || 1;
+  for (let i = a.length - 1; i > 0; i--) {
+    x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+    const j = x % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
 /** Lista dla przeglądarki: tylko id i lekcje (żeby policzyć, które fiszki są już dostępne). */
