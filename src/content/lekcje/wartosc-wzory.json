@@ -1,0 +1,3536 @@
+{
+ "schemaVersion": 1,
+ "id": "wyrazenia-wartosc-wzory",
+ "module": {
+  "number": 2,
+  "title": "Wyrażenia algebraiczne"
+ },
+ "title": "Wartość wyrażenia i przekształcanie wzorów",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "Wyrażenia algebraiczne: oblicza wartość wyrażenia algebraicznego dla danych wartości zmiennych",
+  "Przekształca wzory, wyznaczając wskazaną zmienną (wymaganie z zakresu równań i zastosowań w zadaniach tekstowych)",
+  "Zapisuje zależności opisane w treści zadania za pomocą wyrażeń algebraicznych"
+ ],
+ "examContext": "Obliczanie wartości wyrażenia jest częścią prawie każdego zadania maturalnego, a samodzielnie pojawia się w zadaniach zamkniętych, np. wartość $x^2-6x+9$ dla $x=3+\\sqrt3$ albo wartość $\\frac{x^2+y^2}{xy}$, gdy $2x=3y$. Przekształcanie wzorów jest potrzebne w zadaniach tekstowych i geometrycznych (wysokość z pola, czas z drogi). To lekcja otwierająca dział: kolejne lekcje (wzory skróconego mnożenia, wyrażenia wymierne) korzystają z tych umiejętności.",
+ "goals": [
+  "Zapisywać zależności z treści zadania jako wyrażenia algebraiczne.",
+  "Obliczać wartość wyrażenia dla liczb ujemnych, ułamków i liczb z pierwiastkiem.",
+  "Obliczać wartość wyrażenia z warunku typu $2x=3y$.",
+  "Wyznaczać wskazaną zmienną ze wzoru."
+ ],
+ "formulas": {
+  "kolejnosc": {
+   "name": "Kolejność działań",
+   "tex": "\\text{nawiasy}\\ \\to\\ \\text{potęgi}\\ \\to\\ \\cdot\\,:\\ \\to\\ +\\,-",
+   "note": "najpierw nawiasy, potem potęgi i pierwiastki, potem mnożenie i dzielenie, na końcu dodawanie i odejmowanie"
+  },
+  "podstawianie": {
+   "name": "Podstawianie liczby ujemnej",
+   "tex": "x=-3:\\quad x^2=(-3)^2=9,\\qquad -x^2=-(-3)^2=-9",
+   "note": "liczbę wstawiasz zawsze w nawiasie; potęga działa na cały nawias"
+  },
+  "przeksztalcanie": {
+   "name": "Przekształcanie wzoru",
+   "tex": "A=B\\ \\Rightarrow\\ A+k=B+k,\\quad A\\cdot k=B\\cdot k,\\quad \\frac{A}{k}=\\frac{B}{k}\\ (k\\neq0)",
+   "note": "z obiema stronami wzoru robisz to samo, aż szukana litera zostanie sama"
+  },
+  "pole-trojkata": {
+   "name": "Pole trójkąta (karta CKE)",
+   "tex": "P=\\frac{1}{2}a\\cdot h",
+   "note": "połowa iloczynu boku i wysokości opuszczonej na ten bok"
+  },
+  "predkosc": {
+   "name": "Droga, prędkość, czas",
+   "tex": "s=v\\cdot t,\\qquad v=\\frac{s}{t},\\qquad t=\\frac{s}{v}",
+   "note": "droga to prędkość razy czas; pozostałe dwa wzory to ten sam wzór przekształcony"
+  },
+  "zaleznosc": {
+   "name": "Zależność między zmiennymi",
+   "tex": "2x=3y\\ \\Rightarrow\\ x=\\frac{3}{2}y",
+   "note": "wyznacz jedną zmienną przez drugą i podstaw do wyrażenia"
+  },
+  "kwadrat-roznicy": {
+   "name": "Kwadrat różnicy (karta CKE)",
+   "tex": "(a-b)^2=a^2-2ab+b^2",
+   "note": "jak kwadrat sumy, tylko podwojony iloczyn z minusem; ostatni wyraz zawsze z plusem"
+  },
+  "pierwiastek-kwadrat": {
+   "name": "Kwadrat pierwiastka",
+   "tex": "(\\sqrt{a})^2=a,\\qquad (k\\sqrt{a})^2=k^2a",
+   "note": "$(\\sqrt3)^2=3$, a $(2\\sqrt3)^2=4\\cdot3=12$"
+  }
+ },
+ "sections": [
+  {
+   "id": "wyrazenie",
+   "title": "Wyrażenie algebraiczne: liczby i litery",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/zapis.svg",
+     "alt": "Tabela tłumaczeń: liczba o 3 większa od x to x + 3, liczba 2 razy większa od x to 2x, połowa liczby a to a/2, kwadrat sumy a i b to (a + b)², suma kwadratów a i b to a² + b², cena x po rabacie 20% to 0,8x.",
+     "caption": "Kolejność słów mówi o kolejności działań: „kwadrat sumy” to najpierw suma, potem kwadrat."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Wyrażenie algebraiczne** to zapis z liczb, liter, znaków działań i nawiasów, np. $2x+3$, $a^2-b^2$, $\\frac{a\\cdot h}{2}$. Litera zastępuje liczbę, której jeszcze nie znamy albo która może się zmieniać. Dzięki temu jeden zapis opisuje wiele sytuacji naraz.\n\nWyrażenia budujemy z treści zadania. Kilka zwrotów warto znać na pamięć:\n\n- „o $3$ większa od $x$” to $x+3$, a „$3$ razy większa od $x$” to $3x$,\n- „o $5$ mniejsza od $x$” to $x-5$, a „połowa $x$” to $\\frac{x}{2}$,\n- „kwadrat sumy $a$ i $b$” to $(a+b)^2$, a „suma kwadratów $a$ i $b$” to $a^2+b^2$,\n- „liczba przeciwna do $x$” to $-x$, a „odwrotność $x$” to $\\frac1x$.\n\nMnożenia liczby przez literę zwykle nie zapisujemy: $3\\cdot x=3x$, $a\\cdot b=ab$. Kropkę piszemy między dwiema liczbami: $3\\cdot 5$, a nie $35$.\n\nNa maturze wyrażenia pojawiają się w zadaniach tekstowych (cena, wiek, pole działki) i w pytaniach „wyrażenie jest równe”.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "liczba o $k$ większa / mniejsza",
+      "$x+k,\\ \\ x-k$",
+      "dodajesz albo odejmujesz $k$"
+     ],
+     [
+      "liczba $k$ razy większa / połowa",
+      "$kx,\\ \\ \\frac{x}{2}$",
+      "mnożysz albo dzielisz"
+     ],
+     [
+      "kwadrat sumy / suma kwadratów",
+      "$(a+b)^2,\\ \\ a^2+b^2$",
+      "co jest na końcu zdania, to robisz na końcu"
+     ],
+     [
+      "procent liczby",
+      "$p\\%\\cdot x=\\frac{p}{100}x$",
+      "np. $20\\%$ z $x$ to $0{,}2x$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Tłumacz ze mną zdania na wyrażenia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednym zdaniu typu „liczba o 4 mniejsza od podwojonej liczby x” albo „kwadrat różnicy liczb a i b”, a ja zapisuję wyrażenie. Zrób 10 zdań, od łatwych do trudniejszych, i poprawiaj moje błędy."
+    },
+    {
+     "label": "Wyrażenia w zadaniach z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 krótkich sytuacji z życia (zakupy, wiek, pole ogródka, prędkość), w których mam zapisać wyrażenie z literą. Najpierw zapytaj, co oznacza litera, a potem sprawdź mój zapis."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Liczbę o $4$ mniejszą od podwojonej liczby $x$ zapisujemy jako",
+     "options": [
+      "$2(x-4)$",
+      "$2x-4$",
+      "$4-2x$",
+      "$x-8$"
+     ],
+     "answer": 1,
+     "explanation": "Najpierw podwajamy $x$ (to $2x$), potem odejmujemy $4$: $2x-4$. Zapis $2(x-4)$ to podwojona liczba o $4$ mniejsza – inna kolejność działań."
+    },
+    {
+     "id": "q1-2",
+     "question": "„Suma kwadratów liczb $a$ i $b$” to",
+     "options": [
+      "$(a+b)^2$",
+      "$a^2+b^2$",
+      "$2(a+b)$",
+      "$(a\\cdot b)^2$"
+     ],
+     "answer": 1,
+     "explanation": "Na końcu zdania jest „suma”, więc dodajemy na końcu: najpierw kwadraty, potem suma, $a^2+b^2$. Zapis $(a+b)^2$ to kwadrat sumy."
+    },
+    {
+     "id": "q1-3",
+     "question": "Bluza kosztuje $x$ zł. Po obniżce o $30\\%$ kosztuje",
+     "options": [
+      "$x-30$",
+      "$0{,}3x$",
+      "$0{,}7x$",
+      "$1{,}3x$"
+     ],
+     "answer": 2,
+     "explanation": "Po obniżce o $30\\%$ zostaje $70\\%$ ceny, czyli $0{,}7x$. $0{,}3x$ to sama obniżka, a $x-30$ to obniżka o $30$ zł, nie o $30\\%$."
+    },
+    {
+     "id": "q1-4",
+     "question": "Ania ma $a$ lat, a jej tata jest od niej $3$ razy starszy. Ile lat będzie miał tata za $5$ lat?",
+     "options": [
+      "$3a+5$",
+      "$3(a+5)$",
+      "$a+15$",
+      "$3a+15$"
+     ],
+     "answer": 0,
+     "explanation": "Teraz tata ma $3a$ lat, za $5$ lat będzie miał $3a+5$. Zapis $3(a+5)$ to trzy razy wiek Ani za $5$ lat."
+    }
+   ]
+  },
+  {
+   "id": "podstawianie",
+   "title": "Wartość wyrażenia: podstawiaj w nawiasie",
+   "widget": "podstawianie",
+   "body": "**Wartość wyrażenia** dla danej liczby to wynik, który dostajesz, gdy wstawisz tę liczbę w miejsce litery i policzysz. Przepis jest zawsze ten sam:\n\n1. **Przepisz wyrażenie**, a w miejsce każdej litery wstaw liczbę **w nawiasie** (szczególnie liczbę ujemną i ułamek).\n2. **Policz potęgi**.\n3. **Pomnóż** liczby przed literami przez wyniki potęg.\n4. **Dodaj i odejmij** od lewej do prawej.\n\nNa przykład dla $x=-2$:\n\n\n$$\n2x^2-3x+1=2\\cdot(-2)^2-3\\cdot(-2)+1=2\\cdot4+6+1=15.\n$$\n\n\nNawias przy liczbie ujemnej jest najważniejszy. $(-2)^2=4$, bo mnożysz $(-2)\\cdot(-2)$. Bez nawiasu zapis $-2^2$ oznacza $-(2^2)=-4$. Tak samo $-3\\cdot(-2)=+6$: minus razy minus daje plus.\n\nGdy liter jest kilka, każdą zastępujesz jej liczbą: dla $a=-1$ i $b=2$ wyrażenie $a^2-ab$ to $(-1)^2-(-1)\\cdot2=1+2=3$.\n\nPobaw się widżetem: zmieniaj $x$ i patrz, jak zmienia się każdy krok. W trybie „Policz sam” sprawdzisz się na losowych przykładach.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwadrat liczby ujemnej",
+      "$(-3)^2=9$",
+      "minus razy minus to plus"
+     ],
+     [
+      "minus przed kwadratem",
+      "$-x^2$ dla $x=3$: $-9$; dla $x=-3$: $-9$",
+      "najpierw kwadrat, potem minus"
+     ],
+     [
+      "sześcian liczby ujemnej",
+      "$(-2)^3=-8$",
+      "nieparzysta potęga zostawia minus"
+     ],
+     [
+      "kolejność działań",
+      "nawiasy → potęgi → mnożenie i dzielenie → dodawanie i odejmowanie",
+      "tak jak w zwykłych rachunkach"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przećwicz ze mną podstawianie liczb ujemnych",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wyrażeniu (np. x² − 4x + 1, −x² + 3x, 2x³ − x) i liczbę ujemną do podstawienia. Czekaj na mój wynik, a przy błędzie pokaż, w którym kroku się pomyliłem."
+    },
+    {
+     "label": "Wytłumacz mi, czemu (−3)² to nie −9",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na kilku przykładach różnicę między (−3)², −3² i −(−3)². Potem daj mi 6 szybkich pytań do sprawdzenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Wartość wyrażenia $x^2-4x$ dla $x=-1$ jest równa",
+     "options": [
+      "$-5$",
+      "$-3$",
+      "$3$",
+      "$5$"
+     ],
+     "answer": 3,
+     "explanation": "$(-1)^2-4\\cdot(-1)=1+4=5$. Wynik $-3$ wychodzi, gdy zapomnisz, że $-4\\cdot(-1)=+4$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile wynosi $-x^2$ dla $x=-4$?",
+     "options": [
+      "$16$",
+      "$-16$",
+      "$8$",
+      "$-8$"
+     ],
+     "answer": 1,
+     "explanation": "Najpierw kwadrat: $(-4)^2=16$, potem minus: $-16$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Wartość wyrażenia $2a-b^2$ dla $a=3$ i $b=-2$ to",
+     "options": [
+      "$10$",
+      "$2$",
+      "$-1$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$2\\cdot3-(-2)^2=6-4=2$. Wynik $10$ to błąd $(-2)^2=-4$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Która liczba to wartość $x^3$ dla $x=-3$?",
+     "options": [
+      "$-9$",
+      "$9$",
+      "$-27$",
+      "$27$"
+     ],
+     "answer": 2,
+     "explanation": "$(-3)^3=(-3)(-3)(-3)=-27$. Potęga nieparzysta zostawia minus."
+    }
+   ]
+  },
+  {
+   "id": "pierwiastki-ulamki",
+   "title": "Wartość z pierwiastkiem, ułamkiem i z warunku",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pierwiastek.svg",
+     "alt": "Dwie ramki. Długa droga: podstawienie x = 3 + √3 do x² − 6x + 9 i żmudny rachunek dający 3. Krótka droga: x² − 6x + 9 = (x − 3)², x − 3 = √3, więc wynik to (√3)² = 3.",
+     "caption": "Zanim podstawisz pierwiastek, sprawdź, czy wyrażenie nie zwija się we wzór skróconego mnożenia."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na maturze liczba do podstawienia często jest **ułamkiem** albo zawiera **pierwiastek**. Przepis się nie zmienia, ale są dwa skróty.\n\n**Ułamek** zawsze bierz w nawias: dla $x=\\frac12$ mamy $x^2=\\left(\\frac12\\right)^2=\\frac14$.\n\n**Pierwiastek.** Pamiętaj, że $(\\sqrt3)^2=3$ i $(2\\sqrt3)^2=4\\cdot3=12$. Gdy podstawiasz $x=3+\\sqrt3$ do $x^2-6x+9$, możesz liczyć długo albo zauważyć wzór skróconego mnożenia:\n\n\n$$\nx^2-6x+9=(x-3)^2=(\\sqrt3)^2=3.\n$$\n\n\n**Warunek zamiast liczby.** Czasem nie znasz $x$ i $y$, ale wiesz, że $2x=3y$. Wtedy wyznacz jedną zmienną przez drugą, $x=\\frac32y$, i podstaw. Na przykład\n\n\n$$\n\\frac{x+y}{y}=\\frac{\\frac32y+y}{y}=\\frac{\\frac52y}{y}=\\frac52.\n$$\n\n\nLitera $y$ się skraca, więc wynik jest liczbą. Tak wygląda kilka zadań zamkniętych z dawnych arkuszy.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwadrat pierwiastka",
+      "$(\\sqrt{a})^2=a,\\ \\ (k\\sqrt a)^2=k^2a$",
+      "pierwiastek i kwadrat się znoszą"
+     ],
+     [
+      "kwadrat ułamka",
+      "$\\left(\\frac{p}{q}\\right)^2=\\frac{p^2}{q^2}$",
+      "do kwadratu licznik i mianownik"
+     ],
+     [
+      "kwadrat różnicy (karta CKE)",
+      "$(a-b)^2=a^2-2ab+b^2$",
+      "pozwala zwinąć $x^2-6x+9$ w $(x-3)^2$"
+     ],
+     [
+      "zależność $2x=3y$",
+      "$x=\\frac32y$",
+      "wyznacz jedną literę i podstaw"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ćwiczenia z pierwiastkami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 zadań: oblicz wartość wyrażenia (np. x² − 4x + 4, x² + 2x + 1, 2x²) dla x z pierwiastkiem (np. 2 + √5, √3 − 1, 3√2). Przy każdym zapytaj mnie najpierw, czy widzę wzór skróconego mnożenia."
+    },
+    {
+     "label": "Zadania z warunkiem 2x = 3y",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, jak liczyć wartość wyrażenia, gdy znam tylko zależność między x i y (np. 3x = 4y). Potem daj mi 4 takie zadania po kolei."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Ile wynosi $(2\\sqrt5)^2$?",
+     "options": [
+      "$10$",
+      "$20$",
+      "$4\\sqrt5$",
+      "$100$"
+     ],
+     "answer": 1,
+     "explanation": "$(2\\sqrt5)^2=2^2\\cdot(\\sqrt5)^2=4\\cdot5=20$. Wynik $10$ to pomnożenie zamiast podniesienia do kwadratu."
+    },
+    {
+     "id": "q3-2",
+     "question": "Wartość $x^2-2x+1$ dla $x=1+\\sqrt2$ to",
+     "options": [
+      "$2$",
+      "$\\sqrt2$",
+      "$4$",
+      "$1$"
+     ],
+     "answer": 0,
+     "explanation": "$x^2-2x+1=(x-1)^2=(\\sqrt2)^2=2$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Dla $x=\\frac13$ wyrażenie $9x^2$ ma wartość",
+     "options": [
+      "$3$",
+      "$1$",
+      "$\\frac19$",
+      "$\\frac13$"
+     ],
+     "answer": 1,
+     "explanation": "$9\\cdot\\left(\\frac13\\right)^2=9\\cdot\\frac19=1$."
+    },
+    {
+     "id": "q3-4",
+     "question": "Liczby dodatnie $x$, $y$ spełniają $x=2y$. Wartość $\\frac{x}{x+y}$ to",
+     "options": [
+      "$\\frac12$",
+      "$\\frac23$",
+      "$2$",
+      "$\\frac13$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{2y}{2y+y}=\\frac{2y}{3y}=\\frac23$."
+    }
+   ]
+  },
+  {
+   "id": "przeksztalcanie",
+   "title": "Wyznaczanie zmiennej ze wzoru",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/waga.svg",
+     "alt": "Kolejne kroki: P = a·h/2, potem 2P = a·h (obie strony razy 2), potem 2P/a = h (obie strony przez a), na końcu h = 2P/a. Obok waga szalkowa: to samo działanie po obu stronach zachowuje równowagę.",
+     "caption": "Wzór to waga: co zrobisz z jedną stroną, zrób z drugą."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wzór $P=\\frac{a\\cdot h}{2}$ pozwala policzyć pole trójkąta. Co, jeśli znasz pole i bok, a szukasz wysokości? Trzeba **wyznaczyć** $h$, czyli przekształcić wzór tak, żeby $h$ zostało samo po jednej stronie.\n\nWzór działa jak waga: wolno zrobić **to samo działanie z obiema stronami**. Odwracamy działania w odwrotnej kolejności niż przy liczeniu:\n\n1. $P=\\frac{a\\cdot h}{2}$ – $h$ jest mnożone przez $a$ i dzielone przez $2$.\n2. Mnożymy obie strony przez $2$: $2P=a\\cdot h$.\n3. Dzielimy obie strony przez $a$: $\\frac{2P}{a}=h$.\n4. Zapisujemy $h=\\frac{2P}{a}$.\n\nDodawanie odwracasz odejmowaniem, mnożenie dzieleniem i odwrotnie. Gdy szukana litera jest w nawiasie albo w mianowniku, najpierw pozbądź się mianownika (pomnóż), potem nawiasu.\n\nPrzykład z fizyki: z $s=v\\cdot t$ dostajesz $t=\\frac{s}{v}$. Sprawdź wynik na liczbach: $120$ km z prędkością $60$ km/h to $\\frac{120}{60}=2$ h.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "pole trójkąta (karta CKE)",
+      "$P=\\frac12 a\\cdot h\\ \\Rightarrow\\ h=\\frac{2P}{a}$",
+      "pole to połowa iloczynu boku i wysokości"
+     ],
+     [
+      "droga",
+      "$s=v\\cdot t\\ \\Rightarrow\\ t=\\frac{s}{v},\\ v=\\frac{s}{t}$",
+      "droga to prędkość razy czas"
+     ],
+     [
+      "obie strony",
+      "$A=B\\Rightarrow A\\cdot k=B\\cdot k$",
+      "to samo działanie po obu stronach nie psuje równości"
+     ],
+     [
+      "kolejność odwracania",
+      "najpierw $+$ i $-$, potem $\\cdot$ i $:$ (od zewnątrz)",
+      "rozbierasz wzór jak cebulę"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przekształcaj ze mną wzory",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wzorze z fizyki lub geometrii (np. P = a·b, V = a·b·c, P = (a+b)·h/2, v = s/t, F = m·a, °F = 1,8·°C + 32) i literę do wyznaczenia. Czekaj na moją odpowiedź i sprawdzaj ją na liczbach."
+    },
+    {
+     "label": "Wyjaśnij mi zasadę wagi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na obrazku wagi szalkowej, dlaczego wolno robić to samo z obiema stronami wzoru, a potem pokaż krok po kroku wyznaczanie a z P = (a + b)·h/2."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Z wzoru $V=a\\cdot b\\cdot c$ wyznaczamy $c$. Otrzymujemy",
+     "options": [
+      "$c=V-ab$",
+      "$c=\\frac{V}{ab}$",
+      "$c=\\frac{ab}{V}$",
+      "$c=Vab$"
+     ],
+     "answer": 1,
+     "explanation": "Dzielimy obie strony przez $ab$: $c=\\frac{V}{ab}$. Odejmowanie nie odwraca mnożenia."
+    },
+    {
+     "id": "q4-2",
+     "question": "Z wzoru $y=3x-6$ wyznaczamy $x$. Otrzymujemy",
+     "options": [
+      "$x=\\frac{y-6}{3}$",
+      "$x=\\frac{y}{3}+6$",
+      "$x=\\frac{y+6}{3}$",
+      "$x=3y+6$"
+     ],
+     "answer": 2,
+     "explanation": "Najpierw dodajemy $6$: $y+6=3x$, potem dzielimy przez $3$: $x=\\frac{y+6}{3}$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Z wzoru $P=\\frac12 a h$ wyznaczono $a$. Poprawny wynik to",
+     "options": [
+      "$a=\\frac{P}{2h}$",
+      "$a=2Ph$",
+      "$a=\\frac{2P}{h}$",
+      "$a=\\frac{h}{2P}$"
+     ],
+     "answer": 2,
+     "explanation": "Mnożymy przez $2$: $2P=ah$, dzielimy przez $h$: $a=\\frac{2P}{h}$."
+    },
+    {
+     "id": "q4-4",
+     "question": "Samochód jedzie $90$ km/h. Ile czasu zajmie mu $225$ km?",
+     "options": [
+      "$2$ h",
+      "$2{,}5$ h",
+      "$0{,}4$ h",
+      "$3$ h"
+     ],
+     "answer": 1,
+     "explanation": "$t=\\frac{s}{v}=\\frac{225}{90}=2{,}5$ h. Wynik $0{,}4$ h to odwrócony ułamek $\\frac{v}{s}$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: wzory w życiu",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ciekawostki-wartosc.svg",
+     "alt": "Trzy ramki. Temperatura: °F = 1,8·°C + 32, 20°C to 68°F, odwrotnie °C = (°F − 32)/1,8. Droga: s = v·t, v = s/t, t = s/v, 120 km w 1,5 h to 80 km/h. BMI: masa przez kwadrat wzrostu, 72 kg i 1,8 m dają około 22,2.",
+     "caption": "Każdy z tych wzorów to wyrażenie, do którego podstawiasz liczby."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem: nie trzeba jej znać na maturę, ale pokazuje, po co uczymy się podstawiania i przekształcania wzorów.\n\n- **Stopnie Fahrenheita.** W USA temperaturę podaje się w °F: $F=1{,}8\\cdot C+32$. Prognoza „$86$°F” to $C=\\frac{86-32}{1{,}8}=30$°C – upał.\n- **BMI** (wskaźnik masy ciała) to $\\frac{m}{h^2}$, gdzie $m$ to masa w kg, a $h$ wzrost w metrach. Dla $m=72$ i $h=1{,}8$ wychodzi około $22$.\n- **Kalkulator spalania.** Auto spala $s$ litrów na $100$ km. Na trasie $d$ km zużyje $\\frac{s\\cdot d}{100}$ litrów. Przy $s=6$ i $d=450$ to $27$ litrów.\n- **Arkusz kalkulacyjny** to maszyna do podstawiania: w komórce wpisujesz wzór, np. =1,8*A1+32, a program wstawia liczbę z komórki A1.\n- **Litery w matematyce** wprowadził na dobre Francuz François Viète w XVI wieku. Wcześniej wzory opisywano całymi zdaniami.",
+   "aiPrompts": [
+    {
+     "label": "Wzory z życia codziennego",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 5 wzorów z życia (np. spalanie auta, przeliczanie walut, rachunek za prąd, BMI, temperatura) i do każdego daj mi jedno pytanie, w którym trzeba podstawić liczby, a drugie, w którym trzeba wzór przekształcić."
+    },
+    {
+     "label": "Wymyśl ze mną wzór",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi samodzielnie ułożyć wzór na koszt przejazdu taksówką (opłata startowa i stawka za km) i na liczbę pizz na imprezę. Prowadź mnie pytaniami, nie podawaj gotowego wzoru."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Ile to $25$°C w stopniach Fahrenheita ($F=1{,}8C+32$)?",
+     "options": [
+      "$45$",
+      "$57$",
+      "$77$",
+      "$13{,}9$"
+     ],
+     "answer": 2,
+     "explanation": "$1{,}8\\cdot25+32=45+32=77$. Wynik $45$ to zapomniane $+32$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Auto spala $5$ l na $100$ km. Ile litrów zużyje na $300$ km?",
+     "options": [
+      "$15$",
+      "$60$",
+      "$1{,}5$",
+      "$150$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{5\\cdot300}{100}=15$ litrów."
+    },
+    {
+     "id": "q5-3",
+     "question": "Kto spopularyzował zapisywanie liczb literami?",
+     "options": [
+      "Pitagoras",
+      "François Viète",
+      "Albert Einstein",
+      "Maria Skłodowska-Curie"
+     ],
+     "answer": 1,
+     "explanation": "Viète w XVI wieku zaczął systematycznie oznaczać liczby literami."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pulapki-wartosc.svg",
+     "alt": "Pięć błędów: x = −3 i x² zapisane jako −3² = −9 zamiast 9; 5 − x dla x = −2 policzone jako 3 zamiast 7; 2x² dla x = 3 policzone jako 36 zamiast 18; z v = s/t wyznaczone t = v/s zamiast s/v; kwadrat sumy zapisany jako a² + b².",
+     "caption": "Większość pomyłek to brak nawiasu przy liczbie ujemnej."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Te pomyłki są zaszyte w błędnych odpowiedziach zadań zamkniętych:\n\n1. **Brak nawiasu przy liczbie ujemnej.** Dla $x=-3$: źle $x^2=-3^2=-9$, dobrze $(-3)^2=9$.\n2. **Zgubiony minus.** Dla $x=-2$: źle $5-x=5-2=3$, dobrze $5-(-2)=7$.\n3. **Potęga na złym miejscu.** $2x^2$ dla $x=3$ to $2\\cdot9=18$, a nie $(2\\cdot3)^2=36$. Potęga dotyczy tylko $x$.\n4. **Odwrócony wzór.** Z $v=\\frac{s}{t}$ wychodzi $t=\\frac{s}{v}$, a nie $\\frac{v}{s}$. Sprawdzaj na prostych liczbach.\n5. **Kwadrat sumy a suma kwadratów.** „Kwadrat sumy” to $(a+b)^2$, „suma kwadratów” to $a^2+b^2$.\n6. **Przekształcanie tylko jednej strony.** Gdy mnożysz, mnożysz **całą** drugą stronę: z $\\frac{y}{2}=x+1$ dostajesz $y=2x+2$, a nie $y=2x+1$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x=-3:\\ x^2=-9$",
+      "$(-3)^2=9$",
+      "liczbę ujemną wstawiamy w nawiasie"
+     ],
+     [
+      "$x=-2:\\ 5-x=3$",
+      "$5-(-2)=7$",
+      "minus razy minus to plus"
+     ],
+     [
+      "$2x^2$ dla $x=3$: $36$",
+      "$2\\cdot3^2=18$",
+      "potęga tylko nad $x$"
+     ],
+     [
+      "$v=\\frac{s}{t}\\Rightarrow t=\\frac{v}{s}$",
+      "$t=\\frac{s}{v}$",
+      "mnożymy przez $t$, dzielimy przez $v$"
+     ],
+     [
+      "$\\frac{y}{2}=x+1\\Rightarrow y=2x+1$",
+      "$y=2x+2$",
+      "mnożymy całą prawą stronę"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd w moim rachunku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu (podstawianie liczby ujemnej, ułamka, pierwiastka albo przekształcanie wzoru), czasem poprawnym, czasem z typowym błędem. Mam powiedzieć, czy jest dobrze, i poprawić błąd. 8 rund."
+    },
+    {
+     "label": "Test z pułapkami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wartość wyrażenia algebraicznego i przekształcanie wzorów. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD z wartości wyrażeń i przekształcania wzorów, w którym błędne odpowiedzi biorą się z typowych pomyłek. Po jednym, a na końcu podsumuj moje błędy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Wartość $3-x^2$ dla $x=-1$ to",
+     "options": [
+      "$4$",
+      "$2$",
+      "$-2$",
+      "$-4$"
+     ],
+     "answer": 1,
+     "explanation": "$3-(-1)^2=3-1=2$. Wynik $4$ wychodzi z błędu $(-1)^2=-1$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Z wzoru $\\frac{y}{3}=x-2$ wyznaczono $y$. Poprawnie:",
+     "options": [
+      "$y=3x-2$",
+      "$y=3x-6$",
+      "$y=\\frac{x-2}{3}$",
+      "$y=x-6$"
+     ],
+     "answer": 1,
+     "explanation": "Mnożymy obie strony przez $3$: $y=3(x-2)=3x-6$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Dla $x=2$ wyrażenie $(3x)^2$ ma wartość",
+     "options": [
+      "$12$",
+      "$36$",
+      "$18$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "$(3\\cdot2)^2=6^2=36$. Tu nawias obejmuje $3x$, więc do kwadratu idzie całe $6$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Podstawianie liczby ujemnej",
+   "problem": "Oblicz wartość wyrażenia $x^{2}-5x+3$ dla $x=-2$.",
+   "steps": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-2)^{2}-5\\cdot (-2)+3$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$4+10+3$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{2}-5x+3=17$"
+    }
+   ],
+   "answer": "$17$",
+   "sketch": {
+    "alt": "Podstawiamy w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−2)² − 5·(−2) + 3",
+       "4 + 10 + 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dwie litery",
+   "problem": "Oblicz wartość wyrażenia $a^{2}-3ab+2b$ dla $a=-1$ i $b=2$.",
+   "steps": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-1)^{2}-3\\cdot (-1)\\cdot 2+2\\cdot 2$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$1+6+4$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$a^{2}-3ab+2b=11$"
+    }
+   ],
+   "answer": "$11$",
+   "sketch": {
+    "alt": "Każda litera swoją liczbą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = −1, b = 2",
+       "(−1)² − 3·(−1)·2 + 2·2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Podstawianie ułamka",
+   "problem": "Oblicz wartość wyrażenia $4x^{2}-2x$ dla $x=\\frac12$.",
+   "steps": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$4\\cdot \\left(\\frac{1}{2}\\right)^{2}-2\\cdot \\left(\\frac{1}{2}\\right)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$1-1$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$4x^{2}-2x=0$"
+    }
+   ],
+   "answer": "$0$",
+   "sketch": {
+    "alt": "Ułamek w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 · (1/2)² − 2 · (1/2)",
+       "4 · 1/4 − 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Pierwiastek i wzór skróconego mnożenia",
+   "problem": "Oblicz wartość wyrażenia $x^2-4x+4$ dla $x=2+\\sqrt5$.",
+   "steps": [
+    {
+     "explain": "Zauważamy, że $x^2-4x+4$ to rozwinięty kwadrat różnicy $(x-2)^2$ (bo $4=2^2$ i $4x=2\\cdot x\\cdot2$).",
+     "work": "$x^2-4x+4=(x-2)^2$"
+    },
+    {
+     "explain": "Podstawiamy $x=2+\\sqrt5$ do zwiniętej postaci. Dwójki się redukują.",
+     "work": "$x-2=2+\\sqrt5-2=\\sqrt5$"
+    },
+    {
+     "explain": "Kwadrat pierwiastka to liczba spod pierwiastka.",
+     "work": "$(\\sqrt5)^2=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 4x + 4 = (x − 2)²",
+       "x − 2 = √5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Wysokość walca ze wzoru",
+   "problem": "Objętość walca to $V=\\pi r^2h$. Wyznacz $h$ i oblicz je dla $V=48\\pi$ i $r=4$.",
+   "steps": [
+    {
+     "explain": "Mamy wyznaczyć $h$. We wzorze $V=\\pi r^2h$ litera $h$ jest tylko mnożona przez $\\pi r^2$.",
+     "work": "$V=\\pi r^2\\cdot h$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $\\pi r^2$, żeby $h$ zostało samo.",
+     "work": "$h=\\frac{V}{\\pi r^2}$"
+    },
+    {
+     "explain": "Podstawiamy $V=48\\pi$ i $r=4$. Liczba $\\pi$ się skraca.",
+     "work": "$h=\\frac{48\\pi}{\\pi\\cdot16}=3$"
+    }
+   ],
+   "answer": "$h=\\frac{V}{\\pi r^2}=3$",
+   "sketch": {
+    "alt": "Dzielimy przez πr²",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "V = πr² · h",
+       "h = V / (πr²)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Stopnie Fahrenheita na Celsjusza",
+   "problem": "Wzór $F=1{,}8C+32$ zamienia stopnie Celsjusza na Fahrenheita. Wyznacz $C$ i oblicz je dla $F=50$.",
+   "steps": [
+    {
+     "explain": "Mamy wyznaczyć $C$. Najpierw odwracamy dodawanie $32$: odejmujemy $32$ od obu stron.",
+     "work": "$F-32=1{,}8C$"
+    },
+    {
+     "explain": "Teraz odwracamy mnożenie przez $1{,}8$: dzielimy obie strony.",
+     "work": "$C=\\frac{F-32}{1{,}8}$"
+    },
+    {
+     "explain": "Podstawiamy $F=50$.",
+     "work": "$C=\\frac{50-32}{1{,}8}=\\frac{18}{1{,}8}=10$"
+    }
+   ],
+   "answer": "$C=\\frac{F-32}{1{,}8}=10$",
+   "sketch": {
+    "alt": "Od zewnątrz",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "F = 1,8C + 32",
+       "F − 32 = 1,8C",
+       "C = (F − 32)/1,8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Wartość z warunku",
+   "problem": "Liczby $x$ i $y$ są różne od zera i $3x=2y$. Oblicz wartość wyrażenia $\\frac{x+y}{x-y}$.",
+   "steps": [
+    {
+     "explain": "Z warunku $3x=2y$ wyznaczamy $x$ przez $y$: dzielimy obie strony przez $3$.",
+     "work": "$x=\\frac23y$"
+    },
+    {
+     "explain": "Podstawiamy do licznika i mianownika.",
+     "work": "$\\frac{x+y}{x-y}=\\frac{\\frac23y+y}{\\frac23y-y}=\\frac{\\frac53y}{-\\frac13y}$"
+    },
+    {
+     "explain": "Skracamy $y$ (jest różne od zera) i dzielimy ułamki.",
+     "work": "$\\frac{5}{3}:\\left(-\\frac13\\right)=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "sketch": {
+    "alt": "Wyznacz x przez y",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x = 2y",
+       "x = (2/3)y"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zaleznosc"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczbę o $7$ większą od trzykrotności liczby $x$ zapisujemy jako",
+   "options": {
+    "A": "$3(x+7)$",
+    "B": "$3x+7$",
+    "C": "$7x+3$",
+    "D": "$x+21$"
+   },
+   "answer": "B",
+   "explanation": "Najpierw trzykrotność: $3x$, potem dodajemy $7$: $3x+7$.",
+   "sketch": {
+    "alt": "Kolejność słów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "trzykrotność x → 3x",
+       "o 7 większa → + 7"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wartość wyrażenia $x^{2}-2x$ dla $x=-3$ jest równa",
+   "options": {
+    "A": "$-3$",
+    "B": "$3$",
+    "C": "$-15$",
+    "D": "$15$"
+   },
+   "answer": "D",
+   "explanation": "$(-3)^{2}-2\\cdot (-3)=9+6=15$.",
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−3)² − 2 · (−3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wartość wyrażenia $-x^{2}+4$ dla $x=-2$ jest równa",
+   "options": {
+    "A": "$8$",
+    "B": "$0$",
+    "C": "$-8$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "explanation": "$-(-2)^{2}+4=-4+4=0$.",
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−(−2)² + 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wartość wyrażenia $2a^{2}-ab$ dla $a=-2$ i $b=3$ jest równa",
+   "options": {
+    "A": "$2$",
+    "B": "$-14$",
+    "C": "$14$",
+    "D": "$22$"
+   },
+   "answer": "C",
+   "explanation": "$2\\cdot (-2)^{2}-(-2)\\cdot 3=8+6=14$.",
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 · (−2)² − (−2) · 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wartość wyrażenia $6x^{2}-x$ dla $x=\\frac{1}{3}$ jest równa",
+   "options": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$\\frac{5}{3}$",
+    "C": "$\\frac{11}{3}$",
+    "D": "$-\\frac{1}{3}$"
+   },
+   "answer": "A",
+   "explanation": "$6\\cdot \\left(\\frac{1}{3}\\right)^{2}-\\left(\\frac{1}{3}\\right)=\\frac{2}{3}-\\frac{1}{3}=\\frac{1}{3}$.",
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 · (1/3)² − (1/3)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wartość wyrażenia $x^2-6x+9$ dla $x=3-\\sqrt2$ jest równa",
+   "options": {
+    "A": "$18-6\\sqrt2$",
+    "B": "$-2$",
+    "C": "$2$",
+    "D": "$\\sqrt2$"
+   },
+   "answer": "C",
+   "explanation": "$x^2-6x+9=(x-3)^2=(-\\sqrt2)^2=2$.",
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 6x + 9 = (x − 3)²",
+       "x − 3 = −√2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla liczby z pierwiastkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Z wzoru $P=a\\cdot b$ wyznaczamy $b$. Otrzymujemy",
+   "options": {
+    "A": "$b=\\frac{P}{a}$",
+    "B": "$b=P-a$",
+    "C": "$b=\\frac{a}{P}$",
+    "D": "$b=Pa$"
+   },
+   "answer": "A",
+   "explanation": "Dzielimy obie strony przez $a$: $b=\\frac{P}{a}$.",
+   "sketch": {
+    "alt": "Odwracamy mnożenie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "P = a · b",
+       ": a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z wzoru $y=\\frac{x}{2}+5$ wyznaczamy $x$. Otrzymujemy",
+   "options": {
+    "A": "$x=2y-5$",
+    "B": "$x=2y-10$",
+    "C": "$x=2(y+5)$",
+    "D": "$x=\\frac{y-5}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Odejmujemy $5$: $y-5=\\frac{x}{2}$, mnożymy przez $2$: $x=2y-10$.",
+   "sketch": {
+    "alt": "Od zewnątrz",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "y − 5 = x/2",
+       "· 2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ze wzoru $P=\\frac{(a+b)\\cdot h}{2}$ na pole trapezu wyznaczamy $h$. Otrzymujemy",
+   "options": {
+    "A": "$h=\\frac{P}{2(a+b)}$",
+    "B": "$h=2P-a-b$",
+    "C": "$h=\\frac{2P}{a}+b$",
+    "D": "$h=\\frac{2P}{a+b}$"
+   },
+   "answer": "D",
+   "explanation": "Mnożymy przez $2$: $2P=(a+b)h$, dzielimy przez $(a+b)$: $h=\\frac{2P}{a+b}$.",
+   "sketch": {
+    "alt": "Najpierw mianownik",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2P = (a + b) · h"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczby dodatnie $x$, $y$ spełniają warunek $2x=5y$. Wartość wyrażenia $\\frac{x}{y}$ jest równa",
+   "options": {
+    "A": "$\\frac25$",
+    "B": "$10$",
+    "C": "$\\frac52$",
+    "D": "$3$"
+   },
+   "answer": "C",
+   "explanation": "Dzielimy $2x=5y$ przez $2y$: $\\frac{x}{y}=\\frac52$.",
+   "sketch": {
+    "alt": "Z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x = 5y",
+       "x/y = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zaleznosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z zależności między zmiennymi. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz wartość wyrażenia $x^3-2x$ dla $x=-2$.",
+   "answer": -4,
+   "answerLatex": "$-4$",
+   "explanation": "$(-2)^3-2\\cdot(-2)=-8+4=-4$.",
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−2)³ − 2·(−2)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz wartość wyrażenia $a^2+b^2$ dla $a=-3$ i $b=-1$.",
+   "answer": 10,
+   "answerLatex": "$10$",
+   "explanation": "$(-3)^2+(-1)^2=9+1=10$.",
+   "sketch": {
+    "alt": "Obie w nawiasach",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−3)² + (−1)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z wzoru $s=vt$ wyznacz $v$ i oblicz prędkość (w km/h) dla $s=210$ km i $t=3$ h.",
+   "answer": 70,
+   "answerLatex": "$70$",
+   "explanation": "$v=\\frac{s}{t}=\\frac{210}{3}=70$ km/h.",
+   "sketch": {
+    "alt": "v = s / t",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "210 / 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "predkosc",
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole trójkąta wynosi $P=30$, a jego bok $a=12$. Oblicz wysokość $h$ opuszczoną na ten bok ($P=\\frac12ah$).",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "$h=\\frac{2P}{a}=\\frac{60}{12}=5$.",
+   "sketch": {
+    "alt": "h = 2P / a",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "60 / 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pole-trojkata",
+    "przeksztalcanie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oblicz wartość wyrażenia $(x-1)^2$ dla $x=1+2\\sqrt3$.",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "$x-1=2\\sqrt3$, więc $(2\\sqrt3)^2=4\\cdot3=12$.",
+   "sketch": {
+    "alt": "x − 1 = 2√3",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2√3)² = 4 · 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pierwiastek-kwadrat"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Bilet normalny do kina kosztuje $x$ zł, a ulgowy jest o $40\\%$ tańszy. Zapisz wyrażenie opisujące koszt biletów dla $2$ dorosłych i $3$ dzieci z biletami ulgowymi, uprość je i oblicz koszt dla $x=25$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy ceny. Bilet ulgowy jest o $40\\%$ tańszy, czyli kosztuje $60\\%$ ceny normalnego.",
+     "work": "$\\text{normalny: }x,\\quad \\text{ulgowy: }0{,}6x$"
+    },
+    {
+     "explain": "Rodzina kupuje $2$ normalne i $3$ ulgowe. Dodajemy koszty.",
+     "work": "$K=2x+3\\cdot0{,}6x=2x+1{,}8x=3{,}8x$"
+    },
+    {
+     "explain": "Podstawiamy cenę biletu normalnego $x=25$ zł.",
+     "work": "$K=3{,}8\\cdot25=95$ zł"
+    }
+   ],
+   "answer": "$3{,}8x$, czyli $95$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie wyrażenia $2x+3\\cdot0{,}6x$."
+    },
+    {
+     "points": 2,
+     "criterion": "Uproszczenie do $3{,}8x$ i koszt $95$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jakim wyrażeniem opisać cenę biletu ulgowego?",
+     "options": [
+      {
+       "text": "$0{,}6x$"
+      },
+      {
+       "text": "$0{,}4x$"
+      },
+      {
+       "text": "$x-40$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zostaje $60\\%$ ceny: $0{,}6x$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Które wyrażenie opisuje koszt rodziny?",
+     "options": [
+      {
+       "text": "$3{,}8x$"
+      },
+      {
+       "text": "$5x$"
+      },
+      {
+       "text": "$2x+1{,}2x$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x+3\\cdot0{,}6x=3{,}8x$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz koszt dla $x=25$ zł.",
+     "answer": 95,
+     "explain": "$3{,}8\\cdot25=95$.",
+     "step": 2,
+     "suffix": "$\\text{ zł}$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ceny biletów",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "normalny: x",
+       "ulgowy: 0,6x",
+       "2x + 3 · 0,6x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "podstawianie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zapisywanie wyrażenia z treści zadania. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Liczby dodatnie $a$ i $b$ spełniają warunek $3a=4b$. Oblicz wartość wyrażenia $\\frac{a^2+b^2}{ab}$.",
+   "solution": [
+    {
+     "explain": "Z warunku wyznaczamy $a$ przez $b$: dzielimy $3a=4b$ przez $3$.",
+     "work": "$a=\\frac43b$"
+    },
+    {
+     "explain": "Podstawiamy do wyrażenia.",
+     "work": "$\\frac{a^2+b^2}{ab}=\\frac{\\frac{16}{9}b^2+b^2}{\\frac43b\\cdot b}=\\frac{\\frac{25}{9}b^2}{\\frac43b^2}$"
+    },
+    {
+     "explain": "Skracamy $b^2$ i dzielimy ułamki.",
+     "work": "$\\frac{25}{9}\\cdot\\frac34=\\frac{25}{12}$"
+    }
+   ],
+   "answer": "$\\frac{25}{12}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyznaczenie $a=\\frac43b$ (lub $b=\\frac34a$) i podstawienie."
+    },
+    {
+     "points": 2,
+     "criterion": "Wartość $\\frac{25}{12}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $a$ przez $b$?",
+     "options": [
+      {
+       "text": "$a=\\frac43b$"
+      },
+      {
+       "text": "$a=\\frac34b$"
+      },
+      {
+       "text": "$a=4b-3$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$3a=4b$, więc $a=\\frac43b$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wynosi licznik $a^2+b^2$ podzielony przez $b^2$? Ułamek wpisz jako a/b.",
+     "answer": 2.7777777777777777,
+     "explain": "$\\frac{16}{9}+1=\\frac{25}{9}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia. Ułamek wpisz jako a/b.",
+     "answer": 2.0833333333333335,
+     "explain": "$\\frac{25}{9}:\\frac43=\\frac{25}{12}$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3a = 4b",
+       "a = (4/3)b"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zaleznosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z zależności między zmiennymi. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pole trapezu to $P=\\frac{(a+b)\\cdot h}{2}$. Wyznacz z tego wzoru $a$, a następnie oblicz $a$ dla $P=45$, $h=6$ i $b=4$.",
+   "solution": [
+    {
+     "explain": "Szukamy $a$, czyli jednej z podstaw. Mnożymy obie strony wzoru przez $2$, żeby pozbyć się ułamka.",
+     "work": "$2P=(a+b)h$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $h$.",
+     "work": "$\\frac{2P}{h}=a+b$"
+    },
+    {
+     "explain": "Odejmujemy $b$ od obu stron.",
+     "work": "$a=\\frac{2P}{h}-b$"
+    },
+    {
+     "explain": "Podstawiamy $P=45$, $h=6$, $b=4$.",
+     "work": "$a=\\frac{90}{6}-4=15-4=11$"
+    }
+   ],
+   "answer": "$a=\\frac{2P}{h}-b=11$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne przekształcenie do $a=\\frac{2P}{h}-b$."
+    },
+    {
+     "points": 2,
+     "criterion": "Obliczenie $a=11$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Co robimy najpierw?",
+     "options": [
+      {
+       "text": "mnożymy obie strony przez 2"
+      },
+      {
+       "text": "odejmujemy b"
+      },
+      {
+       "text": "dzielimy przez a"
+      }
+     ],
+     "answer": 0,
+     "explain": "Najpierw pozbywamy się mianownika.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wzór na $a$ otrzymasz?",
+     "options": [
+      {
+       "text": "$a=\\frac{2P}{h}-b$"
+      },
+      {
+       "text": "$a=\\frac{2P-b}{h}$"
+      },
+      {
+       "text": "$a=\\frac{P}{2h}-b$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\frac{2P}{h}=a+b$, więc $a=\\frac{2P}{h}-b$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $a$ dla $P=45$, $h=6$, $b=4$.",
+     "answer": 11,
+     "explain": "$15-4=11$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Od zewnątrz",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2P = (a + b)h",
+       "2P/h = a + b",
+       "a = 2P/h − b"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^{2}-4x+1$ dla $x=-3$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-3)^{2}-4\\cdot (-3)+1$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$9+12+1$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{2}-4x+1=22$"
+    }
+   ],
+   "answer": "$22$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $22$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{2}$ po podstawieniu.",
+     "answer": 9,
+     "explain": "$9$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 22,
+     "explain": "$22$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−3)² − 4 · (−3) + 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $2x^{2}+3x-5$ dla $x=-2$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$2\\cdot (-2)^{2}+3\\cdot (-2)-5$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$8-6-5$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$2x^{2}+3x-5=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $2x^{2}$ po podstawieniu.",
+     "answer": 8,
+     "explain": "$8$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -3,
+     "explain": "$-3$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 · (−2)² + 3 · (−2) − 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $-x^{2}+5x$ dla $x=-1$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$-(-1)^{2}+5\\cdot (-1)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-1-5$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$-x^{2}+5x=-6$"
+    }
+   ],
+   "answer": "$-6$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-6$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $-x^{2}$ po podstawieniu.",
+     "answer": -1,
+     "explain": "$-1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -6,
+     "explain": "$-6$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−(−1)² + 5 · (−1)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^{3}-3x^{2}$ dla $x=-1$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-1)^{3}-3\\cdot (-1)^{2}$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-1-3$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{3}-3x^{2}=-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{3}$ po podstawieniu.",
+     "answer": -1,
+     "explain": "$-1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -4,
+     "explain": "$-4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−1)³ − 3 · (−1)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $3-2x^{2}$ dla $x=-2$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$3-2\\cdot (-2)^{2}$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$3-8$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$3-2x^{2}=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $3$ po podstawieniu.",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -5,
+     "explain": "$-5$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 − 2 · (−2)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia algebraicznego. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^{2}-x-6$ dla $x=-4$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-4)^{2}-(-4)-6$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$16+4-6$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{2}-x-6=14$"
+    }
+   ],
+   "answer": "$14$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{2}$ po podstawieniu.",
+     "answer": 16,
+     "explain": "$16$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 14,
+     "explain": "$14$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie",
+    "kolejnosc"
+   ],
+   "sketch": {
+    "alt": "Podstaw w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(−4)² − (−4) − 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla ułamka. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^{2}-x$ dla $x=\\frac{1}{2}$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$\\left(\\frac{1}{2}\\right)^{2}-\\left(\\frac{1}{2}\\right)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$\\frac{1}{4}-\\frac{1}{2}$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$x^{2}-x=-\\frac{1}{4}$"
+    }
+   ],
+   "answer": "$-\\frac{1}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{1}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $x^{2}$ po podstawieniu. Ułamek wpisz jako a/b.",
+     "answer": 0.25,
+     "explain": "$\\frac{1}{4}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia. Ułamek wpisz jako a/b.",
+     "answer": -0.25,
+     "explain": "$-\\frac{1}{4}$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Ułamek w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(1/2)² − (1/2)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla ułamka. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $4x^{2}+2x+1$ dla $x=-\\frac{1}{2}$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$4\\cdot \\left(-\\frac{1}{2}\\right)^{2}+2\\cdot \\left(-\\frac{1}{2}\\right)+1$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$1-1+1$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$4x^{2}+2x+1=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $4x^{2}$ po podstawieniu.",
+     "answer": 1,
+     "explain": "$1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 1,
+     "explain": "$1$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Ułamek w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 · (−1/2)² + 2 · (−1/2) + 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla ułamka. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $9x^{2}-3x$ dla $x=\\frac{2}{3}$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$9\\cdot \\left(\\frac{2}{3}\\right)^{2}-3\\cdot \\left(\\frac{2}{3}\\right)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$4-2$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$9x^{2}-3x=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $9x^{2}$ po podstawieniu.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 2,
+     "explain": "$2$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Ułamek w nawiasie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9 · (2/3)² − 3 · (2/3)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z dwiema zmiennymi. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $a^{2}-2ab$ dla $a=-2$ i $b=3$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$(-2)^{2}-2\\cdot (-2)\\cdot 3$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$4+12$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$a^{2}-2ab=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $a^{2}$ po podstawieniu.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 16,
+     "explain": "$16$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Każda litera swoją liczbą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = −2, b = 3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z dwiema zmiennymi. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $ab-b^{2}$ dla $a=4$ i $b=-1$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$4\\cdot (-1)-(-1)^{2}$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-4-1$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$ab-b^{2}=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $ab$ po podstawieniu.",
+     "answer": -4,
+     "explain": "$-4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -5,
+     "explain": "$-5$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Każda litera swoją liczbą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = 4, b = −1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z dwiema zmiennymi. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $3a-a^{2}b$ dla $a=-1$ i $b=5$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$3\\cdot (-1)-(-1)^{2}\\cdot 5$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$-3-5$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$3a-a^{2}b=-8$"
+    }
+   ],
+   "answer": "$-8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $3a$ po podstawieniu.",
+     "answer": -3,
+     "explain": "$-3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": -8,
+     "explain": "$-8$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Każda litera swoją liczbą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = −1, b = 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z dwiema zmiennymi. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $a^{2}+b^{2}-ab$ dla $a=2$ i $b=-3$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy liczby w miejsce liter. Liczbę ujemną albo ułamek bierzemy w nawias, żeby potęga i znak objęły całą liczbę.",
+     "work": "$2^{2}+(-3)^{2}-2\\cdot (-3)$"
+    },
+    {
+     "explain": "Liczymy każdy wyraz osobno: najpierw potęgi, potem mnożenie.",
+     "work": "$4+9+6$"
+    },
+    {
+     "explain": "Dodajemy i odejmujemy od lewej do prawej.",
+     "work": "$a^{2}+b^{2}-ab=19$"
+    }
+   ],
+   "answer": "$19$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $19$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pierwszy wyraz $a^{2}$ po podstawieniu.",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wartość wyrażenia.",
+     "answer": 19,
+     "explain": "$19$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Każda litera swoją liczbą",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a = 2, b = −3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla liczby z pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^2-6x+9$ dla $x=3+\\sqrt{7}$.",
+   "solution": [
+    {
+     "explain": "Zauważamy wzór skróconego mnożenia: $x^2-6x+9=(x-3)^2$.",
+     "work": "$x^2-6x+9=(x-3)^2$"
+    },
+    {
+     "explain": "Podstawiamy $x$ do zwiniętej postaci. Liczby całkowite się redukują.",
+     "work": "$x-3=3+\\sqrt{7}-3=\\sqrt{7}$"
+    },
+    {
+     "explain": "Kwadrat pierwiastka to liczba spod pierwiastka.",
+     "work": "$(\\sqrt{7})^2=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaką postać ma to wyrażenie?",
+     "options": [
+      {
+       "text": "$(x-3)^2$"
+      },
+      {
+       "text": "$(x+3)^2$"
+      },
+      {
+       "text": "$(x-3)^2-9$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^2-6x+9=(x-3)^2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia.",
+     "answer": 7,
+     "explain": "$(\\sqrt{7})^2=7$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ],
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 6x + 9 = (x − 3)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla liczby z pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^2+4x+4$ dla $x=\\sqrt{3}-2$.",
+   "solution": [
+    {
+     "explain": "Zauważamy wzór skróconego mnożenia: $x^2+4x+4=(x+2)^2$.",
+     "work": "$x^2+4x+4=(x+2)^2$"
+    },
+    {
+     "explain": "Podstawiamy $x$ do zwiniętej postaci. Liczby całkowite się redukują.",
+     "work": "$x+2=\\sqrt{3}-2+2=\\sqrt{3}$"
+    },
+    {
+     "explain": "Kwadrat pierwiastka to liczba spod pierwiastka.",
+     "work": "$(\\sqrt{3})^2=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaką postać ma to wyrażenie?",
+     "options": [
+      {
+       "text": "$(x+2)^2$"
+      },
+      {
+       "text": "$(x-2)^2$"
+      },
+      {
+       "text": "$(x+2)^2-4$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^2+4x+4=(x+2)^2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia.",
+     "answer": 3,
+     "explain": "$(\\sqrt{3})^2=3$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ],
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² + 4x + 4 = (x + 2)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla liczby z pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^2-10x+25$ dla $x=5+\\sqrt{2}$.",
+   "solution": [
+    {
+     "explain": "Zauważamy wzór skróconego mnożenia: $x^2-10x+25=(x-5)^2$.",
+     "work": "$x^2-10x+25=(x-5)^2$"
+    },
+    {
+     "explain": "Podstawiamy $x$ do zwiniętej postaci. Liczby całkowite się redukują.",
+     "work": "$x-5=5+\\sqrt{2}-5=\\sqrt{2}$"
+    },
+    {
+     "explain": "Kwadrat pierwiastka to liczba spod pierwiastka.",
+     "work": "$(\\sqrt{2})^2=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaką postać ma to wyrażenie?",
+     "options": [
+      {
+       "text": "$(x-5)^2$"
+      },
+      {
+       "text": "$(x+5)^2$"
+      },
+      {
+       "text": "$(x-5)^2-25$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^2-10x+25=(x-5)^2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia.",
+     "answer": 2,
+     "explain": "$(\\sqrt{2})^2=2$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ],
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 10x + 25 = (x − 5)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia dla liczby z pierwiastkiem. Dane i treść zmienione.",
+   "problem": "Oblicz wartość wyrażenia $x^2-2x+1$ dla $x=1+\\sqrt{5}$.",
+   "solution": [
+    {
+     "explain": "Zauważamy wzór skróconego mnożenia: $x^2-2x+1=(x-1)^2$.",
+     "work": "$x^2-2x+1=(x-1)^2$"
+    },
+    {
+     "explain": "Podstawiamy $x$ do zwiniętej postaci. Liczby całkowite się redukują.",
+     "work": "$x-1=1+\\sqrt{5}-1=\\sqrt{5}$"
+    },
+    {
+     "explain": "Kwadrat pierwiastka to liczba spod pierwiastka.",
+     "work": "$(\\sqrt{5})^2=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaką postać ma to wyrażenie?",
+     "options": [
+      {
+       "text": "$(x-1)^2$"
+      },
+      {
+       "text": "$(x+1)^2$"
+      },
+      {
+       "text": "$(x-1)^2-1$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x^2-2x+1=(x-1)^2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia.",
+     "answer": 5,
+     "explain": "$(\\sqrt{5})^2=5$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "pierwiastek-kwadrat"
+   ],
+   "sketch": {
+    "alt": "Zwiń we wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 2x + 1 = (x − 1)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Wzór $V=\\frac13 P_p\\cdot H$ opisuje objętość ostrosłupa. Wyznacz $H$ i oblicz je dla $V=40$ i $P_p=24$.",
+   "solution": [
+    {
+     "explain": "Mnożymy obie strony przez $3$.",
+     "work": "$3V=P_p\\cdot H$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $P_p$.",
+     "work": "$H=\\frac{3V}{P_p}$"
+    },
+    {
+     "explain": "Podstawiamy.",
+     "work": "$H=\\frac{120}{24}=5$"
+    }
+   ],
+   "answer": "$H=\\frac{3V}{P_p}=5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $H=\\frac{3V}{P_p}=5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $H$.",
+     "options": [
+      {
+       "text": "$H=\\frac{3V}{P_p}$"
+      },
+      {
+       "text": "$H=\\frac{V}{3P_p}$"
+      },
+      {
+       "text": "$H=3VP_p$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Mnożymy przez $3$ i dzielimy przez $P_p$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $H$.",
+     "answer": 5,
+     "explain": "$\\frac{120}{24}=5$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3V = P_p · H",
+       "H = 3V/P_p"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Ze wzoru $s=v\\cdot t$ wyznacz $t$ i oblicz, ile godzin trwa przejazd $340$ km z prędkością $85$ km/h.",
+   "solution": [
+    {
+     "explain": "Dzielimy obie strony przez $v$.",
+     "work": "$t=\\frac{s}{v}$"
+    },
+    {
+     "explain": "Podstawiamy.",
+     "work": "$t=\\frac{340}{85}=4$ h"
+    }
+   ],
+   "answer": "$t=\\frac{s}{v}=4$ h",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $t=\\frac{s}{v}=4$ h."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $t$.",
+     "options": [
+      {
+       "text": "$t=\\frac{s}{v}$"
+      },
+      {
+       "text": "$t=\\frac{v}{s}$"
+      },
+      {
+       "text": "$t=s\\cdot v$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Dzielimy przez $v$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $t$ w godzinach.",
+     "answer": 4,
+     "explain": "$340:85=4$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "predkosc",
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "t = s/v",
+       "t = 340/85 = 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Ze wzoru $y=4x-10$ wyznacz $x$ i oblicz je dla $y=6$.",
+   "solution": [
+    {
+     "explain": "Dodajemy $10$ do obu stron.",
+     "work": "$y+10=4x$"
+    },
+    {
+     "explain": "Dzielimy przez $4$.",
+     "work": "$x=\\frac{y+10}{4}$"
+    },
+    {
+     "explain": "Podstawiamy $y=6$.",
+     "work": "$x=\\frac{16}{4}=4$"
+    }
+   ],
+   "answer": "$x=\\frac{y+10}{4}=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=\\frac{y+10}{4}=4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $x$.",
+     "options": [
+      {
+       "text": "$x=\\frac{y+10}{4}$"
+      },
+      {
+       "text": "$x=\\frac{y-10}{4}$"
+      },
+      {
+       "text": "$x=\\frac{y}{4}+10$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Najpierw $+10$, potem $:4$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $x$ dla $y=6$.",
+     "answer": 4,
+     "explain": "$16:4=4$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "y+10=4x",
+       "x = (y + 10)/4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Obwód prostokąta to $L=2a+2b$. Wyznacz $b$ i oblicz je dla $L=34$ i $a=5$.",
+   "solution": [
+    {
+     "explain": "Odejmujemy $2a$ od obu stron.",
+     "work": "$L-2a=2b$"
+    },
+    {
+     "explain": "Dzielimy przez $2$.",
+     "work": "$b=\\frac{L-2a}{2}$"
+    },
+    {
+     "explain": "Podstawiamy.",
+     "work": "$b=\\frac{34-10}{2}=12$"
+    }
+   ],
+   "answer": "$b=\\frac{L-2a}{2}=12$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $b=\\frac{L-2a}{2}=12$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $b$.",
+     "options": [
+      {
+       "text": "$b=\\frac{L-2a}{2}$"
+      },
+      {
+       "text": "$b=\\frac{L}{2}-2a$"
+      },
+      {
+       "text": "$b=L-a$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Odejmujemy $2a$, dzielimy przez $2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $b$.",
+     "answer": 12,
+     "explain": "$24:2=12$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "L-2a=2b",
+       "b = (L − 2a)/2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Pole koła to $P=\\pi r^2$. Wyznacz $r$ (dla $r>0$) i oblicz je dla $P=49\\pi$.",
+   "solution": [
+    {
+     "explain": "Dzielimy obie strony przez $\\pi$.",
+     "work": "$r^2=\\frac{P}{\\pi}$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek (promień jest dodatni).",
+     "work": "$r=\\sqrt{\\frac{P}{\\pi}}$"
+    },
+    {
+     "explain": "Podstawiamy.",
+     "work": "$r=\\sqrt{49}=7$"
+    }
+   ],
+   "answer": "$r=\\sqrt{\\frac{P}{\\pi}}=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $r=\\sqrt{\\frac{P}{\\pi}}=7$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $r$.",
+     "options": [
+      {
+       "text": "$r=\\sqrt{\\frac{P}{\\pi}}$"
+      },
+      {
+       "text": "$r=\\frac{P}{2\\pi}$"
+      },
+      {
+       "text": "$r=\\frac{\\sqrt P}{\\pi}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Dzielimy przez $\\pi$ i pierwiastkujemy.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $r$.",
+     "answer": 7,
+     "explain": "$\\sqrt{49}=7$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "r² = P/(pi)",
+       "r = √(P/(pi))"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wzoru. Dane i treść zmienione.",
+   "problem": "Wzór $F=1{,}8C+32$ zamienia °C na °F. Wyznacz $C$ i oblicz temperaturę w °C, gdy $F=95$.",
+   "solution": [
+    {
+     "explain": "Odejmujemy $32$.",
+     "work": "$F-32=1{,}8C$"
+    },
+    {
+     "explain": "Dzielimy przez $1{,}8$.",
+     "work": "$C=\\frac{F-32}{1{,}8}$"
+    },
+    {
+     "explain": "Podstawiamy.",
+     "work": "$C=\\frac{63}{1{,}8}=35$"
+    }
+   ],
+   "answer": "$C=\\frac{F-32}{1{,}8}=35$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $C=\\frac{F-32}{1{,}8}=35$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Wyznacz $C$.",
+     "options": [
+      {
+       "text": "$C=\\frac{F-32}{1{,}8}$"
+      },
+      {
+       "text": "$C=\\frac{F}{1{,}8}-32$"
+      },
+      {
+       "text": "$C=1{,}8F-32$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Najpierw $-32$, potem $:1{,}8$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $C$.",
+     "answer": 35,
+     "explain": "$63:1{,}8=35$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "przeksztalcanie"
+   ],
+   "sketch": {
+    "alt": "Przekształcamy wzór",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "F-32=1{,}8C",
+       "C = fracF − 321,8"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z zależności między zmiennymi. Dane i treść zmienione.",
+   "problem": "Liczby dodatnie $x$, $y$ spełniają warunek $2x=3y$. Oblicz $\\frac{x+y}{y}$.",
+   "solution": [
+    {
+     "explain": "Z warunku wyznaczamy $x$ przez $y$: dzielimy obie strony przez $2$.",
+     "work": "$x=\\frac{3y}{2}$"
+    },
+    {
+     "explain": "Podstawiamy do wyrażenia i skracamy $y$.",
+     "work": "$\\frac{x+y}{y}=\\frac{\\frac{5y}{2}}{y}=\\frac{5}{2}$"
+    }
+   ],
+   "answer": "$\\frac{5}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $x$ przez $y$?",
+     "options": [
+      {
+       "text": "$\\frac{3y}{2}$"
+      },
+      {
+       "text": "$\\frac{2y}{3}$"
+      },
+      {
+       "text": "$y + \\frac{3}{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x=\\frac{3y}{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia. Ułamek wpisz jako a/b.",
+     "answer": 2.5,
+     "explain": "$\\frac{5}{2}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "zaleznosc"
+   ],
+   "sketch": {
+    "alt": "Z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x = 3y"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z zależności między zmiennymi. Dane i treść zmienione.",
+   "problem": "Liczby dodatnie $x$, $y$ spełniają warunek $4x=y$. Oblicz $\\frac{x-y}{x}$.",
+   "solution": [
+    {
+     "explain": "Z warunku wyznaczamy $x$ przez $y$: dzielimy obie strony przez $4$.",
+     "work": "$x=\\frac{y}{4}$"
+    },
+    {
+     "explain": "Podstawiamy do wyrażenia i skracamy $y$.",
+     "work": "$\\frac{x-y}{x}=\\frac{-\\frac{3y}{4}}{\\frac{y}{4}}=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $x$ przez $y$?",
+     "options": [
+      {
+       "text": "$\\frac{y}{4}$"
+      },
+      {
+       "text": "$4y$"
+      },
+      {
+       "text": "$y + \\frac{1}{4}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x=\\frac{y}{4}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia.",
+     "answer": -3,
+     "explain": "$-3$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "zaleznosc"
+   ],
+   "sketch": {
+    "alt": "Z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x = y"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia z zależności między zmiennymi. Dane i treść zmienione.",
+   "problem": "Liczby dodatnie $x$, $y$ spełniają warunek $3x=5y$. Oblicz $\\frac{x}{x+y}$.",
+   "solution": [
+    {
+     "explain": "Z warunku wyznaczamy $x$ przez $y$: dzielimy obie strony przez $3$.",
+     "work": "$x=\\frac{5y}{3}$"
+    },
+    {
+     "explain": "Podstawiamy do wyrażenia i skracamy $y$.",
+     "work": "$\\frac{x}{x+y}=\\frac{\\frac{5y}{3}}{\\frac{8y}{3}}=\\frac{5}{8}$"
+    }
+   ],
+   "answer": "$\\frac{5}{8}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{8}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $x$ przez $y$?",
+     "options": [
+      {
+       "text": "$\\frac{5y}{3}$"
+      },
+      {
+       "text": "$\\frac{3y}{5}$"
+      },
+      {
+       "text": "$y + \\frac{5}{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$x=\\frac{5y}{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wartość wyrażenia. Ułamek wpisz jako a/b.",
+     "answer": 0.625,
+     "explain": "$\\frac{5}{8}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "zaleznosc"
+   ],
+   "sketch": {
+    "alt": "Z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x = 5y"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: zapisywanie wyrażenia z treści zadania. Dane i treść zmienione.",
+   "problem": "Za wynajem roweru płaci się $8$ zł opłaty startowej i $5$ zł za każdą godzinę. Zapisz wyrażenie na koszt wynajmu na $t$ godzin i oblicz koszt wynajmu na $6$ godzin.",
+   "solution": [
+    {
+     "explain": "Opłata startowa jest stała, a za każdą godzinę dochodzi $5$ zł.",
+     "work": "$K=8+5t$"
+    },
+    {
+     "explain": "Podstawiamy $t=6$.",
+     "work": "$K=8+5\\cdot6=38$ zł"
+    }
+   ],
+   "answer": "$K=8+5t$, $38$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $K=8+5t$, $38$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Które wyrażenie opisuje koszt?",
+     "options": [
+      {
+       "text": "$8+5t$"
+      },
+      {
+       "text": "$13t$"
+      },
+      {
+       "text": "$5+8t$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Stała opłata plus $5$ zł razy liczba godzin.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz koszt dla $t=6$.",
+     "answer": 38,
+     "explain": "$8+30=38$.",
+     "step": 1,
+     "suffix": "$\\text{ zł}$"
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Wyrażenie z treści",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K=8+5t"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: zapisywanie wyrażenia z treści zadania. Dane i treść zmienione.",
+   "problem": "Kasia ma $k$ lat. Jej brat jest o $4$ lata starszy, a mama jest dwa razy starsza od brata. Zapisz wiek mamy wyrażeniem i oblicz go dla $k=15$.",
+   "solution": [
+    {
+     "explain": "Brat jest o $4$ lata starszy od Kasi.",
+     "work": "$k+4$"
+    },
+    {
+     "explain": "Mama jest dwa razy starsza od brata: mnożymy cały wiek brata.",
+     "work": "$2(k+4)=2k+8$"
+    },
+    {
+     "explain": "Podstawiamy $k=15$.",
+     "work": "$2\\cdot15+8=38$"
+    }
+   ],
+   "answer": "$2(k+4)$, $38$ lat",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2(k+4)$, $38$ lat."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać wiek mamy?",
+     "options": [
+      {
+       "text": "$2(k+4)$"
+      },
+      {
+       "text": "$2k+4$"
+      },
+      {
+       "text": "$k+8$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Dwa razy cały wiek brata.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wiek mamy dla $k=15$.",
+     "answer": 38,
+     "explain": "$2\\cdot19=38$.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Wyrażenie z treści",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "k+4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: zapisywanie wyrażenia z treści zadania. Dane i treść zmienione.",
+   "problem": "Prostokątna działka ma szerokość $x$ m, a długość o $10$ m większą. Zapisz wyrażeniem obwód działki i oblicz go dla $x=15$.",
+   "solution": [
+    {
+     "explain": "Długość to szerokość plus $10$.",
+     "work": "$x+10$"
+    },
+    {
+     "explain": "Obwód to dwa razy szerokość plus dwa razy długość.",
+     "work": "$L=2x+2(x+10)=4x+20$"
+    },
+    {
+     "explain": "Podstawiamy $x=15$.",
+     "work": "$L=60+20=80$ m"
+    }
+   ],
+   "answer": "$L=4x+20$, $80$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=4x+20$, $80$ m."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Ile wynosi obwód?",
+     "options": [
+      {
+       "text": "$4x+20$"
+      },
+      {
+       "text": "$2x+10$"
+      },
+      {
+       "text": "$4x+10$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$2x+2x+20$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz obwód dla $x=15$.",
+     "answer": 80,
+     "explain": "$4\\cdot15+20=80$.",
+     "step": 2,
+     "suffix": "$\\text{ m}$"
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Wyrażenie z treści",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x+10"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: zapisywanie wyrażenia z treści zadania. Dane i treść zmienione.",
+   "problem": "Telefon kosztuje $x$ zł. W promocji cenę obniżono o $15\\%$, a do zakupu dolicza się $20$ zł za dostawę. Zapisz wyrażenie na koszt zakupu i oblicz go dla $x=800$.",
+   "solution": [
+    {
+     "explain": "Po obniżce o $15\\%$ zostaje $85\\%$ ceny.",
+     "work": "$0{,}85x$"
+    },
+    {
+     "explain": "Doliczamy dostawę.",
+     "work": "$K=0{,}85x+20$"
+    },
+    {
+     "explain": "Podstawiamy $x=800$.",
+     "work": "$K=680+20=700$ zł"
+    }
+   ],
+   "answer": "$K=0{,}85x+20$, $700$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $K=0{,}85x+20$, $700$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Ile kosztuje telefon po obniżce?",
+     "options": [
+      {
+       "text": "$0{,}85x$"
+      },
+      {
+       "text": "$0{,}15x$"
+      },
+      {
+       "text": "$x-15$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Zostaje $85\\%$ ceny.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz koszt zakupu dla $x=800$.",
+     "answer": 700,
+     "explain": "$680+20=700$.",
+     "step": 2,
+     "suffix": "$\\text{ zł}$"
+    }
+   ],
+   "formulas": [
+    "podstawianie"
+   ],
+   "sketch": {
+    "alt": "Wyrażenie z treści",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0{,}85x"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}

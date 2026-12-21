@@ -1,0 +1,4579 @@
+{
+ "schemaVersion": 1,
+ "id": "wyrazenia-dowody-algebraiczne",
+ "module": {
+  "number": 2,
+  "title": "Wyrażenia algebraiczne"
+ },
+ "title": "Dowody algebraiczne",
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "Wyrażenia algebraiczne: przekształca wyrażenia algebraiczne, stosując wzory skróconego mnożenia",
+  "Rozumowanie i argumentacja: przeprowadza proste dowody algebraiczne (równości i nierówności)"
+ ],
+ "examContext": "W każdym arkuszu matury podstawowej jest zadanie „wykaż, że…” za 2 punkty. W formule 2023 najczęściej to dowód podzielności (osobna lekcja w dziale Liczby), ale bywają też dowody nierówności typu $a^2+b^2+5\\geq2a+4b$ albo „wyrażenie jest dodatnie dla każdego $x$”. Wszystkie opierają się na wzorach skróconego mnożenia i fakcie, że kwadrat jest nieujemny. Nawet za pierwszy dobry krok (np. przeniesienie i zwinięcie kwadratu) dostaje się punkt.",
+ "goals": [
+  "Rozumieć, czym różni się dowód od sprawdzenia na przykładach.",
+  "Wykazywać równości przekształcaniem jednej strony.",
+  "Dowodzić nierówności przez sprowadzenie do kwadratu.",
+  "Korzystać z warunków typu $a+b=5$, $ab=3$."
+ ],
+ "formulas": {
+  "kwadrat-nieujemny": {
+   "name": "Kwadrat nie jest ujemny",
+   "tex": "a^2\\ge0\\ \\text{dla każdego } a\\in\\mathbb{R}",
+   "note": "kwadrat liczby rzeczywistej jest dodatni albo równy zero; to podstawa większości dowodów"
+  },
+  "kwadrat-sumy": {
+   "name": "Kwadrat sumy (karta CKE)",
+   "tex": "(a+b)^2=a^2+2ab+b^2",
+   "note": "kwadrat pierwszego, plus podwojony iloczyn, plus kwadrat drugiego"
+  },
+  "kwadrat-roznicy": {
+   "name": "Kwadrat różnicy (karta CKE)",
+   "tex": "(a-b)^2=a^2-2ab+b^2",
+   "note": "jak kwadrat sumy, tylko podwojony iloczyn z minusem; ostatni wyraz zawsze z plusem"
+  },
+  "roznica-kwadratow": {
+   "name": "Różnica kwadratów (karta CKE)",
+   "tex": "a^2-b^2=(a-b)(a+b)",
+   "note": "iloczyn różnicy i sumy tych samych liczb daje różnicę ich kwadratów"
+  },
+  "srednie": {
+   "name": "Ważna nierówność",
+   "tex": "a^2+b^2\\ge 2ab\\iff (a-b)^2\\ge0",
+   "note": "przenosisz $2ab$ na lewą stronę i zwijasz wzór skróconego mnożenia"
+  },
+  "nawias-minus": {
+   "name": "Minus przed nawiasem",
+   "tex": "-(a-b+c)=-a+b-c",
+   "note": "nawias poprzedzony minusem opuszczasz, zmieniając znak każdego wyrazu w środku"
+  },
+  "mnozenie-sum": {
+   "name": "Mnożenie sum",
+   "tex": "(a+b)(c+d)=ac+ad+bc+bd",
+   "note": "każdy wyraz pierwszego nawiasu mnożysz przez każdy wyraz drugiego, potem redukujesz"
+  }
+ },
+ "sections": [
+  {
+   "id": "jak-wyglada",
+   "title": "Jak wygląda dowód „wykaż, że…”?",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/schemat-dowodu.svg",
+     "alt": "Schemat dowodu: założenie (co wiemy) → teza (co pokazać) → przekształcenia równoważne → oczywista prawda, np. (a − b)² ≥ 0 → wniosek „co kończy dowód”.",
+     "caption": "Dowód to łańcuch kroków od tego, co wiemy, do tego, co mamy pokazać."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W zadaniach „**wykaż, że…**” nie liczysz jednego wyniku, tylko pokazujesz, że coś jest prawdą **dla wszystkich** liczb.\n\n**Przykład za mało:** sprawdzenie dla $a=1$ i $b=2$ niczego nie dowodzi – może dla innych liczb jest inaczej.\n\nDowód ma części:\n\n- **Założenie** – co wiemy (np. $a$ i $b$ to dowolne liczby rzeczywiste).\n- **Teza** – co mamy pokazać (np. $(a+b)^2-(a-b)^2=4ab$).\n- **Przekształcenia** – kolejne kroki, które wynikają z poprzednich.\n- **Wniosek** – zdanie „co kończy dowód”.\n\n**Sposób 1: przekształcamy jedną stronę**, aż dostaniemy drugą:\n\n\n$$\nL=(a+b)^2-(a-b)^2=a^2+2ab+b^2-(a^2-2ab+b^2)=4ab=P.\n$$\n\n\n**Sposób 2 (nierówności): przenosimy wszystko na jedną stronę** i dochodzimy do oczywistej prawdy, np. $(a-b)^2\\geq0$. Każdy krok musi być **równoważny** (działa w obie strony).",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "równość",
+      "$L=\\ldots=P$",
+      "przekształcasz lewą stronę, aż dostaniesz prawą"
+     ],
+     [
+      "nierówność",
+      "$L-P\\geq0\\iff(\\ldots)^2\\geq0$",
+      "przenosisz wszystko na lewo i szukasz kwadratu"
+     ],
+     [
+      "zakończenie",
+      "„co kończy dowód”",
+      "piszesz wniosek słowami"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Co to jest dowód?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na 3 prostych przykładach różnicę między sprawdzeniem na liczbach a dowodem. Potem zapytaj mnie, czy dane „rozwiązanie” jest dowodem."
+    },
+    {
+     "label": "Pierwszy dowód",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poprowadź mnie przez dowód równości (n + 1)² − n² = 2n + 1. Zadawaj pytania, nie podawaj od razu kroków."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Uczeń sprawdził nierówność $a^2+1\\geq2a$ dla $a=0$, $a=1$ i $a=5$. Czy to dowód?",
+     "options": [
+      "tak, trzy przykłady wystarczą",
+      "nie, przykłady nie dowodzą dla wszystkich $a$",
+      "tak, bo $a=0$ jest najtrudniejsze",
+      "tak, jeśli liczby są różne"
+     ],
+     "answer": 1,
+     "explanation": "Dowód musi działać dla każdej liczby."
+    },
+    {
+     "id": "q1-2",
+     "question": "Co jest tezą w zadaniu „Wykaż, że dla dowolnych liczb $a$, $b$ zachodzi $a^2+b^2\\geq2ab$”?",
+     "options": [
+      "$a,\\ b$ – dowolne liczby",
+      "$a^2+b^2\\geq2ab$",
+      "$(a-b)^2\\geq0$",
+      "$a=b$"
+     ],
+     "answer": 1,
+     "explanation": "Teza to to, co mamy wykazać."
+    },
+    {
+     "id": "q1-3",
+     "question": "Jak kończymy dowód równości przekształcaniem lewej strony?",
+     "options": [
+      "$0=0$",
+      "$L=P$, co kończy dowód",
+      "wynikiem liczbowym",
+      "sprawdzeniem dla $a=1$"
+     ],
+     "answer": 1,
+     "explanation": "Pokazujemy, że lewa strona równa się prawej."
+    }
+   ]
+  },
+  {
+   "id": "kwadrat-nieujemny",
+   "title": "Kwadrat jest nieujemny",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/kwadrat-nieujemny.svg",
+     "alt": "Wykres x² − 6x + 10 = (x − 3)² + 1: parabola z wierzchołkiem w (3, 1), cała nad osią x. Opis: (x − 3)² ≥ 0 zawsze, więc (x − 3)² + 1 ≥ 1 > 0.",
+     "caption": "Wyrażenie zapisane jako kwadrat plus liczba dodatnia jest zawsze dodatnie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Najważniejszy fakt w dowodach nierówności:\n\n\n$$\np^2\\geq0\\quad\\text{dla każdej liczby }p.\n$$\n\n\nKwadrat liczby nigdy nie jest ujemny. Zero wychodzi tylko wtedy, gdy $p=0$.\n\n**Typ 1: pokaż, że wyrażenie jest zawsze dodatnie.** Zwijamy je do postaci „kwadrat + liczba”:\n\n\n$$\nx^2-6x+10=(x^2-6x+9)+1=(x-3)^2+1.\n$$\n\n\nPonieważ $(x-3)^2\\geq0$, to $(x-3)^2+1\\geq1>0$. **Co kończy dowód.**\n\nJak znaleźć kwadrat? Weź połowę współczynnika przy $x$: przy $-6x$ to $-3$, więc $(x-3)^2=x^2-6x+9$. Brakującą liczbę dopisz i odejmij.\n\n**Typ 2: nierówność z dwiema stronami.** Przenieś wszystko na lewo i szukaj wzoru skróconego mnożenia:\n\n\n$$\na^2+9\\geq6a\\iff a^2-6a+9\\geq0\\iff(a-3)^2\\geq0.\n$$\n\n\nOstatnia nierówność jest prawdziwa, a przekształcenia były równoważne, więc pierwsza też.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwadrat nieujemny",
+      "$p^2\\geq0$",
+      "kwadrat liczby nigdy nie jest ujemny"
+     ],
+     [
+      "dopełnianie do kwadratu",
+      "$x^2+bx+c=\\left(x+\\tfrac b2\\right)^2+c-\\tfrac{b^2}{4}$",
+      "połowa współczynnika przy $x$ idzie do nawiasu"
+     ],
+     [
+      "przykład",
+      "$x^2+4x+7=(x+2)^2+3>0$",
+      "kwadrat + liczba dodatnia"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dopełnianie do kwadratu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi wyrażenia typu x² − 8x + 20, x² + 2x + 5, x² − 10x + 26. Mam zapisać je jako kwadrat + liczba i wyjaśnić, dlaczego są dodatnie. Po jednym."
+    },
+    {
+     "label": "Nierówności z kwadratem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 nierówności typu a² + 16 ≥ 8a, 9a² + 1 ≥ 6a do udowodnienia. Prowadź mnie: przeniesienie, wzór, wniosek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Wyrażenie $x^2-4x+7$ zapisane jako kwadrat plus liczba to",
+     "options": [
+      "$(x-2)^2+3$",
+      "$(x-2)^2+7$",
+      "$(x-4)^2+7$",
+      "$(x+2)^2+3$"
+     ],
+     "answer": 0,
+     "explanation": "$(x-2)^2=x^2-4x+4$, a $7-4=3$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Dla jakiego $a$ wyrażenie $(a-5)^2$ jest równe zero?",
+     "options": [
+      "$a=-5$",
+      "$a=5$",
+      "$a=25$",
+      "dla żadnego"
+     ],
+     "answer": 1,
+     "explanation": "$a-5=0$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Nierówność $a^2+4\\geq4a$ jest równoważna nierówności",
+     "options": [
+      "$(a+2)^2\\geq0$",
+      "$(a-2)^2\\geq0$",
+      "$(a-4)^2\\geq0$",
+      "$a^2\\geq0$"
+     ],
+     "answer": 1,
+     "explanation": "$a^2-4a+4=(a-2)^2$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Najmniejsza wartość wyrażenia $(x+1)^2+5$ to",
+     "options": [
+      "$1$",
+      "$5$",
+      "$6$",
+      "$0$"
+     ],
+     "answer": 1,
+     "explanation": "Kwadrat najmniej daje $0$ (dla $x=-1$), więc minimum to $5$."
+    }
+   ]
+  },
+  {
+   "id": "srednie",
+   "title": "Nierówność $a^2+b^2\\geq2ab$",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/srednie.svg",
+     "alt": "Dwa kwadraty a² i b² obok dwóch prostokątów ab: pole kwadratów jest nie mniejsze niż pole prostokątów. a² + b² − 2ab = (a − b)² ≥ 0, równość tylko dla a = b.",
+     "caption": "Suma kwadratów dwóch liczb jest nie mniejsza od ich podwojonego iloczynu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Klasyczna nierówność, z której wyprowadza się wiele innych:\n\n\n$$\na^2+b^2\\geq2ab\\quad\\text{dla dowolnych liczb }a,\\ b.\n$$\n\n\n**Dowód:** przenosimy $2ab$ na lewo:\n\n\n$$\na^2+b^2-2ab\\geq0\\iff(a-b)^2\\geq0.\n$$\n\n\nTo prawda, bo kwadrat jest nieujemny. Równość zachodzi tylko dla $a=b$.\n\n**Wnioski, które też pojawiają się na maturze:**\n\n- $(a+b)^2\\geq4ab$ – bo $(a+b)^2-4ab=(a-b)^2$.\n- Dla $a,\\ b>0$: $\\frac{a+b}{2}\\geq\\sqrt{ab}$ (średnia arytmetyczna nie jest mniejsza od geometrycznej).\n- Dla $a>0$: $a+\\frac1a\\geq2$ – bo po pomnożeniu przez $a>0$ dostajemy $a^2+1\\geq2a$, czyli $(a-1)^2\\geq0$.\n\nUwaga: mnożyć obie strony nierówności przez $a$ wolno tylko wtedy, gdy **wiemy, że $a>0$**. Inaczej znak nierówności mógłby się zmienić.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "suma kwadratów",
+      "$a^2+b^2\\geq2ab$",
+      "bo $(a-b)^2\\geq0$"
+     ],
+     [
+      "kwadrat sumy",
+      "$(a+b)^2\\geq4ab$",
+      "bo $(a+b)^2-4ab=(a-b)^2$"
+     ],
+     [
+      "średnie (dla $a,b>0$)",
+      "$\\frac{a+b}{2}\\geq\\sqrt{ab}$",
+      "średnia arytmetyczna ≥ geometryczna"
+     ],
+     [
+      "liczba i odwrotność",
+      "$a+\\frac1a\\geq2\\ \\ (a>0)$",
+      "równość dla $a=1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dowód krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poprowadź mnie przez dowód, że a² + b² ≥ 2ab, a potem że (a + b)² ≥ 4ab. Pytaj o każdy krok."
+    },
+    {
+     "label": "Gdzie to się przydaje?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 3 zastosowania nierówności a + 1/a ≥ 2 i średnich (np. najmniejszy obwód prostokąta o danym polu)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Nierówność $a^2+b^2\\geq2ab$ jest równoważna nierówności",
+     "options": [
+      "$(a+b)^2\\geq0$",
+      "$(a-b)^2\\geq0$",
+      "$a^2\\geq b^2$",
+      "$ab\\geq0$"
+     ],
+     "answer": 1,
+     "explanation": "$a^2-2ab+b^2=(a-b)^2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Dla jakich $a,\\ b$ zachodzi równość $a^2+b^2=2ab$?",
+     "options": [
+      "dla $a=b$",
+      "dla $a=-b$",
+      "dla $a=0$",
+      "nigdy"
+     ],
+     "answer": 0,
+     "explanation": "$(a-b)^2=0\\iff a=b$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Najmniejsza wartość $a+\\frac1a$ dla $a>0$ to",
+     "options": [
+      "$1$",
+      "$2$",
+      "$0$",
+      "$\\frac12$"
+     ],
+     "answer": 1,
+     "explanation": "$a+\\frac1a\\geq2$, równość dla $a=1$."
+    }
+   ]
+  },
+  {
+   "id": "warunek",
+   "title": "Wykorzystaj warunek z treści",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/warunek.svg",
+     "alt": "Wiadomo: a + b = 5, ab = 3. Chcemy a² + b². Ze wzoru (a + b)² = a² + 2ab + b² wynika a² + b² = (a + b)² − 2ab = 25 − 6 = 19.",
+     "caption": "Nie musisz znać $a$ i $b$ – wystarczy zapisać szukane wyrażenie przez to, co dane."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem treść podaje **warunek**, np. $a+b=5$ i $ab=3$, a pyta o $a^2+b^2$. Nie trzeba (i często się nie da) wyliczać $a$ i $b$. Zapisujemy szukane wyrażenie **za pomocą danych**:\n\n\n$$\na^2+b^2=(a+b)^2-2ab=5^2-2\\cdot3=19.\n$$\n\n\nNajczęstsze przekształcenia:\n\n- $a^2+b^2=(a+b)^2-2ab$,\n- $(a-b)^2=(a+b)^2-4ab$,\n- $\\frac1a+\\frac1b=\\frac{a+b}{ab}$.\n\n**Dowody z warunkiem.** „Wykaż, że jeżeli $a+b=1$, to $a^2+b^2\\geq\\frac12$.” Z warunku $b=1-a$, więc\n\n\n$$\na^2+(1-a)^2=2a^2-2a+1=2\\left(a-\\tfrac12\\right)^2+\\tfrac12\\geq\\tfrac12.\n$$\n\n\nPomysł: **z warunku wyznacz jedną literę** i podstaw – zostaje wyrażenie z jedną zmienną, które zwijasz do kwadratu.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "suma kwadratów przez sumę i iloczyn",
+      "$a^2+b^2=(a+b)^2-2ab$",
+      "z kwadratu sumy odejmujesz podwojony iloczyn"
+     ],
+     [
+      "kwadrat różnicy przez sumę i iloczyn",
+      "$(a-b)^2=(a+b)^2-4ab$",
+      "odejmujesz cztery iloczyny"
+     ],
+     [
+      "suma odwrotności",
+      "$\\frac1a+\\frac1b=\\frac{a+b}{ab}$",
+      "wspólny mianownik $ab$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Warunki a + b i ab",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi dane typu a + b = 7, ab = 10 i pytaj o a² + b², (a − b)², 1/a + 1/b. Po jednym pytaniu, z poprawianiem."
+    },
+    {
+     "label": "Dowód z warunkiem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poprowadź mnie przez dowód: jeżeli a + b = 2, to ab ≤ 1. Podpowiedz, żeby wyznaczyć b z warunku."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Wiadomo, że $a+b=4$ i $ab=1$. Ile wynosi $a^2+b^2$?",
+     "options": [
+      "$16$",
+      "$14$",
+      "$18$",
+      "$15$"
+     ],
+     "answer": 1,
+     "explanation": "$16-2\\cdot1=14$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Wiadomo, że $a+b=6$ i $ab=5$. Ile wynosi $(a-b)^2$?",
+     "options": [
+      "$16$",
+      "$26$",
+      "$36$",
+      "$11$"
+     ],
+     "answer": 0,
+     "explanation": "$36-4\\cdot5=16$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Wiadomo, że $a+b=3$ i $ab=2$. Ile wynosi $\\frac1a+\\frac1b$?",
+     "options": [
+      "$\\frac23$",
+      "$\\frac32$",
+      "$5$",
+      "$1$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{a+b}{ab}=\\frac32$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: dowody bez liczenia",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/ciekawostki-dowody.svg",
+     "alt": "Trzy ramki: Pitagoras w kwadracie – cztery trójkąty w kwadracie o boku a + b dają a² + b² = c²; ogrodzenie – ze sznurka długości 4a największy prostokąt to kwadrat; średnie – (a + b)/2 ≥ √(ab).",
+     "caption": "Algebraiczne nierówności mają piękne interpretacje geometryczne."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Dowód twierdzenia Pitagorasa.** W kwadracie o boku $a+b$ układamy cztery trójkąty prostokątne o przyprostokątnych $a$, $b$. W środku zostaje kwadrat o boku $c$. Pole: $(a+b)^2=4\\cdot\\frac{ab}{2}+c^2$, więc $a^2+2ab+b^2=2ab+c^2$, czyli $a^2+b^2=c^2$.\n- **Największe pole przy danym obwodzie.** Prostokąt o bokach $x$, $y$ i obwodzie $4a$ ma $x+y=2a$. Z nierówności $(x+y)^2\\geq4xy$ wychodzi $xy\\leq a^2$ – największe pole ma kwadrat. Dlatego pszczoły i architekci lubią „okrągłe” kształty.\n- **Dowody bez słów.** Wiele nierówności można „zobaczyć” na rysunku – są całe książki takich dowodów (ang. *proofs without words*).\n- **Komputery sprawdzają dowody.** Programy takie jak Lean potrafią sprawdzić, czy każdy krok dowodu jest poprawny.",
+   "aiPrompts": [
+    {
+     "label": "Pitagoras z rysunku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi krok po kroku dowód twierdzenia Pitagorasa z czterema trójkątami w kwadracie o boku a + b. Zadawaj mi pytania po drodze."
+    },
+    {
+     "label": "Największe pole",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi, dlaczego ze wszystkich prostokątów o obwodzie 20 największe pole ma kwadrat. Użyj nierówności (x + y)² ≥ 4xy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Prostokąt ma obwód $20$. Jakie największe pole może mieć?",
+     "options": [
+      "$20$",
+      "$25$",
+      "$100$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "Kwadrat o boku $5$: pole $25$."
+    },
+    {
+     "id": "q5-2",
+     "question": "W dowodzie Pitagorasa $(a+b)^2=4\\cdot\\frac{ab}{2}+c^2$. Co wychodzi po uproszczeniu?",
+     "options": [
+      "$a^2+b^2=c^2$",
+      "$2ab=c^2$",
+      "$a+b=c$",
+      "$a^2-b^2=c^2$"
+     ],
+     "answer": 0,
+     "explanation": "$a^2+2ab+b^2=2ab+c^2$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Średnia arytmetyczna liczb $4$ i $9$ to $6{,}5$. Ile wynosi ich średnia geometryczna?",
+     "options": [
+      "$6{,}5$",
+      "$6$",
+      "$36$",
+      "$5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt{36}=6\\leq6{,}5$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/wyrazenia/pulapki-dowody.svg",
+     "alt": "Pięć błędów: sprawdzenie dla a = 1, b = 2 to nie dowód; zaczynanie od tezy i dochodzenie do 0 = 0 bez równoważności; (a − b)² ≥ 0 jest prawdą dla każdych a, b, nie tylko a > b; dzielenie przez x, które może być 0 lub ujemne; brak wniosku na końcu.",
+     "caption": "Dowód ma być ogólny, a każdy krok uzasadniony."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Za co egzaminator nie da punktów:\n\n1. **Przykład zamiast dowodu.** Sprawdzenie dla kilku liczb nie jest dowodem.\n2. **Kroki tylko w jedną stronę.** Gdy zaczynasz od tezy, każdy krok musi być równoważny ($\\iff$). Mnożenie przez $0$ albo podnoszenie do kwadratu może zepsuć równoważność.\n3. **Dzielenie przez wyrażenie z literą.** Dzielenie przez $x$ wolno tylko, gdy $x\\neq0$; przy nierówności trzeba też znać znak $x$.\n4. **Zły kwadrat.** $a^2+9\\geq6a$ to $(a-3)^2\\geq0$, a nie $(a+3)^2$.\n5. **Fałszywe „uzasadnienie”.** $(a-b)^2\\geq0$ jest prawdą dla **każdych** $a$, $b$, nie tylko dla $a>b$.\n6. **Brak wniosku.** Na końcu napisz, co wykazałeś: „co kończy dowód”.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "dla $a=2$ działa, więc prawda",
+      "przekształcenie ogólne",
+      "przykład to nie dowód"
+     ],
+     [
+      "$a^2+4\\geq4a\\iff(a+2)^2\\geq0$",
+      "$(a-2)^2\\geq0$",
+      "znak środka to minus"
+     ],
+     [
+      "$x^2\\geq x\\ \\Rightarrow\\ x\\geq1$ (dzielę przez $x$)",
+      "nie dzielimy przez $x$ bez znaku",
+      "$x$ może być ujemne lub zerem"
+     ],
+     [
+      "$(a-b)^2\\geq0$, bo $a>b$",
+      "bo kwadrat jest nieujemny",
+      "działa dla wszystkich"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Oceń mój dowód",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi „dowody” zrobione przez ucznia, część z typowymi błędami (przykład zamiast dowodu, dzielenie przez x, zły kwadrat, brak wniosku). Mam ocenić, ile punktów (0–2) dałby egzaminator i dlaczego."
+    },
+    {
+     "label": "Test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: dowody algebraiczne: wykazywanie równości i nierówności, kwadrat liczby jest nieujemny, warunki typu a + b = 5. Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadaj mi 5 pytań ABCD o poprawność kroków w dowodach algebraicznych."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Który krok jest błędny w „dowodzie” $x^2\\geq x$?",
+     "options": [
+      "$x^2-x\\geq0$",
+      "dzielimy przez $x$: $x\\geq1$",
+      "$x(x-1)\\geq0$",
+      "żaden"
+     ],
+     "answer": 1,
+     "explanation": "Dzielenie przez $x$ bez znajomości znaku. Zresztą nierówność jest fałszywa dla $x=\\frac12$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Nierówność $4a^2+1\\geq4a$ jest równoważna",
+     "options": [
+      "$(2a+1)^2\\geq0$",
+      "$(2a-1)^2\\geq0$",
+      "$(4a-1)^2\\geq0$",
+      "$(a-1)^2\\geq0$"
+     ],
+     "answer": 1,
+     "explanation": "$4a^2-4a+1=(2a-1)^2$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ile punktów dostanie dowód: „dla $a=3$: $9+1\\geq6$, więc $a^2+1\\geq2a$”?",
+     "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "zależy od $a$"
+     ],
+     "answer": 0,
+     "explanation": "To tylko jeden przykład."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Równość – przekształcamy lewą stronę",
+   "problem": "Wykaż, że dla dowolnych liczb $a$, $b$ zachodzi $(a+b)^2-(a-b)^2=4ab$.",
+   "steps": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(a+b)^2-(a-b)^2=a^{2}+2ab+b^{2}-(a^{2}-2ab+b^{2})$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=4ab$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=4ab=P$"
+    }
+   ],
+   "answer": "$L=4ab=P$",
+   "sketch": {
+    "alt": "Rozwiń oba kwadraty",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + 2ab + b² − (a² − 2ab + b²)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Wyrażenie zawsze dodatnie",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}-6x+10$ jest dodatnie.",
+   "steps": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a-b)^2$ z $a=x$ i $b=3$.",
+     "work": "$(x-3)^2=x^{2}-6x+9$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $9$, żeby zwinąć wzór.",
+     "work": "$x^{2}-6x+10=x^{2}-6x+9+1=(x-3)^2+1$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x-3)^2\\geq0\\ \\Rightarrow\\ (x-3)^2+1\\geq1>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}-6x+10>0$"
+    }
+   ],
+   "answer": "$x^{2}-6x+10=(x-3)^2+1>0$",
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x² − 6x + 9 = (x − 3)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Nierówność – przenosimy na jedną stronę",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi $a^{2}+9\\geq 6a$.",
+   "steps": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$a^{2}+9-6a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $a$, drugi $3$, środek $2\\cdot a\\cdot 3=6a$.",
+     "work": "$(a-3)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(a-3)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=3$.",
+     "work": "$a^{2}+9\\geq 6a$"
+    }
+   ],
+   "answer": "$(a-3)^2\\geq0$ – prawda",
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² − 6a + 9 = (a − 3)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Klasyczna nierówność",
+   "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ zachodzi $a^2+b^2\\geq2ab$.",
+   "steps": [
+    {
+     "explain": "Przenosimy $2ab$ na lewą stronę.",
+     "work": "$a^2+b^2-2ab\\geq0$"
+    },
+    {
+     "explain": "Zwijamy wzór na kwadrat różnicy.",
+     "work": "$(a-b)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny, a przekształcenia były równoważne. Równość tylko dla $a=b$.",
+     "work": "$a^2+b^2\\geq2ab$"
+    }
+   ],
+   "answer": "$(a-b)^2\\geq0$",
+   "sketch": {
+    "alt": "Kwadrat różnicy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² − 2ab + b² = (a − b)²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednie",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Warunek z treści",
+   "problem": "Liczby $a$, $b$ spełniają warunki $a+b=5$ i $ab=3$. Oblicz $a^2+b^2$.",
+   "steps": [
+    {
+     "explain": "Zapisujemy wzór na kwadrat sumy i wyznaczamy z niego szukane wyrażenie.",
+     "work": "$(a+b)^2=a^2+2ab+b^2\\ \\Rightarrow\\ a^2+b^2=(a+b)^2-2ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$a^2+b^2=5^2-2\\cdot3=25-6=19$"
+    }
+   ],
+   "answer": "$19$",
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + b² = (a + b)² − 2ab"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Dowód z warunkiem",
+   "problem": "Wykaż, że jeżeli $a+b=1$, to $a^2+b^2\\geq\\frac12$.",
+   "steps": [
+    {
+     "explain": "Z warunku wyznaczamy $b$.",
+     "work": "$b=1-a$"
+    },
+    {
+     "explain": "Podstawiamy do wyrażenia i rozwijamy.",
+     "work": "$a^2+b^2=a^2+(1-a)^2=2a^2-2a+1$"
+    },
+    {
+     "explain": "Przenosimy $\\frac12$ na lewo i wyłączamy $2$.",
+     "work": "$2a^2-2a+1-\\tfrac12=2a^2-2a+\\tfrac12=2\\left(a^2-a+\\tfrac14\\right)=2\\left(a-\\tfrac12\\right)^2$"
+    },
+    {
+     "explain": "Kwadrat jest nieujemny, więc różnica jest $\\geq0$, co kończy dowód.",
+     "work": "$2\\left(a-\\tfrac12\\right)^2\\geq0\\ \\Rightarrow\\ a^2+b^2\\geq\\tfrac12$"
+    }
+   ],
+   "answer": "$a^2+b^2-\\frac12=2\\left(a-\\frac12\\right)^2\\geq0$",
+   "sketch": {
+    "alt": "Wyznacz b z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "b = 1 − a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Liczba i jej odwrotność",
+   "problem": "Wykaż, że dla każdej liczby dodatniej $a$ zachodzi $a+\\frac1a\\geq2$.",
+   "steps": [
+    {
+     "explain": "Liczba $a$ jest dodatnia, więc możemy pomnożyć obie strony przez $a$ – znak nierówności się nie zmienia.",
+     "work": "$a+\\frac1a\\geq2\\iff a^2+1\\geq2a$"
+    },
+    {
+     "explain": "Przenosimy $2a$ na lewo i zwijamy wzór.",
+     "work": "$a^2-2a+1\\geq0\\iff(a-1)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat jest nieujemny – nierówność prawdziwa. Równość dla $a=1$.",
+     "work": "$a+\\frac1a\\geq2$"
+    }
+   ],
+   "answer": "$(a-1)^2\\geq0$",
+   "sketch": {
+    "alt": "Mnożymy przez a > 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + 1 ≥ 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednie",
+    "kwadrat-nieujemny"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczby $a$ i $b$ spełniają warunki $a+b=6$ oraz $ab=4$. Wartość wyrażenia $a^2+b^2$ jest równa",
+   "options": {
+    "A": "$36$",
+    "B": "$28$",
+    "C": "$44$",
+    "D": "$32$"
+   },
+   "answer": "B",
+   "explanation": "$(a+b)^2=a^2+2ab+b^2\\ \\Rightarrow\\ a^2+b^2=(a+b)^2-2ab$ $a^2+b^2=6^2-2\\cdot4=36-8=28$.",
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + b² = (a + b)² − 2ab"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczby $a$ i $b$ spełniają warunki $a+b=7$ oraz $ab=10$. Wartość wyrażenia $(a-b)^2$ jest równa",
+   "options": {
+    "A": "$29$",
+    "B": "$49$",
+    "C": "$89$",
+    "D": "$9$"
+   },
+   "answer": "D",
+   "explanation": "$(a-b)^2=a^2-2ab+b^2=(a^2+2ab+b^2)-4ab=(a+b)^2-4ab$ $(a-b)^2=7^2-4\\cdot10=49-40=9$.",
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a + b)² − 4ab"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczby $a$ i $b$ spełniają warunki $a+b=4$ oraz $ab=3$. Wartość wyrażenia $\\frac1a+\\frac1b$ jest równa",
+   "options": {
+    "A": "$\\frac{3}{4}$",
+    "B": "$\\frac{4}{3}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{1}{3}$"
+   },
+   "answer": "B",
+   "explanation": "$\\frac1a+\\frac1b=\\frac{b+a}{ab}=\\frac{a+b}{ab}$ $\\frac{a+b}{ab}=\\frac{4}{3}=\\frac{4}{3}$.",
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a + b)/(ab)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wyrażenie $x^2-8x+20$ można zapisać jako",
+   "options": {
+    "A": "$(x-4)^2+20$",
+    "B": "$(x+4)^2+4$",
+    "C": "$(x-4)^2+4$",
+    "D": "$(x-8)^2+20$"
+   },
+   "answer": "C",
+   "explanation": "$(x-4)^2=x^2-8x+16$, a $20-16=4$.",
+   "sketch": {
+    "alt": "Połowa współczynnika",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−8 : 2 = −4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Najmniejsza wartość wyrażenia $(x-2)^2+7$ to",
+   "options": {
+    "A": "$7$",
+    "B": "$2$",
+    "C": "$0$",
+    "D": "$9$"
+   },
+   "answer": "A",
+   "explanation": "$(x-2)^2\\geq0$, minimum $0$ dla $x=2$, więc $7$.",
+   "sketch": {
+    "alt": "Kwadrat ≥ 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 2)² ≥ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Nierówność $9a^2+4\\geq12a$ jest równoważna nierówności",
+   "options": {
+    "A": "$(3a+2)^2\\geq0$",
+    "B": "$(9a-2)^2\\geq0$",
+    "C": "$(3a-2)^2\\geq0$",
+    "D": "$(3a-4)^2\\geq0$"
+   },
+   "answer": "C",
+   "explanation": "$9a^2-12a+4=(3a-2)^2$.",
+   "sketch": {
+    "alt": "Kwadrat różnicy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3a)² − 2 · 3a · 2 + 2²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla jakich $a$ i $b$ zachodzi równość $a^2+b^2=2ab$?",
+   "options": {
+    "A": "$a=b$",
+    "B": "$a=-b$",
+    "C": "$a=0\\ \\text{i}\\ b\\neq0$",
+    "D": "$\\text{dla żadnych}$"
+   },
+   "answer": "A",
+   "explanation": "$(a-b)^2=0\\iff a=b$.",
+   "sketch": {
+    "alt": "Równość w nierówności",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − b)² = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Które zdanie jest dowodem, że $a^2+1\\geq2a$ dla każdego $a$?",
+   "options": {
+    "A": "$\\text{dla }a=1:\\ 2\\geq2$",
+    "B": "$a^2-2a+1=(a-1)^2\\geq0$",
+    "C": "$\\text{dla }a=0\\text{ i }a=5\\text{ działa}$",
+    "D": "$a^2\\geq0\\text{, więc }a^2+1\\geq2a$"
+   },
+   "answer": "B",
+   "explanation": "Tylko przekształcenie ogólne do $(a-1)^2\\geq0$ jest dowodem.",
+   "sketch": {
+    "alt": "Przykład to nie dowód",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − 1)² ≥ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wyrażenie $(n+1)^2-(n-1)^2$ jest dla każdego $n$ równe",
+   "options": {
+    "A": "$2$",
+    "B": "$0$",
+    "C": "$2n^{2}+2$",
+    "D": "$4n$"
+   },
+   "answer": "D",
+   "explanation": "$n^2+2n+1-(n^2-2n+1)=4n$.",
+   "sketch": {
+    "alt": "Rozwiń i odejmij",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "n² + 2n + 1 − (n² − 2n + 1)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przekształcanie wyrażeń w dowodzie. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wyrażenie $x^2+10x+30$ dla każdej liczby $x$ jest",
+   "options": {
+    "A": "$\\text{ujemne}$",
+    "B": "$\\text{równe zero dla }x=-5$",
+    "C": "$\\text{dodatnie}$",
+    "D": "$\\text{dodatnie tylko dla }x>0$"
+   },
+   "answer": "C",
+   "explanation": "$(x+5)^2+5\\geq5>0$.",
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 5)² + 5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczby $a$, $b$ spełniają $a+b=8$ i $ab=15$. Oblicz $a^2+b^2$.",
+   "answer": 34,
+   "answerLatex": "$34$",
+   "explanation": "$64-30=34$.",
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a + b)² − 2ab"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Podaj najmniejszą wartość wyrażenia $x^2-2x+6$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "$(x-1)^2+5$, minimum $5$ dla $x=1$.",
+   "sketch": {
+    "alt": "Dopełnij do kwadratu",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 1)² + 5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczby $a$, $b$ spełniają $a-b=3$ i $ab=4$. Oblicz $a^2+b^2$.",
+   "answer": 17,
+   "answerLatex": "$17$",
+   "explanation": "$a^2+b^2=(a-b)^2+2ab=9+8=17$.",
+   "sketch": {
+    "alt": "Kwadrat różnicy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − b)² + 2ab"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Prostokąt ma obwód $36$. Jakie największe pole może mieć?",
+   "answer": 81,
+   "answerLatex": "$81$",
+   "explanation": "$x+y=18$, $xy\\leq\\left(\\frac{18}{2}\\right)^2=81$ – kwadrat o boku $9$.",
+   "sketch": {
+    "alt": "Najlepiej kwadrat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok 9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dla jakiego $x$ wyrażenie $(2x-6)^2+1$ przyjmuje najmniejszą wartość?",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Kwadrat jest zerem dla $2x-6=0$, czyli $x=3$.",
+   "sketch": {
+    "alt": "Kwadrat = 0",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x − 6 = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-nieujemny"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ zachodzi $(a+b)^2+(a-b)^2=2(a^2+b^2)$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(a+b)^2+(a-b)^2=a^{2}+2ab+b^{2}+(a^{2}-2ab+b^{2})$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=2a^{2}+2b^{2}$"
+    },
+    {
+     "explain": "Wyłączamy $2$ przed nawias. Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=2a^2+2b^2=2(a^2+b^2)=P$"
+    }
+   ],
+   "answer": "$L=2(a^2+b^2)=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawne rozwinięcie obu kwadratów."
+    },
+    {
+     "points": 2,
+     "criterion": "Redukcja i zapis $L=P$ z wnioskiem."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$a^{2}+2ab-b^{2}$"
+      },
+      {
+       "text": "$a^{2}+2ab+b^{2}$"
+      },
+      {
+       "text": "$a^{2}+2ab+b^{2}+2$"
+      },
+      {
+       "text": "$2a^{2}+4ab+2b^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$2a^{2}+2b^{2}+2$"
+      },
+      {
+       "text": "$2a^{2}+2b^{2}$"
+      },
+      {
+       "text": "$-2a^{2}-2b^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$2a^{2}+2b^{2}$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rozwiń i dodaj",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a² + 2ab + b² + a² − 2ab + b²"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ zachodzi $a^2+b^2+5\\geq2a+4b$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę.",
+     "work": "$a^2+b^2-2a-4b+5\\geq0$"
+    },
+    {
+     "explain": "Grupujemy wyrazy z $a$ i z $b$, a $5$ rozbijamy na $1+4$.",
+     "work": "$(a^2-2a+1)+(b^2-4b+4)\\geq0$"
+    },
+    {
+     "explain": "Zwijamy dwa kwadraty różnicy.",
+     "work": "$(a-1)^2+(b-2)^2\\geq0$"
+    },
+    {
+     "explain": "Suma dwóch kwadratów jest nieujemna, przekształcenia były równoważne, co kończy dowód.",
+     "work": "$a^2+b^2+5\\geq2a+4b$"
+    }
+   ],
+   "answer": "$(a-1)^2+(b-2)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zapisanie lewej strony w postaci $(a-1)^2+(b-2)^2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Uzasadnienie nieujemności i wniosek."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak rozbić liczbę $5$, żeby powstały dwa kwadraty?",
+     "options": [
+      {
+       "text": "$2+3$"
+      },
+      {
+       "text": "$1+4$"
+      },
+      {
+       "text": "$0+5$"
+      },
+      {
+       "text": "$5+0$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$a^2-2a+1$ i $b^2-4b+4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Jaką postać ma lewa strona?",
+     "options": [
+      {
+       "text": "$(a+1)^2+(b+2)^2$"
+      },
+      {
+       "text": "$(a-1)^2+(b-4)^2$"
+      },
+      {
+       "text": "$(a-2)^2+(b-1)^2$"
+      },
+      {
+       "text": "$(a-1)^2+(b-2)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Dwa kwadraty różnicy.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego $(a-1)^2+(b-2)^2\\geq0$?",
+     "options": [
+      {
+       "text": "$\\text{suma kwadratów jest nieujemna}$"
+      },
+      {
+       "text": "$\\text{bo }a>1$"
+      },
+      {
+       "text": "$\\text{bo }b>2$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=b=0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Każdy kwadrat jest $\\geq0$.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa kwadraty",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − 1)² + (b − 2)² ≥ 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej (np. maj 2015, 2019). Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wykaż, że jeżeli liczby rzeczywiste $a$, $b$ spełniają warunek $a+b=4$, to $ab\\leq4$.",
+   "solution": [
+    {
+     "explain": "Z warunku wyznaczamy $b$.",
+     "work": "$b=4-a$"
+    },
+    {
+     "explain": "Podstawiamy do iloczynu.",
+     "work": "$ab=a(4-a)=4a-a^2$"
+    },
+    {
+     "explain": "Badamy różnicę $4-ab$ i zwijamy kwadrat.",
+     "work": "$4-ab=a^2-4a+4=(a-2)^2\\geq0$"
+    },
+    {
+     "explain": "Różnica jest nieujemna, więc $ab\\leq4$, co kończy dowód. Równość dla $a=b=2$.",
+     "work": "$ab\\leq4$"
+    }
+   ],
+   "answer": "$4-ab=(a-2)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyznaczenie $b=4-a$ i zapisanie $ab$ jako $4a-a^2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Zapisanie $4-ab=(a-2)^2\\geq0$ i wniosek."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wyznaczyć $b$ z warunku $a+b=4$?",
+     "options": [
+      {
+       "text": "$b=a-4$"
+      },
+      {
+       "text": "$b=4+a$"
+      },
+      {
+       "text": "$b=4-a$"
+      },
+      {
+       "text": "$b=\\frac4a$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Odejmujemy $a$ od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Ile wynosi $4-ab$ po podstawieniu?",
+     "options": [
+      {
+       "text": "$(a-2)^2$"
+      },
+      {
+       "text": "$(a+2)^2$"
+      },
+      {
+       "text": "$a^2-4$"
+      },
+      {
+       "text": "$(a-4)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$4-4a+a^2=(a-2)^2$.",
+     "step": 2
+    },
+    {
+     "kind": "choice",
+     "question": "Jaki wniosek?",
+     "options": [
+      {
+       "text": "$4-ab\\geq0\\text{, więc }ab\\leq4$"
+      },
+      {
+       "text": "$ab=4$"
+      },
+      {
+       "text": "$ab\\geq4$"
+      },
+      {
+       "text": "$a=2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat jest nieujemny.",
+     "step": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Wyznacz b z warunku",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "b = 4 − a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności z warunkiem. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}-4x+9$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a-b)^2$ z $a=x$ i $b=2$.",
+     "work": "$(x-2)^2=x^{2}-4x+4$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $4$, żeby zwinąć wzór.",
+     "work": "$x^{2}-4x+9=x^{2}-4x+4+5=(x-2)^2+5$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x-2)^2\\geq0\\ \\Rightarrow\\ (x-2)^2+5\\geq5>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}-4x+9>0$"
+    }
+   ],
+   "answer": "$x^{2}-4x+9=(x-2)^2+5>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-2)^2=x^{2}-4x+4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}-4x+9=(x-2)^2+5>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-2)^2$"
+      },
+      {
+       "text": "$(x+2)^2$"
+      },
+      {
+       "text": "$(x-4)^2$"
+      },
+      {
+       "text": "$(x+4)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x-2)^2=x^{2}-4x+4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}-4x+9=(x-2)^2+\\ldots$",
+     "answer": 5,
+     "explain": "$9-4=5$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 2)² + 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}+2x+5$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a+b)^2$ z $a=x$ i $b=1$.",
+     "work": "$(x+1)^2=x^{2}+2x+1$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $1$, żeby zwinąć wzór.",
+     "work": "$x^{2}+2x+5=x^{2}+2x+1+4=(x+1)^2+4$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x+1)^2\\geq0\\ \\Rightarrow\\ (x+1)^2+4\\geq4>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}+2x+5>0$"
+    }
+   ],
+   "answer": "$x^{2}+2x+5=(x+1)^2+4>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+1)^2=x^{2}+2x+1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+2x+5=(x+1)^2+4>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-1)^2$"
+      },
+      {
+       "text": "$(x+2)^2$"
+      },
+      {
+       "text": "$(x+1)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$(x+1)^2=x^{2}+2x+1$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}+2x+5=(x+1)^2+\\ldots$",
+     "answer": 4,
+     "explain": "$5-1=4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 1)² + 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}-10x+27$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a-b)^2$ z $a=x$ i $b=5$.",
+     "work": "$(x-5)^2=x^{2}-10x+25$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $25$, żeby zwinąć wzór.",
+     "work": "$x^{2}-10x+27=x^{2}-10x+25+2=(x-5)^2+2$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x-5)^2\\geq0\\ \\Rightarrow\\ (x-5)^2+2\\geq2>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}-10x+27>0$"
+    }
+   ],
+   "answer": "$x^{2}-10x+27=(x-5)^2+2>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-5)^2=x^{2}-10x+25$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}-10x+27=(x-5)^2+2>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-5)^2$"
+      },
+      {
+       "text": "$(x+5)^2$"
+      },
+      {
+       "text": "$(x-10)^2$"
+      },
+      {
+       "text": "$(x+25)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x-5)^2=x^{2}-10x+25$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}-10x+27=(x-5)^2+\\ldots$",
+     "answer": 2,
+     "explain": "$27-25=2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 5)² + 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}+6x+11$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a+b)^2$ z $a=x$ i $b=3$.",
+     "work": "$(x+3)^2=x^{2}+6x+9$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $9$, żeby zwinąć wzór.",
+     "work": "$x^{2}+6x+11=x^{2}+6x+9+2=(x+3)^2+2$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x+3)^2\\geq0\\ \\Rightarrow\\ (x+3)^2+2\\geq2>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}+6x+11>0$"
+    }
+   ],
+   "answer": "$x^{2}+6x+11=(x+3)^2+2>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+3)^2=x^{2}+6x+9$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+6x+11=(x+3)^2+2>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-3)^2$"
+      },
+      {
+       "text": "$(x+6)^2$"
+      },
+      {
+       "text": "$(x+9)^2$"
+      },
+      {
+       "text": "$(x+3)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+3)^2=x^{2}+6x+9$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}+6x+11=(x+3)^2+\\ldots$",
+     "answer": 2,
+     "explain": "$11-9=2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 3)² + 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}-2x+3$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a-b)^2$ z $a=x$ i $b=1$.",
+     "work": "$(x-1)^2=x^{2}-2x+1$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $1$, żeby zwinąć wzór.",
+     "work": "$x^{2}-2x+3=x^{2}-2x+1+2=(x-1)^2+2$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x-1)^2\\geq0\\ \\Rightarrow\\ (x-1)^2+2\\geq2>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}-2x+3>0$"
+    }
+   ],
+   "answer": "$x^{2}-2x+3=(x-1)^2+2>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-1)^2=x^{2}-2x+1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}-2x+3=(x-1)^2+2>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-1)^2$"
+      },
+      {
+       "text": "$(x+1)^2$"
+      },
+      {
+       "text": "$(x-2)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(x-1)^2=x^{2}-2x+1$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}-2x+3=(x-1)^2+\\ldots$",
+     "answer": 2,
+     "explain": "$3-1=2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 1)² + 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}+8x+17$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a+b)^2$ z $a=x$ i $b=4$.",
+     "work": "$(x+4)^2=x^{2}+8x+16$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $16$, żeby zwinąć wzór.",
+     "work": "$x^{2}+8x+17=x^{2}+8x+16+1=(x+4)^2+1$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x+4)^2\\geq0\\ \\Rightarrow\\ (x+4)^2+1\\geq1>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}+8x+17>0$"
+    }
+   ],
+   "answer": "$x^{2}+8x+17=(x+4)^2+1>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+4)^2=x^{2}+8x+16$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+8x+17=(x+4)^2+1>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-4)^2$"
+      },
+      {
+       "text": "$(x+8)^2$"
+      },
+      {
+       "text": "$(x+16)^2$"
+      },
+      {
+       "text": "$(x+4)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$(x+4)^2=x^{2}+8x+16$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}+8x+17=(x+4)^2+\\ldots$",
+     "answer": 1,
+     "explain": "$17-16=1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 4)² + 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}-12x+40$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a-b)^2$ z $a=x$ i $b=6$.",
+     "work": "$(x-6)^2=x^{2}-12x+36$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $36$, żeby zwinąć wzór.",
+     "work": "$x^{2}-12x+40=x^{2}-12x+36+4=(x-6)^2+4$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x-6)^2\\geq0\\ \\Rightarrow\\ (x-6)^2+4\\geq4>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}-12x+40>0$"
+    }
+   ],
+   "answer": "$x^{2}-12x+40=(x-6)^2+4>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x-6)^2=x^{2}-12x+36$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}-12x+40=(x-6)^2+4>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x+6)^2$"
+      },
+      {
+       "text": "$(x-6)^2$"
+      },
+      {
+       "text": "$(x-12)^2$"
+      },
+      {
+       "text": "$(x+36)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x-6)^2=x^{2}-12x+36$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}-12x+40=(x-6)^2+\\ldots$",
+     "answer": 4,
+     "explain": "$40-36=4$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 6)² + 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód, że wyrażenie jest dodatnie. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ wyrażenie $x^{2}+4x+6$ przyjmuje wartości dodatnie.",
+   "solution": [
+    {
+     "explain": "Chcemy zapisać wyrażenie jako kwadrat plus liczba. Pierwsze dwa wyrazy to początek wzoru $(a+b)^2$ z $a=x$ i $b=2$.",
+     "work": "$(x+2)^2=x^{2}+4x+4$"
+    },
+    {
+     "explain": "Dopisujemy i odejmujemy $4$, żeby zwinąć wzór.",
+     "work": "$x^{2}+4x+6=x^{2}+4x+4+2=(x+2)^2+2$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny. Dodanie liczby dodatniej daje liczbę dodatnią.",
+     "work": "$(x+2)^2\\geq0\\ \\Rightarrow\\ (x+2)^2+2\\geq2>0$"
+    },
+    {
+     "explain": "Wyrażenie jest dodatnie dla każdej liczby rzeczywistej, co kończy dowód.",
+     "work": "$x^{2}+4x+6>0$"
+    }
+   ],
+   "answer": "$x^{2}+4x+6=(x+2)^2+2>0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $(x+2)^2=x^{2}+4x+4$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^{2}+4x+6=(x+2)^2+2>0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jaki kwadrat dwumianu zaczyna się od pierwszych dwóch wyrazów?",
+     "options": [
+      {
+       "text": "$(x-2)^2$"
+      },
+      {
+       "text": "$(x+2)^2$"
+      },
+      {
+       "text": "$(x+4)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$(x+2)^2=x^{2}+4x+4$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Uzupełnij: $x^{2}+4x+6=(x+2)^2+\\ldots$",
+     "answer": 2,
+     "explain": "$6-4=2$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego wyrażenie jest zawsze dodatnie?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat jest}\\geq0\\text{, a dodajemy liczbę dodatnią}$"
+      },
+      {
+       "text": "$\\text{bo współczynnik przy }x^2\\text{ jest dodatni}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }x=0$"
+      },
+      {
+       "text": "$\\text{bo każdy wyraz jest dodatni}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat nie jest ujemny, a liczba dodatnia przesuwa wynik ponad zero.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Kwadrat + liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 2)² + 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $a^{2}+16\\geq 8a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$a^{2}+16-8a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $a$, drugi $4$, środek $2\\cdot a\\cdot 4=8a$.",
+     "work": "$(a-4)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(a-4)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=4$.",
+     "work": "$a^{2}+16\\geq 8a$"
+    }
+   ],
+   "answer": "$(a-4)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a^{2}+16-8a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(a-4)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$a^{2}-8a+16\\geq0$"
+      },
+      {
+       "text": "$a^{2}+8a+16\\geq0$"
+      },
+      {
+       "text": "$a^{2}-8a+16\\leq0$"
+      },
+      {
+       "text": "$a^{2}+16\\geq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(a+4)^2$"
+      },
+      {
+       "text": "$(a-16)^2$"
+      },
+      {
+       "text": "$(a-4)^2$"
+      },
+      {
+       "text": "$(a-8)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − 4)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $a^{2}+25\\geq 10a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$a^{2}+25-10a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $a$, drugi $5$, środek $2\\cdot a\\cdot 5=10a$.",
+     "work": "$(a-5)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(a-5)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=5$.",
+     "work": "$a^{2}+25\\geq 10a$"
+    }
+   ],
+   "answer": "$(a-5)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a^{2}+25-10a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(a-5)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$a^{2}+10a+25\\geq0$"
+      },
+      {
+       "text": "$a^{2}-10a+25\\leq0$"
+      },
+      {
+       "text": "$a^{2}+25\\geq0$"
+      },
+      {
+       "text": "$a^{2}-10a+25\\geq0$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(a+5)^2$"
+      },
+      {
+       "text": "$(a-25)^2$"
+      },
+      {
+       "text": "$(a-10)^2$"
+      },
+      {
+       "text": "$(a-5)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − 5)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $4a^{2}+1\\geq 4a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$4a^{2}+1-4a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $2a$, drugi $1$, środek $2\\cdot 2a\\cdot 1=4a$.",
+     "work": "$(2a-1)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(2a-1)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=\\frac{1}{2}$.",
+     "work": "$4a^{2}+1\\geq 4a$"
+    }
+   ],
+   "answer": "$(2a-1)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $4a^{2}+1-4a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(2a-1)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$4a^{2}-4a+1\\geq0$"
+      },
+      {
+       "text": "$4a^{2}+4a+1\\geq0$"
+      },
+      {
+       "text": "$4a^{2}-4a+1\\leq0$"
+      },
+      {
+       "text": "$4a^{2}+1\\geq0$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(2a+1)^2$"
+      },
+      {
+       "text": "$(4a-1)^2$"
+      },
+      {
+       "text": "$(2a-1)^2$"
+      },
+      {
+       "text": "$(a-1)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2a − 1)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $9a^{2}+1\\geq 6a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$9a^{2}+1-6a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $3a$, drugi $1$, środek $2\\cdot 3a\\cdot 1=6a$.",
+     "work": "$(3a-1)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(3a-1)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=\\frac{1}{3}$.",
+     "work": "$9a^{2}+1\\geq 6a$"
+    }
+   ],
+   "answer": "$(3a-1)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $9a^{2}+1-6a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3a-1)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$9a^{2}+6a+1\\geq0$"
+      },
+      {
+       "text": "$9a^{2}-6a+1\\leq0$"
+      },
+      {
+       "text": "$9a^{2}-6a+1\\geq0$"
+      },
+      {
+       "text": "$9a^{2}+1\\geq0$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(3a-1)^2$"
+      },
+      {
+       "text": "$(3a+1)^2$"
+      },
+      {
+       "text": "$(9a-1)^2$"
+      },
+      {
+       "text": "$(a-1)^2$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3a − 1)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $4a^{2}+9\\geq 12a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$4a^{2}+9-12a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $2a$, drugi $3$, środek $2\\cdot 2a\\cdot 3=12a$.",
+     "work": "$(2a-3)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(2a-3)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=\\frac{3}{2}$.",
+     "work": "$4a^{2}+9\\geq 12a$"
+    }
+   ],
+   "answer": "$(2a-3)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $4a^{2}+9-12a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(2a-3)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$4a^{2}+12a+9\\geq0$"
+      },
+      {
+       "text": "$4a^{2}-12a+9\\geq0$"
+      },
+      {
+       "text": "$4a^{2}-12a+9\\leq0$"
+      },
+      {
+       "text": "$4a^{2}+9\\geq0$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(2a+3)^2$"
+      },
+      {
+       "text": "$(2a-3)^2$"
+      },
+      {
+       "text": "$(4a-9)^2$"
+      },
+      {
+       "text": "$(a-3)^2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2a − 3)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $a^{2}+4\\geq 4a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$a^{2}+4-4a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $a$, drugi $2$, środek $2\\cdot a\\cdot 2=4a$.",
+     "work": "$(a-2)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(a-2)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=2$.",
+     "work": "$a^{2}+4\\geq 4a$"
+    }
+   ],
+   "answer": "$(a-2)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a^{2}+4-4a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(a-2)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$a^{2}+4a+4\\geq0$"
+      },
+      {
+       "text": "$a^{2}-4a+4\\leq0$"
+      },
+      {
+       "text": "$a^{2}-4a+4\\geq0$"
+      },
+      {
+       "text": "$a^{2}+4\\geq0$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(a+2)^2$"
+      },
+      {
+       "text": "$(a-4)^2$"
+      },
+      {
+       "text": "$(a-2)^2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a − 2)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: dowód nierówności algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi nierówność $9a^{2}+4\\geq 12a$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę – to przekształcenie równoważne.",
+     "work": "$9a^{2}+4-12a\\geq0$"
+    },
+    {
+     "explain": "Lewa strona to kwadrat różnicy: pierwszy wyraz $3a$, drugi $2$, środek $2\\cdot 3a\\cdot 2=12a$.",
+     "work": "$(3a-2)^2\\geq0$"
+    },
+    {
+     "explain": "Kwadrat dowolnej liczby jest nieujemny – to prawda dla każdego $a$.",
+     "work": "$(3a-2)^2\\geq0\\ \\text{– prawda}$"
+    },
+    {
+     "explain": "Przekształcaliśmy równoważnie, więc nierówność wyjściowa też jest prawdziwa. Równość zachodzi tylko dla $a=\\frac{2}{3}$.",
+     "work": "$9a^{2}+4\\geq 12a$"
+    }
+   ],
+   "answer": "$(3a-2)^2\\geq0$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $9a^{2}+4-12a\\geq0$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3a-2)^2\\geq0$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda nierówność po przeniesieniu wszystkiego na lewą stronę?",
+     "options": [
+      {
+       "text": "$9a^{2}+12a+4\\geq0$"
+      },
+      {
+       "text": "$9a^{2}-12a+4\\leq0$"
+      },
+      {
+       "text": "$9a^{2}+4\\geq0$"
+      },
+      {
+       "text": "$9a^{2}-12a+4\\geq0$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Odejmujemy prawą stronę od obu stron.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Jakim kwadratem jest lewa strona?",
+     "options": [
+      {
+       "text": "$(3a+2)^2$"
+      },
+      {
+       "text": "$(9a-4)^2$"
+      },
+      {
+       "text": "$(a-2)^2$"
+      },
+      {
+       "text": "$(3a-2)^2$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Kwadrat różnicy.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Dlaczego otrzymana nierówność jest prawdziwa?",
+     "options": [
+      {
+       "text": "$\\text{kwadrat dowolnej liczby jest nieujemny}$"
+      },
+      {
+       "text": "$\\text{bo }a\\text{ jest dodatnie}$"
+      },
+      {
+       "text": "$\\text{bo sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$\\text{bo obie strony są dodatnie}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$(\\ldots)^2\\geq0$ zawsze.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-nieujemny"
+   ],
+   "sketch": {
+    "alt": "Wszystko na lewo",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3a − 2)² ≥ 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=5$ i $ab=6$. Oblicz $a^2+b^2$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na kwadrat sumy i wyznaczamy z niego szukane wyrażenie.",
+     "work": "$(a+b)^2=a^2+2ab+b^2\\ \\Rightarrow\\ a^2+b^2=(a+b)^2-2ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$a^2+b^2=5^2-2\\cdot6=25-12=13$"
+    }
+   ],
+   "answer": "$13$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $13$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $a^2+b^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a+b)^2+2ab$"
+      },
+      {
+       "text": "$(a+b)^2-ab$"
+      },
+      {
+       "text": "$(a+b)^2-2ab$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $a^2+b^2$.",
+     "answer": 13,
+     "explain": "$a^2+b^2=5^2-2\\cdot6=25-12=13$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 5",
+       "ab = 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=9$ i $ab=20$. Oblicz $a^2+b^2$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na kwadrat sumy i wyznaczamy z niego szukane wyrażenie.",
+     "work": "$(a+b)^2=a^2+2ab+b^2\\ \\Rightarrow\\ a^2+b^2=(a+b)^2-2ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$a^2+b^2=9^2-2\\cdot20=81-40=41$"
+    }
+   ],
+   "answer": "$41$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $41$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $a^2+b^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a+b)^2+2ab$"
+      },
+      {
+       "text": "$(a+b)^2-ab$"
+      },
+      {
+       "text": "$(a+b)^2-2ab$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $a^2+b^2$.",
+     "answer": 41,
+     "explain": "$a^2+b^2=9^2-2\\cdot20=81-40=41$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 9",
+       "ab = 20"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=3$ i $ab=-4$. Oblicz $a^2+b^2$.",
+   "solution": [
+    {
+     "explain": "Zapisujemy wzór na kwadrat sumy i wyznaczamy z niego szukane wyrażenie.",
+     "work": "$(a+b)^2=a^2+2ab+b^2\\ \\Rightarrow\\ a^2+b^2=(a+b)^2-2ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$a^2+b^2=3^2-2\\cdot-4=9--8=17$"
+    }
+   ],
+   "answer": "$17$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $17$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $a^2+b^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a+b)^2+2ab$"
+      },
+      {
+       "text": "$(a+b)^2-2ab$"
+      },
+      {
+       "text": "$(a+b)^2-ab$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $a^2+b^2$.",
+     "answer": 17,
+     "explain": "$a^2+b^2=3^2-2\\cdot-4=9--8=17$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 3",
+       "ab = −4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=8$ i $ab=12$. Oblicz $(a-b)^2$.",
+   "solution": [
+    {
+     "explain": "Rozwijamy $(a-b)^2$ i zapisujemy przez $a+b$ oraz $ab$.",
+     "work": "$(a-b)^2=a^2-2ab+b^2=(a^2+2ab+b^2)-4ab=(a+b)^2-4ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$(a-b)^2=8^2-4\\cdot12=64-48=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $(a-b)^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2-2ab$"
+      },
+      {
+       "text": "$(a+b)^2-4ab$"
+      },
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a-b)(a+b)$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $(a-b)^2$.",
+     "answer": 16,
+     "explain": "$(a-b)^2=8^2-4\\cdot12=64-48=16$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 8",
+       "ab = 12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=10$ i $ab=21$. Oblicz $(a-b)^2$.",
+   "solution": [
+    {
+     "explain": "Rozwijamy $(a-b)^2$ i zapisujemy przez $a+b$ oraz $ab$.",
+     "work": "$(a-b)^2=a^2-2ab+b^2=(a^2+2ab+b^2)-4ab=(a+b)^2-4ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$(a-b)^2=10^2-4\\cdot21=100-84=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $(a-b)^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2-2ab$"
+      },
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2-4ab$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $(a-b)^2$.",
+     "answer": 16,
+     "explain": "$(a-b)^2=10^2-4\\cdot21=100-84=16$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 10",
+       "ab = 21"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=6$ i $ab=8$. Oblicz $(a-b)^2$.",
+   "solution": [
+    {
+     "explain": "Rozwijamy $(a-b)^2$ i zapisujemy przez $a+b$ oraz $ab$.",
+     "work": "$(a-b)^2=a^2-2ab+b^2=(a^2+2ab+b^2)-4ab=(a+b)^2-4ab$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$(a-b)^2=6^2-4\\cdot8=36-32=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $(a-b)^2$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$(a+b)^2-2ab$"
+      },
+      {
+       "text": "$(a+b)^2$"
+      },
+      {
+       "text": "$(a-b)(a+b)$"
+      },
+      {
+       "text": "$(a+b)^2-4ab$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $(a-b)^2$.",
+     "answer": 4,
+     "explain": "$(a-b)^2=6^2-4\\cdot8=36-32=4$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-roznicy",
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 6",
+       "ab = 8"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=5$ i $ab=4$. Oblicz $\\frac1a+\\frac1b$.",
+   "solution": [
+    {
+     "explain": "Dodajemy ułamki – wspólny mianownik $ab$.",
+     "work": "$\\frac1a+\\frac1b=\\frac{b+a}{ab}=\\frac{a+b}{ab}$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$\\frac{a+b}{ab}=\\frac{5}{4}=\\frac{5}{4}$"
+    }
+   ],
+   "answer": "$\\frac{5}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $\\frac1a+\\frac1b$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$\\frac{ab}{a+b}$"
+      },
+      {
+       "text": "$\\frac{2}{a+b}$"
+      },
+      {
+       "text": "$\\frac{a+b}{ab}$"
+      },
+      {
+       "text": "$\\frac{1}{ab}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\frac1a+\\frac1b$.",
+     "answer": 1.25,
+     "explain": "$\\frac{a+b}{ab}=\\frac{5}{4}=\\frac{5}{4}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 5",
+       "ab = 4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: wartość wyrażenia przy danym warunku. Dane i treść zmienione.",
+   "problem": "Liczby rzeczywiste $a$ i $b$ spełniają warunki $a+b=12$ i $ab=9$. Oblicz $\\frac1a+\\frac1b$.",
+   "solution": [
+    {
+     "explain": "Dodajemy ułamki – wspólny mianownik $ab$.",
+     "work": "$\\frac1a+\\frac1b=\\frac{b+a}{ab}=\\frac{a+b}{ab}$"
+    },
+    {
+     "explain": "Podstawiamy dane z treści.",
+     "work": "$\\frac{a+b}{ab}=\\frac{12}{9}=\\frac{4}{3}$"
+    }
+   ],
+   "answer": "$\\frac{4}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{4}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak zapisać $\\frac1a+\\frac1b$ za pomocą $a+b$ i $ab$?",
+     "options": [
+      {
+       "text": "$\\frac{a+b}{ab}$"
+      },
+      {
+       "text": "$\\frac{ab}{a+b}$"
+      },
+      {
+       "text": "$\\frac{2}{a+b}$"
+      },
+      {
+       "text": "$\\frac{1}{ab}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Przekształcamy wzór.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\frac1a+\\frac1b$.",
+     "answer": 1.3333333333333333,
+     "explain": "$\\frac{a+b}{ab}=\\frac{12}{9}=\\frac{4}{3}$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy"
+   ],
+   "sketch": {
+    "alt": "Przez sumę i iloczyn",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "a + b = 12",
+       "ab = 9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $n$ zachodzi równość $(n+1)^2-n^2=2n+1$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(n+1)^2-n^2=n^{2}+2n+1-n^{2}$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=2n+1$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=2n+1=P$"
+    }
+   ],
+   "answer": "$L=2n+1=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(n+1)^2-n^2=n^{2}+2n+1-n^{2}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=2n+1=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$-n^{2}+2n+1$"
+      },
+      {
+       "text": "$n^{2}+2n+1$"
+      },
+      {
+       "text": "$n^{2}+2n+3$"
+      },
+      {
+       "text": "$2n^{2}+4n+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$2n+3$"
+      },
+      {
+       "text": "$2n+1$"
+      },
+      {
+       "text": "$-2n-1$"
+      },
+      {
+       "text": "$2n^{2}+2n+1$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$2n+1$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }n=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(n + 1)² − n²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $n$ zachodzi równość $(n+2)^2-(n-2)^2=8n$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(n+2)^2-(n-2)^2=n^{2}+4n+4-(n^{2}-4n+4)$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=8n$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=8n=P$"
+    }
+   ],
+   "answer": "$L=8n=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(n+2)^2-(n-2)^2=n^{2}+4n+4-(n^{2}-4n+4)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=8n=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$-n^{2}+4n+4$"
+      },
+      {
+       "text": "$n^{2}+4n+6$"
+      },
+      {
+       "text": "$2n^{2}+8n+8$"
+      },
+      {
+       "text": "$n^{2}+4n+4$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$8n+2$"
+      },
+      {
+       "text": "$8n$"
+      },
+      {
+       "text": "$-8n$"
+      },
+      {
+       "text": "$2n^{2}+8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$8n$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }n=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(n + 2)² − (n − 2)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $n$ zachodzi równość $(2n+1)^2-1=4n^{2}+4n$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(2n+1)^2-1=4n^{2}+4n+1-1$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=4n^{2}+4n$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=4n^{2}+4n=P$"
+    }
+   ],
+   "answer": "$L=4n^{2}+4n=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(2n+1)^2-1=4n^{2}+4n+1-1$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=4n^{2}+4n=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$4n^{2}-4n+1$"
+      },
+      {
+       "text": "$4n^{2}+4n+1$"
+      },
+      {
+       "text": "$4n^{2}+4n+3$"
+      },
+      {
+       "text": "$8n^{2}+8n+2$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$4n^{2}+4n+2$"
+      },
+      {
+       "text": "$4n^{2}+4n$"
+      },
+      {
+       "text": "$-4n^{2}-4n$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$4n^{2}+4n$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }n=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2n + 1)² − 1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $a$ zachodzi równość $(a+3)^2-(a-3)^2=12a$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(a+3)^2-(a-3)^2=a^{2}+6a+9-(a^{2}-6a+9)$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=12a$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=12a=P$"
+    }
+   ],
+   "answer": "$L=12a=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(a+3)^2-(a-3)^2=a^{2}+6a+9-(a^{2}-6a+9)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=12a=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$-a^{2}+6a+9$"
+      },
+      {
+       "text": "$a^{2}+6a+11$"
+      },
+      {
+       "text": "$a^{2}+6a+9$"
+      },
+      {
+       "text": "$2a^{2}+12a+18$"
+      }
+     ],
+     "answer": 2,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$12a$"
+      },
+      {
+       "text": "$12a+2$"
+      },
+      {
+       "text": "$-12a$"
+      },
+      {
+       "text": "$2a^{2}+18$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$12a$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a + 3)² − (a − 3)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $x$ zachodzi równość $(x+1)(x-1)-(x-2)^2=4x-5$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(x+1)(x-1)-(x-2)^2=x^{2}-1-(x^{2}-4x+4)$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=4x-5$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=4x-5=P$"
+    }
+   ],
+   "answer": "$L=4x-5=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(x+1)(x-1)-(x-2)^2=x^{2}-1-(x^{2}-4x+4)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=4x-5=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$x^{2}$"
+      },
+      {
+       "text": "$x^{2}+1$"
+      },
+      {
+       "text": "$2x^{2}-2$"
+      },
+      {
+       "text": "$x^{2}-1$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$4x-3$"
+      },
+      {
+       "text": "$-4x+5$"
+      },
+      {
+       "text": "$4x-5$"
+      },
+      {
+       "text": "$2x^{2}-4x+3$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4x-5$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }x=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 1)(x − 1) − (x − 2)²"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla dowolnych liczb rzeczywistych $a$, $b$ zachodzi równość $(a+b)^2-2ab=a^{2}+b^{2}$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(a+b)^2-2ab=a^{2}+2ab+b^{2}-2ab$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=a^{2}+b^{2}$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=a^{2}+b^{2}=P$"
+    }
+   ],
+   "answer": "$L=a^{2}+b^{2}=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(a+b)^2-2ab=a^{2}+2ab+b^{2}-2ab$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=a^{2}+b^{2}=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$a^{2}+2ab-b^{2}$"
+      },
+      {
+       "text": "$a^{2}+2ab+b^{2}$"
+      },
+      {
+       "text": "$a^{2}+2ab+b^{2}+2$"
+      },
+      {
+       "text": "$2a^{2}+4ab+2b^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$a^{2}+b^{2}+2$"
+      },
+      {
+       "text": "$a^{2}+b^{2}$"
+      },
+      {
+       "text": "$-a^{2}-b^{2}$"
+      },
+      {
+       "text": "$a^{2}+3ab+b^{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$a^{2}+b^{2}$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }a=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(a + b)² − 2ab"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: dowód równości algebraicznej. Dane i treść zmienione.",
+   "problem": "Wykaż, że dla każdej liczby rzeczywistej $n$ zachodzi równość $(3n+2)^2-(3n-2)^2=24n$.",
+   "solution": [
+    {
+     "explain": "Przekształcamy lewą stronę. Rozwijamy nawiasy wzorami skróconego mnożenia. Część odejmowaną bierzemy w nawias.",
+     "work": "$L=(3n+2)^2-(3n-2)^2=9n^{2}+12n+4-(9n^{2}-12n+4)$"
+    },
+    {
+     "explain": "Opuszczamy nawiasy (minus zmienia znaki) i redukujemy wyrazy podobne.",
+     "work": "$=24n$"
+    },
+    {
+     "explain": "Otrzymaliśmy prawą stronę: $L=P$, co kończy dowód.",
+     "work": "$L=24n=P$"
+    }
+   ],
+   "answer": "$L=24n=P$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $L=(3n+2)^2-(3n-2)^2=9n^{2}+12n+4-(9n^{2}-12n+4)$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=24n=P$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Jak wygląda rozwinięcie pierwszego składnika?",
+     "options": [
+      {
+       "text": "$-9n^{2}+12n+4$"
+      },
+      {
+       "text": "$9n^{2}+12n+6$"
+      },
+      {
+       "text": "$18n^{2}+24n+8$"
+      },
+      {
+       "text": "$9n^{2}+12n+4$"
+      }
+     ],
+     "answer": 3,
+     "explain": "Wzór skróconego mnożenia.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Co otrzymujemy po redukcji?",
+     "options": [
+      {
+       "text": "$24n+2$"
+      },
+      {
+       "text": "$24n$"
+      },
+      {
+       "text": "$-24n$"
+      },
+      {
+       "text": "$18n^{2}+8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$24n$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Co piszemy na końcu dowodu?",
+     "options": [
+      {
+       "text": "$L=P\\text{, co kończy dowód}$"
+      },
+      {
+       "text": "$0=0$"
+      },
+      {
+       "text": "$\\text{sprawdziłem dla }n=1$"
+      },
+      {
+       "text": "$L\\neq P$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Pokazujemy, że lewa strona równa się prawej.",
+     "step": 2
+    }
+   ],
+   "formulas": [
+    "kwadrat-sumy",
+    "kwadrat-roznicy",
+    "nawias-minus"
+   ],
+   "sketch": {
+    "alt": "Przekształć lewą stronę",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3n + 2)² − (3n − 2)²"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5
+}
