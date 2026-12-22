@@ -21,7 +21,12 @@ export type Sekcja = {
   fullLesson?: { id: string; anchor?: string; label?: string };
   /** Gotowe prompty do czatu AI („Zapytaj AI”) pod sekcją: krótki opis i pełna treść promptu. */
   aiPrompts?: { label: string; prompt: string }[];
+  /** Ramka „Ważne! Zapamiętaj”: rzeczy, których karta wzorów CKE nie podpowie na egzaminie. */
+  remember?: DoZapamietania[];
 };
+
+/** kind: "brak-na-karcie" – nie ma tego na karcie wzorów; "rozumienie" – wzór jest, ale trzeba go dobrze rozumieć. */
+export type DoZapamietania = { kind: "brak-na-karcie" | "rozumienie"; text: string };
 
 /** Pytanie quizu: 2–4 odpowiedzi, answer to indeks poprawnej (od 0), explanation pokazuje się po wyborze. */
 export type PytanieQuizu = {

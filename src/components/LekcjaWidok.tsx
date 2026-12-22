@@ -4,6 +4,7 @@ import Md from "./Md";
 import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
 import ZapytajAI from "./ZapytajAI";
+import Zapamietaj from "./Zapamietaj";
 import Szkic from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
@@ -216,6 +217,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             const W = nazwa ? WIDZETY[nazwa] : undefined;
             return W && <W key={nazwa} />;
           })}
+          {s.remember && s.remember.length > 0 && <Zapamietaj punkty={s.remember} />}
           {s.aiPrompts && s.aiPrompts.length > 0 && <ZapytajAI prompty={s.aiPrompts} />}
           {s.quiz && (
             <Quiz czesc={nr + 1} pomoc={maTryg(s.quiz) ? przyciskTryg : undefined}
