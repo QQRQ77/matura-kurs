@@ -39,6 +39,13 @@ type Props = {
 export default function Scena3D({ bryla, sciany = [], odcinki = [], punkty = [], luki = [], proste = [], yaw: y0 = -0.6, pitch: p0 = 0.45, zasieg, srodek, opis, wysokosc = 300 }: Props) {
   const [rot, setRot] = useState({ yaw: y0, pitch: p0 });
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const [trzyma, setTrzyma] = useState(false);
+  /** Po pierwszym obrocie podpowiedź cichnie: zostaje, ale już się nie rusza. */
+  const [obrocono, setObrocono] = useState(false);
+  const pusc = () => {
+    drag.current = null;
+    setTrzyma(false);
+  };
   const W = 420, H = wysokosc;
 
   const wszystkie: V3[] = [...(bryla ? Object.values(bryla.pts) : []), ...sciany.flatMap((s) => s.p), ...odcinki.flatMap((o) => [o.a, o.b])];
@@ -72,105 +79,126 @@ export default function Scena3D({ bryla, sciany = [], odcinki = [], punkty = [],
   const ekranSrodek: [number, number] = [W / 2, H / 2];
 
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className="mx-auto w-full max-w-lg touch-none select-none rounded-lg bg-white"
-      style={{ cursor: "grab" }}
-      role="img"
-      aria-label={opis}
-      onPointerDown={(e) => {
-        (e.target as Element).setPointerCapture?.(e.pointerId);
-        drag.current = { x: e.clientX, y: e.clientY };
-      }}
-      onPointerMove={(e) => {
-        if (!drag.current) return;
-        const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y;
-        drag.current = { x: e.clientX, y: e.clientY };
-        setRot((r) => ({ yaw: r.yaw - dx * 0.01, pitch: Math.max(-0.3, Math.min(1.45, r.pitch + dy * 0.01)) }));
-      }}
-      onPointerUp={() => (drag.current = null)}
-      onPointerCancel={() => (drag.current = null)}
-    >
-      <title>{opis}</title>
-      {wszystkieSciany.map((s, i) => (
-        <polygon key={`s${i}`} points={s.p.map((p) => pk(T(p))).join(" ")} fill={s.fill ?? KOL3.sciana} fillOpacity={s.op ?? 0.35} stroke={s.stroke ? KOL3.k : "none"} strokeWidth={1.6} strokeLinejoin="round" />
-      ))}
-      {bryla &&
-        krawedzie(bryla).map((e, i) => {
-          const vis = e.sciany.some((fi) => widoczne[fi]);
-          const a = T(bryla.pts[e.a]), b = T(bryla.pts[e.b]);
-          return <line key={`e${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={vis ? KOL3.k : "#94a3b8"} strokeWidth={vis ? 2 : 1.3} strokeDasharray={vis ? undefined : "5 4"} />;
+    <div>
+      <PodpowiedzObrotu cicha={obrocono} />
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="mx-auto w-full max-w-lg touch-none select-none rounded-lg bg-white"
+        style={{ cursor: trzyma ? "grabbing" : "grab" }}
+        role="img"
+        aria-label={opis}
+        onPointerDown={(e) => {
+          (e.target as Element).setPointerCapture?.(e.pointerId);
+          drag.current = { x: e.clientX, y: e.clientY };
+          setTrzyma(true);
+        }}
+        onPointerMove={(e) => {
+          if (!drag.current) return;
+          const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y;
+          drag.current = { x: e.clientX, y: e.clientY };
+          if (dx || dy) setObrocono(true);
+          setRot((r) => ({ yaw: r.yaw - dx * 0.01, pitch: Math.max(-0.3, Math.min(1.45, r.pitch + dy * 0.01)) }));
+        }}
+        onPointerUp={pusc}
+        onPointerCancel={pusc}
+      >
+        <title>{opis}</title>
+        {wszystkieSciany.map((s, i) => (
+          <polygon key={`s${i}`} points={s.p.map((p) => pk(T(p))).join(" ")} fill={s.fill ?? KOL3.sciana} fillOpacity={s.op ?? 0.35} stroke={s.stroke ? KOL3.k : "none"} strokeWidth={1.6} strokeLinejoin="round" />
+        ))}
+        {bryla &&
+          krawedzie(bryla).map((e, i) => {
+            const vis = e.sciany.some((fi) => widoczne[fi]);
+            const a = T(bryla.pts[e.a]), b = T(bryla.pts[e.b]);
+            return <line key={`e${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={vis ? KOL3.k : "#94a3b8"} strokeWidth={vis ? 2 : 1.3} strokeDasharray={vis ? undefined : "5 4"} />;
+          })}
+        {proste.map((g, i) => {
+          const u = norm(sub(g.a, g.v)), w = norm(sub(g.b, g.v));
+          const d = 12 / skala;
+          const q1 = T(add(g.v, mul(u, d))), q2 = T(add(add(g.v, mul(u, d)), mul(w, d))), q3 = T(add(g.v, mul(w, d)));
+          return <path key={`p${i}`} d={`M${pk(q1)} L${pk(q2)} L${pk(q3)}`} fill="none" stroke={KOL3.k} strokeWidth={1.3} />;
         })}
-      {proste.map((g, i) => {
-        const u = norm(sub(g.a, g.v)), w = norm(sub(g.b, g.v));
-        const d = 12 / skala;
-        const q1 = T(add(g.v, mul(u, d))), q2 = T(add(add(g.v, mul(u, d)), mul(w, d))), q3 = T(add(g.v, mul(w, d)));
-        return <path key={`p${i}`} d={`M${pk(q1)} L${pk(q2)} L${pk(q3)}`} fill="none" stroke={KOL3.k} strokeWidth={1.3} />;
-      })}
-      {odcinki.map((o, i) => {
-        const a = T(o.a), b = T(o.b);
-        return <line key={`o${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={o.color ?? KOL3.r} strokeWidth={o.width ?? 3} strokeDasharray={o.dash ? "7 4" : undefined} strokeLinecap="round" />;
-      })}
-      {luki.map((l, i) => {
-        // łuk w 3D: punkty na okręgu między kierunkami a i b
-        const u = norm(sub(l.a, l.v)), w0 = norm(sub(l.b, l.v));
-        const kat = Math.acos(Math.max(-1, Math.min(1, dot(u, w0))));
-        const wp = norm(sub(w0, mul(u, dot(u, w0))));
-        const r = (l.r ?? 26) / skala;
-        const pts = Array.from({ length: 17 }, (_, j) => {
-          const t = (kat * j) / 16;
-          return T(add(l.v, add(mul(u, r * Math.cos(t)), mul(wp, r * Math.sin(t)))));
-        });
-        const sr = T(add(l.v, add(mul(u, r * 1.75 * Math.cos(kat / 2)), mul(wp, r * 1.75 * Math.sin(kat / 2)))));
-        return (
-          <g key={`l${i}`}>
-            <polyline points={pts.map(pk).join(" ")} fill="none" stroke={KOL3.kat} strokeWidth={2.4} />
-            {l.label && (
-              <text x={sr[0]} y={sr[1]} textAnchor="middle" dominantBaseline="middle" fontSize={16} fontStyle="italic" fill={KOL3.kat} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
-                {zIndeksem(l.label)}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      {odcinki.map((o, i) => {
-        if (!o.label) return null;
-        const a = T(o.a), b = T(o.b);
-        const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-        let n = [-(b[1] - a[1]), b[0] - a[0]];
-        const d = Math.hypot(n[0], n[1]) || 1;
-        n = [n[0] / d, n[1] / d];
-        if ((m[0] - ekranSrodek[0]) * n[0] + (m[1] - ekranSrodek[1]) * n[1] < 0) n = [-n[0], -n[1]];
-        return (
-          <text key={`ol${i}`} x={m[0] + n[0] * 14} y={m[1] + n[1] * 14} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontStyle="italic" fill={o.color ?? KOL3.r} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
-            {zIndeksem(o.label)}
-          </text>
-        );
-      })}
-      {punkty.map((p, i) => {
-        const q = T(p.p);
-        let d = [q[0] - ekranSrodek[0], q[1] - ekranSrodek[1]];
-        const n = Math.hypot(d[0], d[1]);
-        d = n < 5 ? [0.7, 0.7] : [d[0] / n, d[1] / n];
-        return (
-          <g key={`t${i}`}>
-            <circle cx={q[0]} cy={q[1]} r={2.5} fill={p.color ?? KOL3.k} />
-            <text x={q[0] + d[0] * 13} y={q[1] + d[1] * 13} textAnchor="middle" dominantBaseline="middle" fontSize={14} fill={p.color ?? KOL3.k} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
-              {p.text}
+        {odcinki.map((o, i) => {
+          const a = T(o.a), b = T(o.b);
+          return <line key={`o${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={o.color ?? KOL3.r} strokeWidth={o.width ?? 3} strokeDasharray={o.dash ? "7 4" : undefined} strokeLinecap="round" />;
+        })}
+        {luki.map((l, i) => {
+          // łuk w 3D: punkty na okręgu między kierunkami a i b
+          const u = norm(sub(l.a, l.v)), w0 = norm(sub(l.b, l.v));
+          const kat = Math.acos(Math.max(-1, Math.min(1, dot(u, w0))));
+          const wp = norm(sub(w0, mul(u, dot(u, w0))));
+          const r = (l.r ?? 26) / skala;
+          const pts = Array.from({ length: 17 }, (_, j) => {
+            const t = (kat * j) / 16;
+            return T(add(l.v, add(mul(u, r * Math.cos(t)), mul(wp, r * Math.sin(t)))));
+          });
+          const sr = T(add(l.v, add(mul(u, r * 1.75 * Math.cos(kat / 2)), mul(wp, r * 1.75 * Math.sin(kat / 2)))));
+          return (
+            <g key={`l${i}`}>
+              <polyline points={pts.map(pk).join(" ")} fill="none" stroke={KOL3.kat} strokeWidth={2.4} />
+              {l.label && (
+                <text x={sr[0]} y={sr[1]} textAnchor="middle" dominantBaseline="middle" fontSize={16} fontStyle="italic" fill={KOL3.kat} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
+                  {zIndeksem(l.label)}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {odcinki.map((o, i) => {
+          if (!o.label) return null;
+          const a = T(o.a), b = T(o.b);
+          const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          let n = [-(b[1] - a[1]), b[0] - a[0]];
+          const d = Math.hypot(n[0], n[1]) || 1;
+          n = [n[0] / d, n[1] / d];
+          if ((m[0] - ekranSrodek[0]) * n[0] + (m[1] - ekranSrodek[1]) * n[1] < 0) n = [-n[0], -n[1]];
+          return (
+            <text key={`ol${i}`} x={m[0] + n[0] * 14} y={m[1] + n[1] * 14} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontStyle="italic" fill={o.color ?? KOL3.r} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
+              {zIndeksem(o.label)}
             </text>
-          </g>
-        );
-      })}
-    </svg>
+          );
+        })}
+        {punkty.map((p, i) => {
+          const q = T(p.p);
+          let d = [q[0] - ekranSrodek[0], q[1] - ekranSrodek[1]];
+          const n = Math.hypot(d[0], d[1]);
+          d = n < 5 ? [0.7, 0.7] : [d[0] / n, d[1] / n];
+          return (
+            <g key={`t${i}`}>
+              <circle cx={q[0]} cy={q[1]} r={2.5} fill={p.color ?? KOL3.k} />
+              <text x={q[0] + d[0] * 13} y={q[1] + d[1] * 13} textAnchor="middle" dominantBaseline="middle" fontSize={14} fill={p.color ?? KOL3.k} fontFamily="Georgia, serif" paintOrder="stroke" stroke="#fff" strokeWidth={4}>
+                {p.text}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 }
 
-/** Ramka widżetu stereometrii z tytułem i podpowiedzią o obracaniu. */
+/** Widoczna podpowiedź nad rysunkiem, że bryłę można obracać (tekst zależy od tego, czy to mysz, czy ekran dotykowy). */
+function PodpowiedzObrotu({ cicha }: { cicha: boolean }) {
+  return (
+    <p className={`mb-2 flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold ${cicha ? "border-slate-200 bg-white text-slate-500" : "border-amber-300 bg-amber-100 text-amber-900"}`}>
+      <svg viewBox="0 0 32 28" className="h-7 w-8 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5 8C10 3 22 3 27 8M5 8l.5-5M5 8l5-.5M27 8l-.5-5M27 8l-5-.5" />
+        <g className={cicha ? undefined : "reka-obrotu"}>
+          <path className="pointer-coarse:hidden" d="M12 11v13l3.4-3 2.2 5 2.6-1.2-2.2-4.8h4.5z" fill="#fff" />
+          <path className="hidden pointer-coarse:inline" d="M14 20v-8a1.7 1.7 0 0 1 3.4 0v5l4 .9a2 2 0 0 1 1.6 2.2L22.4 26h-7.8l-3.8-5a1.5 1.5 0 0 1 2.2-2z" fill="#fff" />
+        </g>
+      </svg>
+      <span className="pointer-coarse:hidden">Złap rysunek myszką i obracaj</span>
+      <span className="hidden pointer-coarse:inline">Obracaj rysunek palcem</span>
+    </p>
+  );
+}
+
+/** Ramka widżetu stereometrii z tytułem. */
 export function RamkaBryly({ tytul, children }: { tytul: string; children: ReactNode }) {
   return (
     <div className="my-6 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
       <p className="font-semibold text-indigo-900">{tytul}</p>
-      <p className="text-xs text-slate-500">Przeciągnij rysunek palcem lub myszą, żeby obrócić bryłę.</p>
       <div className="mt-3 space-y-3 rounded-lg bg-white p-3 shadow-sm">{children}</div>
     </div>
   );
