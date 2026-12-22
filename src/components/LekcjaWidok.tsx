@@ -142,7 +142,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
         <div className="mt-6 rounded-xl bg-indigo-50 p-5">
           {lekcja.goals && (
             <>
-              <p className="font-semibold">Po tej lekcji umiesz:</p>
+              <p className="font-semibold">Po tej lekcji:</p>
               <ul className="mt-2 list-disc space-y-1 pl-6">{lekcja.goals.map((g, i) => <li key={i}><Md inline>{g}</Md></li>)}</ul>
             </>
           )}
