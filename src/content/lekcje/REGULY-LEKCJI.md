@@ -4,13 +4,33 @@ Wzorzec: lekcja „Bryły obrotowe” (`src/content/lekcje/bryly-obrotowe.json`,
 Pełna wersja z komentarzami: https://claude.ai/artifact/WvUtrZwz5r2ffXEk6wWhYS. Schemat pól: FORMAT.md.
 
 ## 1. Zasady ogólne
-- Język polski, prosty, w 2. osobie. Poziom: matura podstawowa (formuła 2023), tylko to, co daje punkty.
+- Język polski, **prosty jak dla dziecka**, w 2. osobie, i rysunek wszędzie, gdzie się da: patrz punkt 1a. Poziom: matura podstawowa (formuła 2023), tylko to, co daje punkty.
 - Od prostego do trudnego: intuicja i rysunek → wzór → przykład → zadanie typu CKE.
 - Każdy wzór ma słowne wyjaśnienie (np. objętość walca = pole podstawy × wysokość).
 - Każdy krok rozwiązania ma zdanie „co robimy i dlaczego”, potem rachunek.
 - Oznaczenia jak na karcie wzorów CKE. Kolory rysunków: r czerwony, h niebieski, l zielony, kąty fioletowe.
 - Prawa autorskie: nie kopiujemy treści zadań CKE ani wydawnictw. Własne zadania wzorowane na typie CKE,
   zmienione dane i treść, `note`: „Wzorowane na: matura maj 2023, zad. 30. Dane i treść zmienione.” Rysunki własne (SVG).
+
+## 1a. Prosty język i rysunki (reguła Toma 22.12, dla każdej nowej i poprawianej lekcji)
+Wzorzec stylu: „Proste, płaszczyzny i kąty w przestrzeni” (`proste-katy.json`), w ścieżce `matura-graniastoslupy.json`.
+
+**Język**
+- Pisz tak, jakbyś tłumaczył dziecku. Krótkie zdania (zwykle do 12 słów), jedna myśl w zdaniu, zwracaj się do ucznia na „Ty”.
+- Najpierw obraz z życia (pudełko, pizza, cień patyka, namiot), dopiero potem nazwa: „Cień nazywa się **rzutem**”.
+- Trudne słowo z matury zostaje, bo uczeń zobaczy je w arkuszu, ale przy pierwszym użyciu jest wyjaśnione zwykłymi słowami.
+- Bez zbędnych terminów: „wyciągamy przed nawias” zamiast „wyłączamy wspólny czynnik”, „zbieramy podobne kawałki” zamiast „redukujemy wyrazy podobne”.
+- Najpierw przykład na liczbach, potem wzór z literami. Przy wzorze jedno zdanie: co z czym zrobić.
+- To samo dotyczy tabel, ramek „Zapamiętaj”, wyjaśnień w quizie, kroków rozwiązań, banku i `goals`/`examContext`.
+- Prompty AI kończą się prośbą: „Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów.”
+- Prosto nie znaczy niedokładnie: założenia i wyjątki zostają, tylko powiedziane zwykłymi słowami.
+
+**Rysunki w tekście**
+- Oprócz rysunku na górze części: w każdej części **co najmniej jeden rysunek w tekście**, zwykle 2–4, tuż pod zdaniem, które tłumaczy.
+- Rachunek z kilku kroków pokazuj jako rysunek „krok pod krokiem” ze strzałkami, a nie jako długi akapit wzorów.
+- „Najczęstsze błędy” i pułapki: 2 pary rysunków, czerwony „źle” i zielony „dobrze”, każdy z krótkim powodem.
+- Jeden rysunek = jedna myśl, mało słów, duże napisy (czytelne na telefonie), kolory z punktu 1. Każdy ma `alt` i krótki podpis.
+- Rysunki robi się gotową biblioteką: folder projektu `kurs/lekcje/generatory/prosty/` (`rys.py` osie, kroki, źle/dobrze, paski, pola; `bry.py` bryły; `p.py` wstawia je do lekcji; `slownik.py` upraszcza powtarzalne zdania w zadaniach). Zapis w JSON: FORMAT.md, „Rysunki w tekście”.
 
 ## 2. Budowa lekcji (kolejność na stronie)
 1. Nagłówek: tytuł, dział, czas, `goals`, `examContext`, `ckeRequirements`.
@@ -53,6 +73,8 @@ Strona /moduly/<dział>/sprawdzian, wynik z progami 70% i 40%.
 
 ## 7. Lista kontrolna przed publikacją
 - [ ] Każda część: rysunek/widget, wzory ze słownym wyjaśnieniem, 2–3 prompty AI, quiz 3–5 pytań.
+- [ ] Prosty język (punkt 1a): krótkie zdania, obraz z życia przed nazwą, trudne słowa wyjaśnione, także w zadaniach i quizie.
+- [ ] Co najmniej jeden rysunek w tekście każdej części (poza rysunkiem na górze) i pary źle/dobrze w pułapkach.
 - [ ] Ramka „Zapamiętaj” (`remember`) tam, gdzie trzeba coś umieć na pamięć lub dobrze rozumieć wzór; sprawdzone z kartą CKE.
 - [ ] Jest „Najczęstsze błędy” i część z ciekawostkami.
 - [ ] Każdy przykład i zadanie ma `{explain, work}`, `sketch`, `formulas`.
@@ -67,6 +89,6 @@ Strona /moduly/<dział>/sprawdzian, wynik z progami 70% i 40%.
 ## 8. Lekcje ścieżki maturalnej (decyzja Toma 13.12)
 - Osobne od pełnych lekcji działów: uczą tylko rozwiązywania typowych zadań maturalnych, zoptymalizowane pod punkty.
 - `sciezka: true`, id `matura-<temat>`, adres /matura/<temat>, własny sprawdzian /matura/<temat>/sprawdzian.
-- Sekcja = jeden typ zadania: „Jak rozpoznać”, „Przepis” (ponumerowane kroki), rysunek, prompty AI, quiz. Bez ciekawostek i teorii od podstaw.
+- Sekcja = jeden typ zadania: „Jak rozpoznać”, „Przepis” (ponumerowane kroki), rysunki w tekście (punkt 1a), prompty AI, quiz. Bez ciekawostek i teorii od podstaw.
 - Odnośniki do teorii: `fullLessons[]` w lekcji i `fullLesson {id, anchor, label}` w każdej sekcji.
 - Przykłady, zadania (z `guided` w otwartych) i bank 30 zadań jak w pełnych lekcjach. Wzorzec: `matura-potegi-pierwiastki.json`.
