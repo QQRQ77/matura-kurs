@@ -25,6 +25,11 @@ Pełna wersja z komentarzami: https://claude.ai/artifact/WvUtrZwz5r2ffXEk6wWhYS.
 Kolejność: rysunek (`figures`), tekst, tabela wzorów „Co liczymy | Wzór | Jak to rozumieć” (z informacją, co jest na karcie CKE),
 widget (`widget`) gdy ruch tłumaczy lepiej, `aiPrompts` (2–3: wyjaśnij inaczej, przykłady, ćwiczenia po jednym; wspólny wstęp tutora),
 `quiz` (3–5 pytań ABCD na zrozumienie; błędne odpowiedzi = typowe pomyłki, każda z wyjaśnieniem).
+**Ramka „Ważne! Zapamiętaj” (`remember`, życzenie Toma 22.12)** w każdej części teorii i w każdym typie zadania ścieżki maturalnej, jeśli jest co zapamiętać:
+- `brak-na-karcie`: tego nie ma na karcie wzorów CKE (np. kolejność działań, procenty, przekątna kwadratu, $\log_a 1=0$). Sprawdź w karcie, nie z pamięci.
+- `rozumienie`: wzór jest na karcie, ale trzeba wiedzieć, co znaczy litera albo kiedy wzór działa (np. $H$ to wysokość bryły, nie ściany).
+- 1–2 krótkie punkty na część. Gdy wyróżnione jest wszystko, nic nie jest wyróżnione. Bez ramki w ciekawostkach i „Najczęstszych błędach”.
+
 Jedna część na lekcję z ciekawostkami z życia (oznaczona jako dodatek).
 
 ## 4. Przykłady i zadania
@@ -48,6 +53,7 @@ Strona /moduly/<dział>/sprawdzian, wynik z progami 70% i 40%.
 
 ## 7. Lista kontrolna przed publikacją
 - [ ] Każda część: rysunek/widget, wzory ze słownym wyjaśnieniem, 2–3 prompty AI, quiz 3–5 pytań.
+- [ ] Ramka „Zapamiętaj” (`remember`) tam, gdzie trzeba coś umieć na pamięć lub dobrze rozumieć wzór; sprawdzone z kartą CKE.
 - [ ] Jest „Najczęstsze błędy” i część z ciekawostkami.
 - [ ] Każdy przykład i zadanie ma `{explain, work}`, `sketch`, `formulas`.
 - [ ] Każde zadanie otwarte ma `guided[]` i kryteria CKE.
