@@ -1,0 +1,4570 @@
+{
+ "schemaVersion": 1,
+ "id": "stereometria-graniastoslupy",
+ "module": {
+  "number": 10,
+  "title": "Stereometria"
+ },
+ "title": "Graniastosłupy: pole i objętość",
+ "estimatedMinutes": 120,
+ "ckeRequirements": [
+  "X.5) oblicza objętości i pola powierzchni graniastosłupów, ostrosłupów, walca, stożka i kuli, również z wykorzystaniem trygonometrii i poznanych twierdzeń"
+ ],
+ "examContext": "Zadanie z graniastosłupa jest w prawie każdym arkuszu (np. maj 2025 zad. 26: sześcian o objętości 729, poprawnie 66% zdających; maj 2024 zad. 25.1: ściana graniastosłupa sześciokątnego, 70%). To łatwe punkty, jeśli znasz pola podstaw i dwa wzory.",
+ "goals": [
+  "rozpoznajesz graniastosłup prosty i prawidłowy, liczysz jego wierzchołki, krawędzie i ściany",
+  "liczysz pole podstawy: kwadrat, trójkąt równoboczny, sześciokąt foremny, romb",
+  "liczysz pole powierzchni z siatki i objętość $V=P_p\\cdot H$",
+  "liczysz przekątną prostopadłościanu i sześcianu, także odwrotnie"
+ ],
+ "sections": [
+  {
+   "id": "budowa",
+   "title": "Co to jest graniastosłup",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/graniastoslupy-rodzaje.svg",
+     "alt": "Trzy graniastosłupy prawidłowe: trójkątny, czworokątny i sześciokątny, z zaznaczonymi podstawami i wysokością H.",
+     "caption": "Dwie jednakowe podstawy połączone ścianami bocznymi. W graniastosłupie prostym ściany boczne to prostokąty."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pudełko po butach, kostka do gry, ołówek, namiot w kształcie „daszka” – to **graniastosłupy**.\n\nGraniastosłup ma:\n\n- **dwie podstawy** – jednakowe wielokąty leżące w równoległych płaszczyznach (dolna i górna),\n- **ściany boczne** – równoległoboki łączące podstawy (tyle, ile boków ma podstawa),\n- **wysokość $H$** – odległość między podstawami.\n\nNa maturze prawie zawsze występują dwa rodzaje:\n\n1. **Graniastosłup prosty** – krawędzie boczne są prostopadłe do podstaw. Ściany boczne to **prostokąty**, a każda krawędź boczna ma długość $H$.\n2. **Graniastosłup prawidłowy** – prosty, a podstawa jest **wielokątem foremnym** (trójkąt równoboczny, kwadrat, sześciokąt foremny).\n\nSzczególne przypadki: **prostopadłościan** (podstawa prostokąt), **sześcian** (wszystkie krawędzie równe).\n\n**Liczenie elementów.** Gdy podstawa ma $n$ boków: wierzchołków $W=2n$ (po $n$ w każdej podstawie), krawędzi $K=3n$ ($n$ w dolnej, $n$ w górnej, $n$ bocznych), ścian $S=n+2$. Sprawdź na sześcianie: $n=4$, $W=8$, $K=12$, $S=6$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "wierzchołki",
+      "$W=2n$",
+      "po $n$ w dolnej i górnej podstawie"
+     ],
+     [
+      "krawędzie",
+      "$K=3n$",
+      "dolne, górne i boczne – po $n$"
+     ],
+     [
+      "ściany",
+      "$S=n+2$",
+      "$n$ ścian bocznych i $2$ podstawy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Graniastosłupy wokół mnie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 8 przedmiotów z domu i zapytaj, które są graniastosłupami, a jeśli tak – jaka jest podstawa i czy jest prosty lub prawidłowy. Czekaj na moje odpowiedzi."
+    },
+    {
+     "label": "Liczenie krawędzi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi zadania typu „graniastosłup ma 24 krawędzie, ile ma ścian?” albo „ile wierzchołków ma graniastosłup sześciokątny?”. Po jednym, z wyjaśnieniem po mojej odpowiedzi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Graniastosłup prawidłowy czworokątny ma w podstawie",
+     "options": [
+      "dowolny prostokąt",
+      "kwadrat",
+      "romb",
+      "trapez"
+     ],
+     "answer": 1,
+     "explanation": "Prawidłowy = prosty z wielokątem foremnym w podstawie; foremny czworokąt to kwadrat."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile krawędzi ma graniastosłup sześciokątny?",
+     "options": [
+      "$12$",
+      "$18$",
+      "$8$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "$K=3n=3\\cdot6=18$. $12$ to liczba wierzchołków."
+    },
+    {
+     "id": "q1-3",
+     "question": "Graniastosłup ma $10$ ścian. Jaki wielokąt jest jego podstawą?",
+     "options": [
+      "dziesięciokąt",
+      "ośmiokąt",
+      "pięciokąt",
+      "sześciokąt"
+     ],
+     "answer": 1,
+     "explanation": "$S=n+2=10$, więc $n=8$. Dwie ściany to podstawy."
+    },
+    {
+     "id": "q1-4",
+     "question": "W graniastosłupie prostym ściany boczne są",
+     "options": [
+      "trójkątami",
+      "prostokątami",
+      "dowolnymi równoległobokami",
+      "kwadratami"
+     ],
+     "answer": 1,
+     "explanation": "Krawędzie boczne są prostopadłe do podstawy, więc ściany boczne mają kąty proste. Kwadratami są tylko, gdy $H$ równa się krawędzi podstawy."
+    }
+   ]
+  },
+  {
+   "id": "podstawy",
+   "title": "Pole podstawy: wielokąty, które musisz znać",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/podstawy.svg",
+     "alt": "Kwadrat z przekątną a√2, trójkąt równoboczny z wysokością a√3/2, sześciokąt foremny podzielony na 6 trójkątów równobocznych.",
+     "caption": "Pole podstawy to połowa sukcesu: potem już tylko mnożysz przez wysokość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Każdy wzór na graniastosłup zaczyna się od **pola podstawy $P_p$**. Te wielokąty wystarczą na maturę:\n\n- **kwadrat** o boku $a$: $P=a^2$, przekątna $d=a\\sqrt2$,\n- **prostokąt** $a\\times b$: $P=ab$, przekątna $d=\\sqrt{a^2+b^2}$,\n- **trójkąt równoboczny** o boku $a$: wysokość $h=\\frac{a\\sqrt3}{2}$, pole $P=\\frac{a^2\\sqrt3}{4}$,\n- **sześciokąt foremny** o boku $a$: to **sześć trójkątów równobocznych**, więc $P=6\\cdot\\frac{a^2\\sqrt3}{4}=\\frac{3a^2\\sqrt3}{2}$,\n- **trójkąt prostokątny**: $P=\\frac12\\cdot$ przyprostokątna $\\cdot$ przyprostokątna,\n- **romb**: $P=\\frac{d_1d_2}{2}$; bok z Pitagorasa z połówek przekątnych.\n\nPrzykład: trójkąt równoboczny o boku $6$ ma pole\n\n\n$$\nP=\\frac{6^2\\sqrt3}{4}=\\frac{36\\sqrt3}{4}=9\\sqrt3.\n$$\n\n\nWzory na trójkąt równoboczny są na karcie wzorów CKE. Sześciokąt foremny wyprowadzisz z nich w sekundę.\n\nW sześciokącie foremnym **najdłuższa przekątna** ma długość $2a$ (przechodzi przez środek), a krótsza $a\\sqrt3$ (to dwie wysokości trójkątów).",
+   "table": {
+    "headers": [
+     "Podstawa",
+     "Pole",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kwadrat",
+      "$a^2$",
+      "bok razy bok"
+     ],
+     [
+      "trójkąt równoboczny (karta CKE)",
+      "$\\frac{a^2\\sqrt3}{4}$",
+      "kwadrat boku razy $\\sqrt3$, przez $4$"
+     ],
+     [
+      "sześciokąt foremny",
+      "$6\\cdot\\frac{a^2\\sqrt3}{4}$",
+      "sześć trójkątów równobocznych"
+     ],
+     [
+      "romb",
+      "$\\frac{d_1d_2}{2}$",
+      "połowa iloczynu przekątnych"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trening pól podstaw",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi po jednym wielokącie (trójkąt równoboczny, sześciokąt foremny, romb z przekątnymi, trójkąt prostokątny) z liczbami, a ja liczę pole. Wyniki z pierwiastkami zapisuj dokładnie."
+    },
+    {
+     "label": "Skąd wzór na trójkąt równoboczny?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyprowadź ze mną krok po kroku wzory h = a√3/2 i P = a²√3/4 z twierdzenia Pitagorasa. Zadawaj mi pytania po drodze."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Pole trójkąta równobocznego o boku $4$ jest równe",
+     "options": [
+      "$16\\sqrt3$",
+      "$4\\sqrt3$",
+      "$2\\sqrt3$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{16\\sqrt3}{4}=4\\sqrt3$. $16\\sqrt3$ – zapomniane dzielenie przez $4$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Pole sześciokąta foremnego o boku $2$ jest równe",
+     "options": [
+      "$\\sqrt3$",
+      "$6\\sqrt3$",
+      "$12\\sqrt3$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "$6\\cdot\\frac{4\\sqrt3}{4}=6\\sqrt3$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Romb ma przekątne $6$ i $8$. Jego pole i bok to",
+     "options": [
+      "$48$ i $5$",
+      "$24$ i $5$",
+      "$24$ i $10$",
+      "$14$ i $7$"
+     ],
+     "answer": 1,
+     "explanation": "$P=\\frac{6\\cdot8}2=24$; bok $\\sqrt{3^2+4^2}=5$ (połówki przekątnych)."
+    },
+    {
+     "id": "q2-4",
+     "question": "Najdłuższa przekątna sześciokąta foremnego o boku $5$ ma długość",
+     "options": [
+      "$5$",
+      "$5\\sqrt3$",
+      "$10$",
+      "$5\\sqrt2$"
+     ],
+     "answer": 2,
+     "explanation": "Przechodzi przez środek: dwa promienie, każdy równy bokowi, $2\\cdot5=10$. $5\\sqrt3$ to krótsza przekątna."
+    }
+   ]
+  },
+  {
+   "id": "pole-powierzchni",
+   "title": "Pole powierzchni: rozłóż bryłę na siatkę",
+   "widget": "siatka-graniastoslupa",
+   "body": "Pole powierzchni to ilość papieru potrzebna do oklejenia bryły. Najłatwiej je zobaczyć na **siatce** – bryle rozłożonej na płasko (w widżecie przesuń suwak „rozłóż”).\n\nSiatka graniastosłupa to **dwie podstawy** i **ściany boczne**:\n\n\n$$\nP_c=2P_p+P_b.\n$$\n\n\nW graniastosłupie prostym ściany boczne to prostokąty o wysokości $H$. Ustawione obok siebie tworzą **jeden długi prostokąt** o bokach: obwód podstawy i $H$. Dlatego\n\n\n$$\nP_b=\\text{obwód podstawy}\\cdot H.\n$$\n\n\nW graniastosłupie prawidłowym o podstawie $n$-kąta wszystkie ściany boczne są jednakowe: $P_b=n\\cdot a\\cdot H$.\n\n**Przykład.** Graniastosłup prawidłowy czworokątny: $a=3$, $H=4$. $P_p=9$, $P_b=4\\cdot3\\cdot4=48$, $P_c=2\\cdot9+48=66$.\n\nProstopadłościan $a\\times b\\times c$ ma trzy pary jednakowych ścian: $P_c=2ab+2bc+2ac$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "pole całkowite",
+      "$P_c=2P_p+P_b$",
+      "dwie podstawy i ściany boczne"
+     ],
+     [
+      "pole boczne (graniastosłup prosty)",
+      "$P_b=\\text{obwód}\\cdot H$",
+      "rozłożone ściany to jeden prostokąt"
+     ],
+     [
+      "prawidłowy $n$-kątny",
+      "$P_b=n\\cdot a\\cdot H$",
+      "$n$ jednakowych prostokątów $a\\times H$"
+     ],
+     [
+      "prostopadłościan",
+      "$P_c=2ab+2bc+2ac$",
+      "trzy pary ścian"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Siatki brył",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi siatki graniastosłupów prawidłowych: trójkątnego, czworokątnego i sześciokątnego. Potem dawaj mi zadania na pole całkowite, po jednym, i sprawdzaj."
+    },
+    {
+     "label": "Ile farby?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi 3 zadania z życia na pole powierzchni prostopadłościanu (malowanie pokoju bez podłogi, pakowanie prezentu, karton bez wieczka). Prowadź mnie pytaniami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Prostopadłościan ma wymiary $2\\times3\\times4$. Jego pole powierzchni całkowitej jest równe",
+     "options": [
+      "$24$",
+      "$26$",
+      "$52$",
+      "$48$"
+     ],
+     "answer": 2,
+     "explanation": "$2(2\\cdot3+3\\cdot4+2\\cdot4)=2\\cdot26=52$. $24$ to objętość, $26$ – brak mnożenia przez $2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $5$ i wysokość $10$. Pole powierzchni bocznej to",
+     "options": [
+      "$50$",
+      "$150$",
+      "$100$",
+      "$500$"
+     ],
+     "answer": 1,
+     "explanation": "Trzy prostokąty $5\\times10$: $3\\cdot50=150$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Pole powierzchni całkowitej sześcianu o krawędzi $3$ to",
+     "options": [
+      "$27$",
+      "$36$",
+      "$54$",
+      "$9$"
+     ],
+     "answer": 2,
+     "explanation": "$6\\cdot3^2=54$. $27$ to objętość."
+    },
+    {
+     "id": "q3-4",
+     "question": "W siatce graniastosłupa prawidłowego sześciokątnego jest",
+     "options": [
+      "6 prostokątów i 1 sześciokąt",
+      "6 prostokątów i 2 sześciokąty",
+      "12 prostokątów",
+      "6 trójkątów i 2 sześciokąty"
+     ],
+     "answer": 1,
+     "explanation": "Dwie podstawy i sześć ścian bocznych."
+    }
+   ]
+  },
+  {
+   "id": "objetosc",
+   "title": "Objętość: pole podstawy razy wysokość",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/objetosc-gran.svg",
+     "alt": "Prostopadłościan 3 na 2 na 4 ułożony z warstw sześcianików: jedna warstwa to pole podstawy, warstw jest tyle, ile wynosi wysokość.",
+     "caption": "Pole podstawy to jedna warstwa kostek. Wysokość mówi, ile jest warstw."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ile sześcianików $1\\times1\\times1$ zmieści się w pudełku $3\\times2\\times4$? Na dnie ułożysz $3\\cdot2=6$ kostek – to **pole podstawy**. Takich warstw jest $4$ – to **wysokość**. Razem $6\\cdot4=24$.\n\nTak działa wzór dla **każdego** graniastosłupa:\n\n\n$$\nV=P_p\\cdot H.\n$$\n\n\nSłowami: **pole podstawy razy wysokość**. Szczególne przypadki:\n\n- prostopadłościan: $V=a\\cdot b\\cdot c$,\n- sześcian: $V=a^3$,\n- prawidłowy trójkątny: $V=\\frac{a^2\\sqrt3}{4}\\cdot H$.\n\n**Odwrotnie.** Gdy znasz objętość, wyznaczasz wymiar: sześcian o objętości $125$ ma krawędź $\\sqrt[3]{125}=5$; graniastosłup o $V=60$ i $P_p=12$ ma $H=60:12=5$.\n\n**Jednostki:** $1\\text{ dm}^3=1$ litr $=1000\\text{ cm}^3$. Akwarium $50\\text{ cm}\\times30\\text{ cm}\\times40\\text{ cm}$ to $5\\cdot3\\cdot4=60\\text{ dm}^3=60$ litrów.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "objętość graniastosłupa (karta CKE)",
+      "$V=P_p\\cdot H$",
+      "warstwa (pole podstawy) razy liczba warstw"
+     ],
+     [
+      "prostopadłościan",
+      "$V=abc$",
+      "długość × szerokość × wysokość"
+     ],
+     [
+      "sześcian",
+      "$V=a^3$",
+      "krawędź do sześcianu"
+     ],
+     [
+      "litry",
+      "$1\\ \\text{l}=1\\ \\text{dm}^3$",
+      "zamień cm na dm przed mnożeniem"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Objętość w litrach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań o pojemności (akwarium, basen, karton soku) w różnych jednostkach i poproś o wynik w litrach. Po jednym, sprawdzaj zamianę jednostek."
+    },
+    {
+     "label": "Odwrotne zadania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ćwicz ze mną zadania odwrotne: znam objętość graniastosłupa i część wymiarów, szukam brakującego. Zacznij od łatwych."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Graniastosłup ma pole podstawy $12$ i wysokość $5$. Jego objętość to",
+     "options": [
+      "$17$",
+      "$20$",
+      "$60$",
+      "$30$"
+     ],
+     "answer": 2,
+     "explanation": "$12\\cdot5=60$. $20$ byłoby dla ostrosłupa ($\\frac13$)."
+    },
+    {
+     "id": "q4-2",
+     "question": "Sześcian ma objętość $64$. Jego krawędź ma długość",
+     "options": [
+      "$8$",
+      "$4$",
+      "$16$",
+      "$21\\frac13$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt[3]{64}=4$. $8$ to pierwiastek kwadratowy z $64$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Prostopadłościan $20\\text{ cm}\\times10\\text{ cm}\\times5\\text{ cm}$ ma pojemność",
+     "options": [
+      "$1$ l",
+      "$10$ l",
+      "$100$ l",
+      "$0{,}1$ l"
+     ],
+     "answer": 0,
+     "explanation": "$2\\cdot1\\cdot0{,}5=1\\text{ dm}^3=1$ l."
+    },
+    {
+     "id": "q4-4",
+     "question": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $2$ i wysokość $10$. Jego objętość to",
+     "options": [
+      "$10\\sqrt3$",
+      "$20\\sqrt3$",
+      "$40$",
+      "$5\\sqrt3$"
+     ],
+     "answer": 0,
+     "explanation": "$P_p=\\frac{4\\sqrt3}4=\\sqrt3$, $V=10\\sqrt3$."
+    }
+   ]
+  },
+  {
+   "id": "przekatne",
+   "title": "Przekątne prostopadłościanu i sześcianu",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/przekatne.svg",
+     "alt": "Prostopadłościan z przekątną podstawy dp i przekątną bryły d; sześcian z przekątną ściany a√2 i przekątną a√3.",
+     "caption": "Przekątna bryły to przeciwprostokątna trójkąta: przekątna podstawy i wysokość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Przekątna prostopadłościanu** łączy dwa wierzchołki, które nie leżą na jednej ścianie (np. $A$ i $G$). Liczymy ją twierdzeniem Pitagorasa **dwa razy**:\n\n1. przekątna podstawy: $d_p^2=a^2+b^2$,\n2. przekątna bryły: $d^2=d_p^2+c^2=a^2+b^2+c^2$.\n\n\n$$\nd=\\sqrt{a^2+b^2+c^2}.\n$$\n\n\nSłowami: **pierwiastek z sumy kwadratów trzech wymiarów**. Prostopadłościan $2\\times3\\times6$: $d=\\sqrt{4+9+36}=\\sqrt{49}=7$.\n\nW **sześcianie** wszystkie wymiary są równe $a$:\n\n- przekątna ściany: $a\\sqrt2$,\n- przekątna sześcianu: $\\sqrt{a^2+a^2+a^2}=a\\sqrt3$.\n\nTo działa w obie strony: przekątna sześcianu $4\\sqrt3$ oznacza krawędź $4$. Pole sześcianu to wtedy $6\\cdot16=96$ (typ zadania z matury 2020).\n\nW graniastosłupie prawidłowym sześciokątnym najdłuższa przekątna bryły łączy przeciwległe wierzchołki: $d^2=(2a)^2+H^2$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "przekątna prostopadłościanu",
+      "$d=\\sqrt{a^2+b^2+c^2}$",
+      "Pitagoras dwa razy"
+     ],
+     [
+      "przekątna ściany sześcianu",
+      "$a\\sqrt2$",
+      "przekątna kwadratu"
+     ],
+     [
+      "przekątna sześcianu",
+      "$a\\sqrt3$",
+      "$\\sqrt{3a^2}$"
+     ],
+     [
+      "najdłuższa przekątna gr. sześciokątnego",
+      "$d=\\sqrt{(2a)^2+H^2}$",
+      "najdłuższa przekątna podstawy to $2a$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Czy kij zmieści się w pudełku?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi zadania typu: czy kij o długości x zmieści się w pudełku o wymiarach a × b × c? Prowadź mnie do wzoru na przekątną prostopadłościanu."
+    },
+    {
+     "label": "Sześcian od przekątnej",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi zadania, w których znam przekątną sześcianu albo jego ściany, a mam policzyć krawędź, pole lub objętość. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Przekątna prostopadłościanu o wymiarach $1\\times2\\times2$ ma długość",
+     "options": [
+      "$5$",
+      "$3$",
+      "$9$",
+      "$\\sqrt5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt{1+4+4}=3$. $5$ to suma wymiarów, $9$ – zapomniany pierwiastek."
+    },
+    {
+     "id": "q5-2",
+     "question": "Przekątna sześcianu o krawędzi $5$ to",
+     "options": [
+      "$5\\sqrt2$",
+      "$5\\sqrt3$",
+      "$15$",
+      "$25$"
+     ],
+     "answer": 1,
+     "explanation": "$a\\sqrt3=5\\sqrt3$. $5\\sqrt2$ to przekątna ściany."
+    },
+    {
+     "id": "q5-3",
+     "question": "Przekątna sześcianu ma długość $6\\sqrt3$. Objętość sześcianu to",
+     "options": [
+      "$216$",
+      "$108$",
+      "$36$",
+      "$648\\sqrt3$"
+     ],
+     "answer": 0,
+     "explanation": "$a=6$, $V=6^3=216$."
+    },
+    {
+     "id": "q5-4",
+     "question": "Przekątna ściany sześcianu ma długość $4\\sqrt2$. Pole powierzchni sześcianu to",
+     "options": [
+      "$32$",
+      "$64$",
+      "$96$",
+      "$192$"
+     ],
+     "answer": 2,
+     "explanation": "$a=4$, $P_c=6\\cdot16=96$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: graniastosłupy w przyrodzie i technice",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/ciekawostki-gran.svg",
+     "alt": "Plaster miodu z komórek sześciokątnych, kostka Rubika 3 na 3 na 3, ołówek jako graniastosłup sześciokątny.",
+     "caption": "Sześciokąty i sześciany są wszędzie – w ulu, w zabawkach i w piórniku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem.\n\n- **Plaster miodu.** Pszczoły budują komórki w kształcie graniastosłupów sześciokątnych. Z trójkątów, kwadratów i sześciokątów da się wyłożyć płaszczyznę bez dziur, a sześciokąt przy tym samym obwodzie ma **największe pole** – zużywa najmniej wosku.\n- **Kostka Rubika** $3\\times3\\times3$ składa się z $27$ małych sześcianów (widać $26$, środkowego nie ma – tam jest mechanizm). Liczba ustawień to ok. $43$ trylionów.\n- **Ołówek** ma często przekrój sześciokątny – nie stacza się ze stołu i wygodnie leży w palcach.\n- **Kryształy soli kuchennej** pod mikroskopem to małe sześciany.\n- **Karton mleka 1 l** to prostopadłościan, np. $7\\text{ cm}\\times9{,}5\\text{ cm}\\times15\\text{ cm}\\approx1000\\text{ cm}^3$.",
+   "aiPrompts": [
+    {
+     "label": "Dlaczego sześciokąt?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi prosto, dlaczego pszczoły budują komórki sześciokątne: porównaj pola trójkąta, kwadratu i sześciokąta o tym samym obwodzie. Policz ze mną dla obwodu 12."
+    },
+    {
+     "label": "Zaprojektuj karton",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi zaprojektować karton na 1 litr soku: zaproponuj wymiary prostopadłościanu i policz, ile kartonu zużyje. Porównaj dwa projekty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Z ilu małych sześcianów składa się pełna kostka $3\\times3\\times3$?",
+     "options": [
+      "$9$",
+      "$18$",
+      "$27$",
+      "$54$"
+     ],
+     "answer": 2,
+     "explanation": "$3^3=27$. $54$ to liczba małych kwadracików na powierzchni ($6\\cdot9$)."
+    },
+    {
+     "id": "q6-2",
+     "question": "Karton $10\\text{ cm}\\times10\\text{ cm}\\times10\\text{ cm}$ ma pojemność",
+     "options": [
+      "$100$ ml",
+      "$1$ l",
+      "$10$ l",
+      "$100$ l"
+     ],
+     "answer": 1,
+     "explanation": "$1000\\text{ cm}^3=1\\text{ dm}^3=1$ l."
+    },
+    {
+     "id": "q6-3",
+     "question": "Komórka plastra miodu ma kształt graniastosłupa",
+     "options": [
+      "trójkątnego",
+      "czworokątnego",
+      "sześciokątnego",
+      "ośmiokątnego"
+     ],
+     "answer": 2,
+     "explanation": "Sześciokąt foremny."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/pulapki-gran.svg",
+     "alt": "Graniastosłup prawidłowy trójkątny: wysokość trójkąta w podstawie h jest czym innym niż wysokość graniastosłupa H.",
+     "caption": "Dwie wysokości i dwie przekątne – najczęstsze pomyłki w zadaniach z graniastosłupów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Błędne odpowiedzi w zadaniach zamkniętych biorą się zwykle z tych pomyłek:\n\n1. **Jedna podstawa zamiast dwóch.** $P_c=2P_p+P_b$ – graniastosłup ma dwie podstawy (ostrosłup ma jedną).\n2. **Wysokość trójkąta a wysokość bryły.** W graniastosłupie trójkątnym $h=\\frac{a\\sqrt3}2$ to wysokość **podstawy**, a $H$ – wysokość **graniastosłupa**.\n3. **Pole trójkąta równobocznego bez dzielenia przez 4.** $P=\\frac{a^2\\sqrt3}{4}$, nie $a^2\\sqrt3$.\n4. **Przekątna ściany zamiast przekątnej bryły.** W sześcianie $a\\sqrt2$ (ściana) i $a\\sqrt3$ (bryła).\n5. **Jednostki.** Zamień centymetry na decymetry **przed** mnożeniem: $1\\text{ l}=1\\text{ dm}^3$.\n6. **Pierwiastek z sumy, a nie suma pierwiastków.** $d=\\sqrt{a^2+b^2+c^2}\\neq a+b+c$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$P_c=P_p+P_b$",
+      "$P_c=2P_p+P_b$",
+      "dwie podstawy"
+     ],
+     [
+      "$P=a^2\\sqrt3$",
+      "$P=\\frac{a^2\\sqrt3}4$",
+      "wzór z karty"
+     ],
+     [
+      "$d=a\\sqrt2$ (sześcian)",
+      "$d=a\\sqrt3$",
+      "$a\\sqrt2$ to przekątna ściany"
+     ],
+     [
+      "$2\\times3\\times6$: $d=11$",
+      "$d=7$",
+      "$\\sqrt{4+9+36}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Polowanie na błędy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi krótkie rozwiązania zadań o graniastosłupach, czasem z typowym błędem (jedna podstawa, h zamiast H, pole trójkąta bez /4, przekątna ściany zamiast bryły). Mam znaleźć błąd. 8 rund."
+    },
+    {
+     "label": "Test ABCD",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: graniastosłupy: budowa, pole podstawy, pole powierzchni, objętość i przekątne (prostopadłościan, sześcian, graniastosłupy prawidłowe). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 6 zadań zamkniętych ABCD o polu i objętości graniastosłupów prawidłowych, jak na maturze. Błędne odpowiedzi z typowych pomyłek. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Graniastosłup prawidłowy czworokątny ma $a=2$, $H=5$. Jego pole całkowite to",
+     "options": [
+      "$44$",
+      "$48$",
+      "$40$",
+      "$20$"
+     ],
+     "answer": 1,
+     "explanation": "$2\\cdot4+4\\cdot2\\cdot5=8+40=48$. $44$ – tylko jedna podstawa."
+    },
+    {
+     "id": "q7-2",
+     "question": "Każda krawędź graniastosłupa prawidłowego trójkątnego ma długość $4$. Jego objętość to",
+     "options": [
+      "$16\\sqrt3$",
+      "$64\\sqrt3$",
+      "$8\\sqrt3$",
+      "$4\\sqrt3$"
+     ],
+     "answer": 0,
+     "explanation": "$P_p=4\\sqrt3$, $V=4\\sqrt3\\cdot4=16\\sqrt3$. $64\\sqrt3$ – bez dzielenia przez $4$."
+    },
+    {
+     "id": "q7-3",
+     "question": "Prostopadłościan ma wymiary $3\\times4\\times12$. Jego przekątna to",
+     "options": [
+      "$19$",
+      "$13$",
+      "$169$",
+      "$5$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt{9+16+144}=\\sqrt{169}=13$. $5$ to przekątna podstawy."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Prostopadłościan: objętość, pole i przekątna",
+   "problem": "Prostopadłościan ma wymiary $3\\times4\\times12$. Oblicz jego objętość, pole powierzchni całkowitej i długość przekątnej.",
+   "steps": [
+    {
+     "explain": "Objętość: iloczyn trzech wymiarów.",
+     "work": "$V=3\\cdot4\\cdot12=144$"
+    },
+    {
+     "explain": "Pole: trzy pary jednakowych prostokątów.",
+     "work": "$P_c=2(3\\cdot4+4\\cdot12+3\\cdot12)=2(12+48+36)=192$"
+    },
+    {
+     "explain": "Przekątna: pierwiastek z sumy kwadratów wymiarów.",
+     "work": "$d=\\sqrt{9+16+144}=\\sqrt{169}=13$"
+    }
+   ],
+   "answer": "$V=144$, $P_c=192$, $d=13$",
+   "sketch": {
+    "alt": "Prostopadłościan 3 × 4 × 12",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.0,
+      "h": 12.0,
+      "b": 3.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "3"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "12"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "prost-V",
+    "prost-d"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Sześcian z przekątnej",
+   "problem": "Przekątna sześcianu ma długość $4\\sqrt3$. Oblicz pole powierzchni tego sześcianu.",
+   "steps": [
+    {
+     "explain": "Przekątna sześcianu to $a\\sqrt3$. Porównujemy.",
+     "work": "$a\\sqrt3=4\\sqrt3\\ \\Rightarrow\\ a=4$"
+    },
+    {
+     "explain": "Pole: sześć kwadratów.",
+     "work": "$P_c=6\\cdot4^2=96$"
+    }
+   ],
+   "answer": "$96$",
+   "sketch": {
+    "alt": "Sześcian z przekątną",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "4√3"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Graniastosłup prawidłowy trójkątny",
+   "problem": "Każda krawędź graniastosłupa prawidłowego trójkątnego ma długość $6$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "steps": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny o boku $6$.",
+     "work": "$P_p=\\frac{36\\sqrt3}{4}=9\\sqrt3$"
+    },
+    {
+     "explain": "Objętość: pole podstawy razy wysokość $H=6$.",
+     "work": "$V=9\\sqrt3\\cdot6=54\\sqrt3$"
+    },
+    {
+     "explain": "Pole boczne: trzy kwadraty $6\\times6$.",
+     "work": "$P_b=3\\cdot36=108$"
+    },
+    {
+     "explain": "Pole całkowite: dwie podstawy i pole boczne.",
+     "work": "$P_c=2\\cdot9\\sqrt3+108=108+18\\sqrt3$"
+    }
+   ],
+   "answer": "$V=54\\sqrt3$, $P_c=108+18\\sqrt3$",
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 4,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rownobocznego",
+    "gran-V",
+    "gran-Pc"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Graniastosłup prawidłowy sześciokątny",
+   "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $2$ i wysokość $5$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "steps": [
+    {
+     "explain": "Podstawa to sześć trójkątów równobocznych o boku $2$.",
+     "work": "$P_p=6\\cdot\\frac{4\\sqrt3}{4}=6\\sqrt3$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=6\\sqrt3\\cdot5=30\\sqrt3$"
+    },
+    {
+     "explain": "Pole boczne: sześć prostokątów $2\\times5$.",
+     "work": "$P_b=6\\cdot2\\cdot5=60$"
+    }
+   ],
+   "answer": "$V=30\\sqrt3$, $P_b=60$",
+   "sketch": {
+    "alt": "Graniastosłup sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup6",
+      "a": 2,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "C'",
+        "color": "h",
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-szesciokata",
+    "gran-V",
+    "gran-Pb"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Graniastosłup z rombem w podstawie",
+   "problem": "Podstawą graniastosłupa prostego jest romb o przekątnych $6$ i $8$. Wysokość graniastosłupa jest równa $10$. Oblicz objętość i pole powierzchni całkowitej.",
+   "steps": [
+    {
+     "explain": "Pole rombu: połowa iloczynu przekątnych.",
+     "work": "$P_p=\\frac{6\\cdot8}{2}=24$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=24\\cdot10=240$"
+    },
+    {
+     "explain": "Bok rombu z Pitagorasa – połówki przekątnych to przyprostokątne.",
+     "work": "$a=\\sqrt{3^2+4^2}=5$"
+    },
+    {
+     "explain": "Pole boczne: cztery prostokąty $5\\times10$; potem dwie podstawy.",
+     "work": "$P_b=4\\cdot5\\cdot10=200,\\quad P_c=2\\cdot24+200=248$"
+    }
+   ],
+   "answer": "$V=240$, $P_c=248$",
+   "sketch": {
+    "alt": "Romb: przekątne 6 i 8, bok 5",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "Pp = 6·8 : 2 = 24",
+       "bok = √(3² + 4²) = 5",
+       "Pb = 4 · 5 · 10 = 200",
+       "Pc = 48 + 200 = 248"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rombu",
+    "pitagoras",
+    "gran-V",
+    "gran-Pc"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Odwrotnie: krawędź z pola powierzchni",
+   "problem": "W graniastosłupie prawidłowym czworokątnym wysokość jest $3$ razy dłuższa od krawędzi podstawy. Pole powierzchni całkowitej jest równe $140$. Oblicz krawędź podstawy.",
+   "steps": [
+    {
+     "explain": "Oznaczamy krawędź podstawy $a$, więc $H=3a$.",
+     "work": "$P_p=a^2,\\quad P_b=4\\cdot a\\cdot3a=12a^2$"
+    },
+    {
+     "explain": "Pole całkowite to dwie podstawy i pole boczne.",
+     "work": "$2a^2+12a^2=14a^2=140$"
+    },
+    {
+     "explain": "Rozwiązujemy.",
+     "work": "$a^2=10\\ \\Rightarrow\\ a=\\sqrt{10}$"
+    }
+   ],
+   "answer": "$a=\\sqrt{10}$",
+   "sketch": {
+    "alt": "Graniastosłup a × a × 3a",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 2,
+      "h": 6,
+      "b": 2,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "3a"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "gran-Pc"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Sześcian z objętości",
+   "problem": "Objętość sześcianu jest równa $729$. Oblicz długość przekątnej tego sześcianu.",
+   "steps": [
+    {
+     "explain": "Krawędź to pierwiastek trzeciego stopnia z objętości.",
+     "work": "$a^3=729\\ \\Rightarrow\\ a=9$"
+    },
+    {
+     "explain": "Przekątna sześcianu.",
+     "work": "$d=9\\sqrt3$"
+    }
+   ],
+   "answer": "$9\\sqrt3$",
+   "sketch": {
+    "alt": "Sześcian V = 729",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "V = 729",
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d = ?"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Graniastosłup ma $24$ krawędzie. Ile ma wierzchołków?",
+   "options": {
+    "A": "$8$",
+    "B": "$16$",
+    "C": "$12$",
+    "D": "$10$"
+   },
+   "answer": "B",
+   "explanation": "$K=3n=24$, więc $n=8$ i $W=2n=16$.",
+   "sketch": {
+    "alt": "Graniastosłup o 24 krawędziach",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K = 3n = 24",
+       "n = 8",
+       "W = 2n = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-gran"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość prostopadłościanu o wymiarach $2\\times5\\times7$ jest równa",
+   "options": {
+    "A": "$14$",
+    "B": "$118$",
+    "C": "$35$",
+    "D": "$70$"
+   },
+   "answer": "D",
+   "explanation": "$2\\cdot5\\cdot7=70$. $118$ to pole powierzchni.",
+   "sketch": {
+    "alt": "Prostopadłościan 2 × 5 × 7",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 7,
+      "b": 2,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "7"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "prost-V"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Pole powierzchni całkowitej sześcianu o krawędzi $5$ jest równe",
+   "options": {
+    "A": "$125$",
+    "B": "$150$",
+    "C": "$100$",
+    "D": "$25$"
+   },
+   "answer": "B",
+   "explanation": "$6\\cdot25=150$. $125$ to objętość.",
+   "sketch": {
+    "alt": "Sześcian a = 5",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Przekątna sześcianu ma długość $4\\sqrt3$. Pole powierzchni całkowitej tego sześcianu jest równe",
+   "options": {
+    "A": "$24\\sqrt3$",
+    "B": "$192$",
+    "C": "$96$",
+    "D": "$16\\sqrt3$"
+   },
+   "answer": "C",
+   "explanation": "$a=4$, $P_c=6\\cdot16=96$.",
+   "sketch": {
+    "alt": "Sześcian z przekątną 4√3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "4√3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ],
+   "note": "Wzorowane na: matura maj 2020, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Objętość sześcianu jest równa $343$. Przekątna tego sześcianu ma długość",
+   "options": {
+    "A": "$7\\sqrt3$",
+    "B": "$7\\sqrt2$",
+    "C": "$3\\sqrt7$",
+    "D": "$49$"
+   },
+   "answer": "A",
+   "explanation": "$a=\\sqrt[3]{343}=7$, $d=7\\sqrt3$. $7\\sqrt2$ to przekątna ściany.",
+   "sketch": {
+    "alt": "Sześcian V = 343",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "caption": "V = 343",
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d = ?"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Każda krawędź graniastosłupa prawidłowego trójkątnego ma długość $2$. Pole powierzchni całkowitej tego graniastosłupa jest równe",
+   "options": {
+    "A": "$12+\\sqrt3$",
+    "B": "$12+4\\sqrt3$",
+    "C": "$12+2\\sqrt3$",
+    "D": "$6+2\\sqrt3$"
+   },
+   "answer": "C",
+   "explanation": "$P_p=\\sqrt3$, $P_c=2\\sqrt3+3\\cdot4=12+2\\sqrt3$. $12+\\sqrt3$ – tylko jedna podstawa.",
+   "sketch": {
+    "alt": "Graniastosłup trójkątny, krawędzie 2",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 4,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rownobocznego",
+    "gran-Pc"
+   ],
+   "note": "Wzorowane na: matura maj 2015, zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podstawą graniastosłupa prostego jest romb o przekątnych $10$ i $4$. Wysokość graniastosłupa jest równa $6$. Objętość tego graniastosłupa jest równa",
+   "options": {
+    "A": "$120$",
+    "B": "$240$",
+    "C": "$60$",
+    "D": "$20$"
+   },
+   "answer": "A",
+   "explanation": "$P_p=\\frac{10\\cdot4}2=20$, $V=20\\cdot6=120$. $240$ – pole rombu bez dzielenia przez $2$.",
+   "sketch": {
+    "alt": "Romb: przekątne 10 i 4",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "Pp = 10 · 4 : 2",
+       "V = Pp · 6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rombu",
+    "gran-V"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $4$ i wysokość $3$. Pole jednej ściany bocznej jest równe",
+   "options": {
+    "A": "$24\\sqrt3$",
+    "B": "$12$",
+    "C": "$72$",
+    "D": "$4\\sqrt3$"
+   },
+   "answer": "B",
+   "explanation": "Ściana boczna to prostokąt $4\\times3$. $72$ to pole boczne (sześć ścian), $24\\sqrt3$ – pole podstawy.",
+   "sketch": {
+    "alt": "Graniastosłup sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup6",
+      "a": 2,
+      "h": 3,
+      "fills": [
+       [
+        "A",
+        "B",
+        "B'",
+        "A'"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "B'",
+        "color": "h",
+        "label": "3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "gran-Pb"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 25.1. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile litrów wody mieści akwarium o wymiarach $60\\text{ cm}\\times30\\text{ cm}\\times40\\text{ cm}$?",
+   "options": {
+    "A": "$720$",
+    "B": "$7{,}2$",
+    "C": "$72\\,000$",
+    "D": "$72$"
+   },
+   "answer": "D",
+   "explanation": "$6\\cdot3\\cdot4=72\\text{ dm}^3=72$ l. $72\\,000$ to wynik w $\\text{cm}^3$.",
+   "sketch": {
+    "alt": "Akwarium 60 × 30 × 40 cm",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 6,
+      "h": 4,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "60 cm"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "30 cm"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "40 cm"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "prost-V"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Graniastosłup prawidłowy czworokątny ma objętość $72$ i wysokość $8$. Krawędź podstawy ma długość",
+   "options": {
+    "A": "$9$",
+    "B": "$\\sqrt8$",
+    "C": "$3$",
+    "D": "$6$"
+   },
+   "answer": "C",
+   "explanation": "$a^2\\cdot8=72$, $a^2=9$, $a=3$. $9$ to pole podstawy.",
+   "sketch": {
+    "alt": "Graniastosłup V = 72, H = 8",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 8,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a = ?"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "gran-V"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przekątna prostopadłościanu o wymiarach $2\\times6\\times9$ ma długość",
+   "options": {
+    "A": "$11$",
+    "B": "$17$",
+    "C": "$\\sqrt{40}$",
+    "D": "$121$"
+   },
+   "answer": "A",
+   "explanation": "$\\sqrt{4+36+81}=\\sqrt{121}=11$. $17$ to suma wymiarów.",
+   "sketch": {
+    "alt": "Prostopadłościan 2 × 6 × 9",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 6.0,
+      "h": 9.0,
+      "b": 2.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "6"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "9"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "prost-d"
+   ],
+   "note": "Wzorowane na: matura maj 2019, zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile ścian ma graniastosłup, który ma $14$ wierzchołków?",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "$W=2n=14$, $n=7$, $S=n+2=9$.",
+   "sketch": {
+    "alt": "Graniastosłup o 14 wierzchołkach",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "W = 2n = 14",
+       "n = 7",
+       "S = n + 2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-gran"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Graniastosłup prawidłowy czworokątny ma krawędź podstawy $5$ i wysokość $8$. Oblicz pole powierzchni całkowitej.",
+   "answer": 210,
+   "answerLatex": "$210$",
+   "explanation": "$2\\cdot25+4\\cdot5\\cdot8=50+160=210$.",
+   "sketch": {
+    "alt": "Graniastosłup 5 × 5 × 8",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 8,
+      "b": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "gran-Pc"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przekątna ściany sześcianu ma długość $3\\sqrt2$. Oblicz objętość sześcianu.",
+   "answer": 27,
+   "answerLatex": "$27$",
+   "explanation": "$a\\sqrt2=3\\sqrt2$, $a=3$, $V=27$.",
+   "sketch": {
+    "alt": "Sześcian, przekątna ściany 3√2",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "F",
+        "color": "l",
+        "label": "3√2"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Graniastosłup prosty ma w podstawie trójkąt prostokątny o przyprostokątnych $6$ i $8$, a jego wysokość jest równa $10$. Oblicz pole powierzchni bocznej.",
+   "answer": 240,
+   "answerLatex": "$240$",
+   "explanation": "Przeciwprostokątna $10$, obwód $6+8+10=24$, $P_b=24\\cdot10=240$.",
+   "sketch": {
+    "alt": "Podstawa: trójkąt 6, 8, ?",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przeciwprostokątna = √(36 + 64) = 10",
+       "obwód = 24",
+       "Pb = obwód · H"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras",
+    "gran-Pb"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $4$ i wysokość $5\\sqrt3$. Oblicz objętość tego graniastosłupa.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny o boku $4$.",
+     "work": "$P_p=\\frac{16\\sqrt3}{4}=4\\sqrt3$"
+    },
+    {
+     "explain": "Objętość: pole podstawy razy wysokość. $\\sqrt3\\cdot\\sqrt3=3$.",
+     "work": "$V=4\\sqrt3\\cdot5\\sqrt3=20\\cdot3=60$"
+    }
+   ],
+   "answer": "$V=60$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie pola podstawy $4\\sqrt3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $V=60$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=16\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=8\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=2\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{16\\sqrt3}4=4\\sqrt3$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 60,
+     "explain": "$4\\sqrt3\\cdot5\\sqrt3=20\\cdot3=60$.",
+     "step": 1,
+     "prefix": "$V=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Graniastosłup trójkątny a = 4, H = 5√3",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 6,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "5√3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "P-rownobocznego",
+    "gran-V"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pole powierzchni bocznej graniastosłupa prawidłowego czworokątnego jest równe $96$, a pole jednej podstawy jest równe $9$. Oblicz objętość tego graniastosłupa.",
+   "solution": [
+    {
+     "explain": "Z pola podstawy krawędź.",
+     "work": "$a^2=9\\ \\Rightarrow\\ a=3$"
+    },
+    {
+     "explain": "Pole boczne to cztery prostokąty $a\\times H$.",
+     "work": "$4\\cdot3\\cdot H=96\\ \\Rightarrow\\ H=8$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=9\\cdot8=72$"
+    }
+   ],
+   "answer": "$V=72$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Wyznaczenie $a=3$ i $H=8$."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $V=72$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź podstawy.",
+     "answer": 3,
+     "explain": "$a=\\sqrt9=3$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość.",
+     "answer": 8,
+     "explain": "$12H=96$, $H=8$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 72,
+     "explain": "$9\\cdot8=72$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy czworokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 8,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H"
+       }
+      ],
+      "texts": [
+       {
+        "at": "O",
+        "text": "Pp = 9"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "gran-Pb",
+    "gran-V"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość i pole prostopadłościanu. Dane i treść zmienione.",
+   "problem": "Prostopadłościan ma wymiary $2\\times3\\times5$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Objętość: iloczyn wymiarów.",
+     "work": "$V=2\\cdot3\\cdot5=30$"
+    },
+    {
+     "explain": "Pole: trzy pary jednakowych ścian.",
+     "work": "$P_c=2(6+15+10)=62$"
+    }
+   ],
+   "answer": "$V=30$, $P_c=62$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $V=2\\cdot3\\cdot5=30$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=30$, $P_c=62$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 30,
+     "explain": "$2\\cdot3\\cdot5=30$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 62,
+     "explain": "$2\\cdot31=62$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 5,
+      "b": 2,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "3"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość i pole prostopadłościanu. Dane i treść zmienione.",
+   "problem": "Prostopadłościan ma wymiary $4\\times5\\times6$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Objętość: iloczyn wymiarów.",
+     "work": "$V=4\\cdot5\\cdot6=120$"
+    },
+    {
+     "explain": "Pole: trzy pary jednakowych ścian.",
+     "work": "$P_c=2(20+30+24)=148$"
+    }
+   ],
+   "answer": "$V=120$, $P_c=148$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $V=4\\cdot5\\cdot6=120$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=120$, $P_c=148$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 120,
+     "explain": "$4\\cdot5\\cdot6=120$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 148,
+     "explain": "$2\\cdot74=148$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 6,
+      "b": 4,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "5"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość i pole prostopadłościanu. Dane i treść zmienione.",
+   "problem": "Prostopadłościan ma wymiary $3\\times3\\times8$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Objętość: iloczyn wymiarów.",
+     "work": "$V=3\\cdot3\\cdot8=72$"
+    },
+    {
+     "explain": "Pole: trzy pary jednakowych ścian.",
+     "work": "$P_c=2(9+24+24)=114$"
+    }
+   ],
+   "answer": "$V=72$, $P_c=114$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $V=3\\cdot3\\cdot8=72$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=72$, $P_c=114$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 72,
+     "explain": "$3\\cdot3\\cdot8=72$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 114,
+     "explain": "$2\\cdot57=114$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 8,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "3"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "8"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość i pole prostopadłościanu. Dane i treść zmienione.",
+   "problem": "Prostopadłościan ma wymiary $2\\times7\\times10$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Objętość: iloczyn wymiarów.",
+     "work": "$V=2\\cdot7\\cdot10=140$"
+    },
+    {
+     "explain": "Pole: trzy pary jednakowych ścian.",
+     "work": "$P_c=2(14+70+20)=208$"
+    }
+   ],
+   "answer": "$V=140$, $P_c=208$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $V=2\\cdot7\\cdot10=140$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=140$, $P_c=208$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 140,
+     "explain": "$2\\cdot7\\cdot10=140$.",
+     "step": 0,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 208,
+     "explain": "$2\\cdot104=208$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 7,
+      "h": 10,
+      "b": 2,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "7"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "10"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2019, zad. 21. Dane i treść zmienione.",
+   "problem": "Oblicz długość przekątnej prostopadłościanu o wymiarach $2\\times3\\times6$.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy (Pitagoras).",
+     "work": "$d_p^2=2^2+3^2=13$"
+    },
+    {
+     "explain": "Przekątna bryły (Pitagoras drugi raz).",
+     "work": "$d^2=13+6^2=49\\ \\Rightarrow\\ d=7$"
+    }
+   ],
+   "answer": "$d=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $d=7$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwadrat przekątnej podstawy.",
+     "answer": 13,
+     "explain": "$4+9=13$.",
+     "step": 0,
+     "prefix": "$d_p^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną prostopadłościanu.",
+     "answer": 7,
+     "explain": "$\\sqrt{49}=7$.",
+     "step": 1,
+     "prefix": "$d=$"
+    }
+   ],
+   "formulas": [
+    "prost-d"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z przekątną",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3.0,
+      "h": 6.0,
+      "b": 2.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "3"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "6"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2019, zad. 21. Dane i treść zmienione.",
+   "problem": "Oblicz długość przekątnej prostopadłościanu o wymiarach $1\\times4\\times8$.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy (Pitagoras).",
+     "work": "$d_p^2=1^2+4^2=17$"
+    },
+    {
+     "explain": "Przekątna bryły (Pitagoras drugi raz).",
+     "work": "$d^2=17+8^2=81\\ \\Rightarrow\\ d=9$"
+    }
+   ],
+   "answer": "$d=9$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $d=9$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwadrat przekątnej podstawy.",
+     "answer": 17,
+     "explain": "$1+16=17$.",
+     "step": 0,
+     "prefix": "$d_p^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną prostopadłościanu.",
+     "answer": 9,
+     "explain": "$\\sqrt{81}=9$.",
+     "step": 1,
+     "prefix": "$d=$"
+    }
+   ],
+   "formulas": [
+    "prost-d"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z przekątną",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.0,
+      "h": 8.0,
+      "b": 1.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "1"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "8"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2019, zad. 21. Dane i treść zmienione.",
+   "problem": "Oblicz długość przekątnej prostopadłościanu o wymiarach $2\\times6\\times9$.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy (Pitagoras).",
+     "work": "$d_p^2=2^2+6^2=40$"
+    },
+    {
+     "explain": "Przekątna bryły (Pitagoras drugi raz).",
+     "work": "$d^2=40+9^2=121\\ \\Rightarrow\\ d=11$"
+    }
+   ],
+   "answer": "$d=11$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $d=11$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwadrat przekątnej podstawy.",
+     "answer": 40,
+     "explain": "$4+36=40$.",
+     "step": 0,
+     "prefix": "$d_p^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną prostopadłościanu.",
+     "answer": 11,
+     "explain": "$\\sqrt{121}=11$.",
+     "step": 1,
+     "prefix": "$d=$"
+    }
+   ],
+   "formulas": [
+    "prost-d"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z przekątną",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 6.0,
+      "h": 9.0,
+      "b": 2.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "6"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "9"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2019, zad. 21. Dane i treść zmienione.",
+   "problem": "Oblicz długość przekątnej prostopadłościanu o wymiarach $4\\times4\\times7$.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy (Pitagoras).",
+     "work": "$d_p^2=4^2+4^2=32$"
+    },
+    {
+     "explain": "Przekątna bryły (Pitagoras drugi raz).",
+     "work": "$d^2=32+7^2=81\\ \\Rightarrow\\ d=9$"
+    }
+   ],
+   "answer": "$d=9$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $d=9$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz kwadrat przekątnej podstawy.",
+     "answer": 32,
+     "explain": "$16+16=32$.",
+     "step": 0,
+     "prefix": "$d_p^2=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną prostopadłościanu.",
+     "answer": 9,
+     "explain": "$\\sqrt{81}=9$.",
+     "step": 1,
+     "prefix": "$d=$"
+    }
+   ],
+   "formulas": [
+    "prost-d"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z przekątną",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.0,
+      "h": 7.0,
+      "b": 4.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "7"
+       },
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "d"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2020, zad. 24 i maj 2025, zad. 26. Dane i treść zmienione.",
+   "problem": "Przekątna sześcianu ma długość $5\\sqrt3$. Oblicz pole powierzchni całkowitej i objętość sześcianu.",
+   "solution": [
+    {
+     "explain": "Przekątna sześcianu to $a\\sqrt3$.",
+     "work": "$a=5$"
+    },
+    {
+     "explain": "Pole: sześć kwadratów.",
+     "work": "$P_c=6\\cdot25=150$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=5^3=125$"
+    }
+   ],
+   "answer": "$P_c=150$, $V=125$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_c=150$, $V=125$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź sześcianu.",
+     "answer": 5,
+     "explain": "$a=5$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 150,
+     "explain": "$6\\cdot25=150$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 125,
+     "explain": "$5^3=125$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "szescian"
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "5√3"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2020, zad. 24 i maj 2025, zad. 26. Dane i treść zmienione.",
+   "problem": "Przekątna sześcianu ma długość $2\\sqrt3$. Oblicz pole powierzchni całkowitej i objętość sześcianu.",
+   "solution": [
+    {
+     "explain": "Przekątna sześcianu to $a\\sqrt3$.",
+     "work": "$a=2$"
+    },
+    {
+     "explain": "Pole: sześć kwadratów.",
+     "work": "$P_c=6\\cdot4=24$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=2^3=8$"
+    }
+   ],
+   "answer": "$P_c=24$, $V=8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a=2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_c=24$, $V=8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź sześcianu.",
+     "answer": 2,
+     "explain": "$a=2$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 24,
+     "explain": "$6\\cdot4=24$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 8,
+     "explain": "$2^3=8$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "szescian"
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r",
+        "label": "2√3"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2020, zad. 24 i maj 2025, zad. 26. Dane i treść zmienione.",
+   "problem": "Objętość sześcianu jest równa $512$. Oblicz pole powierzchni całkowitej sześcianu.",
+   "solution": [
+    {
+     "explain": "Krawędź to pierwiastek trzeciego stopnia z objętości.",
+     "work": "$a=\\sqrt[3]{512}=8$"
+    },
+    {
+     "explain": "Pole: sześć kwadratów.",
+     "work": "$P_c=6\\cdot64=384$"
+    }
+   ],
+   "answer": "$P_c=384$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_c=384$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź sześcianu.",
+     "answer": 8,
+     "explain": "$a=\\sqrt[3]{512}=8$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 384,
+     "explain": "$6\\cdot64=384$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "szescian"
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2020, zad. 24 i maj 2025, zad. 26. Dane i treść zmienione.",
+   "problem": "Pole powierzchni całkowitej sześcianu jest równe $216$. Oblicz objętość sześcianu.",
+   "solution": [
+    {
+     "explain": "Pole to sześć kwadratów.",
+     "work": "$6a^2=216\\ \\Rightarrow\\ a^2=36,\\ a=6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=6^3=216$"
+    }
+   ],
+   "answer": "$V=216$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=216$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź sześcianu.",
+     "answer": 6,
+     "explain": "$6a^2=216\\ \\Rightarrow\\ a^2=36,\\ a=6$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 216,
+     "explain": "$6^3=216$.",
+     "step": 1,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "szescian"
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2020, zad. 24 i maj 2025, zad. 26. Dane i treść zmienione.",
+   "problem": "Przekątna ściany sześcianu ma długość $7\\sqrt2$. Oblicz pole powierzchni całkowitej i objętość sześcianu.",
+   "solution": [
+    {
+     "explain": "Przekątna ściany to $a\\sqrt2$.",
+     "work": "$a=7$"
+    },
+    {
+     "explain": "Pole: sześć kwadratów.",
+     "work": "$P_c=6\\cdot49=294$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=7^3=343$"
+    }
+   ],
+   "answer": "$P_c=294$, $V=343$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $a=7$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $P_c=294$, $V=343$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź sześcianu.",
+     "answer": 7,
+     "explain": "$a=7$.",
+     "step": 0,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 294,
+     "explain": "$6\\cdot49=294$.",
+     "step": 1,
+     "prefix": "$P_c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 343,
+     "explain": "$7^3=343$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "szescian"
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "segments": [
+       {
+        "from": "A",
+        "to": "F",
+        "color": "l",
+        "label": "7√2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy czworokątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy czworokątny ma krawędź podstawy $3$ i wysokość $7$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$P_p=3^2=9$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=9\\cdot7=63$"
+    },
+    {
+     "explain": "Pole: dwie podstawy i cztery prostokąty.",
+     "work": "$P_c=2\\cdot9+4\\cdot3\\cdot7=102$"
+    }
+   ],
+   "answer": "$V=63$, $P_c=102$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=3^2=9$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=63$, $P_c=102$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 9,
+     "explain": "$9$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 63,
+     "explain": "$9\\cdot7=63$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 102,
+     "explain": "$18+84=102$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy czworokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 3,
+      "h": 7,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "3"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy czworokątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $2$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$P_p=6^2=36$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=36\\cdot2=72$"
+    },
+    {
+     "explain": "Pole: dwie podstawy i cztery prostokąty.",
+     "work": "$P_c=2\\cdot36+4\\cdot6\\cdot2=120$"
+    }
+   ],
+   "answer": "$V=72$, $P_c=120$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=6^2=36$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=72$, $P_c=120$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 36,
+     "explain": "$36$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 72,
+     "explain": "$36\\cdot2=72$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 120,
+     "explain": "$72+48=120$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy czworokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 6,
+      "h": 2,
+      "b": 6,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy czworokątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy czworokątny ma krawędź podstawy $4$ i wysokość $10$. Oblicz jego objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Podstawa to kwadrat.",
+     "work": "$P_p=4^2=16$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=16\\cdot10=160$"
+    },
+    {
+     "explain": "Pole: dwie podstawy i cztery prostokąty.",
+     "work": "$P_c=2\\cdot16+4\\cdot4\\cdot10=192$"
+    }
+   ],
+   "answer": "$V=160$, $P_c=192$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=4^2=16$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=160$, $P_c=192$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole podstawy.",
+     "answer": 16,
+     "explain": "$16$.",
+     "step": 0,
+     "prefix": "$P_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 160,
+     "explain": "$16\\cdot10=160$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 192,
+     "explain": "$32+160=192$.",
+     "step": 2,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy czworokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4,
+      "h": 10,
+      "b": 4,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "10"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2017, zad. 21. Dane i treść zmienione.",
+   "problem": "W graniastosłupie prawidłowym czworokątnym wysokość jest $2$ razy dłuższa od krawędzi podstawy, a pole powierzchni całkowitej jest równe $90$. Oblicz objętość graniastosłupa.",
+   "solution": [
+    {
+     "explain": "Krawędź $a$, wysokość $2a$.",
+     "work": "$P_c=2a^2+4\\cdot a\\cdot2a=10a^2$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$10a^2=90\\ \\Rightarrow\\ a=3,\\ H=6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=9\\cdot6=54$"
+    }
+   ],
+   "answer": "$V=54$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_c=2a^2+4\\cdot a\\cdot2a=10a^2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=54$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile razy $a^2$ wynosi pole całkowite? (wpisz współczynnik)",
+     "answer": 10,
+     "explain": "$2a^2+8a^2=10a^2$.",
+     "step": 0,
+     "prefix": "$P_c=$",
+     "suffix": "$a^2$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz krawędź podstawy.",
+     "answer": 3,
+     "explain": "$a^2=9$.",
+     "step": 1,
+     "prefix": "$a=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 54,
+     "explain": "$9\\cdot6=54$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "gran-Pc",
+    "gran-V"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup a × a × 2a",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 2,
+      "h": 4,
+      "b": 2,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "a"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "2a"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $4$ i wysokość $5$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{4^2\\sqrt3}{4}=4\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=4\\sqrt{3}\\cdot5=20\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: trzy prostokąty.",
+     "work": "$P_b=3\\cdot4\\cdot5=60$"
+    }
+   ],
+   "answer": "$V=20\\sqrt{3}$, $P_b=60$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{4^2\\sqrt3}{4}=4\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=20\\sqrt{3}$, $P_b=60$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=16\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=8\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=8$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{16\\sqrt3}4=4\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=80\\sqrt{3}$"
+      },
+      {
+       "text": "$V=\\frac{20\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$V=20\\sqrt{3}$"
+      },
+      {
+       "text": "$V=20$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$4\\sqrt{3}\\cdot5=20\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 60,
+     "explain": "$3\\cdot20=60$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 5.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "5"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $6$ i wysokość $2$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{6^2\\sqrt3}{4}=9\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=9\\sqrt{3}\\cdot2=18\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: trzy prostokąty.",
+     "work": "$P_b=3\\cdot6\\cdot2=36$"
+    }
+   ],
+   "answer": "$V=18\\sqrt{3}$, $P_b=36$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{6^2\\sqrt3}{4}=9\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=18\\sqrt{3}$, $P_b=36$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=36\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=9\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=18\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=18$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{36\\sqrt3}4=9\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=72\\sqrt{3}$"
+      },
+      {
+       "text": "$V=18\\sqrt{3}$"
+      },
+      {
+       "text": "$V=6\\sqrt{3}$"
+      },
+      {
+       "text": "$V=18$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$9\\sqrt{3}\\cdot2=18\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 36,
+     "explain": "$3\\cdot12=36$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 1.3333333333333333,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prawidłowy trójkątny. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy trójkątny ma krawędź podstawy $2$ i wysokość $9$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy – trójkąt równoboczny.",
+     "work": "$P_p=\\frac{2^2\\sqrt3}{4}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=\\sqrt{3}\\cdot9=9\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: trzy prostokąty.",
+     "work": "$P_b=3\\cdot2\\cdot9=54$"
+    }
+   ],
+   "answer": "$V=9\\sqrt{3}$, $P_b=54$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{2^2\\sqrt3}{4}=\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=9\\sqrt{3}$, $P_b=54$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=2\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=2$"
+      },
+      {
+       "text": "$P_p=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{4\\sqrt3}4=\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=36\\sqrt{3}$"
+      },
+      {
+       "text": "$V=3\\sqrt{3}$"
+      },
+      {
+       "text": "$V=9$"
+      },
+      {
+       "text": "$V=9\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\sqrt{3}\\cdot9=9\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 54,
+     "explain": "$3\\cdot18=54$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-rownobocznego",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy trójkątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 7,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "F",
+        "color": "h",
+        "label": "9"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024, zad. 25.1. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $2$ i wysokość $4$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Podstawa to sześć trójkątów równobocznych.",
+     "work": "$P_p=6\\cdot\\frac{2^2\\sqrt3}{4}=6\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=6\\sqrt{3}\\cdot4=24\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: sześć prostokątów.",
+     "work": "$P_b=6\\cdot2\\cdot4=48$"
+    }
+   ],
+   "answer": "$V=24\\sqrt{3}$, $P_b=48$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=6\\cdot\\frac{2^2\\sqrt3}{4}=6\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=24\\sqrt{3}$, $P_b=48$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=6\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=12\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=24\\sqrt{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$6\\cdot\\frac{4\\sqrt3}4=6\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=4\\sqrt{3}$"
+      },
+      {
+       "text": "$V=48\\sqrt{3}$"
+      },
+      {
+       "text": "$V=24\\sqrt{3}$"
+      },
+      {
+       "text": "$V=8\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$6\\sqrt{3}\\cdot4=24\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 48,
+     "explain": "$6\\cdot8=48$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-szesciokata",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup6",
+      "a": 2,
+      "h": 9.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "2"
+       },
+       {
+        "from": "C",
+        "to": "C'",
+        "color": "h",
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024, zad. 25.1. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $4$ i wysokość $3$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Podstawa to sześć trójkątów równobocznych.",
+     "work": "$P_p=6\\cdot\\frac{4^2\\sqrt3}{4}=24\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=24\\sqrt{3}\\cdot3=72\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: sześć prostokątów.",
+     "work": "$P_b=6\\cdot4\\cdot3=72$"
+    }
+   ],
+   "answer": "$V=72\\sqrt{3}$, $P_b=72$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=6\\cdot\\frac{4^2\\sqrt3}{4}=24\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=72\\sqrt{3}$, $P_b=72$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=4\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=48\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=24\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=96\\sqrt{3}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$6\\cdot\\frac{16\\sqrt3}4=24\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=72\\sqrt{3}$"
+      },
+      {
+       "text": "$V=12\\sqrt{3}$"
+      },
+      {
+       "text": "$V=144\\sqrt{3}$"
+      },
+      {
+       "text": "$V=24\\sqrt{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$24\\sqrt{3}\\cdot3=72\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 72,
+     "explain": "$6\\cdot12=72$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-szesciokata",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup6",
+      "a": 2,
+      "h": 4.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "4"
+       },
+       {
+        "from": "C",
+        "to": "C'",
+        "color": "h",
+        "label": "3"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na: matura maj 2024, zad. 25.1. Dane i treść zmienione.",
+   "problem": "Graniastosłup prawidłowy sześciokątny ma krawędź podstawy $6$ i wysokość $1$. Oblicz jego objętość i pole powierzchni bocznej.",
+   "solution": [
+    {
+     "explain": "Podstawa to sześć trójkątów równobocznych.",
+     "work": "$P_p=6\\cdot\\frac{6^2\\sqrt3}{4}=54\\sqrt{3}$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=54\\sqrt{3}\\cdot1=54\\sqrt{3}$"
+    },
+    {
+     "explain": "Pole boczne: sześć prostokątów.",
+     "work": "$P_b=6\\cdot6\\cdot1=36$"
+    }
+   ],
+   "answer": "$V=54\\sqrt{3}$, $P_b=36$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=6\\cdot\\frac{6^2\\sqrt3}{4}=54\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=54\\sqrt{3}$, $P_b=36$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz pole podstawy.",
+     "options": [
+      {
+       "text": "$P_p=9\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=108\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=216\\sqrt{3}$"
+      },
+      {
+       "text": "$P_p=54\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$6\\cdot\\frac{36\\sqrt3}4=54\\sqrt{3}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz objętość.",
+     "options": [
+      {
+       "text": "$V=9\\sqrt{3}$"
+      },
+      {
+       "text": "$V=108\\sqrt{3}$"
+      },
+      {
+       "text": "$V=18\\sqrt{3}$"
+      },
+      {
+       "text": "$V=54\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$54\\sqrt{3}\\cdot1=54\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni bocznej.",
+     "answer": 36,
+     "explain": "$6\\cdot6=36$.",
+     "step": 2,
+     "prefix": "$P_b=$"
+    }
+   ],
+   "formulas": [
+    "P-szesciokata",
+    "gran-V",
+    "gran-Pb"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup prawidłowy sześciokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup6",
+      "a": 2,
+      "h": 1.6666666666666665,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "C'",
+        "color": "h",
+        "label": "1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prosty o podstawie trójkąta. Dane i treść zmienione.",
+   "problem": "Podstawą graniastosłupa prostego jest trójkąt prostokątny o przyprostokątnych $3$ i $4$. Wysokość graniastosłupa jest równa $10$. Oblicz objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy: połowa iloczynu przyprostokątnych.",
+     "work": "$P_p=\\frac{3\\cdot4}2=6$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=6\\cdot10=60$"
+    },
+    {
+     "explain": "Przeciwprostokątna (Pitagoras), potem pole boczne: obwód razy wysokość.",
+     "work": "$c=5,\\quad P_b=(3+4+5)\\cdot10=120$"
+    },
+    {
+     "explain": "Pole całkowite.",
+     "work": "$P_c=2\\cdot6+120=132$"
+    }
+   ],
+   "answer": "$V=60$, $P_c=132$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{3\\cdot4}2=6$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=60$, $P_c=132$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 60,
+     "explain": "$6\\cdot10=60$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przeciwprostokątną podstawy.",
+     "answer": 5,
+     "explain": "$\\sqrt{9+16}=5$.",
+     "step": 2,
+     "prefix": "$c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 132,
+     "explain": "$12+120=132$.",
+     "step": 3,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "P-trojkata",
+    "pitagoras",
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Podstawa: trójkąt prostokątny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przyprostokątne 3 i 4",
+       "Pp = 3·4 : 2",
+       "H = 10"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prosty o podstawie trójkąta. Dane i treść zmienione.",
+   "problem": "Podstawą graniastosłupa prostego jest trójkąt prostokątny o przyprostokątnych $5$ i $12$. Wysokość graniastosłupa jest równa $2$. Oblicz objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy: połowa iloczynu przyprostokątnych.",
+     "work": "$P_p=\\frac{5\\cdot12}2=30$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=30\\cdot2=60$"
+    },
+    {
+     "explain": "Przeciwprostokątna (Pitagoras), potem pole boczne: obwód razy wysokość.",
+     "work": "$c=13,\\quad P_b=(5+12+13)\\cdot2=60$"
+    },
+    {
+     "explain": "Pole całkowite.",
+     "work": "$P_c=2\\cdot30+60=120$"
+    }
+   ],
+   "answer": "$V=60$, $P_c=120$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{5\\cdot12}2=30$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=60$, $P_c=120$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 60,
+     "explain": "$30\\cdot2=60$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przeciwprostokątną podstawy.",
+     "answer": 13,
+     "explain": "$\\sqrt{25+144}=13$.",
+     "step": 2,
+     "prefix": "$c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 120,
+     "explain": "$60+60=120$.",
+     "step": 3,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "P-trojkata",
+    "pitagoras",
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Podstawa: trójkąt prostokątny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przyprostokątne 5 i 12",
+       "Pp = 5·12 : 2",
+       "H = 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: graniastosłup prosty o podstawie trójkąta. Dane i treść zmienione.",
+   "problem": "Podstawą graniastosłupa prostego jest trójkąt prostokątny o przyprostokątnych $6$ i $8$. Wysokość graniastosłupa jest równa $5$. Oblicz objętość i pole powierzchni całkowitej.",
+   "solution": [
+    {
+     "explain": "Pole podstawy: połowa iloczynu przyprostokątnych.",
+     "work": "$P_p=\\frac{6\\cdot8}2=24$"
+    },
+    {
+     "explain": "Objętość.",
+     "work": "$V=24\\cdot5=120$"
+    },
+    {
+     "explain": "Przeciwprostokątna (Pitagoras), potem pole boczne: obwód razy wysokość.",
+     "work": "$c=10,\\quad P_b=(6+8+10)\\cdot5=120$"
+    },
+    {
+     "explain": "Pole całkowite.",
+     "work": "$P_c=2\\cdot24+120=168$"
+    }
+   ],
+   "answer": "$V=120$, $P_c=168$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $P_p=\\frac{6\\cdot8}2=24$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=120$, $P_c=168$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 120,
+     "explain": "$24\\cdot5=120$.",
+     "step": 1,
+     "prefix": "$V=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz przeciwprostokątną podstawy.",
+     "answer": 10,
+     "explain": "$\\sqrt{36+64}=10$.",
+     "step": 2,
+     "prefix": "$c=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz pole powierzchni całkowitej.",
+     "answer": 168,
+     "explain": "$48+120=168$.",
+     "step": 3,
+     "prefix": "$P_c=$"
+    }
+   ],
+   "formulas": [
+    "P-trojkata",
+    "pitagoras",
+    "gran-V",
+    "gran-Pc"
+   ],
+   "sketch": {
+    "alt": "Podstawa: trójkąt prostokątny",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przyprostokątne 6 i 8",
+       "Pp = 6·8 : 2",
+       "H = 5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: liczba wierzchołków, krawędzi i ścian. Dane i treść zmienione.",
+   "problem": "Graniastosłup ma $30$ krawędzi. Ile ma wierzchołków i ile ścian?",
+   "solution": [
+    {
+     "explain": "Krawędzie: $3n$.",
+     "work": "$3n=30\\ \\Rightarrow\\ n=10$"
+    },
+    {
+     "explain": "Wierzchołki i ściany.",
+     "work": "$W=2n=20,\\quad S=n+2=12$"
+    }
+   ],
+   "answer": "$W=20$, $S=12$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $W=20$, $S=12$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile boków ma podstawa?",
+     "answer": 10,
+     "explain": "$30:3=10$.",
+     "step": 0,
+     "prefix": "$n=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile wierzchołków ma graniastosłup?",
+     "answer": 20,
+     "explain": "$2\\cdot10$.",
+     "step": 1,
+     "prefix": "$W=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile ścian ma graniastosłup?",
+     "answer": 12,
+     "explain": "$10+2$.",
+     "step": 1,
+     "prefix": "$S=$"
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup, K = 30",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "K = 3n",
+       "W = 2n",
+       "S = n + 2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: liczba wierzchołków, krawędzi i ścian. Dane i treść zmienione.",
+   "problem": "Graniastosłup ma $9$ ścian. Ile ma krawędzi?",
+   "solution": [
+    {
+     "explain": "Ściany: $n+2$.",
+     "work": "$n+2=9\\ \\Rightarrow\\ n=7$"
+    },
+    {
+     "explain": "Krawędzie.",
+     "work": "$K=3\\cdot7=21$"
+    }
+   ],
+   "answer": "$K=21$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $K=21$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile boków ma podstawa?",
+     "answer": 7,
+     "explain": "$9-2=7$.",
+     "step": 0,
+     "prefix": "$n=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ma graniastosłup?",
+     "answer": 21,
+     "explain": "$3\\cdot7=21$.",
+     "step": 1,
+     "prefix": "$K=$"
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Graniastosłup, S = 9",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "S = n + 2",
+       "K = 3n"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość prostopadłościanu w zadaniu z treścią. Dane i treść zmienione.",
+   "problem": "Akwarium w kształcie prostopadłościanu ma wymiary $50\\text{ cm}\\times40\\text{ cm}\\times30\\text{ cm}$. Ile litrów wody mieści?",
+   "solution": [
+    {
+     "explain": "Zamieniamy centymetry na decymetry ($10$ cm $=1$ dm).",
+     "work": "$5\\text{ dm}\\times4\\text{ dm}\\times3\\text{ dm}$"
+    },
+    {
+     "explain": "Objętość w $\\text{dm}^3$, a $1\\text{ dm}^3=1$ l.",
+     "work": "$V=5\\cdot4\\cdot3=60\\text{ dm}^3=60$ l"
+    }
+   ],
+   "answer": "$60$ l",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ l."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile decymetrów ma najdłuższa krawędź?",
+     "answer": 5,
+     "explain": "$50:10=5$.",
+     "step": 0,
+     "suffix": "dm"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile litrów mieści akwarium?",
+     "answer": 60,
+     "explain": "$5\\cdot4\\cdot3=60$.",
+     "step": 1,
+     "suffix": "l"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Akwarium",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 4,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "50 cm"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "40 cm"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "30 cm"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: objętość prostopadłościanu w zadaniu z treścią. Dane i treść zmienione.",
+   "problem": "Akwarium w kształcie prostopadłościanu ma wymiary $80\\text{ cm}\\times50\\text{ cm}\\times60\\text{ cm}$. Ile litrów wody mieści?",
+   "solution": [
+    {
+     "explain": "Zamieniamy centymetry na decymetry ($10$ cm $=1$ dm).",
+     "work": "$8\\text{ dm}\\times5\\text{ dm}\\times6\\text{ dm}$"
+    },
+    {
+     "explain": "Objętość w $\\text{dm}^3$, a $1\\text{ dm}^3=1$ l.",
+     "work": "$V=8\\cdot5\\cdot6=240\\text{ dm}^3=240$ l"
+    }
+   ],
+   "answer": "$240$ l",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ l."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile decymetrów ma najdłuższa krawędź?",
+     "answer": 8,
+     "explain": "$80:10=8$.",
+     "step": 0,
+     "suffix": "dm"
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile litrów mieści akwarium?",
+     "answer": 240,
+     "explain": "$8\\cdot5\\cdot6=240$.",
+     "step": 1,
+     "suffix": "l"
+    }
+   ],
+   "formulas": [
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Akwarium",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 4,
+      "b": 3,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "80 cm"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "50 cm"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "60 cm"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa",
+   "tex": "a^2+b^2=c^2",
+   "note": "w trójkącie prostokątnym: suma kwadratów przyprostokątnych równa się kwadratowi przeciwprostokątnej"
+  },
+  "P-rownobocznego": {
+   "name": "Pole trójkąta równobocznego",
+   "tex": "P=\\frac{a^2\\sqrt3}{4}",
+   "note": "kwadrat boku razy pierwiastek z trzech, przez cztery"
+  },
+  "P-szesciokata": {
+   "name": "Pole sześciokąta foremnego",
+   "tex": "P=6\\cdot\\frac{a^2\\sqrt3}{4}=\\frac{3a^2\\sqrt3}{2}",
+   "note": "sześć trójkątów równobocznych o boku $a$"
+  },
+  "P-trojkata": {
+   "name": "Pole trójkąta",
+   "tex": "P=\\frac12 a\\cdot h",
+   "note": "połowa podstawy razy wysokość opuszczona na tę podstawę"
+  },
+  "P-rombu": {
+   "name": "Pole rombu",
+   "tex": "P=\\frac{d_1\\cdot d_2}{2}",
+   "note": "połowa iloczynu przekątnych"
+  },
+  "gran-V": {
+   "name": "Graniastosłup: objętość",
+   "tex": "V=P_p\\cdot H",
+   "note": "pole podstawy razy wysokość"
+  },
+  "gran-Pc": {
+   "name": "Graniastosłup: pole całkowite",
+   "tex": "P_c=2P_p+P_b",
+   "note": "dwie podstawy plus wszystkie ściany boczne (prostokąty)"
+  },
+  "gran-Pb": {
+   "name": "Graniastosłup prosty: pole boczne",
+   "tex": "P_b=\\text{obwód podstawy}\\cdot H",
+   "note": "ściany boczne to prostokąty o wysokości $H$; razem tworzą jeden długi prostokąt"
+  },
+  "prost-V": {
+   "name": "Prostopadłościan: objętość i pole",
+   "tex": "V=abc,\\qquad P_c=2ab+2bc+2ac",
+   "note": "iloczyn trzech wymiarów; pole to trzy pary jednakowych prostokątów"
+  },
+  "prost-d": {
+   "name": "Przekątna prostopadłościanu",
+   "tex": "d=\\sqrt{a^2+b^2+c^2}",
+   "note": "Pitagoras dwa razy: najpierw przekątna podstawy, potem przekątna bryły"
+  },
+  "szescian": {
+   "name": "Sześcian",
+   "tex": "V=a^3,\\quad P_c=6a^2,\\quad d_s=a\\sqrt2,\\quad d=a\\sqrt3",
+   "note": "$d_s$ – przekątna ściany, $d$ – przekątna sześcianu"
+  },
+  "liczenie-gran": {
+   "name": "Graniastosłup o podstawie n-kąta",
+   "tex": "W=2n,\\quad K=3n,\\quad S=n+2",
+   "note": "dwie podstawy po $n$ wierzchołków; $n$ krawędzi w każdej podstawie i $n$ bocznych"
+  }
+ }
+}

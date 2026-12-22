@@ -39,13 +39,15 @@ export type PytanieQuizu = {
 /** Przedział na rysunku osi: a/b = końce (null lub brak = nieskończoność), ca/cb = czy koniec należy (kropka pełna). */
 export type PrzedzialSzkic = { a?: number | null; b?: number | null; ca?: boolean; cb?: boolean };
 /** Pasek panelu „przedzialy”: jedna oś z zaznaczonymi przedziałami (np. A, B, A ∩ B). */
+import type { RodzajBryly } from "./bryly3d";
+
 export type PasekPrzedzialow = { label?: string; color?: "h" | "r" | "l" | "kat" | "wynik"; parts: PrzedzialSzkic[] };
 
 export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string[]; result?: string; text?: string };
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -61,6 +63,30 @@ export type Panel = {
   /** Panel „przedzialy”: osie jedna pod drugą (każda z przedziałami) i podpisane wartości na osi. */
   bands?: PasekPrzedzialow[];
   ticks?: (number | { x: number; label: string })[];
+  /** Panel „bryla”: graniastosłup, ostrosłup albo figura płaska (rysunek z danych, src/lib/bryly3d.ts). */
+  solid?: RodzajBryly;
+  a?: number;
+  b?: number;
+  /** Stała skala rysunku bryły w pikselach na jednostkę (do porównywania wielkości brył); bez niej bryła wypełnia panel. */
+  skala?: number;
+  /** Ostrosłup: wierzchołek podstawy, nad którym leży S (domyślnie nad środkiem podstawy). */
+  apex?: string;
+  /** Dodatkowe punkty, np. { E: "mid(B,C)" }. */
+  named?: Record<string, string>;
+  /** Wyróżnione odcinki (krawędzie, przekątne, wysokości). Kolor: r, h, l, kat, wynik albo k (kontur). */
+  segments?: { from: string; to: string; color?: string; label?: string; dash?: boolean }[];
+  /** Kąty: łuk w punkcie `at` między odcinkami do `from` i `to`. */
+  angles?: { at: string; from: string; to: string; label?: string }[];
+  /** Kąty proste (kwadracik) w punkcie `at`. */
+  rights?: { at: string; from: string; to: string }[];
+  /** Zamalowane wielokąty (np. trójkąt prostokątny w bryle), lista nazw punktów. */
+  fills?: string[][];
+  /** Podpisy wierzchołków: true = wszystkie wierzchołki, lista = tylko te (także punkty z `named`). */
+  vertexLabels?: boolean | string[];
+  /** Inna nazwa wyświetlana dla punktu, np. { A: "K" }. */
+  rename?: Record<string, string>;
+  /** Napisy w punktach (np. „Pp” na podstawie). */
+  texts?: { at: string; text: string; color?: string }[];
 };
 
 /** Rysunek pomocniczy do przykładu lub zadania (przycisk „Pokaż rysunek”). */

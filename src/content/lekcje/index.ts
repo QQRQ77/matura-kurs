@@ -30,6 +30,14 @@ import szescianyDzielenie from "./szesciany-dzielenie.json";
 import maturaWzorySkroconegoMnozenia from "./matura-wzory-skroconego-mnozenia.json";
 import maturaWyrazeniaWymierne from "./matura-wyrazenia-wymierne.json";
 import maturaRozkladNaCzynniki from "./matura-rozklad-na-czynniki.json";
+import prosteKaty from "./proste-katy.json";
+import graniastoslupy from "./graniastoslupy.json";
+import katyGraniastoslupy from "./katy-graniastoslupy.json";
+import ostroslupy from "./ostroslupy.json";
+import katyOstroslupy from "./katy-ostroslupy.json";
+import brylyPodobne from "./bryly-podobne.json";
+import maturaGraniastoslupy from "./matura-graniastoslupy.json";
+import maturaOstroslupy from "./matura-ostroslupy.json";
 import { funkcjaLiniowa } from "./przyklady";
 
-export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, procenty as Lekcja, procentSkladany as Lekcja, dowodyPodzielnosci as Lekcja, wartoscWzory as Lekcja, wielomianyDzialania as Lekcja, wzorySkroconegoMnozenia as Lekcja, rozkladNaCzynniki as Lekcja, wymierneDziedzina as Lekcja, wymierneDzialania as Lekcja, dowodyAlgebraiczne as Lekcja, szescianyDzielenie as Lekcja, funkcjaLiniowa, brylyObrotowe as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaProcenty as Lekcja, maturaDowodPodzielnosci as Lekcja, maturaWzorySkroconegoMnozenia as Lekcja, maturaWyrazeniaWymierne as Lekcja, maturaRozkladNaCzynniki as Lekcja, maturaDiagnoza as Lekcja];
+export const lekcje: Lekcja[] = [zbioryDzialania as Lekcja, potegiPierwiastki as Lekcja, logarytmy as Lekcja, logarytmyWzory as Lekcja, przedzialy as Lekcja, wartoscBezwzgledna as Lekcja, procenty as Lekcja, procentSkladany as Lekcja, dowodyPodzielnosci as Lekcja, wartoscWzory as Lekcja, wielomianyDzialania as Lekcja, wzorySkroconegoMnozenia as Lekcja, rozkladNaCzynniki as Lekcja, wymierneDziedzina as Lekcja, wymierneDzialania as Lekcja, dowodyAlgebraiczne as Lekcja, szescianyDzielenie as Lekcja, funkcjaLiniowa, prosteKaty as Lekcja, graniastoslupy as Lekcja, katyGraniastoslupy as Lekcja, ostroslupy as Lekcja, katyOstroslupy as Lekcja, brylyObrotowe as Lekcja, brylyPodobne as Lekcja, maturaPotegiPierwiastki as Lekcja, maturaZbioryDzialania as Lekcja, maturaGraniastoslupy as Lekcja, maturaOstroslupy as Lekcja, maturaBrylyObrotowe as Lekcja, maturaLogarytmy as Lekcja, maturaPrzedzialy as Lekcja, maturaWartoscBezwzgledna as Lekcja, maturaProcenty as Lekcja, maturaDowodPodzielnosci as Lekcja, maturaWzorySkroconegoMnozenia as Lekcja, maturaWyrazeniaWymierne as Lekcja, maturaRozkladNaCzynniki as Lekcja, maturaDiagnoza as Lekcja];

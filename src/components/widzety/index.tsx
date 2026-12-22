@@ -17,6 +17,7 @@ import ZbioryLiczb from "./ZbioryLiczb";
 import Podstawianie from "./Podstawianie";
 import MnozenieNawiasow from "./MnozenieNawiasow";
 import KwadratSumy from "./KwadratSumy";
+import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -59,6 +60,18 @@ export const WIDZETY: Record<string, ComponentType> = {
   "roznica-kwadratow": function RoznicaKwadratow() {
     return <KwadratSumy tryb="kwadraty" />;
   },
+  "proste-w-przestrzeni": ProsteWPrzestrzeni,
+  "kat-dwuscienny": KatDwuscienny,
+  "katy-prostopadloscianu": KatyProstopadloscianu,
+  "siatka-graniastoslupa": SiatkaBryly,
+  "siatka-ostroslupa": function SiatkaOstroslupa() {
+    return <SiatkaBryly rodzaj="ostroslup" />;
+  },
+  "ostroslup-katy": OstroslupKaty,
+  "ostroslup-sciana": function OstroslupSciana() {
+    return <OstroslupKaty tryb="sciana" />;
+  },
+  "bryly-podobne": BrylyPodobne,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },

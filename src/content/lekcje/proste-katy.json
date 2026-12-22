@@ -1,0 +1,5757 @@
+{
+ "schemaVersion": 1,
+ "id": "stereometria-proste-katy",
+ "module": {
+  "number": 10,
+  "title": "Stereometria"
+ },
+ "title": "Proste, płaszczyzny i kąty w przestrzeni",
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "X.1) rozpoznaje wzajemne położenie prostych w przestrzeni, w szczególności proste prostopadłe nieprzecinające się",
+  "X.2) posługuje się pojęciem kąta między prostą a płaszczyzną oraz pojęciem kąta dwuściennego między półpłaszczyznami",
+  "X.3) rozpoznaje w graniastosłupach i ostrosłupach kąty między odcinkami oraz kąty między ścianami, oblicza miary tych kątów"
+ ],
+ "examContext": "Prawie w każdym arkuszu jest zadanie, w którym trzeba wskazać albo policzyć kąt w bryle (np. maj 2023 zad. 25 i 26, maj 2024 zad. 25.2). Zwykle 1 pkt w zadaniu zamkniętym i część zadania otwartego za 3–4 pkt. Ta lekcja uczy znajdować te kąty.",
+ "goals": [
+  "rozpoznajesz proste przecinające się, równoległe i skośne w bryle",
+  "wskazujesz rzut prostej na płaszczyznę i kąt nachylenia prostej do płaszczyzny",
+  "wskazujesz kąt dwuścienny, np. kąt ściany bocznej ostrosłupa z podstawą",
+  "liczysz kąt w trójkącie prostokątnym i odczytujesz go z tablic"
+ ],
+ "sections": [
+  {
+   "id": "polozenie-prostych",
+   "title": "Jak mogą leżeć dwie proste w przestrzeni",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/polozenie-prostych.svg",
+     "alt": "Trzy sześciany: proste AB i BC przecinają się w B; proste AB i HG są równoległe; proste AB i CG są skośne.",
+     "caption": "Na płaszczyźnie są tylko dwie możliwości: proste się przecinają albo są równoległe. W przestrzeni dochodzi trzecia: proste skośne."
+    }
+   ],
+   "figuresPlacement": "top",
+   "widget": "proste-w-przestrzeni",
+   "body": "Na kartce dwie proste albo się przecinają, albo są równoległe. W przestrzeni jest jeszcze **trzecia możliwość**. Weź dwa ołówki: jeden połóż na stole, drugi trzymaj poziomo nad stołem, w poprzek. Nie przecinają się i nie są równoległe. To **proste skośne**.\n\nDwie proste w przestrzeni mogą być:\n\n1. **przecinające się** – mają dokładnie jeden punkt wspólny (w sześcianie np. $AB$ i $BC$),\n2. **równoległe** – leżą w jednej płaszczyźnie i nie mają punktu wspólnego, mają ten sam kierunek ($AB$ i $HG$),\n3. **skośne** – nie leżą w żadnej wspólnej płaszczyźnie ($AB$ i $CG$).\n\nProste skośne mogą tworzyć kąt prosty. W sześcianie $AB$ i $CG$ są skośne, a gdy przesuniesz $CG$ równolegle do $BF$, widać kąt $90^\\circ$. To **proste prostopadłe nieprzecinające się** – wymaga tego podstawa programowa.\n\n**Jak rozpoznać proste skośne w bryle:** sprawdź, czy istnieje ściana (albo przekrój), w której leżą obie proste. Jeśli nie ma i nie są równoległe, są skośne.\n\nW widżecie poniżej zgadujesz położenie losowych par prostych w sześcianie. Obracaj sześcian, żeby lepiej widzieć.",
+   "table": {
+    "headers": [
+     "Położenie",
+     "Punkty wspólne",
+     "Wspólna płaszczyzna",
+     "Przykład w sześcianie"
+    ],
+    "rows": [
+     [
+      "przecinające się",
+      "jeden",
+      "tak",
+      "$AB$ i $BC$"
+     ],
+     [
+      "równoległe",
+      "brak",
+      "tak",
+      "$AB$ i $HG$"
+     ],
+     [
+      "skośne",
+      "brak",
+      "nie",
+      "$AB$ i $CG$, $AB$ i $FH$"
+     ],
+     [
+      "skośne prostopadłe",
+      "brak",
+      "nie, ale kąt to $90^\\circ$",
+      "$AB$ i $CG$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Proste w mojej klasie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi proste skośne, równoległe i przecinające się na przykładach z pokoju (krawędzie ścian, sufitu, podłogi, drzwi). Potem zadaj mi 5 pytań o pary krawędzi w pokoju."
+    },
+    {
+     "label": "Trening na sześcianie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz sześcian ABCDEFGH (ABCD dolna podstawa, E nad A, F nad B, G nad C, H nad D). Podawaj mi po jednej parze prostych (krawędzie i przekątne ścian), a ja mam powiedzieć, jak są położone. Po błędzie wyjaśnij."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "W sześcianie $ABCDEFGH$ proste $AE$ i $CG$ są",
+     "options": [
+      "przecinające się",
+      "równoległe",
+      "skośne",
+      "prostopadłe przecinające się"
+     ],
+     "answer": 1,
+     "explanation": "Obie są pionowymi krawędziami bocznymi, mają ten sam kierunek i leżą w płaszczyźnie $ACGE$."
+    },
+    {
+     "id": "q1-2",
+     "question": "W sześcianie $ABCDEFGH$ proste $AD$ i $FG$ są",
+     "options": [
+      "skośne",
+      "równoległe",
+      "przecinające się",
+      "nie da się określić"
+     ],
+     "answer": 1,
+     "explanation": "$FG$ to krawędź górnej podstawy nad $BC$, a $BC\\parallel AD$. Więc $FG\\parallel AD$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Proste skośne to proste, które",
+     "options": [
+      "nie mają punktu wspólnego i nie leżą w jednej płaszczyźnie",
+      "przecinają się pod kątem ostrym",
+      "są prostopadłe",
+      "leżą w jednej płaszczyźnie i się nie przecinają"
+     ],
+     "answer": 0,
+     "explanation": "Proste, które leżą w jednej płaszczyźnie i się nie przecinają, są równoległe. Skośne nie mają wspólnej płaszczyzny."
+    },
+    {
+     "id": "q1-4",
+     "question": "W sześcianie $ABCDEFGH$ proste $AB$ i $DH$ są",
+     "options": [
+      "równoległe",
+      "przecinające się",
+      "skośne i prostopadłe",
+      "skośne, ale nie prostopadłe"
+     ],
+     "answer": 2,
+     "explanation": "$DH$ jest pionowa, $AB$ pozioma; nie mają wspólnej płaszczyzny, a ich kierunki tworzą kąt $90^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "prosta-plaszczyzna",
+   "title": "Kąt między prostą a płaszczyzną",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/kat-prostej.svg",
+     "alt": "Prostopadłościan: przekątna AG, jej rzut AC na podstawę i kąt alfa między nimi w trójkącie prostokątnym ACG.",
+     "caption": "Kąt nachylenia prostej do płaszczyzny to kąt między tą prostą a jej rzutem na płaszczyznę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wyobraź sobie słońce dokładnie nad głową. Kij wbity ukośnie w ziemię rzuca cień – to jego **rzut** na ziemię. **Kąt nachylenia kija do ziemi** to kąt między kijem a jego cieniem.\n\nTak samo w bryle:\n\n1. Z punktu prostej (np. $G$) opuszczasz **prostopadłą** na płaszczyznę. Jej spodek to rzut punktu ($C$).\n2. Łączysz rzut z punktem, w którym prosta przebija płaszczyznę ($A$). Odcinek $AC$ to **rzut prostej**.\n3. Kąt między prostą a jej rzutem ($\\angle GAC$) to **kąt nachylenia prostej do płaszczyzny**.\n\nZawsze powstaje **trójkąt prostokątny**: prosta jest przeciwprostokątną, rzut i odcinek prostopadły to przyprostokątne. Dlatego kąty w bryłach liczymy trygonometrią.\n\nDwa przypadki szczególne:\n\n- prosta **prostopadła** do płaszczyzny tworzy z nią kąt $90^\\circ$ (np. krawędź boczna $CG$ graniastosłupa prostego i podstawa),\n- prosta **równoległa** do płaszczyzny (albo w niej leżąca) tworzy kąt $0^\\circ$.\n\nProsta jest prostopadła do płaszczyzny, gdy jest prostopadła do **dwóch przecinających się** prostych tej płaszczyzny. Krawędź $CG$ jest prostopadła do $CB$ i do $CD$, więc do całej podstawy.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Gdzie to jest",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kąt prostej z płaszczyzną",
+      "$\\angle(\\text{prosta},\\ \\text{jej rzut})$",
+      "kąt między kijem a jego cieniem w południe"
+     ],
+     [
+      "trójkąt do obliczeń",
+      "prosta, rzut, prostopadła",
+      "prosta = przeciwprostokątna"
+     ],
+     [
+      "zakres kąta",
+      "$0^\\circ\\le\\alpha\\le90^\\circ$",
+      "nigdy nie jest rozwarty"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Gdzie jest ten kąt?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi po kolei bryły (sześcian, prostopadłościan, ostrosłup) i prostą w nich, a ja mam wskazać jej rzut na podstawę i nazwać kąt nachylenia (np. ∠GAC). Po moim błędzie pokaż, skąd bierze się rzut."
+    },
+    {
+     "label": "Cień kija",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na przykładzie kija i jego cienia, czym jest rzut prostokątny i kąt nachylenia prostej do płaszczyzny. Potem daj 3 pytania sprawdzające."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "W prostopadłościanie $ABCDEFGH$ rzutem przekątnej $AG$ na płaszczyznę podstawy $ABCD$ jest odcinek",
+     "options": [
+      "$AB$",
+      "$AC$",
+      "$CG$",
+      "$BD$"
+     ],
+     "answer": 1,
+     "explanation": "Rzutem $G$ na podstawę jest $C$ (krawędź $CG$ jest prostopadła do podstawy), więc rzutem $AG$ jest $AC$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Kąt nachylenia przekątnej $AG$ prostopadłościanu do podstawy to kąt",
+     "options": [
+      "$\\angle GAB$",
+      "$\\angle AGC$",
+      "$\\angle GAC$",
+      "$\\angle GCA$"
+     ],
+     "answer": 2,
+     "explanation": "Kąt między prostą $AG$ a jej rzutem $AC$ ma wierzchołek w $A$: $\\angle GAC$. $\\angle GCA=90^\\circ$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Krawędź boczna graniastosłupa prostego tworzy z płaszczyzną podstawy kąt",
+     "options": [
+      "$0^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": 3,
+     "explanation": "W graniastosłupie prostym krawędzie boczne są prostopadłe do podstawy."
+    },
+    {
+     "id": "q2-4",
+     "question": "Odcinek długości $10$ jest nachylony do płaszczyzny pod kątem $60^\\circ$. Jego rzut na płaszczyznę ma długość",
+     "options": [
+      "$5$",
+      "$5\\sqrt3$",
+      "$10$",
+      "$20$"
+     ],
+     "answer": 0,
+     "explanation": "Rzut to przyprostokątna przy kącie: $10\\cdot\\cos60^\\circ=10\\cdot\\frac12=5$. $5\\sqrt3$ to odległość końca od płaszczyzny ($10\\sin60^\\circ$)."
+    }
+   ]
+  },
+  {
+   "id": "kat-dwuscienny",
+   "title": "Kąt dwuścienny: kąt między dwiema ścianami",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/kat-dwuscienny.svg",
+     "alt": "Sześcian z płaszczyzną ABGH i kątem między nią a podstawą przy krawędzi AB; ostrosłup z kątem między ścianą boczną SBC a podstawą w trójkącie SOE.",
+     "caption": "Oba ramiona kąta dwuściennego są prostopadłe do wspólnej krawędzi i wychodzą z jednego jej punktu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "widget": "kat-dwuscienny",
+   "body": "Otwórz książkę albo laptopa. Dwie połówki to **półpłaszczyzny** o wspólnej krawędzi (grzbiet książki). Kąt otwarcia to **kąt dwuścienny**.\n\nJak go zmierzyć? Nie wystarczą dowolne dwa odcinki w obu ścianach. Trzeba:\n\n1. wybrać punkt na wspólnej krawędzi,\n2. poprowadzić w **każdej** ścianie odcinek **prostopadły do krawędzi**,\n3. zmierzyć kąt między tymi odcinkami. To jest **kąt liniowy** kąta dwuściennego.\n\nNajczęstszy przypadek na maturze: **kąt nachylenia ściany bocznej ostrosłupa do podstawy**. Wspólna krawędź to bok podstawy $BC$. W ścianie bocznej prostopadła do $BC$ to **wysokość ściany** $SE$ ($E$ – środek $BC$). W podstawie prostopadła do $BC$ to odcinek $OE$ od środka podstawy. Kąt $\\angle SEO$ leży w trójkącie prostokątnym $SOE$.\n\nDrugi przykład: płaszczyzna $ABGH$ w sześcianie. Wspólna krawędź z podstawą to $AB$. Prostopadłe do $AB$: $BC$ (w podstawie) i $BG$ (w płaszczyźnie $ABGH$). Kąt $\\angle CBG=45^\\circ$, bo $BG$ to przekątna kwadratu $BCGF$.\n\nW widżecie zmieniasz rozwarcie i widzisz, że kąt mierzy się zawsze prostopadle do krawędzi.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Ramiona kąta",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "kąt dwuścienny",
+      "odcinki $\\perp$ krawędzi, z jednego punktu",
+      "kąt otwarcia książki"
+     ],
+     [
+      "ściana boczna ostrosłupa i podstawa",
+      "$SE$ i $OE$ ($E$ – środek boku)",
+      "trójkąt $SOE$ z kątem prostym w $O$"
+     ],
+     [
+      "dwie sąsiednie ściany prostopadłościanu",
+      "dwie krawędzie $\\perp$ wspólnej krawędzi",
+      "zawsze $90^\\circ$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kąt ściany z podstawą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi krok po kroku, dlaczego kąt nachylenia ściany bocznej ostrosłupa prawidłowego czworokątnego do podstawy to kąt SEO (E – środek krawędzi podstawy), a nie kąt SBO. Potem daj 3 pytania sprawdzające."
+    },
+    {
+     "label": "Kąty dwuścienne w domu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj 5 przykładów kątów dwuściennych z życia (drzwi, dach, laptop) i pytaj mnie, gdzie są ramiona kąta liniowego. Czekaj na moje odpowiedzi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Ramiona kąta liniowego kąta dwuściennego muszą być",
+     "options": [
+      "równoległe do krawędzi",
+      "prostopadłe do krawędzi i wychodzić z jednego jej punktu",
+      "dowolnymi odcinkami w obu ścianach",
+      "przekątnymi ścian"
+     ],
+     "answer": 1,
+     "explanation": "Tylko odcinki prostopadłe do wspólnej krawędzi dają prawdziwy kąt dwuścienny."
+    },
+    {
+     "id": "q3-2",
+     "question": "W ostrosłupie prawidłowym czworokątnym $ABCDS$ ($O$ – środek podstawy, $E$ – środek $BC$) kąt nachylenia ściany $BCS$ do podstawy to",
+     "options": [
+      "$\\angle SBO$",
+      "$\\angle SEO$",
+      "$\\angle SCB$",
+      "$\\angle ESO$"
+     ],
+     "answer": 1,
+     "explanation": "$SE\\perp BC$ i $OE\\perp BC$, więc kąt to $\\angle SEO$. $\\angle SBO$ to kąt krawędzi bocznej z podstawą."
+    },
+    {
+     "id": "q3-3",
+     "question": "Kąt dwuścienny między dwiema sąsiednimi ścianami prostopadłościanu ma miarę",
+     "options": [
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$",
+      "zależy od wymiarów"
+     ],
+     "answer": 2,
+     "explanation": "Ściany prostopadłościanu są prostokątami ustawionymi pod kątem prostym."
+    },
+    {
+     "id": "q3-4",
+     "question": "W sześcianie $ABCDEFGH$ płaszczyzna $ABGH$ tworzy z podstawą $ABCD$ kąt",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "Kąt to $\\angle CBG$ w kwadracie $BCGF$; przekątna kwadratu tworzy z bokiem $45^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "liczenie-katow",
+   "title": "Jak policzyć kąt: trójkąt prostokątny i tablice",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/liczenie-katow.svg",
+     "alt": "Schemat: 1. znajdź trójkąt prostokątny, 2. oblicz dwa boki, 3. wybierz sin, cos lub tg, 4. odczytaj kąt z tablic. Przykład: sześcian, tg alfa = a/(a√2) = √2/2, alfa około 35 stopni.",
+     "caption": "Każdy kąt w bryle liczysz w trójkącie prostokątnym."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wszystkie kąty w bryłach liczy się tak samo – **w trójkącie prostokątnym**. Przepis:\n\n1. **Znajdź trójkąt prostokątny**, w którym leży kąt. Dla kąta prostej z płaszczyzną: prosta, jej rzut i odcinek prostopadły. Dla kąta ściany z podstawą: wysokość bryły, wysokość ściany i odcinek w podstawie.\n2. **Oblicz dwa boki** tego trójkąta (zwykle z twierdzenia Pitagorasa albo wzoru na przekątną).\n3. **Wybierz funkcję**: $\\operatorname{tg}$, gdy znasz obie przyprostokątne; $\\sin$ – przyprostokątną naprzeciw kąta i przeciwprostokątną; $\\cos$ – przyprostokątną przy kącie i przeciwprostokątną.\n4. **Odczytaj kąt** z tablic na karcie wzorów (albo rozpoznaj $30^\\circ$, $45^\\circ$, $60^\\circ$).\n\n**Przykład.** Kąt między przekątną sześcianu a podstawą. Trójkąt $ACG$: $CG=a$, $AC=a\\sqrt2$ (przekątna kwadratu). Obie to przyprostokątne, więc tangens:\n\n\n$$\n\\operatorname{tg}\\alpha=\\frac{a}{a\\sqrt2}=\\frac{1}{\\sqrt2}=\\frac{\\sqrt2}{2}\\approx0{,}7071.\n$$\n\n\nW tablicach $\\operatorname{tg}35^\\circ\\approx0{,}7002$, a $\\operatorname{tg}36^\\circ\\approx0{,}7265$, więc $\\alpha\\approx35^\\circ$. Krawędź $a$ się skróciła – kąt nie zależy od wielkości sześcianu.\n\nWarto pamiętać trzy „ładne” trójkąty: z kątami $45^\\circ$ (przyprostokątne równe), $30^\\circ$ i $60^\\circ$ (przyprostokątne $x$ i $x\\sqrt3$, przeciwprostokątna $2x$).",
+   "table": {
+    "headers": [
+     "Znasz",
+     "Funkcja",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "dwie przyprostokątne",
+      "$\\operatorname{tg}\\alpha=\\frac{\\text{naprzeciw}}{\\text{przy kącie}}$",
+      "w bryłach najczęściej: wysokość przez odcinek w podstawie"
+     ],
+     [
+      "naprzeciw i przeciwprostokątną",
+      "$\\sin\\alpha=\\frac{\\text{naprzeciw}}{\\text{przeciwprost.}}$",
+      "np. wysokość i krawędź boczna"
+     ],
+     [
+      "przy kącie i przeciwprostokątną",
+      "$\\cos\\alpha=\\frac{\\text{przy kącie}}{\\text{przeciwprost.}}$",
+      "np. rzut i sama prosta"
+     ],
+     [
+      "trójkąt $30^\\circ$–$60^\\circ$–$90^\\circ$",
+      "$x,\\ x\\sqrt3,\\ 2x$",
+      "naprzeciw $30^\\circ$ leży najkrótszy bok"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Który sinus, cosinus, tangens?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi trójkąty prostokątne w bryłach (np. trójkąt SOE w ostrosłupie z danymi H i r) i pytaj, której funkcji trygonometrycznej użyć do obliczenia kąta. Po jednym przykładzie, z wyjaśnieniem po mojej odpowiedzi."
+    },
+    {
+     "label": "Czytanie tablic",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie odczytywać kąt z tablic wartości funkcji trygonometrycznych (karta wzorów CKE), gdy znam np. tg α ≈ 0,7071. Daj mi 5 wartości do odczytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "W trójkącie prostokątnym znasz obie przyprostokątne: naprzeciw kąta $\\alpha$ leży $6$, przy kącie $6\\sqrt3$. Kąt $\\alpha$ ma miarę",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": 0,
+     "explanation": "$\\operatorname{tg}\\alpha=\\frac{6}{6\\sqrt3}=\\frac{\\sqrt3}{3}$, więc $\\alpha=30^\\circ$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Wysokość ostrosłupa to $5$, a krawędź boczna $10$. Krawędź boczna tworzy z podstawą kąt",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "nie da się obliczyć"
+     ],
+     "answer": 0,
+     "explanation": "Wysokość leży naprzeciw kąta, krawędź to przeciwprostokątna: $\\sin\\alpha=\\frac5{10}=\\frac12$, $\\alpha=30^\\circ$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Tangens kąta nachylenia przekątnej sześcianu do podstawy jest równy",
+     "options": [
+      "$1$",
+      "$\\sqrt2$",
+      "$\\frac{\\sqrt2}{2}$",
+      "$\\frac{\\sqrt3}{3}$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{a}{a\\sqrt2}=\\frac{\\sqrt2}{2}$. Wynik $1$ to kąt przekątnej **ściany** z krawędzią podstawy."
+    },
+    {
+     "id": "q4-4",
+     "question": "Gdy obie przyprostokątne trójkąta są równe, kąt ostry ma miarę",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "zależy od długości"
+     ],
+     "answer": 1,
+     "explanation": "$\\operatorname{tg}\\alpha=1$, więc $\\alpha=45^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: proste i kąty wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/ciekawostki-proste.svg",
+     "alt": "Krzywa Wieża w Pizie odchylona od pionu o około 4 stopnie; dach dwuspadowy jako kąt dwuścienny; dwie drogi na estakadzie jako proste skośne.",
+     "caption": "Kąty w przestrzeni mierzą inżynierowie, architekci i… budowniczowie wież."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ta część jest dodatkiem – pokazuje, gdzie spotkasz geometrię przestrzenną.\n\n- **Krzywa Wieża w Pizie** odchyla się od pionu o ok. $4^\\circ$, więc z ziemią tworzy kąt ok. $86^\\circ$. Przy wysokości ok. $56$ m górny brzeg jest przesunięty o prawie $4$ m.\n- **Dach dwuspadowy** to kąt dwuścienny. W Polsce popularne są dachy nachylone pod kątem $35^\\circ$–$45^\\circ$ – śnieg łatwo się z nich zsuwa.\n- **Estakady i wiadukty** to proste skośne w praktyce: dwie drogi nie przecinają się, choć z góry wyglądają, jakby się krzyżowały. Dlatego na skrzyżowaniu bezkolizyjnym nie ma świateł.\n- **Pilot samolotu** podchodzi do lądowania pod kątem ok. $3^\\circ$ do pasa. To kąt prostej (toru lotu) z płaszczyzną.\n- **Drzwi** otwarte o $90^\\circ$ tworzą ze ścianą kąt dwuścienny prosty; zawias to wspólna krawędź.",
+   "aiPrompts": [
+    {
+     "label": "Geometria w mieście",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 6 przykładów z miasta (budynki, mosty, drogi), gdzie występują proste skośne, kąt prostej z płaszczyzną albo kąt dwuścienny. Przy każdym zapytaj mnie, jaki to rodzaj."
+    },
+    {
+     "label": "Policz Krzywą Wieżę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi proste zadanie z trygonometrii o Krzywej Wieży w Pizie (wysokość, odchylenie od pionu) i poprowadź mnie przez rozwiązanie pytaniami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Dwie drogi na estakadzie (jedna nad drugą, w poprzek) to model prostych",
+     "options": [
+      "równoległych",
+      "przecinających się",
+      "skośnych",
+      "pokrywających się"
+     ],
+     "answer": 2,
+     "explanation": "Nie przecinają się i nie są równoległe."
+    },
+    {
+     "id": "q5-2",
+     "question": "Wieża odchylona od pionu o $4^\\circ$ tworzy z poziomą ziemią kąt",
+     "options": [
+      "$4^\\circ$",
+      "$86^\\circ$",
+      "$94^\\circ$",
+      "$176^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "Pion tworzy z ziemią $90^\\circ$, więc $90^\\circ-4^\\circ=86^\\circ$. Kąt prostej z płaszczyzną nie przekracza $90^\\circ$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Kąt nachylenia połaci dachu do poziomu to przykład",
+     "options": [
+      "kąta między prostymi skośnymi",
+      "kąta dwuściennego",
+      "kąta środkowego",
+      "kąta wpisanego"
+     ],
+     "answer": 1,
+     "explanation": "Połać dachu i poziom (strop) to dwie płaszczyzny o wspólnej krawędzi (okap)."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/stereometria/pulapki-proste.svg",
+     "alt": "Dwa ostrosłupy: z lewej kąt krawędzi bocznej z podstawą w trójkącie SOB, z prawej kąt ściany bocznej z podstawą w trójkącie SOE.",
+     "caption": "Kąt krawędzi i kąt ściany to dwa różne kąty. Ściana – zawsze przez środek boku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na co uważać:\n\n1. **„Nie przecinają się, więc są równoległe”.** W przestrzeni mogą być też **skośne**. Sprawdź, czy leżą w jednej płaszczyźnie.\n2. **Zły rzut.** Rzut przekątnej $AG$ na podstawę to $AC$, a nie krawędź $AB$. Rzut punktu otrzymasz, opuszczając prostopadłą.\n3. **Kąt z krawędzią zamiast z płaszczyzną.** Kąt przekątnej z podstawą to kąt z jej **rzutem**, nie z dowolną krawędzią podstawy.\n4. **Ściana zamiast krawędzi (i odwrotnie).** Kąt ściany bocznej z podstawą liczysz w trójkącie $SOE$ (przez środek boku), kąt krawędzi bocznej – w trójkącie $SOB$ (przez wierzchołek).\n5. **Odwrotny tangens.** $\\operatorname{tg}\\alpha=\\frac{\\text{naprzeciw}}{\\text{przy kącie}}$. Zamiana daje kąt „od drugiej strony” ($90^\\circ-\\alpha$).\n6. **Kąt rozwarty.** Kąt prostej z płaszczyzną ma najwyżej $90^\\circ$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$AB$ i $CG$ są równoległe",
+      "są skośne",
+      "nie mają wspólnej płaszczyzny"
+     ],
+     [
+      "rzut $AG$ to $AB$",
+      "rzut $AG$ to $AC$",
+      "$G$ rzutuje się na $C$"
+     ],
+     [
+      "kąt ściany: $\\angle SBO$",
+      "kąt ściany: $\\angle SEO$",
+      "ramię $\\perp$ krawędzi przez środek boku"
+     ],
+     [
+      "$\\operatorname{tg}\\alpha=\\frac{d_p}{H}$",
+      "$\\operatorname{tg}\\alpha=\\frac{H}{d_p}$",
+      "naprzeciw kąta przy podstawie leży wysokość"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Polowanie na błędy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania krótkich zadań o kątach w bryłach, czasem z typowym błędem (zły rzut, kąt krawędzi zamiast ściany, odwrócony tangens). Mam znaleźć błąd. 8 rund."
+    },
+    {
+     "label": "Test ABCD",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: położenie prostych w przestrzeni, kąt prostej z płaszczyzną i kąt dwuścienny (w sześcianie, prostopadłościanie i ostrosłupie). Tłumacz prostym językiem, krok po kroku, każdy krok jednym zdaniem „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 6 pytań ABCD o położeniu prostych w sześcianie i kątach z płaszczyzną. Błędne odpowiedzi niech wynikają z typowych pomyłek. Po jednym pytaniu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "W sześcianie proste $BF$ i $DC$ są",
+     "options": [
+      "równoległe",
+      "przecinające się",
+      "skośne",
+      "prostopadłe przecinające się"
+     ],
+     "answer": 2,
+     "explanation": "$BF$ jest pionowa przy $B$, $DC$ pozioma z tyłu; nie mają wspólnej płaszczyzny."
+    },
+    {
+     "id": "q6-2",
+     "question": "W prostopadłościanie o podstawie $6\\times8$ przekątna podstawy ma długość $10$, a wysokość $10$. Przekątna bryły tworzy z podstawą kąt",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "$\\operatorname{tg}\\alpha=\\frac{H}{d_p}=\\frac{10}{10}=1$, więc $45^\\circ$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $3$. Kąt ściany bocznej z podstawą ma miarę",
+     "options": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$35^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "W trójkącie $SOE$: $OE=3$, $SO=3$, $\\operatorname{tg}\\beta=1$. Odpowiedź $35^\\circ$ wychodzi, gdy weźmiesz $OB=3\\sqrt2$ (to kąt krawędzi)."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Położenie dwóch krawędzi sześcianu",
+   "problem": "W sześcianie $ABCDEFGH$ określ wzajemne położenie prostych $AE$ i $CD$.",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, czy proste mają punkt wspólny. $AE$ to pionowa krawędź przy $A$, a $CD$ to krawędź tylnej części podstawy.",
+     "work": "brak punktu wspólnego"
+    },
+    {
+     "explain": "Sprawdzamy, czy są równoległe: kierunki są różne (pionowy i poziomy).",
+     "work": "$AE\\nparallel CD$"
+    },
+    {
+     "explain": "Nie przecinają się i nie są równoległe, więc są skośne. Kierunek $CD$ to kierunek $AB$, a $AE\\perp AB$, więc tworzą kąt prosty.",
+     "work": "proste skośne i prostopadłe"
+    }
+   ],
+   "answer": "proste skośne (prostopadłe nieprzecinające się)",
+   "sketch": {
+    "alt": "Sześcian z prostymi AE i CD",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "E",
+        "color": "r"
+       },
+       {
+        "from": "C",
+        "to": "D",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Ile krawędzi jest skośnych?",
+   "problem": "Ile krawędzi sześcianu $ABCDEFGH$ leży na prostych skośnych z prostą $AB$?",
+   "steps": [
+    {
+     "explain": "Sześcian ma $12$ krawędzi. Jedna to $AB$, zostaje $11$.",
+     "work": "$12-1=11$"
+    },
+    {
+     "explain": "Równoległe do $AB$: krawędzie o tym samym kierunku.",
+     "work": "$DC,\\ EF,\\ HG$ – $3$ krawędzie"
+    },
+    {
+     "explain": "Przecinające $AB$: wychodzą z $A$ albo z $B$.",
+     "work": "$AD,\\ AE,\\ BC,\\ BF$ – $4$ krawędzie"
+    },
+    {
+     "explain": "Reszta jest skośna.",
+     "work": "$11-3-4=4$: $\\ CG,\\ DH,\\ EH,\\ FG$"
+    }
+   ],
+   "answer": "$4$",
+   "sketch": {
+    "alt": "Sześcian: AB i krawędzie skośne",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "D",
+        "to": "H",
+        "color": "h"
+       },
+       {
+        "from": "E",
+        "to": "H",
+        "color": "h"
+       },
+       {
+        "from": "F",
+        "to": "G",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-gran"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Kąt przekątnej sześcianu z podstawą",
+   "problem": "Oblicz tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy i odczytaj ten kąt z tablic.",
+   "steps": [
+    {
+     "explain": "Rzutem przekątnej $AG$ na podstawę jest przekątna podstawy $AC$. Szukany kąt to $\\angle GAC$ w trójkącie prostokątnym $ACG$.",
+     "work": "$CG=a,\\quad AC=a\\sqrt2$"
+    },
+    {
+     "explain": "Znamy obie przyprostokątne, więc tangens: naprzeciw kąta przez przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{a}{a\\sqrt2}=\\frac{\\sqrt2}{2}\\approx0{,}7071$"
+    },
+    {
+     "explain": "Szukamy w tablicach najbliższej wartości tangensa.",
+     "work": "$\\operatorname{tg}35^\\circ\\approx0{,}7002$, $\\operatorname{tg}36^\\circ\\approx0{,}7265$, więc $\\alpha\\approx35^\\circ$"
+    }
+   ],
+   "answer": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt2}2$, $\\alpha\\approx35^\\circ$",
+   "sketch": {
+    "alt": "Sześcian z trójkątem ACG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "a√2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "a"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatna-kwadratu",
+    "tryg"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Kąt przy znanym kącie: wysokość prostopadłościanu",
+   "problem": "Podstawą prostopadłościanu jest prostokąt o bokach $3$ i $4$. Przekątna prostopadłościanu tworzy z płaszczyzną podstawy kąt $45^\\circ$. Oblicz wysokość prostopadłościanu.",
+   "steps": [
+    {
+     "explain": "Przekątna podstawy z twierdzenia Pitagorasa.",
+     "work": "$d_p=\\sqrt{3^2+4^2}=5$"
+    },
+    {
+     "explain": "W trójkącie $ACG$ kąt przy $A$ to $45^\\circ$, więc przyprostokątne są równe.",
+     "work": "$\\operatorname{tg}45^\\circ=\\frac{H}{5}=1\\ \\Rightarrow\\ H=5$"
+    }
+   ],
+   "answer": "$H=5$",
+   "sketch": {
+    "alt": "Prostopadłościan 3 × 4, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.0,
+      "h": 5.0,
+      "b": 3.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "3"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "dp"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras",
+    "tryg"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Kąt ściany bocznej ostrosłupa",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $3\\sqrt3$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "steps": [
+    {
+     "explain": "Kąt ściany z podstawą leży w trójkącie $SOE$, gdzie $E$ to środek krawędzi podstawy. $OE$ to połowa boku kwadratu.",
+     "work": "$OE=\\frac62=3,\\quad SO=3\\sqrt3$"
+    },
+    {
+     "explain": "Znamy obie przyprostokątne – tangens.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{3\\sqrt3}{3}=\\sqrt3$"
+    },
+    {
+     "explain": "Tangens równy $\\sqrt3$ ma kąt $60^\\circ$.",
+     "work": "$\\beta=60^\\circ$"
+    }
+   ],
+   "answer": "$60^\\circ$",
+   "sketch": {
+    "alt": "Ostrosłup i trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.46,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "3√3",
+        "dash": true
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r"
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Kąt dwuścienny w sześcianie",
+   "problem": "W sześcianie $ABCDEFGH$ wyznacz kąt między płaszczyzną $ABGH$ a płaszczyzną podstawy $ABCD$.",
+   "steps": [
+    {
+     "explain": "Wspólna krawędź obu płaszczyzn to $AB$. Z punktu $B$ prowadzimy odcinki prostopadłe do $AB$ w obu płaszczyznach.",
+     "work": "$BC\\perp AB$ (podstawa), $\\ BG\\perp AB$ (płaszczyzna $ABGH$)"
+    },
+    {
+     "explain": "Kąt dwuścienny to $\\angle CBG$. Leży w ścianie $BCGF$, która jest kwadratem, a $BG$ to jego przekątna.",
+     "work": "$\\operatorname{tg}\\angle CBG=\\frac{CG}{BC}=\\frac aa=1$"
+    },
+    {
+     "explain": "Tangens równy $1$ ma kąt $45^\\circ$.",
+     "work": "$\\angle CBG=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "sketch": {
+    "alt": "Sześcian z płaszczyzną ABGH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "B",
+        "G",
+        "H"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "h"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "φ"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "kat-dwuscienny",
+    "tryg"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Odcinek nachylony do płaszczyzny",
+   "problem": "Rampa ma długość $8$ m i jest nachylona do poziomu pod kątem $30^\\circ$. Na jaką wysokość wjeżdża wózek po rampie?",
+   "steps": [
+    {
+     "explain": "Rampa jest przeciwprostokątną, wysokość leży naprzeciw kąta $30^\\circ$. Łączy je sinus.",
+     "work": "$\\sin30^\\circ=\\frac{h}{8}$"
+    },
+    {
+     "explain": "Podstawiamy $\\sin30^\\circ=\\frac12$.",
+     "work": "$h=8\\cdot\\frac12=4$"
+    }
+   ],
+   "answer": "$4$ m",
+   "sketch": {
+    "alt": "Rampa: trójkąt prostokątny",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 6.93,
+      "h": 4.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "rzut"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "h = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "8"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "30°"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "tryg-wartosci"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W sześcianie $ABCDEFGH$ proste $AB$ i $GH$ są",
+   "options": {
+    "A": "przecinające się",
+    "B": "równoległe",
+    "C": "skośne",
+    "D": "prostopadłe"
+   },
+   "answer": "B",
+   "explanation": "$GH$ leży nad $CD$, a $CD\\parallel AB$. Obie leżą w płaszczyźnie $ABGH$.",
+   "sketch": {
+    "alt": "Sześcian: AB i GH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r"
+       },
+       {
+        "from": "G",
+        "to": "H",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: położenie krawędzi w sześcianie. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W sześcianie $ABCDEFGH$ proste $BF$ i $DC$ są",
+   "options": {
+    "A": "równoległe",
+    "B": "przecinające się",
+    "C": "pokrywające się",
+    "D": "skośne"
+   },
+   "answer": "D",
+   "explanation": "Nie mają punktu wspólnego i nie leżą w jednej płaszczyźnie.",
+   "sketch": {
+    "alt": "Sześcian: BF i DC",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "B",
+        "to": "F",
+        "color": "r"
+       },
+       {
+        "from": "D",
+        "to": "C",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile krawędzi prostopadłościanu $ABCDEFGH$ jest równoległych do krawędzi $AE$ (nie licząc jej samej)?",
+   "options": {
+    "A": "$1$",
+    "B": "$3$",
+    "C": "$2$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "explanation": "Równoległe do $AE$ są pozostałe krawędzie boczne: $BF$, $CG$, $DH$.",
+   "sketch": {
+    "alt": "Prostopadłościan: krawędzie boczne",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 4,
+      "b": 3,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "E",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "F",
+        "color": "h"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "D",
+        "to": "H",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-gran"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Którą parę prostych w sześcianie $ABCDEFGH$ tworzą proste skośne?",
+   "options": {
+    "A": "$AB$ i $BC$",
+    "B": "$AE$ i $CG$",
+    "C": "$AD$ i $BF$",
+    "D": "$AC$ i $BD$"
+   },
+   "answer": "C",
+   "explanation": "$AD$ leży w podstawie, $BF$ jest pionowa przy $B$; nie mają punktu wspólnego ani wspólnej płaszczyzny. $AB$ i $BC$ przecinają się w $B$, $AE\\parallel CG$, a przekątne $AC$ i $BD$ przecinają się w środku podstawy.",
+   "sketch": {
+    "alt": "Sześcian: AD i BF",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "D",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "F",
+        "color": "h"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Prosta prostopadła do płaszczyzny tworzy z tą płaszczyzną kąt",
+   "options": {
+    "A": "$90^\\circ$",
+    "B": "$0^\\circ$",
+    "C": "$45^\\circ$",
+    "D": "$180^\\circ$"
+   },
+   "answer": "A",
+   "explanation": "Prosta prostopadła tworzy kąt prosty z każdą prostą płaszczyzny, którą przecina.",
+   "sketch": {
+    "alt": "Prostopadłościan: krawędź CG prostopadła do podstawy",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4,
+      "h": 5,
+      "b": 3,
+      "segments": [
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h"
+       }
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "B",
+        "to": "G"
+       },
+       {
+        "at": "C",
+        "from": "D",
+        "to": "G"
+       }
+      ],
+      "vertexLabels": [
+       "B",
+       "C",
+       "D",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzutem prostokątnym przekątnej $BH$ prostopadłościanu $ABCDEFGH$ na płaszczyznę podstawy $ABCD$ jest odcinek",
+   "options": {
+    "A": "$BC$",
+    "B": "$AC$",
+    "C": "$BD$",
+    "D": "$DH$"
+   },
+   "answer": "C",
+   "explanation": "Rzutem $H$ na podstawę jest $D$, a $B$ leży w podstawie. Więc rzut $BH$ to $BD$.",
+   "sketch": {
+    "alt": "Prostopadłościan z przekątną BH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4,
+      "h": 5,
+      "b": 3,
+      "segments": [
+       {
+        "from": "B",
+        "to": "H",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "D",
+        "color": "l"
+       },
+       {
+        "from": "D",
+        "to": "H",
+        "color": "h"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Przekątna ściany bocznej sześcianu tworzy z płaszczyzną podstawy kąt",
+   "options": {
+    "A": "$45^\\circ$",
+    "B": "$30^\\circ$",
+    "C": "$60^\\circ$",
+    "D": "$90^\\circ$"
+   },
+   "answer": "A",
+   "explanation": "Ściana boczna to kwadrat, przekątna kwadratu tworzy z bokiem $45^\\circ$.",
+   "sketch": {
+    "alt": "Sześcian z przekątną BG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "B",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "?"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-prosta",
+    "tryg"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy jest równy",
+   "options": {
+    "A": "$1$",
+    "B": "$\\frac{\\sqrt2}{2}$",
+    "C": "$\\sqrt2$",
+    "D": "$\\frac{\\sqrt3}{3}$"
+   },
+   "answer": "B",
+   "explanation": "$\\operatorname{tg}\\alpha=\\frac{a}{a\\sqrt2}=\\frac{\\sqrt2}2$. Wynik $\\sqrt2$ to odwrócony tangens.",
+   "sketch": {
+    "alt": "Sześcian: trójkąt ACG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "a√2"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "a"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "α"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatna-kwadratu",
+    "tryg"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 25 (kąt przekątnej z podstawą). Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W ostrosłupie prawidłowym czworokątnym $ABCDS$ punkt $O$ to środek podstawy, a $E$ – środek krawędzi $BC$. Kątem nachylenia ściany bocznej $BCS$ do podstawy jest kąt",
+   "options": {
+    "A": "$\\angle SBO$",
+    "B": "$\\angle SCE$",
+    "C": "$\\angle BSC$",
+    "D": "$\\angle SEO$"
+   },
+   "answer": "D",
+   "explanation": "$SE\\perp BC$ i $OE\\perp BC$, więc kąt dwuścienny przy krawędzi $BC$ to $\\angle SEO$. $\\angle SBO$ to kąt krawędzi bocznej.",
+   "sketch": {
+    "alt": "Ostrosłup prawidłowy czworokątny z punktami O i E",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.2,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "segments": [
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "dash": true
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kat-dwuscienny"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Kąt dwuścienny między ścianą $ABFE$ a podstawą $ABCD$ prostopadłościanu $ABCDEFGH$ ma miarę",
+   "options": {
+    "A": "$45^\\circ$",
+    "B": "$60^\\circ$",
+    "C": "$90^\\circ$",
+    "D": "$\\text{zależną od wymiarów}$"
+   },
+   "answer": "C",
+   "explanation": "Sąsiednie ściany prostopadłościanu są prostopadłe.",
+   "sketch": {
+    "alt": "Prostopadłościan: ściany ABFE i ABCD",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 4,
+      "b": 3,
+      "fills": [
+       [
+        "A",
+        "B",
+        "F",
+        "E"
+       ]
+      ],
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "kat-dwuscienny"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Odcinek o długości $12$ jest nachylony do płaszczyzny pod kątem $30^\\circ$. Odległość jednego końca odcinka od płaszczyzny (gdy drugi leży na płaszczyźnie) jest równa",
+   "options": {
+    "A": "$6$",
+    "B": "$6\\sqrt3$",
+    "C": "$12$",
+    "D": "$4\\sqrt3$"
+   },
+   "answer": "A",
+   "explanation": "Odległość leży naprzeciw kąta: $12\\sin30^\\circ=6$. $6\\sqrt3$ to długość rzutu.",
+   "sketch": {
+    "alt": "Odcinek nachylony pod kątem 30°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 10.4,
+      "h": 6.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "rzut"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "h = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "12"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "30°"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "tryg-wartosci"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile krawędzi sześcianu $ABCDEFGH$ leży na prostych skośnych z prostą $CG$?",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Równoległe: $AE$, $BF$, $DH$ ($3$). Przecinające: $BC$, $CD$, $FG$, $GH$ ($4$). Skośne: $11-3-4=4$ ($AB$, $AD$, $EF$, $EH$).",
+   "sketch": {
+    "alt": "Sześcian: CG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "C",
+        "to": "G",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liczenie-gran"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i wysokość $4$. Oblicz miarę kąta nachylenia ściany bocznej do podstawy (w stopniach).",
+   "answer": 45,
+   "answerLatex": "$45^\\circ$",
+   "explanation": "$OE=4$, $SO=4$, $\\operatorname{tg}\\beta=1$, więc $\\beta=45^\\circ$.",
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "4"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "4",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "kat-dwuscienny"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Prostopadłościan ma podstawę $6\\times8$. Przekątna prostopadłościanu jest nachylona do podstawy pod kątem $45^\\circ$. Oblicz wysokość prostopadłościanu.",
+   "answer": 10,
+   "answerLatex": "$10$",
+   "explanation": "$d_p=\\sqrt{36+64}=10$. Przy kącie $45^\\circ$: $H=d_p=10$.",
+   "sketch": {
+    "alt": "Prostopadłościan 6 × 8, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 8.0,
+      "h": 10.0,
+      "b": 6.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "8"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pitagoras",
+    "tryg"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przekątna prostopadłościanu ma długość $10$ i jest nachylona do płaszczyzny podstawy pod kątem $30^\\circ$. Oblicz wysokość prostopadłościanu.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Wysokość leży naprzeciw kąta, przekątna to przeciwprostokątna: $H=10\\sin30^\\circ=5$.",
+   "sketch": {
+    "alt": "Trójkąt ACG: d = 10, kąt 30°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 8.66,
+      "h": 5.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "dp"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "H = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "d = 10"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "C",
+       "C": "G"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "30°"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "tryg-wartosci"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Krawędź sześcianu ma długość $6$. Oblicz cosinus kąta nachylenia przekątnej sześcianu do płaszczyzny jego podstawy.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy (kwadratu o boku $6$).",
+     "work": "$AC=6\\sqrt2$"
+    },
+    {
+     "explain": "Przekątna sześcianu.",
+     "work": "$AG=6\\sqrt3$"
+    },
+    {
+     "explain": "Cosinus: przyprostokątna przy kącie (rzut $AC$) przez przeciwprostokątną ($AG$).",
+     "work": "$\\cos\\alpha=\\frac{6\\sqrt2}{6\\sqrt3}=\\frac{\\sqrt2}{\\sqrt3}=\\frac{\\sqrt6}{3}$"
+    }
+   ],
+   "answer": "$\\cos\\alpha=\\frac{\\sqrt6}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Obliczenie przekątnych $6\\sqrt2$ i $6\\sqrt3$ (albo wskazanie kąta w trójkącie $ACG$)."
+    },
+    {
+     "points": 2,
+     "criterion": "Poprawny wynik $\\cos\\alpha=\\frac{\\sqrt6}3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz długość przekątnej podstawy $AC$.",
+     "options": [
+      {
+       "text": "$AC=6\\sqrt{2}$"
+      },
+      {
+       "text": "$AC=6$"
+      },
+      {
+       "text": "$AC=12$"
+      },
+      {
+       "text": "$AC=6\\sqrt{3}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$AC=a\\sqrt2=6\\sqrt2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz długość przekątnej sześcianu $AG$.",
+     "options": [
+      {
+       "text": "$AG=6\\sqrt{2}$"
+      },
+      {
+       "text": "$AG=18$"
+      },
+      {
+       "text": "$AG=6\\sqrt{3}$"
+      },
+      {
+       "text": "$AG=3\\sqrt{6}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$AG=a\\sqrt3=6\\sqrt3$.",
+     "step": 1
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz cosinus kąta $\\alpha$.",
+     "options": [
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{6}}{3}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{3}}{2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\cos\\alpha=\\frac{AC}{AG}=\\frac{\\sqrt6}3$.",
+     "step": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Sześcian z trójkątem ACG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "6"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "szescian",
+    "tryg"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$. Ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $60^\\circ$. Oblicz wysokość ostrosłupa i wysokość ściany bocznej.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$. $OE$ to połowa boku podstawy.",
+     "work": "$OE=4$"
+    },
+    {
+     "explain": "Wysokość z tangensa: $\\operatorname{tg}60^\\circ=\\frac{SO}{OE}$.",
+     "work": "$SO=4\\cdot\\sqrt3=4\\sqrt3$"
+    },
+    {
+     "explain": "Wysokość ściany z cosinusa: $\\cos60^\\circ=\\frac{OE}{SE}$.",
+     "work": "$\\frac12=\\frac4{SE}\\ \\Rightarrow\\ SE=8$"
+    }
+   ],
+   "answer": "$H=4\\sqrt3$, $h_b=8$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Zaznaczenie kąta $\\angle SEO$ i obliczenie $OE=4$ albo $H=4\\sqrt3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Oba wyniki: $H=4\\sqrt3$, $h_b=8$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 4,
+     "explain": "$OE=\\frac82=4$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz wysokość ostrosłupa.",
+     "options": [
+      {
+       "text": "$H=4$"
+      },
+      {
+       "text": "$H=4\\sqrt{3}$"
+      },
+      {
+       "text": "$H=8$"
+      },
+      {
+       "text": "$H=\\frac{4\\sqrt{3}}{3}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$H=OE\\cdot\\operatorname{tg}60^\\circ=4\\sqrt3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość ściany bocznej.",
+     "answer": 8,
+     "explain": "$h_b=\\frac{OE}{\\cos60^\\circ}=8$.",
+     "step": 2,
+     "prefix": "$h_b=$"
+    }
+   ],
+   "sketch": {
+    "alt": "Ostrosłup i trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.46,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       },
+       {
+        "from": "S",
+        "to": "E",
+        "color": "r",
+        "label": "h_b"
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "60°"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 26. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi sześcianu $ABCDEFGH$ leży na prostych skośnych z prostą $AB$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$12-1=11$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$3$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$4$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$11-3-4=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 4,
+     "explain": "$11-3-4=4$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią AB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 4.5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi prostopadłościanu $ABCDEFGH$ leży na prostych skośnych z prostą $BF$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$12-1=11$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$3$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$4$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$11-3-4=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 3,
+     "explain": "$3$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 4,
+     "explain": "$11-3-4=4$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią BF",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4,
+      "h": 4.5,
+      "b": 3,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "B",
+        "to": "F",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi graniastosłupa prawidłowego trójkątnego $ABCDEF$ leży na prostych skośnych z prostą $AB$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$9-1=8$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$1$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$4$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$8-1-4=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 1,
+     "explain": "$1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 3,
+     "explain": "$8-1-4=3$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią AB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 4.5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi graniastosłupa prawidłowego trójkątnego $ABCDEF$ leży na prostych skośnych z prostą $AD$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$9-1=8$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$2$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$4$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$8-2-4=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 2,
+     "explain": "$2$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 2,
+     "explain": "$8-2-4=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-gran"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią AD",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "graniastoslup3",
+      "a": 4,
+      "h": 4.5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "D",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi ostrosłupa prawidłowego czworokątnego $ABCDS$ leży na prostych skośnych z prostą $AB$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$1$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$4$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$7-1-4=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 1,
+     "explain": "$1$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 4,
+     "explain": "$4$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 2,
+     "explain": "$7-1-4=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią AB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4.5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: położenie prostych w bryle. Dane i treść zmienione.",
+   "problem": "Ile krawędzi ostrosłupa prawidłowego czworokątnego $ABCDS$ leży na prostych skośnych z prostą $AS$?",
+   "solution": [
+    {
+     "explain": "Liczymy wszystkie krawędzie poza tą jedną.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Liczymy krawędzie równoległe do niej.",
+     "work": "$0$"
+    },
+    {
+     "explain": "Liczymy krawędzie, które ją przecinają (wychodzą z jej końców).",
+     "work": "$5$"
+    },
+    {
+     "explain": "Pozostałe są skośne.",
+     "work": "$7-0-5=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi jest równoległych do niej?",
+     "answer": 0,
+     "explain": "$0$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi ją przecina?",
+     "answer": 5,
+     "explain": "$5$.",
+     "step": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Ile krawędzi leży na prostych skośnych z nią?",
+     "answer": 2,
+     "explain": "$7-0-5=2$.",
+     "step": 3
+    }
+   ],
+   "formulas": [
+    "liczenie-ostr"
+   ],
+   "sketch": {
+    "alt": "Bryła z krawędzią AS",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4.5,
+      "vertexLabels": true,
+      "segments": [
+       {
+        "from": "A",
+        "to": "S",
+        "color": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt prostej z płaszczyzną. Dane i treść zmienione.",
+   "problem": "Odcinek $AB$ o długości $10$ jest nachylony do płaszczyzny $\\pi$ pod kątem $60^\\circ$, a punkt $A$ leży na tej płaszczyźnie. Oblicz długość rzutu odcinka $AB$ na płaszczyznę $\\pi$.",
+   "solution": [
+    {
+     "explain": "Odcinek, jego rzut i odcinek prostopadły tworzą trójkąt prostokątny. Rzut leży przy kącie, odcinek to przeciwprostokątna – cosinus.",
+     "work": "$\\cos60^\\circ=\\frac{x}{10}$"
+    },
+    {
+     "explain": "Podstawiamy wartość z tablic.",
+     "work": "$x=10\\cdot\\cos60^\\circ=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Która funkcja łączy rzut (przy kącie) z długością odcinka?",
+     "options": [
+      {
+       "text": "$\\sin$"
+      },
+      {
+       "text": "$\\cos$"
+      },
+      {
+       "text": "$\\operatorname{tg}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Przyprostokątna przy kącie przez przeciwprostokątną to cosinus.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz długość rzutu.",
+     "answer": 5,
+     "explain": "$10\\cdot\\cos60^\\circ=5$.",
+     "step": 1,
+     "prefix": "$x=",
+     "suffix": "$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Odcinek i jego rzut",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 5.0,
+      "h": 8.660254037844387,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "x = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "10"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "60°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt prostej z płaszczyzną. Dane i treść zmienione.",
+   "problem": "Drabina o długości $14$ dm jest oparta o pionową ścianę i tworzy z poziomą podłogą kąt $30^\\circ$. Na jakiej wysokości drabina dotyka ściany?",
+   "solution": [
+    {
+     "explain": "Drabina to przeciwprostokątna, wysokość leży naprzeciw kąta – sinus.",
+     "work": "$\\sin30^\\circ=\\frac{h}{14}$"
+    },
+    {
+     "explain": "Podstawiamy wartość z tablic.",
+     "work": "$h=14\\cdot\\sin30^\\circ=7$"
+    }
+   ],
+   "answer": "$7$ dm",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$ dm."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Która funkcja łączy wysokość (naprzeciw kąta) z długością drabiny?",
+     "options": [
+      {
+       "text": "$\\sin$"
+      },
+      {
+       "text": "$\\cos$"
+      },
+      {
+       "text": "$\\operatorname{tg}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Naprzeciw kąta przez przeciwprostokątną to sinus.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość.",
+     "answer": 7,
+     "explain": "$14\\cdot\\sin30^\\circ=7$.",
+     "step": 1,
+     "prefix": "$h=",
+     "suffix": "$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Drabina przy ścianie",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 12.12435565298214,
+      "h": 7.0,
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "h = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "14 dm"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "30°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt prostej z płaszczyzną. Dane i treść zmienione.",
+   "problem": "Odcinek o długości $8\\sqrt2$ ma rzut na płaszczyznę o długości $8$ (jeden koniec odcinka leży na płaszczyźnie). Oblicz kąt nachylenia odcinka do płaszczyzny.",
+   "solution": [
+    {
+     "explain": "Rzut leży przy kącie, odcinek to przeciwprostokątna – cosinus.",
+     "work": "$\\cos\\alpha=\\frac{8}{8\\sqrt2}=\\frac{\\sqrt2}{2}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\alpha=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\cos\\alpha$.",
+     "options": [
+      {
+       "text": "$\\cos\\alpha=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{1}{2}$"
+      },
+      {
+       "text": "$\\cos\\alpha=\\frac{\\sqrt{3}}{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{8}{8\\sqrt2}=\\frac{\\sqrt2}2$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\cos45^\\circ=\\frac{\\sqrt2}2$.",
+     "step": 1,
+     "prefix": "$\\alpha=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Odcinek i jego rzut",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 5.0,
+      "h": 5.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "8"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "8√2"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "α"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt prostej z płaszczyzną. Dane i treść zmienione.",
+   "problem": "Drabina o długości $20$ dm jest oparta o pionową ścianę i tworzy z poziomą podłogą kąt $30^\\circ$. Na jakiej wysokości drabina dotyka ściany?",
+   "solution": [
+    {
+     "explain": "Drabina to przeciwprostokątna, wysokość leży naprzeciw kąta – sinus.",
+     "work": "$\\sin30^\\circ=\\frac{h}{20}$"
+    },
+    {
+     "explain": "Podstawiamy wartość z tablic.",
+     "work": "$h=20\\cdot\\sin30^\\circ=10$"
+    }
+   ],
+   "answer": "$10$ dm",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ dm."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Która funkcja łączy wysokość (naprzeciw kąta) z długością drabiny?",
+     "options": [
+      {
+       "text": "$\\sin$"
+      },
+      {
+       "text": "$\\cos$"
+      },
+      {
+       "text": "$\\operatorname{tg}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Naprzeciw kąta przez przeciwprostokątną to sinus.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz wysokość.",
+     "answer": 10,
+     "explain": "$20\\cdot\\sin30^\\circ=10$.",
+     "step": 1,
+     "prefix": "$h=",
+     "suffix": "$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Drabina przy ścianie",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 17.320508075688775,
+      "h": 10.0,
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "h",
+        "label": "h = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "20 dm"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "30°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt prostej z płaszczyzną. Dane i treść zmienione.",
+   "problem": "Odcinek $AB$ o długości $6$ jest nachylony do płaszczyzny $\\pi$ pod kątem $60^\\circ$, a punkt $A$ leży na tej płaszczyźnie. Oblicz długość rzutu odcinka $AB$ na płaszczyznę $\\pi$.",
+   "solution": [
+    {
+     "explain": "Odcinek, jego rzut i odcinek prostopadły tworzą trójkąt prostokątny. Rzut leży przy kącie, odcinek to przeciwprostokątna – cosinus.",
+     "work": "$\\cos60^\\circ=\\frac{x}{6}$"
+    },
+    {
+     "explain": "Podstawiamy wartość z tablic.",
+     "work": "$x=6\\cdot\\cos60^\\circ=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Która funkcja łączy rzut (przy kącie) z długością odcinka?",
+     "options": [
+      {
+       "text": "$\\sin$"
+      },
+      {
+       "text": "$\\cos$"
+      },
+      {
+       "text": "$\\operatorname{tg}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "Przyprostokątna przy kącie przez przeciwprostokątną to cosinus.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz długość rzutu.",
+     "answer": 3,
+     "explain": "$6\\cdot\\cos60^\\circ=3$.",
+     "step": 1,
+     "prefix": "$x=",
+     "suffix": "$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Odcinek i jego rzut",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "trojkat-prostokatny",
+      "a": 3.0,
+      "h": 5.196152422706632,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "r",
+        "label": "x = ?"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "6"
+       }
+      ],
+      "rights": [
+       {
+        "at": "B",
+        "from": "A",
+        "to": "C"
+       }
+      ],
+      "vertexLabels": true,
+      "rename": {
+       "A": "A",
+       "B": "B",
+       "C": "C"
+      },
+      "angles": [
+       {
+        "at": "A",
+        "from": "B",
+        "to": "C",
+        "label": "60°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2018, zad. 21. Dane i treść zmienione.",
+   "problem": "Podstawą prostopadłościanu jest prostokąt o bokach $3$ i $4$. Przekątna prostopadłościanu jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Oblicz objętość prostopadłościanu.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy z twierdzenia Pitagorasa.",
+     "work": "$d_p=\\sqrt{3^2+4^2}=5$"
+    },
+    {
+     "explain": "Kąt $45^\\circ$: trójkąt $ACG$ jest równoramienny, więc wysokość jest równa przekątnej podstawy.",
+     "work": "$H=d_p=5$"
+    },
+    {
+     "explain": "Objętość: iloczyn trzech wymiarów.",
+     "work": "$V=3\\cdot4\\cdot5=60$"
+    }
+   ],
+   "answer": "$V=60$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $d_p=\\sqrt{3^2+4^2}=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=60$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną podstawy.",
+     "answer": 5,
+     "explain": "$\\sqrt{9+16}=5$.",
+     "step": 0,
+     "prefix": "$d_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wysokość prostopadłościanu.",
+     "answer": 5,
+     "explain": "$\\operatorname{tg}45^\\circ=1$, więc $H=d_p$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 60,
+     "explain": "$3\\cdot4\\cdot5=60$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "tryg",
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 4.0,
+      "h": 5.0,
+      "b": 3.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "3"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "dp"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2018, zad. 21. Dane i treść zmienione.",
+   "problem": "Podstawą prostopadłościanu jest prostokąt o bokach $6$ i $8$. Przekątna prostopadłościanu jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Oblicz objętość prostopadłościanu.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy z twierdzenia Pitagorasa.",
+     "work": "$d_p=\\sqrt{6^2+8^2}=10$"
+    },
+    {
+     "explain": "Kąt $45^\\circ$: trójkąt $ACG$ jest równoramienny, więc wysokość jest równa przekątnej podstawy.",
+     "work": "$H=d_p=10$"
+    },
+    {
+     "explain": "Objętość: iloczyn trzech wymiarów.",
+     "work": "$V=6\\cdot8\\cdot10=480$"
+    }
+   ],
+   "answer": "$V=480$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $d_p=\\sqrt{6^2+8^2}=10$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=480$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną podstawy.",
+     "answer": 10,
+     "explain": "$\\sqrt{36+64}=10$.",
+     "step": 0,
+     "prefix": "$d_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wysokość prostopadłościanu.",
+     "answer": 10,
+     "explain": "$\\operatorname{tg}45^\\circ=1$, więc $H=d_p$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 480,
+     "explain": "$6\\cdot8\\cdot10=480$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "tryg",
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 8.0,
+      "h": 10.0,
+      "b": 6.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "8"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "6"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "dp"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2018, zad. 21. Dane i treść zmienione.",
+   "problem": "Podstawą prostopadłościanu jest prostokąt o bokach $5$ i $12$. Przekątna prostopadłościanu jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Oblicz objętość prostopadłościanu.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy z twierdzenia Pitagorasa.",
+     "work": "$d_p=\\sqrt{5^2+12^2}=13$"
+    },
+    {
+     "explain": "Kąt $45^\\circ$: trójkąt $ACG$ jest równoramienny, więc wysokość jest równa przekątnej podstawy.",
+     "work": "$H=d_p=13$"
+    },
+    {
+     "explain": "Objętość: iloczyn trzech wymiarów.",
+     "work": "$V=5\\cdot12\\cdot13=780$"
+    }
+   ],
+   "answer": "$V=780$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $d_p=\\sqrt{5^2+12^2}=13$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=780$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną podstawy.",
+     "answer": 13,
+     "explain": "$\\sqrt{25+144}=13$.",
+     "step": 0,
+     "prefix": "$d_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wysokość prostopadłościanu.",
+     "answer": 13,
+     "explain": "$\\operatorname{tg}45^\\circ=1$, więc $H=d_p$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 780,
+     "explain": "$5\\cdot12\\cdot13=780$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "tryg",
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 12.0,
+      "h": 13.0,
+      "b": 5.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "12"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "5"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "dp"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na: matura maj 2018, zad. 21. Dane i treść zmienione.",
+   "problem": "Podstawą prostopadłościanu jest prostokąt o bokach $8$ i $15$. Przekątna prostopadłościanu jest nachylona do płaszczyzny podstawy pod kątem $45^\\circ$. Oblicz objętość prostopadłościanu.",
+   "solution": [
+    {
+     "explain": "Przekątna podstawy z twierdzenia Pitagorasa.",
+     "work": "$d_p=\\sqrt{8^2+15^2}=17$"
+    },
+    {
+     "explain": "Kąt $45^\\circ$: trójkąt $ACG$ jest równoramienny, więc wysokość jest równa przekątnej podstawy.",
+     "work": "$H=d_p=17$"
+    },
+    {
+     "explain": "Objętość: iloczyn trzech wymiarów.",
+     "work": "$V=8\\cdot15\\cdot17=2040$"
+    }
+   ],
+   "answer": "$V=2040$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $d_p=\\sqrt{8^2+15^2}=17$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $V=2040$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Oblicz przekątną podstawy.",
+     "answer": 17,
+     "explain": "$\\sqrt{64+225}=17$.",
+     "step": 0,
+     "prefix": "$d_p=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj wysokość prostopadłościanu.",
+     "answer": 17,
+     "explain": "$\\operatorname{tg}45^\\circ=1$, więc $H=d_p$.",
+     "step": 1,
+     "prefix": "$H=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz objętość.",
+     "answer": 2040,
+     "explain": "$8\\cdot15\\cdot17=2040$.",
+     "step": 2,
+     "prefix": "$V=$"
+    }
+   ],
+   "formulas": [
+    "pitagoras",
+    "tryg",
+    "prost-V"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan, kąt 45°",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 15.0,
+      "h": 17.0,
+      "b": 8.0,
+      "segments": [
+       {
+        "from": "A",
+        "to": "B",
+        "color": "k",
+        "label": "15"
+       },
+       {
+        "from": "B",
+        "to": "C",
+        "color": "k",
+        "label": "8"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "H"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l",
+        "label": "dp"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "B",
+       "C",
+       "G"
+      ],
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "45°"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia ściany bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $3$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$ ($E$ – środek krawędzi podstawy). $OE$ to połowa boku.",
+     "work": "$OE=3$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OE$.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{3}{3}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\beta=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OE=3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 3,
+     "explain": "$OE=\\frac{6}{2}=3$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\operatorname{tg}\\beta$.",
+     "answer": 1,
+     "explain": "$\\frac{3}{3}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\beta=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\beta=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.0,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia ściany bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $3\\sqrt{3}$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$ ($E$ – środek krawędzi podstawy). $OE$ to połowa boku.",
+     "work": "$OE=3$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OE$.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{3\\sqrt{3}}{3}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\beta=60^\\circ$"
+    }
+   ],
+   "answer": "$60^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OE=3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $60^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 3,
+     "explain": "$OE=\\frac{6}{2}=3$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\beta$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{3\\sqrt{3}}{3}=\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 60,
+     "explain": "$\\operatorname{tg}60^\\circ=\\sqrt{3}$.",
+     "step": 2,
+     "prefix": "$\\beta=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.4641016151377544,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia ściany bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $\\sqrt{3}$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$ ($E$ – środek krawędzi podstawy). $OE$ to połowa boku.",
+     "work": "$OE=3$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OE$.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{3}}{3}=\\frac{\\sqrt{3}}{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\beta=30^\\circ$"
+    }
+   ],
+   "answer": "$30^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OE=3$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 3,
+     "explain": "$OE=\\frac{6}{2}=3$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\beta$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{2}}{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\frac{\\sqrt{3}}{3}=\\frac{\\sqrt{3}}{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 30,
+     "explain": "$\\operatorname{tg}30^\\circ=\\frac{\\sqrt{3}}{3}$.",
+     "step": 2,
+     "prefix": "$\\beta=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.1547005383792515,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia ściany bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $10$ i wysokość $5$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$ ($E$ – środek krawędzi podstawy). $OE$ to połowa boku.",
+     "work": "$OE=5$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OE$.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{5}{5}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\beta=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OE=5$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 5,
+     "explain": "$OE=\\frac{10}{2}=5$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\operatorname{tg}\\beta$.",
+     "answer": 1,
+     "explain": "$\\frac{5}{5}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\beta=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\beta=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.0,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "5"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia ściany bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $4$ i wysokość $2\\sqrt{3}$. Oblicz miarę kąta nachylenia ściany bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt ściany leży w trójkącie $SOE$ ($E$ – środek krawędzi podstawy). $OE$ to połowa boku.",
+     "work": "$OE=2$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OE$.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{2\\sqrt{3}}{2}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\beta=60^\\circ$"
+    }
+   ],
+   "answer": "$60^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OE=2$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $60^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "numeric",
+     "question": "Podaj długość odcinka $OE$.",
+     "answer": 2,
+     "explain": "$OE=\\frac{4}{2}=2$.",
+     "step": 0,
+     "prefix": "$OE=$"
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\beta$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\beta=\\sqrt{3}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$\\frac{2\\sqrt{3}}{2}=\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 60,
+     "explain": "$\\operatorname{tg}60^\\circ=\\sqrt{3}$.",
+     "step": 2,
+     "prefix": "$\\beta=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "tryg",
+    "tryg-wartosci",
+    "kat-dwuscienny"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOE",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 3.4641016151377544,
+      "named": {
+       "E": "mid(B,C)"
+      },
+      "fills": [
+       [
+        "S",
+        "O",
+        "E"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "E",
+        "color": "l",
+        "label": "2"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "E",
+        "from": "O",
+        "to": "S",
+        "label": "β"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "E",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "E"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia krawędzi bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $4$ i wysokość $2\\sqrt{2}$. Oblicz miarę kąta nachylenia krawędzi bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt krawędzi bocznej leży w trójkącie $SOB$. $OB$ to połowa przekątnej kwadratu.",
+     "work": "$OB=\\frac{4\\sqrt2}{2}=2\\sqrt{2}$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OB$.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{2\\sqrt{2}}{2\\sqrt{2}}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\alpha=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OB=\\frac{4\\sqrt2}{2}=2\\sqrt{2}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz długość odcinka $OB$.",
+     "options": [
+      {
+       "text": "$OB=2$"
+      },
+      {
+       "text": "$OB=4\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=4$"
+      },
+      {
+       "text": "$OB=2\\sqrt{2}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$OB=\\frac{4\\sqrt2}2=2\\sqrt{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "answer": 1,
+     "explain": "$\\frac{2\\sqrt{2}}{2\\sqrt{2}}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\alpha=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\alpha=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "ostr-4",
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.8284271247461903,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "2\\sqrt{2}"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "O",
+        "to": "S",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "B",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia krawędzi bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $2$ i wysokość $\\sqrt{6}$. Oblicz miarę kąta nachylenia krawędzi bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt krawędzi bocznej leży w trójkącie $SOB$. $OB$ to połowa przekątnej kwadratu.",
+     "work": "$OB=\\frac{2\\sqrt2}{2}=\\sqrt{2}$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OB$.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{6}}{\\sqrt{2}}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\alpha=60^\\circ$"
+    }
+   ],
+   "answer": "$60^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OB=\\frac{2\\sqrt2}{2}=\\sqrt{2}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $60^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz długość odcinka $OB$.",
+     "options": [
+      {
+       "text": "$OB=1$"
+      },
+      {
+       "text": "$OB=2\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=2$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$OB=\\frac{2\\sqrt2}2=\\sqrt{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{1}{2}$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$\\frac{\\sqrt{6}}{\\sqrt{2}}=\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 60,
+     "explain": "$\\operatorname{tg}60^\\circ=\\sqrt{3}$.",
+     "step": 2,
+     "prefix": "$\\alpha=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "ostr-4",
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 4.898979485566356,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "\\sqrt{2}"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "O",
+        "to": "S",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "B",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia krawędzi bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $6$ i wysokość $\\sqrt{6}$. Oblicz miarę kąta nachylenia krawędzi bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt krawędzi bocznej leży w trójkącie $SOB$. $OB$ to połowa przekątnej kwadratu.",
+     "work": "$OB=\\frac{6\\sqrt2}{2}=3\\sqrt{2}$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OB$.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{6}}{3\\sqrt{2}}=\\frac{\\sqrt{3}}{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\alpha=30^\\circ$"
+    }
+   ],
+   "answer": "$30^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OB=\\frac{6\\sqrt2}{2}=3\\sqrt{2}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz długość odcinka $OB$.",
+     "options": [
+      {
+       "text": "$OB=3\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=3$"
+      },
+      {
+       "text": "$OB=6\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=6$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$OB=\\frac{6\\sqrt2}2=3\\sqrt{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{1}{2}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{\\sqrt{6}}{3\\sqrt{2}}=\\frac{\\sqrt{3}}{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 30,
+     "explain": "$\\operatorname{tg}30^\\circ=\\frac{\\sqrt{3}}{3}$.",
+     "step": 2,
+     "prefix": "$\\alpha=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "ostr-4",
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 1.632993161855452,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "3\\sqrt{2}"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "O",
+        "to": "S",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "B",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt nachylenia krawędzi bocznej ostrosłupa. Dane i treść zmienione.",
+   "problem": "Ostrosłup prawidłowy czworokątny ma krawędź podstawy $8$ i wysokość $4\\sqrt{2}$. Oblicz miarę kąta nachylenia krawędzi bocznej do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Kąt krawędzi bocznej leży w trójkącie $SOB$. $OB$ to połowa przekątnej kwadratu.",
+     "work": "$OB=\\frac{8\\sqrt2}{2}=4\\sqrt{2}$"
+    },
+    {
+     "explain": "Tangens: wysokość przez $OB$.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{4\\sqrt{2}}{4\\sqrt{2}}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\alpha=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: $OB=\\frac{8\\sqrt2}{2}=4\\sqrt{2}$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz długość odcinka $OB$.",
+     "options": [
+      {
+       "text": "$OB=4$"
+      },
+      {
+       "text": "$OB=4\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=8\\sqrt{2}$"
+      },
+      {
+       "text": "$OB=8$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$OB=\\frac{8\\sqrt2}2=4\\sqrt{2}$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "answer": 1,
+     "explain": "$\\frac{4\\sqrt{2}}{4\\sqrt{2}}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\alpha=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\alpha=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "ostr-4",
+    "tryg",
+    "tryg-wartosci",
+    "kat-prosta"
+   ],
+   "sketch": {
+    "alt": "Ostrosłup: trójkąt SOB",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "ostroslup4",
+      "a": 4,
+      "h": 2.8284271247461903,
+      "fills": [
+       [
+        "S",
+        "O",
+        "B"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "O",
+        "to": "B",
+        "color": "l",
+        "label": "4\\sqrt{2}"
+       },
+       {
+        "from": "S",
+        "to": "O",
+        "color": "h",
+        "label": "H",
+        "dash": true
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "O",
+        "to": "S",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "O",
+        "from": "B",
+        "to": "S"
+       }
+      ],
+      "vertexLabels": [
+       "S",
+       "O",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt przekątnej sześcianu z podstawą. Dane i treść zmienione.",
+   "problem": "Krawędź sześcianu ma długość $4$. Oblicz tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Rzutem przekątnej $AG$ jest przekątna podstawy $AC$.",
+     "work": "$AC=4\\sqrt2,\\quad CG=4$"
+    },
+    {
+     "explain": "Tangens: naprzeciw kąta przez przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{4}{4\\sqrt2}=\\frac{\\sqrt2}2$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt2}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt2}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz przekątną podstawy $AC$.",
+     "options": [
+      {
+       "text": "$AC=4\\sqrt{2}$"
+      },
+      {
+       "text": "$AC=4\\sqrt{3}$"
+      },
+      {
+       "text": "$AC=8$"
+      },
+      {
+       "text": "$AC=4$"
+      }
+     ],
+     "answer": 0,
+     "explain": "$4\\sqrt2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=1$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{3}}{3}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{4}{4\\sqrt2}=\\frac{\\sqrt2}2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przekatna-kwadratu",
+    "tryg"
+   ],
+   "sketch": {
+    "alt": "Sześcian: trójkąt ACG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "4"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "note": "Wzorowane na typie zadania CKE: kąt przekątnej sześcianu z podstawą. Dane i treść zmienione.",
+   "problem": "Krawędź sześcianu ma długość $5$. Oblicz tangens kąta nachylenia przekątnej sześcianu do płaszczyzny podstawy.",
+   "solution": [
+    {
+     "explain": "Rzutem przekątnej $AG$ jest przekątna podstawy $AC$.",
+     "work": "$AC=5\\sqrt2,\\quad CG=5$"
+    },
+    {
+     "explain": "Tangens: naprzeciw kąta przez przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{5}{5\\sqrt2}=\\frac{\\sqrt2}2$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt2}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt2}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Oblicz przekątną podstawy $AC$.",
+     "options": [
+      {
+       "text": "$AC=5\\sqrt{3}$"
+      },
+      {
+       "text": "$AC=10$"
+      },
+      {
+       "text": "$AC=5$"
+      },
+      {
+       "text": "$AC=5\\sqrt{2}$"
+      }
+     ],
+     "answer": 3,
+     "explain": "$5\\sqrt2$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz $\\operatorname{tg}\\alpha$.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{2}}{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=1$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{3}}{3}$"
+      }
+     ],
+     "answer": 1,
+     "explain": "$\\frac{5}{5\\sqrt2}=\\frac{\\sqrt2}2$.",
+     "step": 1
+    }
+   ],
+   "formulas": [
+    "przekatna-kwadratu",
+    "tryg"
+   ],
+   "sketch": {
+    "alt": "Sześcian: trójkąt ACG",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 4,
+      "h": 5,
+      "fills": [
+       [
+        "A",
+        "C",
+        "G"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "A",
+        "to": "G",
+        "color": "r"
+       },
+       {
+        "from": "A",
+        "to": "C",
+        "color": "l"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "h",
+        "label": "5"
+       }
+      ],
+      "angles": [
+       {
+        "at": "A",
+        "from": "C",
+        "to": "G",
+        "label": "α"
+       }
+      ],
+      "rights": [
+       {
+        "at": "C",
+        "from": "A",
+        "to": "G"
+       }
+      ],
+      "vertexLabels": [
+       "A",
+       "C",
+       "G"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt dwuścienny w prostopadłościanie. Dane i treść zmienione.",
+   "problem": "Prostopadłościan $ABCDEFGH$ ma krawędź $BC=4$ i wysokość $4$. Oblicz miarę kąta między płaszczyzną $ABGH$ a płaszczyzną podstawy $ABCD$.",
+   "solution": [
+    {
+     "explain": "Wspólna krawędź to $AB$. Odcinki prostopadłe do $AB$ w obu płaszczyznach to $BC$ i $BG$; kąt dwuścienny to $\\angle CBG$.",
+     "work": "trójkąt $BCG$, kąt prosty w $C$"
+    },
+    {
+     "explain": "Tangens: $CG$ przez $BC$.",
+     "work": "$\\operatorname{tg}\\varphi=\\frac{4}{4}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\varphi=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: trójkąt $BCG$, kąt prosty w $C$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Który kąt jest kątem między płaszczyznami?",
+     "options": [
+      {
+       "text": "$\\angle CBG$"
+      },
+      {
+       "text": "$\\angle ABG$"
+      },
+      {
+       "text": "$\\angle BGC$"
+      },
+      {
+       "text": "$\\angle CAG$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ramiona muszą być prostopadłe do krawędzi $AB$: to $BC$ i $BG$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz tangens tego kąta.",
+     "answer": 1,
+     "explain": "$\\frac{4}{4}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\varphi=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\varphi=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "kat-dwuscienny",
+    "tryg",
+    "tryg-wartosci"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z płaszczyzną ABGH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 4.0,
+      "b": 4,
+      "fills": [
+       [
+        "A",
+        "B",
+        "G",
+        "H"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "4"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "k",
+        "label": "4"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "φ"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt dwuścienny w prostopadłościanie. Dane i treść zmienione.",
+   "problem": "Prostopadłościan $ABCDEFGH$ ma krawędź $BC=3$ i wysokość $3\\sqrt{3}$. Oblicz miarę kąta między płaszczyzną $ABGH$ a płaszczyzną podstawy $ABCD$.",
+   "solution": [
+    {
+     "explain": "Wspólna krawędź to $AB$. Odcinki prostopadłe do $AB$ w obu płaszczyznach to $BC$ i $BG$; kąt dwuścienny to $\\angle CBG$.",
+     "work": "trójkąt $BCG$, kąt prosty w $C$"
+    },
+    {
+     "explain": "Tangens: $CG$ przez $BC$.",
+     "work": "$\\operatorname{tg}\\varphi=\\frac{3\\sqrt{3}}{3}=\\sqrt{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\varphi=60^\\circ$"
+    }
+   ],
+   "answer": "$60^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: trójkąt $BCG$, kąt prosty w $C$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $60^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Który kąt jest kątem między płaszczyznami?",
+     "options": [
+      {
+       "text": "$\\angle CBG$"
+      },
+      {
+       "text": "$\\angle ABG$"
+      },
+      {
+       "text": "$\\angle BGC$"
+      },
+      {
+       "text": "$\\angle CAG$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ramiona muszą być prostopadłe do krawędzi $AB$: to $BC$ i $BG$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz tangens tego kąta.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\sqrt{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\frac{1}{2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{3\\sqrt{3}}{3}=\\sqrt{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 60,
+     "explain": "$\\operatorname{tg}60^\\circ=\\sqrt{3}$.",
+     "step": 2,
+     "prefix": "$\\varphi=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "kat-dwuscienny",
+    "tryg",
+    "tryg-wartosci"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z płaszczyzną ABGH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 5.196152422706632,
+      "b": 3,
+      "fills": [
+       [
+        "A",
+        "B",
+        "G",
+        "H"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "3"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "k",
+        "label": "3\\sqrt{3}"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "φ"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt dwuścienny w prostopadłościanie. Dane i treść zmienione.",
+   "problem": "Prostopadłościan $ABCDEFGH$ ma krawędź $BC=6$ i wysokość $2\\sqrt{3}$. Oblicz miarę kąta między płaszczyzną $ABGH$ a płaszczyzną podstawy $ABCD$.",
+   "solution": [
+    {
+     "explain": "Wspólna krawędź to $AB$. Odcinki prostopadłe do $AB$ w obu płaszczyznach to $BC$ i $BG$; kąt dwuścienny to $\\angle CBG$.",
+     "work": "trójkąt $BCG$, kąt prosty w $C$"
+    },
+    {
+     "explain": "Tangens: $CG$ przez $BC$.",
+     "work": "$\\operatorname{tg}\\varphi=\\frac{2\\sqrt{3}}{6}=\\frac{\\sqrt{3}}{3}$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\varphi=30^\\circ$"
+    }
+   ],
+   "answer": "$30^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: trójkąt $BCG$, kąt prosty w $C$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Który kąt jest kątem między płaszczyznami?",
+     "options": [
+      {
+       "text": "$\\angle CBG$"
+      },
+      {
+       "text": "$\\angle ABG$"
+      },
+      {
+       "text": "$\\angle BGC$"
+      },
+      {
+       "text": "$\\angle CAG$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ramiona muszą być prostopadłe do krawędzi $AB$: to $BC$ i $BG$.",
+     "step": 0
+    },
+    {
+     "kind": "choice",
+     "question": "Oblicz tangens tego kąta.",
+     "options": [
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\sqrt{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\sqrt{2}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\operatorname{tg}\\varphi=\\frac{1}{2}$"
+      }
+     ],
+     "answer": 2,
+     "explain": "$\\frac{2\\sqrt{3}}{6}=\\frac{\\sqrt{3}}{3}$.",
+     "step": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 30,
+     "explain": "$\\operatorname{tg}30^\\circ=\\frac{\\sqrt{3}}{3}$.",
+     "step": 2,
+     "prefix": "$\\varphi=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "kat-dwuscienny",
+    "tryg",
+    "tryg-wartosci"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z płaszczyzną ABGH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 3.4641016151377544,
+      "b": 6,
+      "fills": [
+       [
+        "A",
+        "B",
+        "G",
+        "H"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "6"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "k",
+        "label": "2\\sqrt{3}"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "φ"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "note": "Wzorowane na typie zadania CKE: kąt dwuścienny w prostopadłościanie. Dane i treść zmienione.",
+   "problem": "Prostopadłościan $ABCDEFGH$ ma krawędź $BC=5$ i wysokość $5$. Oblicz miarę kąta między płaszczyzną $ABGH$ a płaszczyzną podstawy $ABCD$.",
+   "solution": [
+    {
+     "explain": "Wspólna krawędź to $AB$. Odcinki prostopadłe do $AB$ w obu płaszczyznach to $BC$ i $BG$; kąt dwuścienny to $\\angle CBG$.",
+     "work": "trójkąt $BCG$, kąt prosty w $C$"
+    },
+    {
+     "explain": "Tangens: $CG$ przez $BC$.",
+     "work": "$\\operatorname{tg}\\varphi=\\frac{5}{5}=1$"
+    },
+    {
+     "explain": "Odczytujemy kąt.",
+     "work": "$\\varphi=45^\\circ$"
+    }
+   ],
+   "answer": "$45^\\circ$",
+   "scoring": [
+    {
+     "points": 1,
+     "criterion": "Poprawny pierwszy etap: trójkąt $BCG$, kąt prosty w $C$."
+    },
+    {
+     "points": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $45^\\circ$."
+    }
+   ],
+   "guided": [
+    {
+     "kind": "choice",
+     "question": "Który kąt jest kątem między płaszczyznami?",
+     "options": [
+      {
+       "text": "$\\angle CBG$"
+      },
+      {
+       "text": "$\\angle ABG$"
+      },
+      {
+       "text": "$\\angle BGC$"
+      },
+      {
+       "text": "$\\angle CAG$"
+      }
+     ],
+     "answer": 0,
+     "explain": "Ramiona muszą być prostopadłe do krawędzi $AB$: to $BC$ i $BG$.",
+     "step": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Oblicz tangens tego kąta.",
+     "answer": 1,
+     "explain": "$\\frac{5}{5}=1$.",
+     "step": 1,
+     "prefix": "$\\operatorname{tg}\\varphi=",
+     "suffix": "$"
+    },
+    {
+     "kind": "numeric",
+     "question": "Podaj miarę kąta w stopniach.",
+     "answer": 45,
+     "explain": "$\\operatorname{tg}45^\\circ=1$.",
+     "step": 2,
+     "prefix": "$\\varphi=$",
+     "suffix": "$^\\circ$"
+    }
+   ],
+   "formulas": [
+    "kat-dwuscienny",
+    "tryg",
+    "tryg-wartosci"
+   ],
+   "sketch": {
+    "alt": "Prostopadłościan z płaszczyzną ABGH",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "prostopadloscian",
+      "a": 5,
+      "h": 5.0,
+      "b": 5,
+      "fills": [
+       [
+        "A",
+        "B",
+        "G",
+        "H"
+       ]
+      ],
+      "segments": [
+       {
+        "from": "B",
+        "to": "C",
+        "color": "l",
+        "label": "5"
+       },
+       {
+        "from": "B",
+        "to": "G",
+        "color": "h"
+       },
+       {
+        "from": "C",
+        "to": "G",
+        "color": "k",
+        "label": "5"
+       }
+      ],
+      "angles": [
+       {
+        "at": "B",
+        "from": "C",
+        "to": "G",
+        "label": "φ"
+       }
+      ],
+      "vertexLabels": true
+     }
+    ]
+   }
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa",
+   "tex": "a^2+b^2=c^2",
+   "note": "w trójkącie prostokątnym: suma kwadratów przyprostokątnych równa się kwadratowi przeciwprostokątnej"
+  },
+  "tryg": {
+   "name": "Funkcje trygonometryczne kąta ostrego",
+   "tex": "\\sin\\alpha=\\frac{\\text{przyprost. naprzeciw}}{\\text{przeciwprost.}},\\ \\ \\cos\\alpha=\\frac{\\text{przyprost. przy kącie}}{\\text{przeciwprost.}},\\ \\ \\operatorname{tg}\\alpha=\\frac{\\text{naprzeciw}}{\\text{przy kącie}}",
+   "note": "wybierz funkcję, która łączy bok znany z szukanym"
+  },
+  "tryg-wartosci": {
+   "name": "Wartości dla 30°, 45°, 60°",
+   "tex": "\\sin30^\\circ=\\tfrac12,\\ \\sin45^\\circ=\\tfrac{\\sqrt2}2,\\ \\sin60^\\circ=\\tfrac{\\sqrt3}2;\\quad \\operatorname{tg}30^\\circ=\\tfrac{\\sqrt3}3,\\ \\operatorname{tg}45^\\circ=1,\\ \\operatorname{tg}60^\\circ=\\sqrt3",
+   "note": "są w tablicach na karcie wzorów; cos to sin „od drugiej strony”: $\\cos60^\\circ=\\frac12$"
+  },
+  "przekatna-kwadratu": {
+   "name": "Przekątna kwadratu",
+   "tex": "d=a\\sqrt2",
+   "note": "bok razy pierwiastek z dwóch"
+  },
+  "prost-V": {
+   "name": "Prostopadłościan: objętość i pole",
+   "tex": "V=abc,\\qquad P_c=2ab+2bc+2ac",
+   "note": "iloczyn trzech wymiarów; pole to trzy pary jednakowych prostokątów"
+  },
+  "szescian": {
+   "name": "Sześcian",
+   "tex": "V=a^3,\\quad P_c=6a^2,\\quad d_s=a\\sqrt2,\\quad d=a\\sqrt3",
+   "note": "$d_s$ – przekątna ściany, $d$ – przekątna sześcianu"
+  },
+  "ostr-4": {
+   "name": "Ostrosłup prawidłowy czworokątny",
+   "tex": "R=\\frac{a\\sqrt2}{2},\\qquad r=\\frac a2",
+   "note": "$R$ to połowa przekątnej kwadratu, $r$ to połowa boku"
+  },
+  "liczenie-gran": {
+   "name": "Graniastosłup o podstawie n-kąta",
+   "tex": "W=2n,\\quad K=3n,\\quad S=n+2",
+   "note": "dwie podstawy po $n$ wierzchołków; $n$ krawędzi w każdej podstawie i $n$ bocznych"
+  },
+  "liczenie-ostr": {
+   "name": "Ostrosłup o podstawie n-kąta",
+   "tex": "W=n+1,\\quad K=2n,\\quad S=n+1",
+   "note": "wierzchołki podstawy i wierzchołek $S$; $n$ krawędzi podstawy i $n$ bocznych"
+  },
+  "kat-prosta": {
+   "name": "Kąt prostej z płaszczyzną",
+   "tex": "\\alpha=\\angle(\\text{prosta},\\ \\text{jej rzut na płaszczyznę})",
+   "note": "z punktu prostej opuszczasz prostopadłą na płaszczyznę; kąt leży w trójkącie prostokątnym"
+  },
+  "kat-dwuscienny": {
+   "name": "Kąt dwuścienny",
+   "tex": "\\varphi=\\angle(\\text{odcinek}\\perp\\text{krawędzi w ścianie 1},\\ \\text{odcinek}\\perp\\text{krawędzi w ścianie 2})",
+   "note": "oba odcinki wychodzą z jednego punktu krawędzi i są do niej prostopadłe"
+  }
+ }
+}
