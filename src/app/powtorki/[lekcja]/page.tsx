@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import SesjaPowtorki from "@/components/powtorki/SesjaPowtorki";
 import { elementyPowtorek, lekcjePowtorek, znajdzLekcjePowtorek } from "@/lib/elementyPowtorek";
 
+/** Przy budowaniu powstaje tylko jedna przykładowa strona. Pozostałe tworzą się przy pierwszym wejściu ucznia
+ *  i są zapamiętywane do następnego wdrożenia. Wszystkie naraz zajmowały setki MB i wydłużały publikację. */
 export function generateStaticParams() {
-  return lekcjePowtorek().map((l) => ({ lekcja: l.id }));
+  return lekcjePowtorek().slice(0, 1).map((l) => ({ lekcja: l.id }));
 }
 
 export async function generateMetadata(props: PageProps<"/powtorki/[lekcja]">): Promise<Metadata> {

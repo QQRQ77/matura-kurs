@@ -5,10 +5,12 @@ import Sprawdzian from "@/components/Sprawdzian";
 import { zadaniaBazy } from "@/lib/bank";
 import { lekcjeModulu, moduly, slugLekcji, znajdzLekcje } from "@/lib/kurs";
 
+/** Przy budowaniu powstaje tylko jedna przykładowa strona. Pozostałe tworzą się przy pierwszym wejściu ucznia
+ *  i są zapamiętywane do następnego wdrożenia. Wszystkie naraz zajmowały setki MB i wydłużały publikację. */
 export function generateStaticParams() {
   return moduly.flatMap((m) =>
     lekcjeModulu(m).filter((l) => l.bank?.length).map((l) => ({ modul: m.slug, lekcja: slugLekcji(l) })),
-  );
+  ).slice(0, 1);
 }
 
 export async function generateMetadata(props: PageProps<"/moduly/[modul]/[lekcja]/sprawdzian">): Promise<Metadata> {

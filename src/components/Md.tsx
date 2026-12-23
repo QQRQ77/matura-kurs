@@ -1,5 +1,6 @@
+import katex from "katex";
+import { isValidElement } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
-import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 
 /**
@@ -34,13 +35,45 @@ const rysunek: Components["img"] = ({ src, alt }) => (
   />
 );
 
+/**
+ * Wzory jako gotowy HTML z KaTeX-a, a nie drzewo elementów Reacta (jak w rehype-katex): jeden wzór to nawet
+ * kilkadziesiąt elementów, więc strony z setkami wzorów miały po kilka MB i długo się tworzyły.
+ * Wynikowy HTML na stronie jest taki sam. Te same wzory powtarzają się w wielu zadaniach, stąd pamięć.
+ */
+const wzory = new Map<string, string>();
+const OTOCZKA = /^<span class="([^"]*)"([^>]*)>([\s\S]*)<\/span>$/;
+
+function Wzor({ tex, blok }: { tex: string; blok: boolean }) {
+  const klucz = (blok ? "b" : "i") + tex;
+  let html = wzory.get(klucz);
+  if (html === undefined) {
+    html = katex.renderToString(tex, { displayMode: blok, throwOnError: false });
+    wzory.set(klucz, html);
+  }
+  // Zewnętrzny <span class="katex"> tworzy React, dzięki czemu nie dokładamy dodatkowego elementu.
+  const [, klasa, atrybuty, srodek] = html.match(OTOCZKA) ?? [];
+  if (klasa === undefined || atrybuty) return <span dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span className={klasa} dangerouslySetInnerHTML={{ __html: srodek }} />;
+}
+
+// remark-math: `$…$` to <code class="math-inline">, a blok `$$…$$` to <pre><code class="math-display">.
+const kod: Components["code"] = ({ node, className, children, ...reszta }) => {
+  void node;
+  if (!className?.includes("language-math")) return <code className={className} {...reszta}>{children}</code>;
+  return <Wzor tex={String(children)} blok={className.includes("math-display")} />;
+};
+const blokKodu: Components["pre"] = ({ children }) =>
+  isValidElement<{ className?: string }>(children) && children.props.className?.includes("math-display") ? <>{children}</> : <pre>{children}</pre>;
+
+const BLOK: Components = { p: akapit, img: rysunek, code: kod, pre: blokKodu };
+const WIERSZ: Components = { ...BLOK, p: ({ children }) => <>{children}</> };
+
 /** Markdown z LaTeX-em. `inline` renderuje bez akapitu (np. w przyciskach i komórkach tabeli). */
 export default function Md({ children, inline = false }: { children: string; inline?: boolean }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkMath]}
-      rehypePlugins={[rehypeKatex]}
-      components={inline ? { p: ({ children }) => <>{children}</>, img: rysunek } : { p: akapit, img: rysunek }}
+      components={inline ? WIERSZ : BLOK}
     >
       {children}
     </ReactMarkdown>
