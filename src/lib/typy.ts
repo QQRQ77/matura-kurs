@@ -168,7 +168,7 @@ export type Lekcja = {
   sciezka?: boolean;
   /** Id pełnych lekcji z działów, w których jest teoria do tej lekcji ścieżki. */
   fullLessons?: string[];
-  /** Baza zadań do sprawdzianu modułu (losowanych po bankDraw sztuk), w formacie zadań otwartych z guided. */
+  /** Baza zadań do sprawdzianu lekcji i działu (losowanych po bankDraw sztuk), w formacie zadań otwartych z guided. */
   bank?: ZadanieOtwarte[];
   bankDraw?: number;
   /** Katalog wzorów lekcji, do którego odwołują się przykłady i zadania przez pole formulas. */

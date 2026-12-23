@@ -32,17 +32,22 @@ export default async function LekcjaPage(props: PageProps<"/moduly/[modul]/[lekc
 
       <LekcjaWidok lekcja={lekcja} />
 
-      {lekcje.some((x) => x.bank?.length) && (
+      {lekcja.bank && lekcja.bank.length > 0 && (
         <div className="mt-12 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">Koniec modułu</p>
-          <p className="mt-1 text-xl font-bold">Sprawdzian: losowe zadania wzorowane na maturze</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">Koniec lekcji</p>
+          <p className="mt-1 text-xl font-bold">Sprawdzian z tej lekcji: losowe zadania wzorowane na maturze</p>
           <p className="mt-1 text-slate-700">
-            {lekcje.reduce((s, x) => s + (x.bank?.length ?? 0), 0)} zadań w bazie, za każdym razem losujesz{" "}
-            {Math.max(...lekcje.map((x) => x.bankDraw ?? 5))}. Rozwiązujesz je krok po kroku, jak zadania otwarte w tej lekcji.
+            {lekcja.bank.length} zadań w bazie tej lekcji. Wybierasz, ile chcesz wylosować, i rozwiązujesz je krok po kroku, jak zadania otwarte w tej lekcji.
           </p>
-          <Link href={`/moduly/${modul.slug}/sprawdzian`} className="mt-4 inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
+          <Link href={`/moduly/${modul.slug}/${l}/sprawdzian`} className="mt-4 inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
             Przejdź do sprawdzianu →
           </Link>
+          <p className="mt-4 text-sm text-slate-700">
+            Chcesz powtórzyć więcej?{" "}
+            <Link href={`/moduly/${modul.slug}/sprawdzian`} className="font-medium text-indigo-700 hover:underline">
+              Sprawdzian z całego działu
+            </Link>
+          </p>
         </div>
       )}
 
