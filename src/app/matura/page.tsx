@@ -48,7 +48,7 @@ export default function MaturaPage() {
                   </p>
                   {lekcje.length > 0 && <PasekOpanowania lekcje={doOpanowania(lekcje.map((l) => l.lekcja))} className="mt-3" />}
                   {lekcje.length > 0 ? (
-                    <ul className="mt-3 flex flex-wrap gap-2">
+                    <ul className="mt-3 flex flex-col gap-2">
                       {lekcje.map((l) => (
                         <li key={l.lekcja.id}>
                           <Link href={l.href} className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-800">
