@@ -39,7 +39,7 @@ Wzorzec stylu: „Proste, płaszczyzny i kąty w przestrzeni” (`proste-katy.js
 4. Część „Najczęstsze błędy” (4–6 pułapek, zły i dobry zapis).
 5. 6–8 przykładów rozwiązanych.
 6. 15–20 zadań: zamknięte i liczbowe, na końcu 2–3 otwarte z rozwiązaniem prowadzonym.
-7. Koniec modułu: przycisk do sprawdzianu.
+7. Koniec lekcji: przycisk do sprawdzianu z tej lekcji (i link do sprawdzianu działu).
 
 ## 3. Część teorii
 Kolejność: rysunek (`figures`), tekst, tabela wzorów „Co liczymy | Wzór | Jak to rozumieć” (z informacją, co jest na karcie CKE),
@@ -63,7 +63,7 @@ Jedna część na lekcję z ciekawostkami z życia (oznaczona jako dodatek).
 ## 5. Sprawdzian modułu
 `bank[]` ok. 30 własnych zadań extended z `guided`, krokami, `sketch`, `formulas` i `note`; `bankDraw: 5`.
 Typy zadań z arkuszy CKE 2002–2026, przewaga łatwych i średnich, „ładne” wyniki, test automatyczny poprawnych odpowiedzi.
-Strona /moduly/<dział>/sprawdzian, wynik z progami 70% i 40%.
+Strona /moduly/<dział>/<lekcja>/sprawdzian losuje tylko z banku tej lekcji, a /moduly/<dział>/sprawdzian ze wszystkich lekcji działu; wynik z progami 70% i 40%.
 
 ## 6. Miejsce w kursie i plik
 - JSON w `src/content/lekcje/`, `schemaVersion: 1`, rejestracja w `src/content/lekcje/index.ts`.
