@@ -5,8 +5,10 @@ import Sprawdzian from "@/components/Sprawdzian";
 import { zadaniaBazy } from "@/lib/bank";
 import { lekcjeSciezki, slugLekcji, znajdzLekcjeSciezki } from "@/lib/kurs";
 
+/** Przy budowaniu powstaje tylko jedna przykładowa strona. Pozostałe tworzą się przy pierwszym wejściu ucznia
+ *  i są zapamiętywane do następnego wdrożenia. Wszystkie naraz zajmowały setki MB i wydłużały publikację. */
 export function generateStaticParams() {
-  return lekcjeSciezki().filter((l) => l.bank?.length).map((l) => ({ lekcja: slugLekcji(l) }));
+  return lekcjeSciezki().filter((l) => l.bank?.length).slice(0, 1).map((l) => ({ lekcja: slugLekcji(l) }));
 }
 
 export async function generateMetadata(props: PageProps<"/matura/[lekcja]/sprawdzian">): Promise<Metadata> {
