@@ -1,0 +1,4054 @@
+{
+ "schemaVersion": 1,
+ "id": "kombinatoryka-wypisywanie",
+ "title": "Wypisywanie i drzewko możliwości",
+ "module": {
+  "number": 11,
+  "title": "Kombinatoryka"
+ },
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "XI.1) zlicza obiekty w prostych sytuacjach kombinatorycznych"
+ ],
+ "examContext": "Kombinatoryka to liczenie, na ile sposobów coś można zrobić. Na maturze jest z niej zwykle jedno krótkie zadanie za 1 punkt. Tu uczysz się podstaw: jak wypisać wszystko i niczego nie zgubić. Ta sama umiejętność przyda Ci się w prawdopodobieństwie.",
+ "goals": [
+  "Wypiszesz wszystkie możliwości po kolei i żadnej nie zgubisz.",
+  "Zrobisz tabelkę dla dwóch rzutów kostką.",
+  "Narysujesz drzewko i policzysz końce gałązek.",
+  "Powiesz, kiedy kolejność jest ważna, a kiedy nie."
+ ],
+ "sections": [
+  {
+   "id": "po-kolei",
+   "title": "Wypisz wszystko, ale po kolei",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-po-kolei.svg",
+     "alt": "Sześć liczb dwucyfrowych z cyfr 1, 2, 3 w trzech grupach po dwie.",
+     "caption": "Z cyfr $1$, $2$, $3$ układasz liczby z dwóch różnych cyfr. Jest ich $6$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz trzy karteczki z cyframi $1$, $2$ i $3$. Układasz z nich liczby z dwóch karteczek. Ile różnych liczb ułożysz?\n\nNajprostszy sposób: **wypisz wszystkie i policz**. Tylko jak niczego nie zgubić?\n\n![Wypisywanie liczb z cyfr 1, 2, 3 bez porządku i po kolei. Część 1 z 2.](/rysunki/kombinatoryka/s-wypisywanie-gubi-1.svg \"Te same cyfry 1, 2, 3. Porządek pilnuje, żeby nic nie zginęło.\")![Wypisywanie liczb z cyfr 1, 2, 3 bez porządku i po kolei. Część 2 z 2.](/rysunki/kombinatoryka/s-wypisywanie-gubi-2.svg)\n\n**Sposób jest prosty: trzymaj się porządku.**\n\n1. Weź najmniejszą cyfrę na początek. Wypisz wszystko, co się od niej zaczyna.\n2. Weź następną cyfrę. Znowu wypisz wszystko.\n3. Na końcu policz grupy i dodaj.\n\nTeraz masz cztery karteczki: $1$, $2$, $3$, $4$.\n\n![Liczby dwucyfrowe z cyfr 1, 2, 3, 4 bez powtarzania, pogrupowane po pierwszej cyfrze. Razem 12.](/rysunki/kombinatoryka/s-wypisywanie-grupy-1.svg \"Każda grupa zaczyna się inną cyfrą.\")\n\nWidzisz? W każdej grupie jest **tyle samo**. To ważny znak. Za chwilę zamienimy dodawanie na mnożenie.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Przykład",
+     "Po co"
+    ],
+    "rows": [
+     [
+      "ustal porządek",
+      "od najmniejszej cyfry",
+      "żeby nic nie zginęło"
+     ],
+     [
+      "wypisz grupę",
+      "$12$, $13$, $14$",
+      "wszystko, co zaczyna się od $1$"
+     ],
+     [
+      "przejdź do następnej",
+      "$21$, $23$, $24$",
+      "zmieniasz tylko początek"
+     ],
+     [
+      "policz",
+      "$3+3+3+3=12$",
+      "dodajesz grupy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Poćwicz ze mną wypisywanie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań, w których trzeba wypisać wszystkie możliwości (najwyżej 12 możliwości w zadaniu). Sprawdź, czy wypisuję po kolei, i powiedz, co zgubiłem."
+    },
+    {
+     "label": "Wyjaśnij na przykładzie z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na przykładzie lodów i kanapek, dlaczego warto wypisywać po kolei. Potem zadaj mi jedno pytanie sprawdzające."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Wypisuj zawsze **po kolei**, od najmniejszej cyfry albo według alfabetu. Bez porządku łatwo coś zgubić albo wpisać dwa razy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Masz cyfry $5$ i $8$. Możesz je powtarzać. Ile jest liczb dwucyfrowych z tych cyfr?",
+     "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$10$"
+     ],
+     "answer": 2,
+     "explanation": "Po kolei: $55$, $58$, $85$, $88$. Kto wybrał $2$, zapomniał, że cyfry wolno powtarzać."
+    },
+    {
+     "id": "q1-2",
+     "question": "Wypisujesz po kolei liczby z dwóch różnych cyfr spośród $2$, $4$, $6$. Masz już: $24$, $26$, $42$. Co jest następne?",
+     "options": [
+      "$62$",
+      "$46$",
+      "$44$",
+      "$64$"
+     ],
+     "answer": 1,
+     "explanation": "Kończymy grupę „od $4$”: po $42$ jest $46$. Liczba $44$ odpada, bo cyfry mają być różne."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ile jest liczb dwucyfrowych mniejszych od $40$, w których druga cyfra jest o $1$ większa od pierwszej?",
+     "options": [
+      "$3$",
+      "$4$",
+      "$2$",
+      "$9$"
+     ],
+     "answer": 0,
+     "explanation": "Po kolei: $12$, $23$, $34$. Następna to $45$, a ona jest już za duża."
+    }
+   ]
+  },
+  {
+   "id": "tabelka",
+   "title": "Tabelka: gdy robisz dwie rzeczy",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-tabelka.svg",
+     "alt": "Tabelka 36 wyników dwóch rzutów kostką: wiersz to pierwszy rzut, kolumna to drugi rzut.",
+     "caption": "Rzucasz kostką dwa razy. Każda kratka to jeden wynik."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Rzucasz kostką **dwa razy**. Zapisujesz, co wypadło: najpierw pierwszy rzut, potem drugi. Ile może być różnych zapisów?\n\nTu pomaga **tabelka**. Pierwszy rzut to wiersz. Drugi rzut to kolumna. Każda kratka to jeden wynik.\n\n![Kwadrat 6 na 6, czyli 36 kratek.](/rysunki/kombinatoryka/s-wypisywanie-iles-1.svg \"Liczba kratek to wiersze razy kolumny.\")\n\nNie musisz wypisywać wszystkich $36$ kratek. Liczysz je jak kostki czekolady: **wiersze razy kolumny**.\n\nTabelka świetnie pokazuje też, ile wyników pasuje do pytania. Na przykład: w ilu wynikach suma oczek to $7$?\n\n![Tabelka sum oczek na dwóch kostkach. Sześć kratek z sumą 7 zaznaczono na zielono.](/rysunki/kombinatoryka/s-wypisywanie-suma7-1.svg \"Zielone kratki to suma 7. Jest ich 6.\")\n\n**Uwaga:** $2$ i $5$ to inny wynik niż $5$ i $2$. Raz dwójka wypadła najpierw, raz na końcu. To dwie różne kratki.",
+   "table": {
+    "headers": [
+     "Co robisz",
+     "Ile kratek",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "dwa rzuty kostką",
+      "$6\\cdot6=36$",
+      "$6$ wierszy po $6$ kratek"
+     ],
+     [
+      "rzut monetą i kostką",
+      "$2\\cdot6=12$",
+      "$2$ wiersze po $6$ kratek"
+     ],
+     [
+      "dwa rzuty monetą",
+      "$2\\cdot2=4$",
+      "$2$ wiersze po $2$ kratki"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Tabelka dla dwóch kostek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadawaj mi pytania o dwa rzuty kostką: ile wyników daje sumę 5, ile daje iloczyn 6, ile razy wypadnie to samo dwa razy. Podpowiedz, jak zaznaczać to w tabelce 6 na 6."
+    },
+    {
+     "label": "Kiedy tabelka, a kiedy lista?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, kiedy wygodniej narysować tabelkę, a kiedy wypisać listę. Podaj po dwa przykłady i zadaj mi trzy krótkie pytania."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dwa rzuty kostką to $6\\cdot6=36$ wyników. Ta liczba wraca w zadaniach z prawdopodobieństwa."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Rzucasz monetą i kostką. Ile jest różnych wyników?",
+     "sketch": {
+      "alt": "Wiersze: orzeł i reszka, kolumny: 1 do 6",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "orzeł: 1 2 3 4 5 6",
+         "reszka: 1 2 3 4 5 6",
+         "ile kratek?"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$8$",
+      "$36$",
+      "$6$",
+      "$12$"
+     ],
+     "answer": 3,
+     "explanation": "Tabelka ma $2$ wiersze (orzeł, reszka) i $6$ kolumn. To $2\\cdot6=12$. Wynik $8$ to dodawanie zamiast mnożenia."
+    },
+    {
+     "id": "q2-2",
+     "question": "Rzucasz kostką dwa razy. W ilu wynikach suma oczek to $4$?",
+     "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$1$"
+     ],
+     "answer": 1,
+     "explanation": "Po kolei: $1$ i $3$, $2$ i $2$, $3$ i $1$. Wynik $1$ i $3$ jest inny niż $3$ i $1$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Rzucasz kostką dwa razy. W ilu wynikach za każdym razem wypada to samo?",
+     "options": [
+      "$1$",
+      "$6$",
+      "$12$",
+      "$36$"
+     ],
+     "answer": 1,
+     "explanation": "To $11$, $22$, $33$, $44$, $55$, $66$. W tabelce leżą na skos, od rogu do rogu."
+    }
+   ]
+  },
+  {
+   "id": "drzewko",
+   "title": "Drzewko możliwości",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-drzewko.svg",
+     "alt": "Drzewko: zupa albo sałatka, potem makaron, pizza lub ryż. Sześć obiadów.",
+     "caption": "Obiad to jedna przystawka i jedno danie. Obiadów jest $6$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Kupujesz lody. Najpierw wybierasz: kubek czy wafel. Potem smak. Każdy wybór to **rozwidlenie**, jak na drodze.\n\n![Drzewko: kubek albo wafel, potem wanilia, kakao lub malina. Sześć końców.](/rysunki/kombinatoryka/s-wypisywanie-lody-1.svg \"Policz końce po prawej stronie: 6.\")\n\nTo jest **drzewko możliwości**. Idziesz od lewej do prawej. Każda droga od kropki do końca to jeden gotowy lód.\n\n**Ile jest możliwości? Tyle, ile końców gałązek.**\n\nDrzewko działa też przy trzech wyborach. Rzucasz monetą trzy razy:\n\n![Drzewko trzech rzutów monetą z ośmioma końcami od OOO do RRR.](/rysunki/kombinatoryka/s-wypisywanie-monety-1.svg \"Trzy rzuty monetą: drzewko ma trzy piętra.\")\n\nNa każdym piętrze gałązek jest dwa razy więcej: $2$, potem $4$, potem $8$.\n\nPobaw się drzewkiem niżej. Dodaj koszulkę i zobacz, ile przybyło strojów.",
+   "table": {
+    "headers": [
+     "Element drzewka",
+     "Co znaczy"
+    ],
+    "rows": [
+     [
+      "piętro",
+      "jeden wybór (np. smak)"
+     ],
+     [
+      "gałązka",
+      "jedna możliwość na tym piętrze"
+     ],
+     [
+      "droga do końca",
+      "jeden gotowy wynik"
+     ],
+     [
+      "liczba końców",
+      "odpowiedź do zadania"
+     ]
+    ]
+   },
+   "widget": "drzewko-mozliwosci",
+   "aiPrompts": [
+    {
+     "label": "Narysuj ze mną drzewko",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi sytuację z życia z dwoma albo trzema wyborami. Poprowadź mnie, jak narysować drzewko: co jest na pierwszym piętrze, co na drugim. Potem zapytaj, ile jest końców."
+    },
+    {
+     "label": "Drzewko trzech rzutów monetą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadaj mi 4 pytania do drzewka trzech rzutów monetą, np. w ilu wynikach są dokładnie dwa orły. Czekaj na odpowiedź po każdym."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Odpowiedź to liczba **końców** drzewka, a nie liczba wszystkich gałązek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Ile różnych wyników pokazuje to drzewko?",
+     "sketch": {
+      "alt": "Drzewko: A albo B, potem cyfry 1, 2, 3, 4",
+      "panels": [
+       {
+        "type": "drzewko",
+        "levels": [
+         [
+          "A",
+          "B"
+         ],
+         [
+          "1",
+          "2",
+          "3",
+          "4"
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$6$",
+      "$4$",
+      "$14$",
+      "$8$"
+     ],
+     "answer": 3,
+     "explanation": "Liczymy końce po prawej: $2$ gałązki, z każdej $4$ następne. To $8$. Wynik $6$ to dodawanie $2+4$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Rzucasz monetą trzy razy. W ilu wynikach jest **dokładnie jeden** orzeł?",
+     "options": [
+      "$1$",
+      "$4$",
+      "$3$",
+      "$2$"
+     ],
+     "answer": 2,
+     "explanation": "Orzeł może być pierwszy, drugi albo trzeci: $ORR$, $ROR$, $RRO$. To $3$ wyniki."
+    },
+    {
+     "id": "q3-3",
+     "question": "W drzewku na pierwszym piętrze są $3$ gałązki. Z każdej wychodzą $2$ następne. Ile jest końców?",
+     "options": [
+      "$5$",
+      "$6$",
+      "$9$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "Każda z $3$ gałązek daje $2$ końce: $2+2+2=6$."
+    }
+   ]
+  },
+  {
+   "id": "kolejnosc",
+   "title": "Czy kolejność jest ważna?",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-kolejnosc.svg",
+     "alt": "Cztery osoby połączone każda z każdą i lista sześciu par.",
+     "caption": "Cztery osoby, każda para raz. Par jest $6$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zanim zaczniesz liczyć, zadaj sobie jedno pytanie: **„Jeśli zamienię miejscami, to czy wyjdzie coś nowego?”**\n\n![Kody 12 i 21 są różne, ale para Ola i Jan to ta sama para co Jan i Ola. Część 1 z 2.](/rysunki/kombinatoryka/s-wypisywanie-wazna-1.svg \"Zamień miejscami i zapytaj: czy to coś nowego?\")![Kody 12 i 21 są różne, ale para Ola i Jan to ta sama para co Jan i Ola. Część 2 z 2.](/rysunki/kombinatoryka/s-wypisywanie-wazna-2.svg)\n\n- Kod, liczba, kolejka, miejsca na podium: zamiana daje **coś nowego**. Kolejność jest ważna.\n- Para do tańca, dwie osoby do sprzątania, dwa smaki w kubku: zamiana **nic nie zmienia**. Kolejność nie jest ważna.\n\nWypisz pary z czterech osób: A, B, C, D. Pilnuj, żeby nie wpisać tej samej pary dwa razy.\n\n![Pary z czterech osób A, B, C, D: AB, AC, AD, BC, BD, CD. Razem 6.](/rysunki/kombinatoryka/s-wypisywanie-pary4-1.svg \"Każda następna grupa jest krótsza, bo stare pary już mamy.\")\n\nSztuczka: gdy przechodzisz do B, **nie wracaj do A**. Para AB już jest na liście.",
+   "table": {
+    "headers": [
+     "Sytuacja",
+     "Czy kolejność jest ważna?",
+     "Ile z A, B, C"
+    ],
+    "rows": [
+     [
+      "kod z dwóch różnych liter",
+      "tak: $AB$ to nie $BA$",
+      "$6$"
+     ],
+     [
+      "dwie osoby do sprzątania",
+      "nie: A i B to ta sama para",
+      "$3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kolejność ważna czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednej sytuacji z życia (PIN, para do tańca, podium, pizza z dwoma dodatkami, kolejka). Ja mówię, czy kolejność jest ważna. Poprawiaj mnie i tłumacz dlaczego. Zrób 8 rund."
+    },
+    {
+     "label": "Wypisz ze mną pary",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 imion i poprowadź mnie przez wypisanie wszystkich par, tak żebym żadnej nie powtórzył."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Zawsze zapytaj: **czy zamiana miejscami daje coś nowego?** Jeśli nie, każdą parę liczysz tylko raz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Z Ani, Basi i Celiny wybierasz **dwie** osoby do sprzątania. Ile jest możliwości?",
+     "sketch": {
+      "alt": "Trzy osoby A, B, C",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$6$",
+      "$2$",
+      "$9$"
+     ],
+     "answer": 0,
+     "explanation": "Ania i Basia, Ania i Celina, Basia i Celina. Wynik $6$ liczy każdą parę dwa razy."
+    },
+    {
+     "id": "q4-2",
+     "question": "W której sytuacji kolejność jest ważna?",
+     "options": [
+      "wybierasz $2$ osoby do zmywania",
+      "wybierasz $2$ dodatki do pizzy",
+      "ustawiasz $3$ osoby na podium",
+      "wybierasz $3$ książki na wyjazd"
+     ],
+     "answer": 2,
+     "explanation": "Złoto i srebro to nie to samo co srebro i złoto. W pozostałych sytuacjach liczy się tylko, kto lub co jest w grupie."
+    },
+    {
+     "id": "q4-3",
+     "question": "Ania, Bartek, Cezary i Daria grają w tenisa. Każdy gra z każdym jeden raz. Ile jest meczów?",
+     "sketch": {
+      "alt": "Cztery osoby A, B, C, D",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$12$",
+      "$4$",
+      "$6$",
+      "$8$"
+     ],
+     "answer": 2,
+     "explanation": "Ania gra $3$ mecze, Bartek ma $2$ nowe, Cezary $1$ nowy: $3+2+1=6$. Mecz Ani z Bartkiem to ten sam mecz co Bartka z Anią."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: liczenie możliwości wokół nas",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-ciekawostki.svg",
+     "alt": "Plansza z polami a1 do c3 oraz słupki 2, 4, 8, 16.",
+     "caption": "Szachownica i pytania „tak albo nie” to też kombinatoryka."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "*To dodatek. Pokazuje, gdzie spotykasz liczenie możliwości.*\n\n- **Szachownica.** Pole ma literę i cyfrę. Liter jest $8$ i cyfr jest $8$. Pól jest więc $8\\cdot8=64$.\n- **Gra w $20$ pytań.** Każda odpowiedź „tak” lub „nie” podwaja liczbę możliwości.\n\n![Słupki: 2, 4, 8 i 16 wyników dla 1, 2, 3 i 4 rzutów monetą.](/rysunki/kombinatoryka/s-wypisywanie-podwaja-1.svg \"Dlatego wypisywanie szybko robi się męczące.\")\n\nPo $20$ pytaniach masz ponad milion różnych ciągów odpowiedzi. Dlatego tą grą da się odgadnąć prawie wszystko!\n\n- **Alfabet Braille’a.** Znak to $6$ punktów. Każdy jest wypukły albo płaski. To daje $64$ różne znaki.",
+   "aiPrompts": [
+    {
+     "label": "Kombinatoryka w moim dniu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 przykładów z życia, w których liczymy możliwości (ubrania, menu, hasła). Przy każdym najpierw zapytaj mnie, ile ich będzie."
+    },
+    {
+     "label": "Dlaczego liczby tak szybko rosną?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na przykładzie rzutów monetą, dlaczego liczba możliwości tak szybko rośnie. Potem zadaj mi dwa pytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Rzucasz monetą $4$ razy. Ile jest różnych wyników?",
+     "options": [
+      "$16$",
+      "$8$",
+      "$4$",
+      "$12$"
+     ],
+     "answer": 0,
+     "explanation": "Każdy rzut podwaja: $2$, $4$, $8$, $16$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Pole na małej planszy ma literę od $a$ do $e$ i cyfrę od $1$ do $4$. Ile jest pól?",
+     "options": [
+      "$9$",
+      "$16$",
+      "$25$",
+      "$20$"
+     ],
+     "answer": 3,
+     "explanation": "Liter jest $5$, cyfr $4$. Tabelka ma $5\\cdot4=20$ kratek."
+    },
+    {
+     "id": "q5-3",
+     "question": "Odpowiadasz „tak” albo „nie” na $3$ pytania. Ile różnych kartek z odpowiedziami może powstać?",
+     "options": [
+      "$6$",
+      "$3$",
+      "$8$",
+      "$9$"
+     ],
+     "answer": 2,
+     "explanation": "Drzewko podwaja się trzy razy: $2$, $4$, $8$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/wypisywanie-pulapki.svg",
+     "alt": "Wypisywanie na oko i wypisywanie po kolei.",
+     "caption": "Większość pomyłek bierze się z braku porządku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Dwa rzuty kostką: 36 wyników, nie 12. Część 1 z 2.](/rysunki/kombinatoryka/s-wypisywanie-z1-1.svg \"Ile jest wyników dwóch rzutów kostką?\")![Dwa rzuty kostką: 36 wyników, nie 12. Część 2 z 2.](/rysunki/kombinatoryka/s-wypisywanie-z1-2.svg)\n\n![Pary z trzech osób: AB, AC, BC. Nie dopisuj BA. Część 1 z 2.](/rysunki/kombinatoryka/s-wypisywanie-z2-1.svg \"Wybierasz dwie osoby z trzech.\")![Pary z trzech osób: AB, AC, BC. Nie dopisuj BA. Część 2 z 2.](/rysunki/kombinatoryka/s-wypisywanie-z2-2.svg)\n\n1. **Wypisywanie na oko.** Zawsze zaczynaj od najmniejszej cyfry albo od litery A.\n2. **Zgubione podwójne.** Jeśli cyfry wolno powtarzać, pamiętaj o $11$, $22$, $33$.\n3. **Zgubiona zamiana.** Przy kostkach $2$ i $5$ to inny wynik niż $5$ i $2$.\n4. **Ta sama para dwa razy.** Ola i Jan to ta sama para co Jan i Ola.\n\n**Dobry sposób:** po wypisaniu sprawdź, czy grupy mają równą długość. Jeśli jedna jest krótsza, zapytaj dlaczego.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "dwa rzuty kostką: $6+6=12$",
+      "$6\\cdot6=36$",
+      "każdy wynik pierwszy z każdym drugim"
+     ],
+     [
+      "suma $5$ na dwóch kostkach: $1+4$, $2+3$",
+      "jeszcze $3+2$ i $4+1$",
+      "kolejność rzutów jest ważna"
+     ],
+     [
+      "pary z A, B, C: $6$",
+      "$3$",
+      "AB i BA to jedna para"
+     ],
+     [
+      "liczby z cyfr $1$, $2$: $12$, $21$",
+      "jeszcze $11$ i $22$",
+      "gdy cyfry wolno powtarzać"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednej liście możliwości. Czasem jest pełna, czasem czegoś brakuje albo coś jest dwa razy. Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wypisywanie wszystkich możliwości po kolei, tabelka i drzewko możliwości. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD z wypisywania, tabelki i drzewka, z błędnymi odpowiedziami z typowych pomyłek. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Uczeń wypisał liczby dwucyfrowe z cyfr $3$ i $7$ (wolno powtarzać): $37$, $73$. Czego brakuje?",
+     "options": [
+      "niczego",
+      "$33$ i $77$",
+      "tylko $33$",
+      "$30$ i $70$"
+     ],
+     "answer": 1,
+     "explanation": "Cyfry wolno powtarzać, więc są też $33$ i $77$. Zera nie ma wśród podanych cyfr."
+    },
+    {
+     "id": "q6-2",
+     "question": "Rzucasz kostką dwa razy. W ilu wynikach suma oczek to $5$?",
+     "options": [
+      "$2$",
+      "$5$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "$1$ i $4$, $2$ i $3$, $3$ i $2$, $4$ i $1$. Kto wybrał $2$, zapomniał o zamianie kolejności."
+    },
+    {
+     "id": "q6-3",
+     "question": "Z $4$ książek wybierasz $2$ na wyjazd. Ile jest możliwości?",
+     "options": [
+      "$12$",
+      "$8$",
+      "$4$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "Kolejność nie jest ważna: $3+2+1=6$. Wynik $12$ liczy każdą parę dwa razy."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Liczby z karteczek",
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 2, 5, 7 i 9 o różnych cyfrach. Ile ich jest?",
+   "steps": [
+    {
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "work": "25, 27, 29. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "work": "52, 57, 59. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 7: wypisujemy wszystko po kolei.",
+     "work": "72, 75, 79. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 9: wypisujemy wszystko po kolei.",
+     "work": "92, 95, 97. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+3+3+3=12$"
+    }
+   ],
+   "answer": "$12$ liczb",
+   "sketch": {
+    "alt": "Grupy policzone",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 2: 3",
+       "pierwsza cyfra to 5: 3",
+       "pierwsza cyfra to 7: 3",
+       "pierwsza cyfra to 9: 3",
+       "razem 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dwie kostki i suma",
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest równa $9$?",
+   "steps": [
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 5. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "work": "5 i 4. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 3. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+1+1+1=4$"
+    }
+   ],
+   "answer": "$4$ wyniki",
+   "sketch": {
+    "alt": "Grupy policzone",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 3: 1",
+       "pierwszy rzut to 4: 1",
+       "pierwszy rzut to 5: 1",
+       "pierwszy rzut to 6: 1",
+       "razem 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Drzewko: śniadanie",
+   "problem": "Na śniadanie wybierasz jedno pieczywo (bułka, chleb) i jeden dodatek (ser, dżem, jajko, miód). Ile różnych śniadań możesz zjeść?",
+   "steps": [
+    {
+     "explain": "Pieczywo: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Dodatek: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot4=8$"
+    }
+   ],
+   "answer": "$8$ śniadań",
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "bułka",
+        "chleb"
+       ],
+       [
+        "ser",
+        "dżem",
+        "jajko",
+        "miód"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Trzy rzuty monetą",
+   "problem": "Rzucasz monetą 3 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach są **co najmniej dwa** orły?",
+   "steps": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "OOO, OOR, ORO. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROO. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+1=4$"
+    }
+   ],
+   "answer": "$4$ wyniki",
+   "sketch": {
+    "alt": "Grupy policzone",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: 3",
+       "pierwszy jest reszka: 1",
+       "razem 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Para do tablicy",
+   "problem": "Z pięciu osób: Ala, Borys, Celina, Darek i Ela, nauczyciel wybiera dwie do tablicy. Ile różnych par może wybrać?",
+   "steps": [
+    {
+     "explain": "W parze jest Ala (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Ala i Borys, Ala i Celina, Ala i Darek, Ala i Ela. Razem: $4$"
+    },
+    {
+     "explain": "W parze jest Borys (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Borys i Celina, Borys i Darek, Borys i Ela. Razem: $3$"
+    },
+    {
+     "explain": "W parze jest Celina (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Celina i Darek, Celina i Ela. Razem: $2$"
+    },
+    {
+     "explain": "W parze jest Darek (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Darek i Ela. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$4+3+2+1=10$"
+    }
+   ],
+   "answer": "$10$ par",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Płacenie monetami",
+   "problem": "Masz dużo monet 5 zł i 2 zł. Na ile sposobów zapłacisz dokładnie $20$ zł? (Wolno użyć monet tylko jednego rodzaju. Kolejność podawania monet nie jest ważna).",
+   "steps": [
+    {
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "work": "$20:5$ daje najwyżej $4$"
+    },
+    {
+     "explain": "Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "work": "0 razy 5 zł i 10 razy 2 zł; 2 razy 5 zł i 5 razy 2 zł; 4 razy 5 zł i 0 razy 2 zł"
+    }
+   ],
+   "answer": "$3$ sposoby",
+   "sketch": {
+    "alt": "Płacenie monetami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 zł: 0, 1, 2, …",
+       "reszta w 2 zł",
+       "ile sposobów?"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 4, 6 i 8 o różnych cyfrach. Ile ich jest?",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei. Pierwsza cyfra to 6: wypisujemy wszystko po kolei. Pierwsza cyfra to 8: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $2+2+2=6$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 4: ?",
+       "pierwsza cyfra to 6: ?",
+       "pierwsza cyfra to 8: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 1 i 5 (cyfry mogą się powtarzać). Ile ich jest?",
+   "options": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$5$",
+    "D": "$6$"
+   },
+   "answer": "B",
+   "explanation": "Pierwsza cyfra to 1: wypisujemy wszystko po kolei. Pierwsza cyfra to 5: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $2+2=4$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 1: ?",
+       "pierwsza cyfra to 5: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Bilet kupujesz w automacie. Wybierasz rodzaj (zwykły, ulgowy) i strefę (1, 2, 3). Ile różnych biletów można kupić?",
+   "options": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$3$",
+    "D": "$11$"
+   },
+   "answer": "A",
+   "explanation": "Rodzaj: masz tu 2 możliwości do wyboru. Strefa: masz tu 3 możliwości do wyboru. Razem: $2\\cdot3=6$.",
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "zwykły",
+        "ulgowy"
+       ],
+       [
+        "1",
+        "2",
+        "3"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest równa $6$?",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Pierwszy rzut to 1: wypisujemy wszystko po kolei. Pierwszy rzut to 2: wypisujemy wszystko po kolei. Pierwszy rzut to 3: wypisujemy wszystko po kolei. Pierwszy rzut to 4: wypisujemy wszystko po kolei. Pierwszy rzut to 5: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $1+1+1+1+1=5$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 1: ?",
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 5: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach iloczyn oczek jest równy $12$?",
+   "options": {
+    "A": "$2$",
+    "B": "$3$",
+    "C": "$6$",
+    "D": "$4$"
+   },
+   "answer": "D",
+   "explanation": "Pierwszy rzut to 2: wypisujemy wszystko po kolei. Pierwszy rzut to 3: wypisujemy wszystko po kolei. Pierwszy rzut to 4: wypisujemy wszystko po kolei. Pierwszy rzut to 6: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $1+1+1+1=4$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą 3 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach są dokładnie dwie reszki?",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Pierwszy jest orzeł: wypisujemy wszystko po kolei. Pierwszy jest reszka: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $1+2=3$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzucasz monetą i losujesz jedną z $10$ kul z numerami od $1$ do $10$. Ile jest różnych wyników?",
+   "options": {
+    "A": "$12$",
+    "B": "$10$",
+    "C": "$20$",
+    "D": "$32$"
+   },
+   "answer": "C",
+   "explanation": "Moneta: masz tu 2 możliwości do wyboru. Kula: masz tu 10 możliwości do wyboru. Razem: $2\\cdot10=20$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: moneta, kula",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "moneta"
+         },
+         {
+          "n": "?",
+          "top": "kula"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Z czterech pluszaków: Kot, Lew, Miś i Pies, zabierasz na wycieczkę dwa. Ile masz możliwości?",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "W parze jest Kot (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Lew (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Miś (bez par, które już mamy): wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $3+2+1=6$.",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "K",
+       "L",
+       "M",
+       "P"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest liczb dwucyfrowych, w których suma cyfr jest równa $6$?",
+   "options": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$5$",
+    "D": "$12$"
+   },
+   "answer": "A",
+   "explanation": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę. Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da. Razem: 15, 24, 33, 42, 51, 60. Razem: $6$.",
+   "sketch": {
+    "alt": "Suma cyfr",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "□ + □ = 6",
+       "z przodu nie ma 0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 0, 3, 6 i 9 (cyfry mogą się powtarzać). Ile ich jest?",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei. Pierwsza cyfra to 6: wypisujemy wszystko po kolei. Pierwsza cyfra to 9: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $4+4+4=12$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 3: ?",
+       "pierwsza cyfra to 6: ?",
+       "pierwsza cyfra to 9: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach pierwszy rzut dał więcej oczek niż drugi?",
+   "options": {
+    "A": "$15$",
+    "B": "$18$",
+    "C": "$21$",
+    "D": "$36$"
+   },
+   "answer": "A",
+   "explanation": "Pierwszy rzut to 2: wypisujemy wszystko po kolei. Pierwszy rzut to 3: wypisujemy wszystko po kolei. Pierwszy rzut to 4: wypisujemy wszystko po kolei. Pierwszy rzut to 5: wypisujemy wszystko po kolei. Pierwszy rzut to 6: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $1+2+3+4+5=15$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 5: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Masz dużo monet 5 zł i 2 zł. Na ile sposobów zapłacisz dokładnie $14$ zł? (Wolno użyć monet tylko jednego rodzaju. Kolejność podawania monet nie jest ważna).",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł. Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje. Razem: 0 razy 5 zł i 7 razy 2 zł; 2 razy 5 zł i 2 razy 2 zł.",
+   "sketch": {
+    "alt": "Płacenie monetami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 zł: 0, 1, 2, …",
+       "reszta w 2 zł",
+       "ile sposobów?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Sześć osób gra w szachy: Adam, Beata, Czarek, Dorota, Ewa i Filip. Każdy gra z każdym jedną partię. Ile partii rozegrają?",
+   "options": {
+    "A": "$30$",
+    "B": "$12$",
+    "C": "$15$",
+    "D": "$36$"
+   },
+   "answer": "C",
+   "explanation": "W parze jest Adam (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Beata (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Czarek (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Dorota (bez par, które już mamy): wypisujemy wszystko po kolei. W parze jest Ewa (bez par, które już mamy): wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $5+4+3+2+1=15$.",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 1, 2, 3 i 4 o różnych cyfrach, które są większe od $30$. Ile ich jest?",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei. Pierwsza cyfra to 4: wypisujemy wszystko po kolei. Dodajemy wszystkie grupy. Razem: $3+3=6$.",
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 3: ?",
+       "pierwsza cyfra to 4: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 2, 3, 5 i 8 o różnych cyfrach, które są parzyste. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "work": "28. Razem: $1$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei.",
+     "work": "32, 38. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "work": "52, 58. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "work": "82. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+2+2+1=6$"
+    }
+   ],
+   "answer": "$6$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 52, 58. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 2?",
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 3?",
+     "explain": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 5?",
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 8?",
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 2: ?",
+       "pierwsza cyfra to 3: ?",
+       "pierwsza cyfra to 5: ?",
+       "pierwsza cyfra to 8: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest równa **co najmniej** $9$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 5, 4 i 6. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "work": "5 i 4, 5 i 5, 5 i 6. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 3, 6 i 4, 6 i 5, 6 i 6. Razem: $4$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+2+3+4=10$"
+    }
+   ],
+   "answer": "$10$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 5 i 4, 5 i 5, 5 i 6. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 4?",
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 5?",
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 6?",
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 5: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rzucasz monetą 4 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach są dokładnie dwa orły?",
+   "solution": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "OORR, OROR, ORRO. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROOR, RORO, RROO. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+3=6$"
+    }
+   ],
+   "answer": "$6$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ROOR, RORO, RROO. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest orzeł?",
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest reszka?",
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 3, 4 i 9 o różnych cyfrach. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei.",
+     "work": "34, 39. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "work": "43, 49. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 9: wypisujemy wszystko po kolei.",
+     "work": "93, 94. Razem: $2$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$2+2+2=6$"
+    }
+   ],
+   "answer": "$6$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 43, 49. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 3?",
+     "explain": "Pierwsza cyfra to 3: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 4?",
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 9?",
+     "explain": "Pierwsza cyfra to 9: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 3: ?",
+       "pierwsza cyfra to 4: ?",
+       "pierwsza cyfra to 9: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 1, 6, 7 i 8 o różnych cyfrach. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 1: wypisujemy wszystko po kolei.",
+     "work": "16, 17, 18. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 6: wypisujemy wszystko po kolei.",
+     "work": "61, 67, 68. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 7: wypisujemy wszystko po kolei.",
+     "work": "71, 76, 78. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "work": "81, 86, 87. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+3+3+3=12$"
+    }
+   ],
+   "answer": "$12$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 71, 76, 78. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 1?",
+     "explain": "Pierwsza cyfra to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 6?",
+     "explain": "Pierwsza cyfra to 6: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 7?",
+     "explain": "Pierwsza cyfra to 7: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 8?",
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 1: ?",
+       "pierwsza cyfra to 6: ?",
+       "pierwsza cyfra to 7: ?",
+       "pierwsza cyfra to 8: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 0, 2 i 4 (cyfry mogą się powtarzać). Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "work": "20, 22, 24. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "work": "40, 42, 44. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+3=6$"
+    }
+   ],
+   "answer": "$6$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 40, 42, 44. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 2?",
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 4?",
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 2: ?",
+       "pierwsza cyfra to 4: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 0, 5, 7 i 8 o różnych cyfrach. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "work": "50, 57, 58. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 7: wypisujemy wszystko po kolei.",
+     "work": "70, 75, 78. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "work": "80, 85, 87. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+3+3=9$"
+    }
+   ],
+   "answer": "$9$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 70, 75, 78. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 5?",
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 7?",
+     "explain": "Pierwsza cyfra to 7: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 8?",
+     "explain": "Pierwsza cyfra to 8: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 5: ?",
+       "pierwsza cyfra to 7: ?",
+       "pierwsza cyfra to 8: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 2, 4, 5 i 9 o różnych cyfrach, które są większe od $45$. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "work": "49. Razem: $1$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "work": "52, 54, 59. Razem: $3$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 9: wypisujemy wszystko po kolei.",
+     "work": "92, 94, 95. Razem: $3$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+3+3=7$"
+    }
+   ],
+   "answer": "$7$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 52, 54, 59. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 4?",
+     "explain": "Pierwsza cyfra to 4: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 5?",
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 9?",
+     "explain": "Pierwsza cyfra to 9: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 4: ?",
+       "pierwsza cyfra to 5: ?",
+       "pierwsza cyfra to 9: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wypisz i policz wszystkie liczby dwucyfrowe z cyfr 1, 2, 5 i 6 (cyfry mogą się powtarzać), które są nieparzyste. Ile ich jest?",
+   "solution": [
+    {
+     "explain": "Pierwsza cyfra to 1: wypisujemy wszystko po kolei.",
+     "work": "11, 15. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "work": "21, 25. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "work": "51, 55. Razem: $2$"
+    },
+    {
+     "explain": "Pierwsza cyfra to 6: wypisujemy wszystko po kolei.",
+     "work": "61, 65. Razem: $2$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$2+2+2+2=8$"
+    }
+   ],
+   "answer": "$8$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 51, 55. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 1?",
+     "explain": "Pierwsza cyfra to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 2?",
+     "explain": "Pierwsza cyfra to 2: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 5?",
+     "explain": "Pierwsza cyfra to 5: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwsza cyfra to 6?",
+     "explain": "Pierwsza cyfra to 6: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwsza cyfra to 1: ?",
+       "pierwsza cyfra to 2: ?",
+       "pierwsza cyfra to 5: ?",
+       "pierwsza cyfra to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb z podanych cyfr. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest równa $8$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "work": "2 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 5. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 4. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "work": "5 i 3. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 2. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+1+1+1+1=5$"
+    }
+   ],
+   "answer": "$5$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 4 i 4. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 2?",
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 4?",
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 5?",
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 6?",
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 5: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest **mniejsza** od $6$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "work": "1 i 1, 1 i 2, 1 i 3, 1 i 4. Razem: $4$"
+    },
+    {
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "work": "2 i 1, 2 i 2, 2 i 3. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 1, 3 i 2. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 1. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$4+3+2+1=10$"
+    }
+   ],
+   "answer": "$10$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 3 i 1, 3 i 2. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 1?",
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 2?",
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 4?",
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 1: ?",
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 4: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach iloczyn oczek jest równy $6$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "work": "1 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "work": "2 i 3. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 2. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 1. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+1+1+1=4$"
+    }
+   ],
+   "answer": "$4$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: 3 i 2. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 1?",
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 2?",
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 6?",
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 1: ?",
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach liczby oczek różnią się o $1$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "work": "1 i 2. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "work": "2 i 1, 2 i 3. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 2, 3 i 4. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 3, 4 i 5. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "work": "5 i 4, 5 i 6. Razem: $2$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 5. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+2+2+2+2+1=10$"
+    }
+   ],
+   "answer": "$10$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: 4 i 3, 4 i 5. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 1?",
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 2?",
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 4?",
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 5?",
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 6?",
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 1: ?",
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?",
+       "…",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach w drugim rzucie wypadło dwa razy więcej oczek niż w pierwszym?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "work": "1 i 2. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "work": "2 i 4. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "work": "3 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+1+1=3$"
+    }
+   ],
+   "answer": "$3$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 2 i 4. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 1?",
+     "explain": "Pierwszy rzut to 1: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 2?",
+     "explain": "Pierwszy rzut to 2: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 3?",
+     "explain": "Pierwszy rzut to 3: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 1: ?",
+       "pierwszy rzut to 2: ?",
+       "pierwszy rzut to 3: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy zwykłą sześcienną kostką i zapisujesz po kolei liczby oczek. W ilu wynikach suma oczek jest równa $10$?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "work": "4 i 6. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "work": "5 i 5. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "work": "6 i 4. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+1+1=3$"
+    }
+   ],
+   "answer": "$3$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 5 i 5. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 4?",
+     "explain": "Pierwszy rzut to 4: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 5?",
+     "explain": "Pierwszy rzut to 5: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy rzut to 6?",
+     "explain": "Pierwszy rzut to 6: wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy rzut to 4: ?",
+       "pierwszy rzut to 5: ?",
+       "pierwszy rzut to 6: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą 3 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach jest dokładnie jeden orzeł?",
+   "solution": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "ORR. Razem: $1$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROR, RRO. Razem: $2$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$1+2=3$"
+    }
+   ],
+   "answer": "$3$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ROR, RRO. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest orzeł?",
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest reszka?",
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kilka rzutów monetą. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą 3 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach jest co najmniej jedna reszka?",
+   "solution": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "OOR, ORO, ORR. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROO, ROR, RRO, RRR. Razem: $4$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+4=7$"
+    }
+   ],
+   "answer": "$7$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ROO, ROR, RRO, RRR. Razem: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest orzeł?",
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest reszka?",
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kilka rzutów monetą. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą 4 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach jest dokładnie jedna reszka?",
+   "solution": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "OOOR, OORO, OROO. Razem: $3$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROOO. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+1=4$"
+    }
+   ],
+   "answer": "$4$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ROOO. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest orzeł?",
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest reszka?",
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kilka rzutów monetą. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rzucasz monetą 4 razy i zapisujesz po kolei: O (orzeł) albo R (reszka). W ilu wynikach są co najmniej trzy orły?",
+   "solution": [
+    {
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "work": "OOOO, OOOR, OORO, OROO. Razem: $4$"
+    },
+    {
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "work": "ROOO. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$4+1=5$"
+    }
+   ],
+   "answer": "$5$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ROOO. Razem: $1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest orzeł?",
+     "explain": "Pierwszy jest orzeł: wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wypiszesz, gdy pierwszy jest reszka?",
+     "explain": "Pierwszy jest reszka: wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Grupy do wypisania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "pierwszy jest orzeł: ?",
+       "pierwszy jest reszka: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kilka rzutów monetą. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Kupujesz herbatę. Wybierasz rodzaj (czarna, zielona, owoc) i kubek (mały, duży). Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Rodzaj: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Kubek: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot2=6$"
+    }
+   ],
+   "answer": "$6$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: rodzaj?",
+     "explain": "Rodzaj: masz tu 3 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: kubek?",
+     "explain": "Kubek: masz tu 2 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "czarna",
+        "zielona",
+        "owoc"
+       ],
+       [
+        "mały",
+        "duży"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drzewko możliwości. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rower ma ramę (niska, wysoka), kolor (biały, czarny, złoty) i bagażnik (jest, brak). Ile różnych rowerów można zamówić?",
+   "solution": [
+    {
+     "explain": "Rama: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Kolor: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Bagażnik: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot3\\cdot2=12$"
+    }
+   ],
+   "answer": "$12$ rowerów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ rowerów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: rama?",
+     "explain": "Rama: masz tu 2 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: kolor?",
+     "explain": "Kolor: masz tu 3 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: bagażnik?",
+     "explain": "Bagażnik: masz tu 2 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "niska",
+        "wysoka"
+       ],
+       [
+        "biały",
+        "czarny",
+        "złoty"
+       ],
+       [
+        "jest",
+        "brak"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drzewko możliwości. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na wycieczkę bierzesz jeden plecak (mały, duży) i jedną czapkę (biała, żółta, szara, modra). Ile zestawów możesz zabrać?",
+   "solution": [
+    {
+     "explain": "Plecak: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Czapka: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot4=8$"
+    }
+   ],
+   "answer": "$8$ zestawów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$ zestawów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: plecak?",
+     "explain": "Plecak: masz tu 2 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: czapka?",
+     "explain": "Czapka: masz tu 4 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "mały",
+        "duży"
+       ],
+       [
+        "biała",
+        "żółta",
+        "szara",
+        "modra"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drzewko możliwości. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Quiz ma trzy pytania. Na każde odpowiadasz „tak” albo „nie”. Na ile sposobów można wypełnić quiz?",
+   "solution": [
+    {
+     "explain": "Pyt. 1: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Pyt. 2: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Pyt. 3: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot2\\cdot2=8$"
+    }
+   ],
+   "answer": "$8$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: pyt. 1?",
+     "explain": "Pyt. 1: masz tu 2 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: pyt. 2?",
+     "explain": "Pyt. 2: masz tu 2 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: pyt. 3?",
+     "explain": "Pyt. 3: masz tu 2 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko do policzenia",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "tak",
+        "nie"
+       ],
+       [
+        "tak",
+        "nie"
+       ],
+       [
+        "tak",
+        "nie"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drzewko możliwości. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Dyżur mają dwie osoby spośród czworga: Ania, Bruno, Cecylia, Daniel. Ile różnych dwójek może mieć dyżur?",
+   "solution": [
+    {
+     "explain": "W parze jest Ania (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Ania i Bruno, Ania i Cecylia, Ania i Daniel. Razem: $3$"
+    },
+    {
+     "explain": "W parze jest Bruno (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Bruno i Cecylia, Bruno i Daniel. Razem: $2$"
+    },
+    {
+     "explain": "W parze jest Cecylia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Cecylia i Daniel. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+2+1=6$"
+    }
+   ],
+   "answer": "$6$ dwójek",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: Bruno i Cecylia, Bruno i Daniel. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ dwójek."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Ania (bez par, które już mamy)?",
+     "explain": "W parze jest Ania (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Bruno (bez par, które już mamy)?",
+     "explain": "W parze jest Bruno (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Cecylia (bez par, które już mamy)?",
+     "explain": "W parze jest Cecylia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór dwóch osób lub rzeczy. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wybierasz dwa przedmioty z pięciu: fizyka, geografia, historia, informatyka, biologia. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "W parze jest Fizyka (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Fizyka i Geografia, Fizyka i Historia, Fizyka i Informatyka, Fizyka i Biologia. Razem: $4$"
+    },
+    {
+     "explain": "W parze jest Geografia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Geografia i Historia, Geografia i Informatyka, Geografia i Biologia. Razem: $3$"
+    },
+    {
+     "explain": "W parze jest Historia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Historia i Informatyka, Historia i Biologia. Razem: $2$"
+    },
+    {
+     "explain": "W parze jest Informatyka (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Informatyka i Biologia. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$4+3+2+1=10$"
+    }
+   ],
+   "answer": "$10$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: Historia i Informatyka, Historia i Biologia. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Fizyka (bez par, które już mamy)?",
+     "explain": "W parze jest Fizyka (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Geografia (bez par, które już mamy)?",
+     "explain": "W parze jest Geografia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Historia (bez par, które już mamy)?",
+     "explain": "W parze jest Historia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Informatyka (bez par, które już mamy)?",
+     "explain": "W parze jest Informatyka (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "F",
+       "G",
+       "H",
+       "I",
+       "B"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór dwóch osób lub rzeczy. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Do kubka bierzesz dwie gałki lodów o **różnych** smakach. Smaki to: wanilia, kakao, malina i śliwka. Ile różnych kubków możesz zamówić? Kolejność gałek nie jest ważna.",
+   "solution": [
+    {
+     "explain": "W parze jest Wanilia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Wanilia i Kakao, Wanilia i Malina, Wanilia i Śliwka. Razem: $3$"
+    },
+    {
+     "explain": "W parze jest Kakao (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Kakao i Malina, Kakao i Śliwka. Razem: $2$"
+    },
+    {
+     "explain": "W parze jest Malina (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "Malina i Śliwka. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$3+2+1=6$"
+    }
+   ],
+   "answer": "$6$ kubków",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: Kakao i Malina, Kakao i Śliwka. Razem: $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ kubków."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Wanilia (bez par, które już mamy)?",
+     "explain": "W parze jest Wanilia (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Kakao (bez par, które już mamy)?",
+     "explain": "W parze jest Kakao (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest Malina (bez par, które już mamy)?",
+     "explain": "W parze jest Malina (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "W",
+       "K",
+       "M",
+       "Ś"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór dwóch osób lub rzeczy. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na okręgu leży sześć punktów: A, B, C, D, E i F. Ile różnych odcinków można narysować, łącząc te punkty w pary?",
+   "solution": [
+    {
+     "explain": "W parze jest A (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "A i B, A i C, A i D, A i E, A i F. Razem: $5$"
+    },
+    {
+     "explain": "W parze jest B (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "B i C, B i D, B i E, B i F. Razem: $4$"
+    },
+    {
+     "explain": "W parze jest C (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "C i D, C i E, C i F. Razem: $3$"
+    },
+    {
+     "explain": "W parze jest D (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "D i E, D i F. Razem: $2$"
+    },
+    {
+     "explain": "W parze jest E (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "work": "E i F. Razem: $1$"
+    },
+    {
+     "explain": "Dodajemy wszystkie grupy.",
+     "work": "$5+4+3+2+1=15$"
+    }
+   ],
+   "answer": "$15$ odcinków",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: C i D, C i E, C i F. Razem: $3$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$ odcinków."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wypiszesz, gdy w parze jest A (bez par, które już mamy)?",
+     "explain": "W parze jest A (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest B (bez par, które już mamy)?",
+     "explain": "W parze jest B (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest C (bez par, które już mamy)?",
+     "explain": "W parze jest C (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest D (bez par, które już mamy)?",
+     "explain": "W parze jest D (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wypiszesz, gdy w parze jest E (bez par, które już mamy)?",
+     "explain": "W parze jest E (bez par, które już mamy): wypisujemy wszystko po kolei.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Dodajemy wszystkie grupy.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "dodawanie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór dwóch osób lub rzeczy. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Masz dużo monet 5 zł i 1 zł. Na ile sposobów zapłacisz dokładnie $12$ zł? (Wolno użyć monet tylko jednego rodzaju. Kolejność podawania monet nie jest ważna).",
+   "solution": [
+    {
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "work": "$12:5$ daje najwyżej $2$"
+    },
+    {
+     "explain": "Resztę musimy zapłacić monetami 1 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "work": "0 razy 5 zł i 12 razy 1 zł; 1 razy 5 zł i 7 razy 1 zł; 2 razy 5 zł i 2 razy 1 zł"
+    }
+   ],
+   "answer": "$3$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $12:5$ daje najwyżej $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile najwięcej monet 5 zł zmieści się w kwocie $12$ zł?",
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile sposobów wypisałeś?",
+     "explain": "Resztę musimy zapłacić monetami 1 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Płacenie monetami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 zł: 0, 1, 2, …",
+       "reszta w 1 zł",
+       "ile sposobów?"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie sposobów po kolei. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Masz dużo monet 5 zł i 2 zł. Na ile sposobów zapłacisz dokładnie $16$ zł? (Wolno użyć monet tylko jednego rodzaju. Kolejność podawania monet nie jest ważna).",
+   "solution": [
+    {
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "work": "$16:5$ daje najwyżej $3$"
+    },
+    {
+     "explain": "Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "work": "0 razy 5 zł i 8 razy 2 zł; 2 razy 5 zł i 3 razy 2 zł"
+    }
+   ],
+   "answer": "$2$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $16:5$ daje najwyżej $3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile najwięcej monet 5 zł zmieści się w kwocie $16$ zł?",
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile sposobów wypisałeś?",
+     "explain": "Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Płacenie monetami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 zł: 0, 1, 2, …",
+       "reszta w 2 zł",
+       "ile sposobów?"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie sposobów po kolei. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Masz dużo monet 5 zł i 2 zł. Na ile sposobów zapłacisz dokładnie $30$ zł? (Wolno użyć monet tylko jednego rodzaju. Kolejność podawania monet nie jest ważna).",
+   "solution": [
+    {
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "work": "$30:5$ daje najwyżej $6$"
+    },
+    {
+     "explain": "Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "work": "0 razy 5 zł i 15 razy 2 zł; 2 razy 5 zł i 10 razy 2 zł; 4 razy 5 zł i 5 razy 2 zł; 6 razy 5 zł i 0 razy 2 zł"
+    }
+   ],
+   "answer": "$4$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $30:5$ daje najwyżej $6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile najwięcej monet 5 zł zmieści się w kwocie $30$ zł?",
+     "explain": "Zaczynamy bez monet 5 zł. Potem dokładamy je po jednej. Sprawdzamy największą liczbę monet 5 zł.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile sposobów wypisałeś?",
+     "explain": "Resztę musimy zapłacić monetami 2 zł. Zapisujemy te sposoby, w których to się udaje.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Płacenie monetami",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 zł: 0, 1, 2, …",
+       "reszta w 2 zł",
+       "ile sposobów?"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie sposobów po kolei. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest liczb dwucyfrowych, w których suma cyfr jest równa $8$?",
+   "solution": [
+    {
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "work": "$17$"
+    },
+    {
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "work": "17, 26, 35, 44, 53, 62, 71, 80. Razem: $8$"
+    }
+   ],
+   "answer": "$8$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $17$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest najmniejsza taka liczba?",
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 17
+    },
+    {
+     "question": "Ile liczb jest na liście?",
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Suma cyfr",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "□ + □ = 8",
+       "z przodu nie ma 0"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb po kolei. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest liczb dwucyfrowych, w których suma cyfr jest równa $5$?",
+   "solution": [
+    {
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "work": "$14$"
+    },
+    {
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "work": "14, 23, 32, 41, 50. Razem: $5$"
+    }
+   ],
+   "answer": "$5$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $14$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest najmniejsza taka liczba?",
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile liczb jest na liście?",
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Suma cyfr",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "□ + □ = 5",
+       "z przodu nie ma 0"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb po kolei. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest liczb dwucyfrowych, w których suma cyfr jest równa $12$?",
+   "solution": [
+    {
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "work": "$39$"
+    },
+    {
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "work": "39, 48, 57, 66, 75, 84, 93. Razem: $7$"
+    }
+   ],
+   "answer": "$7$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $39$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest najmniejsza taka liczba?",
+     "explain": "Szukamy najmniejszej takiej liczby. Od niej zaczniemy listę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 39
+    },
+    {
+     "question": "Ile liczb jest na liście?",
+     "explain": "Pierwszą cyfrę zwiększamy o 1, a drugą zmniejszamy o 1. Suma się nie zmienia. Kończymy, gdy dalej się nie da.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Suma cyfr",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "□ + □ = 12",
+       "z przodu nie ma 0"
+      ]
+     }
+    ]
+   },
+   "note": "Wzorowane na typie zadania CKE: wypisywanie liczb po kolei. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "gdy robisz jedno **i** drugie, mnożysz liczby możliwości z kolejnych kratek: $3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów"
+  },
+  "dodawanie": {
+   "name": "Reguła dodawania",
+   "tex": "n_1+n_2+\\ldots+n_k",
+   "note": "gdy robisz jedno **albo** drugie (osobne przypadki), dodajesz: $3$ zupy albo $4$ ciasta to $3+4=7$ wyborów"
+  },
+  "pary": {
+   "name": "Każdy z każdym (pary)",
+   "tex": "\\frac{n(n-1)}{2}",
+   "note": "uściski dłoni, mecze, pary: każdy z $n$ ma $n-1$ innych, a parę liczymy raz, więc dzielimy przez $2$"
+  }
+ }
+}

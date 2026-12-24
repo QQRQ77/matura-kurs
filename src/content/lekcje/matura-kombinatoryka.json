@@ -1,0 +1,5530 @@
+{
+ "schemaVersion": 1,
+ "id": "matura-kombinatoryka",
+ "sciezka": true,
+ "title": "Kombinatoryka na maturze",
+ "module": {
+  "number": 11,
+  "title": "Kombinatoryka"
+ },
+ "estimatedMinutes": 60,
+ "fullLessons": [
+  "kombinatoryka-wypisywanie",
+  "kombinatoryka-regula-mnozenia",
+  "kombinatoryka-liczby-z-cyfr",
+  "kombinatoryka-regula-dodawania",
+  "kombinatoryka-kolejki-pary"
+ ],
+ "ckeRequirements": [
+  "XI.1) zlicza obiekty w prostych sytuacjach kombinatorycznych",
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności"
+ ],
+ "examContext": "Jedno zadanie z kombinatoryki jest w każdym arkuszu, zwykle za 1 punkt. To łatwy punkt: w maju 2023, 2024 i 2025 zdobyło go od 73% do 85% zdających. Są cztery typy i jeden sposób: kratki.",
+ "goals": [
+  "Rozpoznasz 4 typy zadań z kombinatoryki.",
+  "Narysujesz kratki i wpiszesz w nie dobre liczby.",
+  "Ominiesz pułapkę z zerem na początku.",
+  "Zrobisz przypadki, gdy zadanie mówi „dokładnie jedna cyfra”."
+ ],
+ "sections": [
+  {
+   "id": "typ-1",
+   "title": "Typ 1: kody i wybory",
+   "fullLesson": {
+    "id": "kombinatoryka-regula-mnozenia",
+    "anchor": "powtorzenia",
+    "label": "Reguła mnożenia i kody"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/matura-kombinatoryka-typ-1.svg",
+     "alt": "Trzy kratki po 5 możliwości dają 125 kodów.",
+     "caption": "Tyle kratek, ile miejsc. W kratce liczba możliwości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** w zadaniu jest kod, szyfr, zestaw, kolejność albo „na ile sposobów”.\n\n**Przepis:**\n\n1. Narysuj kratki. Tyle, ile miejsc lub wyborów.\n2. Sprawdź, czy znaki **wolno powtarzać**.\n3. Wolno: w każdej kratce ta sama liczba. Nie wolno: w każdej następnej o $1$ mniej.\n4. Pomnóż.\n\n![Kody z trzech miejsc: 125 z powtórzeniami, 60 bez powtórzeń. Część 1 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-dwa-1.svg \"Pięć znaków do wyboru, trzy miejsca.\")![Kody z trzech miejsc: 125 z powtórzeniami, 60 bez powtórzeń. Część 2 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-dwa-2.svg)\n\nUważaj na słowa „każda z cyfr występuje **dokładnie jeden raz**”. To znaczy, że ustawiasz wszystkie i nic nie powtarzasz.\n\n![Cztery kratki: 4, 3, 2, 1. Razem 24.](/rysunki/kombinatoryka/s-matura-kombinatoryka-kazda-1.svg \"„Dokładnie jeden raz” znaczy: bez powtórek.\")",
+   "table": {
+    "headers": [
+     "Co widzisz w zadaniu",
+     "Co wpisujesz"
+    ],
+    "rows": [
+     [
+      "„mogą się powtarzać”",
+      "wszędzie tyle samo: $n\\cdot n\\cdot n$"
+     ],
+     [
+      "„różne”, „nie powtarza się”",
+      "coraz mniej: $n\\cdot(n-1)\\cdot(n-2)$"
+     ],
+     [
+      "„każda dokładnie jeden raz”",
+      "aż do $1$: $n!$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kody maturalne",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 krótkich zadań ABCD o kodach i wyborach, raz z powtórzeniami, raz bez. Po jednym. Najpierw pytaj, ile kratek rysuję."
+    },
+    {
+     "label": "Znajdź słowo-klucz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi treści zadań o kodach. Mam tylko powiedzieć, czy znaki wolno powtarzać i po którym słowie to widać. 8 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Jedno **i** drugie: mnożysz. Reguły mnożenia nie ma na karcie."
+    },
+    {
+     "kind": "rozumienie",
+     "text": "W potędze na dole jest liczba **znaków**, a na górze liczba **miejsc**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Kod składa się z cyfr $2$, $4$, $5$, $7$, $8$. Każda występuje dokładnie jeden raz. Ile jest takich kodów?",
+     "sketch": {
+      "alt": "Pięć kratek",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           },
+           {
+            "n": "?",
+            "top": "4."
+           },
+           {
+            "n": "?",
+            "top": "5."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$3125$",
+      "$25$",
+      "$120$",
+      "$15$"
+     ],
+     "answer": 2,
+     "explanation": "Bez powtórek: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$. Wynik $3125$ to $5^5$, czyli z powtórkami."
+    },
+    {
+     "id": "q1-2",
+     "question": "Kod ma $4$ znaki. Każdy to litera A, B albo C. Litery mogą się powtarzać. Ile jest kodów?",
+     "sketch": {
+      "alt": "Cztery kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           },
+           {
+            "n": "?",
+            "top": "4."
+           }
+          ]
+         }
+        ],
+        "caption": "litery: A, B, C"
+       }
+      ]
+     },
+     "options": [
+      "$64$",
+      "$81$",
+      "$12$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "Cztery kratki po $3$: $3^4=81$. Wynik $64=4^3$ to pomylone miejsca z literami."
+    },
+    {
+     "id": "q1-3",
+     "question": "Zestaw to jedna z $5$ kaw i jedno z $7$ ciastek. Ile jest zestawów?",
+     "options": [
+      "$35$",
+      "$12$",
+      "$57$",
+      "$70$"
+     ],
+     "answer": 0,
+     "explanation": "Kawa **i** ciastko: $5\\cdot7=35$."
+    }
+   ]
+  },
+  {
+   "id": "typ-2",
+   "title": "Typ 2: liczby z podanych cyfr",
+   "fullLesson": {
+    "id": "kombinatoryka-liczby-z-cyfr",
+    "anchor": "podane-cyfry",
+    "label": "Tylko podane cyfry"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/matura-kombinatoryka-typ-2.svg",
+     "alt": "Cztery kratki: 2, 3, 3, 3 możliwości. Razem 54.",
+     "caption": "Pomarańczowa kratka: tu nie wolno dać zera."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „ile jest wszystkich liczb naturalnych … cyfrowych, w których zapisie występują **tylko cyfry**…”.\n\n**Przepis:**\n\n1. Narysuj kratki i podpisz je: setki, dziesiątki, jedności.\n2. Sprawdź, czy wśród cyfr jest **zero**. Jeśli tak, z przodu masz o jedną cyfrę mniej.\n3. Wpisz liczby w pozostałe kratki.\n4. Pomnóż. W odpowiedziach często jest potęga, np. $2\\cdot3^3$.\n\n![Liczby czterocyfrowe z cyfr 0, 2, 9: 2 razy 3 razy 3 razy 3 to 54.](/rysunki/kombinatoryka/s-matura-kombinatoryka-zero-1.svg \"W pierwszej kratce zawsze pytaj o zero.\")\n\nTo najczęstsza pułapka w tym typie:\n\n![Źle: 81, bo z przodu jest zero. Dobrze: 54. Część 1 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-zerob-1.svg \"Liczby czterocyfrowe z cyfr 0, 2, 9.\")![Źle: 81, bo z przodu jest zero. Dobrze: 54. Część 2 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-zerob-2.svg)",
+   "table": {
+    "headers": [
+     "Cyfry do wyboru",
+     "Liczby czterocyfrowe",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$2,5,9$",
+      "$3\\cdot3\\cdot3\\cdot3=3^4$",
+      "zera nie ma, więc wszędzie $3$"
+     ],
+     [
+      "$0,2,9$",
+      "$2\\cdot3\\cdot3\\cdot3=2\\cdot3^3$",
+      "z przodu bez zera"
+     ],
+     [
+      "wszystkie $10$ cyfr",
+      "$9\\cdot10\\cdot10\\cdot10$",
+      "z przodu bez zera"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Liczby z podanych cyfr",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 zadań ABCD: ile jest liczb o podanej długości, w których występują tylko podane cyfry (czasem z zerem, czasem bez). Odpowiedzi zapisuj jako potęgi. Po jednym."
+    },
+    {
+     "label": "Czytanie odpowiedzi z potęgą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie zamieniać iloczyn z kratek na zapis z potęgą, na przykład 2·3·3·3 na 2·3³. Daj mi 5 krótkich ćwiczeń."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Liczba **nie zaczyna się od zera**. To najczęstsza pułapka w tym zadaniu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile jest liczb pięciocyfrowych, w których występują tylko cyfry $1$ i $8$?",
+     "sketch": {
+      "alt": "Pięć kratek",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "dz. tys."
+           },
+           {
+            "n": "?",
+            "top": "tys."
+           },
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ],
+        "caption": "cyfry: 1, 8"
+       }
+      ]
+     },
+     "options": [
+      "$5^2$",
+      "$2\\cdot5$",
+      "$1\\cdot2^4$",
+      "$2^5$"
+     ],
+     "answer": 3,
+     "explanation": "Pięć kratek, w każdej $2$ możliwości. Zera nie ma, więc z przodu też $2$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile jest liczb czterocyfrowych, w których występują tylko cyfry $0$, $1$, $3$, $4$?",
+     "sketch": {
+      "alt": "Cztery kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "tys."
+           },
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ],
+        "caption": "cyfry: 0, 1, 3, 4"
+       }
+      ]
+     },
+     "options": [
+      "$4^4$",
+      "$3\\cdot4^3$",
+      "$3^4$",
+      "$4\\cdot3\\cdot2\\cdot1$"
+     ],
+     "answer": 1,
+     "explanation": "Z przodu bez zera: $3$. Dalej po $4$. Razem $3\\cdot4\\cdot4\\cdot4=3\\cdot4^3$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ile jest liczb trzycyfrowych z cyfr $0$, $5$, $6$, $7$, w których żadna cyfra się nie powtarza?",
+     "sketch": {
+      "alt": "Trzy kratki na różne cyfry",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ],
+        "caption": "cyfry: 0, 5, 6, 7"
+       }
+      ]
+     },
+     "options": [
+      "$24$",
+      "$18$",
+      "$48$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "Setki: $3$. Dziesiątki: $3$, bo zero wraca. Jedności: $2$. Razem $18$."
+    }
+   ]
+  },
+  {
+   "id": "typ-3",
+   "title": "Typ 3: parzyste, podzielne, większe od…",
+   "fullLesson": {
+    "id": "kombinatoryka-liczby-z-cyfr",
+    "anchor": "ostatnia-cyfra",
+    "label": "Parzyste, nieparzyste, podzielne przez 5"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/matura-kombinatoryka-typ-3.svg",
+     "alt": "Cztery kratki: 9, 10, 10 i 2 możliwości. Razem 1800.",
+     "caption": "Warunki są na brzegach: z przodu i na końcu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** oprócz długości liczby jest dodatkowy warunek: „parzystych”, „podzielnych przez $5$”, „większych od $500$”.\n\n**Przepis:**\n\n1. Narysuj kratki.\n2. **Zacznij od kratki z warunkiem.** Podzielność: ostatnia kratka. „Większa”, „mniejsza”: pierwsza kratka.\n3. Pamiętaj o zerze z przodu.\n4. Wypełnij resztę i pomnóż.\n\n![Parzyste: 0, 2, 4, 6, 8. Nieparzyste: 1, 3, 5, 7, 9. Podzielne przez 5: 0 lub 5.](/rysunki/kombinatoryka/s-matura-kombinatoryka-konc-1.svg \"Ostatnia cyfra decyduje.\")\n\n![Liczby większe od 500 z różnych cyfr 2, 4, 5, 6, 9: 3 razy 4 razy 3 to 36.](/rysunki/kombinatoryka/s-matura-kombinatoryka-wiek-1.svg \"Różne cyfry z 2, 4, 5, 6, 9. Warunek „większa od” siedzi w pierwszej kratce.\")",
+   "table": {
+    "headers": [
+     "Warunek",
+     "Która kratka",
+     "Co wpisać"
+    ],
+    "rows": [
+     [
+      "parzysta",
+      "ostatnia",
+      "$5$ (razem z zerem)"
+     ],
+     [
+      "nieparzysta",
+      "ostatnia",
+      "$5$"
+     ],
+     [
+      "podzielna przez $5$",
+      "ostatnia",
+      "$2$"
+     ],
+     [
+      "większa od $500$ (trzycyfrowa)",
+      "pierwsza",
+      "cyfry od $5$ w górę"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dodatkowy warunek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 zadań ABCD: liczby trzy- i czterocyfrowe parzyste, nieparzyste, podzielne przez 5 albo większe od okrągłej liczby. Po jednym. Pytaj najpierw o kratkę z warunkiem."
+    },
+    {
+     "label": "Dwa warunki naraz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania, w których są naraz dwa warunki, na przykład liczba jest parzysta i większa od 400. Prowadź mnie przez kratki."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Parzysta: na końcu $0,2,4,6,8$. Podzielna przez $5$: na końcu $0$ lub $5$."
+    },
+    {
+     "kind": "brak-na-karcie",
+     "text": "Zawsze zaczynaj od kratki z warunkiem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Wszystkich liczb czterocyfrowych nieparzystych jest",
+     "sketch": {
+      "alt": "Cztery kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "tys."
+           },
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn.",
+            "pod": "nieparz.",
+            "color": "l"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$10\\cdot10\\cdot10\\cdot5$",
+      "$9\\cdot9\\cdot8\\cdot5$",
+      "$9\\cdot10\\cdot10\\cdot4$",
+      "$9\\cdot10\\cdot10\\cdot5$"
+     ],
+     "answer": 3,
+     "explanation": "Z przodu $9$, na końcu $5$ cyfr nieparzystych, w środku po $10$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Ile jest liczb trzycyfrowych większych od $700$ z cyfr $3$, $5$, $7$, $9$, jeśli cyfry się **nie powtarzają**?",
+     "sketch": {
+      "alt": "Trzy kratki na różne cyfry",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki",
+            "pod": "≥ 7",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ],
+        "caption": "cyfry: 3, 5, 7, 9"
+       }
+      ]
+     },
+     "options": [
+      "$32$",
+      "$24$",
+      "$12$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "Setki: $7$ lub $9$, czyli $2$. Dalej $3$ i $2$. Razem $12$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Od której kratki zaczynasz, gdy liczba ma być podzielna przez $5$?",
+     "options": [
+      "od pierwszej",
+      "od ostatniej",
+      "od środkowej",
+      "to obojętne"
+     ],
+     "answer": 1,
+     "explanation": "O podzielności przez $5$ decyduje ostatnia cyfra: $0$ lub $5$."
+    }
+   ]
+  },
+  {
+   "id": "typ-4",
+   "title": "Typ 4: „dokładnie jeden raz cyfra…”",
+   "fullLesson": {
+    "id": "kombinatoryka-regula-dodawania",
+    "anchor": "dokladnie-jedna",
+    "label": "Dokładnie jedna cyfra"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/matura-kombinatoryka-typ-4.svg",
+     "alt": "Dwa rzędy kratek po 81 liczb, razem 162.",
+     "caption": "Liczby trzycyfrowe z dokładnie jednym zerem: dwa przypadki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Jak rozpoznać:** „w których zapisie cyfra $0$ (albo inna) występuje **dokładnie jeden raz**”. To najtrudniejszy typ, ale przepis jest zawsze ten sam.\n\n**Przepis:**\n\n![Cztery kroki: miejsca, rzędy, reszta bez tej cyfry, mnożenie i dodawanie.](/rysunki/kombinatoryka/s-matura-kombinatoryka-plan-1.svg \"Przepis na „dokładnie jedną cyfrę”.\")\n\nZobacz to na większym przykładzie. Liczby czterocyfrowe **parzyste** z dokładnie jednym zerem:\n\n![Trzy przypadki położenia zera: 324, 324 i 729. Razem 1377.](/rysunki/kombinatoryka/s-matura-kombinatoryka-sety-1.svg \"Czterocyfrowe parzyste z dokładnie jednym zerem.\")\n\nZauważ: gdy zero **nie** stoi na końcu, na końcu zostają tylko $2$, $4$, $6$, $8$. Drugiego zera już nie wolno.\n\n**W kolumnie z wyróżnioną cyfrą** wpisujesz $1$, bo jest tam tylko jedna możliwość.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Trzycyfrowe z jednym zerem"
+    ],
+    "rows": [
+     [
+      "gdzie stoi $0$?",
+      "dziesiątki albo jedności"
+     ],
+     [
+      "rząd 1",
+      "$9\\cdot1\\cdot9=81$"
+     ],
+     [
+      "rząd 2",
+      "$9\\cdot9\\cdot1=81$"
+     ],
+     [
+      "suma",
+      "$81+81=162$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dokładnie jedna cyfra",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania maturalne: liczby trzy- lub czterocyfrowe (czasem parzyste lub nieparzyste), w których wskazana cyfra występuje dokładnie raz. Prowadź mnie rząd po rzędzie."
+    },
+    {
+     "label": "Ile przypadków?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi treści takich zadań, a ja powiem tylko, ile jest przypadków i gdzie może stać wyróżniona cyfra. 6 rund bez liczenia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W rzędzie **mnożysz**, rzędy **dodajesz**. Pozostałe kratki: każda cyfra, byle nie ta wyróżniona."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile jest liczb trzycyfrowych **nieparzystych**, w których cyfra $8$ jest dokładnie jeden raz?",
+     "sketch": {
+      "alt": "Dwa przypadki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "1",
+            "top": "setki",
+            "pod": "to 8",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn.",
+            "color": "l"
+           }
+          ],
+          "label": "8 na setkach"
+         },
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "1",
+            "top": "dzies.",
+            "pod": "to 8",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "jedn.",
+            "color": "l"
+           }
+          ],
+          "label": "8 na dziesiątkach"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$85$",
+      "$45$",
+      "$130$",
+      "$90$"
+     ],
+     "answer": 0,
+     "explanation": "$8$ na setkach: $1\\cdot9\\cdot5=45$. $8$ na dziesiątkach: $8\\cdot1\\cdot5=40$. Na końcu $8$ stać nie może. Razem $85$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Liczba czterocyfrowa ma dokładnie jedno zero. Na ilu miejscach może ono stać?",
+     "options": [
+      "na $4$",
+      "na $2$",
+      "na $3$",
+      "na $1$"
+     ],
+     "answer": 2,
+     "explanation": "Na setkach, dziesiątkach i jednościach. Na tysiącach zero stać nie może."
+    },
+    {
+     "id": "q4-3",
+     "question": "Cyfra $6$ stoi na dziesiątkach i jest **dokładnie jedna**. Ile cyfr może stać na setkach liczby trzycyfrowej?",
+     "sketch": {
+      "alt": "Szóstka na dziesiątkach",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "1",
+            "top": "dzies.",
+            "pod": "to 6",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$10$",
+      "$8$",
+      "$7$"
+     ],
+     "answer": 2,
+     "explanation": "Na setkach nie wolno $0$ i nie wolno $6$. Zostaje $8$ cyfr."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Jak nie stracić punktu",
+   "fullLesson": {
+    "id": "kombinatoryka-liczby-z-cyfr",
+    "anchor": "pulapki",
+    "label": "Najczęstsze błędy"
+   },
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/matura-kombinatoryka-pulapki.svg",
+     "alt": "Zapis 047 nie jest liczbą trzycyfrową, a 407 jest.",
+     "caption": "Zanim wybierzesz odpowiedź, sprawdź pierwszą kratkę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Błędne odpowiedzi A, B, C, D są zrobione z tych pomyłek:\n\n![Pięć miejsc i trzy cyfry: 3 do potęgi 5, a nie 5 do potęgi 3. Część 1 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-z1-1.svg \"Pięć miejsc, trzy cyfry do wyboru.\")![Pięć miejsc i trzy cyfry: 3 do potęgi 5, a nie 5 do potęgi 3. Część 2 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-z1-2.svg)\n\n![Dwa przypadki po 81 dodajemy, a nie mnożymy. Część 1 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-z2-1.svg \"Zero na dziesiątkach albo na jednościach.\")![Dwa przypadki po 81 dodajemy, a nie mnożymy. Część 2 z 2.](/rysunki/kombinatoryka/s-matura-kombinatoryka-z2-2.svg)\n\n**Zanim zaznaczysz odpowiedź, sprawdź cztery rzeczy:**\n\n1. Czy z przodu nie stoi **zero**? (W kodzie wolno, w liczbie nie).\n2. Czy cyfry **wolno powtarzać**?\n3. Czy na końcu jest dobra liczba cyfr? Parzystych jest $5$.\n4. Czy przypadki są **dodane**, a nie pomnożone?\n\n**Nie wiesz, jak zacząć?** Wypisz kilka przykładowych liczb. Od razu zobaczysz, co wolno, a czego nie.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "cyfry $0,2,9$, pięć miejsc: $3^5$",
+      "$2\\cdot3^4$",
+      "zero z przodu odpada"
+     ],
+     [
+      "każda cyfra raz: $4^4$",
+      "$4\\cdot3\\cdot2\\cdot1$",
+      "bez powtórek"
+     ],
+     [
+      "parzyste: na końcu $4$ cyfry",
+      "$5$ cyfr",
+      "zero jest parzyste"
+     ],
+     [
+      "jedno zero: $9\\cdot1\\cdot10$",
+      "$9\\cdot1\\cdot9$",
+      "drugiego zera nie wolno"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Próbny test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD z kombinatoryki na poziomie matury podstawowej, po jednym z każdego typu: kody, liczby z podanych cyfr, parzyste i podzielne, dokładnie jedna cyfra. Na końcu powiedz, co poćwiczyć."
+    },
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania maturalne z kombinatoryki: kody, liczby z podanych cyfr, liczby parzyste i podzielne przez 5, dokładnie jedna cyfra. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu zadania z kombinatoryki, czasem dobrym, czasem z typowym błędem. Ja szukam błędu. 6 rund."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Ile jest liczb sześciocyfrowych, w których występują tylko cyfry $0$ i $3$?",
+     "sketch": {
+      "alt": "Sześć kratek",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           },
+           {
+            "n": "?",
+            "top": "4."
+           },
+           {
+            "n": "?",
+            "top": "5."
+           },
+           {
+            "n": "?",
+            "top": "6."
+           }
+          ]
+         }
+        ],
+        "caption": "cyfry: 0, 3"
+       }
+      ]
+     },
+     "options": [
+      "$2^5$",
+      "$2^6$",
+      "$6^2$",
+      "$5^2$"
+     ],
+     "answer": 0,
+     "explanation": "Z przodu tylko $3$, czyli $1$ możliwość. Potem pięć kratek po $2$: $2^5=32$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Ile jest kodów z $3$ cyfr, jeśli kod może zaczynać się od zera i cyfry mogą się powtarzać?",
+     "sketch": {
+      "alt": "Trzy kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$900$",
+      "$720$",
+      "$30$",
+      "$1000$"
+     ],
+     "answer": 3,
+     "explanation": "To kod, a nie liczba, więc zero z przodu jest dobre: $10^3=1000$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Dwa przypadki mają $64$ i $72$ liczby. Ile liczb jest razem?",
+     "options": [
+      "$4608$",
+      "$8$",
+      "$136$",
+      "$72$"
+     ],
+     "answer": 2,
+     "explanation": "Przypadki się dodaje: $64+72=136$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Typ 1: każda cyfra dokładnie raz",
+   "problem": "Rozważamy kody czterocyfrowe utworzone z cyfr 2, 5, 7 i 9. W każdym kodzie każda z tych cyfr występuje dokładnie jeden raz. Ile jest wszystkich takich kodów?",
+   "steps": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 4 cyfry.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostają 3 z 4 cyfr.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 2 z 4 cyfr.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostaje 1 z 4 cyfr.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ kody",
+   "sketch": {
+    "alt": "Kratki: 4 razy 3 razy 2 razy 1",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "4",
+          "top": "1."
+         },
+         {
+          "n": "3",
+          "top": "2."
+         },
+         {
+          "n": "2",
+          "top": "3."
+         },
+         {
+          "n": "1",
+          "top": "4."
+         }
+        ],
+        "result": "= 24"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Typ 1: strój z trzech rzeczy",
+   "problem": "Do szkoły zakładasz jedną z $6$ bluz, jedne z $4$ spodni i jedną z $2$ par butów. Ile różnych strojów możesz ułożyć?",
+   "steps": [
+    {
+     "explain": "Bluza: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Spodnie: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Buty: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot4\\cdot2=48$"
+    }
+   ],
+   "answer": "$48$ strojów",
+   "sketch": {
+    "alt": "Kratki: 6 razy 4 razy 2",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "6",
+          "top": "bluza"
+         },
+         {
+          "n": "4",
+          "top": "spodnie"
+         },
+         {
+          "n": "2",
+          "top": "buty"
+         }
+        ],
+        "result": "= 48"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Typ 2: tylko cyfry 0, 6, 9",
+   "problem": "Ile jest wszystkich liczb naturalnych pięciocyfrowych, w których zapisie występują tylko cyfry 0, 6 i 9 (cyfry mogą się powtarzać)?",
+   "steps": [
+    {
+     "explain": "Cyfra dziesiątek tysięcy: może tu stać 6 lub 9. Zera nie wolno postawić z przodu.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot3\\cdot3\\cdot3\\cdot3=162$"
+    }
+   ],
+   "answer": "$162$ liczby",
+   "sketch": {
+    "alt": "Kratki: 2 razy 3 razy 3 razy 3 razy 3",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "2",
+          "top": "dz. tys."
+         },
+         {
+          "n": "3",
+          "top": "tysiące"
+         },
+         {
+          "n": "3",
+          "top": "setki"
+         },
+         {
+          "n": "3",
+          "top": "dzies."
+         },
+         {
+          "n": "3",
+          "top": "jedn."
+         }
+        ],
+        "result": "= 162"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Typ 3: nieparzyste i podzielne przez 5",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych **nieparzystych** i podzielnych przez $5$, w których zapisie nie ma cyfry $0$?",
+   "steps": [
+    {
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 5.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Cyfra setek: możesz wziąć każdą z 9 cyfr.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 9 cyfr.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$9\\cdot9\\cdot1=81$"
+    }
+   ],
+   "answer": "$81$ liczb",
+   "sketch": {
+    "alt": "Kratki: 9 razy 9 razy 1",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "result": "= 81"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Typ 3: większe od 600",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych większych od $600$, w których zapisie występują tylko cyfry 1, 4, 5, 6, 7 i 9, a żadna cyfra się nie powtarza?",
+   "steps": [
+    {
+     "explain": "Cyfra setek: może tu stać 6, 7 lub 9.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostaje 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot5\\cdot4=60$"
+    }
+   ],
+   "answer": "$60$ liczb",
+   "sketch": {
+    "alt": "Kratki: 3 razy 5 razy 4",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "3",
+          "top": "setki"
+         },
+         {
+          "n": "5",
+          "top": "dzies."
+         },
+         {
+          "n": "4",
+          "top": "jedn."
+         }
+        ],
+        "result": "= 60"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Typ 4: parzyste z dokładnie jednym zerem",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "steps": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot4=36$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot1=81$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$36+81=117$"
+    }
+   ],
+   "answer": "$117$ liczb",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "1",
+          "top": "dzies."
+         },
+         {
+          "n": "4",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek",
+        "result": "= 36"
+       },
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności",
+        "result": "= 81"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Typ 4: dokładnie jedna siódemka",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $7$ występuje dokładnie jeden raz?",
+   "steps": [
+    {
+     "explain": "Cyfra 7 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 7 na miejscu setek. Pozostałe cyfry są inne niż 7, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot4=36$"
+    },
+    {
+     "explain": "Cyfra 7 na miejscu dziesiątek. Pozostałe cyfry są inne niż 7, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot4=32$"
+    },
+    {
+     "explain": "Cyfra 7 na miejscu jedności. Pozostałe cyfry są inne niż 7, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$36+32+72=140$"
+    }
+   ],
+   "answer": "$140$ liczb",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "1",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "4",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 7 na miejscu setek",
+        "result": "= 36"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "1",
+          "top": "dzies."
+         },
+         {
+          "n": "4",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 7 na miejscu dziesiątek",
+        "result": "= 32"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 7 na miejscu jedności",
+        "result": "= 72"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rozważamy kody pięciocyfrowe utworzone z cyfr 1, 4, 5, 7 i 8. W każdym kodzie każda z tych cyfr występuje dokładnie jeden raz. Ile jest wszystkich takich kodów?",
+   "options": {
+    "A": "$3125$",
+    "B": "$120$",
+    "C": "$15$",
+    "D": "$60$"
+   },
+   "answer": "B",
+   "explanation": "Miejsce 1: masz do wyboru 5 cyfr. Miejsce 2: nie wolno powtarzać, więc zostają 4 z 5 cyfr. Miejsce 3: nie wolno powtarzać, więc zostają 3 z 5 cyfr. Miejsce 4: nie wolno powtarzać, więc zostają 2 z 5 cyfr. Miejsce 5: nie wolno powtarzać, więc zostaje 1 z 5 cyfr. Razem: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Szyfr ma $4$ znaki. Każdy znak to jedna z liter K, L, M, N, O. Litery mogą się powtarzać. Ile jest takich szyfrów?",
+   "answer": 625,
+   "answerLatex": "$625$",
+   "explanation": "Każde miejsce: za każdym razem masz do wyboru 5 liter. Razem: $5\\cdot5\\cdot5\\cdot5=625$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W stołówce wybierasz jedną z $3$ zup, jedno z $5$ dań i jeden z $2$ napojów. Ile różnych obiadów możesz zamówić?",
+   "options": {
+    "A": "$10$",
+    "B": "$40$",
+    "C": "$60$",
+    "D": "$30$"
+   },
+   "answer": "D",
+   "explanation": "Zupa: masz tu 3 możliwości do wyboru. Danie: masz tu 5 możliwości do wyboru. Napój: masz tu 2 możliwości do wyboru. Razem: $3\\cdot5\\cdot2=30$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: zupa, danie, napój",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "zupa"
+         },
+         {
+          "n": "?",
+          "top": "danie"
+         },
+         {
+          "n": "?",
+          "top": "napój"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na konkurs przyszło $9$ osób. Na ile sposobów można rozdać pierwszą i drugą nagrodę dwóm różnym osobom?",
+   "answer": 72,
+   "answerLatex": "$72$",
+   "explanation": "Miejsce 1: masz do wyboru 9 osób. Miejsce 2: nie wolno powtarzać, więc zostaje 8 z 9 osób. Razem: $9\\cdot8=72$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych pięciocyfrowych, w których zapisie występują tylko cyfry 0, 1 i 8 (cyfry mogą się powtarzać)?",
+   "options": {
+    "A": "$3^5$",
+    "B": "$5^3$",
+    "C": "$2\\cdot4^3$",
+    "D": "$2\\cdot3^4$"
+   },
+   "answer": "D",
+   "explanation": "Cyfra dziesiątek tysięcy: może tu stać 1 lub 8. Zera nie wolno postawić z przodu. Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero. Razem: $2\\cdot3\\cdot3\\cdot3\\cdot3=162$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych sześciocyfrowych, w których zapisie występują tylko cyfry 3, 6 i 7 (cyfry mogą się powtarzać)?",
+   "options": {
+    "A": "$6^3$",
+    "B": "$3^6$",
+    "C": "$2\\cdot3^5$",
+    "D": "$6\\cdot3$"
+   },
+   "answer": "B",
+   "explanation": "Każde miejsce: możesz wziąć każdą z 3 cyfr, bo wolno je powtarzać. Razem: $3\\cdot3\\cdot3\\cdot3\\cdot3\\cdot3=729$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: st. tys., dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "st. tys."
+         },
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie występują tylko cyfry 0, 2, 4 i 6 (cyfry mogą się powtarzać)?",
+   "answer": 48,
+   "answerLatex": "$48$",
+   "explanation": "Cyfra setek: może tu stać 2, 4 lub 6. Zera nie wolno postawić z przodu. Każde następne miejsce: tu wolno dać każdą z 4 cyfr, także zero. Razem: $3\\cdot4\\cdot4=48$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych, w których zapisie występują tylko cyfry 1, 2, 4, 6 i 8, a żadna cyfra się nie powtarza?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Cyfra dziesiątek: możesz wziąć każdą z 5 cyfr. Cyfra jedności: jedna cyfra jest już zajęta. Zostają 4. Razem: $5\\cdot4=20$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych nieparzystych?",
+   "options": {
+    "A": "$9\\cdot10\\cdot10\\cdot5$",
+    "B": "$10\\cdot10\\cdot10\\cdot5$",
+    "C": "$9\\cdot9\\cdot8\\cdot5$",
+    "D": "$9\\cdot10\\cdot10\\cdot4$"
+   },
+   "answer": "A",
+   "explanation": "Cyfra jedności: liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Pasuje: 1, 3, 5, 7 lub 9. Cyfra tysięcy: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr. Cyfry setek i dziesiątek: tu wolno dać każdą z 10 cyfr. Razem: $9\\cdot10\\cdot10\\cdot5=4500$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$?",
+   "answer": 180,
+   "answerLatex": "$180$",
+   "explanation": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5. Cyfra setek: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr. Cyfra dziesiątek: tu wolno dać każdą z 10 cyfr. Razem: $9\\cdot10\\cdot2=180$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych większych od $800$, w których zapisie występują tylko cyfry 1, 3, 5, 8 i 9, a żadna cyfra się nie powtarza?",
+   "options": {
+    "A": "$125$",
+    "B": "$60$",
+    "C": "$50$",
+    "D": "$24$"
+   },
+   "answer": "D",
+   "explanation": "Cyfra setek: może tu stać 8 lub 9. Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostają 4. Cyfra jedności: 2 cyfry są już zajęte. Zostają 3. Razem: $2\\cdot4\\cdot3=24$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych mniejszych od $2000$, w których zapisie występują tylko cyfry 1, 2, 3, 4, 5 i 6 (cyfry mogą się powtarzać)?",
+   "answer": 216,
+   "answerLatex": "$216$",
+   "explanation": "Cyfra tysięcy: może tu stać 1. Każde następne miejsce: tu wolno dać każdą z 6 cyfr. Razem: $1\\cdot6\\cdot6\\cdot6=216$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym jest dokładnie jedno zero, jest",
+   "options": {
+    "A": "$81$",
+    "B": "$180$",
+    "C": "$162$",
+    "D": "$171$"
+   },
+   "answer": "C",
+   "explanation": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0. Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0. Razem: $81+81=162$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $4$ występuje dokładnie jeden raz?",
+   "answer": 85,
+   "answerLatex": "$85$",
+   "explanation": "Cyfra 4 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Cyfra 4 na miejscu setek. Pozostałe cyfry są inne niż 4, a koniec pasuje do warunku. Cyfra 4 na miejscu dziesiątek. Pozostałe cyfry są inne niż 4, z przodu nie ma zera, a koniec pasuje do warunku. Razem: $45+40=85$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 4 na miejscu setek; cyfra 4 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych podzielnych przez $5$, w których zapisie występują tylko cyfry 0, 3, 5 i 7 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Cyfra tysięcy: może tu stać 3, 5 lub 7. Zera nie wolno postawić z przodu.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 4 cyfr.",
+     "work": "po $4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot4\\cdot4\\cdot2=96$"
+    }
+   ],
+   "answer": "$96$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $96$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: cyfra tysięcy?",
+     "explain": "Cyfra tysięcy: może tu stać 3, 5 lub 7. Zera nie wolno postawić z przodu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: setki, dziesiątki?",
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 4 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 96
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie występują tylko cyfry 2, 3, 4, 5, 6 i 7, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 2, 4 lub 6.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: z dozwolonych cyfr (2, 3, 4, 5, 6, 7) jedna stoi już na końcu. Zostaje 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: zajęte są już 2 cyfry. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4\\cdot3=60$"
+    }
+   ],
+   "answer": "$60$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 2, 4 lub 6.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: z dozwolonych cyfr (2, 3, 4, 5, 6, 7) jedna stoi już na końcu. Zostaje 5.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: zajęte są już 2 cyfry. Zostają 4.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 60
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek",
+    "koncowka"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot9\\cdot5=405$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot9\\cdot1\\cdot5=405$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$405+405=810$"
+    }
+   ],
+   "answer": "$810$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1\\cdot5=405$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $810$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 405
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 405
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 810
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu setek; cyfra 0 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozważamy kody czterocyfrowe utworzone z cyfr 1, 2, 6 i 9. W każdym kodzie każda z tych cyfr występuje dokładnie jeden raz. Ile jest wszystkich takich kodów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 4 cyfry.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostają 3 z 4 cyfr.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 2 z 4 cyfr.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostaje 1 z 4 cyfr.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ kody",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ kody."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 4 cyfry.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostają 3 z 4 cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 2 z 4 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostaje 1 z 4 cyfr.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozważamy kody sześciocyfrowe utworzone z cyfr 2, 3, 4, 6, 7 i 9. W każdym kodzie każda z tych cyfr występuje dokładnie jeden raz. Ile jest wszystkich takich kodów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 6 cyfr.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 cyfr.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 cyfr.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 cyfr.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 5: nie wolno powtarzać, więc zostają 2 z 6 cyfr.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 6: nie wolno powtarzać, więc zostaje 1 z 6 cyfr.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$"
+    }
+   ],
+   "answer": "$720$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $720$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 6 cyfr.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 cyfr.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 5?",
+     "explain": "Miejsce 5: nie wolno powtarzać, więc zostają 2 z 6 cyfr.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 6?",
+     "explain": "Miejsce 6: nie wolno powtarzać, więc zostaje 1 z 6 cyfr.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 720
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Hasło ma $5$ liter. Każda to A albo B. Litery mogą się powtarzać. Ile jest takich haseł?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 litery.",
+     "work": "po $2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot2\\cdot2\\cdot2\\cdot2=32$"
+    }
+   ],
+   "answer": "$32$ hasła",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $32$ hasła."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4., 5.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 litery.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i wybory. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kod ma $3$ **różne** litery wybrane z liter A, B, C, D, E, F. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 6 liter.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 liter.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 liter.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4=120$"
+    }
+   ],
+   "answer": "$120$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $120$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 6 liter.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 liter.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 liter.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 120
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i wybory. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wybierasz telefon ($5$ modeli), etui ($4$ kolory) i szkło ($2$ rodzaje). Ile różnych zestawów możesz kupić?",
+   "solution": [
+    {
+     "explain": "Telefon: masz tu 5 możliwości do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Etui: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Szkło: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4\\cdot2=40$"
+    }
+   ],
+   "answer": "$40$ zestawów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $40$ zestawów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: telefon?",
+     "explain": "Telefon: masz tu 5 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: etui?",
+     "explain": "Etui: masz tu 4 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: szkło?",
+     "explain": "Szkło: masz tu 2 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 40
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: telefon, etui, szkło",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "telefon"
+         },
+         {
+          "n": "?",
+          "top": "etui"
+         },
+         {
+          "n": "?",
+          "top": "szkło"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i wybory. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W klasie jest $20$ osób. Wybieramy przewodniczącego i skarbnika (dwie różne osoby). Na ile sposobów można to zrobić?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 20 osób.",
+     "work": "$20$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 19 z 20 osób.",
+     "work": "$19$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$20\\cdot19=380$"
+    }
+   ],
+   "answer": "$380$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $19$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $380$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 20 osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 19 z 20 osób.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 19
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 380
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i wybory. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz dwa razy kostką i raz monetą. Ile jest wszystkich możliwych wyników?",
+   "solution": [
+    {
+     "explain": "Pierwszy rzut kostką: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Drugi rzut kostką: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Moneta: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot6\\cdot2=72$"
+    }
+   ],
+   "answer": "$72$ wyniki",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $72$ wyniki."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: pierwszy rzut kostką?",
+     "explain": "Pierwszy rzut kostką: masz tu 6 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: drugi rzut kostką?",
+     "explain": "Drugi rzut kostką: masz tu 6 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: moneta?",
+     "explain": "Moneta: masz tu 2 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: kostka, kostka, moneta",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kostka"
+         },
+         {
+          "n": "?",
+          "top": "kostka"
+         },
+         {
+          "n": "?",
+          "top": "moneta"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i wybory. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych pięciocyfrowych, w których zapisie występują tylko cyfry 0, 1 i 4 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra dziesiątek tysięcy: może tu stać 1 lub 4. Zera nie wolno postawić z przodu.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot3\\cdot3\\cdot3\\cdot3=162$"
+    }
+   ],
+   "answer": "$162$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: po $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $162$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek tysięcy?",
+     "explain": "Cyfra dziesiątek tysięcy: może tu stać 1 lub 4. Zera nie wolno postawić z przodu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: tysiące, setki, dziesiątki, jedności?",
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 162
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych, w których zapisie występują tylko cyfry 0, 3, 5 i 8 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra tysięcy: może tu stać 3, 5 lub 8. Zera nie wolno postawić z przodu.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 4 cyfr, także zero.",
+     "work": "po $4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot4\\cdot4\\cdot4=192$"
+    }
+   ],
+   "answer": "$192$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: po $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $192$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra tysięcy?",
+     "explain": "Cyfra tysięcy: może tu stać 3, 5 lub 8. Zera nie wolno postawić z przodu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: setki, dziesiątki, jedności?",
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 4 cyfr, także zero.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 192
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych pięciocyfrowych, w których zapisie występują tylko cyfry 2, 6 i 9 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: możesz wziąć każdą z 3 cyfr, bo wolno je powtarzać.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot3\\cdot3\\cdot3\\cdot3=243$"
+    }
+   ],
+   "answer": "$243$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $243$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: dz. tys., tysiące, setki, dziesiątki, jedności?",
+     "explain": "Każde miejsce: możesz wziąć każdą z 3 cyfr, bo wolno je powtarzać.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 243
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych sześciocyfrowych, w których zapisie występują tylko cyfry 0, 4 i 7 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra setek tysięcy: może tu stać 4 lub 7. Zera nie wolno postawić z przodu.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot3\\cdot3\\cdot3\\cdot3\\cdot3=486$"
+    }
+   ],
+   "answer": "$486$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: po $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $486$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra setek tysięcy?",
+     "explain": "Cyfra setek tysięcy: może tu stać 4 lub 7. Zera nie wolno postawić z przodu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: dz. tys., tysiące, setki, dziesiątki, jedności?",
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 3 cyfr, także zero.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 486
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: st. tys., dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "st. tys."
+         },
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych pięciocyfrowych, w których zapisie występują tylko cyfry 1 i 5 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: możesz wziąć każdą z 2 cyfr, bo wolno je powtarzać.",
+     "work": "po $2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot2\\cdot2\\cdot2\\cdot2=32$"
+    }
+   ],
+   "answer": "$32$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $32$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: dz. tys., tysiące, setki, dziesiątki, jedności?",
+     "explain": "Każde miejsce: możesz wziąć każdą z 2 cyfr, bo wolno je powtarzać.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dz. tys., tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dz. tys."
+         },
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie występują tylko cyfry 0, 2, 3, 8 i 9 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra setek: może tu stać 2, 3, 8 lub 9. Zera nie wolno postawić z przodu.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 5 cyfr, także zero.",
+     "work": "po $5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot5\\cdot5=100$"
+    }
+   ],
+   "answer": "$100$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: po $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $100$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: może tu stać 2, 3, 8 lub 9. Zera nie wolno postawić z przodu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: dziesiątki, jedności?",
+     "explain": "Każde następne miejsce: tu wolno dać każdą z 5 cyfr, także zero.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie występują tylko cyfry 3, 4, 6, 7 i 8, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra setek: możesz wziąć każdą z 5 cyfr.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4\\cdot3=60$"
+    }
+   ],
+   "answer": "$60$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: możesz wziąć każdą z 5 cyfr.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostają 4.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 60
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie występują tylko cyfry 0, 5, 7 i 8, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra setek: może tu stać 5, 7 lub 8. Zera nie wolno postawić z przodu.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta, ale zero znów wolno. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 2.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot3\\cdot2=18$"
+    }
+   ],
+   "answer": "$18$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: może tu stać 5, 7 lub 8. Zera nie wolno postawić z przodu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta, ale zero znów wolno. Zostają 3.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych podzielnych przez $5$?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Cyfra tysięcy: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 10 cyfr.",
+     "work": "po $10$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$9\\cdot10\\cdot10\\cdot2=1800$"
+    }
+   ],
+   "answer": "$1800$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $1800$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: cyfra tysięcy?",
+     "explain": "Cyfra tysięcy: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: setki, dziesiątki?",
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 10 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1800
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 0, 2, 4, 6 lub 8.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 10 cyfr.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$9\\cdot10\\cdot5=450$"
+    }
+   ],
+   "answer": "$450$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $450$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 0, 2, 4, 6 lub 8.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: zera nie wolno postawić z przodu. Zostaje 9 z 10 cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 10 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 450
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie występują tylko cyfry 1, 2, 4, 5 i 7 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Pasuje: 1, 5 lub 7.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: możesz wziąć każdą z 5 cyfr.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 5 cyfr.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot5\\cdot3=75$"
+    }
+   ],
+   "answer": "$75$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $75$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Pasuje: 1, 5 lub 7.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: możesz wziąć każdą z 5 cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 5 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 75
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby z dodatkowym warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie występują tylko cyfry 0, 1, 2, 6 i 7 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 0, 2 lub 6.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra tysięcy: może tu stać 1, 2, 6 lub 7. Zera nie wolno postawić z przodu.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 5 cyfr.",
+     "work": "po $5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot5\\cdot5\\cdot3=300$"
+    }
+   ],
+   "answer": "$300$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $300$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Pasuje: 0, 2 lub 6.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra tysięcy?",
+     "explain": "Cyfra tysięcy: może tu stać 1, 2, 6 lub 7. Zera nie wolno postawić z przodu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: setki, dziesiątki?",
+     "explain": "Cyfry setek i dziesiątek: tu wolno dać każdą z 5 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 300
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby z dodatkowym warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych większych od $600$, w których zapisie występują tylko cyfry 1, 2, 6, 7 i 9, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra setek: może tu stać 6, 7 lub 9.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot4\\cdot3=36$"
+    }
+   ],
+   "answer": "$36$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $36$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: może tu stać 6, 7 lub 9.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: jedna cyfra jest już zajęta. Zostają 4.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: 2 cyfry są już zajęte. Zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 36
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych większych od $7000$, w których zapisie występują tylko cyfry 3, 4, 5, 7, 8 i 9, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra tysięcy: może tu stać 7, 8 lub 9.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: jedna cyfra jest już zajęta. Zostaje 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: 2 cyfry są już zajęte. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Cyfra jedności: 3 cyfry są już zajęte. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot5\\cdot4\\cdot3=180$"
+    }
+   ],
+   "answer": "$180$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $180$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra tysięcy?",
+     "explain": "Cyfra tysięcy: może tu stać 7, 8 lub 9.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: jedna cyfra jest już zajęta. Zostaje 5.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: 2 cyfry są już zajęte. Zostają 4.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: 3 cyfry są już zajęte. Zostają 3.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 180
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: tysiące, setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie występują tylko cyfry 1, 2, 3, 5 i 8, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Pasuje: 1, 3 lub 5.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: z dozwolonych cyfr (1, 2, 3, 5, 8) jedna stoi już na końcu. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: zajęte są już 2 cyfry. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot3=36$"
+    }
+   ],
+   "answer": "$36$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $36$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Pasuje: 1, 3 lub 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: z dozwolonych cyfr (1, 2, 3, 5, 8) jedna stoi już na końcu. Zostają 4.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: zajęte są już 2 cyfry. Zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 36
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "bez-powtorek",
+    "koncowka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby z dodatkowym warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie występują tylko cyfry 0, 2, 5 i 9 (cyfry mogą się powtarzać)?",
+   "solution": [
+    {
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Cyfra setek: może tu stać 2, 5 lub 9. Zera nie wolno postawić z przodu.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 4 cyfr.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot4\\cdot2=24$"
+    }
+   ],
+   "answer": "$24$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: cyfra jedności?",
+     "explain": "Cyfra jedności: liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Pasuje: 0 lub 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: cyfra setek?",
+     "explain": "Cyfra setek: może tu stać 2, 5 lub 9. Zera nie wolno postawić z przodu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: cyfra dziesiątek?",
+     "explain": "Cyfra dziesiątek: tu wolno dać każdą z 4 cyfr.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: setki, dzies., jedn.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "powtorki",
+    "koncowka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby z dodatkowym warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera.",
+     "work": "miejsca: dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot1\\cdot9=81$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot1=81$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$81+81=162$"
+    }
+   ],
+   "answer": "$162$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1=81$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $162$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 162
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot9\\cdot4=324$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot9\\cdot1\\cdot4=324$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot9\\cdot1=729$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$324+324+729=1377$"
+    }
+   ],
+   "answer": "$1377$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1\\cdot4=324$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $1377$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1377
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu setek; cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $6$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 6 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 6 na miejscu setek. Pozostałe cyfry są inne niż 6, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot5=45$"
+    },
+    {
+     "explain": "Cyfra 6 na miejscu dziesiątek. Pozostałe cyfry są inne niż 6, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot5=40$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$45+40=85$"
+    }
+   ],
+   "answer": "$85$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot5=40$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $85$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 6 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 6 na miejscu setek. Pozostałe cyfry są inne niż 6, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Przypadek „cyfra 6 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 6 na miejscu dziesiątek. Pozostałe cyfry są inne niż 6, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 85
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 6 na miejscu setek; cyfra 6 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 6 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 6 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $5$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 5 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 5 na miejscu setek. Pozostałe cyfry są inne niż 5, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot5=45$"
+    },
+    {
+     "explain": "Cyfra 5 na miejscu dziesiątek. Pozostałe cyfry są inne niż 5, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot5=40$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$45+40=85$"
+    }
+   ],
+   "answer": "$85$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot5=40$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $85$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 5 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 5 na miejscu setek. Pozostałe cyfry są inne niż 5, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Przypadek „cyfra 5 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 5 na miejscu dziesiątek. Pozostałe cyfry są inne niż 5, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 85
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 5 na miejscu setek; cyfra 5 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych, w których zapisie dziesiętnym cyfra $4$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 4 musi gdzieś stać. Sprawdzamy, na których miejscach może.",
+     "work": "miejsca: dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 4 na miejscu dziesiątek. Pozostałe cyfry są inne niż 4.",
+     "work": "$1\\cdot9=9$"
+    },
+    {
+     "explain": "Cyfra 4 na miejscu jedności. Pozostałe cyfry są inne niż 4, z przodu nie ma zera.",
+     "work": "$8\\cdot1=8$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$9+8=17$"
+    }
+   ],
+   "answer": "$17$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1=8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $17$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 4 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 4 na miejscu dziesiątek. Pozostałe cyfry są inne niż 4.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Przypadek „cyfra 4 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 4 na miejscu jedności. Pozostałe cyfry są inne niż 4, z przodu nie ma zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 17
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 4 na miejscu dziesiątek; cyfra 4 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym cyfra $9$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 9 musi gdzieś stać. Sprawdzamy, na których miejscach może.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu setek. Pozostałe cyfry są inne niż 9.",
+     "work": "$1\\cdot9\\cdot9=81$"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu dziesiątek. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "work": "$8\\cdot1\\cdot9=72$"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu jedności. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$81+72+72=225$"
+    }
+   ],
+   "answer": "$225$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot9=72$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $225$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 9 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu setek. Pozostałe cyfry są inne niż 9.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Przypadek „cyfra 9 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu dziesiątek. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Przypadek „cyfra 9 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu jedności. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 225
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 9 na miejscu setek; cyfra 9 na miejscu dziesiątek; cyfra 9 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych podzielnych przez $5$, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot9\\cdot1=81$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot9\\cdot1\\cdot1=81$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot9\\cdot1=729$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$81+81+729=891$"
+    }
+   ],
+   "answer": "$891$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1\\cdot1=81$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $891$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 891
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu setek; cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "gdy robisz jedno **i** drugie, mnożysz liczby możliwości z kolejnych kratek: $3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów"
+  },
+  "powtorki": {
+   "name": "Z powtórzeniami (karta CKE)",
+   "tex": "n^k",
+   "note": "$k$ miejsc, na każdym wolno dać każdą z $n$ rzeczy: PIN z $4$ cyfr to $10^4$"
+  },
+  "bez-powtorek": {
+   "name": "Bez powtórzeń (karta CKE)",
+   "tex": "n\\cdot(n-1)\\cdot\\ldots\\cdot(n-k+1)",
+   "note": "w każdej następnej kratce o jedną możliwość mniej: $3$ miejsca i $5$ różnych liter to $5\\cdot4\\cdot3$"
+  },
+  "koncowka": {
+   "name": "Ostatnia cyfra decyduje",
+   "tex": "\\text{parzysta: }0,2,4,6,8\\qquad\\text{przez }5\\text{: }0,5",
+   "note": "liczba dzieli się przez $2$ albo przez $5$ zależnie od cyfry jedności; przez $10$, gdy na końcu jest $0$"
+  },
+  "dodawanie": {
+   "name": "Reguła dodawania",
+   "tex": "n_1+n_2+\\ldots+n_k",
+   "note": "gdy robisz jedno **albo** drugie (osobne przypadki), dodajesz: $3$ zupy albo $4$ ciasta to $3+4=7$ wyborów"
+  },
+  "silnia": {
+   "name": "Ustawienia w kolejce (karta CKE)",
+   "tex": "n!=1\\cdot2\\cdot\\ldots\\cdot n",
+   "note": "ustawiasz wszystkie $n$ różnych rzeczy: $4!=4\\cdot3\\cdot2\\cdot1=24$"
+  }
+ }
+}

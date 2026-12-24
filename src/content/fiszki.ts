@@ -28,6 +28,7 @@ const WB = ["liczby-wartosc-bezwzgledna", "matura-wartosc-bezwzgledna"];
 const PROC = ["liczby-procenty", "liczby-procent-skladany", "matura-procenty"];
 const DOW = ["liczby-dowody-podzielnosci", "matura-dowod-podzielnosci"];
 const BRYLY = ["stereometria-bryly-obrotowe", "matura-bryly-obrotowe"];
+const KOMB = ["kombinatoryka-wypisywanie", "kombinatoryka-regula-mnozenia", "kombinatoryka-liczby-z-cyfr", "kombinatoryka-regula-dodawania", "kombinatoryka-kolejki-pary", "matura-kombinatoryka"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -183,6 +184,29 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "Przekrój osiowy walca o promieniu $r$ i wysokości $h$ to:", dobra: "prostokąt $2r\\times h$", zle: ["prostokąt $r\\times h$", "koło o promieniu $r$", "trójkąt równoramienny"],
     tyl: "Jeden bok przekroju to średnica podstawy $2r$, drugi to wysokość $h$." },
 
+  // ---------- kombinatoryka ----------
+  { id: "komb-i-albo", lekcje: [KOMB[1], KOMB[3], KOMB[5]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Wybierasz bluzę **i** spodnie. Co robisz z liczbami możliwości?", dobra: "mnożę", zle: ["dodaję", "odejmuję", "dzielę"],
+    tyl: "Jedno i drugie: mnożysz. Jedno albo drugie: dodajesz." },
+  { id: "komb-kod", lekcje: [KOMB[1], KOMB[2], KOMB[5]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Kod ma $4$ miejsca, a na każdym jest jeden z $6$ znaków (mogą się powtarzać). Ile jest kodów?", dobra: "$6^4$", zle: ["$4^6$", "$6\\cdot4$", "$6\\cdot5\\cdot4\\cdot3$"],
+    tyl: "Cztery kratki, w każdej $6$. Na dole potęgi jest liczba znaków, na górze liczba miejsc." },
+  { id: "komb-zero", lekcje: [KOMB[2], KOMB[5]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Ile cyfr może stać na pierwszym miejscu liczby trzycyfrowej?", dobra: "$9$", zle: ["$10$", "$8$", "$5$"],
+    tyl: "Od $1$ do $9$. Liczba nie zaczyna się od zera. Kod może." },
+  { id: "komb-parzyste", lekcje: [KOMB[2], KOMB[5]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Ile cyfr może stać na końcu liczby **parzystej**?", dobra: "$5$", zle: ["$4$", "$9$", "$2$"],
+    tyl: "$0,2,4,6,8$. Zero też jest parzyste." },
+  { id: "komb-kolejka", lekcje: [KOMB[4], KOMB[5]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Na ile sposobów ustawisz $5$ osób w kolejce?", dobra: "$5\\cdot4\\cdot3\\cdot2\\cdot1$", zle: ["$5^5$", "$5+4+3+2+1$", "$5\\cdot5$"],
+    tyl: "Każda następna kratka ma o $1$ mniej. To $5!=120$." },
+  { id: "komb-mecze", lekcje: [KOMB[4]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "Gra $6$ drużyn, każda z każdą jeden raz. Ile jest meczów?", dobra: "$15$", zle: ["$30$", "$36$", "$12$"],
+    tyl: "$6\\cdot5=30$, ale każdy mecz liczysz dwa razy. Dlatego $30:2=15$." },
+  { id: "komb-co-najmniej", lekcje: [KOMB[3]], temat: "Kombinatoryka", rodzaj: "pytanie",
+    przod: "„**Co najmniej jedna** piątka” najszybciej policzysz tak:", dobra: "wszystkie minus te bez piątki", zle: ["tylko te z jedną piątką", "wszystkie minus te z jedną piątką", "te bez piątki"],
+    tyl: "Odejmujesz to, czego nie chcesz: zapisy bez ani jednej piątki." },
+
   // ---------- gdzie na karcie wzorów ----------
   { id: "karta-delta", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest wzór na deltę i miejsca zerowe paraboli?", dzial: 7, opcje: [6, 7, 11, 8],
@@ -217,4 +241,10 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-ciag-arytm", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest $n$-ty wyraz ciągu arytmetycznego?", dzial: 8, opcje: [8, 7, 15, 13],
     tyl: "Dział „Ciągi”: arytmetyczny, geometryczny i procent składany." },
+  { id: "karta-silnia", lekcje: [...DIAG, KOMB[4], KOMB[5]], temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest liczba ustawień $n$ osób w kolejce, czyli $n!$?", dzial: 13, opcje: [8, 13, 14, null],
+    tyl: "Dział „Kombinatoryka”: tam jest też $n^k$ i wzór na wybory bez powtórzeń." },
+  { id: "karta-regula-mnozenia", lekcje: [...DIAG, KOMB[1], KOMB[5]], temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest **reguła mnożenia**?", dzial: null, opcje: [13, 14, 15, null],
+    tyl: "Nigdzie. Zapamiętaj: jedno i drugie to mnożenie, jedno albo drugie to dodawanie." },
 ];

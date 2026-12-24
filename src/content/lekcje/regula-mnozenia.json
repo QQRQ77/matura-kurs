@@ -1,0 +1,5029 @@
+{
+ "schemaVersion": 1,
+ "id": "kombinatoryka-regula-mnozenia",
+ "title": "Reguła mnożenia",
+ "module": {
+  "number": 11,
+  "title": "Kombinatoryka"
+ },
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "XI.1) zlicza obiekty w prostych sytuacjach kombinatorycznych",
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności"
+ ],
+ "examContext": "Reguła mnożenia to najważniejsza rzecz w całej kombinatoryce. Rysujesz kratki, wpisujesz liczby i mnożysz. Prawie każde maturalne zadanie z tego działu rozwiążesz w ten sposób.",
+ "goals": [
+  "Zamienisz drzewko na jedno mnożenie.",
+  "Narysujesz kratki na kolejne miejsca i wpiszesz w nie liczby.",
+  "Policzysz kody, gdy znaki wolno powtarzać i gdy nie wolno.",
+  "Zaczniesz od miejsca, które ma specjalny warunek."
+ ],
+ "sections": [
+  {
+   "id": "regula",
+   "title": "Od drzewka do mnożenia",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-regula.svg",
+     "alt": "Drzewko z trzema koszulkami i dwiema parami spodni oraz kratki 3 razy 2 równa się 6.",
+     "caption": "$3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz $3$ koszulki i $2$ pary spodni. Ile strojów ułożysz? W drzewku z każdej koszulki wychodzą $2$ gałązki.\n\n![Dodawanie 2 + 2 + 2 zamienione na mnożenie 3 razy 2.](/rysunki/kombinatoryka/s-regula-mnozenia-zdrzewka-1.svg \"Równe grupy dodaje się przez mnożenie.\")\n\nNie musisz rysować drzewka. Wystarczy **pomnożyć**.\n\nTo jest **reguła mnożenia**: robisz jedną rzecz **i** drugą rzecz? Pomnóż liczby możliwości.\n\nDziała też przy trzech, czterech i większej liczbie rzeczy:\n\n![Trzy kratki: 3 koszulki, 2 pary spodni, 4 pary skarpetek. Razem 24.](/rysunki/kombinatoryka/s-regula-mnozenia-trzy-1.svg \"Każda rzecz ma swoją kratkę.\")\n\n**Słówko „i” oznacza mnożenie.** Koszulka **i** spodnie, **i** skarpetki.",
+   "table": {
+    "headers": [
+     "Co wybierasz",
+     "Rachunek",
+     "Słowami"
+    ],
+    "rows": [
+     [
+      "zupa i danie",
+      "$3\\cdot5=15$",
+      "$3$ zupy, do każdej $5$ dań"
+     ],
+     [
+      "kolor i rozmiar",
+      "$4\\cdot3=12$",
+      "$4$ kolory, każdy w $3$ rozmiarach"
+     ],
+     [
+      "litera i dwie cyfry",
+      "$5\\cdot10\\cdot10=500$",
+      "trzy kratki, więc trzy liczby"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadania z menu i ubraniami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 krótkich zadań na regułę mnożenia (menu, ubrania, wybór drogi). Za każdym razem zapytaj najpierw, ile mam kratek."
+    },
+    {
+     "label": "Dlaczego mnożymy?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na drzewku, dlaczego liczby możliwości się mnoży, a nie dodaje. Użyj przykładu z lodami. Na końcu zadaj mi jedno pytanie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Reguły mnożenia **nie ma na karcie wzorów**. Zapamiętaj: jedno **i** drugie to mnożenie: $n_1\\cdot n_2\\cdot\\ldots$"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "W barze są $4$ zupy i $6$ dań. Zamawiasz jedną zupę i jedno danie. Ile masz możliwości?",
+     "sketch": {
+      "alt": "Dwie kratki: zupa 4, danie 6",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "4",
+            "top": "zupa"
+           },
+           {
+            "n": "6",
+            "top": "danie",
+            "color": "r"
+           }
+          ],
+          "result": "= ?"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$10$",
+      "$64$",
+      "$24$",
+      "$12$"
+     ],
+     "answer": 2,
+     "explanation": "Zupa **i** danie, więc mnożysz: $4\\cdot6=24$. Wynik $10$ to dodawanie."
+    },
+    {
+     "id": "q1-2",
+     "question": "Telefon ma $3$ kolory, $2$ wielkości pamięci i $2$ rodzaje etui. Ile jest różnych zestawów?",
+     "sketch": {
+      "alt": "Trzy kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "3",
+            "top": "kolor"
+           },
+           {
+            "n": "2",
+            "top": "pamięć"
+           },
+           {
+            "n": "2",
+            "top": "etui"
+           }
+          ],
+          "result": "= ?"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$7$",
+      "$12$",
+      "$8$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "Trzy kratki: $3\\cdot2\\cdot2=12$. Wynik $7$ to dodawanie."
+    },
+    {
+     "id": "q1-3",
+     "question": "Masz $20$ możliwych strojów z koszulki i spodni. Koszulek jest $5$. Ile jest par spodni?",
+     "options": [
+      "$4$",
+      "$15$",
+      "$25$",
+      "$100$"
+     ],
+     "answer": 0,
+     "explanation": "$5\\cdot?=20$, więc spodni jest $20:5=4$."
+    }
+   ]
+  },
+  {
+   "id": "powtorzenia",
+   "title": "Znaki wolno powtarzać: szyfr i PIN",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-powtorzenia.svg",
+     "alt": "Cztery kratki po 10 możliwości. Kodów PIN jest 10 000.",
+     "caption": "Każda kratka ma tyle samo możliwości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Walizka ma szyfr z trzech kółek. Na każdym kółku jest $10$ cyfr: od $0$ do $9$. Ile jest szyfrów?\n\n![Trzy kratki po 10, razem 1000 szyfrów.](/rysunki/kombinatoryka/s-regula-mnozenia-pin-1.svg \"Szyfr do walizki z trzema kółkami.\")\n\nCzy cyfry mogą się powtarzać? Tak! Szyfr $777$ jest dobry. Dlatego w **każdej** kratce jest $10$.\n\n**Uwaga na liczenie cyfr:** od $0$ do $9$ jest **dziesięć** cyfr, a nie dziewięć.\n\nGdy wszystkie kratki są takie same, możesz użyć potęgi. Test ma $5$ pytań „prawda albo fałsz”. Na ile sposobów go wypełnisz?\n\n![Pięć dwójek pomnożonych przez siebie to 2 do potęgi 5, czyli 32.](/rysunki/kombinatoryka/s-regula-mnozenia-potega-1.svg \"Takie same kratki to potęga.\")\n\nW potędze na dole stoi liczba **możliwości**, a w wykładniku liczba **miejsc**.",
+   "table": {
+    "headers": [
+     "Sytuacja",
+     "Rachunek",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "PIN z $4$ cyfr",
+      "$10^4=10\\,000$",
+      "$4$ miejsca, na każdym $10$ cyfr"
+     ],
+     [
+      "$3$ rzuty kostką",
+      "$6^3=216$",
+      "$3$ miejsca, na każdym $6$ wyników"
+     ],
+     [
+      "$5$ odpowiedzi tak/nie",
+      "$2^5=32$",
+      "$5$ miejsc, na każdym $2$ odpowiedzi"
+     ]
+    ]
+   },
+   "widget": "fabryka-kodow",
+   "aiPrompts": [
+    {
+     "label": "Szyfry i hasła",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań o kodach, w których znaki wolno powtarzać (cyfry, litery, kolory). Przed rachunkiem pytaj: ile jest miejsc i ile znaków."
+    },
+    {
+     "label": "Nie mylę podstawy z wykładnikiem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego 3 rzuty kostką to 6 do potęgi 3, a nie 3 do potęgi 6. Potem zadaj mi 4 takie pary do rozróżnienia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Na karcie jest wzór $n^k$. Litera $n$ to liczba **znaków do wyboru**, a $k$ to liczba **miejsc**. Gdy masz wątpliwości, narysuj kratki."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Szyfr ma $3$ miejsca. Na każdym jest jedna z liter A, B, C, D. Litery mogą się powtarzać. Ile jest szyfrów?",
+     "sketch": {
+      "alt": "Trzy kratki, w każdej jedna z 4 liter",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           }
+          ]
+         }
+        ],
+        "caption": "litery: A, B, C, D"
+       }
+      ]
+     },
+     "options": [
+      "$81$",
+      "$12$",
+      "$24$",
+      "$64$"
+     ],
+     "answer": 3,
+     "explanation": "Trzy kratki po $4$: $4\\cdot4\\cdot4=64$. Wynik $81=3^4$ to pomylone miejsca z literami."
+    },
+    {
+     "id": "q2-2",
+     "question": "Rzucasz kostką $2$ razy i monetą $1$ raz. Ile jest wyników?",
+     "options": [
+      "$14$",
+      "$72$",
+      "$36$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "Kratki: $6\\cdot6\\cdot2=72$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ile jest kodów z $2$ cyfr, jeśli kod może zaczynać się od zera i cyfry mogą się powtarzać?",
+     "sketch": {
+      "alt": "Dwie kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$90$",
+      "$100$",
+      "$81$",
+      "$20$"
+     ],
+     "answer": 1,
+     "explanation": "W kodzie zero z przodu jest dozwolone: $10\\cdot10=100$, od $00$ do $99$."
+    }
+   ]
+  },
+  {
+   "id": "bez-powtorzen",
+   "title": "Znaki nie mogą się powtarzać",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-bez-powtorzen.svg",
+     "alt": "Kody z trzech liter spośród pięciu: 125 z powtórzeniami i 60 bez powtórzeń.",
+     "caption": "Te same litery, dwie różne zasady, dwa różne wyniki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na stole leży $5$ karteczek z literami A, B, C, D, E. Układasz z nich kod z **trzech** karteczek. Karteczka, którą położysz, **znika ze stołu**.\n\n![Trzy kratki bez powtórzeń: 5, 4 i 3. Razem 60.](/rysunki/kombinatoryka/s-regula-mnozenia-bez-1.svg \"Każda następna kratka ma o jedną możliwość mniej.\")\n\nPierwszą wybierasz z $5$. Na drugie miejsce zostają $4$. Na trzecie $3$.\n\nTak samo jest na zawodach. Biegnie $8$ osób. Ile jest możliwych podiów?\n\n![Podium z ośmiu biegaczy: 8, 7 i 6 możliwości.](/rysunki/kombinatoryka/s-regula-mnozenia-podium-1.svg \"Zwycięzca nie może zająć też drugiego miejsca.\")\n\n**Szukaj w zadaniu słów:** „różne”, „nie powtarzają się”, „bez zwracania”. One znaczą: w każdej kratce **o jeden mniej**.",
+   "table": {
+    "headers": [
+     "Słowa w zadaniu",
+     "Kratki dla 5 liter i 3 miejsc"
+    ],
+    "rows": [
+     [
+      "„mogą się powtarzać”",
+      "$5\\cdot5\\cdot5=125$"
+     ],
+     [
+      "„są różne”, „nie powtarzają się”",
+      "$5\\cdot4\\cdot3=60$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Powtarzać czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednym zadaniu o kodach, raz z powtórzeniami, raz bez. Najpierw mam powiedzieć, które to, a dopiero potem liczyć. 6 zadań."
+    },
+    {
+     "label": "Podium i role",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania o wybieraniu osób do różnych ról (podium, przewodniczący i zastępca). Podpowiadaj kratkami."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Na karcie jest wzór na wariacje bez powtórzeń z silniami. Nie potrzebujesz go. Wystarczą kratki: każda następna ma o $1$ mniej."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Z $6$ osób wybierasz przewodniczącego i skarbnika. To muszą być dwie różne osoby. Ile masz możliwości?",
+     "sketch": {
+      "alt": "Dwie kratki: przewodniczący i skarbnik",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "przew."
+           },
+           {
+            "n": "?",
+            "top": "skarbnik"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$36$",
+      "$11$",
+      "$12$",
+      "$30$"
+     ],
+     "answer": 3,
+     "explanation": "Przewodniczący: $6$. Skarbnik: zostało $5$. Razem $6\\cdot5=30$. Wynik $36$ pozwala jednej osobie mieć dwie funkcje."
+    },
+    {
+     "id": "q3-2",
+     "question": "Kod ma $3$ **różne** cyfry od $0$ do $9$. Ile jest takich kodów?",
+     "sketch": {
+      "alt": "Trzy kratki na różne cyfry",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1000$",
+      "$504$",
+      "$720$",
+      "$30$"
+     ],
+     "answer": 2,
+     "explanation": "$10\\cdot9\\cdot8=720$. W kodzie zero może stać z przodu. Wynik $1000$ pozwala powtarzać cyfry."
+    },
+    {
+     "id": "q3-3",
+     "question": "Które słowa mówią, że w następnej kratce ma być o jeden mniej?",
+     "options": [
+      "„cyfry mogą się powtarzać”",
+      "„cyfry się nie powtarzają”",
+      "„kolejność jest ważna”",
+      "„za każdym razem”"
+     ],
+     "answer": 1,
+     "explanation": "Gdy znak użyty raz nie może wrócić, zostaje o jeden mniej."
+    }
+   ]
+  },
+  {
+   "id": "warunek",
+   "title": "Najpierw miejsce z warunkiem",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-warunek.svg",
+     "alt": "Trzy kratki, pierwsza z warunkiem ma 2 możliwości, następne 4 i 3.",
+     "caption": "Pomarańczowa kratka ma warunek, więc zaczynasz od niej."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem jedno miejsce jest **wybredne**. Na przykład: kod ma zaczynać się od samogłoski. Albo na końcu ma stać cyfra parzysta.\n\nZasada: **zacznij od wybrednej kratki**. Potem zrób resztę.\n\n![Przepis: kratki, najpierw kratka z warunkiem, potem reszta, na końcu mnożenie.](/rysunki/kombinatoryka/s-regula-mnozenia-najpierw-1.svg \"Cztery kroki, które działają prawie zawsze.\")\n\nPrzykład. Masz litery A, B, C, D, E. Układasz kod z trzech **różnych** liter. Pierwsza ma być samogłoską, czyli A albo E.\n\n![Kod z trzech różnych liter zaczynający się od samogłoski: 2 razy 4 razy 3 to 24.](/rysunki/kombinatoryka/s-regula-mnozenia-samog-1.svg \"Kratkę z warunkiem wypełniasz najpierw.\")\n\nDlaczego tak? Gdybyś zaczął od końca, nie wiesz, ile samogłosek zostanie na początek. A tak wszystko jest jasne.",
+   "table": {
+    "headers": [
+     "Warunek",
+     "Od czego zacząć"
+    ],
+    "rows": [
+     [
+      "zaczyna się od samogłoski",
+      "od pierwszej kratki"
+     ],
+     [
+      "kończy się cyfrą parzystą",
+      "od ostatniej kratki"
+     ],
+     [
+      "w środku stoi szef",
+      "od środkowej kratki"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ćwicz warunki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań na kody lub ustawienia, w których jedno miejsce ma specjalny warunek. Zawsze najpierw zapytaj, od której kratki zacznę."
+    },
+    {
+     "label": "Pokaż zły i dobry sposób",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na jednym przykładzie, co się psuje, gdy nie zacznę od miejsca z warunkiem. Potem daj mi podobne zadanie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Kolejność wypełniania kratek wybierasz Ty. **Najpierw kratka z warunkiem**, potem reszta."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Kod to litera A lub B, a po niej $2$ dowolne cyfry (mogą się powtarzać). Ile jest kodów?",
+     "sketch": {
+      "alt": "Kratki: litera, cyfra, cyfra",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "litera"
+           },
+           {
+            "n": "?",
+            "top": "cyfra"
+           },
+           {
+            "n": "?",
+            "top": "cyfra"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$200$",
+      "$180$",
+      "$22$",
+      "$100$"
+     ],
+     "answer": 0,
+     "explanation": "Kratki: $2\\cdot10\\cdot10=200$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Z cyfr $1$, $2$, $3$, $4$, $5$ układasz kod z $3$ **różnych** cyfr. Ostatnia ma być parzysta. Ile jest kodów?",
+     "sketch": {
+      "alt": "Trzy kratki, ostatnia ma być parzysta",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3.",
+            "pod": "parzysta",
+            "color": "wynik"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$60$",
+      "$50$",
+      "$24$",
+      "$40$"
+     ],
+     "answer": 2,
+     "explanation": "Zaczynasz od końca: $2$ lub $4$, czyli $2$ możliwości. Potem $4$ i $3$. Razem $4\\cdot3\\cdot2=24$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Pięć osób siada w rzędzie na $5$ krzesłach. Pan Jan musi siedzieć na środku. Od czego zaczynasz?",
+     "options": [
+      "od pierwszego krzesła",
+      "od ostatniego krzesła",
+      "od środkowego krzesła",
+      "od obu końców"
+     ],
+     "answer": 2,
+     "explanation": "Środek jest wybredny: tam jest tylko $1$ możliwość. Reszta to $4\\cdot3\\cdot2\\cdot1=24$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: hasła, tablice i kostka",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-ciekawostki.svg",
+     "alt": "Cztery kratki po 26 liter dają 456 976 haseł.",
+     "caption": "Same małe litery i już prawie pół miliona haseł."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "*To dodatek. Pokazuje, do czego przydaje się reguła mnożenia.*\n\n- **Dlaczego hasło ma być długie?** Każdy nowy znak dokłada kratkę. A każda kratka mnoży liczbę haseł.\n\n![Liczba kodów: 10 tysięcy dla 4 cyfr, milion dla 6 cyfr, 100 milionów dla 8 cyfr.](/rysunki/kombinatoryka/s-regula-mnozenia-sila-1.svg \"Długie hasło trudno zgadnąć.\")\n\n- **Tablice rejestracyjne.** Dzięki literom i cyfrom w kratkach starcza numerów dla milionów aut.\n- **Kłódka z trzema kółkami.** Ma tylko $1000$ szyfrów. Gdy sprawdzasz jeden co sekundę, otworzysz ją najpóźniej po około $17$ minutach.\n- **DNA.** To długi napis z $4$ liter: A, C, G, T. Napisów z $10$ liter jest ponad milion.",
+   "aiPrompts": [
+    {
+     "label": "Jak silne jest hasło?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi, jak liczba możliwych haseł zależy od długości i od rodzaju znaków. Daj mi trzy porównania do policzenia. Nie proś mnie o moje prawdziwe hasła."
+    },
+    {
+     "label": "Kombinatoryka w DNA",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi prosto, ile jest napisów z liter A, C, G, T o długości 2, 3 i 4. Niech policzę je sam, a Ty sprawdź."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Kłódka ma $4$ kółka. Na każdym są cyfry od $1$ do $6$. Ile jest szyfrów?",
+     "options": [
+      "$1296$",
+      "$4096$",
+      "$24$",
+      "$360$"
+     ],
+     "answer": 0,
+     "explanation": "$6\\cdot6\\cdot6\\cdot6=1296$. Wynik $4096=4^6$ to pomylone kółka z cyframi."
+    },
+    {
+     "id": "q5-2",
+     "question": "Do hasła z samych cyfr dopisujesz jedną cyfrę. Ile razy więcej jest teraz haseł?",
+     "options": [
+      "$2$ razy",
+      "o $10$ więcej",
+      "$9$ razy",
+      "$10$ razy"
+     ],
+     "answer": 3,
+     "explanation": "Dochodzi kratka z $10$ możliwościami, więc mnożysz przez $10$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Ile jest napisów z $3$ liter wybieranych z A, C, G, T, jeśli litery mogą się powtarzać?",
+     "options": [
+      "$81$",
+      "$24$",
+      "$64$",
+      "$12$"
+     ],
+     "answer": 2,
+     "explanation": "$4\\cdot4\\cdot4=64$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-mnozenia-pulapki.svg",
+     "alt": "Źle: 4 razy 4 razy 4. Dobrze dla różnych cyfr: 4 razy 3 razy 2.",
+     "caption": "Przeczytaj jeszcze raz: wolno powtarzać czy nie?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Te pomyłki zdarzają się najczęściej:\n\n![Trzy zupy i cztery dania: 12 obiadów, nie 7. Część 1 z 2.](/rysunki/kombinatoryka/s-regula-mnozenia-z1-1.svg \"3 zupy i 4 dania. Bierzesz zupę i danie.\")![Trzy zupy i cztery dania: 12 obiadów, nie 7. Część 2 z 2.](/rysunki/kombinatoryka/s-regula-mnozenia-z1-2.svg)\n\n![Kod z trzech miejsc i pięciu liter: 5 do potęgi 3, a nie 3 do potęgi 5. Część 1 z 2.](/rysunki/kombinatoryka/s-regula-mnozenia-z2-1.svg \"Kod: 3 miejsca, 5 liter do wyboru, wolno powtarzać.\")![Kod z trzech miejsc i pięciu liter: 5 do potęgi 3, a nie 3 do potęgi 5. Część 2 z 2.](/rysunki/kombinatoryka/s-regula-mnozenia-z2-2.svg)\n\n1. **Dodawanie zamiast mnożenia.** Jedno **i** drugie to mnożenie.\n2. **Zła potęga.** Na dole możliwości, na górze miejsca.\n3. **Zapomniane „różne”.** Podkreśl to słowo w zadaniu.\n4. **Dziewięć cyfr zamiast dziesięciu.** Zero to też cyfra.\n5. **Zły początek.** Zacznij od kratki z warunkiem.\n\n**Dobry sposób:** zawsze narysuj kratki. To zajmuje $5$ sekund i ratuje punkt.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "zupa i danie: $3+4$",
+      "$3\\cdot4$",
+      "do każdej zupy każde danie"
+     ],
+     [
+      "$3$ miejsca, $5$ liter: $3^5$",
+      "$5^3$",
+      "na każdym miejscu $5$ liter"
+     ],
+     [
+      "różne cyfry: $10\\cdot10\\cdot10$",
+      "$10\\cdot9\\cdot8$",
+      "cyfra użyta nie wraca"
+     ],
+     [
+      "cyfr od $0$ do $9$ jest $9$",
+      "$10$",
+      "zero też liczymy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu zadania na regułę mnożenia, czasem dobrym, czasem z typowym błędem. Ja mówię, co jest źle. 6 rund."
+    },
+    {
+     "label": "Test z pułapkami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła mnożenia w kombinatoryce: kratki na kolejne miejsca, kody z powtórzeniami i bez powtórzeń. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD z kodów i reguły mnożenia, z błędnymi odpowiedziami z typowych pomyłek. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Ile jest kodów z $4$ **różnych** cyfr wybranych z $1$, $2$, $3$, $4$, $5$, $6$?",
+     "sketch": {
+      "alt": "Cztery kratki na różne cyfry",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           },
+           {
+            "n": "?",
+            "top": "4."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1296$",
+      "$360$",
+      "$4096$",
+      "$24$"
+     ],
+     "answer": 1,
+     "explanation": "$6\\cdot5\\cdot4\\cdot3=360$. Wynik $1296$ to $6^4$, czyli z powtórzeniami."
+    },
+    {
+     "id": "q6-2",
+     "question": "Test ma $10$ pytań. Na każde są $3$ odpowiedzi. Na ile sposobów można go wypełnić?",
+     "options": [
+      "$10^3$",
+      "$30$",
+      "$13$",
+      "$3^{10}$"
+     ],
+     "answer": 3,
+     "explanation": "Miejsc jest $10$, na każdym $3$ możliwości. Na dole potęgi stoi $3$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Jedziesz z A do B jedną z $3$ dróg, a z B do C jedną z $4$ dróg. Ile jest tras z A do C przez B?",
+     "sketch": {
+      "alt": "Drogi z A do B i z B do C",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "A → B"
+           },
+           {
+            "n": "?",
+            "top": "B → C",
+            "color": "r"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$7$",
+      "$81$",
+      "$3$",
+      "$12$"
+     ],
+     "answer": 3,
+     "explanation": "Najpierw jedna droga **i** potem druga: $3\\cdot4=12$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Kanapka z trzech wyborów",
+   "problem": "W barze składasz kanapkę. Wybierasz jedno z $3$ pieczyw, jeden z $4$ serów i jeden z $5$ sosów. Ile różnych kanapek możesz zamówić?",
+   "steps": [
+    {
+     "explain": "Pieczywo: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Ser: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Sos: masz tu 5 możliwości do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot4\\cdot5=60$"
+    }
+   ],
+   "answer": "$60$ kanapek",
+   "sketch": {
+    "alt": "Kratki: 3 razy 4 razy 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "3",
+          "top": "pieczywo"
+         },
+         {
+          "n": "4",
+          "top": "ser"
+         },
+         {
+          "n": "5",
+          "top": "sos"
+         }
+        ],
+        "result": "= 60"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Szyfr do sejfu",
+   "problem": "Szyfr do sejfu ma $5$ znaków. Każdy znak to jedna z liter A, B, C. Litery mogą się powtarzać. Ile jest różnych szyfrów?",
+   "steps": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 3 litery.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot3\\cdot3\\cdot3\\cdot3=243$"
+    }
+   ],
+   "answer": "$243$ szyfry",
+   "sketch": {
+    "alt": "Kratki: 3 razy 3 razy 3 razy 3 razy 3",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "3",
+          "top": "1."
+         },
+         {
+          "n": "3",
+          "top": "2."
+         },
+         {
+          "n": "3",
+          "top": "3."
+         },
+         {
+          "n": "3",
+          "top": "4."
+         },
+         {
+          "n": "3",
+          "top": "5."
+         }
+        ],
+        "result": "= 243"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Podium w biegu",
+   "problem": "W biegu startuje $10$ osób. Nikt nie zajmuje miejsca razem z inną osobą. Na ile sposobów można obsadzić miejsca pierwsze, drugie i trzecie?",
+   "steps": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 10 osób.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 9 z 10 osób.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 8 z 10 osób.",
+     "work": "$8$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$10\\cdot9\\cdot8=720$"
+    }
+   ],
+   "answer": "$720$ sposobów",
+   "sketch": {
+    "alt": "Kratki: 10 razy 9 razy 8",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "10",
+          "top": "1."
+         },
+         {
+          "n": "9",
+          "top": "2."
+         },
+         {
+          "n": "8",
+          "top": "3."
+         }
+        ],
+        "result": "= 720"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Kod zaczyna się od samogłoski",
+   "problem": "Z liter A, E, K, M, R, T układamy kod z $4$ **różnych** liter. Kod zaczyna się od samogłoski. Ile jest takich kodów?",
+   "steps": [
+    {
+     "explain": "Pierwsza litera: ma być samogłoską: A lub E. Od tej kratki zaczynamy.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Litera 2: zostaje 5 z 6 liter, bo litery są różne.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Litera 3: zostają 4 z 6 liter, bo litery są różne.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Litera 4: zostają 3 z 6 liter, bo litery są różne.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot5\\cdot4\\cdot3=120$"
+    }
+   ],
+   "answer": "$120$ kodów",
+   "sketch": {
+    "alt": "Kratki: 2 razy 5 razy 4 razy 3",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "2",
+          "top": "1."
+         },
+         {
+          "n": "5",
+          "top": "2."
+         },
+         {
+          "n": "4",
+          "top": "3."
+         },
+         {
+          "n": "3",
+          "top": "4."
+         }
+        ],
+        "result": "= 120"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Zdjęcie z trenerem",
+   "problem": "Trener i $4$ zawodników ustawiają się w rzędzie do zdjęcia. Trener stoi dokładnie na środku. Na ile sposobów mogą się ustawić?",
+   "steps": [
+    {
+     "explain": "Miejsce 3: tu siedzi trener. Od tej kratki zaczynamy.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Miejsce 1: zostało 4 osoby do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: zostało 3 osoby do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: zostało 2 osoby do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 5: zostało 1 osoba do wyboru.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot1\\cdot2\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ sposoby",
+   "sketch": {
+    "alt": "Kratki: 4 razy 3 razy 1 razy 2 razy 1",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "4",
+          "top": "1."
+         },
+         {
+          "n": "3",
+          "top": "2."
+         },
+         {
+          "n": "1",
+          "top": "3."
+         },
+         {
+          "n": "2",
+          "top": "4."
+         },
+         {
+          "n": "1",
+          "top": "5."
+         }
+        ],
+        "result": "= 24"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ile było dodatków?",
+   "problem": "Pizzeria ma $6$ rodzajów ciasta i kilka dodatków. Bierzesz jedno ciasto i jeden dodatek. Można zamówić $42$ różne pizze. Ile jest dodatków?",
+   "steps": [
+    {
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "work": "$6\\cdot n=42$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "work": "$n=42:6=7$"
+    }
+   ],
+   "answer": "$7$ dodatków",
+   "sketch": {
+    "alt": "Jedna kratka jest nieznana",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "6",
+          "top": "znamy"
+         },
+         {
+          "n": "?",
+          "top": "szukamy",
+          "color": "wynik"
+         }
+        ],
+        "result": "= 42"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Sklep sprzedaje kubki w $5$ kolorach i $3$ wielkościach. Ile jest różnych kubków?",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Kolor: masz tu 5 możliwości do wyboru. Wielkość: masz tu 3 możliwości do wyboru. Razem: $5\\cdot3=15$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: kolor, wielk.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kolor"
+         },
+         {
+          "n": "?",
+          "top": "wielk."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Obiad to zupa, danie i deser. Do wyboru są $2$ zupy, $6$ dań i $3$ desery. Ile różnych obiadów można zamówić?",
+   "options": {
+    "A": "$11$",
+    "B": "$36$",
+    "C": "$18$",
+    "D": "$47$"
+   },
+   "answer": "B",
+   "explanation": "Zupa: masz tu 2 możliwości do wyboru. Danie: masz tu 6 możliwości do wyboru. Deser: masz tu 3 możliwości do wyboru. Razem: $2\\cdot6\\cdot3=36$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: zupa, danie, deser",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "zupa"
+         },
+         {
+          "n": "?",
+          "top": "danie"
+         },
+         {
+          "n": "?",
+          "top": "deser"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Szyfr do szafki ma $3$ cyfry. Każda to jedna z cyfr od $0$ do $9$. Cyfry mogą się powtarzać. Ile jest szyfrów?",
+   "answer": 1000,
+   "answerLatex": "$1000$",
+   "explanation": "Każde miejsce: za każdym razem masz do wyboru 10 cyfr. Razem: $10\\cdot10\\cdot10=1000$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kod ma $4$ znaki. Każdy znak to jedna z cyfr: $2$, $4$, $6$. Cyfry mogą się powtarzać. Ile jest takich kodów?",
+   "options": {
+    "A": "$3^4$",
+    "B": "$4^3$",
+    "C": "$3\\cdot4$",
+    "D": "$3\\cdot2\\cdot1$"
+   },
+   "answer": "A",
+   "explanation": "Każde miejsce: za każdym razem masz do wyboru 3 cyfry. Razem: $3\\cdot3\\cdot3\\cdot3=81$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Flaga ma trzy poziome pasy. Każdy pas ma inny kolor. Do wyboru jest $6$ kolorów. Ile różnych flag można zrobić?",
+   "answer": 120,
+   "answerLatex": "$120$",
+   "explanation": "Miejsce 1: masz do wyboru 6 kolorów. Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 kolorów. Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 kolorów. Razem: $6\\cdot5\\cdot4=120$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z klasy liczącej $25$ osób wybierasz gospodarza i jego zastępcę. Na ile sposobów można to zrobić?",
+   "options": {
+    "A": "$25\\cdot25$",
+    "B": "$25+24$",
+    "C": "$25\\cdot2$",
+    "D": "$25\\cdot24$"
+   },
+   "answer": "D",
+   "explanation": "Miejsce 1: masz do wyboru 25 osób. Miejsce 2: nie wolno powtarzać, więc zostaje 24 z 25 osób. Razem: $25\\cdot24=600$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Z Zielonej do Białej prowadzą $4$ drogi, a z Białej do Czarnej $5$ dróg. Ile jest różnych tras z Zielonej do Czarnej przez Białą?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Droga z Zielonej do Białej: masz tu 4 możliwości do wyboru. Droga z Białej do Czarnej: masz tu 5 możliwości do wyboru. Razem: $4\\cdot5=20$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: Z → B, B → C",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "Z → B"
+         },
+         {
+          "n": "?",
+          "top": "B → C"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z liter A, B, C, D, E, F układasz kod z $3$ **różnych** liter. Kod zaczyna się od samogłoski. Ile jest takich kodów?",
+   "options": {
+    "A": "$120$",
+    "B": "$216$",
+    "C": "$40$",
+    "D": "$72$"
+   },
+   "answer": "C",
+   "explanation": "Pierwsza litera: ma być samogłoską: A lub E. Od tej kratki zaczynamy. Litera 2: zostaje 5 z 6 liter, bo litery są różne. Litera 3: zostają 4 z 6 liter, bo litery są różne. Razem: $2\\cdot5\\cdot4=40$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z cyfr od $1$ do $7$ układasz kod z $3$ **różnych** cyfr. Ostatnia cyfra jest parzysta. Ile jest takich kodów?",
+   "answer": 90,
+   "answerLatex": "$90$",
+   "explanation": "Ostatnie miejsce: ma być parzysta: 2, 4 lub 6. Od tej kratki zaczynamy. Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 6. Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostaje 5. Razem: $6\\cdot5\\cdot3=90$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rozważamy kody z $5$ znaków. Każda z cyfr $2$, $3$, $5$, $7$, $9$ występuje w kodzie dokładnie jeden raz. Ile jest takich kodów?",
+   "options": {
+    "A": "$120$",
+    "B": "$25$",
+    "C": "$3125$",
+    "D": "$15$"
+   },
+   "answer": "A",
+   "explanation": "Miejsce 1: masz do wyboru 5 cyfr. Miejsce 2: nie wolno powtarzać, więc zostają 4 z 5 cyfr. Miejsce 3: nie wolno powtarzać, więc zostają 3 z 5 cyfr. Miejsce 4: nie wolno powtarzać, więc zostają 2 z 5 cyfr. Miejsce 5: nie wolno powtarzać, więc zostaje 1 z 5 cyfr. Razem: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzucasz kostką trzy razy i zapisujesz po kolei liczby oczek. Ile jest możliwych wyników?",
+   "answer": 216,
+   "answerLatex": "$216$",
+   "explanation": "Każde miejsce: za każdym razem masz do wyboru 6 wyników. Razem: $6\\cdot6\\cdot6=216$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Hotel oznacza pokoje literą i cyfrą. Cyfr jest $9$. Oznaczeń wystarcza dokładnie na $72$ pokoje. Ilu liter używa hotel?",
+   "answer": 8,
+   "answerLatex": "$8$",
+   "explanation": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki. Dzielimy obie strony przez znaną liczbę. Razem: $n=72:9=8$.",
+   "sketch": {
+    "alt": "Jedna kratka jest nieznana",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "znamy"
+         },
+         {
+          "n": "?",
+          "top": "szukamy",
+          "color": "wynik"
+         }
+        ],
+        "result": "= 72"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Numer w szatni to jedna z $4$ liter, a po niej dwie cyfry od $0$ do $9$ (mogą się powtarzać). Ile jest różnych numerów?",
+   "options": {
+    "A": "$400$",
+    "B": "$360$",
+    "C": "$24$",
+    "D": "$324$"
+   },
+   "answer": "A",
+   "explanation": "Litera: masz tu 4 możliwości do wyboru. Pierwsza cyfra: masz tu 10 możliwości do wyboru. Druga cyfra: masz tu 10 możliwości do wyboru. Razem: $4\\cdot10\\cdot10=400$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: litera, cyfra, cyfra",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "litera"
+         },
+         {
+          "n": "?",
+          "top": "cyfra"
+         },
+         {
+          "n": "?",
+          "top": "cyfra"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Sześć osób, a wśród nich Ola, ustawia się w kolejce. Ola stoi pierwsza. Na ile sposobów mogą się ustawić?",
+   "answer": 120,
+   "answerLatex": "$120$",
+   "explanation": "Miejsce 1: tu siedzi Ola. Od tej kratki zaczynamy. Miejsce 2: zostało 5 osób do wyboru. Miejsce 3: zostało 4 osoby do wyboru. Miejsce 4: zostało 3 osoby do wyboru. Miejsce 5: zostało 2 osoby do wyboru. Miejsce 6: zostało 1 osoba do wyboru. Razem: $1\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z liter A, E, O, K, L, M układamy napis z $3$ **różnych** liter. Napis zaczyna się od samogłoski. Ile jest takich napisów?",
+   "solution": [
+    {
+     "explain": "Pierwsza litera: ma być samogłoską: A, E lub O. Od tej kratki zaczynamy.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Litera 2: zostaje 5 z 6 liter, bo litery są różne.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Litera 3: zostają 4 z 6 liter, bo litery są różne.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot5\\cdot4=60$"
+    }
+   ],
+   "answer": "$60$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: pierwsza litera?",
+     "explain": "Pierwsza litera: ma być samogłoską: A, E lub O. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: litera 2?",
+     "explain": "Litera 2: zostaje 5 z 6 liter, bo litery są różne.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: litera 3?",
+     "explain": "Litera 3: zostają 4 z 6 liter, bo litery są różne.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 60
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Hasło ma $4$ **różne** cyfry wybrane z cyfr od $1$ do $9$. Ostatnia cyfra jest nieparzysta. Ile jest takich haseł?",
+   "solution": [
+    {
+     "explain": "Ostatnie miejsce: ma być nieparzysta: 1, 3, 5, 7 lub 9. Od tej kratki zaczynamy.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 8.",
+     "work": "$8$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostaje 7.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: jedna cyfra stoi już na końcu, a 2 przed nią. Zostaje 6.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$8\\cdot7\\cdot6\\cdot5=1680$"
+    }
+   ],
+   "answer": "$1680$ haseł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $7$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $1680$ haseł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: ostatnie miejsce?",
+     "explain": "Ostatnie miejsce: ma być nieparzysta: 1, 3, 5, 7 lub 9. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 8.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostaje 7.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: jedna cyfra stoi już na końcu, a 2 przed nią. Zostaje 6.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1680
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Babcia i $5$ wnuków siadają na ławce w rzędzie. Babcia siada na czwartym miejscu od lewej. Na ile sposobów mogą usiąść?",
+   "solution": [
+    {
+     "explain": "Miejsce 4: tu siedzi babcia. Od tej kratki zaczynamy.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Miejsce 1: zostało 5 osób do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: zostało 4 osoby do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: zostało 3 osoby do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 5: zostało 2 osoby do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 6: zostało 1 osoba do wyboru.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4\\cdot3\\cdot1\\cdot2\\cdot1=120$"
+    }
+   ],
+   "answer": "$120$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $120$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: tu siedzi babcia. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: zostało 5 osób do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: zostało 4 osoby do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: zostało 3 osoby do wyboru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 5?",
+     "explain": "Miejsce 5: zostało 2 osoby do wyboru.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 6?",
+     "explain": "Miejsce 6: zostało 1 osoba do wyboru.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 120
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Kwiaciarnia robi bukiety. Wybierasz jeden z $4$ kwiatów, jedną z $3$ wstążek i jeden z $2$ papierów. Ile różnych bukietów możesz zamówić?",
+   "solution": [
+    {
+     "explain": "Kwiat: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Wstążka: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Papier: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot2=24$"
+    }
+   ],
+   "answer": "$24$ bukiety",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ bukiety."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: kwiat?",
+     "explain": "Kwiat: masz tu 4 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: wstążka?",
+     "explain": "Wstążka: masz tu 3 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: papier?",
+     "explain": "Papier: masz tu 2 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: kwiat, wstążka, papier",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kwiat"
+         },
+         {
+          "n": "?",
+          "top": "wstążka"
+         },
+         {
+          "n": "?",
+          "top": "papier"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na obozie rano wybierasz jeden z $5$ sportów, a po południu jeden z $4$ warsztatów. Ile różnych planów dnia możesz ułożyć?",
+   "solution": [
+    {
+     "explain": "Sport: masz tu 5 możliwości do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Warsztat: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4=20$"
+    }
+   ],
+   "answer": "$20$ planów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ planów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: sport?",
+     "explain": "Sport: masz tu 5 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: warsztat?",
+     "explain": "Warsztat: masz tu 4 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: rano, popołud.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "rano"
+         },
+         {
+          "n": "?",
+          "top": "popołud."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Awatar w grze ma jedną z $6$ fryzur, jeden z $5$ strojów i jeden z $3$ kolorów oczu. Ile różnych awatarów możesz stworzyć?",
+   "solution": [
+    {
+     "explain": "Fryzura: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Strój: masz tu 5 możliwości do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Kolor oczu: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot3=90$"
+    }
+   ],
+   "answer": "$90$ awatarów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $90$ awatarów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: fryzura?",
+     "explain": "Fryzura: masz tu 6 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: strój?",
+     "explain": "Strój: masz tu 5 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: kolor oczu?",
+     "explain": "Kolor oczu: masz tu 3 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 90
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: fryzura, strój, oczy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "fryzura"
+         },
+         {
+          "n": "?",
+          "top": "strój"
+         },
+         {
+          "n": "?",
+          "top": "oczy"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą, potem kostką, a na końcu losujesz jedną z $5$ kart. Ile jest możliwych wyników?",
+   "solution": [
+    {
+     "explain": "Moneta: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Kostka: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Karta: masz tu 5 możliwości do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot6\\cdot5=60$"
+    }
+   ],
+   "answer": "$60$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: moneta?",
+     "explain": "Moneta: masz tu 2 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: kostka?",
+     "explain": "Kostka: masz tu 6 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: karta?",
+     "explain": "Karta: masz tu 5 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 60
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: moneta, kostka, karta",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "moneta"
+         },
+         {
+          "n": "?",
+          "top": "kostka"
+         },
+         {
+          "n": "?",
+          "top": "karta"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Z Zielonej do Białej prowadzą $3$ drogi, a z Białej do Czarnej $6$ dróg. Ile jest różnych tras z Zielonej do Czarnej przez Białą?",
+   "solution": [
+    {
+     "explain": "Droga z Zielonej do Białej: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Droga z Białej do Czarnej: masz tu 6 możliwości do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot6=18$"
+    }
+   ],
+   "answer": "$18$ tras",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$ tras."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: droga z Zielonej do Białej?",
+     "explain": "Droga z Zielonej do Białej: masz tu 3 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: droga z Białej do Czarnej?",
+     "explain": "Droga z Białej do Czarnej: masz tu 6 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: Z → B, B → C",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "Z → B"
+         },
+         {
+          "n": "?",
+          "top": "B → C"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Z Zielonej do Białej prowadzą $4$ drogi, a z Białej do Czarnej $7$ dróg. Ile jest różnych tras z Zielonej do Czarnej przez Białą?",
+   "solution": [
+    {
+     "explain": "Droga z Zielonej do Białej: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Droga z Białej do Czarnej: masz tu 7 możliwości do wyboru.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot7=28$"
+    }
+   ],
+   "answer": "$28$ tras",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $28$ tras."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: droga z Zielonej do Białej?",
+     "explain": "Droga z Zielonej do Białej: masz tu 4 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: droga z Białej do Czarnej?",
+     "explain": "Droga z Białej do Czarnej: masz tu 7 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 28
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: Z → B, B → C",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "Z → B"
+         },
+         {
+          "n": "?",
+          "top": "B → C"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Hasło ma $3$ litery wybrane z liter A, B, C, D, E. Litery mogą się powtarzać. Ile jest takich haseł?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 5 liter.",
+     "work": "po $5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot5\\cdot5=125$"
+    }
+   ],
+   "answer": "$125$ haseł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $125$ haseł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 5 liter.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 125
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Test ma $6$ zdań. Przy każdym wpisujesz „prawda” albo „fałsz”. Na ile sposobów można wypełnić test?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 odpowiedzi.",
+     "work": "po $2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot2\\cdot2\\cdot2\\cdot2\\cdot2=64$"
+    }
+   ],
+   "answer": "$64$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $64$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4., 5., 6.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 odpowiedzi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 64
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Szyfr do kłódki ma $4$ kółka. Na każdym są cyfry od $1$ do $5$. Ile jest szyfrów?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 5 cyfr.",
+     "work": "po $5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot5\\cdot5\\cdot5=625$"
+    }
+   ],
+   "answer": "$625$ szyfrów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $625$ szyfrów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 5 cyfr.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 625
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Malujesz drabinę, która ma $4$ szczeble. Każdy szczebel może być czerwony, zielony albo biały. Kolory mogą się powtarzać. Na ile sposobów możesz pomalować szczeble?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 3 kolory.",
+     "work": "po $3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot3\\cdot3\\cdot3=81$"
+    }
+   ],
+   "answer": "$81$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $81$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 3 kolory.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Quiz ma $4$ pytania. Przy każdym zaznaczasz jedną z odpowiedzi A, B, C, D. Na ile sposobów można wypełnić quiz?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 4 odpowiedzi.",
+     "work": "po $4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot4\\cdot4\\cdot4=256$"
+    }
+   ],
+   "answer": "$256$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $256$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 4 odpowiedzi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 256
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pukasz szyfrem: $5$ sygnałów, każdy jest krótki albo długi. Ile różnych szyfrów możesz wystukać?",
+   "solution": [
+    {
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 rodzaje sygnału.",
+     "work": "po $2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot2\\cdot2\\cdot2\\cdot2=32$"
+    }
+   ],
+   "answer": "$32$ szyfry",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: po $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $32$ szyfry."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na każdym z tych miejsc: 1., 2., 3., 4., 5.?",
+     "explain": "Każde miejsce: za każdym razem masz do wyboru 2 rodzaje sygnału.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "powtorki",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody z powtórzeniami. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z $7$ uczniów wybierasz trzech: jeden ściera tablicę, drugi podlewa kwiaty, trzeci otwiera okna. Na ile sposobów możesz rozdać te zadania?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 7 uczniów.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 6 z 7 uczniów.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 5 z 7 uczniów.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$7\\cdot6\\cdot5=210$"
+    }
+   ],
+   "answer": "$210$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $210$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 7 uczniów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 6 z 7 uczniów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 5 z 7 uczniów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 210
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody bez powtórzeń. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Z $9$ filmów wybierasz jeden na piątek i inny na sobotę. Na ile sposobów możesz to zrobić?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 9 filmów.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 8 z 9 filmów.",
+     "work": "$8$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$9\\cdot8=72$"
+    }
+   ],
+   "answer": "$72$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $72$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 9 filmów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 8 z 9 filmów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 72
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody bez powtórzeń. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kod ma $4$ **różne** litery wybrane z liter K, L, M, N, P, R, S. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 7 liter.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 6 z 7 liter.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 5 z 7 liter.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 4 z 7 liter.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$7\\cdot6\\cdot5\\cdot4=840$"
+    }
+   ],
+   "answer": "$840$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $5$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $840$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 7 liter.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 6 z 7 liter.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 5 z 7 liter.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 4 z 7 liter.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 840
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody bez powtórzeń. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W finale tańczy $12$ par. Na ile sposobów można rozdać złoty, srebrny i brązowy medal? Każda para może dostać najwyżej jeden medal.",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 12 par.",
+     "work": "$12$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 11 z 12 par.",
+     "work": "$11$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 10 z 12 par.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$12\\cdot11\\cdot10=1320$"
+    }
+   ],
+   "answer": "$1320$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $11$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $1320$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 12 par.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 11 z 12 par.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 10 z 12 par.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1320
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody bez powtórzeń. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na półce układasz w rzędzie $4$ książki wybrane z $6$ różnych książek. Na ile sposobów możesz to zrobić?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 6 książek.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 książek.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 książek.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 książek.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4\\cdot3=360$"
+    }
+   ],
+   "answer": "$360$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $360$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 6 książek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 książek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 książek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 książek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 360
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody bez powtórzeń. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kod ma $6$ znaków. Każda z liter A, B, C, D, E, F występuje w nim dokładnie raz. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 6 liter.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 liter.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 liter.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 liter.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 5: nie wolno powtarzać, więc zostają 2 z 6 liter.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 6: nie wolno powtarzać, więc zostaje 1 z 6 liter.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$"
+    }
+   ],
+   "answer": "$720$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $720$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 6 liter.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 liter.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 liter.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 liter.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 5?",
+     "explain": "Miejsce 5: nie wolno powtarzać, więc zostają 2 z 6 liter.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 6?",
+     "explain": "Miejsce 6: nie wolno powtarzać, więc zostaje 1 z 6 liter.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 720
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie",
+    "silnia"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z liter A, E, B, C, D układasz kod z $4$ **różnych** liter. Pierwsza litera jest samogłoską. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Pierwsza litera: ma być samogłoską: A lub E. Od tej kratki zaczynamy.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Litera 2: zostają 4 z 5 liter, bo litery są różne.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Litera 3: zostają 3 z 5 liter, bo litery są różne.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Litera 4: zostają 2 z 5 liter, bo litery są różne.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$2\\cdot4\\cdot3\\cdot2=48$"
+    }
+   ],
+   "answer": "$48$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: pierwsza litera?",
+     "explain": "Pierwsza litera: ma być samogłoską: A lub E. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: litera 2?",
+     "explain": "Litera 2: zostają 4 z 5 liter, bo litery są różne.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: litera 3?",
+     "explain": "Litera 3: zostają 3 z 5 liter, bo litery są różne.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: litera 4?",
+     "explain": "Litera 4: zostają 2 z 5 liter, bo litery są różne.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z liter A, I, O, T, W, Z układasz napis z $3$ liter. Litery **mogą się powtarzać**, ale pierwsza jest samogłoską. Ile jest takich napisów?",
+   "solution": [
+    {
+     "explain": "Pierwsza litera: ma być samogłoską: A, I lub O. Od tej kratki zaczynamy.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Litera 2: litery wolno powtarzać, więc masz wszystkie 6.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Litera 3: litery wolno powtarzać, więc masz wszystkie 6.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot6\\cdot6=108$"
+    }
+   ],
+   "answer": "$108$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $108$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: pierwsza litera?",
+     "explain": "Pierwsza litera: ma być samogłoską: A, I lub O. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: litera 2?",
+     "explain": "Litera 2: litery wolno powtarzać, więc masz wszystkie 6.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: litera 3?",
+     "explain": "Litera 3: litery wolno powtarzać, więc masz wszystkie 6.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 108
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z cyfr od $1$ do $6$ układasz kod z $4$ **różnych** cyfr. Ostatnia cyfra jest parzysta. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Ostatnie miejsce: ma być parzysta: 2, 4 lub 6. Od tej kratki zaczynamy.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostają 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: jedna cyfra stoi już na końcu, a 2 przed nią. Zostają 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$5\\cdot4\\cdot3\\cdot3=180$"
+    }
+   ],
+   "answer": "$180$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $180$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: ostatnie miejsce?",
+     "explain": "Ostatnie miejsce: ma być parzysta: 2, 4 lub 6. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 5.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostają 4.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: jedna cyfra stoi już na końcu, a 2 przed nią. Zostają 3.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 180
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z cyfr od $1$ do $8$ układasz kod z $3$ **różnych** cyfr. Ostatnia cyfra jest większa od $5$. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Ostatnie miejsce: ma być większa od 5: 6, 7 lub 8. Od tej kratki zaczynamy.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 7.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostaje 6.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$7\\cdot6\\cdot3=126$"
+    }
+   ],
+   "answer": "$126$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $126$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: ostatnie miejsce?",
+     "explain": "Ostatnie miejsce: ma być większa od 5: 6, 7 lub 8. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: jedna cyfra stoi już na końcu. Zostaje 7.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: jedna cyfra stoi już na końcu, a 1 przed nią. Zostaje 6.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 126
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pięć osób, a wśród nich Kuba, stoi w kolejce po lody. Kuba stoi na samym końcu. Na ile sposobów mogą stać?",
+   "solution": [
+    {
+     "explain": "Miejsce 5: tu siedzi Kuba. Od tej kratki zaczynamy.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Miejsce 1: zostało 4 osoby do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: zostało 3 osoby do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: zostało 2 osoby do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: zostało 1 osoba do wyboru.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$4\\cdot3\\cdot2\\cdot1\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 5?",
+     "explain": "Miejsce 5: tu siedzi Kuba. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: zostało 4 osoby do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: zostało 3 osoby do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: zostało 2 osoby do wyboru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: zostało 1 osoba do wyboru.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Drużyna z $7$ osób ustawia się w rzędzie. Kapitan stoi dokładnie na środku. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Miejsce 4: tu siedzi kapitan. Od tej kratki zaczynamy.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Miejsce 1: zostało 6 osób do wyboru.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: zostało 5 osób do wyboru.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: zostało 4 osoby do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 5: zostało 3 osoby do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Miejsce 6: zostało 2 osoby do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Miejsce 7: zostało 1 osoba do wyboru.",
+     "work": "$1$ możliwość"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4\\cdot1\\cdot3\\cdot2\\cdot1=720$"
+    }
+   ],
+   "answer": "$720$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $720$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: tu siedzi kapitan. Od tej kratki zaczynamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: zostało 6 osób do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: zostało 5 osób do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: zostało 4 osoby do wyboru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 5?",
+     "explain": "Miejsce 5: zostało 3 osoby do wyboru.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 6?",
+     "explain": "Miejsce 6: zostało 2 osoby do wyboru.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 7?",
+     "explain": "Miejsce 7: zostało 1 osoba do wyboru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 7,
+     "kind": "numeric",
+     "answer": 720
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4., 5., 6., 7.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         },
+         {
+          "n": "?",
+          "top": "7."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kody i ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Lodziarnia ma $4$ rodzaje wafli i kilka smaków lodów. Bierzesz jeden wafel i jedną gałkę. Możliwości jest $36$. Ile jest smaków?",
+   "solution": [
+    {
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "work": "$4\\cdot n=36$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "work": "$n=36:4=9$"
+    }
+   ],
+   "answer": "$9$ smaków",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot n=36$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$ smaków."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie pasuje do zadania?",
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4+n=36$"
+      },
+      {
+       "text": "$4\\cdot n=36$"
+      },
+      {
+       "text": "$n:4=36$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi szukana liczba?",
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Jedna kratka jest nieznana",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "4",
+          "top": "znamy"
+         },
+         {
+          "n": "?",
+          "top": "szukamy",
+          "color": "wynik"
+         }
+        ],
+        "result": "= 36"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Sklep ma buty w $5$ kolorach i w kilku rozmiarach. Każdy kolor jest w każdym rozmiarze. Różnych par jest $60$. Ile jest rozmiarów?",
+   "solution": [
+    {
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "work": "$5\\cdot n=60$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "work": "$n=60:5=12$"
+    }
+   ],
+   "answer": "$12$ rozmiarów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot n=60$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ rozmiarów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie pasuje do zadania?",
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5+n=60$"
+      },
+      {
+       "text": "$5\\cdot n=60$"
+      },
+      {
+       "text": "$n:5=60$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi szukana liczba?",
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Jedna kratka jest nieznana",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "5",
+          "top": "znamy"
+         },
+         {
+          "n": "?",
+          "top": "szukamy",
+          "color": "wynik"
+         }
+        ],
+        "result": "= 60"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Biblioteka znakuje półki literą i liczbą. Liter jest $6$, a oznaczeń $90$. Ile jest liczb?",
+   "solution": [
+    {
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "work": "$6\\cdot n=90$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "work": "$n=90:6=15$"
+    }
+   ],
+   "answer": "$15$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot n=90$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie pasuje do zadania?",
+     "explain": "Oznaczamy szukaną liczbę literą $n$ i zapisujemy kratki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$6+n=90$"
+      },
+      {
+       "text": "$6\\cdot n=90$"
+      },
+      {
+       "text": "$n:6=90$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi szukana liczba?",
+     "explain": "Dzielimy obie strony przez znaną liczbę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Jedna kratka jest nieznana",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "6",
+          "top": "znamy"
+         },
+         {
+          "n": "?",
+          "top": "szukamy",
+          "color": "wynik"
+         }
+        ],
+        "result": "= 90"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rejestracja na zawody ma literę A, B lub C, potem cyfrę od $1$ do $9$ i jeszcze jedną cyfrę od $0$ do $9$. Ile jest różnych numerów?",
+   "solution": [
+    {
+     "explain": "Litera: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Pierwsza cyfra: masz tu 9 możliwości do wyboru.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Druga cyfra: masz tu 10 możliwości do wyboru.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot9\\cdot10=270$"
+    }
+   ],
+   "answer": "$270$ numerów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $270$ numerów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: litera?",
+     "explain": "Litera: masz tu 3 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: pierwsza cyfra?",
+     "explain": "Pierwsza cyfra: masz tu 9 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile masz możliwości: druga cyfra?",
+     "explain": "Druga cyfra: masz tu 10 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 270
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: litera, 1–9, 0–9",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "litera"
+         },
+         {
+          "n": "?",
+          "top": "1–9"
+         },
+         {
+          "n": "?",
+          "top": "0–9"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W szkole jest $12$ dziewcząt i $10$ chłopców w kole teatralnym. Do głównych ról wybieramy jedną dziewczynę i jednego chłopca. Na ile sposobów?",
+   "solution": [
+    {
+     "explain": "Dziewczyna: masz tu 12 możliwości do wyboru.",
+     "work": "$12$ możliwości"
+    },
+    {
+     "explain": "Chłopiec: masz tu 10 możliwości do wyboru.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$12\\cdot10=120$"
+    }
+   ],
+   "answer": "$120$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $120$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: dziewczyna?",
+     "explain": "Dziewczyna: masz tu 12 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile masz możliwości: chłopiec?",
+     "explain": "Chłopiec: masz tu 10 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 120
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dziew., chłopiec",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dziew."
+         },
+         {
+          "n": "?",
+          "top": "chłopiec"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na zamku są $3$ bramy, potem $2$ mosty, a potem $4$ schody. Przechodzisz przez jedną bramę, jeden most i jedne schody. Ile jest różnych dróg do wieży?",
+   "solution": [
+    {
+     "explain": "Brama: masz tu 3 możliwości do wyboru.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Most: masz tu 2 możliwości do wyboru.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Schody: masz tu 4 możliwości do wyboru.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$3\\cdot2\\cdot4=24$"
+    }
+   ],
+   "answer": "$24$ drogi",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ drogi."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: brama?",
+     "explain": "Brama: masz tu 3 możliwości do wyboru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile masz możliwości: most?",
+     "explain": "Most: masz tu 2 możliwości do wyboru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile masz możliwości: schody?",
+     "explain": "Schody: masz tu 4 możliwości do wyboru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: brama, most, schody",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "brama"
+         },
+         {
+          "n": "?",
+          "top": "most"
+         },
+         {
+          "n": "?",
+          "top": "schody"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "gdy robisz jedno **i** drugie, mnożysz liczby możliwości z kolejnych kratek: $3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów"
+  },
+  "powtorki": {
+   "name": "Z powtórzeniami (karta CKE)",
+   "tex": "n^k",
+   "note": "$k$ miejsc, na każdym wolno dać każdą z $n$ rzeczy: PIN z $4$ cyfr to $10^4$"
+  },
+  "bez-powtorek": {
+   "name": "Bez powtórzeń (karta CKE)",
+   "tex": "n\\cdot(n-1)\\cdot\\ldots\\cdot(n-k+1)",
+   "note": "w każdej następnej kratce o jedną możliwość mniej: $3$ miejsca i $5$ różnych liter to $5\\cdot4\\cdot3$"
+  },
+  "silnia": {
+   "name": "Ustawienia w kolejce (karta CKE)",
+   "tex": "n!=1\\cdot2\\cdot\\ldots\\cdot n",
+   "note": "ustawiasz wszystkie $n$ różnych rzeczy: $4!=4\\cdot3\\cdot2\\cdot1=24$"
+  }
+ }
+}

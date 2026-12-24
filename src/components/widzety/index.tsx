@@ -18,6 +18,7 @@ import Podstawianie from "./Podstawianie";
 import MnozenieNawiasow from "./MnozenieNawiasow";
 import KwadratSumy from "./KwadratSumy";
 import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
+import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -72,6 +73,12 @@ export const WIDZETY: Record<string, ComponentType> = {
     return <OstroslupKaty tryb="sciana" />;
   },
   "bryly-podobne": BrylyPodobne,
+  "drzewko-mozliwosci": DrzewkoMozliwosci,
+  "fabryka-liczb": FabrykaLiczb,
+  "fabryka-kodow": function FabrykaKodow() {
+    return <FabrykaLiczb kod />;
+  },
+  "usciski-dloni": UsciskiDloni,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },
