@@ -1,0 +1,4214 @@
+{
+ "schemaVersion": 1,
+ "id": "prawdopodobienstwo-diagramy",
+ "title": "Dane z tabeli i z diagramu",
+ "module": {
+  "number": 12,
+  "title": "Rachunek prawdopodobieństwa i statystyka"
+ },
+ "estimatedMinutes": 65,
+ "ckeRequirements": [
+  "XII.2) oblicza średnią arytmetyczną, znajduje medianę i dominantę",
+  "I.6) wykorzystuje własności procentów"
+ ],
+ "examContext": "Prawie co roku na maturze jest diagram słupkowy, a pod nim pytanie o średnią, medianę lub dominantę. W maju 2025 za takie zadanie były 2 punkty i zrobiło je około 70% osób. Cała sztuka to pamiętać, co mówi wysokość słupka.",
+ "goals": [
+  "Odczytasz dane z tabeli i diagramu.",
+  "Policzysz średnią, gdy wartości się powtarzają.",
+  "Znajdziesz medianę i dominantę z diagramu.",
+  "Policzysz, jaki to procent wszystkich."
+ ],
+ "sections": [
+  {
+   "id": "odczyt",
+   "title": "Co mówi słupek?",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-odczyt.svg",
+     "alt": "Diagram słupkowy i tabela z tymi samymi danymi: ocena 1 dwie osoby, 2 pięć, 3 sześć, 4 cztery.",
+     "caption": "Diagram i tabela mówią to samo. Trójkę dostało $6$ osób."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Nauczycielka sprawdziła $20$ prac. Zamiast wypisywać $20$ ocen narysowała **diagram słupkowy**.\n\n![Diagram ocen: jedynek 2, dwójek 5, trójek 6, czwórek 4, piątek 2, szóstek 1. Część 1 z 2.](/rysunki/statystyka/s-stat-diagramy-dwa-1.svg \"Pomarańczowy słupek: ocenę 3 dostało 6 osób.\")![Diagram ocen: jedynek 2, dwójek 5, trójek 6, czwórek 4, piątek 2, szóstek 1. Część 2 z 2.](/rysunki/statystyka/s-stat-diagramy-dwa-2.svg)\n\nKażdy słupek mówi dwie rzeczy. **Na dole** jest ocena. **Wysokość** mówi, ile osób ją dostało.\n\nDiagram to po prostu skrócona lista:\n\n![Dwie jedynki, pięć dwójek, sześć trójek, cztery czwórki, dwie piątki i jedna szóstka.](/rysunki/statystyka/s-stat-diagramy-lista-1.svg \"Ten sam diagram zapisany jako zwykła lista.\")\n\n**Ile jest wszystkich danych?** Dodaj **wysokości** słupków: $2+5+6+4+2+1=20$. To zawsze pierwszy krok.\n\n**Dominanta** jest teraz najłatwiejsza: znajdź **najwyższy słupek** i przeczytaj, co jest **pod nim**. Tu dominanta to $3$.\n\nTabela działa tak samo. W jednej kolumnie jest wartość, a w drugiej ile razy występuje.",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Gdzie patrzysz",
+     "Tutaj"
+    ],
+    "rows": [
+     [
+      "jaka ocena?",
+      "podpis pod słupkiem",
+      "$1$ do $6$"
+     ],
+     [
+      "ile osób ją dostało?",
+      "wysokość słupka",
+      "$6$ osób ma $3$"
+     ],
+     [
+      "ile jest wszystkich ocen?",
+      "suma wysokości",
+      "$20$"
+     ],
+     [
+      "dominanta",
+      "podpis pod **najwyższym** słupkiem",
+      "$3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Czytamy diagram",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi słowami diagram słupkowy (na przykład liczba rodzeństwa w klasie). Zadawaj mi po jednym pytaniu: ile osób, ile wszystkich, jaka dominanta."
+    },
+    {
+     "label": "Z listy do diagramu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi listę 12 ocen. Ja mówię, jaką wysokość ma każdy słupek. Sprawdź mnie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Wysokość słupka to **ile razy**, a podpis pod słupkiem to **jaka wartość**. Nie zamieniaj ich."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Na diagramie jest liczba rodzeństwa. Ile osób ma **dwoje** rodzeństwa?",
+     "sketch": {
+      "alt": "Liczba rodzeństwa",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "0",
+          "y": 4
+         },
+         {
+          "x": "1",
+          "y": 7
+         },
+         {
+          "x": "2",
+          "y": 3
+         }
+        ],
+        "osX": "rodzeństwo",
+        "osY": "liczba osób"
+       }
+      ]
+     },
+     "options": [
+      "$2$",
+      "$7$",
+      "$3$",
+      "$14$"
+     ],
+     "answer": 2,
+     "explanation": "Patrzysz na słupek podpisany $2$. Jego wysokość to $3$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ten sam diagram. Ile osób zapytano?",
+     "sketch": {
+      "alt": "Liczba rodzeństwa",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "0",
+          "y": 4
+         },
+         {
+          "x": "1",
+          "y": 7
+         },
+         {
+          "x": "2",
+          "y": 3
+         }
+        ],
+        "osX": "rodzeństwo",
+        "osY": "liczba osób"
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$14$",
+      "$7$",
+      "$10$"
+     ],
+     "answer": 1,
+     "explanation": "$4+7+3=14$. Dodajesz wysokości słupków."
+    },
+    {
+     "id": "q1-3",
+     "question": "Jaka jest dominanta na tym diagramie?",
+     "sketch": {
+      "alt": "Liczba rodzeństwa",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "0",
+          "y": 4
+         },
+         {
+          "x": "1",
+          "y": 7
+         },
+         {
+          "x": "2",
+          "y": 3
+         }
+        ],
+        "osX": "rodzeństwo",
+        "osY": "liczba osób"
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$7$",
+      "$2$",
+      "$0$"
+     ],
+     "answer": 0,
+     "explanation": "Najwyższy słupek jest podpisany $1$. Siedem to jego wysokość."
+    }
+   ]
+  },
+  {
+   "id": "srednia",
+   "title": "Średnia z diagramu lub tabeli",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-srednia.svg",
+     "alt": "Diagram: ocena 2 raz, ocena 3 dwa razy, ocena 5 raz. Suma 13, średnia 3,25.",
+     "caption": "Trójka jest dwa razy, więc liczysz ją dwa razy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pięć osób dostało ocenę $2$. Nie musisz pisać $2+2+2+2+2$. Mnożysz: $2\\cdot5=10$.\n\n![Tabela ocen: 1 razy 2, 2 razy 5, 3 razy 6, 4 razy 4, 5 razy 2, 6 razy 1. Suma 62.](/rysunki/statystyka/s-stat-diagramy-srt-1.svg \"Zielona kolumna: ocena razy liczba osób.\")\n\n![Sześćdziesiąt dwa podzielić na dwadzieścia to 3,1.](/rysunki/statystyka/s-stat-diagramy-srk-1.svg \"Średnia ocen to 3,1.\")\n\n**Przepis:**\n\n1. **Ile danych?** Dodaj wysokości słupków.\n2. **Jaka suma?** Każdą wartość pomnóż przez wysokość jej słupka. Dodaj wyniki.\n3. **Podziel** sumę przez liczbę danych.\n\nTo jest ta sama średnia ważona, którą już znasz. Wagą jest „ile razy”.\n\n**Zwróć uwagę na zero.** Osoby z zerem nic nie dodają do sumy, ale **są liczone** jako osoby.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Jak to rozumieć",
+     "Tutaj"
+    ],
+    "rows": [
+     [
+      "suma wysokości",
+      "ile jest wszystkich danych",
+      "$20$"
+     ],
+     [
+      "wartość razy wysokość",
+      "ile daje cały słupek",
+      "$3\\cdot6=18$"
+     ],
+     [
+      "dzielenie",
+      "podział po równo",
+      "$62:20=3{,}1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Średnia z tabelki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 małe tabelki: wartość i ile razy występuje. Prowadź mnie: liczba danych, suma, dzielenie."
+    },
+    {
+     "label": "Dlaczego nie dzielimy przez liczbę słupków?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na prostym przykładzie, dlaczego średnia z diagramu to nie średnia podpisów pod słupkami."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Dzielisz przez **liczbę wszystkich danych**, a nie przez liczbę słupków."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Jaka jest średnia z tego diagramu?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "1",
+          "y": 1
+         },
+         {
+          "x": "3",
+          "y": 2
+         },
+         {
+          "x": "5",
+          "y": 1
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$2{,}5$",
+      "$6$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": 3,
+     "explanation": "Danych jest $4$. Suma: $1\\cdot1+3\\cdot2+5\\cdot1=12$. $12:4=3$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Na diagramie jest $5$ słupków i $30$ osób. Przez co dzielisz na końcu?",
+     "options": [
+      "przez $5$",
+      "przez $30$",
+      "przez $6$",
+      "przez $35$"
+     ],
+     "answer": 1,
+     "explanation": "Zawsze przez liczbę wszystkich danych, czyli osób."
+    },
+    {
+     "id": "q2-3",
+     "question": "$6$ osób ma $0$ kotów, a $2$ osoby mają po $4$ koty. Ile kotów ma średnio jedna osoba?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "0",
+          "y": 6
+         },
+         {
+          "x": "4",
+          "y": 2
+         }
+        ],
+        "osX": "koty",
+        "osY": "liczba osób"
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$1$",
+      "$2$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "Kotów jest $2\\cdot4=8$, osób $8$. $8:8=1$."
+    }
+   ]
+  },
+  {
+   "id": "mediana",
+   "title": "Mediana z diagramu: dolicz do środka",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-mediana.svg",
+     "alt": "Diagram ocen i dodawanie: 2, potem 7, potem 13. Środek jest w trzecim słupku.",
+     "caption": "Dodajesz wysokości słupków od lewej, aż dojdziesz do środka."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Diagram jest **już ustawiony** rosnąco: od lewej do prawej. Zostaje znaleźć środek.\n\nOcen jest $20$, czyli parzyście. W środku stoją numery $10$ i $11$.\n\n![Dwadzieścia ocen rosnąco, dziesiąta i jedenasta to trójki.](/rysunki/statystyka/s-stat-diagramy-medl-1.svg \"Dwadzieścia ocen ustawionych rosnąco. Środkowe to 3 i 3.\")\n\nNie musisz tego wypisywać. Wystarczy **doliczać słupki od lewej**:\n\n![Do jedynek 2 osoby, do dwójek 7, do trójek 13. Środek jest w trójkach.](/rysunki/statystyka/s-stat-diagramy-medk-1.svg \"Doliczasz słupki, aż miniesz środek.\")\n\nJedynki to numery $1$ i $2$. Dwójki to numery od $3$ do $7$. Trójki to numery od $8$ do $13$. Numery $10$ i $11$ są w trójkach. Mediana to $3$.\n\n**Przepis:**\n\n1. Dodaj wszystkie słupki. Znajdź **numer środka**.\n2. Doliczaj słupki od lewej.\n3. Słupek, w którym **mijasz** ten numer, daje medianę.",
+   "table": {
+    "headers": [
+     "Danych",
+     "Numer środka"
+    ],
+    "rows": [
+     [
+      "$15$",
+      "$8$"
+     ],
+     [
+      "$20$",
+      "$10$ i $11$"
+     ],
+     [
+      "$25$",
+      "$13$"
+     ],
+     [
+      "$40$",
+      "$20$ i $21$"
+     ]
+    ]
+   },
+   "widget": "diagram-ocen",
+   "aiPrompts": [
+    {
+     "label": "Doliczanie do środka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi tabelę: wartość i ile razy występuje. Razem ze mną doliczaj, aż dojdziemy do numeru środkowego. Zrób 3 takie przykłady."
+    },
+    {
+     "label": "Środkowy słupek czy środkowa osoba?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi diagram opisany słowami, w którym środkowy słupek NIE jest medianą. Wyjaśnij mi dlaczego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Mediana z diagramu to **środkowa osoba**, a nie środkowy słupek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Jaka jest mediana danych z diagramu?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "1",
+          "y": 6
+         },
+         {
+          "x": "2",
+          "y": 1
+         },
+         {
+          "x": "3",
+          "y": 2
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$1$"
+     ],
+     "answer": 3,
+     "explanation": "Danych jest $9$, środkowa ma numer $5$. Już pierwszy słupek ma $6$ osób, więc numer $5$ to jedynka."
+    },
+    {
+     "id": "q3-2",
+     "question": "Danych jest $12$. Do wartości $3$ włącznie jest ich $6$, a następny słupek to $5$. Jaka jest mediana?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "2",
+          "y": 2
+         },
+         {
+          "x": "3",
+          "y": 4
+         },
+         {
+          "x": "5",
+          "y": 6
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$5$",
+      "$4$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "Numer $6$ to trójka, a numer $7$ to już piątka. $(3+5):2=4$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Diagram ma $25$ danych. Który numer jest środkowy?",
+     "options": [
+      "$12$",
+      "$13$",
+      "$25$",
+      "$12$ i $13$"
+     ],
+     "answer": 1,
+     "explanation": "$(25+1):2=13$."
+    }
+   ]
+  },
+  {
+   "id": "procenty",
+   "title": "Procenty i diagram kołowy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-procenty.svg",
+     "alt": "Diagram kołowy 50, 25 i 25 procent. Z 40 osób to 20, 10 i 10.",
+     "caption": "Koło pokazuje części całości. Połowa koła to połowa osób."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Częste pytanie do diagramu: „**Ile procent** osób dostało ocenę wyższą niż $4$?”\n\nPiątek było $2$, a szóstka $1$. To razem $3$ osoby z $20$.\n\n![Trzy dwudzieste to 0,15, czyli 15 procent.](/rysunki/statystyka/s-stat-diagramy-prock-1.svg \"Część, całość, procent.\")\n\n$$\n\\frac{\\text{część}}{\\text{całość}}\\cdot100\\%\n$$\n\n**Diagram kołowy** od razu pokazuje procenty. Całe koło to wszyscy.\n\n![Diagram kołowy: autobus 50 procent, rower 25 procent, pieszo 25 procent.](/rysunki/statystyka/s-stat-diagramy-kolo-1.svg \"Całe koło to 100 procent, czyli wszyscy.\")\n\nZapytano $40$ osób. Ile jeździ rowerem? $25\\%$ z $40$ to $0{,}25\\cdot40=10$ osób.\n\n**„Więcej niż” i „co najmniej”.** Więcej niż $4$: tylko $5$ i $6$. Co najmniej $4$: także $4$.",
+   "table": {
+    "headers": [
+     "Słowa",
+     "Jakie oceny"
+    ],
+    "rows": [
+     [
+      "więcej niż $4$",
+      "$5,6$"
+     ],
+     [
+      "co najmniej $4$",
+      "$4,5,6$"
+     ],
+     [
+      "mniej niż $3$",
+      "$1,2$"
+     ],
+     [
+      "co najwyżej $3$",
+      "$1,2,3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ile to procent?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi mały diagram ocen opisany słowami i pytaj: ile procent osób ma co najmniej 4, mniej niż 3 i tak dalej. 5 pytań."
+    },
+    {
+     "label": "Koło na osoby",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 diagramy kołowe opisane procentami i liczbę wszystkich osób. Ja liczę, ile osób jest w każdej części."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Procent liczysz zawsze **z całości**, czyli ze wszystkich danych na diagramie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "W ankiecie $12$ z $48$ osób wybrało herbatę. Ile to procent?",
+     "options": [
+      "$25\\%$",
+      "$12\\%$",
+      "$4\\%$",
+      "$48\\%$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{12}{48}=\\frac14=25\\%$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Ile procent osób dostało **co najmniej** $4$?",
+     "sketch": {
+      "alt": "Oceny",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "2",
+          "y": 1
+         },
+         {
+          "x": "3",
+          "y": 5
+         },
+         {
+          "x": "4",
+          "y": 3
+         },
+         {
+          "x": "5",
+          "y": 1
+         }
+        ],
+        "osX": "ocena",
+        "osY": "liczba osób"
+       }
+      ]
+     },
+     "options": [
+      "$10\\%$",
+      "$30\\%$",
+      "$40\\%$",
+      "$60\\%$"
+     ],
+     "answer": 2,
+     "explanation": "Osób jest $10$. Czwórki i piątka: $3+1=4$. To $40\\%$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Na diagramie kołowym psy to $30\\%$. Zapytano $60$ osób. Ile osób wybrało psa?",
+     "options": [
+      "$30$",
+      "$2$",
+      "$18$",
+      "$42$"
+     ],
+     "answer": 2,
+     "explanation": "$0{,}3\\cdot60=18$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: jak diagram może oszukać",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-ciekawostki.svg",
+     "alt": "Te same dane 50 i 52 na dwóch diagramach z różnym początkiem osi.",
+     "caption": "Zawsze sprawdź, od jakiej liczby zaczyna się oś."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Ucięta oś.** Firma B sprzedała $52$ sztuki, firma A $50$. Prawie to samo. A w reklamie…\n\n![Dwa diagramy liczb 50 i 52. Na pierwszym oś zaczyna się od 48, na drugim od zera. Część 1 z 2.](/rysunki/statystyka/s-stat-diagramy-os-1.svg \"Te same liczby, dwa różne wrażenia.\")![Dwa diagramy liczb 50 i 52. Na pierwszym oś zaczyna się od 48, na drugim od zera. Część 2 z 2.](/rysunki/statystyka/s-stat-diagramy-os-2.svg)\n\nSłupek B wygląda na **dwa razy** wyższy, bo oś zaczyna się od $48$. Zanim uwierzysz diagramowi, spójrz na liczby z boku!\n\n**Średnia to nie wszystko.** Dwa miasta mają średnią temperaturę $5$ stopni:\n\n![Zestaw 4, 5, 5, 6 i zestaw 0, 1, 9, 10. Oba mają średnią 5. Część 1 z 2.](/rysunki/statystyka/s-stat-diagramy-rozrzut-1.svg \"Ta sama średnia, a dane zupełnie inne.\")![Zestaw 4, 5, 5, 6 i zestaw 0, 1, 9, 10. Oba mają średnią 5. Część 2 z 2.](/rysunki/statystyka/s-stat-diagramy-rozrzut-2.svg)\n\nW pierwszym cały rok jest podobnie. W drugim raz jest mróz, a raz ciepło. Liczbę, która mierzy taki **rozrzut**, nazywa się **odchyleniem standardowym**. Od matury 2025 nie ma jej w wymaganiach na poziomie podstawowym, chociaż wzór wciąż jest na karcie wzorów. Nie musisz się go uczyć.\n\n**Pierwszy słynny diagram.** W XIX wieku pielęgniarka Florence Nightingale pokazała na diagramach, że żołnierze umierają częściej od chorób niż od ran. Diagramy pomogły przekonać rząd do zmian w szpitalach.",
+   "aiPrompts": [
+    {
+     "label": "Wykryj sztuczkę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi 4 diagramy z reklam lub wiadomości, z których część ma jakąś sztuczkę (ucięta oś, brak liczb, zła skala). Ja szukam sztuczki."
+    },
+    {
+     "label": "Co to jest rozrzut?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, bez wzorów, czym jest rozrzut danych. Podaj dwa zestawy liczb o tej samej średniej i różnym rozrzucie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Oś pionowa diagramu zaczyna się od $90$. Co się wtedy dzieje?",
+     "options": [
+      "małe różnice wyglądają na duże",
+      "duże różnice znikają",
+      "diagram pokazuje inne dane",
+      "nic się nie zmienia"
+     ],
+     "answer": 0,
+     "explanation": "Widać tylko czubki słupków, więc różnica wygląda na ogromną."
+    },
+    {
+     "id": "q5-2",
+     "question": "Który zestaw ma **największy** rozrzut?",
+     "options": [
+      "$4,5,6$",
+      "$5,5,5$",
+      "$4,5,5$",
+      "$1,5,9$"
+     ],
+     "answer": 3,
+     "explanation": "Wszystkie mają środek blisko $5$, ale liczby $1$ i $9$ są od niego najdalej."
+    },
+    {
+     "id": "q5-3",
+     "question": "Dwie klasy mają średnią $4$. W pierwszej wszyscy mają $4$. W drugiej połowa ma $2$, a połowa $6$. Co jest prawdą?",
+     "options": [
+      "pierwsza klasa ma wyższą średnią",
+      "druga klasa ma wyższą średnią",
+      "średnie są równe, ale oceny są zupełnie inne",
+      "w obu klasach oceny są takie same"
+     ],
+     "answer": 2,
+     "explanation": "Średnia nie mówi, jak bardzo dane się różnią."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-diagramy-pulapki.svg",
+     "alt": "Diagram: jedynka 7 razy, dwójka raz, trójka raz. Mediana to 1.",
+     "caption": "Danych jest $9$, a piąta to jedynka. Mediana to $1$, a nie $2$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: średnia podpisów. Dobrze: wartość razy wysokość słupka, suma podzielona przez liczbę osób. Część 1 z 2.](/rysunki/statystyka/s-stat-diagramy-z1-1.svg \"Podpisy pod słupkami występują różną liczbę razy.\")![Źle: średnia podpisów. Dobrze: wartość razy wysokość słupka, suma podzielona przez liczbę osób. Część 2 z 2.](/rysunki/statystyka/s-stat-diagramy-z1-2.svg)\n\n![Dominanta to podpis 3, nie wysokość 6. Część 1 z 2.](/rysunki/statystyka/s-stat-diagramy-z2-1.svg \"Najwyższy słupek ma wysokość 6 i podpis 3.\")![Dominanta to podpis 3, nie wysokość 6. Część 2 z 2.](/rysunki/statystyka/s-stat-diagramy-z2-2.svg)\n\n1. **Średnia podpisów.** Musisz mnożyć przez wysokości słupków.\n2. **Dzielenie przez liczbę słupków.** Dzielisz przez liczbę wszystkich danych.\n3. **Środkowy słupek jako mediana.** Doliczaj osoby, a nie słupki.\n4. **Wysokość zamiast podpisu.** Dominanta to podpis pod najwyższym słupkiem.\n5. **Pominięte zera.** Słupek z podpisem $0$ też ma osoby.\n6. **„Co najmniej” i „więcej niż”.** Sprawdź, czy liczba z pytania też się liczy.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "średnia przez liczbę słupków",
+      "przez liczbę danych",
+      "liczymy osoby"
+     ],
+     [
+      "dominanta $=$ najwyższa wysokość",
+      "podpis pod nią",
+      "pytamy o wartość"
+     ],
+     [
+      "mediana $=$ środkowy słupek",
+      "środkowa osoba",
+      "doliczaj od lewej"
+     ],
+     [
+      "co najmniej $4$: $5,6$",
+      "$4,5,6$",
+      "czwórka też pasuje"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu zadania z diagramem, czasem z błędem (średnia podpisów, zły dzielnik, środkowy słupek, wysokość zamiast podpisu). Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie danych z tabeli i diagramu: średnia, mediana, dominanta i procenty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD do jednego diagramu: ile danych, dominanta, mediana, średnia, procent. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Jaka jest dominanta danych z diagramu?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "2",
+          "y": 3
+         },
+         {
+          "x": "3",
+          "y": 2
+         },
+         {
+          "x": "4",
+          "y": 5
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$5$",
+      "$4$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "Najwyższy słupek ma podpis $4$. Pięć to jego wysokość."
+    },
+    {
+     "id": "q6-2",
+     "question": "Jaka jest średnia danych z diagramu?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "2",
+          "y": 3
+         },
+         {
+          "x": "3",
+          "y": 2
+         },
+         {
+          "x": "4",
+          "y": 5
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$\\frac{10}3$",
+      "$16$",
+      "$3{,}2$"
+     ],
+     "answer": 3,
+     "explanation": "Danych jest $10$. Suma: $2\\cdot3+3\\cdot2+4\\cdot5=32$. $32:10=3{,}2$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Jaka jest mediana danych z diagramu?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "diagram",
+        "slupki": [
+         {
+          "x": "2",
+          "y": 3
+         },
+         {
+          "x": "3",
+          "y": 2
+         },
+         {
+          "x": "4",
+          "y": 5
+         }
+        ],
+        "osX": "wartość",
+        "osY": "ile razy"
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$4$",
+      "$3{,}2$",
+      "$3{,}5$"
+     ],
+     "answer": 3,
+     "explanation": "Danych jest $10$. Numer $5$ to trójka, a numer $6$ to czwórka. $(3+4):2=3{,}5$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Dominanta i mediana z diagramu",
+   "problem": "Na diagramie są oceny ze sprawdzianu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 1; 2 to 4; 3 to 6; 4 to 5; 5 to 3; 6 to 1.](/rysunki/statystyka/d-g1.svg)\n\nPodaj dominantę i medianę tych ocen.",
+   "steps": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $6$, więc dominanta to $3$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$1+4+6+5+3+1=20$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "work": "numer $10$ i $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $1$ dana; do $2$: $5$ danych; do $3$: $11$ danych; do $4$: $16$ danych; do $5$: $19$ danych; do $6$: $20$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(3+3):2=3$"
+    }
+   ],
+   "answer": "dominanta: $3$, mediana: $3$",
+   "sketch": {
+    "alt": "Dane ułożone rosnąco, środek na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "2",
+       "2",
+       "2",
+       "2",
+       "3",
+       "3",
+       "3",
+       "3",
+       "3",
+       "3",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "5",
+       "5",
+       "5",
+       "6"
+      ],
+      "wyroznione": [
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Średnia z diagramu",
+   "problem": "Zapytano uczniów, ile mają rodzeństwa. Odpowiedzi są na diagramie.\n\n![Diagram słupkowy. Liczba rodzeństwa i liczba osób: 0 to 5; 1 to 8; 2 to 4; 3 to 3.](/rysunki/statystyka/d-g2.svg)\n\nOblicz średnią liczbę rodzeństwa.",
+   "steps": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$5+8+4+3=20$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$0\\cdot5+1\\cdot8+2\\cdot4+3\\cdot3=25$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$25:20=1{,}25$"
+    }
+   ],
+   "answer": "$1{,}25$",
+   "sketch": {
+    "alt": "Wartość i ile razy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0 · 5 = 0",
+       "1 · 8 = 8",
+       "2 · 4 = 8",
+       "3 · 3 = 9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Mediana z tabeli",
+   "problem": "W tabeli jest liczba książek przeczytanych przez uczniów w wakacje.\n\n![Tabela. Liczba książek i liczba osób: 0 to 3; 1 to 5; 2 to 6; 3 to 4; 4 to 1.](/rysunki/statystyka/t-g3.svg)\n\nOblicz medianę.",
+   "steps": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$3+5+6+4+1=19$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $19$, więc środkowa ma numer $10$.",
+     "work": "numer $10$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $0$: $3$ dane; do $1$: $8$ danych; do $2$: $14$ danych; do $3$: $18$ danych; do $4$: $19$ danych"
+    }
+   ],
+   "answer": "$2$",
+   "sketch": {
+    "alt": "Dane ułożone rosnąco, środek na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "2",
+       "2",
+       "2",
+       "2",
+       "2",
+       "2",
+       "3",
+       "3",
+       "3",
+       "3",
+       "4"
+      ],
+      "wyroznione": [
+       9
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Ile procent osób?",
+   "problem": "Na diagramie są oceny z kartkówki.\n\n![Diagram słupkowy. Ocena i liczba osób: 2 to 5; 3 to 6; 4 to 6; 5 to 3.](/rysunki/statystyka/d-g4.svg)\n\nIle procent osób dostało ocenę **wyższą niż** $3$?",
+   "steps": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$5+6+6+3=20$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$6+3=9$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{9}{20}\\cdot100\\%=45\\%$"
+    }
+   ],
+   "answer": "$45\\%$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Średnia z tabeli z cenami",
+   "problem": "W kawiarni sprzedano w ciągu godziny napoje w różnych cenach.\n\n![Tabela. Cena (zł) i ile sztuk: 8 to 5; 10 to 3; 15 to 2.](/rysunki/statystyka/t-g5.svg)\n\nOblicz średnią cenę napoju.",
+   "steps": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$5+3+2=10$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$8\\cdot5+10\\cdot3+15\\cdot2=100$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$100:10=10$"
+    }
+   ],
+   "answer": "$10$ zł",
+   "sketch": {
+    "alt": "Wartość i ile razy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8 · 5 = 40",
+       "10 · 3 = 30",
+       "15 · 2 = 30"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Brakujący słupek",
+   "problem": "Drużyna strzeliła: $0$ goli w $4$ meczach, $1$ gola w $3$ meczach i $3$ gole w kilku meczach. Średnia liczba goli na mecz jest równa $1{,}5$. W ilu meczach drużyna strzeliła $3$ gole?",
+   "steps": [
+    {
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "work": "znane dane: $4+3=7$, ich suma: $0\\cdot4+1\\cdot3=3$"
+    },
+    {
+     "explain": "Suma wszystkich to średnia razy liczba wszystkich.",
+     "work": "$3+3n=1{,}5\\cdot(7+n)$"
+    },
+    {
+     "explain": "Otwieramy nawias i przenosimy $n$ na jedną stronę.",
+     "work": "$3+3n=10{,}5+1{,}5n$, więc $1{,}5n=7{,}5$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$n=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "znane dane i ich suma",
+       "nieznane: n razy 3",
+       "suma = średnia · ile danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na diagramie są oceny ze sprawdzianu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 3; 2 to 6; 3 to 5; 4 to 4; 5 to 2.](/rysunki/statystyka/d-a1.svg)\n\nDominanta tych ocen jest równa",
+   "options": {
+    "A": "$6$",
+    "B": "$2$",
+    "C": "$1$",
+    "D": "$3$"
+   },
+   "answer": "B",
+   "explanation": "Szukamy najwyższego słupka. Najwyższy słupek ma wysokość $6$. Dominanta to podpis pod tym słupkiem. Dominanta: $2$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższy słupek",
+       "co jest pod nim?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na diagramie są oceny ze sprawdzianu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 3; 2 to 6; 3 to 5; 4 to 4; 5 to 2.](/rysunki/statystyka/d-a1.svg)\n\nIle osób pisało ten sprawdzian?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Wysokość słupka mówi, ile osób. Dodajemy wysokości. $3+6+5+4+2=20$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dodaj wysokości słupków"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny ze sprawdzianu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 3; 2 to 6; 3 to 5; 4 to 4; 5 to 2.](/rysunki/statystyka/d-a1.svg)\n\nMediana tych ocen jest równa",
+   "options": {
+    "A": "$3$",
+    "B": "$2$",
+    "C": "$2{,}8$",
+    "D": "$3{,}5$"
+   },
+   "answer": "A",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $3+6+5+4+2=20$. Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$. Numer $10$ i $11$. Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka. Do $1$: $3$ dane; do $2$: $9$ danych; do $3$: $14$ danych; do $4$: $18$ danych; do $5$: $20$ danych. Mediana to średnia dwóch środkowych wartości. $(3+3):2=3$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny ze sprawdzianu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 3; 2 to 6; 3 to 5; 4 to 4; 5 to 2.](/rysunki/statystyka/d-a1.svg)\n\nOblicz średnią ocen.",
+   "answer": 2.8,
+   "answerLatex": "$2{,}8$",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $3+6+5+4+2=20$. Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy. $1\\cdot3+2\\cdot6+3\\cdot5+4\\cdot4+5\\cdot2=56$. Dzielimy sumę przez liczbę danych. $56:20=2{,}8$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W tabeli jest liczba zwierząt, które mają uczniowie.\n\n![Tabela. Liczba zwierząt i liczba osób: 0 to 2; 1 to 3; 2 to 4; 3 to 1.](/rysunki/statystyka/t-a2.svg)\n\nŚrednia liczba zwierząt na jedną osobę jest równa",
+   "options": {
+    "A": "$1{,}5$",
+    "B": "$3{,}5$",
+    "C": "$2{,}5$",
+    "D": "$1{,}4$"
+   },
+   "answer": "D",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $2+3+4+1=10$. Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy. $0\\cdot2+1\\cdot3+2\\cdot4+3\\cdot1=14$. Dzielimy sumę przez liczbę danych. $14:10=1{,}4$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W tabeli jest liczba zwierząt, które mają uczniowie.\n\n![Tabela. Liczba zwierząt i liczba osób: 0 to 2; 1 to 3; 2 to 4; 3 to 1.](/rysunki/statystyka/t-a2.svg)\n\nOblicz medianę.",
+   "answer": 1.5,
+   "answerLatex": "$1{,}5$",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $2+3+4+1=10$. Szukamy środka. Danych jest $10$, więc środkowe mają numery $5$ i $6$. Numer $5$ i $6$. Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka. Do $0$: $2$ dane; do $1$: $5$ danych; do $2$: $9$ danych; do $3$: $10$ danych. Mediana to średnia dwóch środkowych wartości. $(1+2):2=1{,}5$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na diagramie są rozmiary butów sprzedanych w sklepie.\n\n![Diagram słupkowy. Rozmiar buta i liczba par: 35 to 2; 36 to 4; 37 to 7; 38 to 6; 39 to 2.](/rysunki/statystyka/d-a3.svg)\n\nDominanta rozmiarów jest równa",
+   "options": {
+    "A": "$7$",
+    "B": "$35$",
+    "C": "$37$",
+    "D": "$36$"
+   },
+   "answer": "C",
+   "explanation": "Szukamy najwyższego słupka. Najwyższy słupek ma wysokość $7$. Dominanta to podpis pod tym słupkiem. Dominanta: $37$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najwyższy słupek",
+       "co jest pod nim?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie są rozmiary butów sprzedanych w sklepie.\n\n![Diagram słupkowy. Rozmiar buta i liczba par: 35 to 2; 36 to 4; 37 to 7; 38 to 6; 39 to 2.](/rysunki/statystyka/d-a3.svg)\n\nOblicz medianę rozmiarów.",
+   "answer": 37,
+   "answerLatex": "$37$",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $2+4+7+6+2=21$. Szukamy środka. Danych jest $21$, więc środkowa ma numer $11$. Numer $11$. Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka. Do $35$: $2$ dane; do $36$: $6$ danych; do $37$: $13$ danych; do $38$: $19$ danych; do $39$: $21$ danych.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny semestralne $40$ osób.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 4; 2 to 8; 3 to 10; 4 to 12; 5 to 4; 6 to 2.](/rysunki/statystyka/d-a4.svg)\n\nIle procent osób dostało ocenę **co najmniej** $5$?",
+   "options": {
+    "A": "$15\\%$",
+    "B": "$6\\%$",
+    "C": "$85\\%$",
+    "D": "$20\\%$"
+   },
+   "answer": "A",
+   "explanation": "Dodajemy wszystkie słupki. To jest całość. $4+8+10+12+4+2=40$. Dodajemy słupki, które pasują do pytania. $4+2=6$. Część przez całość, razy $100\\%$. $\\frac{6}{40}\\cdot100\\%=15\\%$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny semestralne $40$ osób.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 4; 2 to 8; 3 to 10; 4 to 12; 5 to 4; 6 to 2.](/rysunki/statystyka/d-a4.svg)\n\nIle procent osób dostało ocenę **niższą niż** $3$?",
+   "answer": 30,
+   "answerLatex": "$30\\%$",
+   "explanation": "Dodajemy wszystkie słupki. To jest całość. $4+8+10+12+4+2=40$. Dodajemy słupki, które pasują do pytania. $4+8=12$. Część przez całość, razy $100\\%$. $\\frac{12}{40}\\cdot100\\%=30\\%$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W tabeli są ceny sprzedanych biletów.\n\n![Tabela. Cena biletu (zł) i ile sztuk: 5 to 4; 10 to 3; 20 to 3.](/rysunki/statystyka/t-a5.svg)\n\nŚrednia cena biletu jest równa",
+   "options": {
+    "A": "$11$ zł",
+    "B": "$11{,}5$ zł",
+    "C": "$10{,}5$ zł",
+    "D": "$12$ zł"
+   },
+   "answer": "A",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $4+3+3=10$. Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy. $5\\cdot4+10\\cdot3+20\\cdot3=110$. Dzielimy sumę przez liczbę danych. $110:10=11$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie kołowym widać, jaki sport lubią uczniowie.\n\n![Diagram kołowy: piłka 45%, siatka 30%, pływ. 25%.](/rysunki/statystyka/o-c1.svg)\n\nZapytano $80$ osób. Ile osób lubi pływanie?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Zamieniamy procent na ułamek dziesiętny. $25\\%=0{,}25$. Mnożymy przez liczbę wszystkich. $0{,}25\\cdot80=20$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całe koło: 100%",
+       "wszyscy: 80",
+       "procent z całości: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Zadanie własne na wymagania I.6 i XII.2 podstawy programowej (procenty i odczyt danych)."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie jest liczba spóźnień uczniów w miesiącu.\n\n![Diagram słupkowy. Spóźnienia i liczba osób: 0 to 6; 1 to 5; 2 to 5; 3 to 4.](/rysunki/statystyka/d-a6.svg)\n\nMediana liczby spóźnień jest równa",
+   "options": {
+    "A": "$1{,}5$",
+    "B": "$0$",
+    "C": "$1$",
+    "D": "$1{,}35$"
+   },
+   "answer": "C",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $6+5+5+4=20$. Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$. Numer $10$ i $11$. Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka. Do $0$: $6$ danych; do $1$: $11$ danych; do $2$: $16$ danych; do $3$: $20$ danych. Mediana to średnia dwóch środkowych wartości. $(1+1):2=1$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na diagramie jest liczba spóźnień uczniów w miesiącu.\n\n![Diagram słupkowy. Spóźnienia i liczba osób: 0 to 6; 1 to 5; 2 to 5; 3 to 4.](/rysunki/statystyka/d-a6.svg)\n\nOblicz średnią liczbę spóźnień.",
+   "answer": 1.35,
+   "answerLatex": "$1{,}35$",
+   "explanation": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych. $6+5+5+4=20$. Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy. $0\\cdot6+1\\cdot5+2\\cdot5+3\\cdot4=27$. Dzielimy sumę przez liczbę danych. $27:20=1{,}35$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny z matematyki w pewnej klasie.\n\n![Diagram słupkowy. Ocena i liczba osób: 2 to 4; 3 to 5; 4 to 8; 5 to 6; 6 to 2.](/rysunki/statystyka/d-a7.svg)\n\nPodaj dominantę i medianę tych ocen.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $8$, więc dominanta to $4$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$4+5+8+6+2=25$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $25$, więc środkowa ma numer $13$.",
+     "work": "numer $13$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $2$: $4$ dane; do $3$: $9$ danych; do $4$: $17$ danych; do $5$: $23$ dane; do $6$: $25$ danych"
+    }
+   ],
+   "answer": "dominanta: $4$, mediana: $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $8$, więc dominanta to $4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $4$, mediana: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Jaki numer ma środkowa dana?",
+     "explain": "Szukamy środka. Danych jest $25$, więc środkowa ma numer $13$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Jaka wartość ma ten numer? To mediana.",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 4
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny z próbnego egzaminu.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 2; 2 to 7; 3 to 3; 4 to 6; 5 to 5; 6 to 1.](/rysunki/statystyka/d-a8.svg)\n\nPodaj dominantę i medianę tych ocen.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $7$, więc dominanta to $2$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$2+7+3+6+5+1=24$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $24$, więc środkowe mają numery $12$ i $13$.",
+     "work": "numer $12$ i $13$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $2$ dane; do $2$: $9$ danych; do $3$: $12$ danych; do $4$: $18$ danych; do $5$: $23$ dane; do $6$: $24$ dane"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(3+4):2=3{,}5$"
+    }
+   ],
+   "answer": "dominanta: $2$, mediana: $3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $7$, więc dominanta to $2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $2$, mediana: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $24$, więc środkowe mają numery $12$ i $13$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Jaka wartość ma numer $12$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W pewnej grupie $4$ osoby mają po jednym rowerze, $3$ osoby po dwa rowery, a kilka osób ma po cztery rowery. Średnia liczba rowerów na osobę jest równa $2$. Ile osób ma cztery rowery?",
+   "solution": [
+    {
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "work": "znane dane: $4+3=7$, ich suma: $1\\cdot4+2\\cdot3=10$"
+    },
+    {
+     "explain": "Suma wszystkich to średnia razy liczba wszystkich.",
+     "work": "$10+4n=2\\cdot(7+n)$"
+    },
+    {
+     "explain": "Otwieramy nawias i przenosimy $n$ na jedną stronę.",
+     "work": "$10+4n=14+2n$, więc $2n=4$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$n=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: znane dane: $4+3=7$, ich suma: $1\\cdot4+2\\cdot3=10$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma znanych danych?",
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Suma to średnia razy liczba danych: $10+4n=2\\cdot(7+n)$. Rozwiąż to równanie. Ile jest równe $n$?",
+     "explain": "Dzielimy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "znane dane i ich suma",
+       "nieznane: n razy 4",
+       "suma = średnia · ile danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 29. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: oceny z historii.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 2; 2 to 3; 3 to 5; 4 to 7; 5 to 3.](/rysunki/statystyka/d-b0.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $7$, więc dominanta to $4$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$2+3+5+7+3=20$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "work": "numer $10$ i $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $2$ dane; do $2$: $5$ danych; do $3$: $10$ danych; do $4$: $17$ danych; do $5$: $20$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(3+4):2=3{,}5$"
+    }
+   ],
+   "answer": "dominanta: $4$, mediana: $3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $7$, więc dominanta to $4$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $4$, mediana: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka wartość ma numer $10$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 4
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: oceny z fizyki.\n\n![Diagram słupkowy. Ocena i liczba osób: 2 to 6; 3 to 4; 4 to 3; 5 to 2.](/rysunki/statystyka/d-b1.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $6$, więc dominanta to $2$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$6+4+3+2=15$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $15$, więc środkowa ma numer $8$.",
+     "work": "numer $8$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $2$: $6$ danych; do $3$: $10$ danych; do $4$: $13$ danych; do $5$: $15$ danych"
+    }
+   ],
+   "answer": "dominanta: $2$, mediana: $3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $6$, więc dominanta to $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $2$, mediana: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaki numer ma środkowa dana?",
+     "explain": "Szukamy środka. Danych jest $15$, więc środkowa ma numer $8$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Jaka wartość ma ten numer? To mediana.",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 2
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: liczba nieobecności uczniów.\n\n![Diagram słupkowy. Liczba nieobecności i liczba osób: 0 to 9; 1 to 4; 2 to 5; 3 to 2.](/rysunki/statystyka/d-b2.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $9$, więc dominanta to $0$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$9+4+5+2=20$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "work": "numer $10$ i $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $0$: $9$ danych; do $1$: $13$ danych; do $2$: $18$ danych; do $3$: $20$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(1+1):2=1$"
+    }
+   ],
+   "answer": "dominanta: $0$, mediana: $1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $9$, więc dominanta to $0$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $0$, mediana: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka wartość ma numer $10$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 0
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: wiek osób w klubie.\n\n![Diagram słupkowy. Wiek (lata) i liczba osób: 15 to 3; 16 to 8; 17 to 6; 18 to 4.](/rysunki/statystyka/d-b3.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $8$, więc dominanta to $16$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$3+8+6+4=21$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $21$, więc środkowa ma numer $11$.",
+     "work": "numer $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $15$: $3$ dane; do $16$: $11$ danych; do $17$: $17$ danych; do $18$: $21$ danych"
+    }
+   ],
+   "answer": "dominanta: $16$, mediana: $16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $8$, więc dominanta to $16$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $16$, mediana: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Jaki numer ma środkowa dana?",
+     "explain": "Szukamy środka. Danych jest $21$, więc środkowa ma numer $11$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Jaka wartość ma ten numer? To mediana.",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 16
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: oceny z całej szkoły.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 5; 2 to 6; 3 to 9; 4 to 8; 5 to 7; 6 to 5.](/rysunki/statystyka/d-b4.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $9$, więc dominanta to $3$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$5+6+9+8+7+5=40$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $40$, więc środkowe mają numery $20$ i $21$.",
+     "work": "numer $20$ i $21$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $5$ danych; do $2$: $11$ danych; do $3$: $20$ danych; do $4$: $28$ danych; do $5$: $35$ danych; do $6$: $40$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(3+4):2=3{,}5$"
+    }
+   ],
+   "answer": "dominanta: $3$, mediana: $3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $9$, więc dominanta to $3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $3$, mediana: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $40$, więc środkowe mają numery $20$ i $21$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Jaka wartość ma numer $20$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 3
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: godziny snu uczniów.\n\n![Diagram słupkowy. Godziny snu i liczba osób: 4 to 2; 5 to 3; 6 to 4; 7 to 1; 8 to 8.](/rysunki/statystyka/d-b5.svg)\n\nPodaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "work": "najwyższy słupek: $8$, więc dominanta to $8$"
+    },
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$2+3+4+1+8=18$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $18$, więc środkowe mają numery $9$ i $10$.",
+     "work": "numer $9$ i $10$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $4$: $2$ dane; do $5$: $5$ danych; do $6$: $9$ danych; do $7$: $10$ danych; do $8$: $18$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(6+7):2=6{,}5$"
+    }
+   ],
+   "answer": "dominanta: $8$, mediana: $6{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: najwyższy słupek: $8$, więc dominanta to $8$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $8$, mediana: $6{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która wartość występuje najczęściej? To dominanta.",
+     "explain": "Dominanta to wartość z najwyższym słupkiem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $18$, więc środkowe mają numery $9$ i $10$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Jaka wartość ma numer $9$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 8
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 6.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: liczba gier kupionych przez graczy.\n\n![Tabela. Liczba gier i liczba osób: 1 to 3; 2 to 4; 3 to 2; 5 to 1.](/rysunki/statystyka/t-c0.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$3+4+2+1=10$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$1\\cdot3+2\\cdot4+3\\cdot2+5\\cdot1=22$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$22:10=2{,}2$"
+    }
+   ],
+   "answer": "$2{,}2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot3+2\\cdot4+3\\cdot2+5\\cdot1=22$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2{,}2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 22
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2.2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: liczba goli w meczach.\n\n![Diagram słupkowy. Liczba goli i liczba meczów: 0 to 4; 1 to 3; 2 to 2; 4 to 1.](/rysunki/statystyka/d-c1.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$4+3+2+1=10$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$0\\cdot4+1\\cdot3+2\\cdot2+4\\cdot1=11$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$11:10=1{,}1$"
+    }
+   ],
+   "answer": "$1{,}1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0\\cdot4+1\\cdot3+2\\cdot2+4\\cdot1=11$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1{,}1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: oceny z biologii.\n\n![Tabela. Ocena i liczba osób: 2 to 2; 3 to 3; 4 to 3; 5 to 2.](/rysunki/statystyka/t-c2.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$2+3+3+2=10$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$2\\cdot2+3\\cdot3+4\\cdot3+5\\cdot2=35$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$35:10=3{,}5$"
+    }
+   ],
+   "answer": "$3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2+3\\cdot3+4\\cdot3+5\\cdot2=35$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 35
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: kwoty, które dały osoby na zbiórkę (w zł).\n\n![Diagram słupkowy. Kwota (zł) i liczba osób: 10 to 5; 20 to 3; 50 to 2.](/rysunki/statystyka/d-c3.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$5+3+2=10$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$10\\cdot5+20\\cdot3+50\\cdot2=210$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$210:10=21$"
+    }
+   ],
+   "answer": "$21$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10\\cdot5+20\\cdot3+50\\cdot2=210$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $21$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 210
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 21
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: liczba osób w samochodach.\n\n![Tabela. Liczba osób i liczba aut: 1 to 6; 2 to 7; 3 to 4; 4 to 3.](/rysunki/statystyka/t-c4.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$6+7+4+3=20$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$1\\cdot6+2\\cdot7+3\\cdot4+4\\cdot3=44$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$44:20=2{,}2$"
+    }
+   ],
+   "answer": "$2{,}2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot6+2\\cdot7+3\\cdot4+4\\cdot3=44$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2{,}2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 44
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2.2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: godziny snu.\n\n![Diagram słupkowy. Godziny snu i liczba osób: 6 to 4; 7 to 6; 8 to 5; 9 to 5.](/rysunki/statystyka/d-c5.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$4+6+5+5=20$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$6\\cdot4+7\\cdot6+8\\cdot5+9\\cdot5=151$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$151:20=7{,}55$"
+    }
+   ],
+   "answer": "$7{,}55$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot4+7\\cdot6+8\\cdot5+9\\cdot5=151$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7{,}55$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 151
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7.55
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: liczba spóźnień.\n\n![Tabela. Spóźnienia i liczba osób: 0 to 10; 1 to 8; 2 to 5; 3 to 2.](/rysunki/statystyka/t-c6.svg)\n\nOblicz średnią.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$10+8+5+2=25$"
+    },
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "work": "$0\\cdot10+1\\cdot8+2\\cdot5+3\\cdot2=24$"
+    },
+    {
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "work": "$24:25=0{,}96$"
+    }
+   ],
+   "answer": "$0{,}96$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0\\cdot10+1\\cdot8+2\\cdot5+3\\cdot2=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $0{,}96$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi suma wszystkich danych?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje. Wyniki dodajemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez liczbę danych.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.96
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko",
+       "podziel przez liczbę danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: liczba dzieci w rodzinach.\n\n![Diagram słupkowy. Liczba dzieci i liczba rodzin: 0 to 3; 1 to 4; 2 to 6; 3 to 2.](/rysunki/statystyka/d-e0.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$3+4+6+2=15$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $15$, więc środkowa ma numer $8$.",
+     "work": "numer $8$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $0$: $3$ dane; do $1$: $7$ danych; do $2$: $13$ danych; do $3$: $15$ danych"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaki numer ma środkowa dana?",
+     "explain": "Szukamy środka. Danych jest $15$, więc środkowa ma numer $8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Jaka wartość ma ten numer? To mediana.",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: liczba kaw wypitych dziennie.\n\n![Tabela. Liczba kaw i liczba osób: 1 to 7; 2 to 3; 3 to 2; 4 to 2.](/rysunki/statystyka/t-e1.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$7+3+2+2=14$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $14$, więc środkowe mają numery $7$ i $8$.",
+     "work": "numer $7$ i $8$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $7$ danych; do $2$: $10$ danych; do $3$: $12$ danych; do $4$: $14$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(1+2):2=1{,}5$"
+    }
+   ],
+   "answer": "$1{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $7$ i $8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $1{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $14$, więc środkowe mają numery $7$ i $8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jaka wartość ma numer $7$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: czas dojazdu w minutach.\n\n![Diagram słupkowy. Czas (min) i liczba osób: 20 to 4; 30 to 5; 40 to 6; 50 to 3.](/rysunki/statystyka/d-e2.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$4+5+6+3=18$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $18$, więc środkowe mają numery $9$ i $10$.",
+     "work": "numer $9$ i $10$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $20$: $4$ dane; do $30$: $9$ danych; do $40$: $15$ danych; do $50$: $18$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(30+40):2=35$"
+    }
+   ],
+   "answer": "$35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $9$ i $10$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $18$, więc środkowe mają numery $9$ i $10$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Jaka wartość ma numer $9$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 35
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: oceny z plastyki.\n\n![Tabela. Ocena i liczba osób: 3 to 5; 4 to 5; 5 to 7; 6 to 3.](/rysunki/statystyka/t-e3.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$5+5+7+3=20$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "work": "numer $10$ i $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $3$: $5$ danych; do $4$: $10$ danych; do $5$: $17$ danych; do $6$: $20$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(4+5):2=4{,}5$"
+    }
+   ],
+   "answer": "$4{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $10$ i $11$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka wartość ma numer $10$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane na diagramie: ceny telefonów (w zł) w komisie.\n\n![Diagram słupkowy. Cena (zł) i liczba sztuk: 100 to 6; 200 to 9; 300 to 5; 400 to 10.](/rysunki/statystyka/d-e4.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$6+9+5+10=30$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $30$, więc środkowe mają numery $15$ i $16$.",
+     "work": "numer $15$ i $16$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $100$: $6$ danych; do $200$: $15$ danych; do $300$: $20$ danych; do $400$: $30$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(200+300):2=250$"
+    }
+   ],
+   "answer": "$250$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $15$ i $16$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $250$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $30$, więc środkowe mają numery $15$ i $16$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka wartość ma numer $15$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 200
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 250
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dane w tabeli: liczba telewizorów w domach.\n\n![Tabela. Telewizory i liczba domów: 1 to 9; 2 to 9; 3 to 1; 4 to 1.](/rysunki/statystyka/t-e5.svg)\n\nOblicz medianę.",
+   "solution": [
+    {
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "work": "$9+9+1+1=20$"
+    },
+    {
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "work": "numer $10$ i $11$"
+    },
+    {
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "work": "do $1$: $9$ danych; do $2$: $18$ danych; do $3$: $19$ danych; do $4$: $20$ danych"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "work": "$(2+2):2=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: numer $10$ i $11$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich danych?",
+     "explain": "Dodajemy, ile razy wystąpiła każda wartość. Tyle jest wszystkich danych.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Jaki numer ma **pierwsza** z dwóch środkowych danych?",
+     "explain": "Szukamy środka. Danych jest $20$, więc środkowe mają numery $10$ i $11$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka wartość ma numer $10$?",
+     "explain": "Liczymy dane od najmniejszej, słupek po słupku, aż dojdziemy do środka.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych wartości.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz wszystkie dane",
+       "znajdź numer środka",
+       "dolicz słupki do środka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny uczniów.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 2; 2 to 3; 3 to 8; 4 to 5; 5 to 2.](/rysunki/statystyka/d-p0.svg)\n\nIle procent osób dostało ocenę co najmniej $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$2+3+8+5+2=20$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$5+2=7$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{7}{20}\\cdot100\\%=35\\%$"
+    }
+   ],
+   "answer": "$35\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5+2=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $35\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich osób?",
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile osób pasuje do pytania?",
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile to procent?",
+     "explain": "Część przez całość, razy $100\\%$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 35
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny uczniów.\n\n![Diagram słupkowy. Ocena i liczba osób: 2 to 4; 3 to 9; 4 to 8; 5 to 4.](/rysunki/statystyka/d-p1.svg)\n\nIle procent osób dostało ocenę wyższą niż $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$4+9+8+4=25$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$4$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{4}{25}\\cdot100\\%=16\\%$"
+    }
+   ],
+   "answer": "$16\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $16\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich osób?",
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile osób pasuje do pytania?",
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile to procent?",
+     "explain": "Część przez całość, razy $100\\%$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny uczniów.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 3; 2 to 5; 3 to 7; 4 to 4; 5 to 1.](/rysunki/statystyka/d-p2.svg)\n\nIle procent osób dostało ocenę co najwyżej $2$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$3+5+7+4+1=20$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$3+5=8$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{8}{20}\\cdot100\\%=40\\%$"
+    }
+   ],
+   "answer": "$40\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+5=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $40\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich osób?",
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile osób pasuje do pytania?",
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile to procent?",
+     "explain": "Część przez całość, razy $100\\%$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny uczniów.\n\n![Diagram słupkowy. Ocena i liczba osób: 1 to 4; 2 to 10; 3 to 14; 4 to 12; 5 to 8; 6 to 2.](/rysunki/statystyka/d-p3.svg)\n\nIle procent osób dostało ocenę niższą niż $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$4+10+14+12+8+2=50$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$4+10+14=28$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{28}{50}\\cdot100\\%=56\\%$"
+    }
+   ],
+   "answer": "$56\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4+10+14=28$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $56\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich osób?",
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile osób pasuje do pytania?",
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile to procent?",
+     "explain": "Część przez całość, razy $100\\%$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 56
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie są oceny uczniów.\n\n![Diagram słupkowy. Ocena i liczba osób: 3 to 6; 4 to 12; 5 to 5; 6 to 2.](/rysunki/statystyka/d-p4.svg)\n\nIle procent osób dostało ocenę równą $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "work": "$6+12+5+2=25$"
+    },
+    {
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "work": "$12$"
+    },
+    {
+     "explain": "Część przez całość, razy $100\\%$.",
+     "work": "$\\frac{12}{25}\\cdot100\\%=48\\%$"
+    }
+   ],
+   "answer": "$48\\%$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $48\\%$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest wszystkich osób?",
+     "explain": "Dodajemy wszystkie słupki. To jest całość.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile osób pasuje do pytania?",
+     "explain": "Dodajemy słupki, które pasują do pytania.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile to procent?",
+     "explain": "Część przez całość, razy $100\\%$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całość: dodaj słupki",
+       "część: pasujące słupki",
+       "część : całość"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W ankiecie $6$ osób nie ma kota, $5$ osób ma jednego kota, a kilka osób ma po dwa koty. Średnia liczba kotów na osobę jest równa $1$. Ile osób ma dwa koty?",
+   "solution": [
+    {
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "work": "znane dane: $6+5=11$, ich suma: $0\\cdot6+1\\cdot5=5$"
+    },
+    {
+     "explain": "Suma wszystkich to średnia razy liczba wszystkich.",
+     "work": "$5+2n=1\\cdot(11+n)$"
+    },
+    {
+     "explain": "Otwieramy nawias i przenosimy $n$ na jedną stronę.",
+     "work": "$5+2n=11+n$, więc $n=6$"
+    },
+    {
+     "explain": "Odczytujemy wynik.",
+     "work": "$n=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: znane dane: $6+5=11$, ich suma: $0\\cdot6+1\\cdot5=5$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma znanych danych?",
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Suma to średnia razy liczba danych: $5+2n=1\\cdot(11+n)$. Rozwiąż to równanie. Ile jest równe $n$?",
+     "explain": "Odczytujemy wynik.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "znane dane i ich suma",
+       "nieznane: n razy 2",
+       "suma = średnia · ile danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W grupie $3$ osoby dostały ocenę $3$, $3$ osoby ocenę $4$, a kilka osób ocenę $5$. Średnia ocen jest równa $4{,}25$. Ile osób dostało piątkę?",
+   "solution": [
+    {
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "work": "znane dane: $3+3=6$, ich suma: $3\\cdot3+4\\cdot3=21$"
+    },
+    {
+     "explain": "Suma wszystkich to średnia razy liczba wszystkich.",
+     "work": "$21+5n=4{,}25\\cdot(6+n)$"
+    },
+    {
+     "explain": "Otwieramy nawias i przenosimy $n$ na jedną stronę.",
+     "work": "$21+5n=25{,}5+4{,}25n$, więc $0{,}75n=4{,}5$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$n=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: znane dane: $3+3=6$, ich suma: $3\\cdot3+4\\cdot3=21$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma znanych danych?",
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Suma to średnia razy liczba danych: $21+5n=4{,}25\\cdot(6+n)$. Rozwiąż to równanie. Ile jest równe $n$?",
+     "explain": "Dzielimy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "znane dane i ich suma",
+       "nieznane: n razy 5",
+       "suma = średnia · ile danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie kołowym są ulubione napoje.\n\n![Diagram kołowy: woda 50%, herb. 30%, sok 20%.](/rysunki/statystyka/o-c2.svg)\n\nZapytano $60$ osób. Ile osób wybrało sok?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny.",
+     "work": "$20\\%=0{,}2$"
+    },
+    {
+     "explain": "Mnożymy przez liczbę wszystkich.",
+     "work": "$0{,}2\\cdot60=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $20\\%=0{,}2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki to ułamek dziesiętny?",
+     "explain": "Zamieniamy procent na ułamek dziesiętny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.2
+    },
+    {
+     "question": "Ile to osób?",
+     "explain": "Mnożymy przez liczbę wszystkich.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całe koło: 100%",
+       "wszyscy: 60",
+       "procent z całości: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Zadanie własne na wymagania I.6 i XII.2 podstawy programowej (procenty i odczyt danych)."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na diagramie kołowym widać, jak uczniowie dojeżdżają do szkoły.\n\n![Diagram kołowy: bus 48%, pieszo 36%, auto 16%.](/rysunki/statystyka/o-c3.svg)\n\nW szkole jest $250$ uczniów. Ilu uczniów chodzi pieszo?",
+   "solution": [
+    {
+     "explain": "Zamieniamy procent na ułamek dziesiętny.",
+     "work": "$36\\%=0{,}36$"
+    },
+    {
+     "explain": "Mnożymy przez liczbę wszystkich.",
+     "work": "$0{,}36\\cdot250=90$"
+    }
+   ],
+   "answer": "$90$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $36\\%=0{,}36$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $90$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki to ułamek dziesiętny?",
+     "explain": "Zamieniamy procent na ułamek dziesiętny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.36
+    },
+    {
+     "question": "Ile to osób?",
+     "explain": "Mnożymy przez liczbę wszystkich.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 90
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "całe koło: 100%",
+       "wszyscy: 250",
+       "procent z całości: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "procent"
+   ],
+   "note": "Zadanie własne na wymagania I.6 i XII.2 podstawy programowej (procenty i odczyt danych)."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Były $3$ mecze bez gola, $2$ mecze z jednym golem i kilka meczów z czterema golami. Średnia liczba goli na mecz jest równa $2$. W ilu meczach padły cztery gole?",
+   "solution": [
+    {
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "work": "znane dane: $3+2=5$, ich suma: $0\\cdot3+1\\cdot2=2$"
+    },
+    {
+     "explain": "Suma wszystkich to średnia razy liczba wszystkich.",
+     "work": "$2+4n=2\\cdot(5+n)$"
+    },
+    {
+     "explain": "Otwieramy nawias i przenosimy $n$ na jedną stronę.",
+     "work": "$2+4n=10+2n$, więc $2n=8$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$n=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: znane dane: $3+2=5$, ich suma: $0\\cdot3+1\\cdot2=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma znanych danych?",
+     "explain": "Nieznaną liczbę oznaczamy $n$. Liczymy to, co znamy: ile danych i jaka suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Suma to średnia razy liczba danych: $2+4n=2\\cdot(5+n)$. Rozwiąż to równanie. Ile jest równe $n$?",
+     "explain": "Dzielimy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "znane dane i ich suma",
+       "nieznane: n razy 4",
+       "suma = średnia · ile danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W tabeli jest liczba kanapek zjedzonych przez uczestników wycieczki.\n\n![Tabela. Liczba kanapek i liczba osób: 1 to 9; 2 to 14; 3 to 6; 4 to 1.](/rysunki/statystyka/t-k1.svg)\n\nIle kanapek zjedli wszyscy razem?",
+   "solution": [
+    {
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje.",
+     "work": "$1\\cdot9+2\\cdot14+3\\cdot6+4\\cdot1$"
+    },
+    {
+     "explain": "Dodajemy wyniki.",
+     "work": "$9+28+18+4=59$"
+    }
+   ],
+   "answer": "$59$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot9+2\\cdot14+3\\cdot6+4\\cdot1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $59$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile daje razem wiersz z wartością $2$?",
+     "explain": "Każdą wartość mnożymy przez to, ile razy występuje.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile jest razem?",
+     "explain": "Dodajemy wyniki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 59
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wartość · ile razy",
+       "dodaj wszystko"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "z-tabeli"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 29. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "z-tabeli": {
+   "name": "Średnia z tabeli lub diagramu",
+   "tex": "\\frac{x_1\\cdot n_1+x_2\\cdot n_2+\\ldots}{n_1+n_2+\\ldots}",
+   "note": "wartość razy to, ile razy występuje. Suma podzielona przez liczbę **wszystkich** danych"
+  },
+  "mediana": {
+   "name": "Mediana (karta CKE)",
+   "tex": "\\text{środkowa liczba po ułożeniu}",
+   "note": "ustaw liczby rosnąco. Nieparzyście: weź środkową. Parzyście: weź średnią **dwóch** środkowych"
+  },
+  "dominanta": {
+   "name": "Dominanta",
+   "tex": "\\text{najczęstsza liczba}",
+   "note": "ta, która powtarza się najwięcej razy. Na diagramie: podpis pod najwyższym słupkiem"
+  },
+  "procent": {
+   "name": "Jaki to procent całości",
+   "tex": "\\frac{\\text{część}}{\\text{całość}}\\cdot100\\%",
+   "note": "część podziel przez całość i pomnóż przez $100\\%$: $6$ z $24$ to $25\\%$"
+  }
+ }
+}

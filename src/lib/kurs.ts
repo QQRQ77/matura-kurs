@@ -80,7 +80,16 @@ export const moduly: Modul[] = [
       { id: "kombinatoryka-kolejki-pary", tytul: "Kolejki, pary i drużyny", opis: "ustawiasz osoby w kolejce, liczysz pary i mecze każdy z każdym", godziny: 1 },
     ],
   },
-  { numer: 12, slug: "prawdopodobienstwo-statystyka", tytul: "Rachunek prawdopodobieństwa i statystyka", opis: "Prawdopodobieństwo klasyczne, średnia, mediana, dominanta, odchylenie standardowe.", godziny: 8 },
+  { numer: 12, slug: "prawdopodobienstwo-statystyka", tytul: "Rachunek prawdopodobieństwa i statystyka", opis: "Prawdopodobieństwo klasyczne, średnia arytmetyczna i ważona, mediana, dominanta, dane z diagramu.", godziny: 8,
+    planowane: [
+      { id: "prawdopodobienstwo-klasyczne", tytul: "Prawdopodobieństwo: jedno losowanie", opis: "dzielisz pasujące wyniki przez wszystkie: kule, losy, kostka, liczby", godziny: 1 },
+      { id: "prawdopodobienstwo-dwa-losowania", tytul: "Dwa rzuty i dwa losowania", opis: "robisz tabelkę dwóch rzutów kostką, losujesz ze zwracaniem i bez", godziny: 1.5 },
+      { id: "prawdopodobienstwo-kratki-przypadki", tytul: "Trudniejsze losowania: kratki, pary i tabele", opis: "liczysz szansę kratkami, losujesz dwie rzeczy naraz, używasz sztuczki „1 minus”", godziny: 1.5 },
+      { id: "prawdopodobienstwo-srednia", tytul: "Średnia: arytmetyczna i ważona", opis: "liczysz średnią, szukasz brakującej liczby, liczysz oceny z wagami", godziny: 1.5 },
+      { id: "prawdopodobienstwo-mediana-dominanta", tytul: "Mediana i dominanta", opis: "ustawiasz liczby rosnąco i znajdujesz środek, wskazujesz najczęstszą liczbę", godziny: 1 },
+      { id: "prawdopodobienstwo-diagramy", tytul: "Dane z tabeli i z diagramu", opis: "z diagramu słupkowego odczytujesz średnią, medianę, dominantę i procenty", godziny: 1.5 },
+    ],
+  },
   { numer: 13, slug: "optymalizacja", tytul: "Optymalizacja", opis: "Największa i najmniejsza wartość w zadaniach opisanych funkcją kwadratową.", godziny: 4 },
 ];
 
@@ -111,7 +120,7 @@ export type KrokSciezki = {
 export const sciezka: KrokSciezki[] = [
   { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: ["matura-diagnoza"] },
   { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały, nierówność liniowa i procenty.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-zbiory-dzialania", "matura-potegi-pierwiastki", "matura-logarytmy", "matura-przedzialy", "matura-wartosc-bezwzgledna", "matura-procenty"] },
-  { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: ["matura-kombinatoryka"] },
+  { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: ["matura-statystyka", "matura-kombinatoryka", "matura-prawdopodobienstwo"] },
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
   { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
   { numer: 5, tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A", punkty: 3, dzialy: ["geometria-analityczna", "planimetria"], lekcje: [] },

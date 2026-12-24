@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import Prowadzone, { liczba, type EtapWidok } from "./Prowadzone";
+import Prowadzone, { klawiatura, liczba, pasuje, type EtapWidok } from "./Prowadzone";
 import WynikKoncowy, { type PytanieWyniku } from "./WynikKoncowy";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 import TerminPowtorki from "./powtorki/TerminPowtorki";
@@ -106,20 +106,20 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
 }
 
 /** Zadanie z odpowiedzią liczbową (akceptuje przecinek i kropkę). */
-export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; odpowiedzTex: ReactNode; wyjasnienie: ReactNode }) {
+export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; tolerancja?: number; odpowiedzTex: ReactNode; wyjasnienie: ReactNode }) {
   const [wpis, setWpis] = useState("");
   const [wynik, setWynik] = useState<boolean | null>(null);
   const ocena = useOcena(props.idPowtorki);
   const sprawdz = () => {
     const x = liczba(wpis);
-    const dobrze = x !== null && Math.abs(x - props.odpowiedz) < 1e-6;
+    const dobrze = x !== null && pasuje(x, { poprawna: props.odpowiedz, tolerancja: props.tolerancja });
     setWynik(dobrze);
     ocena.ocen(dobrze ? 1 : 0);
   };
   return (
     <Ramka meta={props} tresc={props.tresc} wpis={ocena.wpis}>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); sprawdz(); }}>
-        <input value={wpis} onChange={(e) => setWpis(e.target.value)} disabled={wynik !== null} inputMode="decimal"
+        <input value={wpis} onChange={(e) => setWpis(e.target.value)} disabled={wynik !== null} inputMode={klawiatura(props.odpowiedz)}
           placeholder="Twoja odpowiedź" aria-label="Twoja odpowiedź"
           className="w-48 rounded-lg border-2 border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
         <button type="submit" disabled={wynik !== null} className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-50">

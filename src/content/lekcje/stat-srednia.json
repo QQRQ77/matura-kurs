@@ -1,0 +1,3914 @@
+{
+ "schemaVersion": 1,
+ "id": "prawdopodobienstwo-srednia",
+ "title": "Średnia: arytmetyczna i ważona",
+ "module": {
+  "number": 12,
+  "title": "Rachunek prawdopodobieństwa i statystyka"
+ },
+ "estimatedMinutes": 65,
+ "ckeRequirements": [
+  "XII.2) oblicza średnią arytmetyczną i średnią ważoną"
+ ],
+ "examContext": "Średnia jest na maturze prawie co roku, zwykle za 1 punkt. Najczęściej znasz średnią i szukasz brakującej liczby. W maju 2025 takie zadanie zrobiło dobrze ponad 90% osób, więc to są punkty dla Ciebie.",
+ "goals": [
+  "Policzysz średnią kilku liczb.",
+  "Znajdziesz brakującą liczbę, gdy znasz średnią.",
+  "Powiesz, co się stanie ze średnią, gdy dane się zmienią.",
+  "Policzysz średnią ważoną, na przykład ocen."
+ ],
+ "sections": [
+  {
+   "id": "co-to",
+   "title": "Średnia to podział po równo",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-co-to.svg",
+     "alt": "Słupki 2, 7, 3 i obok trzy równe słupki po 4.",
+     "caption": "Z lewej: ile kto ma. Z prawej: po równym podziale. Średnia to $4$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ala ma $2$ cukierki, Bartek $7$, a Ola $3$. Wsypują wszystkie do miski i dzielą **po równo**. Ile dostanie każde z nich?\n\n![Ala ma 2, Bartek 7, Ola 3 cukierki. Po wyrównaniu każdy ma 4. Część 1 z 2.](/rysunki/statystyka/s-stat-srednia-rowno-1.svg \"Składamy cukierki razem i dzielimy po równo.\")![Ala ma 2, Bartek 7, Ola 3 cukierki. Po wyrównaniu każdy ma 4. Część 2 z 2.](/rysunki/statystyka/s-stat-srednia-rowno-2.svg)\n\nTo jest właśnie **średnia arytmetyczna**: ile by było, gdyby wszyscy mieli tyle samo.\n\n![Suma 2, 7 i 3 to 12. Dwanaście podzielić na trzy to cztery.](/rysunki/statystyka/s-stat-srednia-krok-1.svg \"Dwa ruchy: dodaj i podziel.\")\n\n$$\n\\overline{a}=\\frac{a_1+a_2+\\ldots+a_n}{n}\n$$\n\nKreska nad literą czytana jest „średnia”. Małe $n$ to **liczba danych**.\n\n**Zero też się liczy!** Jeśli ktoś ma $0$ cukierków, to suma się nie zmienia, ale osób jest więcej. Średnia liczb $0,4,8$ to $12:3=4$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Jak",
+     "Przykład dla $2,7,3$"
+    ],
+    "rows": [
+     [
+      "suma",
+      "dodaj wszystkie liczby",
+      "$2+7+3=12$"
+     ],
+     [
+      "ile jest liczb",
+      "policz sztuki, także zera",
+      "$3$"
+     ],
+     [
+      "średnia",
+      "suma podzielona przez liczbę danych",
+      "$12:3=4$"
+     ]
+    ]
+   },
+   "widget": "srednia-wyrownanie",
+   "aiPrompts": [
+    {
+     "label": "Średnia na cukierkach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi średnią arytmetyczną na przykładzie dzielenia cukierków po równo. Potem daj mi 4 krótkie przykłady, w jednym niech będzie zero."
+    },
+    {
+     "label": "Szybkie średnie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po 3–5 liczb, a ja liczę średnią. Sprawdzaj osobno sumę i dzielenie. 6 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Średnia leży zawsze **między** najmniejszą a największą liczbą. Wyszło więcej niż największa? Szukaj błędu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile jest równa średnia liczb $4,6,11$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "4",
+         "6",
+         "11"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$6$",
+      "$21$",
+      "$7$",
+      "$10{,}5$"
+     ],
+     "answer": 2,
+     "explanation": "$4+6+11=21$, a $21:3=7$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile jest równa średnia liczb $0,5,10,5$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "0",
+         "5",
+         "10",
+         "5"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{20}{3}$",
+      "$5$",
+      "$4$",
+      "$20$"
+     ],
+     "answer": 1,
+     "explanation": "Zero też jest liczbą. $20:4=5$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Średnia liczb $3,4,8$ **nie** może być równa…",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "3",
+         "4",
+         "8"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$5$",
+      "$4$",
+      "$6$"
+     ],
+     "answer": 0,
+     "explanation": "Średnia leży między $3$ a $8$. Dziewięć to więcej niż największa liczba."
+    },
+    {
+     "id": "q1-4",
+     "question": "Ile jest równa średnia liczb $-2,4,7$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "−2",
+         "4",
+         "7"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{13}3$",
+      "$9$",
+      "$4$",
+      "$3$"
+     ],
+     "answer": 3,
+     "explanation": "$-2+4+7=9$, a $9:3=3$."
+    }
+   ]
+  },
+  {
+   "id": "brakujaca",
+   "title": "Znasz średnią, brakuje liczby",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-brakujaca.svg",
+     "alt": "Liczby 6, 9, 4 i znak zapytania. Średnia 7. Suma 28, brakuje 9.",
+     "caption": "Średnia mówi Ci, jaka jest **suma**. To jest klucz."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "To jest **najczęstsze** zadanie ze średniej na maturze. „Średnia liczb $6,9,4,x$ jest równa $7$. Ile to $x$?”\n\nŚrednia to podział po równo. Każda z $4$ osób dostała po $7$. Ile było w misce? $4\\cdot7=28$.\n\n![Pasek o długości 28 podzielony na 6, 9, 4 i nieznany kawałek.](/rysunki/statystyka/s-stat-srednia-suma-1.svg \"Cały pasek ma 28. Znane kawałki to 19. Brakuje 9.\")\n\n![Suma to 28. Po odjęciu znanych liczb zostaje 9.](/rysunki/statystyka/s-stat-srednia-sumak-1.svg \"Najpierw suma, potem odejmowanie.\")\n\n**Przepis:**\n\n1. **Suma** = średnia razy liczba danych.\n2. Dodaj liczby, które znasz.\n3. **Odejmij** je od sumy. To, co zostanie, to brakująca liczba.\n\n**Dwie brakujące liczby?** Zadanie pyta wtedy zwykle o ich **sumę** $x+y$. Robisz dokładnie to samo.\n\n**Kilka razy $x$?** Średnia liczb $x,2x,9$ to $5$. Suma to $15$, więc $3x+9=15$ i $x=2$.",
+   "table": {
+    "headers": [
+     "Co wiesz",
+     "Co liczysz",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "średnia $7$, liczb $4$",
+      "suma",
+      "$4\\cdot7=28$"
+     ],
+     [
+      "znane: $6,9,4$",
+      "ich suma",
+      "$19$"
+     ],
+     [
+      "brakuje $x$",
+      "odejmowanie",
+      "$28-19=9$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Brakująca liczba",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań: znam średnią i wszystkie liczby oprócz jednej. Najpierw pytaj mnie o sumę, potem o brakującą liczbę."
+    },
+    {
+     "label": "Średnia z x",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poćwicz ze mną zadania, w których wśród danych jest x, 2x albo x+3, a średnia jest znana. Prowadź mnie krok po kroku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Suma $=$ średnia $\\cdot$ liczba danych. **Od tego zaczynaj** każde zadanie ze znaną średnią."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Średnia $5$ liczb jest równa $8$. Ile jest równa ich suma?",
+     "options": [
+      "$13$",
+      "$40$",
+      "$1{,}6$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$5\\cdot8=40$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Średnia liczb $3,8,x$ jest równa $6$. Ile to $x$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "3",
+         "8",
+         "?"
+        ],
+        "wyroznione": [
+         2
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$6$",
+      "$7$",
+      "$18$",
+      "$5$"
+     ],
+     "answer": 1,
+     "explanation": "Suma: $3\\cdot6=18$. $x=18-11=7$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Średnia liczb $5,x,y,7$ jest równa $4$. Ile to $x+y$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "5",
+         "?",
+         "?",
+         "7"
+        ],
+        "wyroznione": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$16$",
+      "$12$",
+      "$8$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "Suma: $4\\cdot4=16$. $x+y=16-12=4$."
+    },
+    {
+     "id": "q2-4",
+     "question": "Średnia liczb $x$ i $3x$ jest równa $10$. Ile to $x$?",
+     "options": [
+      "$10$",
+      "$2{,}5$",
+      "$5$",
+      "$20$"
+     ],
+     "answer": 2,
+     "explanation": "Suma to $20$, czyli $4x=20$."
+    }
+   ]
+  },
+  {
+   "id": "zmiany",
+   "title": "Co się stanie ze średnią?",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-zmiany.svg",
+     "alt": "Liczby 2, 5, 8 o średniej 5 i liczby 12, 15, 18 o średniej 15.",
+     "caption": "Do każdej liczby dodano $10$. Średnia też wzrosła o $10$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem dane się zmieniają. Zawsze pomaga jedno pytanie: **jaka jest teraz suma?**\n\n**Dochodzi nowa liczba.** Średnia trzech liczb to $4$, więc suma to $12$. Dochodzi $8$. Teraz suma to $20$, a liczb jest $4$.\n\n![Trzy liczby o średniej 4 i nowa liczba 8. Po wyrównaniu średnia to 5. Część 1 z 2.](/rysunki/statystyka/s-stat-srednia-dod-1.svg \"Nowa liczba 8 podnosi średnią z 4 do 5.\")![Trzy liczby o średniej 4 i nowa liczba 8. Po wyrównaniu średnia to 5. Część 2 z 2.](/rysunki/statystyka/s-stat-srednia-dod-2.svg)\n\n**Każda liczba rośnie o tyle samo.** Wszyscy dostali po $10$ cukierków więcej. Średnia też rośnie o $10$.\n\n**Każda liczba jest dwa razy większa.** Średnia też jest dwa razy większa.\n\n**Każda liczba się powtarza.** Średnia liczb $a,b,c$ i średnia liczb $a,a,b,b,c,c$ są **takie same**. Suma jest dwa razy większa, ale liczb też jest dwa razy więcej.\n\n**Łączymy dwie grupy.** Policz sumy obu grup:\n\n![Sumy grup to 30 i 150, razem 180. Podzielone przez 40 daje 4,5.](/rysunki/statystyka/s-stat-srednia-grupy-1.svg \"Nie wolno wziąć (3 + 5) : 2 = 4!\")",
+   "table": {
+    "headers": [
+     "Zmiana danych",
+     "Średnia"
+    ],
+    "rows": [
+     [
+      "do każdej liczby dodajesz $5$",
+      "rośnie o $5$"
+     ],
+     [
+      "każdą liczbę mnożysz przez $3$",
+      "rośnie $3$ razy"
+     ],
+     [
+      "każdą liczbę zapisujesz dwa razy",
+      "bez zmian"
+     ],
+     [
+      "dochodzi liczba równa średniej",
+      "bez zmian"
+     ],
+     [
+      "dochodzi liczba większa od średniej",
+      "rośnie"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Co się stanie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi zmiany danych (dodajemy 3 do każdej liczby, podwajamy każdą, dopisujemy nową liczbę). Ja mówię, co się dzieje ze średnią i dlaczego. 6 rund."
+    },
+    {
+     "label": "Dwie grupy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na przykładzie dwóch klas o różnej wielkości, dlaczego nie wolno brać średniej ze średnich. Potem daj mi 2 zadania."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Nie bierz średniej ze średnich, gdy grupy mają **różną wielkość**. Policz sumy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Średnia liczb $a,b,c$ jest równa $7$. Ile jest równa średnia liczb $a+2,\\ b+2,\\ c+2$?",
+     "options": [
+      "$7$",
+      "$9$",
+      "$13$",
+      "$14$"
+     ],
+     "answer": 1,
+     "explanation": "Każda liczba rośnie o $2$, więc średnia też rośnie o $2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Średnia liczb $a,b$ jest równa $6$. Ile jest równa średnia liczb $a,a,b,b$?",
+     "options": [
+      "$6$",
+      "$12$",
+      "$3$",
+      "$24$"
+     ],
+     "answer": 0,
+     "explanation": "Suma to $2\\cdot12=24$, liczb jest $4$. $24:4=6$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Średnia $4$ liczb to $5$. Dopisano liczbę $10$. Jaka jest nowa średnia?",
+     "options": [
+      "$7{,}5$",
+      "$5$",
+      "$6$",
+      "$15$"
+     ],
+     "answer": 2,
+     "explanation": "Suma: $20+10=30$. Liczb jest $5$. $30:5=6$."
+    }
+   ]
+  },
+  {
+   "id": "wazona",
+   "title": "Średnia ważona: ważniejsze liczy się więcej razy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-wazona.svg",
+     "alt": "Tabela ocen z wagami. Suma iloczynów 23, suma wag 6, wynik około 3,83.",
+     "caption": "Piątka z wagą $3$ liczy się tak, jakby były trzy piątki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Sprawdzian jest ważniejszy niż kartkówka. Nauczyciel daje mu **wagę** $3$. Kartkówka ma wagę $1$.\n\nCo to znaczy? Ocena z wagą $3$ liczy się tak, jakby była wpisana **trzy razy**.\n\nMasz $5$ ze sprawdzianu (waga $3$), $4$ z kartkówki (waga $1$) i $2$ z odpowiedzi (waga $2$):\n\n![Liczby 5, 5, 5, 4, 2, 2. Suma 23, liczb jest 6.](/rysunki/statystyka/s-stat-srednia-wazr-1.svg \"Waga 3 znaczy: piątka liczy się trzy razy.\")\n\nSzybciej zrobisz to mnożeniem:\n\n![Tabela: ocena 5 waga 3 iloczyn 15, ocena 4 waga 1 iloczyn 4, ocena 2 waga 2 iloczyn 4.](/rysunki/statystyka/s-stat-srednia-waz-1.svg \"Zielona kolumna: ocena razy waga.\")\n\n$$\n\\frac{5\\cdot3+4\\cdot1+2\\cdot2}{3+1+2}=\\frac{23}{6}\\approx3{,}83\n$$\n\n**Przepis:**\n\n1. Każdą liczbę **pomnóż** przez jej wagę. Dodaj wyniki.\n2. Dodaj **same wagi**.\n3. Podziel pierwsze przez drugie.\n\nTak samo liczysz średnią cenę mieszanki. Kilogramy są wtedy wagami.",
+   "table": {
+    "headers": [
+     "Co",
+     "Jak to rozumieć",
+     "W przykładzie"
+    ],
+    "rows": [
+     [
+      "waga",
+      "ile razy liczba się liczy",
+      "$3,1,2$"
+     ],
+     [
+      "góra ułamka",
+      "liczba razy waga, wszystko dodane",
+      "$15+4+4=23$"
+     ],
+     [
+      "dół ułamka",
+      "suma wag, a nie liczba ocen",
+      "$3+1+2=6$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Moje oceny z wagami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zapytaj mnie o 4 oceny i ich wagi. Pomóż mi policzyć średnią ważoną krok po kroku. Potem zapytaj, jaką ocenę muszę dostać z wagą 3, żeby podnieść średnią."
+    },
+    {
+     "label": "Mieszanki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania o średniej cenie mieszanki cukierków albo owoców. Pokaż mi, że kilogramy to wagi."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Na dole stoi **suma wag**. Nie dziel przez liczbę ocen!"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Masz $4$ z wagą $1$ i $1$ z wagą $2$. Jaka jest średnia ważona?",
+     "sketch": {
+      "alt": "Oceny",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "4 z wagą 1",
+         "1 z wagą 2"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2{,}5$",
+      "$3$",
+      "$2$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{4\\cdot1+1\\cdot2}{1+2}=\\frac63=2$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Masz oceny $5$ (waga $3$) i $3$ (waga $1$). Przez co dzielisz na końcu?",
+     "options": [
+      "przez $4$, czyli sumę wag",
+      "przez $2$, bo są dwie oceny",
+      "przez $3$, największą wagę",
+      "przez $8$, sumę ocen"
+     ],
+     "answer": 0,
+     "explanation": "$3+1=4$. Tak, jakby ocen było cztery: $5,5,5,3$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Zmieszano $1$ kg cukierków po $20$ zł i $3$ kg po $40$ zł. Ile kosztuje kilogram mieszanki?",
+     "sketch": {
+      "alt": "Mieszanka",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "1 kg po 20 zł",
+         "3 kg po 40 zł"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$30$ zł",
+      "$60$ zł",
+      "$15$ zł",
+      "$35$ zł"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{20\\cdot1+40\\cdot3}{4}=\\frac{140}4=35$. Droższych jest więcej, więc cena jest bliżej $40$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: kiedy średnia oszukuje",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-ciekawostki.svg",
+     "alt": "Cztery pensje po 4 tysiące i jedna 34 tysiące. Średnia to 10 tysięcy.",
+     "caption": "Jedna duża liczba mocno podnosi średnią."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**„Średnia pensja w firmie to $10$ tysięcy!”** Brzmi świetnie. A teraz spójrz na dane:\n\n![Cztery osoby zarabiają po 4 tysiące, szef 34 tysiące. Średnia to 10 tysięcy.](/rysunki/statystyka/s-stat-srednia-pensje-1.svg \"Nikt nie zarabia średniej.\")\n\nCztery osoby mają po $4$ tysiące. Tylko szef ma dużo. Średnia jest policzona dobrze, ale nie mówi, ile się tam **zwykle** zarabia. Lepsza jest wtedy mediana, którą poznasz w następnej lekcji.\n\n**Podróż tam i z powrotem.** Jedziesz $60$ km z prędkością $60$ km/h, a wracasz z prędkością $30$ km/h. Średnia to nie $45$!\n\n![Tam godzina, z powrotem dwie godziny. Sto dwadzieścia kilometrów w trzy godziny to 40 na godzinę.](/rysunki/statystyka/s-stat-srednia-jazda-1.svg \"Średnia prędkość to 40, a nie 45!\")\n\nWolna jazda trwa dłużej, więc „liczy się” dwa razy. To jest średnia ważona czasem.\n\n**Pies i człowiek.** Człowiek i jego pies mają średnio po $3$ nogi. Średnia nie musi istnieć w prawdziwym życiu!",
+   "aiPrompts": [
+    {
+     "label": "Sprytne średnie w reklamach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi 3 przykłady z reklam lub wiadomości, w których średnia może wprowadzać w błąd. Pytaj mnie za każdym razem, co jest nie tak."
+    },
+    {
+     "label": "Średnia prędkość",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego średnia prędkość tam i z powrotem to nie średnia dwóch prędkości. Daj mi jedno zadanie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Średnia pensja w małej firmie to $10$ tysięcy. Czy na pewno ktoś tyle zarabia?",
+     "options": [
+      "tak, zawsze",
+      "tak, większość osób",
+      "nie, może nikt tyle nie zarabia",
+      "tylko szef"
+     ],
+     "answer": 2,
+     "explanation": "Średnia to wynik podziału po równo. Nie musi być pensją żadnej osoby."
+    },
+    {
+     "id": "q5-2",
+     "question": "Jedziesz $1$ godzinę z prędkością $50$ km/h i $1$ godzinę z prędkością $70$ km/h. Jaka jest średnia prędkość?",
+     "sketch": {
+      "alt": "Podróż",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "1 godzina: 50 km",
+         "1 godzina: 70 km"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$120$ km/h",
+      "$60$ km/h",
+      "$50$ km/h",
+      "$35$ km/h"
+     ],
+     "answer": 1,
+     "explanation": "Czasy są równe, więc $\\frac{50+70}2=60$. Przejechano $120$ km w $2$ godziny."
+    },
+    {
+     "id": "q5-3",
+     "question": "Do pokoju, w którym jest $9$ zwykłych ludzi, wchodzi miliarder. Co się stanie ze średnią pieniędzy?",
+     "options": [
+      "prawie się nie zmieni",
+      "zmaleje",
+      "będzie równa zero",
+      "bardzo wzrośnie"
+     ],
+     "answer": 3,
+     "explanation": "Jedna ogromna liczba mocno podnosi sumę, a więc i średnią."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-srednia-pulapki.svg",
+     "alt": "Źle: suma podzielona przez 2. Dobrze: suma podzielona przez 3.",
+     "caption": "Zero jest daną. Licz je przy dzieleniu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: średnia ze średnich to 4. Dobrze: 180 przez 40 to 4,5. Część 1 z 2.](/rysunki/statystyka/s-stat-srednia-z1-1.svg \"Grupy: 10 osób ze średnią 3, 30 osób ze średnią 5.\")![Źle: średnia ze średnich to 4. Dobrze: 180 przez 40 to 4,5. Część 2 z 2.](/rysunki/statystyka/s-stat-srednia-z1-2.svg)\n\n![Dobrze: pięć razy trzy plus dwa razy jeden, podzielone przez sumę wag cztery. Część 1 z 2.](/rysunki/statystyka/s-stat-srednia-z2-1.svg \"Ocena 5 z wagą 3 i ocena 2 z wagą 1.\")![Dobrze: pięć razy trzy plus dwa razy jeden, podzielone przez sumę wag cztery. Część 2 z 2.](/rysunki/statystyka/s-stat-srednia-z2-2.svg)\n\n1. **Pominięte zero.** Zero nie zmienia sumy, ale zwiększa liczbę danych.\n2. **Dzielenie tylko ostatniej liczby.** Na kalkulatorze wpisz najpierw całą sumę i naciśnij „$=$”. Dopiero potem dziel.\n3. **Zgubione wagi.** W średniej ważonej na dole jest suma wag.\n4. **Stara liczba danych.** Gdy dochodzi nowa liczba, dzielisz przez o $1$ więcej.\n5. **Średnia ze średnich.** Działa tylko dla równych grup.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$2+7+3:3=10$",
+      "$(2+7+3):3=4$",
+      "najpierw cała suma"
+     ],
+     [
+      "suma ze średniej $7$ i $4$ liczb: $7:4$",
+      "$7\\cdot4=28$",
+      "suma to mnożenie"
+     ],
+     [
+      "po dopisaniu liczby dalej dzielisz przez $3$",
+      "przez $4$",
+      "danych jest więcej"
+     ],
+     [
+      "średnia $12$ dla liczb $3,5,10$",
+      "$6$",
+      "średnia nie jest większa od $10$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu zadania ze średnią, czasem z błędem (zero, wagi, zła liczba danych, średnia ze średnich). Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: średnia arytmetyczna, brakująca liczba ze średniej i średnia ważona. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD: średnia, brakująca liczba, zmiana danych, średnia ważona, suma ze średniej. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "W pięciu meczach drużyna strzeliła $0,3,1,0,1$ goli. Jaka jest średnia?",
+     "sketch": {
+      "alt": "Gole",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "0",
+         "3",
+         "1",
+         "0",
+         "1"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac53$",
+      "$5$",
+      "$1{,}5$",
+      "$1$"
+     ],
+     "answer": 3,
+     "explanation": "Pięć goli w pięciu meczach. Mecze z zerem też się liczą."
+    },
+    {
+     "id": "q6-2",
+     "question": "Na kalkulatorze ktoś wpisał $4+6+8:3$. Co jest źle?",
+     "options": [
+      "nic, wynik to średnia",
+      "podzielił tylko $8$, a nie całą sumę",
+      "trzeba dzielić przez $2$",
+      "trzeba mnożyć przez $3$"
+     ],
+     "answer": 1,
+     "explanation": "Dzielenie ma pierwszeństwo. Trzeba nawiasu: $(4+6+8):3=6$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Klasa A ($20$ osób) ma średnią $60$ punktów, klasa B ($10$ osób) ma $90$. Jaka jest średnia wszystkich?",
+     "sketch": {
+      "alt": "Dwie klasy",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "20 osób, średnia 60",
+         "10 osób, średnia 90"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$70$",
+      "$75$",
+      "$150$",
+      "$80$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{20\\cdot60+10\\cdot90}{30}=\\frac{2100}{30}=70$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Zwykła średnia",
+   "problem": "Kasia w pięć dni przebiegła kolejno $4,6,0,7,8$ km. Oblicz średnią długość biegu na jeden dzień.",
+   "steps": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$4+6+0+7+8=25$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$.",
+     "work": "$25:5=5$"
+    }
+   ],
+   "answer": "$5$ km",
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "6",
+       "0",
+       "7",
+       "8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Brakująca liczba",
+   "problem": "Średnia arytmetyczna liczb $5,\\ 8,\\ x,\\ 12$ jest równa $9$. Oblicz $x$.",
+   "steps": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$9\\cdot4=36$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$5+8+12=25$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x=36-25=11$"
+    }
+   ],
+   "answer": "$11$",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "5",
+       "8",
+       "12",
+       "?"
+      ],
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Suma dwóch brakujących",
+   "problem": "Średnia arytmetyczna liczb $3,\\ x,\\ 7,\\ y,\\ 10$ jest równa $6$. Oblicz sumę $x+y$.",
+   "steps": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$6\\cdot5=30$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$3+7+10=20$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x+y=30-20=10$"
+    }
+   ],
+   "answer": "$10$",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "7",
+       "10",
+       "?",
+       "?"
+      ],
+      "wyroznione": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Równanie z iksem",
+   "problem": "Średnia arytmetyczna liczb $x$, $2x$, $6$, $8$ jest równa $8$. Oblicz $x$.",
+   "steps": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$8\\cdot4=32$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$3x+14=32$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$3x=18$, więc $x=6$"
+    }
+   ],
+   "answer": "$6$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Dochodzi nowa liczba",
+   "problem": "Średnia wieku $4$ osób w windzie jest równa $30$ lat. Do windy wchodzi osoba w wieku $20$ lat. Oblicz średnią wieku wszystkich osób w windzie.",
+   "steps": [
+    {
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "work": "$30\\cdot4=120$"
+    },
+    {
+     "explain": "Dodajemy nową liczbę.",
+     "work": "$120+20=140$"
+    },
+    {
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $5$.",
+     "work": "$140:5=28$"
+    }
+   ],
+   "answer": "$28$ lat",
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 4 liczby, średnia 30",
+       "dochodzi 20",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Średnia ważona ocen",
+   "problem": "Ola ma ocenę $5$ z wagą $4$, ocenę $3$ z wagą $2$ i ocenę $2$ z wagą $2$. Oblicz średnią ważoną tych ocen.",
+   "steps": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$5\\cdot4+3\\cdot2+2\\cdot2=20+6+4=30$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$4+2+2=8$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$30:8=3{,}75$"
+    }
+   ],
+   "answer": "$3{,}75$",
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 z wagą 4",
+       "3 z wagą 2",
+       "2 z wagą 2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Jaka ocena jest potrzebna?",
+   "problem": "Marek ma ocenę $2$ z wagą $1$ i ocenę $4$ z wagą $2$. Dostanie jeszcze ocenę z wagą $2$. Jaka musi być ta ocena, żeby średnia ważona była równa $4$?",
+   "steps": [
+    {
+     "explain": "Dodajemy wszystkie wagi.",
+     "work": "$1+2+2=5$"
+    },
+    {
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "work": "$4\\cdot5=20$"
+    },
+    {
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "work": "$2\\cdot1+4\\cdot2=10$, zostaje $20-10=10$"
+    },
+    {
+     "explain": "Brakująca ocena liczy się $2$ razy, więc dzielimy przez $2$.",
+     "work": "$x=10:2=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Oceny i wagi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 z wagą 1",
+       "4 z wagą 2",
+       "? z wagą 2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona",
+    "suma"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $3,5,6,10$ jest równa",
+   "options": {
+    "A": "$5{,}5$",
+    "B": "$8$",
+    "C": "$4{,}8$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "Dodajemy wszystkie liczby. $3+5+6+10=24$. Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$. $24:4=6$.",
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "5",
+       "6",
+       "10"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W sklepie sprzedano w kolejne dni $12,8,15,0,20$ rowerów. Oblicz średnią liczbę rowerów sprzedanych w ciągu dnia.",
+   "answer": 11,
+   "answerLatex": "$11$",
+   "explanation": "Dodajemy wszystkie liczby. $12+8+15+0+20=55$. Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$. $55:5=11$.",
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "12",
+       "8",
+       "15",
+       "0",
+       "20"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $4,\\ 9,\\ x$ jest równa $7$. Liczba $x$ jest równa",
+   "options": {
+    "A": "$7$",
+    "B": "$21$",
+    "C": "$8$",
+    "D": "$9$"
+   },
+   "answer": "C",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb. $7\\cdot3=21$. Dodajemy liczby, które znamy. $4+9=13$. Brakuje tego, co zostaje po odjęciu. $x=21-13=8$.",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "9",
+       "?"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $2,\\ 11,\\ 6,\\ x,\\ 9$ jest równa $8$. Oblicz $x$.",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb. $8\\cdot5=40$. Dodajemy liczby, które znamy. $2+11+6+9=28$. Brakuje tego, co zostaje po odjęciu. $x=40-28=12$.",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "11",
+       "6",
+       "9",
+       "?"
+      ],
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x,\\ 4,\\ y,\\ 10,\\ 5,\\ 1$ jest równa $5$. Suma $x+y$ jest równa",
+   "options": {
+    "A": "$10$",
+    "B": "$5$",
+    "C": "$30$",
+    "D": "$11$"
+   },
+   "answer": "A",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb. $5\\cdot6=30$. Dodajemy liczby, które znamy. $4+10+5+1=20$. Brakuje tego, co zostaje po odjęciu. $x+y=30-20=10$.",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "10",
+       "5",
+       "1",
+       "?",
+       "?"
+      ],
+      "wyroznione": [
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x$, $3x$, $7$ jest równa $9$. Oblicz $x$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb. $9\\cdot3=27$. Dodajemy wszystkie wyrażenia i porównujemy z sumą. $4x+7=27$. Rozwiązujemy równanie. $4x=20$, więc $x=5$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $a,b,c$ jest równa $12$. Średnia arytmetyczna liczb $a,a,b,b,c,c$ jest równa",
+   "options": {
+    "A": "$12$",
+    "B": "$24$",
+    "C": "$6$",
+    "D": "$36$"
+   },
+   "answer": "A",
+   "explanation": "Suma jest dwa razy większa, ale liczb też jest dwa razy więcej. $72:6=12$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "stara średnia: 12",
+       "co stało się z sumą?",
+       "co stało się z liczbą danych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia pięciu liczb jest równa $6$. Dopisano liczbę $18$. Oblicz średnią sześciu liczb.",
+   "answer": 8,
+   "answerLatex": "$8$",
+   "explanation": "Ze starej średniej liczymy starą sumę. $6\\cdot5=30$. Dodajemy nową liczbę. $30+18=48$. Dzielimy przez nową liczbę danych. Teraz jest ich $6$. $48:6=8$.",
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 5 liczb, średnia 6",
+       "dochodzi 18",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x,y,z$ jest równa $5$. Średnia arytmetyczna liczb $x+4,\\ y+4,\\ z+4$ jest równa",
+   "options": {
+    "A": "$5$",
+    "B": "$17$",
+    "C": "$9$",
+    "D": "$27$"
+   },
+   "answer": "C",
+   "explanation": "Każda liczba wzrosła o $4$. Suma wzrosła o $12$, a liczb dalej jest $3$. $(15+12):3=9$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "stara średnia: 5",
+       "co stało się z sumą?",
+       "co stało się z liczbą danych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Tomek ma ocenę $6$ z wagą $1$, ocenę $4$ z wagą $3$ i ocenę $2$ z wagą $1$. Oblicz średnią ważoną tych ocen.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki. $6\\cdot1+4\\cdot3+2\\cdot1=6+12+2=20$. Dodajemy same wagi. $1+3+1=5$. Dzielimy pierwszą sumę przez drugą. $20:5=4$.",
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 z wagą 1",
+       "4 z wagą 3",
+       "2 z wagą 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Uczeń ma ocenę $5$ z wagą $3$ i ocenę $1$ z wagą $1$. Średnia ważona tych ocen jest równa",
+   "options": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$8$",
+    "D": "$4{,}5$"
+   },
+   "answer": "B",
+   "explanation": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki. $5\\cdot3+1\\cdot1=15+1=16$. Dodajemy same wagi. $3+1=4$. Dzielimy pierwszą sumę przez drugą. $16:4=4$.",
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 z wagą 3",
+       "1 z wagą 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zmieszano $2$ kg orzechów po $50$ zł za kilogram i $3$ kg orzechów po $40$ zł za kilogram. Ile kosztuje kilogram mieszanki?",
+   "answer": 44,
+   "answerLatex": "$44$ zł",
+   "explanation": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki. $50\\cdot2+40\\cdot3=100+120=220$. Dodajemy same wagi. $2+3=5$. Dzielimy pierwszą sumę przez drugą. $220:5=44$.",
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "50 z wagą 2",
+       "40 z wagą 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W grupie $10$ dziewczyn średni wynik testu to $20$ punktów, a w grupie $15$ chłopców $15$ punktów. Średni wynik wszystkich $25$ osób jest równy",
+   "options": {
+    "A": "$17$",
+    "B": "$17{,}5$",
+    "C": "$18$",
+    "D": "$16$"
+   },
+   "answer": "A",
+   "explanation": "Liczymy sumę w każdej grupie: ile osób razy średnia. $10\\cdot20=200$ oraz $15\\cdot15=225$. Dodajemy sumy obu grup. $200+225=425$. Dzielimy przez wszystkich. Razem jest ich $10+15=25$. $425:25=17$.",
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "grupa 1: 10, średnia 20",
+       "grupa 2: 15, średnia 15",
+       "suma obu : wszyscy"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "wazona"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Średnia czterech ocen Ani jest równa $3{,}5$. Jaką piątą ocenę musi dostać, żeby średnia była równa $3{,}8$?",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Liczymy sumę przed zmianą. $3{,}5\\cdot4=14$. Liczymy sumę, jaka ma być po zmianie. Danych jest o jedną więcej. $3{,}8\\cdot5=19$. Różnica sum to brakująca liczba. $19-14=5$.",
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 4 razy średnia 3,5",
+       "po: 5 razy średnia 3,8",
+       "różnica sum = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Trzy paczki ważą średnio $4$ kg. Pierwsza waży $2{,}5$ kg, druga $5$ kg. Ile waży trzecia?",
+   "answer": 4.5,
+   "answerLatex": "$4{,}5$",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb. $4\\cdot3=12$. Dodajemy liczby, które znamy. $2{,}5+5=7{,}5$. Brakuje tego, co zostaje po odjęciu. $x=12-7{,}5=4{,}5$.",
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2,5",
+       "5",
+       "?"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średni wzrost $5$ koszykarzy na boisku jest równy $198$ cm. Z boiska schodzi gracz o wzroście $190$ cm i nikt go nie zastępuje. Oblicz średni wzrost czterech graczy, którzy zostali.",
+   "solution": [
+    {
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "work": "$198\\cdot5=990$"
+    },
+    {
+     "explain": "Odejmujemy liczbę, która odeszła.",
+     "work": "$990-190=800$"
+    },
+    {
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $4$.",
+     "work": "$800:4=200$"
+    }
+   ],
+   "answer": "$200$ cm",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $990-190=800$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $200$ cm."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosiła suma na początku?",
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 990
+    },
+    {
+     "question": "Ile wynosi suma po zmianie?",
+     "explain": "Odejmujemy liczbę, która odeszła.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 800
+    },
+    {
+     "question": "Ile wynosi nowa średnia?",
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 200,
+     "suffix": "cm"
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 5 liczb, średnia 198",
+       "odchodzi 190",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x$, $x+2$, $2x$, $6$ jest równa $10$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$10\\cdot4=40$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$4x+8=40$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$4x=32$, więc $x=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $10\\cdot4=40$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Dodaj wszystkie wyrażenia. Wychodzi $4x+8=40$. Ile jest równe $x$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ewa ma ocenę $2$ z wagą $2$, ocenę $5$ z wagą $1$ i czeka na ocenę ze sprawdzianu z wagą $3$. Jaka musi być ta ocena, żeby średnia ważona była równa dokładnie $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie wagi.",
+     "work": "$2+1+3=6$"
+    },
+    {
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "work": "$4\\cdot6=24$"
+    },
+    {
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "work": "$2\\cdot2+5\\cdot1=9$, zostaje $24-9=15$"
+    },
+    {
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "work": "$x=15:3=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot6=24$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy wszystkie wagi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka suma jest potrzebna?",
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile brakuje do tej sumy?",
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka to ocena?",
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Oceny i wagi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 z wagą 2",
+       "5 z wagą 1",
+       "? z wagą 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona",
+    "suma"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz średnią arytmetyczną liczb $7,9,2,6$.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$7+9+2+6=24$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "work": "$24:4=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $7+9+2+6=24$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "7",
+       "9",
+       "2",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz średnią arytmetyczną liczb $-3,5,4,-2,6$.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$(-3)+5+4+(-2)+6=10$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$.",
+     "work": "$10:5=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $(-3)+5+4+(-2)+6=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "−3",
+       "5",
+       "4",
+       "−2",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Temperatura rano w kolejne dni: $-4,-1,0,3,-3$ stopnie. Oblicz średnią temperaturę.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$(-4)+(-1)+0+3+(-3)=-5$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$.",
+     "work": "$-5:5=-1$"
+    }
+   ],
+   "answer": "$-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $(-4)+(-1)+0+3+(-3)=-5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $5$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "−4",
+       "−1",
+       "0",
+       "3",
+       "−3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ceny tej samej książki w czterech sklepach to $32,\\ 28,\\ 35$ i $29$ zł. Oblicz średnią cenę.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$32+28+35+29=124$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "work": "$124:4=31$"
+    }
+   ],
+   "answer": "$31$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $32+28+35+29=124$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $31$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 124
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 31,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "32",
+       "28",
+       "35",
+       "29"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz średnią arytmetyczną liczb $1{,}5;\\ 2;\\ 3{,}5;\\ 5$.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie liczby.",
+     "work": "$1{,}5+2+3{,}5+5=12$"
+    },
+    {
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "work": "$12:4=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $1{,}5+2+3{,}5+5=12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi średnia?",
+     "explain": "Dzielimy sumę przez to, ile jest liczb. Liczb jest $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1,5",
+       "2",
+       "3,5",
+       "5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia arytmetyczna)."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $6,\\ x,\\ 13$ jest równa $9$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$9\\cdot3=27$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$6+13=19$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x=27-19=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6+13=19$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $3$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 27
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 19
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "6",
+       "13",
+       "?"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $8,\\ 3,\\ 10,\\ x$ jest równa $6$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$6\\cdot4=24$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$8+3+10=21$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x=24-21=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8+3+10=21$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $4$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "8",
+       "3",
+       "10",
+       "?"
+      ],
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $x,\\ 1,\\ 4,\\ 7,\\ 7,\\ 2$ jest równa $5$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$5\\cdot6=30$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$1+4+7+7+2=21$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x=30-21=9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1+4+7+7+2=21$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $6$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "4",
+       "7",
+       "7",
+       "2",
+       "?"
+      ],
+      "wyroznione": [
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $a,\\ 9,\\ b,\\ 11$ jest równa $12$. Oblicz sumę $a+b$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$12\\cdot4=48$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$9+11=20$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$a+b=48-20=28$"
+    }
+   ],
+   "answer": "$28$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9+11=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $28$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $4$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 48
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 28
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "9",
+       "11",
+       "?",
+       "?"
+      ],
+      "wyroznione": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x,\\ 2,\\ y,\\ 6,\\ 3$ jest równa $4$. Oblicz sumę $x+y$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$4\\cdot5=20$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$2+6+3=11$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x+y=20-11=9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2+6+3=11$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $5$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "6",
+       "3",
+       "?",
+       "?"
+      ],
+      "wyroznione": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Cztery osoby zebrały średnio po $15$ kg jabłek. Trzy z nich zebrały $12,\\ 18$ i $10$ kg. Ile kilogramów zebrała czwarta osoba?",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "work": "$15\\cdot4=60$"
+    },
+    {
+     "explain": "Dodajemy liczby, które znamy.",
+     "work": "$12+18+10=40$"
+    },
+    {
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "work": "$x=60-40=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12+18+10=40$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich $4$ liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 60
+    },
+    {
+     "question": "Ile wynosi suma znanych liczb?",
+     "explain": "Dodajemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile brakuje?",
+     "explain": "Brakuje tego, co zostaje po odjęciu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Dane i brakująca liczba",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "12",
+       "18",
+       "10",
+       "?"
+      ],
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 29. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x$, $2x$, $9$ jest równa $7$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$7\\cdot3=21$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$3x+9=21$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$3x=12$, więc $x=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $7\\cdot3=21$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Dodaj wszystkie wyrażenia. Wychodzi $3x+9=21$. Ile jest równe $x$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x$, $x+1$, $x+2$ jest równa $6$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$6\\cdot3=18$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$3x+3=18$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$3x=15$, więc $x=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot3=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Dodaj wszystkie wyrażenia. Wychodzi $3x+3=18$. Ile jest równe $x$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $x$, $4x$, $3$, $1$ jest równa $11$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$11\\cdot4=44$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$5x+4=44$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$5x=40$, więc $x=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $11\\cdot4=44$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 44
+    },
+    {
+     "question": "Dodaj wszystkie wyrażenia. Wychodzi $5x+4=44$. Ile jest równe $x$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia arytmetyczna liczb $2x$, $4$, $8$, $2$ jest równa $5$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$5\\cdot4=20$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrażenia i porównujemy z sumą.",
+     "work": "$2x+14=20$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$2x=6$, więc $x=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Dodaj wszystkie wyrażenia. Wychodzi $2x+14=20$. Ile jest równe $x$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "suma = średnia · ile liczb",
+       "dodaj wyrażenia",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia trzech liczb jest równa $10$. Dopisano liczbę $2$. Oblicz średnią czterech liczb.",
+   "solution": [
+    {
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "work": "$10\\cdot3=30$"
+    },
+    {
+     "explain": "Dodajemy nową liczbę.",
+     "work": "$30+2=32$"
+    },
+    {
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $4$.",
+     "work": "$32:4=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $30+2=32$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosiła suma na początku?",
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi suma po zmianie?",
+     "explain": "Dodajemy nową liczbę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi nowa średnia?",
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 3 liczby, średnia 10",
+       "dochodzi 2",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Siedem osób ma średnio $20$ zł. Dochodzi osoba, która ma $60$ zł. Ile złotych mają średnio teraz?",
+   "solution": [
+    {
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "work": "$20\\cdot7=140$"
+    },
+    {
+     "explain": "Dodajemy nową liczbę.",
+     "work": "$140+60=200$"
+    },
+    {
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $8$.",
+     "work": "$200:8=25$"
+    }
+   ],
+   "answer": "$25$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $140+60=200$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosiła suma na początku?",
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 140
+    },
+    {
+     "question": "Ile wynosi suma po zmianie?",
+     "explain": "Dodajemy nową liczbę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 200
+    },
+    {
+     "question": "Ile wynosi nowa średnia?",
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $8$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 7 liczb, średnia 20",
+       "dochodzi 60",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia sześciu liczb jest równa $9$. Skreślono liczbę $14$. Oblicz średnią pozostałych pięciu liczb.",
+   "solution": [
+    {
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "work": "$9\\cdot6=54$"
+    },
+    {
+     "explain": "Odejmujemy liczbę, która odeszła.",
+     "work": "$54-14=40$"
+    },
+    {
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $5$.",
+     "work": "$40:5=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $54-14=40$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosiła suma na początku?",
+     "explain": "Ze starej średniej liczymy starą sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 54
+    },
+    {
+     "question": "Ile wynosi suma po zmianie?",
+     "explain": "Odejmujemy liczbę, która odeszła.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi nowa średnia?",
+     "explain": "Dzielimy przez nową liczbę danych. Teraz jest ich $5$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 6 liczb, średnia 9",
+       "odchodzi 14",
+       "nowa suma : nowa liczba danych"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trzech testach Jan zdobył średnio $14$ punktów. Ile punktów musi zdobyć w czwartym teście, żeby średnia była równa $15$?",
+   "solution": [
+    {
+     "explain": "Liczymy sumę przed zmianą.",
+     "work": "$14\\cdot3=42$"
+    },
+    {
+     "explain": "Liczymy sumę, jaka ma być po zmianie. Danych jest o jedną więcej.",
+     "work": "$15\\cdot4=60$"
+    },
+    {
+     "explain": "Różnica sum to brakująca liczba.",
+     "work": "$60-42=18$"
+    }
+   ],
+   "answer": "$18$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $15\\cdot4=60$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma na początku?",
+     "explain": "Liczymy sumę przed zmianą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "Ile ma wynosić suma po zmianie?",
+     "explain": "Liczymy sumę, jaka ma być po zmianie. Danych jest o jedną więcej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 60
+    },
+    {
+     "question": "Jaka to liczba?",
+     "explain": "Różnica sum to brakująca liczba.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 3 razy średnia 14",
+       "po: 4 razy średnia 15",
+       "różnica sum = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Średnia pięciu liczb jest równa $4$. Jaką liczbę trzeba dopisać, żeby średnia była równa $5$?",
+   "solution": [
+    {
+     "explain": "Liczymy sumę przed zmianą.",
+     "work": "$4\\cdot5=20$"
+    },
+    {
+     "explain": "Liczymy sumę, jaka ma być po zmianie. Danych jest o jedną więcej.",
+     "work": "$5\\cdot6=30$"
+    },
+    {
+     "explain": "Różnica sum to brakująca liczba.",
+     "work": "$30-20=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot6=30$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma na początku?",
+     "explain": "Liczymy sumę przed zmianą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile ma wynosić suma po zmianie?",
+     "explain": "Liczymy sumę, jaka ma być po zmianie. Danych jest o jedną więcej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Jaka to liczba?",
+     "explain": "Różnica sum to brakująca liczba.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "przed: 5 razy średnia 4",
+       "po: 6 razy średnia 5",
+       "różnica sum = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "srednia"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Średnia arytmetyczna liczb $a,b,c,d$ jest równa $8$. Oblicz średnią liczb $2a,2b,2c,2d$.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "work": "$8\\cdot4=32$, po zmianie $2\\cdot32=64$"
+    },
+    {
+     "explain": "Każda liczba jest dwa razy większa, więc suma też. Liczb dalej jest $4$.",
+     "work": "$64:4=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot4=32$, po zmianie $2\\cdot32=64$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma liczb $a,b,c,d$?",
+     "explain": "Ze średniej liczymy sumę: średnia razy to, ile jest liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi nowa średnia?",
+     "explain": "Każda liczba jest dwa razy większa, więc suma też. Liczb dalej jest $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "stara średnia: 8",
+       "co stało się z sumą?",
+       "co stało się z liczbą danych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "suma"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pierwszej klasie jest $20$ osób ze średnim wynikiem $50$ punktów, w drugiej $30$ osób ze średnim wynikiem $60$ punktów. Oblicz średni wynik wszystkich $50$ osób.",
+   "solution": [
+    {
+     "explain": "Liczymy sumę w każdej grupie: ile osób razy średnia.",
+     "work": "$20\\cdot50=1000$ oraz $30\\cdot60=1800$"
+    },
+    {
+     "explain": "Dodajemy sumy obu grup.",
+     "work": "$1000+1800=2800$"
+    },
+    {
+     "explain": "Dzielimy przez wszystkich. Razem jest ich $20+30=50$.",
+     "work": "$2800:50=56$"
+    }
+   ],
+   "answer": "$56$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1000+1800=2800$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $56$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma w **pierwszej** grupie?",
+     "explain": "Liczymy sumę w każdej grupie: ile osób razy średnia.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1000
+    },
+    {
+     "question": "Ile wynosi suma w obu grupach razem?",
+     "explain": "Dodajemy sumy obu grup.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2800
+    },
+    {
+     "question": "Ile wynosi wspólna średnia?",
+     "explain": "Dzielimy przez wszystkich. Razem jest ich $20+30=50$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 56
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "grupa 1: 20, średnia 50",
+       "grupa 2: 30, średnia 60",
+       "suma obu : wszyscy"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "wazona"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W firmie $8$ osób zarabia średnio $5000$ zł, a $2$ osoby zarabiają średnio $10000$ zł. Ile wynosi średnia pensja w tej firmie?",
+   "solution": [
+    {
+     "explain": "Liczymy sumę w każdej grupie: ile osób razy średnia.",
+     "work": "$8\\cdot5000=40\\,000$ oraz $2\\cdot10\\,000=20\\,000$"
+    },
+    {
+     "explain": "Dodajemy sumy obu grup.",
+     "work": "$40\\,000+20\\,000=60\\,000$"
+    },
+    {
+     "explain": "Dzielimy przez wszystkich. Razem jest ich $8+2=10$.",
+     "work": "$60\\,000:10=6000$"
+    }
+   ],
+   "answer": "$6000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $40\\,000+20\\,000=60\\,000$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma w **pierwszej** grupie?",
+     "explain": "Liczymy sumę w każdej grupie: ile osób razy średnia.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40000
+    },
+    {
+     "question": "Ile wynosi suma w obu grupach razem?",
+     "explain": "Dodajemy sumy obu grup.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 60000
+    },
+    {
+     "question": "Ile wynosi wspólna średnia?",
+     "explain": "Dzielimy przez wszystkich. Razem jest ich $8+2=10$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6000,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "grupa 1: 8, średnia 5000",
+       "grupa 2: 2, średnia 10000",
+       "suma obu : wszyscy"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "suma",
+    "wazona"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Uczennica ma ocenę $4$ z wagą $3$, ocenę $5$ z wagą $2$, ocenę $2$ z wagą $1$ i ocenę $4$ z wagą $4$. Oblicz średnią ważoną.",
+   "solution": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$4\\cdot3+5\\cdot2+2\\cdot1+4\\cdot4=12+10+2+16=40$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$3+2+1+4=10$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$40:10=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+2+1+4=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma iloczynów?",
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy same wagi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi średnia ważona?",
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 z wagą 3",
+       "5 z wagą 2",
+       "2 z wagą 1",
+       "4 z wagą 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Uczeń ma ocenę $6$ z wagą $2$ i ocenę $3$ z wagą $4$. Oblicz średnią ważoną.",
+   "solution": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$6\\cdot2+3\\cdot4=12+12=24$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$2+4=6$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$24:6=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2+4=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma iloczynów?",
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy same wagi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi średnia ważona?",
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 z wagą 2",
+       "3 z wagą 4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zmieszano $4$ kg jabłek po $3$ zł za kilogram i $1$ kg jabłek po $8$ zł za kilogram. Ile kosztuje kilogram mieszanki?",
+   "solution": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$3\\cdot4+8\\cdot1=12+8=20$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$4+1=5$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$20:5=4$"
+    }
+   ],
+   "answer": "$4$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4+1=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma iloczynów?",
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy same wagi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi średnia ważona?",
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 z wagą 4",
+       "8 z wagą 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wynik rekrutacji to średnia ważona: test $80$ punktów z wagą $3$, rozmowa $60$ punktów z wagą $1$, projekt $70$ punktów z wagą $1$. Oblicz ten wynik.",
+   "solution": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$80\\cdot3+60\\cdot1+70\\cdot1=240+60+70=370$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$3+1+1=5$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$370:5=74$"
+    }
+   ],
+   "answer": "$74$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+1+1=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $74$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma iloczynów?",
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 370
+    },
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy same wagi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi średnia ważona?",
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 74
+    }
+   ],
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "80 z wagą 3",
+       "60 z wagą 1",
+       "70 z wagą 1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Sprzedano $5$ biletów po $20$ zł i $15$ biletów po $12$ zł. Oblicz średnią cenę sprzedanego biletu.",
+   "solution": [
+    {
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "work": "$20\\cdot5+12\\cdot15=100+180=280$"
+    },
+    {
+     "explain": "Dodajemy same wagi.",
+     "work": "$5+15=20$"
+    },
+    {
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "work": "$280:20=14$"
+    }
+   ],
+   "answer": "$14$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5+15=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma iloczynów?",
+     "explain": "Każdą liczbę mnożymy przez jej wagę i dodajemy wyniki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 280
+    },
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy same wagi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi średnia ważona?",
+     "explain": "Dzielimy pierwszą sumę przez drugą.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 14,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczba i jej waga",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "20 z wagą 5",
+       "12 z wagą 15"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Kuba ma ocenę $5$ z wagą $2$ i ocenę $2$ z wagą $1$. Dostanie jeszcze ocenę z wagą $3$. Jaka musi być ta ocena, żeby średnia ważona była równa $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie wagi.",
+     "work": "$2+1+3=6$"
+    },
+    {
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "work": "$4\\cdot6=24$"
+    },
+    {
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "work": "$5\\cdot2+2\\cdot1=12$, zostaje $24-12=12$"
+    },
+    {
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "work": "$x=12:3=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot6=24$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy wszystkie wagi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka suma jest potrzebna?",
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile brakuje do tej sumy?",
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Jaka to ocena?",
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Oceny i wagi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5 z wagą 2",
+       "2 z wagą 1",
+       "? z wagą 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona",
+    "suma"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Hania ma ocenę $3$ z wagą $1$ i ocenę $3$ z wagą $2$. Dostanie jeszcze ocenę z wagą $3$. Jaka musi być ta ocena, żeby średnia ważona była równa $4$?",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie wagi.",
+     "work": "$1+2+3=6$"
+    },
+    {
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "work": "$4\\cdot6=24$"
+    },
+    {
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "work": "$3\\cdot1+3\\cdot2=9$, zostaje $24-9=15$"
+    },
+    {
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "work": "$x=15:3=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot6=24$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wag?",
+     "explain": "Dodajemy wszystkie wagi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka suma jest potrzebna?",
+     "explain": "Średnia razy suma wag to suma, której potrzebujemy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile brakuje do tej sumy?",
+     "explain": "Odejmujemy to, co już mamy: oceny razy wagi.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka to ocena?",
+     "explain": "Brakująca ocena liczy się $3$ razy, więc dzielimy przez $3$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Oceny i wagi",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 z wagą 1",
+       "3 z wagą 2",
+       "? z wagą 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wazona",
+    "suma"
+   ],
+   "note": "Zadanie własne na wymaganie XII.2 podstawy programowej (średnia ważona)."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "srednia": {
+   "name": "Średnia arytmetyczna (karta CKE)",
+   "tex": "\\overline{a}=\\frac{a_1+a_2+\\ldots+a_n}{n}",
+   "note": "dodaj wszystkie liczby i podziel przez to, ile ich jest"
+  },
+  "suma": {
+   "name": "Suma ze średniej",
+   "tex": "a_1+a_2+\\ldots+a_n=n\\cdot\\overline{a}",
+   "note": "średnia razy liczba danych daje sumę. $5$ liczb o średniej $8$ ma sumę $40$"
+  },
+  "wazona": {
+   "name": "Średnia ważona (karta CKE)",
+   "tex": "\\frac{w_1a_1+w_2a_2+\\ldots+w_na_n}{w_1+w_2+\\ldots+w_n}",
+   "note": "każdą liczbę mnożysz przez jej wagę, dodajesz i dzielisz przez **sumę wag**"
+  }
+ }
+}
