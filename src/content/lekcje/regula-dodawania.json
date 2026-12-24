@@ -1,0 +1,6018 @@
+{
+ "schemaVersion": 1,
+ "id": "kombinatoryka-regula-dodawania",
+ "title": "Reguła dodawania i przypadki",
+ "module": {
+  "number": 11,
+  "title": "Kombinatoryka"
+ },
+ "estimatedMinutes": 70,
+ "ckeRequirements": [
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności, np. oblicza, ile jest czterocyfrowych liczb nieparzystych, w których zapisie występuje dokładnie jedna cyfra 1 i dokładnie jedna cyfra 2"
+ ],
+ "examContext": "Czasem jedne kratki nie wystarczą. Wtedy dzielisz zadanie na przypadki, liczysz każdy osobno i dodajesz. Tak rozwiązuje się trudniejsze zadania, na przykład „dokładnie jedna cyfra 0”. Takie zadanie było w maju 2025.",
+ "goals": [
+  "Odróżnisz „i” (mnożenie) od „albo” (dodawanie).",
+  "Podzielisz zadanie na przypadki, które się nie mieszają.",
+  "Policzysz liczby, w których jakaś cyfra jest dokładnie raz.",
+  "Użyjesz sztuczki: wszystkie minus niechciane."
+ ],
+ "sections": [
+  {
+   "id": "albo-dodaj",
+   "title": "„Albo” znaczy: dodaj",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-albo-dodaj.svg",
+     "alt": "Słowo „i” oznacza mnożenie, słowo „albo” oznacza dodawanie.",
+     "caption": "Szukaj w zadaniu słów „i” oraz „albo”."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W barze są $3$ zupy i $4$ ciasta. Masz pieniądze tylko na **jedną** rzecz. Ile masz możliwości?\n\nBierzesz zupę **albo** ciasto. Nie bierzesz obu. Możliwości jest $3+4=7$.\n\n![Zupa i ciasto: 12 możliwości. Zupa albo ciasto: 7 możliwości. Część 1 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-albo-1.svg \"Jedno słowo zmienia działanie.\")![Zupa i ciasto: 12 możliwości. Zupa albo ciasto: 7 możliwości. Część 2 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-albo-2.svg)\n\nTo jest **reguła dodawania**: gdy wybierasz jedno **albo** drugie, liczby dodajesz.\n\n![Trzy autobusy albo dwa pociągi to pięć połączeń.](/rysunki/kombinatoryka/s-regula-dodawania-drogi-1.svg \"Osobne wybory dodajesz.\")\n\n**Ważne:** grupy nie mogą się mieszać. Każda możliwość ma należeć tylko do jednej grupy.",
+   "table": {
+    "headers": [
+     "Słowo",
+     "Działanie",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "„i”, „a potem”",
+      "mnożysz",
+      "zupa i ciasto: $3\\cdot4=12$"
+     ],
+     [
+      "„albo”, „lub inaczej”",
+      "dodajesz",
+      "zupa albo ciasto: $3+4=7$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "„I” czy „albo”?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednej krótkiej historii z życia. Mam powiedzieć, czy mnożę, czy dodaję, i policzyć. 8 rund."
+    },
+    {
+     "label": "Wymyśl historię",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi rachunek, na przykład 2·3 + 4·5, i poproś, żebym wymyślił do niego historię. Sprawdź, czy pasuje. 4 rundy."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Jedno **i** drugie: mnożysz. Jedno **albo** drugie: dodajesz. Nie ma tego na karcie wzorów."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Na półce jest $5$ komiksów i $6$ powieści. Pożyczasz **jedną** książkę. Ile masz możliwości?",
+     "options": [
+      "$30$",
+      "$6$",
+      "$11$",
+      "$1$"
+     ],
+     "answer": 2,
+     "explanation": "Komiks **albo** powieść: $5+6=11$. Wynik $30$ byłby, gdyby brać jeden komiks **i** jedną powieść."
+    },
+    {
+     "id": "q1-2",
+     "question": "Na półce jest $5$ komiksów i $6$ powieści. Pożyczasz jeden komiks **i** jedną powieść. Ile masz możliwości?",
+     "options": [
+      "$11$",
+      "$30$",
+      "$36$",
+      "$25$"
+     ],
+     "answer": 1,
+     "explanation": "Bierzesz obie rzeczy, więc mnożysz: $5\\cdot6=30$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Do szkoły jedziesz jedną z $2$ linii tramwajowych albo jedną z $3$ linii autobusowych. Ile masz możliwości?",
+     "options": [
+      "$5$",
+      "$6$",
+      "$8$",
+      "$3$"
+     ],
+     "answer": 0,
+     "explanation": "Wybierasz tylko jeden pojazd: $2+3=5$."
+    }
+   ]
+  },
+  {
+   "id": "przypadki",
+   "title": "Podziel na przypadki",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-przypadki.svg",
+     "alt": "Dwa rzędy kratek: 12 i 10, razem 22.",
+     "caption": "W rzędzie mnożysz. Między rzędami dodajesz."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W stołówce zjesz obiad mięsny albo wegetariański. Do mięsnego są $4$ dania i $3$ surówki. Do wegetariańskiego $2$ dania i $5$ surówek.\n\nJednym rzędem kratek tego nie policzysz. Liczby surówek są różne. Dlatego robisz **dwa przypadki**.\n\n![Dwa przypadki: 4 razy 3 to 12 oraz 2 razy 5 to 10. Razem 22.](/rysunki/kombinatoryka/s-regula-dodawania-przyp-1.svg \"Każdy przypadek ma swoje kratki.\")\n\nTo najważniejszy pomysł tej lekcji:\n\n![Przepis: znajdź przeszkodę, osobny rząd na przypadek, mnożenie w rzędach, na końcu dodawanie.](/rysunki/kombinatoryka/s-regula-dodawania-plan-1.svg \"W rzędzie mnożysz, między rzędami dodajesz.\")\n\n**Skąd wiesz, że trzeba przypadków?** Wpisujesz liczbę w kratkę i mówisz „to zależy”. Słowo „zależy” to znak, że czas na przypadki.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "„to zależy”",
+      "dzielisz na przypadki"
+     ],
+     [
+      "w jednym przypadku",
+      "mnożysz kratki"
+     ],
+     [
+      "na końcu",
+      "dodajesz przypadki"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ćwicz przypadki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania z życia, w których trzeba zrobić dwa przypadki (mnożenie w każdym, a potem dodawanie). Pytaj mnie najpierw, od czego zależy liczba możliwości."
+    },
+    {
+     "label": "Czy przypadki się mieszają?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednym podziale na przypadki. Mam powiedzieć, czy czegoś nie brakuje i czy nic nie jest policzone dwa razy. 5 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Przypadki muszą **objąć wszystko** i **nie mogą się powtarzać**. W rzędzie mnożysz, rzędy dodajesz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Kod to $2$ litery z A, B, C **albo** $3$ cyfry z $1$, $2$. Znaki wolno powtarzać. Ile jest kodów?",
+     "sketch": {
+      "alt": "Dwa rzędy kratek",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           }
+          ],
+          "label": "litery A, B, C"
+         },
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1.",
+            "color": "l"
+           },
+           {
+            "n": "?",
+            "top": "2.",
+            "color": "l"
+           },
+           {
+            "n": "?",
+            "top": "3.",
+            "color": "l"
+           }
+          ],
+          "label": "cyfry 1, 2"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$72$",
+      "$12$",
+      "$15$",
+      "$17$"
+     ],
+     "answer": 3,
+     "explanation": "Litery: $3\\cdot3=9$. Cyfry: $2\\cdot2\\cdot2=8$. Razem $9+8=17$. Wynik $72$ to mnożenie zamiast dodawania."
+    },
+    {
+     "id": "q2-2",
+     "question": "Z A do B jedziesz prosto jedną z $2$ dróg albo przez C: $3$ drogi do C i $4$ drogi z C do B. Ile jest tras?",
+     "sketch": {
+      "alt": "Drogi z A do B",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "A → B: 2 drogi",
+         "A → C: 3, C → B: 4",
+         "ile tras?"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$24$",
+      "$14$",
+      "$9$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "Prosto: $2$. Przez C: $3\\cdot4=12$. Razem $2+12=14$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ile jest liczb dwucyfrowych **lub** jednocyfrowych, w których zapisie są tylko cyfry $4$ i $7$?",
+     "options": [
+      "$8$",
+      "$6$",
+      "$4$",
+      "$2$"
+     ],
+     "answer": 1,
+     "explanation": "Jednocyfrowe: $2$. Dwucyfrowe: $2\\cdot2=4$. Razem $6$: to $4,7,44,47,74,77$."
+    }
+   ]
+  },
+  {
+   "id": "dokladnie-jedna",
+   "title": "„Dokładnie jedna cyfra 7”",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-dokladnie-jedna.svg",
+     "alt": "Trzy rzędy kratek: siódemka na setkach, na dziesiątkach albo na jednościach.",
+     "caption": "Trzy miejsca dla siódemki to trzy przypadki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ile jest liczb trzycyfrowych, w których cyfra $7$ jest **dokładnie jeden raz**? Na przykład $374$ jest dobra, a $774$ nie.\n\nSiódemka może stać na setkach, na dziesiątkach **albo** na jednościach. To trzy przypadki.\n\n![Trzy przypadki położenia siódemki: 81, 72 i 72. Razem 225.](/rysunki/kombinatoryka/s-regula-dodawania-siedem-1.svg \"Siódemka wędruje po kratkach.\")\n\nW pozostałych kratkach **nie wolno** dać drugiej siódemki. Zostaje $9$ cyfr. A z przodu dodatkowo nie wolno zera, więc tylko $8$.\n\nGdy szukasz dokładnie jednego **zera**, przypadków jest mniej. Zero nie stanie z przodu.\n\n![Liczby trzycyfrowe z dokładnie jednym zerem: 81 plus 81 to 162.](/rysunki/kombinatoryka/s-regula-dodawania-zero1-1.svg \"Zero ma tylko dwa miejsca do wyboru.\")\n\n**Sposób:** najpierw postaw wyróżnioną cyfrę. Potem uzupełnij resztę.",
+   "table": {
+    "headers": [
+     "Gdzie stoi 7",
+     "Rachunek",
+     "Wynik"
+    ],
+    "rows": [
+     [
+      "setki",
+      "$1\\cdot9\\cdot9$",
+      "$81$"
+     ],
+     [
+      "dziesiątki",
+      "$8\\cdot1\\cdot9$",
+      "$72$"
+     ],
+     [
+      "jedności",
+      "$8\\cdot9\\cdot1$",
+      "$72$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dokładnie jedna cyfra",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania: ile jest liczb trzycyfrowych (czasem parzystych lub nieparzystych), w których pewna cyfra jest dokładnie raz. Prowadź mnie przypadek po przypadku."
+    },
+    {
+     "label": "Dlaczego 8, a nie 9?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego w pierwszej kratce jest 8 możliwości, gdy siódemka stoi już na innym miejscu. Potem zapytaj mnie o ten sam pomysł dla cyfry 0."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "„Dokładnie jeden raz” znaczy: na jednym miejscu ta cyfra, a na wszystkich innych **każda, byle nie ta**. Zrób przypadek dla każdego miejsca."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Ile jest liczb dwucyfrowych, w których cyfra $5$ jest dokładnie jeden raz?",
+     "sketch": {
+      "alt": "Dwa przypadki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "1",
+            "top": "dzies.",
+            "pod": "to 5",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ],
+          "label": "5 na dziesiątkach"
+         },
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "1",
+            "top": "jedn.",
+            "pod": "to 5",
+            "color": "wynik"
+           }
+          ],
+          "label": "5 na jednościach"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$18$",
+      "$19$",
+      "$20$",
+      "$17$"
+     ],
+     "answer": 3,
+     "explanation": "$5$ na dziesiątkach: $9$ liczb. $5$ na jednościach: $8$ liczb (z przodu bez $5$ i bez $0$). Razem $17$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Szukasz liczb **parzystych** trzycyfrowych z dokładnie jedną cyfrą $3$. Gdzie może stać $3$?",
+     "options": [
+      "na każdym z trzech miejsc",
+      "tylko na jednościach",
+      "na setkach albo dziesiątkach",
+      "tylko na setkach"
+     ],
+     "answer": 2,
+     "explanation": "Na końcu musi być cyfra parzysta, więc $3$ tam nie stanie. Zostają setki i dziesiątki."
+    },
+    {
+     "id": "q3-3",
+     "question": "Ile jest liczb dwucyfrowych, w których cyfra $0$ jest dokładnie jeden raz?",
+     "options": [
+      "$10$",
+      "$9$",
+      "$18$",
+      "$17$"
+     ],
+     "answer": 1,
+     "explanation": "Zero może stać tylko na końcu: $10,20,\\ldots,90$. To $9$ liczb."
+    }
+   ]
+  },
+  {
+   "id": "zero-na-koncu",
+   "title": "Parzyste i różne cyfry: kłopot z zerem",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-zero-na-koncu.svg",
+     "alt": "Gdy na końcu jest 0, z przodu jest 9 możliwości. Gdy na końcu jest 4, z przodu jest 8.",
+     "caption": "Liczba w pierwszej kratce **zależy** od tego, co stoi na końcu."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ile jest liczb trzycyfrowych **parzystych** o **różnych** cyfrach?\n\nZaczynasz od końca, bo ma być parzysta. Potem idziesz do pierwszej kratki i… „to zależy”.\n\n- Na końcu stoi $0$? Z przodu wolno dać każdą z $9$ cyfr od $1$ do $9$.\n- Na końcu stoi $4$? Z przodu nie wolno $0$ i nie wolno $4$. Zostaje $8$.\n\nWięc robisz dwa przypadki:\n\n![Dwa przypadki: zero na końcu 72 liczby, inna cyfra parzysta na końcu 256 liczb. Razem 328.](/rysunki/kombinatoryka/s-regula-dodawania-dwaprz-1.svg \"Gdy zero zajęło koniec, z przodu masz więcej możliwości.\")\n\n**Kiedy to się zdarza?** Gdy naraz: cyfry są **różne**, **zero jest w grze** i jest warunek na **koniec**. Bez któregoś z tych trzech wystarczy jeden rząd kratek.",
+   "table": {
+    "headers": [
+     "Przypadek",
+     "Rachunek",
+     "Wynik"
+    ],
+    "rows": [
+     [
+      "na końcu $0$",
+      "$9\\cdot8\\cdot1$",
+      "$72$"
+     ],
+     [
+      "na końcu $2,4,6$ lub $8$",
+      "$8\\cdot8\\cdot4$",
+      "$256$"
+     ],
+     [
+      "razem",
+      "$72+256$",
+      "$328$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zero na końcu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania na liczby o różnych cyfrach, parzyste albo podzielne przez 5, w których trzeba osobno policzyć zero na końcu. Prowadź mnie krok po kroku."
+    },
+    {
+     "label": "Kiedy wystarczy jeden rząd?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednym zadaniu i pytaj, czy potrzebne są dwa przypadki, czy jeden rząd kratek. 6 rund, bez liczenia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Różne cyfry, zero w grze i warunek na koniec? Zrób dwa przypadki: **na końcu $0$** oraz **na końcu inna cyfra**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile jest liczb dwucyfrowych parzystych o **różnych** cyfrach?",
+     "sketch": {
+      "alt": "Dwa przypadki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "1",
+            "top": "jedn.",
+            "pod": "to 0",
+            "color": "wynik"
+           }
+          ],
+          "label": "na końcu 0"
+         },
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn.",
+            "color": "l"
+           }
+          ],
+          "label": "na końcu 2, 4, 6 lub 8"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$41$",
+      "$45$",
+      "$36$",
+      "$40$"
+     ],
+     "answer": 0,
+     "explanation": "Na końcu $0$: $9$ liczb. Na końcu $2,4,6,8$: $8\\cdot4=32$. Razem $41$. Sprawdzenie: parzystych jest $45$, a odpadają $22,44,66,88$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Kiedy **nie** trzeba osobno liczyć zera na końcu?",
+     "options": [
+      "gdy cyfry są różne i liczba jest parzysta",
+      "gdy cyfry są różne i liczba dzieli się przez $5$",
+      "gdy cyfry mogą się powtarzać",
+      "zawsze trzeba"
+     ],
+     "answer": 2,
+     "explanation": "Gdy wolno powtarzać, cyfra z końca nic nie zabiera z przodu. Wystarczy jeden rząd kratek."
+    },
+    {
+     "id": "q4-3",
+     "question": "Szukasz liczb trzycyfrowych podzielnych przez $5$ o różnych cyfrach. Ile jest tych, które kończą się na $5$?",
+     "sketch": {
+      "alt": "Na końcu stoi 5",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "1",
+            "top": "jedn.",
+            "pod": "to 5",
+            "color": "wynik"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$72$",
+      "$81$",
+      "$64$",
+      "$56$"
+     ],
+     "answer": 2,
+     "explanation": "Z przodu bez $0$ i bez $5$: $8$. W środku $8$. Razem $8\\cdot8\\cdot1=64$."
+    }
+   ]
+  },
+  {
+   "id": "wszystkie-minus",
+   "title": "Sztuczka: wszystkie minus niechciane",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-wszystkie-minus.svg",
+     "alt": "Wszystkie minus niechciane równa się dobre.",
+     "caption": "Ta sztuczka ratuje przy słowach „co najmniej jeden”."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Ile jest liczb trzycyfrowych, w których **co najmniej raz** występuje cyfra $5$?\n\nMogą mieć jedną piątkę, dwie albo trzy. Dużo przypadków! Jest prostszy sposób.\n\n![Pasek wszystkich liczb: czerwony kawałek bez piątki i zielony z co najmniej jedną piątką.](/rysunki/kombinatoryka/s-regula-dodawania-minus-1.svg \"Łatwiej policzyć mały czerwony kawałek.\")\n\n„Co najmniej jedna” to przeciwieństwo „**ani jednej**”. Policz więc wszystkie i odejmij te bez piątki:\n\n![Wszystkich liczb trzycyfrowych jest 900, bez piątki 648. Różnica to 252.](/rysunki/kombinatoryka/s-regula-dodawania-minus2-1.svg \"Dwa proste rachunki zamiast wielu przypadków.\")\n\nTak samo działa „nie wszystkie takie same”, „przynajmniej jeden orzeł”, „cyfry się powtarzają”.",
+   "table": {
+    "headers": [
+     "Szukasz",
+     "Odejmujesz"
+    ],
+    "rows": [
+     [
+      "co najmniej jedna $5$",
+      "ani jednej $5$"
+     ],
+     [
+      "przynajmniej jeden orzeł",
+      "same reszki"
+     ],
+     [
+      "jakaś cyfra się powtarza",
+      "wszystkie cyfry różne"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Co najmniej jeden",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań ze słowami „co najmniej jeden” lub „przynajmniej jeden”. Najpierw pytaj mnie, co jest przeciwieństwem. Potem liczymy."
+    },
+    {
+     "label": "Znajdź przeciwieństwo",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi zdania typu „co najmniej jedna szóstka”, a ja powiem przeciwieństwo. 8 rund, bez liczenia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "**Co najmniej jeden** = wszystkie minus **ani jednego**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Rzucasz monetą $3$ razy. W ilu wynikach jest **co najmniej jeden** orzeł?",
+     "options": [
+      "$7$",
+      "$8$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": 0,
+     "explanation": "Wszystkich wyników jest $2^3=8$. Bez orła jest tylko jeden: $RRR$. Zostaje $7$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Jakie jest przeciwieństwo zdania „jest co najmniej jedna szóstka”?",
+     "options": [
+      "jest dokładnie jedna szóstka",
+      "są same szóstki",
+      "są najwyżej dwie szóstki",
+      "nie ma ani jednej szóstki"
+     ],
+     "answer": 3,
+     "explanation": "„Co najmniej jedna” to jedna, dwie, trzy… Nie pasuje tylko zero szóstek."
+    },
+    {
+     "id": "q5-3",
+     "question": "Kod ma $2$ cyfry od $0$ do $9$. W ilu kodach cyfry są **takie same lub** jest w nich jakaś $0$?",
+     "options": [
+      "$29$",
+      "$19$",
+      "$28$",
+      "$90$"
+     ],
+     "answer": 2,
+     "explanation": "Kody z co najmniej jednym zerem: $100-81=19$. Kody z takich samych cyfr bez zera: $11,22,\\ldots,99$, czyli $9$. Razem $28$. Kod $00$ liczymy tylko raz."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy i jedna ciekawostka",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/regula-dodawania-pulapki.svg",
+     "alt": "Słowo „albo” oznacza dodawanie, a słowo „i” nie.",
+     "caption": "Zanim policzysz, znajdź w zadaniu „i” oraz „albo”."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Ciekawostka.** Sztuczka „wszystkie minus niechciane” tłumaczy znaną zagadkę. Ile osób musi być w klasie, żeby **jakieś dwie** miały urodziny tego samego dnia z szansą większą niż połowa? Wystarczą $23$ osoby! Liczy się to właśnie od końca: najpierw szansę, że wszyscy mają **różne** dni.\n\nA teraz pomyłki:\n\n![Przypadki dodajemy: 12 plus 10, a nie 12 razy 10. Część 1 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-z1-1.svg \"Obiad mięsny 12 możliwości albo wege 10 możliwości.\")![Przypadki dodajemy: 12 plus 10, a nie 12 razy 10. Część 2 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-z1-2.svg)\n\n![Poprawnie: 81 plus 72 plus 72. Błędnie: trzy razy 81. Część 1 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-z2-1.svg \"Liczby trzycyfrowe z dokładnie jedną siódemką.\")![Poprawnie: 81 plus 72 plus 72. Błędnie: trzy razy 81. Część 2 z 2.](/rysunki/kombinatoryka/s-regula-dodawania-z2-2.svg)\n\n1. **Mnożenie przypadków.** W rzędzie mnożysz, rzędy **dodajesz**.\n2. **Druga siódemka.** „Dokładnie jedna” znaczy, że reszta to nie siódemki.\n3. **Zero z przodu.** Pilnuj go w **każdym** przypadku.\n4. **Podwójne liczenie.** Ta sama liczba nie może być w dwóch przypadkach.\n5. **„Co najmniej jeden” jako „dokładnie jeden”.** To nie to samo.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "zupa albo ciasto: $3\\cdot4$",
+      "$3+4$",
+      "bierzesz tylko jedno"
+     ],
+     [
+      "jedna $7$: $1\\cdot10\\cdot10$",
+      "$1\\cdot9\\cdot9$",
+      "reszta bez siódemki"
+     ],
+     [
+      "parzyste, różne: $9\\cdot8\\cdot5$",
+      "$9\\cdot8\\cdot1+8\\cdot8\\cdot4$",
+      "zero na końcu osobno"
+     ],
+     [
+      "co najmniej jedna $5$: $81+72+72=225$",
+      "$900-648=252$",
+      "dwie i trzy piątki też pasują"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu z przypadkami, czasem dobrym, czasem z typowym błędem (mnożenie przypadków, zero z przodu, podwójne liczenie). 5 rund."
+    },
+    {
+     "label": "Zagadka z urodzinami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: reguła dodawania, rozbijanie na przypadki, dokładnie jedna cyfra, co najmniej jedna (wszystkie minus niechciane). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi bardzo prosto zagadkę o urodzinach w klasie i pokaż, gdzie jest w niej sztuczka „wszystkie minus niechciane”."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Ile jest liczb trzycyfrowych, w których cyfra $0$ występuje **dokładnie raz**?",
+     "sketch": {
+      "alt": "Dwa miejsca dla zera",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "1",
+            "top": "dzies.",
+            "pod": "to 0",
+            "color": "wynik"
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ],
+          "label": "0 na dziesiątkach"
+         },
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "1",
+            "top": "jedn.",
+            "pod": "to 0",
+            "color": "wynik"
+           }
+          ],
+          "label": "0 na jednościach"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$171$",
+      "$162$",
+      "$180$",
+      "$243$"
+     ],
+     "answer": 1,
+     "explanation": "Zero na dziesiątkach: $9\\cdot9=81$. Zero na jednościach: $81$. Razem $162$. Wynik $171$ dolicza też liczby $100,200,\\ldots$ z dwoma zerami."
+    },
+    {
+     "id": "q6-2",
+     "question": "Masz przypadek 1 z wynikiem $20$ i przypadek 2 z wynikiem $15$. Ile jest razem?",
+     "options": [
+      "$300$",
+      "$5$",
+      "$20$",
+      "$35$"
+     ],
+     "answer": 3,
+     "explanation": "Przypadki się dodaje: $20+15=35$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ile jest liczb dwucyfrowych z **co najmniej jedną** cyfrą $9$?",
+     "options": [
+      "$17$",
+      "$19$",
+      "$10$",
+      "$18$"
+     ],
+     "answer": 3,
+     "explanation": "Wszystkich $90$. Bez dziewiątki: $8\\cdot9=72$. Zostaje $18$. Liczba $99$ też się liczy."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Zupa albo sałatka",
+   "problem": "W barze jesz tylko jedno danie. Możesz wziąć zupę ($4$ rodzaje, każda w małej albo dużej misce) albo makaron ($3$ rodzaje i $5$ sosów). Ile masz możliwości?",
+   "steps": [
+    {
+     "explain": "Zupa. Wybierasz rodzaj i miskę.",
+     "work": "$4\\cdot2=8$"
+    },
+    {
+     "explain": "Makaron. Wybierasz rodzaj i sos.",
+     "work": "$3\\cdot5=15$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$8+15=23$"
+    }
+   ],
+   "answer": "$23$ możliwości",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "4",
+          "top": "rodzaj"
+         },
+         {
+          "n": "2",
+          "top": "miska"
+         }
+        ],
+        "label": "zupa",
+        "result": "= 8"
+       },
+       {
+        "slots": [
+         {
+          "n": "3",
+          "top": "rodzaj"
+         },
+         {
+          "n": "5",
+          "top": "sos"
+         }
+        ],
+        "label": "makaron",
+        "result": "= 15"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dokładnie jedna cyfra 4",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym cyfra $4$ występuje dokładnie jeden raz?",
+   "steps": [
+    {
+     "explain": "Cyfra 4 musi gdzieś stać. Sprawdzamy, na których miejscach może.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 4 na miejscu setek. Pozostałe cyfry są inne niż 4.",
+     "work": "$1\\cdot9\\cdot9=81$"
+    },
+    {
+     "explain": "Cyfra 4 na miejscu dziesiątek. Pozostałe cyfry są inne niż 4, z przodu nie ma zera.",
+     "work": "$8\\cdot1\\cdot9=72$"
+    },
+    {
+     "explain": "Cyfra 4 na miejscu jedności. Pozostałe cyfry są inne niż 4, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$81+72+72=225$"
+    }
+   ],
+   "answer": "$225$ liczb",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "1",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "9",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu setek",
+        "result": "= 81"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "1",
+          "top": "dzies."
+         },
+         {
+          "n": "9",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu dziesiątek",
+        "result": "= 72"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 4 na miejscu jedności",
+        "result": "= 72"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Nieparzyste z jednym zerem",
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "steps": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot9\\cdot5=405$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot9\\cdot1\\cdot5=405$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$405+405=810$"
+    }
+   ],
+   "answer": "$810$ liczb",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "tysiące"
+         },
+         {
+          "n": "1",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "5",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek",
+        "result": "= 405"
+       },
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "tysiące"
+         },
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "1",
+          "top": "dzies."
+         },
+         {
+          "n": "5",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek",
+        "result": "= 405"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Podzielne przez 5, różne cyfry",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie każda cyfra jest inna?",
+   "steps": [
+    {
+     "explain": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 5"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$9\\cdot8\\cdot1=72$"
+    },
+    {
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8.",
+     "work": "$8\\cdot8\\cdot1=64$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$72+64=136$"
+    }
+   ],
+   "answer": "$136$ liczb",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "8",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0",
+        "result": "= 72"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "8",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5",
+        "result": "= 64"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Dwie wyróżnione cyfry",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie jest dokładnie jedna cyfra $3$ i dokładnie jedna cyfra $4$?",
+   "steps": [
+    {
+     "explain": "Liczba jest nieparzysta, więc 4 nie stanie na końcu. Sprawdzamy, gdzie mogą stać cyfry 3 i 4.",
+     "work": "trzy przypadki"
+    },
+    {
+     "explain": "4 na setkach, 3 na jednościach. W środku wolno dać każdą cyfrę oprócz 3 i 4.",
+     "work": "$1\\cdot8\\cdot1=8$"
+    },
+    {
+     "explain": "4 na dziesiątkach, 3 na jednościach. Z przodu nie wolno 0, 3 ani 4.",
+     "work": "$7\\cdot1\\cdot1=7$"
+    },
+    {
+     "explain": "3 i 4 na dwóch pierwszych miejscach. Mogą stać jako 34 albo 43. Na końcu nieparzysta inna niż 3: 1, 5, 7 lub 9.",
+     "work": "$2\\cdot4=8$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$8+7+8=23$"
+    }
+   ],
+   "answer": "$23$ liczby",
+   "sketch": {
+    "alt": "Policzone przypadki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "1",
+          "top": "setki"
+         },
+         {
+          "n": "8",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "4 na setkach, 3 na jednościach",
+        "result": "= 8"
+       },
+       {
+        "slots": [
+         {
+          "n": "7",
+          "top": "setki"
+         },
+         {
+          "n": "1",
+          "top": "dzies."
+         },
+         {
+          "n": "1",
+          "top": "jedn."
+         }
+        ],
+        "label": "4 na dziesiątkach, 3 na jednościach",
+        "result": "= 7"
+       },
+       {
+        "slots": [
+         {
+          "n": "2",
+          "top": "34 / 43"
+         },
+         {
+          "n": "4",
+          "top": "jedn."
+         }
+        ],
+        "label": "3 i 4 na dwóch pierwszych miejscach",
+        "result": "= 8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Co najmniej jedna cyfra 8",
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie cyfra $8$ występuje **co najmniej jeden raz**?",
+   "steps": [
+    {
+     "explain": "Wszystkie liczby trzycyfrowe. Z przodu bez zera.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Liczby bez ani jednej cyfry 8. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "work": "$8\\cdot9\\cdot9=648$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$900-648=252$"
+    }
+   ],
+   "answer": "$252$ liczby",
+   "sketch": {
+    "alt": "Wszystkie minus niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "10",
+          "top": "dzies."
+         },
+         {
+          "n": "10",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby trzycyfrowe",
+        "result": "= 900"
+       },
+       {
+        "slots": [
+         {
+          "n": "8",
+          "top": "setki"
+         },
+         {
+          "n": "9",
+          "top": "dzies."
+         },
+         {
+          "n": "9",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 8",
+        "result": "= 648"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "PIN z powtórką",
+   "problem": "Kod ma $3$ cyfry od $0$ do $9$. W ilu kodach **jakaś cyfra się powtarza**?",
+   "steps": [
+    {
+     "explain": "Wszystkie kody. Znaki wolno powtarzać.",
+     "work": "$10\\cdot10\\cdot10=1000$"
+    },
+    {
+     "explain": "Kody bez powtórek. Każdy następny znak jest inny.",
+     "work": "$10\\cdot9\\cdot8=720$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$1000-720=280$"
+    }
+   ],
+   "answer": "$280$ kodów",
+   "sketch": {
+    "alt": "Wszystkie minus niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "10",
+          "top": "1."
+         },
+         {
+          "n": "10",
+          "top": "2."
+         },
+         {
+          "n": "10",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie kody",
+        "result": "= 1000"
+       },
+       {
+        "slots": [
+         {
+          "n": "10",
+          "top": "1."
+         },
+         {
+          "n": "9",
+          "top": "2."
+         },
+         {
+          "n": "8",
+          "top": "3."
+         }
+        ],
+        "label": "kody bez powtórek",
+        "result": "= 720"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W szufladzie są $4$ długopisy i $7$ ołówków. Pożyczasz jedną rzecz do pisania. Ile masz możliwości?",
+   "answer": 11,
+   "answerLatex": "$11$",
+   "explanation": "Długopis. Bierzesz jeden z 4. Ołówek. Bierzesz jeden z 7. Razem: $4+7=11$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: długopis; ołówek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "długopis"
+         }
+        ],
+        "label": "długopis"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "ołówek"
+         }
+        ],
+        "label": "ołówek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zamawiasz deser. Możesz wziąć lody ($6$ smaków, kubek albo wafel) albo ciasto ($5$ rodzajów). Ile masz możliwości?",
+   "options": {
+    "A": "$60$",
+    "B": "$17$",
+    "C": "$13$",
+    "D": "$30$"
+   },
+   "answer": "B",
+   "explanation": "Lody. Smak i sposób podania. Ciasto. Jeden rodzaj z 5. Razem: $12+5=17$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: lody; ciasto",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "smak"
+         },
+         {
+          "n": "?",
+          "top": "podanie"
+         }
+        ],
+        "label": "lody"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "rodzaj"
+         }
+        ],
+        "label": "ciasto"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych, w których zapisie dziesiętnym cyfra $8$ występuje dokładnie jeden raz?",
+   "answer": 17,
+   "answerLatex": "$17$",
+   "explanation": "Cyfra 8 musi gdzieś stać. Sprawdzamy, na których miejscach może. Cyfra 8 na miejscu dziesiątek. Pozostałe cyfry są inne niż 8. Cyfra 8 na miejscu jedności. Pozostałe cyfry są inne niż 8, z przodu nie ma zera. Razem: $9+8=17$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 8 na miejscu dziesiątek; cyfra 8 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 8 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 8 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "options": {
+    "A": "$2\\cdot81$",
+    "B": "$3\\cdot81$",
+    "C": "$9\\cdot10\\cdot2$",
+    "D": "$9\\cdot9$"
+   },
+   "answer": "A",
+   "explanation": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0. Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0. Razem: $81+81=162$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "answer": 117,
+   "answerLatex": "$117$",
+   "explanation": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku. Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0. Razem: $36+81=117$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych podzielnych przez $5$, w których zapisie każda cyfra jest inna?",
+   "options": {
+    "A": "$8$",
+    "B": "$9$",
+    "C": "$18$",
+    "D": "$17$"
+   },
+   "answer": "D",
+   "explanation": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki. Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8. Razem: $9+8=17$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie występują tylko cyfry 0, 1, 2 i 3, a żadna cyfra się nie powtarza?",
+   "answer": 10,
+   "answerLatex": "$10$",
+   "explanation": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0 lub 2. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki. Na końcu stoi 0. Z przodu może stać każda z 3 dozwolonych cyfr. Dalej ubywa po jednej. Na końcu stoi 2. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 2. Razem: $6+4=10$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 2",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 2"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych, w których zapisie cyfra $6$ występuje **co najmniej jeden raz**?",
+   "options": {
+    "A": "$9$",
+    "B": "$10$",
+    "C": "$18$",
+    "D": "$90$"
+   },
+   "answer": "C",
+   "explanation": "Wszystkie liczby dwucyfrowe. Z przodu bez zera. Liczby bez ani jednej cyfry 6. To jest przeciwieństwo słów „co najmniej jedna”. Od wszystkich odejmujemy te niechciane. Razem: $90-72=18$.",
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby dwucyfrowe"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą $4$ razy i zapisujesz wyniki po kolei. W ilu wynikach jest **co najmniej jedna** reszka?",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Wszystkie wyniki. W każdej kratce masz pełny wybór. Wyniki bez ani jednej reszki. W każdej kratce o jedną możliwość mniej. Od wszystkich odejmujemy te niechciane. Razem: $16-1=15$.",
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ],
+        "label": "wszystkie wyniki"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ],
+        "label": "wyniki bez ani jednej reszki"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucasz kostką dwa razy. W ilu wynikach jest **co najmniej jedna** szóstka?",
+   "options": {
+    "A": "$11$",
+    "B": "$12$",
+    "C": "$10$",
+    "D": "$25$"
+   },
+   "answer": "A",
+   "explanation": "Wszystkie wyniki. W każdej kratce masz pełny wybór. Wyniki bez ani jednej szóstki. W każdej kratce o jedną możliwość mniej. Od wszystkich odejmujemy te niechciane. Razem: $36-25=11$.",
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "wszystkie wyniki"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "wyniki bez ani jednej szóstki"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z miasta do jeziora jedziesz przez las ($2$ drogi do lasu i $3$ drogi dalej) albo przez wieś ($4$ drogi do wsi i $2$ drogi dalej). Ile jest tras?",
+   "answer": 14,
+   "answerLatex": "$14$",
+   "explanation": "Przez las. Dwa odcinki po kolei. Przez wieś. Dwa odcinki po kolei. Razem: $6+8=14$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: przez las; przez wieś",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "do lasu"
+         },
+         {
+          "n": "?",
+          "top": "dalej"
+         }
+        ],
+        "label": "przez las"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "do wsi"
+         },
+         {
+          "n": "?",
+          "top": "dalej"
+         }
+        ],
+        "label": "przez wieś"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $5$ występuje dokładnie jeden raz?",
+   "options": {
+    "A": "$85$",
+    "B": "$45$",
+    "C": "$99$",
+    "D": "$130$"
+   },
+   "answer": "A",
+   "explanation": "Cyfra 5 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Cyfra 5 na miejscu setek. Pozostałe cyfry są inne niż 5, a koniec pasuje do warunku. Cyfra 5 na miejscu dziesiątek. Pozostałe cyfry są inne niż 5, z przodu nie ma zera, a koniec pasuje do warunku. Razem: $45+40=85$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 5 na miejscu setek; cyfra 5 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie występują tylko cyfry 0, 2, 3 i 5, a żadna cyfra się nie powtarza?",
+   "answer": 10,
+   "answerLatex": "$10$",
+   "explanation": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki. Na końcu stoi 0. Z przodu może stać każda z 3 dozwolonych cyfr. Dalej ubywa po jednej. Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 2. Razem: $6+4=10$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Kod ma $2$ litery wybrane z liter A, B, C, D, E. W ilu kodach litery są **takie same**?",
+   "options": {
+    "A": "$20$",
+    "B": "$25$",
+    "C": "$5$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "Wszystkie kody. Znaki wolno powtarzać. Kody bez powtórek. Każdy następny znak jest inny. Od wszystkich odejmujemy te niechciane. Razem: $25-20=5$.",
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "wszystkie kody"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "kody bez powtórek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $6$ występuje dokładnie jeden raz?",
+   "answer": 85,
+   "answerLatex": "$85$",
+   "explanation": "Cyfra 6 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta. Cyfra 6 na miejscu setek. Pozostałe cyfry są inne niż 6, a koniec pasuje do warunku. Cyfra 6 na miejscu dziesiątek. Pozostałe cyfry są inne niż 6, z przodu nie ma zera, a koniec pasuje do warunku. Razem: $45+40=85$.",
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 6 na miejscu setek; cyfra 6 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 6 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 6 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $9$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 9 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu setek. Pozostałe cyfry są inne niż 9, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot4=36$"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu dziesiątek. Pozostałe cyfry są inne niż 9, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot4=32$"
+    },
+    {
+     "explain": "Cyfra 9 na miejscu jedności. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$36+32+72=140$"
+    }
+   ],
+   "answer": "$140$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot4=32$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $140$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 9 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu setek. Pozostałe cyfry są inne niż 9, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Przypadek „cyfra 9 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu dziesiątek. Pozostałe cyfry są inne niż 9, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Przypadek „cyfra 9 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 9 na miejscu jedności. Pozostałe cyfry są inne niż 9, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 140
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 9 na miejscu setek; cyfra 9 na miejscu dziesiątek; cyfra 9 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 9 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie występują tylko cyfry 0, 1, 4, 5 i 6, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 4 lub 6. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 4 lub 6"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$4\\cdot3\\cdot1=12$"
+    },
+    {
+     "explain": "Na końcu stoi 4 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "work": "$3\\cdot3\\cdot2=18$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$12+18=30$"
+    }
+   ],
+   "answer": "$30$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot2=18$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Przypadek „na końcu stoi 4 lub 6”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 4 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 30
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 4 lub 6",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 4 lub 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie cyfra $0$ występuje **co najmniej jeden raz**?",
+   "solution": [
+    {
+     "explain": "Wszystkie liczby trzycyfrowe. Z przodu bez zera.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Liczby bez ani jednej cyfry 0. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "work": "$9\\cdot9\\cdot9=729$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$900-729=171$"
+    }
+   ],
+   "answer": "$171$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot9=729$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $171$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie liczby trzycyfrowe. Ile jest takich liczb?",
+     "explain": "Wszystkie liczby trzycyfrowe. Z przodu bez zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Policz: liczby bez ani jednej cyfry 0. Ile jest takich liczb?",
+     "explain": "Liczby bez ani jednej cyfry 0. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 171
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby trzycyfrowe"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 0"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym cyfra $1$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 1 musi gdzieś stać. Sprawdzamy, na których miejscach może.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu setek. Pozostałe cyfry są inne niż 1.",
+     "work": "$1\\cdot9\\cdot9=81$"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu dziesiątek. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "work": "$8\\cdot1\\cdot9=72$"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu jedności. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$81+72+72=225$"
+    }
+   ],
+   "answer": "$225$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot9=72$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $225$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 1 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu setek. Pozostałe cyfry są inne niż 1.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Przypadek „cyfra 1 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu dziesiątek. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Przypadek „cyfra 1 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu jedności. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 225
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 1 na miejscu setek; cyfra 1 na miejscu dziesiątek; cyfra 1 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $2$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 2 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 2 na miejscu setek. Pozostałe cyfry są inne niż 2, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot5=45$"
+    },
+    {
+     "explain": "Cyfra 2 na miejscu dziesiątek. Pozostałe cyfry są inne niż 2, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot5=40$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$45+40=85$"
+    }
+   ],
+   "answer": "$85$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot5=40$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $85$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 2 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 2 na miejscu setek. Pozostałe cyfry są inne niż 2, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Przypadek „cyfra 2 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 2 na miejscu dziesiątek. Pozostałe cyfry są inne niż 2, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 85
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 2 na miejscu setek; cyfra 2 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 2 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 2 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $3$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 3 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: setek, dziesiątek"
+    },
+    {
+     "explain": "Cyfra 3 na miejscu setek. Pozostałe cyfry są inne niż 3, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot5=45$"
+    },
+    {
+     "explain": "Cyfra 3 na miejscu dziesiątek. Pozostałe cyfry są inne niż 3, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot5=40$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$45+40=85$"
+    }
+   ],
+   "answer": "$85$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot5=40$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $85$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 3 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 3 na miejscu setek. Pozostałe cyfry są inne niż 3, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Przypadek „cyfra 3 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 3 na miejscu dziesiątek. Pozostałe cyfry są inne niż 3, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 85
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 3 na miejscu setek; cyfra 3 na miejscu dziesiątek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 3 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 3 na miejscu dziesiątek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot1\\cdot9\\cdot4=324$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "work": "$9\\cdot9\\cdot1\\cdot4=324$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot9\\cdot1=729$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$324+324+729=1377$"
+    }
+   ],
+   "answer": "$1377$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1\\cdot4=324$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $1377$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 1377
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu setek; cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie dziesiętnym cyfra $5$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 5 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 5 na miejscu setek. Pozostałe cyfry są inne niż 5, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot1=9$"
+    },
+    {
+     "explain": "Cyfra 5 na miejscu dziesiątek. Pozostałe cyfry są inne niż 5, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot1=8$"
+    },
+    {
+     "explain": "Cyfra 5 na miejscu jedności. Pozostałe cyfry są inne niż 5, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$9+8+72=89$"
+    }
+   ],
+   "answer": "$89$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot1=8$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $89$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 5 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 5 na miejscu setek. Pozostałe cyfry są inne niż 5, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Przypadek „cyfra 5 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 5 na miejscu dziesiątek. Pozostałe cyfry są inne niż 5, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Przypadek „cyfra 5 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 5 na miejscu jedności. Pozostałe cyfry są inne niż 5, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 89
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 5 na miejscu setek; cyfra 5 na miejscu dziesiątek; cyfra 5 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 5 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych, w których zapisie dziesiętnym cyfra $0$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 0 musi gdzieś stać. Sprawdzamy, na których miejscach może. Z przodu nie, bo liczba nie zaczyna się od zera.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot1\\cdot9\\cdot9=729$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot1\\cdot9=729$"
+    },
+    {
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "work": "$9\\cdot9\\cdot9\\cdot1=729$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$729+729+729=2187$"
+    }
+   ],
+   "answer": "$2187$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot1\\cdot9=729$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $2187$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 0 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu setek. Pozostałe cyfry są inne niż 0.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu dziesiątek. Pozostałe cyfry są inne niż 0.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Przypadek „cyfra 0 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 0 na miejscu jedności. Pozostałe cyfry są inne niż 0.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2187
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 0 na miejscu setek; cyfra 0 na miejscu dziesiątek; cyfra 0 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 0 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfra $8$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 8 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest parzysta, gdy ostatnia cyfra jest parzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 8 na miejscu setek. Pozostałe cyfry są inne niż 8, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot4=36$"
+    },
+    {
+     "explain": "Cyfra 8 na miejscu dziesiątek. Pozostałe cyfry są inne niż 8, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot4=32$"
+    },
+    {
+     "explain": "Cyfra 8 na miejscu jedności. Pozostałe cyfry są inne niż 8, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$36+32+72=140$"
+    }
+   ],
+   "answer": "$140$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot4=32$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $140$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 8 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 8 na miejscu setek. Pozostałe cyfry są inne niż 8, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Przypadek „cyfra 8 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 8 na miejscu dziesiątek. Pozostałe cyfry są inne niż 8, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Przypadek „cyfra 8 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 8 na miejscu jedności. Pozostałe cyfry są inne niż 8, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 140
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 8 na miejscu setek; cyfra 8 na miejscu dziesiątek; cyfra 8 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 8 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 8 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 8 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym cyfra $1$ występuje dokładnie jeden raz?",
+   "solution": [
+    {
+     "explain": "Cyfra 1 musi gdzieś stać. Sprawdzamy, na których miejscach może. Liczba jest nieparzysta, gdy ostatnia cyfra jest nieparzysta.",
+     "work": "miejsca: setek, dziesiątek, jedności"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu setek. Pozostałe cyfry są inne niż 1, a koniec pasuje do warunku.",
+     "work": "$1\\cdot9\\cdot4=36$"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu dziesiątek. Pozostałe cyfry są inne niż 1, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "work": "$8\\cdot1\\cdot4=32$"
+    },
+    {
+     "explain": "Cyfra 1 na miejscu jedności. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "work": "$8\\cdot9\\cdot1=72$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$36+32+72=140$"
+    }
+   ],
+   "answer": "$140$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot1\\cdot4=32$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $140$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „cyfra 1 na miejscu setek”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu setek. Pozostałe cyfry są inne niż 1, a koniec pasuje do warunku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Przypadek „cyfra 1 na miejscu dziesiątek”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu dziesiątek. Pozostałe cyfry są inne niż 1, z przodu nie ma zera, a koniec pasuje do warunku.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Przypadek „cyfra 1 na miejscu jedności”: ile jest takich liczb?",
+     "explain": "Cyfra 1 na miejscu jedności. Pozostałe cyfry są inne niż 1, z przodu nie ma zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 140
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: cyfra 1 na miejscu setek; cyfra 1 na miejscu dziesiątek; cyfra 1 na miejscu jedności",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu setek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu dziesiątek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "cyfra 1 na miejscu jedności"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dokładnie jedna taka cyfra. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na kółko możesz pójść w poniedziałek ($3$ zajęcia sportowe) albo w środę ($4$ zajęcia plastyczne). Do każdych zajęć wybierasz jedną z $2$ grup. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Poniedziałek. Zajęcia i grupa.",
+     "work": "$3\\cdot2=6$"
+    },
+    {
+     "explain": "Środa. Zajęcia i grupa.",
+     "work": "$4\\cdot2=8$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$6+8=14$"
+    }
+   ],
+   "answer": "$14$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot2=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „poniedziałek”: ile jest takich możliwości?",
+     "explain": "Poniedziałek. Zajęcia i grupa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Przypadek „środa”: ile jest takich możliwości?",
+     "explain": "Środa. Zajęcia i grupa.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 14
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: poniedziałek; środa",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "zajęcia"
+         },
+         {
+          "n": "?",
+          "top": "grupa"
+         }
+        ],
+        "label": "poniedziałek"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "zajęcia"
+         },
+         {
+          "n": "?",
+          "top": "grupa"
+         }
+        ],
+        "label": "środa"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Hasło to $2$ litery wybrane z A, B, C, D albo $3$ cyfry wybrane z $1$, $2$, $3$. Znaki mogą się powtarzać. Ile jest takich haseł?",
+   "solution": [
+    {
+     "explain": "Dwie litery. Dwie kratki po 4.",
+     "work": "$4\\cdot4=16$"
+    },
+    {
+     "explain": "Trzy cyfry. Trzy kratki po 3.",
+     "work": "$3\\cdot3\\cdot3=27$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$16+27=43$"
+    }
+   ],
+   "answer": "$43$ hasła",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot3=27$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $43$ hasła."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „dwie litery”: ile jest takich haseł?",
+     "explain": "Dwie litery. Dwie kratki po 4.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Przypadek „trzy cyfry”: ile jest takich haseł?",
+     "explain": "Trzy cyfry. Trzy kratki po 3.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 27
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 43
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: dwie litery; trzy cyfry",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "dwie litery"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "trzy cyfry"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Z dziewcząt i chłopców wybieramy dwie osoby: kapitana i jego zastępcę. Mają być tej samej płci. Jest $6$ dziewcząt i $5$ chłopców. Na ile sposobów można to zrobić?",
+   "solution": [
+    {
+     "explain": "Dwie dziewczyny. Druga jest inna niż pierwsza.",
+     "work": "$6\\cdot5=30$"
+    },
+    {
+     "explain": "Dwóch chłopców. Drugi jest inny niż pierwszy.",
+     "work": "$5\\cdot4=20$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$30+20=50$"
+    }
+   ],
+   "answer": "$50$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $50$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „dwie dziewczyny”: ile jest takich sposobów?",
+     "explain": "Dwie dziewczyny. Druga jest inna niż pierwsza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Przypadek „dwóch chłopców”: ile jest takich sposobów?",
+     "explain": "Dwóch chłopców. Drugi jest inny niż pierwszy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 50
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: dwie dziewczyny; dwóch chłopców",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kapitan"
+         },
+         {
+          "n": "?",
+          "top": "zastępca"
+         }
+        ],
+        "label": "dwie dziewczyny"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kapitan"
+         },
+         {
+          "n": "?",
+          "top": "zastępca"
+         }
+        ],
+        "label": "dwóch chłopców"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Z Górek do Dołków jedziesz wprost jedną z $3$ dróg albo przez Lasek: $2$ drogi do Lasku i $5$ dróg dalej. Ile jest tras?",
+   "solution": [
+    {
+     "explain": "Wprost. Jedna z 3 dróg.",
+     "work": "$3$"
+    },
+    {
+     "explain": "Przez Lasek. Dwa odcinki po kolei.",
+     "work": "$2\\cdot5=10$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$3+10=13$"
+    }
+   ],
+   "answer": "$13$ tras",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot5=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $13$ tras."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „wprost”: ile jest takich tras?",
+     "explain": "Wprost. Jedna z 3 dróg.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Przypadek „przez Lasek”: ile jest takich tras?",
+     "explain": "Przez Lasek. Dwa odcinki po kolei.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 13
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: wprost; przez Lasek",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "wprost"
+         }
+        ],
+        "label": "wprost"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "do Lasku"
+         },
+         {
+          "n": "?",
+          "top": "dalej"
+         }
+        ],
+        "label": "przez Lasek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Sklep sprzedaje koszulki ($5$ kolorów, $4$ rozmiary) i czapki ($3$ kolory, $2$ rozmiary). Kupujesz **jedną** rzecz. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Koszulka. Kolor i rozmiar.",
+     "work": "$5\\cdot4=20$"
+    },
+    {
+     "explain": "Czapka. Kolor i rozmiar.",
+     "work": "$3\\cdot2=6$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$20+6=26$"
+    }
+   ],
+   "answer": "$26$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $26$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „koszulka”: ile jest takich możliwości?",
+     "explain": "Koszulka. Kolor i rozmiar.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Przypadek „czapka”: ile jest takich możliwości?",
+     "explain": "Czapka. Kolor i rozmiar.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 26
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: koszulka; czapka",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kolor"
+         },
+         {
+          "n": "?",
+          "top": "rozmiar"
+         }
+        ],
+        "label": "koszulka"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kolor"
+         },
+         {
+          "n": "?",
+          "top": "rozmiar"
+         }
+        ],
+        "label": "czapka"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Sygnał to $1$, $2$ albo $3$ błyski. Każdy błysk jest czerwony albo zielony. Ile jest różnych sygnałów?",
+   "solution": [
+    {
+     "explain": "Jeden błysk. Jedna kratka.",
+     "work": "$2$"
+    },
+    {
+     "explain": "Dwa błyski. Dwie kratki.",
+     "work": "$2\\cdot2=4$"
+    },
+    {
+     "explain": "Trzy błyski. Trzy kratki.",
+     "work": "$2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$2+4+8=14$"
+    }
+   ],
+   "answer": "$14$ sygnałów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$ sygnałów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „jeden błysk”: ile jest takich sygnałów?",
+     "explain": "Jeden błysk. Jedna kratka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Przypadek „dwa błyski”: ile jest takich sygnałów?",
+     "explain": "Dwa błyski. Dwie kratki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Przypadek „trzy błyski”: ile jest takich sygnałów?",
+     "explain": "Trzy błyski. Trzy kratki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 14
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: jeden błysk; dwa błyski; trzy błyski",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         }
+        ],
+        "label": "jeden błysk"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "dwa błyski"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "trzy błyski"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: reguła mnożenia i dodawania razem. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie każda cyfra jest inna?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 2, 4, 6 lub 8. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 2, 4, 6 lub 8"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$9\\cdot8\\cdot7\\cdot1=504$"
+    },
+    {
+     "explain": "Na końcu stoi 2, 4, 6 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8.",
+     "work": "$8\\cdot8\\cdot7\\cdot4=1792$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$504+1792=2296$"
+    }
+   ],
+   "answer": "$2296$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot8\\cdot7\\cdot4=1792$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2296$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 504
+    },
+    {
+     "question": "Przypadek „na końcu stoi 2, 4, 6 lub 8”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 2, 4, 6 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1792
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2296
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 2, 4, 6 lub 8",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 2, 4, 6 lub 8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych podzielnych przez $5$, w których zapisie każda cyfra jest inna?",
+   "solution": [
+    {
+     "explain": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 5"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$9\\cdot8\\cdot7\\cdot1=504$"
+    },
+    {
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8.",
+     "work": "$8\\cdot8\\cdot7\\cdot1=448$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$504+448=952$"
+    }
+   ],
+   "answer": "$952$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot8\\cdot7\\cdot1=448$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $952$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 9 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 504
+    },
+    {
+     "question": "Przypadek „na końcu stoi 5”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostaje 8.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 448
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 952
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie występują tylko cyfry 0, 3, 4, 7 i 8, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 4 lub 8. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 4 lub 8"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$4\\cdot3\\cdot1=12$"
+    },
+    {
+     "explain": "Na końcu stoi 4 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "work": "$3\\cdot3\\cdot2=18$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$12+18=30$"
+    }
+   ],
+   "answer": "$30$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot2=18$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Przypadek „na końcu stoi 4 lub 8”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 4 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 30
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 4 lub 8",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 4 lub 8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie występują tylko cyfry 0, 1, 5, 7 i 9, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 5"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$4\\cdot3\\cdot1=12$"
+    },
+    {
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "work": "$3\\cdot3\\cdot1=9$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$12+9=21$"
+    }
+   ],
+   "answer": "$21$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot1=9$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $21$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Przypadek „na końcu stoi 5”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 21
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie występują tylko cyfry 0, 2, 5 i 6, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 2 lub 6. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 2 lub 6"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 3 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$3\\cdot2\\cdot1\\cdot1=6$"
+    },
+    {
+     "explain": "Na końcu stoi 2 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 2.",
+     "work": "$2\\cdot2\\cdot1\\cdot2=8$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$6+8=14$"
+    }
+   ],
+   "answer": "$14$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2\\cdot1\\cdot2=8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 3 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Przypadek „na końcu stoi 2 lub 6”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 2 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 14
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 2 lub 6",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 2 lub 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie występują tylko cyfry 0, 2, 4, 5, 7 i 8, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba dzieli się przez $5$, gdy na końcu ma 0 lub 5. Na końcu może stać 0 lub 5. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 5"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 5 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$5\\cdot4\\cdot1=20$"
+    },
+    {
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 4.",
+     "work": "$4\\cdot4\\cdot1=16$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$20+16=36$"
+    }
+   ],
+   "answer": "$36$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot4\\cdot1=16$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $36$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 5 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Przypadek „na końcu stoi 5”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 5. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 4.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 36
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 5",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych parzystych, w których zapisie występują tylko cyfry 0, 1, 2, 4 i 6, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 2, 4 lub 6. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 2, 4 lub 6"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "Na końcu stoi 2, 4 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "work": "$3\\cdot3\\cdot2\\cdot3=54$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$24+54=78$"
+    }
+   ],
+   "answer": "$78$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot2\\cdot3=54$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $78$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr. Dalej ubywa po jednej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Przypadek „na końcu stoi 2, 4 lub 6”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 2, 4 lub 6. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 54
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 78
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 2, 4 lub 6",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 2, 4 lub 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych dwucyfrowych parzystych, w których zapisie występują tylko cyfry 0, 2, 5, 8 i 9, a żadna cyfra się nie powtarza?",
+   "solution": [
+    {
+     "explain": "Liczba jest parzysta, gdy ostatnia cyfra jest parzysta. Na końcu może stać 0, 2 lub 8. Cyfra z końca wpływa na to, co wolno dać z przodu, więc robimy dwa przypadki.",
+     "work": "na końcu: 0 albo 2 lub 8"
+    },
+    {
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr.",
+     "work": "$4\\cdot1=4$"
+    },
+    {
+     "explain": "Na końcu stoi 2 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "work": "$3\\cdot2=6$"
+    },
+    {
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "work": "$4+6=10$"
+    }
+   ],
+   "answer": "$10$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2=6$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przypadek „na końcu stoi 0”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 0. Z przodu może stać każda z 4 dozwolonych cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Przypadek „na końcu stoi 2 lub 8”: ile jest takich liczb?",
+     "explain": "Na końcu stoi 2 lub 8. Jedna z dozwolonych cyfr jest już zajęta na końcu. Z przodu zostają 3.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Przypadki się nie mieszają, więc wyniki dodajemy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Przypadki do policzenia: na końcu stoi 0; na końcu stoi 2 lub 8",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 0"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "na końcu stoi 2 lub 8"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "koncowka",
+    "dodawanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczby o różnych cyfrach. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile jest wszystkich liczb naturalnych trzycyfrowych, w których zapisie cyfra $1$ występuje **co najmniej jeden raz**?",
+   "solution": [
+    {
+     "explain": "Wszystkie liczby trzycyfrowe. Z przodu bez zera.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Liczby bez ani jednej cyfry 1. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "work": "$8\\cdot9\\cdot9=648$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$900-648=252$"
+    }
+   ],
+   "answer": "$252$ liczby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot9\\cdot9=648$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $252$ liczby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie liczby trzycyfrowe. Ile jest takich liczb?",
+     "explain": "Wszystkie liczby trzycyfrowe. Z przodu bez zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Policz: liczby bez ani jednej cyfry 1. Ile jest takich liczb?",
+     "explain": "Liczby bez ani jednej cyfry 1. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 648
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 252
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby trzycyfrowe"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 1"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych, w których zapisie cyfra $0$ występuje **co najmniej jeden raz**?",
+   "solution": [
+    {
+     "explain": "Wszystkie liczby czterocyfrowe. Z przodu bez zera.",
+     "work": "$9\\cdot10\\cdot10\\cdot10=9000$"
+    },
+    {
+     "explain": "Liczby bez ani jednej cyfry 0. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "work": "$9\\cdot9\\cdot9\\cdot9=6561$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$9000-6561=2439$"
+    }
+   ],
+   "answer": "$2439$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot9\\cdot9=6561$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2439$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie liczby czterocyfrowe. Ile jest takich liczb?",
+     "explain": "Wszystkie liczby czterocyfrowe. Z przodu bez zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9000
+    },
+    {
+     "question": "Policz: liczby bez ani jednej cyfry 0. Ile jest takich liczb?",
+     "explain": "Liczby bez ani jednej cyfry 0. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6561
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2439
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby czterocyfrowe"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 0"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ile jest wszystkich liczb naturalnych czterocyfrowych, w których zapisie cyfra $3$ występuje **co najmniej jeden raz**?",
+   "solution": [
+    {
+     "explain": "Wszystkie liczby czterocyfrowe. Z przodu bez zera.",
+     "work": "$9\\cdot10\\cdot10\\cdot10=9000$"
+    },
+    {
+     "explain": "Liczby bez ani jednej cyfry 3. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "work": "$8\\cdot9\\cdot9\\cdot9=5832$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$9000-5832=3168$"
+    }
+   ],
+   "answer": "$3168$ liczb",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot9\\cdot9\\cdot9=5832$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3168$ liczb."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie liczby czterocyfrowe. Ile jest takich liczb?",
+     "explain": "Wszystkie liczby czterocyfrowe. Z przodu bez zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9000
+    },
+    {
+     "question": "Policz: liczby bez ani jednej cyfry 3. Ile jest takich liczb?",
+     "explain": "Liczby bez ani jednej cyfry 3. To jest przeciwieństwo słów „co najmniej jedna”.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5832
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3168
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie liczby czterocyfrowe"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tysiące"
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "liczby bez ani jednej cyfry 3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kod ma $3$ litery wybrane z A, B, C, D. Litery mogą się powtarzać. W ilu kodach jest **co najmniej jedna** litera A?",
+   "solution": [
+    {
+     "explain": "Wszystkie kody. W każdej kratce masz pełny wybór.",
+     "work": "$4\\cdot4\\cdot4=64$"
+    },
+    {
+     "explain": "Kody bez ani jednej litery A. W każdej kratce o jedną możliwość mniej.",
+     "work": "$3\\cdot3\\cdot3=27$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$64-27=37$"
+    }
+   ],
+   "answer": "$37$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3\\cdot3=27$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $37$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie kody. Ile jest takich kodów?",
+     "explain": "Wszystkie kody. W każdej kratce masz pełny wybór.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Policz: kody bez ani jednej litery A. Ile jest takich kodów?",
+     "explain": "Kody bez ani jednej litery A. W każdej kratce o jedną możliwość mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 27
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 37
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie kody"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "kody bez ani jednej litery A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz kostką trzy razy. W ilu wynikach jest **co najmniej jedna** jedynka?",
+   "solution": [
+    {
+     "explain": "Wszystkie wyniki. W każdej kratce masz pełny wybór.",
+     "work": "$6\\cdot6\\cdot6=216$"
+    },
+    {
+     "explain": "Wyniki bez ani jednej jedynki. W każdej kratce o jedną możliwość mniej.",
+     "work": "$5\\cdot5\\cdot5=125$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$216-125=91$"
+    }
+   ],
+   "answer": "$91$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot5\\cdot5=125$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $91$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie wyniki. Ile jest takich wyników?",
+     "explain": "Wszystkie wyniki. W każdej kratce masz pełny wybór.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 216
+    },
+    {
+     "question": "Policz: wyniki bez ani jednej jedynki. Ile jest takich wyników?",
+     "explain": "Wyniki bez ani jednej jedynki. W każdej kratce o jedną możliwość mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 125
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 91
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie wyniki"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wyniki bez ani jednej jedynki"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucasz monetą $5$ razy. W ilu wynikach jest **co najmniej jeden** orzeł? Policz to od końca: wszystkie minus same reszki.",
+   "solution": [
+    {
+     "explain": "Wszystkie wyniki. W każdej kratce masz pełny wybór.",
+     "work": "$2\\cdot2\\cdot2\\cdot2\\cdot2=32$"
+    },
+    {
+     "explain": "Wyniki bez ani jednej monety z orłem. W każdej kratce o jedną możliwość mniej.",
+     "work": "$1\\cdot1\\cdot1\\cdot1\\cdot1=1$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$32-1=31$"
+    }
+   ],
+   "answer": "$31$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot1\\cdot1\\cdot1\\cdot1=1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $31$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie wyniki. Ile jest takich wyników?",
+     "explain": "Wszystkie wyniki. W każdej kratce masz pełny wybór.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Policz: wyniki bez ani jednej monety z orłem. Ile jest takich wyników?",
+     "explain": "Wyniki bez ani jednej monety z orłem. W każdej kratce o jedną możliwość mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 31
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "wszystkie wyniki"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "wyniki bez ani jednej monety z orłem"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Trzy osoby wybierają po jednej liczbie od $1$ do $6$. W ilu przypadkach **co najmniej dwie** osoby wybiorą tę samą liczbę?",
+   "solution": [
+    {
+     "explain": "Wszystkie wyniki. Znaki wolno powtarzać.",
+     "work": "$6\\cdot6\\cdot6=216$"
+    },
+    {
+     "explain": "Wyniki bez powtórek. Każdy następny znak jest inny.",
+     "work": "$6\\cdot5\\cdot4=120$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$216-120=96$"
+    }
+   ],
+   "answer": "$96$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot5\\cdot4=120$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $96$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie wyniki. Ile jest takich wyników?",
+     "explain": "Wszystkie wyniki. Znaki wolno powtarzać.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 216
+    },
+    {
+     "question": "Policz: wyniki bez powtórek. Ile jest takich wyników?",
+     "explain": "Wyniki bez powtórek. Każdy następny znak jest inny.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 120
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 96
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie wyniki"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wyniki bez powtórek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Hasło ma $4$ cyfry od $0$ do $9$. W ilu hasłach **jakaś cyfra się powtarza**?",
+   "solution": [
+    {
+     "explain": "Wszystkie hasła. Znaki wolno powtarzać.",
+     "work": "$10\\cdot10\\cdot10\\cdot10=10\\,000$"
+    },
+    {
+     "explain": "Hasła bez powtórek. Każdy następny znak jest inny.",
+     "work": "$10\\cdot9\\cdot8\\cdot7=5040$"
+    },
+    {
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "work": "$10\\,000-5040=4960$"
+    }
+   ],
+   "answer": "$4960$ haseł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10\\cdot9\\cdot8\\cdot7=5040$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4960$ haseł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Policz: wszystkie hasła. Ile jest takich haseł?",
+     "explain": "Wszystkie hasła. Znaki wolno powtarzać.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10000
+    },
+    {
+     "question": "Policz: hasła bez powtórek. Ile jest takich haseł?",
+     "explain": "Hasła bez powtórek. Każdy następny znak jest inny.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5040
+    },
+    {
+     "question": "Ile zostaje?",
+     "explain": "Od wszystkich odejmujemy te niechciane.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4960
+    }
+   ],
+   "sketch": {
+    "alt": "Wszystkie i niechciane",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ],
+        "label": "wszystkie hasła"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ],
+        "label": "hasła bez powtórek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "odejmowanie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: co najmniej jeden. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "gdy robisz jedno **i** drugie, mnożysz liczby możliwości z kolejnych kratek: $3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów"
+  },
+  "dodawanie": {
+   "name": "Reguła dodawania",
+   "tex": "n_1+n_2+\\ldots+n_k",
+   "note": "gdy robisz jedno **albo** drugie (osobne przypadki), dodajesz: $3$ zupy albo $4$ ciasta to $3+4=7$ wyborów"
+  },
+  "odejmowanie": {
+   "name": "Wszystkie minus niechciane",
+   "tex": "\\text{dobre}=\\text{wszystkie}-\\text{złe}",
+   "note": "wygodne przy słowach „co najmniej jeden”: od wszystkich odejmujesz te, w których nie ma ani jednego"
+  },
+  "koncowka": {
+   "name": "Ostatnia cyfra decyduje",
+   "tex": "\\text{parzysta: }0,2,4,6,8\\qquad\\text{przez }5\\text{: }0,5",
+   "note": "liczba dzieli się przez $2$ albo przez $5$ zależnie od cyfry jedności; przez $10$, gdy na końcu jest $0$"
+  }
+ }
+}

@@ -4,6 +4,7 @@
  * a podpisy (np. „r = 3”, „h = ?”) są dowolnym tekstem.
  */
 import SzkicBryla from "./SzkicBryla";
+import SzkicKomb, { wymiaryKomb } from "./SzkicKomb";
 import type { Panel, PasekPrzedzialow, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
 
 const W = 240; // szerokość panelu
@@ -362,7 +363,10 @@ function szerWiersza(w: WierszCzynnikow) {
   return Math.max(kafle, w.label ? szerTekstu(w.label, 15) : 0, w.text ? szerTekstu(w.text, 14) : 0) + 28;
 }
 
+const jestKomb = (p: Panel) => p.type === "miejsca" || p.type === "drzewko" || p.type === "pary";
+
 function wymiary(p: Panel) {
+  if (jestKomb(p)) return wymiaryKomb(p);
   if (p.type === "przedzialy") return { w: PW, h: wysPrzedzialow(p) };
   if (p.type === "os-liczbowa") return { w: W, h: 150 };
   if (p.type !== "czynniki") return { w: W, h: H };
@@ -448,7 +452,7 @@ export default function Szkic({ szkic }: { szkic: SzkicDane }) {
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
         <g key={i} transform={`translate(${x[i]},0)`}>
-          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : <PanelSvg p={p} />}
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : jestKomb(p) ? <SzkicKomb p={p} /> : <PanelSvg p={p} />}
           {p.caption && (
             <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}

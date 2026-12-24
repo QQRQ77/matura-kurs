@@ -1,0 +1,4459 @@
+{
+ "schemaVersion": 1,
+ "id": "kombinatoryka-kolejki-pary",
+ "title": "Kolejki, pary i drużyny",
+ "module": {
+  "number": 11,
+  "title": "Kombinatoryka"
+ },
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "XI.1) zlicza obiekty w prostych sytuacjach kombinatorycznych",
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności",
+  "Dodatek z zakresu rozszerzonego: symbol Newtona i kombinacje"
+ ],
+ "examContext": "Na maturze podstawowej pojawiają się proste ustawienia: kody z cyfr, z których każda jest użyta raz, kolejki, pary. Takie zadanie było w maju 2024. Wszystko policzysz kratkami. Ostatnia część o symbolu Newtona jest tylko dla ambitnych.",
+ "goals": [
+  "Policzysz, na ile sposobów można ustawić ludzi w kolejce.",
+  "Poradzisz sobie, gdy dwie osoby chcą stać obok siebie.",
+  "Policzysz pary, mecze i uściski dłoni.",
+  "Odróżnisz wybór do ról od wyboru do grupy."
+ ],
+ "sections": [
+  {
+   "id": "kolejka",
+   "title": "Kolejka, czyli silnia",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-kolejka.svg",
+     "alt": "Cztery osoby w kolejce, pod nimi liczby możliwości 4, 3, 2, 1.",
+     "caption": "Cztery osoby ustawią się w kolejce na $24$ sposoby."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Troje dzieci: A, B i C ustawia się w kolejce. Na ile sposobów?\n\n![Sześć ustawień osób A, B, C w kolejce.](/rysunki/kombinatoryka/s-kolejki-pary-trzy-1.svg \"Wszystkie kolejki z trzech osób.\")\n\nPierwsze miejsce może zająć każde z $3$ dzieci. Na drugie zostaje $2$. Na trzecie $1$. Mnożysz:\n\n$$\n3\\cdot2\\cdot1=6\n$$\n\nTakie mnożenie „w dół do jedynki” ma swoją nazwę: **silnia**. Zapisujesz je z wykrzyknikiem: $3!=6$. Czytasz „trzy silnia”.\n\n![Słupki: 2, 6, 24 i 120 ustawień dla 2, 3, 4 i 5 osób.](/rysunki/kombinatoryka/s-kolejki-pary-rosnie-1.svg \"Silnia rośnie bardzo szybko.\")\n\nSilni używasz, gdy ustawiasz **wszystkich** i każdy jest **inny**: ludzi w kolejce, książki na półce, litery w kodzie.",
+   "table": {
+    "headers": [
+     "Ile osób",
+     "Rachunek",
+     "Ile ustawień"
+    ],
+    "rows": [
+     [
+      "$3$",
+      "$3!=3\\cdot2\\cdot1$",
+      "$6$"
+     ],
+     [
+      "$4$",
+      "$4!=4\\cdot3\\cdot2\\cdot1$",
+      "$24$"
+     ],
+     [
+      "$5$",
+      "$5!=5\\cdot4\\cdot3\\cdot2\\cdot1$",
+      "$120$"
+     ],
+     [
+      "$6$",
+      "$6!=6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1$",
+      "$720$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Co to jest silnia?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi silnię na przykładzie kolejki po lody. Potem zadaj mi 5 krótkich pytań: 3!, 4!, ustawienia książek, ustawienia osób."
+    },
+    {
+     "label": "Silnia czy nie silnia?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednej sytuacji. Mam powiedzieć, czy ustawiam wszystkich (silnia), czy tylko kilka miejsc. 6 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Na karcie jest $n!$. To po prostu kratki: $n$, potem o $1$ mniej, aż do $1$. Używaj tego, gdy ustawiasz **wszystkich**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Na ile sposobów ustawisz na półce $5$ różnych książek?",
+     "sketch": {
+      "alt": "Pięć miejsc na półce",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           },
+           {
+            "n": "?",
+            "top": "4."
+           },
+           {
+            "n": "?",
+            "top": "5."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$25$",
+      "$15$",
+      "$120$",
+      "$24$"
+     ],
+     "answer": 2,
+     "explanation": "$5\\cdot4\\cdot3\\cdot2\\cdot1=120$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile to $4!$ ?",
+     "options": [
+      "$16$",
+      "$24$",
+      "$10$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "$4\\cdot3\\cdot2\\cdot1=24$. Wynik $10$ to dodawanie: $4+3+2+1$."
+    },
+    {
+     "id": "q1-3",
+     "question": "W kodzie każda z liter K, O, T jest użyta dokładnie raz. Ile jest takich kodów?",
+     "options": [
+      "$6$",
+      "$27$",
+      "$9$",
+      "$3$"
+     ],
+     "answer": 0,
+     "explanation": "Ustawiasz wszystkie trzy litery: $3!=3\\cdot2\\cdot1=6$."
+    }
+   ]
+  },
+  {
+   "id": "obok-siebie",
+   "title": "Obok siebie? Sklej ich!",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-obok-siebie.svg",
+     "alt": "Pięć osób, dwie pierwsze sklejone w jedną paczkę.",
+     "caption": "A i B chcą stać obok siebie, więc robisz z nich jedną paczkę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Cztery osoby: A, B, C, D ustawiają się do zdjęcia. A i B to przyjaciele i chcą stać **obok siebie**. Na ile sposobów?\n\nWyobraź sobie, że wiążesz ich sznurkiem. Teraz to **jedna paczka**.\n\n![Osoby A i B w jednym pudełku oraz osoby C i D.](/rysunki/kombinatoryka/s-kolejki-pary-klej-1.svg \"Dwie osoby zamieniasz w jedną paczkę.\")\n\nMasz $3$ paczki, więc ustawiasz je na $3!=6$ sposobów. Ale w paczce można stać na dwa sposoby: AB albo BA.\n\n![Trzy paczki ustawisz na 6 sposobów. Razy 2 za zamianę w parze, razem 12.](/rysunki/kombinatoryka/s-kolejki-pary-klej2-1.svg \"Na końcu mnożysz przez 2, bo para może się zamienić.\")\n\n**A gdy mają nie stać obok siebie?** Użyj sztuczki z poprzedniej lekcji: wszystkie minus niechciane. Wszystkich ustawień jest $24$. Zostaje $24-12=12$.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Dla 4 osób"
+    ],
+    "rows": [
+     [
+      "sklej parę, policz paczki",
+      "$3$ paczki"
+     ],
+     [
+      "ustaw paczki",
+      "$3!=6$"
+     ],
+     [
+      "zamień osoby w parze",
+      "razy $2$"
+     ],
+     [
+      "wynik",
+      "$6\\cdot2=12$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Sklejanie krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania, w których dwie osoby muszą stać obok siebie (4, 5 lub 6 osób). Pytaj po kolei: ile paczek, ile ustawień, ile razy 2."
+    },
+    {
+     "label": "Dlaczego razy 2?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na przykładzie trzech osób, wypisując wszystkie kolejki, dlaczego na końcu mnożymy przez 2."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Obok siebie: **sklej**, ustaw paczki i pomnóż przez $2$, bo para może się zamienić miejscami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Trzy osoby: A, B, C stoją w rzędzie. A i B stoją obok siebie. Ile jest ustawień?",
+     "sketch": {
+      "alt": "Paczki",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "paczka: A i B",
+         "osobno: C"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2$",
+      "$6$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "Paczki: (AB) i C, czyli $2$ ustawienia. Razy $2$ za zamianę. To $ABC$, $BAC$, $CAB$, $CBA$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Pięć osób, dwie chcą stać obok siebie. Ile masz paczek po sklejeniu?",
+     "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$2$"
+     ],
+     "answer": 1,
+     "explanation": "Z dwóch osób robi się jedna paczka: $5-1=4$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Paczki ustawisz na $24$ sposoby. W jednej paczce jest para. Ile jest ustawień razem?",
+     "options": [
+      "$24$",
+      "$48$",
+      "$26$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "Para może stać na $2$ sposoby, więc $24\\cdot2=48$."
+    }
+   ]
+  },
+  {
+   "id": "pary",
+   "title": "Uściski dłoni i mecze",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-pary.svg",
+     "alt": "Pięć osób połączonych liniami oraz rachunek 5 razy 4 podzielić przez 2 to 10.",
+     "caption": "Kreska łączy dwie osoby, dlatego dzielisz przez $2$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pięć osób spotyka się na urodzinach. Każda wita się z każdą **jeden raz**. Ile jest uścisków dłoni?\n\n![Pięć osób połączonych każda z każdą. Dziesięć linii.](/rysunki/kombinatoryka/s-kolejki-pary-piec-1.svg \"Pięć osób, każda wita się z każdą.\")\n\nMożesz policzyć kreski: $4+3+2+1=10$. Możesz też szybciej:\n\n![Pięć razy cztery to 20, podzielone przez 2 to 10.](/rysunki/kombinatoryka/s-kolejki-pary-przez2-1.svg \"A z B i B z A to ten sam uścisk.\")\n\nKażda osoba podaje rękę czterem innym. To $5\\cdot4=20$. Ale uścisk Ani z Bartkiem policzyły **obie** strony. Dlatego dzielisz przez $2$.\n\nTak samo liczysz: mecze „każdy z każdym”, pary do dyżuru, odcinki między punktami.\n\n**A mecz i rewanż?** Wtedy A z B grają dwa razy. Nie dzielisz przez $2$.",
+   "table": {
+    "headers": [
+     "Ile osób",
+     "Rachunek",
+     "Ile par"
+    ],
+    "rows": [
+     [
+      "$4$",
+      "$4\\cdot3:2$",
+      "$6$"
+     ],
+     [
+      "$5$",
+      "$5\\cdot4:2$",
+      "$10$"
+     ],
+     [
+      "$10$",
+      "$10\\cdot9:2$",
+      "$45$"
+     ]
+    ]
+   },
+   "widget": "usciski-dloni",
+   "aiPrompts": [
+    {
+     "label": "Mecze i uściski",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zadań „każdy z każdym”: mecze, uściski dłoni, pary, odcinki między punktami, raz także mecz i rewanż. Po jednym."
+    },
+    {
+     "label": "Dlaczego dzielimy przez 2?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na trzech osobach, dlaczego trzeba podzielić przez 2. Wypisz wszystkie pary dwa razy i pokaż powtórki."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Każdy z każdym: $\\frac{n(n-1)}{2}$. Mnożysz liczbę osób przez liczbę **innych** osób i dzielisz przez $2$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Na spotkaniu jest $6$ osób. Każda wita się z każdą raz. Ile jest uścisków?",
+     "sketch": {
+      "alt": "Sześć osób",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$30$",
+      "$36$",
+      "$12$",
+      "$15$"
+     ],
+     "answer": 3,
+     "explanation": "$6\\cdot5:2=15$. Wynik $30$ liczy każdy uścisk dwa razy."
+    },
+    {
+     "id": "q3-2",
+     "question": "Cztery drużyny grają każda z każdą **mecz i rewanż**. Ile jest meczów?",
+     "sketch": {
+      "alt": "Cztery drużyny",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$6$",
+      "$16$",
+      "$12$",
+      "$8$"
+     ],
+     "answer": 2,
+     "explanation": "Każda para gra dwa razy, więc nie dzielisz przez $2$: $4\\cdot3=12$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Każdy uczestnik turnieju rozegrał $7$ partii, z każdym innym jedną. Ilu było uczestników?",
+     "options": [
+      "$7$",
+      "$8$",
+      "$14$",
+      "$6$"
+     ],
+     "answer": 1,
+     "explanation": "Każdy grał ze wszystkimi oprócz siebie. Uczestników jest o jeden więcej niż partii jednej osoby: $8$."
+    }
+   ]
+  },
+  {
+   "id": "druzyna",
+   "title": "Role czy grupa?",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-druzyna.svg",
+     "alt": "Role: 5 razy 4 to 20. Grupa: 5 razy 4 podzielić przez 2 to 10.",
+     "caption": "Czy zamiana dwóch osób coś zmienia? To rozstrzyga."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Z pięciu osób wybierasz dwie. Są dwie różne sytuacje:\n\n![Pięć osób: szef i zastępca na 20 sposobów, dwie osoby do sprzątania na 10 sposobów. Część 1 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-role-1.svg \"Role są różne. Dyżurni są tacy sami.\")![Pięć osób: szef i zastępca na 20 sposobów, dwie osoby do sprzątania na 10 sposobów. Część 2 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-role-2.svg)\n\n- **Role są różne** (szef i zastępca). Zamiana osób zmienia wynik. Nie dzielisz.\n- **Zwykła grupa** (dwie osoby do sprzątania). Zamiana nic nie zmienia. Dzielisz przez $2$.\n\nCzasem wybierasz z **dwóch grup** naraz. W kole jest $4$ dziewczyny i $5$ chłopców. Na konkurs jedzie jedna dziewczyna i dwóch chłopców.\n\n![Wybór jednej dziewczyny z 4 i dwóch chłopców z 5: 4 razy 10 to 40.](/rysunki/kombinatoryka/s-kolejki-pary-grupy-1.svg \"Każdą grupę liczysz osobno, potem mnożysz.\")\n\nDziewczynę wybierasz na $4$ sposoby. Parę chłopców na $5\\cdot4:2=10$ sposobów. Bierzesz dziewczynę **i** parę, więc mnożysz: $40$.",
+   "table": {
+    "headers": [
+     "Wybierasz $2$ z $5$",
+     "Rachunek",
+     "Ile"
+    ],
+    "rows": [
+     [
+      "szef i zastępca",
+      "$5\\cdot4$",
+      "$20$"
+     ],
+     [
+      "złoto i srebro",
+      "$5\\cdot4$",
+      "$20$"
+     ],
+     [
+      "dwie osoby do sprzątania",
+      "$5\\cdot4:2$",
+      "$10$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Role czy grupa?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po jednej sytuacji wyboru dwóch osób. Mam powiedzieć, czy dzielę przez 2, i policzyć. 8 rund."
+    },
+    {
+     "label": "Wybór z dwóch grup",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania, w których wybieram osoby z dwóch grup, na przykład dziewczęta i chłopców. Prowadź mnie: najpierw jedna grupa, potem druga, potem mnożenie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Różne role: mnożysz kratki. Dwie osoby w **zwykłej grupie**: mnożysz kratki i dzielisz przez $2$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Z $7$ osób wybierasz dwie do dyżuru. Ile masz możliwości?",
+     "options": [
+      "$21$",
+      "$42$",
+      "$14$",
+      "$49$"
+     ],
+     "answer": 0,
+     "explanation": "Dyżurni nie mają różnych ról: $7\\cdot6:2=21$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Z $7$ osób wybierasz kapitana i bramkarza (dwie różne osoby). Ile masz możliwości?",
+     "sketch": {
+      "alt": "Dwie różne role",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "kapitan"
+           },
+           {
+            "n": "?",
+            "top": "bramk.",
+            "color": "r"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$21$",
+      "$49$",
+      "$42$",
+      "$13$"
+     ],
+     "answer": 2,
+     "explanation": "Role są różne, więc nie dzielisz: $7\\cdot6=42$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Z $3$ dziewcząt i $4$ chłopców wybierasz jedną dziewczynę i jednego chłopca. Ile masz możliwości?",
+     "options": [
+      "$7$",
+      "$6$",
+      "$12$",
+      "$21$"
+     ],
+     "answer": 2,
+     "explanation": "Dziewczyna **i** chłopak: $3\\cdot4=12$. Nie dzielisz, bo wybierasz z różnych grup."
+    }
+   ]
+  },
+  {
+   "id": "newton",
+   "title": "Dla ambitnych: symbol Newtona",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-newton.svg",
+     "alt": "Sześć ustawień liter A, B, C odpowiada jednej grupie A, B, C.",
+     "caption": "Trzy osoby to $6$ kolejek, ale tylko jedna grupa."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "*To jest poza maturą podstawową. Możesz pominąć tę część.*\n\nZ $5$ osób wybierasz **trzy** do drużyny. Kratki dają $5\\cdot4\\cdot3=60$. Ale każda trójka jest policzona wiele razy: tyle, ile jest jej kolejek, czyli $3!=6$.\n\nDlatego dzielisz: $60:6=10$.\n\n![Symbol pięć nad trzy: 5 osób do wyboru, wybierasz 3. Wynik 10.](/rysunki/kombinatoryka/s-kolejki-pary-newton-1.svg \"Dzielisz, żeby nie liczyć tej samej grupy wiele razy.\")\n\nMatematycy zapisują to tak:\n\n$$\n\\binom{5}{3}=\\frac{5\\cdot4\\cdot3}{3\\cdot2\\cdot1}=10\n$$\n\nCzytasz „pięć nad trzy”. Wzór z silniami jest na karcie wzorów, w dziale „Kombinatoryka”.\n\nDla dwóch osób wychodzi znany już wzór: $\\binom{n}{2}=\\frac{n(n-1)}{2}$.\n\n**Ciekawostka.** W Lotto wybierasz $6$ liczb z $49$. Możliwości jest $\\binom{49}{6}=13\\,983\\,816$, prawie $14$ milionów!",
+   "table": {
+    "headers": [
+     "Symbol",
+     "Rachunek",
+     "Znaczenie"
+    ],
+    "rows": [
+     [
+      "$\\binom{5}{2}$",
+      "$\\frac{5\\cdot4}{2\\cdot1}=10$",
+      "pary z $5$ osób"
+     ],
+     [
+      "$\\binom{5}{3}$",
+      "$\\frac{5\\cdot4\\cdot3}{3\\cdot2\\cdot1}=10$",
+      "trójki z $5$ osób"
+     ],
+     [
+      "$\\binom{6}{3}$",
+      "$\\frac{6\\cdot5\\cdot4}{3\\cdot2\\cdot1}=20$",
+      "trójki z $6$ osób"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Symbol Newtona od zera",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi symbol Newtona na przykładzie wyboru trzech osób do drużyny. Pokaż, dlaczego dzielimy przez 6. Potem daj mi 3 proste zadania."
+    },
+    {
+     "label": "Szansa w Lotto",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi prosto, skąd bierze się prawie 14 milionów możliwości w Lotto i co to znaczy dla szansy wygranej."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Symbol $\\binom{n}{k}$ jest na karcie. Używasz go, gdy wybierasz **grupę** i kolejność nie ma znaczenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Na ile sposobów wybierzesz $3$ osoby z $4$ do drużyny?",
+     "sketch": {
+      "alt": "Cztery osoby",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$24$",
+      "$12$",
+      "$6$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{4\\cdot3\\cdot2}{3\\cdot2\\cdot1}=4$. Szybciej: wybierasz jedną osobę, która zostaje w domu."
+    },
+    {
+     "id": "q5-2",
+     "question": "Ile to $\\binom{6}{2}$ ?",
+     "options": [
+      "$30$",
+      "$12$",
+      "$3$",
+      "$15$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{6\\cdot5}{2\\cdot1}=15$. To liczba par z sześciu osób."
+    },
+    {
+     "id": "q5-3",
+     "question": "Ile kolejek można ustawić z trzech wybranych osób?",
+     "options": [
+      "$3$",
+      "$9$",
+      "$6$",
+      "$1$"
+     ],
+     "answer": 2,
+     "explanation": "$3!=6$. Dlatego przy wyborze trójek dzielisz przez $6$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/kombinatoryka/kolejki-pary-pulapki.svg",
+     "alt": "Cztery silnia to 4 razy 3 razy 2 razy 1, a nie suma.",
+     "caption": "Silnia to mnożenie w dół, aż do jedynki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Uścisków sześciu osób jest 15, a nie 30. Część 1 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-z1-1.svg \"Uściski dłoni sześciu osób.\")![Uścisków sześciu osób jest 15, a nie 30. Część 2 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-z1-2.svg)\n\n![Pięć osób z parą obok siebie: 48 ustawień, a nie 24. Część 1 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-z2-1.svg \"Pięć osób, a dwie z nich stoją obok siebie.\")![Pięć osób z parą obok siebie: 48 ustawień, a nie 24. Część 2 z 2.](/rysunki/kombinatoryka/s-kolejki-pary-z2-2.svg)\n\n1. **Silnia jako dodawanie.** $4!$ to $24$, a nie $10$.\n2. **Para policzona dwa razy.** Uściski i mecze dziel przez $2$.\n3. **Dzielenie przy rolach.** Szef i zastępca to różne role. Nie dziel.\n4. **Zapomniane „razy $2$”** przy sklejaniu.\n5. **Silnia, gdy nie bierzesz wszystkich.** Podium z $8$ osób to $8\\cdot7\\cdot6$, a nie $8!$.\n\n**Dobry sposób:** zapytaj „czy zamiana miejscami daje coś nowego?”.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$4!=10$",
+      "$4!=24$",
+      "mnożysz, nie dodajesz"
+     ],
+     [
+      "$6$ osób, uściski: $30$",
+      "$15$",
+      "każdy uścisk ma dwie osoby"
+     ],
+     [
+      "szef i zastępca z $5$: $10$",
+      "$20$",
+      "role są różne"
+     ],
+     [
+      "podium z $8$ osób: $8!$",
+      "$8\\cdot7\\cdot6$",
+      "są tylko $3$ miejsca"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu o kolejkach, parach lub rolach, czasem dobrym, czasem z typowym błędem. Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Test z pułapkami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ustawienia w kolejce (silnia), osoby stojące obok siebie, liczba par i uścisków dłoni, wybór drużyny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Liczymy regułą mnożenia i dodawania, rysując kratki na kolejne miejsca, bez gotowych wzorów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD o kolejkach, parach i rolach na poziomie matury podstawowej, z typowymi błędnymi odpowiedziami. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Osiem drużyn gra każda z każdą jeden mecz. Ile jest meczów?",
+     "sketch": {
+      "alt": "Osiem drużyn",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "A",
+         "B",
+         "C",
+         "D",
+         "E",
+         "F",
+         "G",
+         "H"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$56$",
+      "$28$",
+      "$64$",
+      "$16$"
+     ],
+     "answer": 1,
+     "explanation": "$8\\cdot7:2=28$. Wynik $56$ liczy każdy mecz dwa razy."
+    },
+    {
+     "id": "q6-2",
+     "question": "W finale jest $6$ osób. Na ile sposobów można obsadzić pierwsze i drugie miejsce?",
+     "sketch": {
+      "alt": "Dwa miejsca",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1. miejsce"
+           },
+           {
+            "n": "?",
+            "top": "2. miejsce",
+            "color": "r"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$15$",
+      "$720$",
+      "$36$",
+      "$30$"
+     ],
+     "answer": 3,
+     "explanation": "Miejsca są różne: $6\\cdot5=30$. Nie dzielisz i nie liczysz całej silni."
+    },
+    {
+     "id": "q6-3",
+     "question": "Cztery osoby stoją w kolejce. Ola i Jan **nie** stoją obok siebie. Ile jest takich kolejek?",
+     "options": [
+      "$24$",
+      "$6$",
+      "$18$",
+      "$12$"
+     ],
+     "answer": 3,
+     "explanation": "Wszystkich $24$. Obok siebie: $3!\\cdot2=12$. Zostaje $24-12=12$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Książki na półce",
+   "problem": "Na ile sposobów można ustawić na półce $6$ różnych książek?",
+   "steps": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 6 rzeczy.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "work": "$5, 4, 3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $6!$.",
+     "work": "$6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$"
+    }
+   ],
+   "answer": "$720$ sposobów",
+   "sketch": {
+    "alt": "6 silnia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "6",
+          "top": "1."
+         },
+         {
+          "n": "5",
+          "top": "2."
+         },
+         {
+          "n": "4",
+          "top": "3."
+         },
+         {
+          "n": "3",
+          "top": "4."
+         },
+         {
+          "n": "2",
+          "top": "5."
+         },
+         {
+          "n": "1",
+          "top": "6."
+         }
+        ],
+        "result": "= 720"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Przyjaciele obok siebie",
+   "problem": "Pięciu kolegów ustawia się w rzędzie do zdjęcia. Adam i Bartek chcą stać obok siebie. Na ile sposobów mogą się ustawić?",
+   "steps": [
+    {
+     "explain": "Adam i Bartek mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "4 paczki zamiast 5"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$4!=4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw Adam, potem Bartek albo na odwrót. Mnożymy przez 2.",
+     "work": "$24\\cdot2=48$"
+    }
+   ],
+   "answer": "$48$ sposobów",
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: Adam i Bartek",
+       "osobno: 3 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Turniej szachowy",
+   "problem": "W turnieju szachowym gra $8$ osób. Każda gra z każdą jedną partię. Ile partii rozegrają?",
+   "steps": [
+    {
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Mnożymy przez $8$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$8\\cdot7=56$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$56:2=28$"
+    }
+   ],
+   "answer": "$28$ partii",
+   "sketch": {
+    "alt": "8 punktów połączonych każdy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dziewczyna i dwóch chłopców",
+   "problem": "W kole muzycznym jest $6$ dziewcząt i $4$ chłopców. Na koncert jedzie jedna dziewczyna i dwóch chłopców. Na ile sposobów można wybrać te osoby?",
+   "steps": [
+    {
+     "explain": "Najpierw dziewczęta. Potrzebny jest jeden wybór z 6.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Teraz chłopcy. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$4\\cdot3:2=6$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$6\\cdot6=36$"
+    }
+   ],
+   "answer": "$36$ sposobów",
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dziewczęt"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Rodzice na końcach",
+   "problem": "Mama, tata i troje dzieci siadają na ławce w rzędzie. Rodzice siadają na dwóch końcach. Na ile sposobów mogą usiąść?",
+   "steps": [
+    {
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: mama z lewej i tata z prawej albo odwrotnie.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Reszta trafia do środka.",
+     "work": "$3\\cdot2\\cdot1=6$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$2\\cdot6=12$"
+    }
+   ],
+   "answer": "$12$ sposobów",
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ile było osób?",
+   "problem": "Na spotkaniu każdy przywitał się z każdym jeden raz. Było $21$ uścisków dłoni. Ile osób przyszło na spotkanie?",
+   "steps": [
+    {
+     "explain": "Podwajamy liczbę par, bo wzór dzieli przez 2.",
+     "work": "$2\\cdot21=42$"
+    },
+    {
+     "explain": "Szukamy dwóch kolejnych liczb, które po pomnożeniu dają ten wynik. Większa z nich to liczba osób.",
+     "work": "$7\\cdot6=42$"
+    }
+   ],
+   "answer": "$7$ osób",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "? osób",
+       "21 par",
+       "ile osób?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Dla ambitnych: drużyna trzech osób",
+   "problem": "Z $7$ osób wybieramy trzyosobową drużynę. Wszyscy w drużynie są równi. Na ile sposobów można to zrobić?",
+   "steps": [
+    {
+     "explain": "Rysujemy trzy kratki.",
+     "work": "$7\\cdot6\\cdot5=210$"
+    },
+    {
+     "explain": "Każda trójka jest policzona tyle razy, ile ma kolejek.",
+     "work": "$3!=6$"
+    },
+    {
+     "explain": "Dzielimy. To jest symbol Newtona „7 nad 3”.",
+     "work": "$210:6=35$"
+    }
+   ],
+   "answer": "$35$ sposobów",
+   "sketch": {
+    "alt": "Trzy kratki i dzielenie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 · 6 · 5",
+       "podziel przez 3!"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kombinacje",
+    "silnia"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Cztery osoby ustawiają się w kolejce do kasy. Na ile sposobów mogą to zrobić?",
+   "answer": 24,
+   "answerLatex": "$24$",
+   "explanation": "Pierwsze miejsce: możesz tu dać każdą osobę. Na każdym następnym miejscu jest o jedną osobę mniej. Mnożymy wszystkie kratki. To jest $4!$. Razem: $4\\cdot3\\cdot2\\cdot1=24$.",
+   "sketch": {
+    "alt": "4 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rozważamy kody pięcioliterowe utworzone z liter R, O, W, E, K. Każda z tych liter występuje w kodzie dokładnie jeden raz. Ile jest takich kodów?",
+   "options": {
+    "A": "$5^5$",
+    "B": "$5\\cdot4\\cdot3\\cdot2\\cdot1$",
+    "C": "$5+4+3+2+1$",
+    "D": "$5\\cdot5$"
+   },
+   "answer": "B",
+   "explanation": "Pierwsze miejsce: możesz tu dać każdą z 5 rzeczy. Na każdym następnym miejscu masz o jedną rzecz mniej. Mnożymy wszystkie kratki. To jest $5!$. Razem: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+   "sketch": {
+    "alt": "5 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na przyjęciu jest $7$ osób. Każda wita się z każdą jednym uściskiem dłoni. Ile jest uścisków?",
+   "answer": 21,
+   "answerLatex": "$21$",
+   "explanation": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą. Mnożymy przez $7$. Uwaga: teraz każdą parę mamy policzoną dwa razy. Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$. Razem: $42:2=21$.",
+   "sketch": {
+    "alt": "7 punktów, każdy łączymy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dziewięć drużyn gra w lidze. Każda gra z każdą jeden mecz. Ile meczów się odbędzie?",
+   "options": {
+    "A": "$36$",
+    "B": "$72$",
+    "C": "$81$",
+    "D": "$18$"
+   },
+   "answer": "A",
+   "explanation": "Każda drużyna łączy się z każdą inną, ale nie sama ze sobą. Mnożymy przez $9$. Uwaga: teraz każdą parę mamy policzoną dwa razy. Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$. Razem: $72:2=36$.",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "9 razy ?",
+       "podziel przez 2",
+       "= ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pięć drużyn gra w lidze. Każda gra z każdą mecz i rewanż. Ile meczów się odbędzie?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Każda drużyna gra z każdą inną. Mecz i rewanż to dwa różne mecze. Dlatego nie dzielimy przez 2. Razem: $5\\cdot4=20$.",
+   "sketch": {
+    "alt": "Drużyny",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W klubie jest $11$ osób. Wybieramy prezesa i skarbnika. To muszą być dwie różne osoby. Na ile sposobów można to zrobić?",
+   "options": {
+    "A": "$55$",
+    "B": "$121$",
+    "C": "$22$",
+    "D": "$110$"
+   },
+   "answer": "D",
+   "explanation": "Miejsce 1: masz do wyboru 11 osób. Miejsce 2: nie wolno powtarzać, więc zostaje 10 z 11 osób. Razem: $11\\cdot10=110$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Cztery osoby siadają w rzędzie w kinie. Zosia i Kuba chcą siedzieć obok siebie. Na ile sposobów mogą usiąść?",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "Zosia i Kuba mają być razem. Sklejamy tę parę w jedną paczkę. Ustawiamy paczki tak samo jak kolejkę. W paczce są dwa ustawienia: najpierw Zosia, potem Kuba albo na odwrót. Mnożymy przez 2. Razem: $6\\cdot2=12$.",
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: Zosia i Kuba",
+       "osobno: 2 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z $10$ osób wybieramy dwie do podlewania kwiatów. Na ile sposobów można to zrobić?",
+   "options": {
+    "A": "$90$",
+    "B": "$20$",
+    "C": "$45$",
+    "D": "$100$"
+   },
+   "answer": "C",
+   "explanation": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą. Mnożymy przez $10$. Uwaga: teraz każdą parę mamy policzoną dwa razy. Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$. Razem: $90:2=45$.",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "10 razy ?",
+       "podziel przez 2",
+       "= ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Playlista ma $6$ różnych piosenek. Na ile sposobów można ustalić ich kolejność?",
+   "answer": 720,
+   "answerLatex": "$720$",
+   "explanation": "Pierwsze miejsce: możesz tu dać każdą z 6 rzeczy. Na każdym następnym miejscu masz o jedną rzecz mniej. Mnożymy wszystkie kratki. To jest $6!$. Razem: $6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$.",
+   "sketch": {
+    "alt": "6 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Cztery samochody parkują w rzędzie. Czerwony i zielony stoją na dwóch końcach. Na ile sposobów mogą zaparkować?",
+   "options": {
+    "A": "$4$",
+    "B": "$2$",
+    "C": "$24$",
+    "D": "$12$"
+   },
+   "answer": "A",
+   "explanation": "Zaczynamy od miejsc z warunkiem, czyli od końców: czerwony z lewej i zielony z prawej albo odwrotnie. Reszta trafia do środka. Mnożymy. Razem: $2\\cdot2=4$.",
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Biegnie $9$ zawodników. Na ile sposobów można rozdać złoty, srebrny i brązowy medal?",
+   "answer": 504,
+   "answerLatex": "$504$",
+   "explanation": "Miejsce 1: masz do wyboru 9 zawodników. Miejsce 2: nie wolno powtarzać, więc zostaje 8 z 9 zawodników. Miejsce 3: nie wolno powtarzać, więc zostaje 7 z 9 zawodników. Razem: $9\\cdot8\\cdot7=504$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na okręgu zaznaczono $6$ punktów. Każde dwa łączymy odcinkiem. Ile odcinków powstanie?",
+   "options": {
+    "A": "$15$",
+    "B": "$30$",
+    "C": "$36$",
+    "D": "$12$"
+   },
+   "answer": "A",
+   "explanation": "Każdy punkt łączy się z każdym innym, ale nie sam ze sobą. Mnożymy przez $6$. Uwaga: teraz każdą parę mamy policzoną dwa razy. Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$. Razem: $30:2=15$.",
+   "sketch": {
+    "alt": "6 punktów, każdy łączymy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W klasie jest $14$ dziewcząt i $12$ chłopców. Do pocztu sztandarowego wybieramy jedną dziewczynę i jednego chłopca. Na ile sposobów można to zrobić?",
+   "answer": 168,
+   "answerLatex": "$168$",
+   "explanation": "Dziewczyna: masz tu 14 możliwości do wyboru. Chłopiec: masz tu 12 możliwości do wyboru. Razem: $14\\cdot12=168$.",
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: dziew., chłopiec",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "dziew."
+         },
+         {
+          "n": "?",
+          "top": "chłopiec"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ile kodów można ułożyć z cyfr $2$, $4$, $7$, $8$, jeśli każda cyfra jest w kodzie dokładnie jeden raz?",
+   "options": {
+    "A": "$16$",
+    "B": "$256$",
+    "C": "$24$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "Pierwsze miejsce: możesz tu dać każdą z 4 rzeczy. Na każdym następnym miejscu masz o jedną rzecz mniej. Mnożymy wszystkie kratki. To jest $4!$. Razem: $4\\cdot3\\cdot2\\cdot1=24$.",
+   "sketch": {
+    "alt": "4 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W turnieju każdy zagrał z każdym jeden raz. Rozegrano $36$ meczów. Ilu było zawodników?",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "Dwa razy $36$ to $72$. Szukamy dwóch kolejnych liczb o takim iloczynie: $9\\cdot8=72$. Większa z nich to odpowiedź: $9$.",
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "? osób",
+       "36 par",
+       "ile osób?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Sześć dziewcząt staje w rzędzie do tańca. Ania i Ewa chcą stać obok siebie. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Ania i Ewa mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "5 paczek zamiast 6"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$5!=5\\cdot4\\cdot3\\cdot2\\cdot1=120$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw Ania, potem Ewa albo na odwrót. Mnożymy przez 2.",
+     "work": "$120\\cdot2=240$"
+    }
+   ],
+   "answer": "$240$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5!=5\\cdot4\\cdot3\\cdot2\\cdot1=120$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz paczek po sklejeniu?",
+     "explain": "Ania i Ewa mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Na ile sposobów ustawisz paczki?",
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 120
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "W paczce są dwa ustawienia: najpierw Ania, potem Ewa albo na odwrót. Mnożymy przez 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 240
+    }
+   ],
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: Ania i Ewa",
+       "osobno: 4 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W sekcji jest $5$ trenerów i $6$ zawodników. Na wyjazd jedzie jeden trener i dwóch zawodników. Na ile sposobów można wybrać te osoby?",
+   "solution": [
+    {
+     "explain": "Najpierw trenerzy. Potrzebny jest jeden wybór z 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Teraz zawodnicy. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$6\\cdot5:2=15$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$5\\cdot15=75$"
+    }
+   ],
+   "answer": "$75$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot5:2=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $75$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: trenerzy?",
+     "explain": "Najpierw trenerzy. Potrzebny jest jeden wybór z 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Na ile sposobów wybierzesz parę (zawodnicy)?",
+     "explain": "Teraz zawodnicy. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile możliwości jest razem?",
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 75
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "trenerzy"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Sześć osób ustawia się w rzędzie. Najwyższy i najniższy stają na dwóch końcach. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: najwyższy z lewej i najniższy z prawej albo odwrotnie.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Reszta trafia do środka.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$2\\cdot24=48$"
+    }
+   ],
+   "answer": "$48$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot3\\cdot2\\cdot1=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na ile sposobów najwyższy i najniższy zajmą dwa końce?",
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: najwyższy z lewej i najniższy z prawej albo odwrotnie.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Na ile sposobów ustawisz resztę w środku?",
+     "explain": "Reszta trafia do środka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Pięć osób siada w rzędzie na pięciu krzesłach. Na ile sposobów mogą usiąść?",
+   "solution": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą osobę.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu jest o jedną osobę mniej.",
+     "work": "$4, 3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $5!$.",
+     "work": "$5\\cdot4\\cdot3\\cdot2\\cdot1=120$"
+    }
+   ],
+   "answer": "$120$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4, 3, 2, 1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $120$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na pierwszym miejscu?",
+     "explain": "Pierwsze miejsce: możesz tu dać każdą osobę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości na drugim miejscu?",
+     "explain": "Na każdym następnym miejscu jest o jedną osobę mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy wszystkie kratki. To jest $5!$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 120
+    }
+   ],
+   "sketch": {
+    "alt": "5 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia wszystkich elementów. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Masz $4$ różne kubki i $4$ haczyki. Na każdym haczyku wieszasz jeden kubek. Na ile sposobów możesz to zrobić?",
+   "solution": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 4 rzeczy.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "work": "$3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $4!$.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3, 2, 1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na pierwszym miejscu?",
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 4 rzeczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości na drugim miejscu?",
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy wszystkie kratki. To jest $4!$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "4 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia wszystkich elementów. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozważamy kody sześciocyfrowe utworzone z cyfr $1$, $3$, $4$, $6$, $7$, $9$. Każda z nich występuje w kodzie dokładnie raz. Ile jest takich kodów?",
+   "solution": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 6 rzeczy.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "work": "$5, 4, 3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $6!$.",
+     "work": "$6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$"
+    }
+   ],
+   "answer": "$720$ kodów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5, 4, 3, 2, 1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $720$ kodów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na pierwszym miejscu?",
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 6 rzeczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości na drugim miejscu?",
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy wszystkie kratki. To jest $6!$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 720
+    }
+   ],
+   "sketch": {
+    "alt": "6 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W sztafecie biegną $4$ osoby. Trener ustala, kto biegnie pierwszy, drugi, trzeci i czwarty. Na ile sposobów może to zrobić?",
+   "solution": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą osobę.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu jest o jedną osobę mniej.",
+     "work": "$3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $4!$.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    }
+   ],
+   "answer": "$24$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3, 2, 1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na pierwszym miejscu?",
+     "explain": "Pierwsze miejsce: możesz tu dać każdą osobę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości na drugim miejscu?",
+     "explain": "Na każdym następnym miejscu jest o jedną osobę mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy wszystkie kratki. To jest $4!$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "4 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia wszystkich elementów. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pociąg ma lokomotywę i $5$ różnych wagonów. Lokomotywa jest zawsze z przodu. Na ile sposobów można ustawić wagony?",
+   "solution": [
+    {
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 5 rzeczy.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "work": "$4, 3, 2, 1$"
+    },
+    {
+     "explain": "Mnożymy wszystkie kratki. To jest $5!$.",
+     "work": "$5\\cdot4\\cdot3\\cdot2\\cdot1=120$"
+    }
+   ],
+   "answer": "$120$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4, 3, 2, 1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $120$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości na pierwszym miejscu?",
+     "explain": "Pierwsze miejsce: możesz tu dać każdą z 5 rzeczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości na drugim miejscu?",
+     "explain": "Na każdym następnym miejscu masz o jedną rzecz mniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy wszystkie kratki. To jest $5!$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 120
+    }
+   ],
+   "sketch": {
+    "alt": "5 miejsc w kolejce",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia wszystkich elementów. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pięć osób siada w rzędzie w teatrze. Hania i Olek chcą siedzieć obok siebie. Na ile sposobów mogą usiąść?",
+   "solution": [
+    {
+     "explain": "Hania i Olek mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "4 paczki zamiast 5"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$4!=4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw Hania, potem Olek albo na odwrót. Mnożymy przez 2.",
+     "work": "$24\\cdot2=48$"
+    }
+   ],
+   "answer": "$48$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4!=4\\cdot3\\cdot2\\cdot1=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz paczek po sklejeniu?",
+     "explain": "Hania i Olek mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Na ile sposobów ustawisz paczki?",
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "W paczce są dwa ustawienia: najpierw Hania, potem Olek albo na odwrót. Mnożymy przez 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: Hania i Olek",
+       "osobno: 3 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: osoby stojące obok siebie. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Na półce ustawiamy $4$ różne książki. Dwie z nich, tom I i tom II, mają stać obok siebie (w dowolnej kolejności). Na ile sposobów można ustawić książki?",
+   "solution": [
+    {
+     "explain": "Tom I i tom II mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "3 paczki zamiast 4"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$3!=3\\cdot2\\cdot1=6$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw tom I, potem tom II albo na odwrót. Mnożymy przez 2.",
+     "work": "$6\\cdot2=12$"
+    }
+   ],
+   "answer": "$12$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3!=3\\cdot2\\cdot1=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz paczek po sklejeniu?",
+     "explain": "Tom I i tom II mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Na ile sposobów ustawisz paczki?",
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "W paczce są dwa ustawienia: najpierw tom I, potem tom II albo na odwrót. Mnożymy przez 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: tom I i tom II",
+       "osobno: 2 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: osoby stojące obok siebie. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Siedem osób ustawia się w kolejce. Lena i Iga chcą stać obok siebie. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Lena i Iga mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "6 paczek zamiast 7"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$6!=6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw Lena, potem Iga albo na odwrót. Mnożymy przez 2.",
+     "work": "$720\\cdot2=1440$"
+    }
+   ],
+   "answer": "$1440$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6!=6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1440$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz paczek po sklejeniu?",
+     "explain": "Lena i Iga mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Na ile sposobów ustawisz paczki?",
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 720
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "W paczce są dwa ustawienia: najpierw Lena, potem Iga albo na odwrót. Mnożymy przez 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1440
+    }
+   ],
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: Lena i Iga",
+       "osobno: 5 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: osoby stojące obok siebie. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Mama, syn i babcia siadają w rzędzie. Mama i syn siedzą obok siebie. Na ile sposobów mogą usiąść?",
+   "solution": [
+    {
+     "explain": "Mama i syn mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "work": "2 paczki zamiast 3"
+    },
+    {
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "work": "$2!=2\\cdot1=2$"
+    },
+    {
+     "explain": "W paczce są dwa ustawienia: najpierw mama, potem syn albo na odwrót. Mnożymy przez 2.",
+     "work": "$2\\cdot2=4$"
+    }
+   ],
+   "answer": "$4$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2!=2\\cdot1=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz paczek po sklejeniu?",
+     "explain": "Mama i syn mają być razem. Sklejamy tę parę w jedną paczkę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Na ile sposobów ustawisz paczki?",
+     "explain": "Ustawiamy paczki tak samo jak kolejkę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "W paczce są dwa ustawienia: najpierw mama, potem syn albo na odwrót. Mnożymy przez 2.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Paczka i pozostałe osoby",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "paczka: mama i syn",
+       "osobno: 1 os.",
+       "ile ustawień?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: osoby stojące obok siebie. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na zebraniu spotyka się $8$ osób. Każda wita się z każdą jeden raz. Ile jest uścisków dłoni?",
+   "solution": [
+    {
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Mnożymy przez $8$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$8\\cdot7=56$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$56:2=28$"
+    }
+   ],
+   "answer": "$28$ uścisków",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot7=56$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $28$ uścisków."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile połączeń ma jedna osoba?",
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wychodzi, gdy pomnożysz to przez $8$?",
+     "explain": "Mnożymy przez $8$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 56
+    },
+    {
+     "question": "Ile jest naprawdę różnych par?",
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 28
+    }
+   ],
+   "sketch": {
+    "alt": "8 punktów, każdy łączymy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W turnieju tenisowym gra $6$ osób. Każda gra z każdą jeden mecz. Ile meczów się odbędzie?",
+   "solution": [
+    {
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "work": "$6-1=5$"
+    },
+    {
+     "explain": "Mnożymy przez $6$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$6\\cdot5=30$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$30:2=15$"
+    }
+   ],
+   "answer": "$15$ meczów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot5=30$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$ meczów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile połączeń ma jedna osoba?",
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi, gdy pomnożysz to przez $6$?",
+     "explain": "Mnożymy przez $6$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile jest naprawdę różnych par?",
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "6 punktów, każdy łączymy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na kartce zaznaczono $5$ punktów. Żadne trzy nie leżą na jednej prostej. Przez każde dwa prowadzimy prostą. Ile prostych powstanie?",
+   "solution": [
+    {
+     "explain": "Każdy punkt łączy się z każdym innym, ale nie sam ze sobą.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Mnożymy przez $5$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$5\\cdot4=20$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$20:2=10$"
+    }
+   ],
+   "answer": "$10$ prostych",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ prostych."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile połączeń ma jeden punkt?",
+     "explain": "Każdy punkt łączy się z każdym innym, ale nie sam ze sobą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi, gdy pomnożysz to przez $5$?",
+     "explain": "Mnożymy przez $5$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile jest naprawdę różnych par?",
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "5 punktów, każdy łączymy z każdym",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Lodziarnia ma $12$ smaków. Zamawiasz dwie gałki o **różnych** smakach. Kolejność gałek nie jest ważna. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Każdy smak łączy się z każdym innym, ale nie sam ze sobą.",
+     "work": "$12-1=11$"
+    },
+    {
+     "explain": "Mnożymy przez $12$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$12\\cdot11=132$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$132:2=66$"
+    }
+   ],
+   "answer": "$66$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12\\cdot11=132$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $66$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile połączeń ma jeden smak?",
+     "explain": "Każdy smak łączy się z każdym innym, ale nie sam ze sobą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile wychodzi, gdy pomnożysz to przez $12$?",
+     "explain": "Mnożymy przez $12$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 132
+    },
+    {
+     "question": "Ile jest naprawdę różnych par?",
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 66
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "12 razy ?",
+       "podziel przez 2",
+       "= ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dwadzieścia osób kończy kurs. Każda wymienia się zdjęciem z każdą jeden raz. Ile było wymian?",
+   "solution": [
+    {
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "work": "$20-1=19$"
+    },
+    {
+     "explain": "Mnożymy przez $20$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "work": "$20\\cdot19=380$"
+    },
+    {
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "work": "$380:2=190$"
+    }
+   ],
+   "answer": "$190$ wymian",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $20\\cdot19=380$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $190$ wymian."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile połączeń ma jedna osoba?",
+     "explain": "Każda osoba łączy się z każdą inną, ale nie sama ze sobą.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 19
+    },
+    {
+     "question": "Ile wychodzi, gdy pomnożysz to przez $20$?",
+     "explain": "Mnożymy przez $20$. Uwaga: teraz każdą parę mamy policzoną dwa razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 380
+    },
+    {
+     "question": "Ile jest naprawdę różnych par?",
+     "explain": "Para A i B to ta sama para co B i A. Dlatego dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 190
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "20 razy ?",
+       "podziel przez 2",
+       "= ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W lidze gra $6$ drużyn. Każda para drużyn gra mecz i rewanż. Ile meczów się odbędzie?",
+   "solution": [
+    {
+     "explain": "Każda drużyna gra z każdą inną.",
+     "work": "$6-1=5$"
+    },
+    {
+     "explain": "Mecz i rewanż to dwa różne mecze. Dlatego nie dzielimy przez 2.",
+     "work": "$6\\cdot5=30$"
+    }
+   ],
+   "answer": "$30$ meczów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6-1=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ meczów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ilu przeciwników ma jedna drużyna?",
+     "explain": "Każda drużyna gra z każdą inną.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile jest wszystkich meczów?",
+     "explain": "Mecz i rewanż to dwa różne mecze. Dlatego nie dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    }
+   ],
+   "sketch": {
+    "alt": "Drużyny",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Osiem zespołów gra każdy z każdym u siebie i na wyjeździe. Ile meczów się odbędzie?",
+   "solution": [
+    {
+     "explain": "Każda drużyna gra z każdą inną.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Mecz i rewanż to dwa różne mecze. Dlatego nie dzielimy przez 2.",
+     "work": "$8\\cdot7=56$"
+    }
+   ],
+   "answer": "$56$ meczów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $8-1=7$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $56$ meczów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ilu przeciwników ma jedna drużyna?",
+     "explain": "Każda drużyna gra z każdą inną.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile jest wszystkich meczów?",
+     "explain": "Mecz i rewanż to dwa różne mecze. Dlatego nie dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 56
+    }
+   ],
+   "sketch": {
+    "alt": "Drużyny",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Każdy przywitał się z każdym jeden raz. Było $10$ uścisków dłoni. Ile osób się witało?",
+   "solution": [
+    {
+     "explain": "Podwajamy liczbę par, bo wzór dzieli przez 2.",
+     "work": "$2\\cdot10=20$"
+    },
+    {
+     "explain": "Szukamy dwóch kolejnych liczb, które po pomnożeniu dają ten wynik. Większa z nich to liczba osób.",
+     "work": "$5\\cdot4=20$"
+    }
+   ],
+   "answer": "$5$ osób",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot10=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ osób."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to dwa razy liczba podana w zadaniu?",
+     "explain": "Podwajamy liczbę par, bo wzór dzieli przez 2.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile było osób?",
+     "explain": "Szukamy dwóch kolejnych liczb, które po pomnożeniu dają ten wynik. Większa z nich to liczba osób.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "? osób",
+       "10 par",
+       "ile osób?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W lidze każda drużyna zagrała z każdą jeden mecz. Rozegrano $55$ meczów. Ile drużyn grało w lidze?",
+   "solution": [
+    {
+     "explain": "Podwajamy liczbę par, bo wzór dzieli przez 2.",
+     "work": "$2\\cdot55=110$"
+    },
+    {
+     "explain": "Szukamy dwóch kolejnych liczb, które po pomnożeniu dają ten wynik. Większa z nich to liczba osób.",
+     "work": "$11\\cdot10=110$"
+    }
+   ],
+   "answer": "$11$ drużyn",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot55=110$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $11$ drużyn."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to dwa razy liczba podana w zadaniu?",
+     "explain": "Podwajamy liczbę par, bo wzór dzieli przez 2.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 110
+    },
+    {
+     "question": "Ile było osób?",
+     "explain": "Szukamy dwóch kolejnych liczb, które po pomnożeniu dają ten wynik. Większa z nich to liczba osób.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    }
+   ],
+   "sketch": {
+    "alt": "Każdy z każdym",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "? osób",
+       "55 par",
+       "ile osób?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba par. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rada liczy $8$ osób. Wybiera przewodniczącego, zastępcę i sekretarza. Każdą funkcję ma inna osoba. Na ile sposobów można to zrobić?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 8 osób.",
+     "work": "$8$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 7 z 8 osób.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 6 z 8 osób.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$8\\cdot7\\cdot6=336$"
+    }
+   ],
+   "answer": "$336$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $336$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 8 osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 7 z 8 osób.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 6 z 8 osób.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 336
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Spośród $13$ rowerzystów wybieramy zwycięzcę i zdobywcę drugiego miejsca. Ile jest możliwych wyników?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 13 rowerzystów.",
+     "work": "$13$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 12 z 13 rowerzystów.",
+     "work": "$12$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$13\\cdot12=156$"
+    }
+   ],
+   "answer": "$156$ wyników",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $156$ wyników."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 13 rowerzystów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 12 z 13 rowerzystów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 156
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Czterem dzieciom rozdajemy po jednej książce. Mamy $6$ różnych książek. Na ile sposobów możemy to zrobić?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 6 książek.",
+     "work": "$6$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 książek.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 książek.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 książek.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$6\\cdot5\\cdot4\\cdot3=360$"
+    }
+   ],
+   "answer": "$360$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $4$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $360$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 6 książek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 5 z 6 książek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostają 4 z 6 książek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 4?",
+     "explain": "Miejsce 4: nie wolno powtarzać, więc zostają 3 z 6 książek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 360
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3., 4.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W chórze jest $7$ pań i $5$ panów. Na występ jedzie jedna pani i dwóch panów. Na ile sposobów można ich wybrać?",
+   "solution": [
+    {
+     "explain": "Najpierw panie. Potrzebny jest jeden wybór z 7.",
+     "work": "$7$ możliwości"
+    },
+    {
+     "explain": "Teraz panowie. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$5\\cdot4:2=10$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$7\\cdot10=70$"
+    }
+   ],
+   "answer": "$70$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4:2=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $70$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: panie?",
+     "explain": "Najpierw panie. Potrzebny jest jeden wybór z 7.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Na ile sposobów wybierzesz parę (panowie)?",
+     "explain": "Teraz panowie. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile możliwości jest razem?",
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 70
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "panie"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Do zadania potrzeba jednego kierowcy i dwóch pomocników. Jest $3$ kierowców i $7$ innych osób, które mogą pomagać. Na ile sposobów można wybrać zespół?",
+   "solution": [
+    {
+     "explain": "Najpierw kierowcy. Potrzebny jest jeden wybór z 3.",
+     "work": "$3$ możliwości"
+    },
+    {
+     "explain": "Teraz pomocnicy. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$7\\cdot6:2=21$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$3\\cdot21=63$"
+    }
+   ],
+   "answer": "$63$ sposoby",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7\\cdot6:2=21$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $63$ sposoby."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: kierowcy?",
+     "explain": "Najpierw kierowcy. Potrzebny jest jeden wybór z 3.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Na ile sposobów wybierzesz parę (pomocnicy)?",
+     "explain": "Teraz pomocnicy. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile możliwości jest razem?",
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 63
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "kierowcy"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Wybierasz jeden sos i dwa **różne** dodatki do pizzy. Jest $4$ sosy i $8$ dodatków. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Najpierw sosy. Potrzebny jest jeden wybór z 4.",
+     "work": "$4$ możliwości"
+    },
+    {
+     "explain": "Teraz dodatki. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$8\\cdot7:2=28$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$4\\cdot28=112$"
+    }
+   ],
+   "answer": "$112$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot7:2=28$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $112$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: sosy?",
+     "explain": "Najpierw sosy. Potrzebny jest jeden wybór z 4.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Na ile sposobów wybierzesz parę (dodatki)?",
+     "explain": "Teraz dodatki. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile możliwości jest razem?",
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 112
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "sosy"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pięć osób pozuje do zdjęcia w rzędzie. Bliźniaczki, Maja i Pola, stoją na dwóch końcach. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: Maja z lewej i Pola z prawej albo odwrotnie.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Reszta trafia do środka.",
+     "work": "$3\\cdot2\\cdot1=6$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$2\\cdot6=12$"
+    }
+   ],
+   "answer": "$12$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2\\cdot1=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na ile sposobów Maja i Pola zajmą dwa końce?",
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: Maja z lewej i Pola z prawej albo odwrotnie.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Na ile sposobów ustawisz resztę w środku?",
+     "explain": "Reszta trafia do środka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Na półce ustawiasz $6$ różnych książek. Atlas i słownik mają stać na dwóch końcach. Na ile sposobów możesz ustawić książki?",
+   "solution": [
+    {
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: atlas z lewej i słownik z prawej albo odwrotnie.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Reszta trafia do środka.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$2\\cdot24=48$"
+    }
+   ],
+   "answer": "$48$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot3\\cdot2\\cdot1=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na ile sposobów atlas i słownik zajmą dwa końce?",
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: atlas z lewej i słownik z prawej albo odwrotnie.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Na ile sposobów ustawisz resztę w środku?",
+     "explain": "Reszta trafia do środka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Siedem osób stoi w rzędzie. Kapitan i bramkarz stoją na dwóch końcach. Na ile sposobów mogą się ustawić?",
+   "solution": [
+    {
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: kapitan z lewej i bramkarz z prawej albo odwrotnie.",
+     "work": "$2$ możliwości"
+    },
+    {
+     "explain": "Reszta trafia do środka.",
+     "work": "$5\\cdot4\\cdot3\\cdot2\\cdot1=120$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$2\\cdot120=240$"
+    }
+   ],
+   "answer": "$240$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na ile sposobów kapitan i bramkarz zajmą dwa końce?",
+     "explain": "Zaczynamy od miejsc z warunkiem, czyli od końców: kapitan z lewej i bramkarz z prawej albo odwrotnie.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Na ile sposobów ustawisz resztę w środku?",
+     "explain": "Reszta trafia do środka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 120
+    },
+    {
+     "question": "Ile ustawień jest razem?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 240
+    }
+   ],
+   "sketch": {
+    "alt": "Rząd",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         },
+         {
+          "n": "?",
+          "top": "6."
+         },
+         {
+          "n": "?",
+          "top": "koniec",
+          "color": "wynik"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "silnia",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ustawienia z warunkiem. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Z $6$ osób wybieramy trzyosobową drużynę. Kolejność nie jest ważna. Na ile sposobów można to zrobić? (Zadanie dla ambitnych).",
+   "solution": [
+    {
+     "explain": "Rysujemy trzy kratki.",
+     "work": "$6\\cdot5\\cdot4=120$"
+    },
+    {
+     "explain": "Każda trójka jest policzona tyle razy, ile ma kolejek.",
+     "work": "$3!=6$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$120:6=20$"
+    }
+   ],
+   "answer": "$20$ sposobów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3!=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ sposobów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi z trzech kratek?",
+     "explain": "Rysujemy trzy kratki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 120
+    },
+    {
+     "question": "Ile kolejek ma jedna trójka?",
+     "explain": "Każda trójka jest policzona tyle razy, ile ma kolejek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest drużyn?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Trzy kratki i dzielenie",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "kratki: ? · ? · ?",
+       "podziel przez 3!"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kombinacje",
+    "silnia"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór grupy osób. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Do wazonu wkładasz jedną gałązkę i dwa **różne** kwiaty. Masz $5$ rodzajów gałązek i $4$ rodzaje kwiatów. Ile masz możliwości?",
+   "solution": [
+    {
+     "explain": "Najpierw gałązki. Potrzebny jest jeden wybór z 5.",
+     "work": "$5$ możliwości"
+    },
+    {
+     "explain": "Teraz kwiaty. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "work": "$4\\cdot3:2=6$"
+    },
+    {
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "work": "$5\\cdot6=30$"
+    }
+   ],
+   "answer": "$30$ możliwości",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot3:2=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ możliwości."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: gałązki?",
+     "explain": "Najpierw gałązki. Potrzebny jest jeden wybór z 5.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Na ile sposobów wybierzesz parę (kwiaty)?",
+     "explain": "Teraz kwiaty. Wybieramy parę. Kolejność nie jest ważna, więc dzielimy przez 2.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile możliwości jest razem?",
+     "explain": "Bierzemy jedno i drugie, więc mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 30
+    }
+   ],
+   "sketch": {
+    "alt": "Dwie grupy",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "gałązki"
+         },
+         {
+          "n": "?",
+          "top": "para",
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mnozenie",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Szyfr ma $3$ różne znaki wybrane z $10$ znaków. Kolejność znaków jest ważna. Ile jest szyfrów?",
+   "solution": [
+    {
+     "explain": "Miejsce 1: masz do wyboru 10 znaków.",
+     "work": "$10$ możliwości"
+    },
+    {
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 9 z 10 znaków.",
+     "work": "$9$ możliwości"
+    },
+    {
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 8 z 10 znaków.",
+     "work": "$8$ możliwości"
+    },
+    {
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "work": "$10\\cdot9\\cdot8=720$"
+    }
+   ],
+   "answer": "$720$ szyfrów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9$ możliwości."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $720$ szyfrów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile masz możliwości: miejsce 1?",
+     "explain": "Miejsce 1: masz do wyboru 10 znaków.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 2?",
+     "explain": "Miejsce 2: nie wolno powtarzać, więc zostaje 9 z 10 znaków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile masz możliwości: miejsce 3?",
+     "explain": "Miejsce 3: nie wolno powtarzać, więc zostaje 8 z 10 znaków.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi razem?",
+     "explain": "Mnożymy liczby ze wszystkich kratek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 720
+    }
+   ],
+   "sketch": {
+    "alt": "Kratki do uzupełnienia: 1., 2., 3.",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "bez-powtorek",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wybór osób do ról i do grup. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "gdy robisz jedno **i** drugie, mnożysz liczby możliwości z kolejnych kratek: $3$ koszulki i $2$ pary spodni to $3\\cdot2=6$ strojów"
+  },
+  "silnia": {
+   "name": "Ustawienia w kolejce (karta CKE)",
+   "tex": "n!=1\\cdot2\\cdot\\ldots\\cdot n",
+   "note": "ustawiasz wszystkie $n$ różnych rzeczy: $4!=4\\cdot3\\cdot2\\cdot1=24$"
+  },
+  "pary": {
+   "name": "Każdy z każdym (pary)",
+   "tex": "\\frac{n(n-1)}{2}",
+   "note": "uściski dłoni, mecze, pary: każdy z $n$ ma $n-1$ innych, a parę liczymy raz, więc dzielimy przez $2$"
+  },
+  "bez-powtorek": {
+   "name": "Bez powtórzeń (karta CKE)",
+   "tex": "n\\cdot(n-1)\\cdot\\ldots\\cdot(n-k+1)",
+   "note": "w każdej następnej kratce o jedną możliwość mniej: $3$ miejsca i $5$ różnych liter to $5\\cdot4\\cdot3$"
+  },
+  "kombinacje": {
+   "name": "Wybór grupy (karta CKE)",
+   "tex": "\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}",
+   "note": "wybierasz $k$ rzeczy z $n$, a kolejność nie ma znaczenia: $\\binom52=10$"
+  }
+ }
+}

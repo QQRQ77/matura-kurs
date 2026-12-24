@@ -52,9 +52,17 @@ export type PasekPrzedzialow = { label?: string; color?: "h" | "r" | "l" | "kat"
 
 export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string[]; result?: string; text?: string };
 
+/** Rząd panelu „miejsca”: `n` w kratce (liczba albo „?”), `top` nad i `pod` pod kratką, znak między kratkami `sep` (domyślnie „·”). */
+export type WierszMiejsc = {
+  label?: string;
+  slots: { n: string; top?: string; pod?: string; color?: "h" | "r" | "l" | "kat" | "wynik" | "k" }[];
+  sep?: string;
+  result?: string;
+};
+
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -65,6 +73,12 @@ export type Panel = {
   caption?: string;
   /** Panel „schemat”: linijki tekstu (zwykły tekst z indeksami Unicode, np. „2³ · 2⁴”), każda w osobnej ramce. */
   lines?: string[];
+  /** Panel „miejsca” (kombinatoryka): rzędy kratek z liczbą możliwości na każdym miejscu. */
+  miejsca?: WierszMiejsc[];
+  /** Panel „drzewko”: kolejne poziomy drzewka możliwości (krótkie napisy, najlepiej do 7 znaków). */
+  levels?: string[][];
+  /** Panel „pary”: `lines` to napisy w kółkach; true = same kółka, bez linii między nimi. */
+  bezLinii?: boolean;
   /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
   min?: number;
   max?: number;

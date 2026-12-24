@@ -71,7 +71,15 @@ export const moduly: Modul[] = [
       { id: "stereometria-bryly-podobne", tytul: "Bryły podobne", opis: "stosujesz skalę podobieństwa: pola rosną k² razy, a objętości k³ razy", godziny: 1 },
     ],
   },
-  { numer: 11, slug: "kombinatoryka", tytul: "Kombinatoryka", opis: "Reguła mnożenia i dodawania, zliczanie możliwości.", godziny: 5 },
+  { numer: 11, slug: "kombinatoryka", tytul: "Kombinatoryka", opis: "Reguła mnożenia i dodawania, zliczanie możliwości.", godziny: 5,
+    planowane: [
+      { id: "kombinatoryka-wypisywanie", tytul: "Wypisywanie i drzewko możliwości", opis: "wypisujesz wszystkie możliwości po kolei, w tabelce i na drzewku", godziny: 1 },
+      { id: "kombinatoryka-regula-mnozenia", tytul: "Reguła mnożenia", opis: "rysujesz kratki i mnożysz: kody, szyfry, zestawy", godziny: 1 },
+      { id: "kombinatoryka-liczby-z-cyfr", tytul: "Ile jest takich liczb?", opis: "liczysz liczby parzyste, podzielne przez 5, z podanych cyfr; uważasz na zero z przodu", godziny: 1 },
+      { id: "kombinatoryka-regula-dodawania", tytul: "Reguła dodawania i przypadki", opis: "dzielisz zadanie na przypadki, dodajesz je albo odejmujesz od wszystkich", godziny: 1 },
+      { id: "kombinatoryka-kolejki-pary", tytul: "Kolejki, pary i drużyny", opis: "ustawiasz osoby w kolejce, liczysz pary i mecze każdy z każdym", godziny: 1 },
+    ],
+  },
   { numer: 12, slug: "prawdopodobienstwo-statystyka", tytul: "Rachunek prawdopodobieństwa i statystyka", opis: "Prawdopodobieństwo klasyczne, średnia, mediana, dominanta, odchylenie standardowe.", godziny: 8 },
   { numer: 13, slug: "optymalizacja", tytul: "Optymalizacja", opis: "Największa i najmniejsza wartość w zadaniach opisanych funkcją kwadratową.", godziny: 4 },
 ];
@@ -103,7 +111,7 @@ export type KrokSciezki = {
 export const sciezka: KrokSciezki[] = [
   { numer: 0, tytul: "Diagnoza i narzędzia", opis: "Test startowy, karta wzorów CKE, kalkulator i jak rozwiązywać zadania zamknięte.", godziny: 3, dzialy: [], lekcje: ["matura-diagnoza"] },
   { numer: 1, tytul: "Liczby", opis: "Potęgi i pierwiastki, logarytmy, wartość bezwzględna, przedziały, nierówność liniowa i procenty.", godziny: 10, etap: "A", punkty: 3, dzialy: ["liczby", "rownania-nierownosci"], lekcje: ["matura-zbiory-dzialania", "matura-potegi-pierwiastki", "matura-logarytmy", "matura-przedzialy", "matura-wartosc-bezwzgledna", "matura-procenty"] },
-  { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: [] },
+  { numer: 2, tytul: "Statystyka, kombinatoryka, prawdopodobieństwo", opis: "Średnia, mediana, dominanta, zliczanie możliwości i prawdopodobieństwo klasyczne.", godziny: 8, etap: "A", punkty: 4, dzialy: ["prawdopodobienstwo-statystyka", "kombinatoryka"], lekcje: ["matura-kombinatoryka"] },
   { numer: 3, tytul: "Odczyt z wykresu", opis: "Dziedzina, zbiór wartości, miejsca zerowe i monotoniczność odczytane z wykresu funkcji.", godziny: 7, etap: "A", punkty: 3, dzialy: ["funkcje"], lekcje: [] },
   { numer: 4, tytul: "Ciągi: wzór ogólny i geometryczny", opis: "Wyraz ciągu ze wzoru ogólnego i ciąg geometryczny ze wzorów z karty.", godziny: 5, etap: "A", punkty: 2, dzialy: ["ciagi"], lekcje: [] },
   { numer: 5, tytul: "Punkty i proste w układzie, kąty w okręgu", opis: "Środek i długość odcinka, okrąg, proste równoległe i prostopadłe, kąt środkowy i wpisany.", godziny: 8, etap: "A", punkty: 3, dzialy: ["geometria-analityczna", "planimetria"], lekcje: [] },
