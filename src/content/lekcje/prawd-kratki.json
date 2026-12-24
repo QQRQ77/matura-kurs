@@ -1,0 +1,4643 @@
+{
+ "schemaVersion": 1,
+ "id": "prawdopodobienstwo-kratki-przypadki",
+ "title": "Trudniejsze losowania: kratki, pary i tabele",
+ "module": {
+  "number": 12,
+  "title": "Rachunek prawdopodobieństwa i statystyka"
+ },
+ "estimatedMinutes": 70,
+ "ckeRequirements": [
+  "XII.1) oblicza prawdopodobieństwo w modelu klasycznym",
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności"
+ ],
+ "examContext": "Gdy wyników jest za dużo, żeby je wypisać, łączysz prawdopodobieństwo z kratkami z kombinatoryki. Takie zadania są na maturze rzadsze, zwykle za 1–2 punkty. Zrób tę lekcję, gdy dwa rzuty kostką są już dla Ciebie łatwe.",
+ "goals": [
+  "Policzysz wyniki kratkami, gdy jest ich bardzo dużo.",
+  "Poradzisz sobie z losowaniem dwóch rzeczy naraz.",
+  "Odczytasz szansę z tabeli.",
+  "Użyjesz sztuczki „1 minus” przy słowach „co najmniej”."
+ ],
+ "sections": [
+  {
+   "id": "kratki",
+   "title": "Kratki zamiast wypisywania",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-kratki.svg",
+     "alt": "Kratki dla wszystkich kodów: 1000. Kratki dla kodów z różnymi cyframi: 720.",
+     "caption": "Kod z $3$ cyfr. Szansa, że wszystkie są różne: $\\frac{720}{1000}=\\frac{18}{25}$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Losujesz liczbę trzycyfrową. Wszystkich jest $900$. Nikt tego nie wypisze! Tu pomagają **kratki** z kombinatoryki: na każde miejsce wpisujesz liczbę możliwości i mnożysz.\n\nJaka jest szansa, że wylosowana liczba dzieli się przez $5$? Rysujesz **dwa** rzędy kratek:\n\n![Wszystkich liczb trzycyfrowych jest 900, a podzielnych przez 5 jest 180. Część 1 z 2.](/rysunki/statystyka/s-prawd-kratki-trzy-1.svg \"Dwa rzędy kratek: wszystkie i pasujące.\")![Wszystkich liczb trzycyfrowych jest 900, a podzielnych przez 5 jest 180. Część 2 z 2.](/rysunki/statystyka/s-prawd-kratki-trzy-2.svg)\n\n![Sto osiemdziesiąt dziewięćsetnych to jedna piąta.](/rysunki/statystyka/s-prawd-kratki-trzyw-1.svg \"Pasujące przez wszystkie.\")\n\nWzór jest ten sam: pasujące przez wszystkie. Zmienił się tylko sposób liczenia.\n\n**Przepis:**\n\n1. Kratki dla **wszystkich** wyników.\n2. Kratki dla wyników, które **pasują**.\n3. Podziel i skróć.\n\nCzęsto coś się skraca od razu. W obu rzędach są $9$ i $10$, więc zostaje $\\frac{2}{10}=\\frac15$.",
+   "table": {
+    "headers": [
+     "Co losujemy",
+     "Wszystkie wyniki"
+    ],
+    "rows": [
+     [
+      "kod z $3$ cyfr",
+      "$10\\cdot10\\cdot10=1000$"
+     ],
+     [
+      "liczba trzycyfrowa",
+      "$9\\cdot10\\cdot10=900$"
+     ],
+     [
+      "liczba czterocyfrowa",
+      "$9\\cdot10\\cdot10\\cdot10=9000$"
+     ],
+     [
+      "$3$ osoby w kolejce",
+      "$3\\cdot2\\cdot1=6$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kratki w prawdopodobieństwie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania, w których losujemy kod albo liczbę trzycyfrową. Najpierw pytaj mnie o kratki dla wszystkich wyników, potem o kratki dla pasujących."
+    },
+    {
+     "label": "Skracanie przed mnożeniem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi, jak skracać ułamek z kratek, zanim pomnożę duże liczby. Potem daj mi 4 krótkie przykłady."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Jedno **i** drugie: mnożysz kratki. Liczba nie zaczyna się od zera, a kod może."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Losujesz kod z $2$ cyfr (od $00$ do $99$). Jaka jest szansa, że obie cyfry są **parzyste**?",
+     "sketch": {
+      "alt": "Dwie kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1. cyfra"
+           },
+           {
+            "n": "?",
+            "top": "2. cyfra"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac12$",
+      "$\\frac15$",
+      "$\\frac14$",
+      "$\\frac{4}{25}$"
+     ],
+     "answer": 2,
+     "explanation": "Parzyste to $0,2,4,6,8$, czyli $5$ cyfr. $\\frac{5\\cdot5}{10\\cdot10}=\\frac14$. Wynik $\\frac4{25}$ to zgubione zero."
+    },
+    {
+     "id": "q1-2",
+     "question": "Losujesz liczbę trzycyfrową. Jaka jest szansa, że jest **parzysta**?",
+     "sketch": {
+      "alt": "Trzy kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn.",
+            "pod": "parzysta",
+            "color": "l"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac49$",
+      "$\\frac12$",
+      "$\\frac59$",
+      "$\\frac25$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{9\\cdot10\\cdot5}{900}=\\frac12$. Na końcu może stać $0,2,4,6,8$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ania, Bartek i Celina ustawiają się losowo w kolejce. Jaka jest szansa, że Ania stoi **pierwsza**?",
+     "sketch": {
+      "alt": "Trzy miejsca",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "1."
+           },
+           {
+            "n": "?",
+            "top": "2."
+           },
+           {
+            "n": "?",
+            "top": "3."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac13$",
+      "$\\frac16$",
+      "$\\frac12$",
+      "$\\frac1{27}$"
+     ],
+     "answer": 0,
+     "explanation": "Wszystkich ustawień: $6$. Gdy Ania jest pierwsza, pozostali mają $2$ ustawienia. $\\frac26=\\frac13$."
+    }
+   ]
+  },
+  {
+   "id": "naraz",
+   "title": "Losujemy dwie rzeczy naraz",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-naraz.svg",
+     "alt": "Pięć punktów połączonych każdy z każdym. Par jest 10.",
+     "caption": "Wyciągasz dwie karteczki jednym ruchem. Kolejności nie ma."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz karteczki $1,2,3,4,5$. Wyciągasz **dwie naraz**, jedną ręką. Nie ma pierwszej i drugiej. Para „$1$ i $3$” to to samo co „$3$ i $1$”.\n\n![Pięć punktów połączonych każdy z każdym, dziesięć kresek.](/rysunki/statystyka/s-prawd-kratki-pary5-1.svg \"Każda kreska to jedna para. Kresek jest 10.\")\n\nJaka jest szansa, że obie liczby są nieparzyste? Możesz liczyć na dwa sposoby:\n\n![Naraz: 3 z 10. Po kolei: 6 z 20, czyli też 3 dziesiąte. Część 1 z 2.](/rysunki/statystyka/s-prawd-kratki-dwiedrogi-1.svg \"Dwie drogi, ten sam wynik. Wybierz jedną i trzymaj się jej do końca.\")![Naraz: 3 z 10. Po kolei: 6 z 20, czyli też 3 dziesiąte. Część 2 z 2.](/rysunki/statystyka/s-prawd-kratki-dwiedrogi-2.svg)\n\nOba są dobre! Ważne, żeby górę i dół ułamka policzyć **tak samo**. Nie mieszaj.\n\n**Rada:** jeśli nie wiesz, licz „po kolei”. Zawsze zadziała: dwie kratki, w drugiej o $1$ mniej.",
+   "table": {
+    "headers": [
+     "Sposób",
+     "Wszystkie wyniki z $n$ rzeczy",
+     "Dla $5$ rzeczy"
+    ],
+    "rows": [
+     [
+      "po kolei, bez zwracania",
+      "$n\\cdot(n-1)$",
+      "$20$"
+     ],
+     [
+      "naraz (pary)",
+      "$\\frac{n(n-1)}{2}$",
+      "$10$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Naraz czy po kolei?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na dwóch zadaniach, że losowanie naraz i losowanie po kolei bez zwracania dają tę samą szansę. Potem daj mi jedno zadanie i sprawdź mój wybór drogi."
+    },
+    {
+     "label": "Pary",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poćwicz ze mną liczenie par: 4, 6, 8, 10 rzeczy. Pytaj też, dlaczego dzielimy przez 2."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Górę i dół licz **tym samym** sposobem: albo oba po kolei, albo oba parami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Losujesz jednocześnie dwie z liczb $1,2,3,4$. Jaka jest szansa, że ich suma to $5$?",
+     "sketch": {
+      "alt": "Cztery liczby",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$\\frac14$",
+      "$\\frac16$",
+      "$\\frac12$",
+      "$\\frac13$"
+     ],
+     "answer": 3,
+     "explanation": "Par jest $6$. Pasują: $1$ i $4$ oraz $2$ i $3$. $\\frac26=\\frac13$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile jest par z $8$ osób?",
+     "options": [
+      "$56$",
+      "$28$",
+      "$16$",
+      "$64$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{8\\cdot7}{2}=28$. Wynik $56$ liczy każdą parę dwa razy."
+    },
+    {
+     "id": "q2-3",
+     "question": "Kasia liczy wszystkie wyniki „po kolei” ($20$), a pasujące „parami” ($3$). Wychodzi $\\frac3{20}$. Co jest źle?",
+     "options": [
+      "nic, wynik jest dobry",
+      "pomieszała dwa sposoby",
+      "powinna dodać",
+      "powinna podzielić $20$ przez $3$"
+     ],
+     "answer": 1,
+     "explanation": "Albo $\\frac{6}{20}$, albo $\\frac{3}{10}$. To ta sama liczba."
+    }
+   ]
+  },
+  {
+   "id": "co-najmniej",
+   "title": "„Co najmniej jeden”: licz odwrotnie",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-co-najmniej.svg",
+     "alt": "Pasek: 25 z 36 to ani jednej szóstki, 11 z 36 to co najmniej jedna szóstka.",
+     "caption": "Bez szóstki: $5\\cdot5=25$ wyników z $36$. Reszta to $11$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Rzucasz monetą trzy razy. Jaka jest szansa na **co najmniej jednego** orła?\n\nJeden orzeł, dwa orły, trzy orły… Dużo liczenia. A co jest **przeciwieństwem**? „Ani jednego orła”. To tylko jeden wynik: RRR.\n\n![Pasek: jedna ósma to zero orłów, siedem ósmych to co najmniej jeden orzeł.](/rysunki/statystyka/s-prawd-kratki-conaj-1.svg \"Zero orłów to tylko jeden wynik: RRR.\")\n\n![Szansa na ani jednego orła to jedna ósma, więc na co najmniej jednego siedem ósmych.](/rysunki/statystyka/s-prawd-kratki-conajk-1.svg \"Policz to, czego nie chcesz. Odejmij od 1.\")\n\nZapamiętaj ten ruch. Gdy widzisz słowa „**co najmniej jeden**”, zapytaj: a może łatwiej policzyć „**ani jeden**”?\n\n$$\nP(\\text{co najmniej jeden})=1-P(\\text{ani jeden})\n$$",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Przeciwieństwo"
+    ],
+    "rows": [
+     [
+      "co najmniej jeden orzeł",
+      "ani jednego orła"
+     ],
+     [
+      "co najmniej jedna szóstka",
+      "ani jednej szóstki"
+     ],
+     [
+      "co najmniej jedna kula biała",
+      "żadnej białej"
+     ],
+     [
+      "nie wszystkie takie same",
+      "wszystkie takie same"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Szukamy przeciwieństwa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi zdarzenia ze słowami „co najmniej”, „nie wszystkie”, „chociaż jedna”. Ja mówię, co jest przeciwieństwem. 6 rund."
+    },
+    {
+     "label": "Kiedy to się opłaca?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi jedno zadanie rozwiązane dwoma sposobami: przez liczenie wprost i przez „1 minus”. Potem daj mi 2 zadania do samodzielnego rozwiązania."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "„Co najmniej jeden” odwracasz na „**ani jeden**”, a nie na „dokładnie jeden”."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Co jest przeciwieństwem zdarzenia „wypadła co najmniej jedna szóstka”?",
+     "options": [
+      "wypadła dokładnie jedna szóstka",
+      "wypadły same szóstki",
+      "wypadła jedynka",
+      "nie wypadła ani jedna szóstka"
+     ],
+     "answer": 3,
+     "explanation": "„Co najmniej jedna” to jedna albo więcej. Zostaje: ani jednej."
+    },
+    {
+     "id": "q3-2",
+     "question": "Rzucasz monetą $4$ razy. Jaka jest szansa na co najmniej jedną reszkę?",
+     "options": [
+      "$\\frac1{16}$",
+      "$\\frac14$",
+      "$\\frac{15}{16}$",
+      "$\\frac34$"
+     ],
+     "answer": 2,
+     "explanation": "Ani jednej reszki: tylko OOOO, czyli $\\frac1{16}$. $1-\\frac1{16}=\\frac{15}{16}$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Szansa, że **żadna** z dwóch kul nie jest biała, to $\\frac27$. Jaka jest szansa na co najmniej jedną białą?",
+     "options": [
+      "$\\frac27$",
+      "$\\frac57$",
+      "$\\frac47$",
+      "$\\frac17$"
+     ],
+     "answer": 1,
+     "explanation": "$1-\\frac27=\\frac57$."
+    }
+   ]
+  },
+  {
+   "id": "tabela",
+   "title": "Szansa odczytana z tabeli",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-tabela.svg",
+     "alt": "Tabela zwierząt w klasie, zaznaczona kratka chłopcy z psem: 7. Szansa to 7 z 30.",
+     "caption": "Losujemy jedną osobę. Szansa, że to chłopak z psem: $\\frac{7}{30}$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zapytano $30$ osób w klasie, jakie mają zwierzę. Wyniki są w tabeli. Losujemy jedną osobę. Jaka jest szansa, że ma kota?\n\n![Tabela: dziewczyny 5 kot, 4 pies, 3 nic; chłopcy 2 kot, 7 pies, 9 nic. Kota ma 7 osób z 30.](/rysunki/statystyka/s-prawd-kratki-tab-1.svg \"Zielone kratki pasują do pytania: osoba ma kota.\")\n\nSzansa: $\\frac{7}{30}$.\n\nZawsze zaczynaj od **dodania wszystkich kratek**. To liczba wszystkich osób.\n\nA teraz uwaga na jedno słowo. „Losujemy **spośród dziewczyn**”. Teraz wszystkich jest tylko $12$, bo chłopcy nie biorą udziału. Szansa, że dziewczyna ma kota, to $\\frac{5}{12}$.\n\n**Procenty też są dobre.** Jeśli $40\\%$ uczniów ma psa, to szansa na wylosowanie ucznia z psem jest równa $0{,}4$.",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Pasujące",
+     "Wszystkie",
+     "Szansa"
+    ],
+    "rows": [
+     [
+      "ma kota",
+      "$5+2=7$",
+      "$30$",
+      "$\\frac{7}{30}$"
+     ],
+     [
+      "chłopak z psem",
+      "$7$",
+      "$30$",
+      "$\\frac{7}{30}$"
+     ],
+     [
+      "dziewczyna",
+      "$5+4+3=12$",
+      "$30$",
+      "$\\frac25$"
+     ],
+     [
+      "spośród dziewczyn: ma kota",
+      "$5$",
+      "$12$",
+      "$\\frac5{12}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Tabela z ankietą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl małą tabelę z ankietą (2 wiersze, 3 kolumny) i zadaj mi 5 pytań o szansę przy losowaniu jednej osoby. Jedno pytanie niech będzie „spośród…”."
+    },
+    {
+     "label": "Procenty i szansa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poćwicz ze mną zamianę: procent osób na szansę i odwrotnie. Daj mi 5 krótkich zadań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Najpierw sprawdź, **z kogo losujemy**. To jest dół ułamka."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Do kina przyszło $20$ dzieci i $30$ dorosłych. $5$ dzieci i $10$ dorosłych kupiło popcorn. Losujemy jedną osobę. Jaka jest szansa, że kupiła popcorn?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "dzieci: 20, z popcornem 5",
+         "dorośli: 30, z popcornem 10"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac3{10}$",
+      "$\\frac14$",
+      "$\\frac13$",
+      "$\\frac15$"
+     ],
+     "answer": 0,
+     "explanation": "Popcorn: $5+10=15$ osób z $50$. $\\frac{15}{50}=\\frac3{10}$."
+    },
+    {
+     "id": "q4-2",
+     "question": "To samo kino. Losujemy osobę **spośród dzieci**. Jaka jest szansa, że kupiła popcorn?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "dzieci: 20, z popcornem 5",
+         "dorośli: 30, z popcornem 10"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac1{10}$",
+      "$\\frac3{10}$",
+      "$\\frac14$",
+      "$\\frac13$"
+     ],
+     "answer": 2,
+     "explanation": "Teraz wszystkich jest $20$: $\\frac5{20}=\\frac14$."
+    },
+    {
+     "id": "q4-3",
+     "question": "W szkole $35\\%$ uczniów dojeżdża autobusem. Losujemy ucznia. Jaka jest szansa, że dojeżdża autobusem?",
+     "options": [
+      "$35$",
+      "$0{,}65$",
+      "$0{,}35$",
+      "$\\frac1{35}$"
+     ],
+     "answer": 2,
+     "explanation": "$35\\%=\\frac{35}{100}=0{,}35$."
+    }
+   ]
+  },
+  {
+   "id": "szukamy",
+   "title": "Znasz szansę, szukasz liczby kul",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-szukamy.svg",
+     "alt": "Pudełko z 4 białymi i 6 czarnymi kulami, a potem z 6 białymi i 6 czarnymi.",
+     "caption": "Dołożono $2$ białe kule. Szansa na białą wzrosła do $\\frac12$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem zadanie idzie **od tyłu**. „W pudełku są $4$ białe i $6$ czarnych kul. Ile białych trzeba dołożyć, żeby szansa na białą była równa $\\frac12$?”\n\n**Sposób 1: sprawdzaj po kolei.**\n\n![Tabela: bez dołożonych 4 z 10, jedna 5 z 11, dwie 6 z 12.](/rysunki/statystyka/s-prawd-kratki-dol-1.svg \"Po dołożeniu 2 białych szansa to jedna druga.\")\n\n**Sposób 2: równanie.** Dokładasz $x$ białych. Białych jest $4+x$, wszystkich $10+x$:\n\n$$\n\\frac{4+x}{10+x}=\\frac12\n$$\n\nMnożysz „na krzyż”: $2(4+x)=10+x$, więc $8+2x=10+x$ i $x=2$.\n\n**Sprytny sposób:** czarnych się nie zmienia. Szansa na czarną ma być $\\frac12$, a czarnych jest $6$. Wszystkich musi więc być $12$.",
+   "table": {
+    "headers": [
+     "Zmiana",
+     "Góra (białe)",
+     "Dół (wszystkie)"
+    ],
+    "rows": [
+     [
+      "dokładasz $x$ białych",
+      "rośnie o $x$",
+      "rośnie o $x$"
+     ],
+     [
+      "dokładasz $x$ czarnych",
+      "bez zmian",
+      "rośnie o $x$"
+     ],
+     [
+      "wyjmujesz $x$ białych",
+      "maleje o $x$",
+      "maleje o $x$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadania od tyłu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania, w których znam szansę, a szukam liczby kul. Pokaż mi sposób sprawdzania po kolei i sposób z równaniem."
+    },
+    {
+     "label": "Mnożenie na krzyż",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Przypomnij mi, jak rozwiązać równanie z dwoma ułamkami, mnożąc na krzyż. Trzy przykłady, od najłatwiejszego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dokładasz białą kulę: zmienia się **góra i dół**, bo wszystkich też jest więcej."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "W pudełku jest $5$ białych i $5$ czarnych kul. Dokładasz $5$ czarnych. Jaka jest teraz szansa na białą?",
+     "options": [
+      "$\\frac13$",
+      "$\\frac12$",
+      "$\\frac14$",
+      "$\\frac23$"
+     ],
+     "answer": 0,
+     "explanation": "Białych dalej $5$, ale wszystkich jest $15$: $\\frac5{15}=\\frac13$."
+    },
+    {
+     "id": "q5-2",
+     "question": "W pudełku jest $8$ kul czarnych i kilka białych. Szansa na czarną to $\\frac25$. Ile jest wszystkich kul?",
+     "options": [
+      "$12$",
+      "$16$",
+      "$40$",
+      "$20$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac25=\\frac8{20}$. Mnożysz górę i dół przez $4$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Wyjmujesz z pudełka jedną **białą** kulę. Co się dzieje z szansą na czarną?",
+     "options": [
+      "maleje",
+      "nie zmienia się",
+      "rośnie",
+      "staje się równa $0$"
+     ],
+     "answer": 2,
+     "explanation": "Czarnych jest tyle samo, a wszystkich mniej. Mniejszy dół to większy ułamek."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: loterie, urodziny i opłacalne gry",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-ciekawostki.svg",
+     "alt": "Słupki szans na wspólne urodziny oraz szansa na szóstkę w Lotto: 1 do 13 983 816.",
+     "caption": "Wspólne urodziny są częste. Szóstka w Lotto prawie niemożliwa."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "*To dodatek. Nie ma go na maturze podstawowej, ale przyda Ci się w życiu.*\n\n**Lotto.** Skreślasz $6$ liczb z $49$. Możliwości jest $13\\,983\\,816$. Gdy grasz raz w tygodniu, na szóstkę czekasz średnio ponad $260$ tysięcy lat.\n\n**Urodziny.** Ile osób trzeba, żeby dwie prawie na pewno miały urodziny tego samego dnia?\n\n![Słupki: 10 osób 12 procent, 20 osób 41 procent, 30 osób 71 procent, 40 osób 89 procent.](/rysunki/statystyka/s-prawd-kratki-uro-1.svg \"W klasie 30 osób to już 71 procent!\")\n\nDziwne? Par w klasie jest aż $\\frac{30\\cdot29}{2}=435$. To dużo okazji.\n\n**Czy gra się opłaca?** Kolega proponuje: płacisz $2$ zł i rzucasz kostką. Za szóstkę dostajesz $10$ zł.\n\n![Sześć gier kosztuje 12 zł, a średnio wygrywasz 10 zł. Tracisz średnio 2 zł.](/rysunki/statystyka/s-prawd-kratki-gra-1.svg \"Policz, co się stanie w sześciu grach.\")\n\nTaka „średnia wygrana” nazywa się **wartością oczekiwaną**. Kasyna i loterie zawsze ustawiają ją tak, żeby zarobić.",
+   "aiPrompts": [
+    {
+     "label": "Czy ta gra się opłaca?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl mi 3 proste gry za pieniądze (kostka, moneta, losy). Pomóż mi policzyć, czy średnio zyskuję, czy tracę."
+    },
+    {
+     "label": "Paradoks urodzin",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi prosto, dlaczego w klasie 30 osób wspólne urodziny są tak częste. Użyj liczenia par i sztuczki „1 minus”."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Rzucasz monetą. Za orła dostajesz $6$ zł, a za grę płacisz $4$ zł. Co się dzieje średnio w $2$ grach?",
+     "options": [
+      "zyskujesz $2$ zł",
+      "tracisz $2$ zł",
+      "wychodzisz na zero",
+      "zyskujesz $4$ zł"
+     ],
+     "answer": 1,
+     "explanation": "Dwie gry kosztują $8$ zł. Średnio trafisz jednego orła i dostaniesz $6$ zł."
+    },
+    {
+     "id": "q6-2",
+     "question": "Dlaczego wspólne urodziny w klasie są tak częste?",
+     "options": [
+      "bo większość ludzi rodzi się latem",
+      "bo klasa ma więcej niż $365$ osób",
+      "to tylko przypadek",
+      "bo par osób jest bardzo dużo"
+     ],
+     "answer": 3,
+     "explanation": "W klasie $30$ osób jest $435$ par. Każda para to jedna okazja."
+    },
+    {
+     "id": "q6-3",
+     "question": "Kupujesz dwa różne losy Lotto zamiast jednego. Co się dzieje z szansą na szóstkę?",
+     "options": [
+      "wynosi teraz $\\frac12$",
+      "nie zmienia się",
+      "jesteś prawie pewny wygranej",
+      "rośnie dwa razy, ale dalej jest maleńka"
+     ],
+     "answer": 3,
+     "explanation": "Dwa z prawie $14$ milionów to wciąż prawie nic."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-kratki-pulapki.svg",
+     "alt": "Źle: 3 pary przez 20 wyników po kolei. Dobrze: 3 pary przez 10 par.",
+     "caption": "Górę i dół licz tym samym sposobem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Przeciwieństwem co najmniej jednego orła jest zero orłów. Część 1 z 2.](/rysunki/statystyka/s-prawd-kratki-z1-1.svg \"Szansa na co najmniej jednego orła.\")![Przeciwieństwem co najmniej jednego orła jest zero orłów. Część 2 z 2.](/rysunki/statystyka/s-prawd-kratki-z1-2.svg)\n\n![Po dołożeniu dwóch białych szansa to 6 z 12, a nie 6 z 10. Część 1 z 2.](/rysunki/statystyka/s-prawd-kratki-z2-1.svg \"Dołożono 2 białe kule do 4 białych i 6 czarnych.\")![Po dołożeniu dwóch białych szansa to 6 z 12, a nie 6 z 10. Część 2 z 2.](/rysunki/statystyka/s-prawd-kratki-z2-2.svg)\n\n1. **Mieszanie sposobów.** Góra parami, dół po kolei. Wynik wychodzi dwa razy za mały.\n2. **Złe przeciwieństwo.** „Co najmniej jeden” odwracasz na „ani jeden”.\n3. **Zero z przodu.** Liczba trzycyfrowa nie zaczyna się od zera, więc wszystkich jest $900$, a nie $1000$.\n4. **Zły dół w tabeli.** „Spośród dziewczyn” znaczy: dzielisz przez liczbę dziewczyn.\n5. **Dołożone kule.** Dołożona kula zwiększa też liczbę wszystkich.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "liczb trzycyfrowych: $1000$",
+      "$900$",
+      "zero z przodu odpada"
+     ],
+     [
+      "para z $5$: $\\frac{1}{20}$",
+      "$\\frac1{10}$",
+      "par jest $10$"
+     ],
+     [
+      "„co najmniej jeden” to „jeden”",
+      "jeden lub więcej",
+      "czytaj dokładnie"
+     ],
+     [
+      "dziewczyna z kotem: $\\frac{5}{30}$ zamiast „spośród dziewczyn”",
+      "$\\frac5{12}$",
+      "inny dół ułamka"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu trudniejszego zadania z prawdopodobieństwa (kratki, pary, tabela, co najmniej jeden), czasem z błędem. Ja go szukam. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo z regułą mnożenia (kratki), losowanie dwóch rzeczy naraz, dane w tabeli i zdarzenie przeciwne. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD: kod, liczba trzycyfrowa, dwie rzeczy naraz, tabela, co najmniej jeden. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Losujesz liczbę trzycyfrową. Jaka jest szansa, że **zaczyna się** od $7$?",
+     "sketch": {
+      "alt": "Trzy kratki",
+      "panels": [
+       {
+        "type": "miejsca",
+        "miejsca": [
+         {
+          "slots": [
+           {
+            "n": "?",
+            "top": "setki"
+           },
+           {
+            "n": "?",
+            "top": "dzies."
+           },
+           {
+            "n": "?",
+            "top": "jedn."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac1{10}$",
+      "$\\frac19$",
+      "$\\frac1{7}$",
+      "$\\frac1{900}$"
+     ],
+     "answer": 1,
+     "explanation": "Na setkach jest $9$ możliwości, bo zero odpada. Pasuje jedna: $\\frac{100}{900}=\\frac19$."
+    },
+    {
+     "id": "q7-2",
+     "question": "Z $6$ osób losujemy dwie **naraz** do dyżuru. Jaka jest szansa, że wylosujemy Olę i Jana?",
+     "sketch": {
+      "alt": "Sześć osób",
+      "panels": [
+       {
+        "type": "pary",
+        "lines": [
+         "O",
+         "J",
+         "C",
+         "D",
+         "E",
+         "F"
+        ],
+        "bezLinii": true
+       }
+      ]
+     },
+     "options": [
+      "$\\frac1{15}$",
+      "$\\frac1{30}$",
+      "$\\frac13$",
+      "$\\frac1{36}$"
+     ],
+     "answer": 0,
+     "explanation": "Par jest $\\frac{6\\cdot5}2=15$. Pasuje jedna."
+    },
+    {
+     "id": "q7-3",
+     "question": "Rzucasz monetą dwa razy. Jaka jest szansa na co najmniej jednego orła?",
+     "options": [
+      "$\\frac12$",
+      "$\\frac14$",
+      "$1$",
+      "$\\frac34$"
+     ],
+     "answer": 3,
+     "explanation": "Ani jednego: RR, czyli $\\frac14$. $1-\\frac14=\\frac34$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Liczba trzycyfrowa z różnymi cyframi",
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że jest nieparzysta.",
+   "steps": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Na końcu może stać $1,3,5,7,9$, czyli $5$ cyfr.",
+     "work": "$9\\cdot10\\cdot5=450$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{450}{900}=\\frac12$"
+    }
+   ],
+   "answer": "$\\frac12$",
+   "sketch": {
+    "alt": "Kratki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "10",
+          "top": "dzies."
+         },
+         {
+          "n": "10",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "9",
+          "top": "setki"
+         },
+         {
+          "n": "10",
+          "top": "dzies."
+         },
+         {
+          "n": "5",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Kod z różnymi cyframi",
+   "problem": "Komputer losuje kod z trzech cyfr. Każda cyfra może być od $0$ do $9$. Oblicz prawdopodobieństwo, że wszystkie cyfry w kodzie są różne.",
+   "steps": [
+    {
+     "explain": "W kodzie zero z przodu jest dozwolone. W każdej kratce jest $10$ możliwości.",
+     "work": "$10\\cdot10\\cdot10=1000$"
+    },
+    {
+     "explain": "Cyfry są różne, więc w każdej następnej kratce jest o $1$ mniej.",
+     "work": "$10\\cdot9\\cdot8=720$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{720}{1000}=\\frac{18}{25}$"
+    }
+   ],
+   "answer": "$\\frac{18}{25}$",
+   "sketch": {
+    "alt": "Kratki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "10",
+          "top": "1."
+         },
+         {
+          "n": "10",
+          "top": "2."
+         },
+         {
+          "n": "10",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "10",
+          "top": "1."
+         },
+         {
+          "n": "9",
+          "top": "2."
+         },
+         {
+          "n": "8",
+          "top": "3."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Dwie liczby naraz",
+   "problem": "Ze zbioru $\\{1,2,3,4,5,6\\}$ losujemy jednocześnie dwie liczby. Oblicz prawdopodobieństwo, że ich suma jest równa $7$.",
+   "steps": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{6\\cdot5}{2}=15$"
+    },
+    {
+     "explain": "Wypisujemy pary o sumie $7$, każdą raz.",
+     "work": "1 i 6, 2 i 5, 3 i 4: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{3}{15}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "sketch": {
+    "alt": "Pary",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Co najmniej jedna reszka",
+   "problem": "Rzucamy trzy razy symetryczną monetą. Zdarzenie $A$: wypadnie co najmniej jedna reszka. Oblicz $P(A)$.",
+   "steps": [
+    {
+     "explain": "Każdy rzut to $2$ możliwości.",
+     "work": "$2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Nie pasuje wynik bez reszki, czyli same orły.",
+     "work": "OOO: razem $1$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{1}{8}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac18=\\frac78$"
+    }
+   ],
+   "answer": "$\\frac78$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Tabela z ankietą",
+   "problem": "W tabeli są odpowiedzi na pytanie, czym uczniowie dojeżdżają do szkoły.\n\n![Tabela. klasa A: autobus 10, rower 6, pieszo 8; klasa B: autobus 12, rower 4, pieszo 10.](/rysunki/statystyka/k-p3a.svg)\n\nLosujemy jednego ucznia. Oblicz prawdopodobieństwo, że jedzie on rowerem.",
+   "steps": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$10+6+8+12+4+10=50$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$6+4=10$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{10}{50}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: 50",
+       "pasujące: 10"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ile kul dołożyć?",
+   "problem": "W pudełku jest $5$ kul białych i $9$ czarnych. Ile kul białych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kuli białej było równe $\\frac25$?",
+   "steps": [
+    {
+     "explain": "Dokładamy $x$ białych. Rośnie góra i dół ułamka.",
+     "work": "$\\frac{5+x}{14+x}=\\frac25$"
+    },
+    {
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "work": "$14-5=9$, a ich szansa to $1-\\frac25=\\frac35$"
+    },
+    {
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "work": "$\\frac{9}{15}=\\frac35$, więc wszystkich jest $15$"
+    },
+    {
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "work": "$x=15-14=1$"
+    }
+   ],
+   "answer": "$1$",
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 5 z 14",
+       "po dołożeniu: 5 + x z 14 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Trzy osoby w kolejce",
+   "problem": "Ala, Bartek, Celina i Darek ustawiają się losowo w kolejce. Oblicz prawdopodobieństwo, że Ala stoi pierwsza, a Bartek ostatni.",
+   "steps": [
+    {
+     "explain": "Ustawiamy $4$ osoby. W każdej następnej kratce jest o $1$ mniej.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "Ala i Bartek mają stałe miejsca. Na środku stają pozostałe $2$ osoby.",
+     "work": "$1\\cdot2\\cdot1\\cdot1=2$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{2}{24}=\\frac{1}{12}$"
+    }
+   ],
+   "answer": "$\\frac{1}{12}$",
+   "sketch": {
+    "alt": "Kratki",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "4",
+          "top": "1."
+         },
+         {
+          "n": "3",
+          "top": "2."
+         },
+         {
+          "n": "2",
+          "top": "3."
+         },
+         {
+          "n": "1",
+          "top": "4."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "1",
+          "top": "1.",
+          "pod": "Ala"
+         },
+         {
+          "n": "2",
+          "top": "2."
+         },
+         {
+          "n": "1",
+          "top": "3."
+         },
+         {
+          "n": "1",
+          "top": "4.",
+          "pod": "Bartek"
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Prawdopodobieństwo, że jest podzielna przez $10$, jest równe",
+   "options": {
+    "A": "$\\frac{1}{900}$",
+    "B": "$\\frac19$",
+    "C": "$\\frac{1}{10}$",
+    "D": "$\\frac{9}{10}$"
+   },
+   "answer": "C",
+   "explanation": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero. $9\\cdot10\\cdot10=900$. Na końcu musi stać $0$, czyli jedna możliwość. $9\\cdot10\\cdot1=90$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{90}{900}=\\frac{1}{10}$.",
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że wszystkie jej cyfry są **nieparzyste**.",
+   "answer": 0.1388888888888889,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac{5}{36}$",
+   "explanation": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero. $9\\cdot10\\cdot10=900$. Cyfr nieparzystych jest $5$. W każdej kratce wpisujemy $5$. $5\\cdot5\\cdot5=125$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{125}{900}=\\frac{5}{36}$.",
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1,2,3,4,5\\}$ losujemy jednocześnie dwie liczby. Prawdopodobieństwo, że ich suma jest równa $6$, jest równe",
+   "options": {
+    "A": "$\\frac15$",
+    "B": "$\\frac{1}{10}$",
+    "C": "$\\frac14$",
+    "D": "$\\frac45$"
+   },
+   "answer": "A",
+   "explanation": "Losujemy naraz, więc liczymy pary. Każda para tylko raz. $\\frac{5\\cdot4}{2}=10$. Wypisujemy pary o sumie $6$, każdą raz. 1 i 5, 2 i 4: razem $2$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{2}{10}=\\frac15$.",
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W klubie jest $10$ osób, w tym Ewa i Filip. Losujemy jednocześnie dwie osoby. Oblicz prawdopodobieństwo, że będą to Ewa i Filip.",
+   "answer": 0.022222222222222223,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac{1}{45}$",
+   "explanation": "Losujemy naraz, więc liczymy pary. Każda para tylko raz. $\\frac{10\\cdot9}{2}=45$. Pasuje tylko jedna para: Ewa i Filip. Pasujące pary: $1$. Dzielimy: pasujące przez wszystkie. $P(A)=\\frac{1}{45}$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie pary: ?",
+       "pasujące pary: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z wierzchołków sześcianu losujemy jednocześnie dwa różne. Prawdopodobieństwo, że są one końcami **jednej krawędzi** sześcianu, jest równe",
+   "options": {
+    "A": "$\\frac37$",
+    "B": "$\\frac{1}{28}$",
+    "C": "$\\frac34$",
+    "D": "$\\frac47$"
+   },
+   "answer": "A",
+   "explanation": "Sześcian ma $8$ wierzchołków. Losujemy naraz, więc liczymy pary. $\\frac{8\\cdot7}{2}=28$. Pasujących par jest tyle, ile krawędzi. Krawędzi jest $12$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{12}{28}=\\frac37$.",
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 3,
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucamy cztery razy symetryczną monetą. Zdarzenie $A$: wypadnie co najmniej jeden orzeł. Oblicz $P(A)$.",
+   "answer": 0.9375,
+   "answerLatex": "$\\frac{15}{16}$",
+   "explanation": "Każdy rzut to $2$ możliwości. $2\\cdot2\\cdot2\\cdot2=16$. Nie pasuje wynik bez orła, czyli same reszki. RRRR: razem $1$. Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego. $P(A')=\\frac{1}{16}$. Odejmujemy od $1$. To, co zostaje, pasuje. $P(A)=1-\\frac{1}{16}=\\frac{15}{16}$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zapytano dorosłych i dzieci, co wolą na deser.\n\n![Tabela. dzieci: lody 14, ciasto 6; dorośli: lody 10, ciasto 20.](/rysunki/statystyka/k-p3b.svg)\n\nLosujemy jedną osobę. Prawdopodobieństwo, że woli ona lody, jest równe",
+   "options": {
+    "A": "$\\frac{1}{50}$",
+    "B": "$\\frac{12}{13}$",
+    "C": "$\\frac{12}{25}$",
+    "D": "$\\frac{13}{25}$"
+   },
+   "answer": "C",
+   "explanation": "Dodajemy wszystkie kratki. Tyle jest osób. $14+6+10+20=50$. Dodajemy kratki, które pasują. $14+10=24$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{24}{50}=\\frac{12}{25}$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zapytano dorosłych i dzieci, co wolą na deser.\n\n![Tabela. dzieci: lody 14, ciasto 6; dorośli: lody 10, ciasto 20.](/rysunki/statystyka/k-p3b.svg)\n\nLosujemy jedną osobę **spośród dzieci**. Oblicz prawdopodobieństwo, że woli ona ciasto.",
+   "answer": 0.3,
+   "answerLatex": "$\\frac{3}{10}$",
+   "explanation": "Losujemy tylko spośród dzieci. Dodajemy tylko pierwszy wiersz. $14+6=20$. Pasuje jedna kratka: dzieci i ciasto. $6$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{6}{20}=\\frac{3}{10}$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Hasło ma dwa znaki. Każdy to jedna z liter A, B, C, D, E. Litery mogą się powtarzać. Prawdopodobieństwo, że losowe hasło ma dwie **takie same** litery, jest równe",
+   "options": {
+    "A": "$\\frac{1}{25}$",
+    "B": "$\\frac15$",
+    "C": "$\\frac14$",
+    "D": "$\\frac45$"
+   },
+   "answer": "B",
+   "explanation": "Dwie kratki, w każdej $5$ liter. $5\\cdot5=25$. Pierwsza litera dowolna, druga musi być taka sama. $5\\cdot1=5$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{5}{25}=\\frac15$.",
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pięć książek, w tym jedna czerwona, stawiamy losowo na półce w jednym rzędzie. Oblicz prawdopodobieństwo, że czerwona książka stoi pierwsza z lewej.",
+   "answer": 0.2,
+   "answerLatex": "$\\frac15$",
+   "explanation": "W każdej następnej kratce jest o $1$ książkę mniej. $5\\cdot4\\cdot3\\cdot2\\cdot1=120$. Pierwsze miejsce zajmuje czerwona. Resztę ustawiamy dowolnie. $1\\cdot4\\cdot3\\cdot2\\cdot1=24$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{24}{120}=\\frac15$.",
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pudełku są $3$ kule białe i $3$ czarne. Losujemy kolejno dwie kule bez zwracania. Prawdopodobieństwo, że wylosujemy co najmniej jedną białą, jest równe",
+   "options": {
+    "A": "$\\frac45$",
+    "B": "$\\frac15$",
+    "C": "$\\frac{1}{30}$",
+    "D": "$\\frac{23}{30}$"
+   },
+   "answer": "A",
+   "explanation": "Dwie kratki. Pierwsza kula nie wraca. $6\\cdot5=30$. Nie pasują wyniki z dwiema czarnymi. $3\\cdot2=6$. Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego. $P(A')=\\frac{6}{30}=\\frac15$. Odejmujemy od $1$. To, co zostaje, pasuje. $P(A)=1-\\frac15=\\frac45$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pudełku są $2$ kule czerwone i $6$ niebieskich. Ile kul czerwonych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kuli czerwonej było równe $\\frac12$?",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Dokładamy $x$ czerwonych. Rośnie góra i dół ułamka. $\\frac{2+x}{8+x}=\\frac12$. Kul drugiego koloru nie przybywa. Zapisujemy ich udział. $8-2=6$, a ich szansa to $1-\\frac12=\\frac12$. Z tego udziału liczymy, ile musi być wszystkich kul. $\\frac{6}{12}=\\frac12$, więc wszystkich jest $12$. Odejmujemy tyle, ile było na początku. $x=12-8=4$.",
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 2 z 8",
+       "po dołożeniu: 2 + x z 8 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Prawdopodobieństwo, że wszystkie jej cyfry są takie same, jest równe",
+   "options": {
+    "A": "$\\frac{1}{900}$",
+    "B": "$\\frac{1}{99}$",
+    "C": "$\\frac{99}{100}$",
+    "D": "$\\frac{1}{100}$"
+   },
+   "answer": "D",
+   "explanation": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero. $9\\cdot10\\cdot10=900$. Setki dowolne (bez zera), a pozostałe cyfry muszą być takie same. $9\\cdot1\\cdot1=9$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{9}{900}=\\frac{1}{100}$.",
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Z talerza, na którym leżą $4$ pierogi z serem i $2$ z mięsem, bierzemy naraz dwa. Oblicz prawdopodobieństwo, że oba są z serem.",
+   "answer": 0.4,
+   "answerLatex": "$\\frac25$",
+   "explanation": "Losujemy naraz, więc liczymy pary. Każda para tylko raz. $\\frac{6\\cdot5}{2}=15$. Liczymy pary pierogów z serem. $\\frac{4\\cdot3}{2}=6$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{6}{15}=\\frac25$.",
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "S1",
+       "S2",
+       "S3",
+       "S4",
+       "M1",
+       "M2"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że jest parzysta i nie ma w niej cyfry $0$.",
+   "solution": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Bez zera: setki i dziesiątki po $9$ cyfr, na końcu $2,4,6,8$.",
+     "work": "$9\\cdot9\\cdot4=324$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{324}{900}=\\frac{9}{25}$"
+    }
+   ],
+   "answer": "$\\frac{9}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot4=324$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{9}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bez zera: setki i dziesiątki po $9$ cyfr, na końcu $2,4,6,8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.36
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W tabeli jest liczba osób, które wybrały dane zajęcia.\n\n![Tabela. dziew.: basen 12, siłownia 5, taniec 15; chłop.: basen 10, siłownia 14, taniec 4.](/rysunki/statystyka/k-p3c.svg)\n\nLosujemy jedną osobę. Oblicz prawdopodobieństwo, że jest to chłopak, który wybrał basen lub siłownię.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$12+5+15+10+14+4=60$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$10+14=24$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{24}{60}=\\frac25$"
+    }
+   ],
+   "answer": "$\\frac25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10+14=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 60
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dodajemy kratki, które pasują.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Z wierzchołków sześcianu losujemy jednocześnie dwa różne. Oblicz prawdopodobieństwo, że są one końcami **przekątnej ściany** sześcianu.",
+   "solution": [
+    {
+     "explain": "Sześcian ma $8$ wierzchołków. Losujemy naraz, więc liczymy pary.",
+     "work": "$\\frac{8\\cdot7}{2}=28$"
+    },
+    {
+     "explain": "Ścian jest $6$, a każda ma $2$ przekątne.",
+     "work": "$6\\cdot2=12$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{12}{28}=\\frac37$"
+    }
+   ],
+   "answer": "$\\frac37$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot2=12$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac37$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Sześcian ma $8$ wierzchołków. Losujemy naraz, więc liczymy pary.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Ścian jest $6$, a każda ma $2$ przekątne.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.42857142857142855,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 3,
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 26. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że jest podzielna przez $5$.",
+   "solution": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Na końcu może stać $0$ lub $5$.",
+     "work": "$9\\cdot10\\cdot2=180$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{180}{900}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot10\\cdot2=180$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Na końcu może stać $0$ lub $5$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 180
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że jej cyfry są różne.",
+   "solution": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Setki: bez zera. Dziesiątki: jedna cyfra zajęta, ale zero wraca. Jedności: dwie zajęte.",
+     "work": "$9\\cdot9\\cdot8=648$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{648}{900}=\\frac{18}{25}$"
+    }
+   ],
+   "answer": "$\\frac{18}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot8=648$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{18}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Setki: bez zera. Dziesiątki: jedna cyfra zajęta, ale zero wraca. Jedności: dwie zajęte.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 648
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.72
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że jest większa od $699$.",
+   "solution": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Na setkach może stać $7$, $8$ lub $9$.",
+     "work": "$3\\cdot10\\cdot10=300$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{300}{900}=\\frac13$"
+    }
+   ],
+   "answer": "$\\frac13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot10\\cdot10=300$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Na setkach może stać $7$, $8$ lub $9$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 300
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.3333333333333333,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Losujemy jedną liczbę ze zbioru wszystkich liczb naturalnych trzycyfrowych. Oblicz prawdopodobieństwo, że wszystkie jej cyfry są parzyste.",
+   "solution": [
+    {
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "work": "$9\\cdot10\\cdot10=900$"
+    },
+    {
+     "explain": "Na setkach $2,4,6,8$. Dalej także zero, czyli po $5$ cyfr.",
+     "work": "$4\\cdot5\\cdot5=100$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{100}{900}=\\frac19$"
+    }
+   ],
+   "answer": "$\\frac19$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot5\\cdot5=100$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac19$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Liczymy liczby trzycyfrowe. Na setkach nie może stać zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Na setkach $2,4,6,8$. Dalej także zero, czyli po $5$ cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1111111111111111,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Kod do szafki ma dwie cyfry (od $0$ do $9$), które mogą się powtarzać. Oblicz prawdopodobieństwo, że losowy kod ma dwie **różne** cyfry.",
+   "solution": [
+    {
+     "explain": "Dwie kratki, w każdej $10$ cyfr.",
+     "work": "$10\\cdot10=100$"
+    },
+    {
+     "explain": "Druga cyfra musi być inna niż pierwsza.",
+     "work": "$10\\cdot9=90$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{90}{100}=\\frac{9}{10}$"
+    }
+   ],
+   "answer": "$\\frac{9}{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10\\cdot9=90$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{9}{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki, w każdej $10$ cyfr.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Druga cyfra musi być inna niż pierwsza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 90
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.9
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Hasło ma trzy litery. Każda to A, B, C lub D. Litery mogą się powtarzać. Oblicz prawdopodobieństwo, że losowe hasło zaczyna się od A i kończy na D.",
+   "solution": [
+    {
+     "explain": "Trzy kratki, w każdej $4$ litery.",
+     "work": "$4\\cdot4\\cdot4=64$"
+    },
+    {
+     "explain": "Pierwsza i ostatnia litera są ustalone.",
+     "work": "$1\\cdot4\\cdot1=4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{64}=\\frac{1}{16}$"
+    }
+   ],
+   "answer": "$\\frac{1}{16}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot4\\cdot1=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{1}{16}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Trzy kratki, w każdej $4$ litery.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Pierwsza i ostatnia litera są ustalone.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.0625
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pięć osób, w tym Olga i Piotr, staje losowo w kolejce. Oblicz prawdopodobieństwo, że Olga stoi pierwsza, a Piotr drugi.",
+   "solution": [
+    {
+     "explain": "W każdej następnej kratce jest o $1$ osobę mniej.",
+     "work": "$5\\cdot4\\cdot3\\cdot2\\cdot1=120$"
+    },
+    {
+     "explain": "Dwa miejsca są zajęte. Ustawiamy pozostałe $3$ osoby.",
+     "work": "$1\\cdot1\\cdot3\\cdot2\\cdot1=6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{120}=\\frac{1}{20}$"
+    }
+   ],
+   "answer": "$\\frac{1}{20}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot1\\cdot3\\cdot2\\cdot1=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{1}{20}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "W każdej następnej kratce jest o $1$ osobę mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 120
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dwa miejsca są zajęte. Ustawiamy pozostałe $3$ osoby.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.05
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "1."
+         },
+         {
+          "n": "?",
+          "top": "2."
+         },
+         {
+          "n": "?",
+          "top": "3."
+         },
+         {
+          "n": "?",
+          "top": "4."
+         },
+         {
+          "n": "?",
+          "top": "5."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z cyfr $1,2,3,4$ układamy losowo liczbę czterocyfrową, w której każda cyfra występuje raz. Oblicz prawdopodobieństwo, że jest ona parzysta.",
+   "solution": [
+    {
+     "explain": "Ustawiamy $4$ różne cyfry.",
+     "work": "$4\\cdot3\\cdot2\\cdot1=24$"
+    },
+    {
+     "explain": "Zaczynamy od końca: $2$ lub $4$. Potem zostają $3$, $2$ i $1$ cyfra.",
+     "work": "$3\\cdot2\\cdot1\\cdot2=12$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{12}{24}=\\frac12$"
+    }
+   ],
+   "answer": "$\\frac12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2\\cdot1\\cdot2=12$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Ustawiamy $4$ różne cyfry.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Zaczynamy od końca: $2$ lub $4$. Potem zostają $3$, $2$ i $1$ cyfra.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tys."
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "tys."
+         },
+         {
+          "n": "?",
+          "top": "setki"
+         },
+         {
+          "n": "?",
+          "top": "dzies."
+         },
+         {
+          "n": "?",
+          "top": "jedn."
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1,2,3,4,5,6,7\\}$ losujemy jednocześnie dwie liczby. Oblicz prawdopodobieństwo, że ich suma jest równa $8$.",
+   "solution": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{7\\cdot6}{2}=21$"
+    },
+    {
+     "explain": "Wypisujemy pary o sumie $8$, każdą raz.",
+     "work": "1 i 7, 2 i 6, 3 i 5: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{3}{21}=\\frac17$"
+    }
+   ],
+   "answer": "$\\frac17$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 1 i 7, 2 i 6, 3 i 5: razem $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac17$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Wypisujemy pary o sumie $8$, każdą raz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.14285714285714285,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch rzeczy naraz. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{2,3,4,5,6\\}$ losujemy jednocześnie dwie liczby. Oblicz prawdopodobieństwo, że ich iloczyn jest równy $12$.",
+   "solution": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{5\\cdot4}{2}=10$"
+    },
+    {
+     "explain": "Wypisujemy pary o iloczynie $12$.",
+     "work": "2 i 6, 3 i 4: razem $2$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{2}{10}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 2 i 6, 3 i 4: razem $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Wypisujemy pary o iloczynie $12$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2
+    }
+   ],
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch rzeczy naraz. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1,2,3,4,5,6\\}$ losujemy jednocześnie dwie liczby. Oblicz prawdopodobieństwo, że obie są parzyste.",
+   "solution": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{6\\cdot5}{2}=15$"
+    },
+    {
+     "explain": "Wypisujemy pary z liczb $2,4,6$.",
+     "work": "2 i 4, 2 i 6, 4 i 6: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{3}{15}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: 2 i 4, 2 i 6, 4 i 6: razem $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Wypisujemy pary z liczb $2,4,6$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2
+    }
+   ],
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch rzeczy naraz. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku jest $6$ żarówek: $5$ dobrych i $1$ zepsuta. Bierzemy naraz dwie. Oblicz prawdopodobieństwo, że obie są dobre.",
+   "solution": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{6\\cdot5}{2}=15$"
+    },
+    {
+     "explain": "Liczymy pary z $5$ dobrych żarówek.",
+     "work": "$\\frac{5\\cdot4}{2}=10$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{10}{15}=\\frac23$"
+    }
+   ],
+   "answer": "$\\frac23$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{5\\cdot4}{2}=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac23$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Liczymy pary z $5$ dobrych żarówek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6666666666666666,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Każda para to jedna kreska",
+    "panels": [
+     {
+      "type": "pary",
+      "lines": [
+       "D1",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "Z"
+      ],
+      "bezLinii": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch rzeczy naraz. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W klasie jest $25$ osób, w tym Tomek. Losujemy jednocześnie dwie osoby do odpowiedzi. Oblicz prawdopodobieństwo, że wśród nich będzie Tomek.",
+   "solution": [
+    {
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "work": "$\\frac{25\\cdot24}{2}=300$"
+    },
+    {
+     "explain": "Tomek i ktoś z pozostałych $24$ osób.",
+     "work": "takich par jest $24$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{24}{300}=\\frac{2}{25}$"
+    }
+   ],
+   "answer": "$\\frac{2}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: takich par jest $24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy naraz, więc liczymy pary. Każda para tylko raz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 300
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Tomek i ktoś z pozostałych $24$ osób.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.08
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie pary: ?",
+       "pasujące pary: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch rzeczy naraz. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z wierzchołków sześcianu losujemy jednocześnie dwa różne. Oblicz prawdopodobieństwo, że są one końcami **przekątnej całego sześcianu** (przechodzi przez jego środek).",
+   "solution": [
+    {
+     "explain": "Sześcian ma $8$ wierzchołków. Losujemy naraz, więc liczymy pary.",
+     "work": "$\\frac{8\\cdot7}{2}=28$"
+    },
+    {
+     "explain": "Sześcian ma $4$ takie przekątne.",
+     "work": "przekątnych sześcianu jest $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{28}=\\frac17$"
+    }
+   ],
+   "answer": "$\\frac17$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: przekątnych sześcianu jest $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac17$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Sześcian ma $8$ wierzchołków. Losujemy naraz, więc liczymy pary.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Sześcian ma $4$ takie przekątne.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.14285714285714285,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Sześcian",
+    "panels": [
+     {
+      "type": "bryla",
+      "solid": "szescian",
+      "a": 3,
+      "vertexLabels": true
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "pary"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucamy trzy razy symetryczną monetą. Zdarzenie $A$: wypadnie co najmniej jeden orzeł. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Każdy rzut to $2$ możliwości.",
+     "work": "$2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Nie pasują same reszki.",
+     "work": "RRR: razem $1$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{1}{8}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac18=\\frac78$"
+    }
+   ],
+   "answer": "$\\frac78$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: RRR: razem $1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac78$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Każdy rzut to $2$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują same reszki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.125
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.875
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie „co najmniej jeden”. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką. Zdarzenie $A$: co najmniej raz wypadnie piątka. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty, w każdym $6$ możliwości.",
+     "work": "$6\\cdot6=36$"
+    },
+    {
+     "explain": "Nie pasują wyniki bez piątki: w każdym rzucie zostaje $5$ liczb.",
+     "work": "$5\\cdot5=25$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{25}{36}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac{25}{36}=\\frac{11}{36}$"
+    }
+   ],
+   "answer": "$\\frac{11}{36}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot5=25$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{11}{36}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty, w każdym $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują wyniki bez piątki: w każdym rzucie zostaje $5$ liczb.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6944444444444444,
+     "tolerance": 0.0006
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.3055555555555556,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie „co najmniej jeden”. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku są $4$ kule białe i $5$ czarnych. Losujemy kolejno dwie bez zwracania. Zdarzenie $A$: co najmniej jedna kula jest czarna. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Pierwsza kula nie wraca.",
+     "work": "$9\\cdot8=72$"
+    },
+    {
+     "explain": "Nie pasują dwie białe.",
+     "work": "$4\\cdot3=12$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{12}{72}=\\frac16$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac16=\\frac56$"
+    }
+   ],
+   "answer": "$\\frac56$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot3=12$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac56$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Pierwsza kula nie wraca.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 72
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują dwie białe.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16666666666666666,
+     "tolerance": 0.0006
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.8333333333333334,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie „co najmniej jeden”. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Losujemy kod z trzech cyfr od $0$ do $9$ (mogą się powtarzać). Zdarzenie $A$: w kodzie jest co najmniej jedna siódemka. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Trzy kratki, w każdej $10$ cyfr.",
+     "work": "$10\\cdot10\\cdot10=1000$"
+    },
+    {
+     "explain": "Nie pasują kody bez siódemki: w każdej kratce zostaje $9$ cyfr.",
+     "work": "$9\\cdot9\\cdot9=729$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{729}{1000}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac{729}{1000}=\\frac{271}{1000}$"
+    }
+   ],
+   "answer": "$\\frac{271}{1000}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9\\cdot9\\cdot9=729$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{271}{1000}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Trzy kratki, w każdej $10$ cyfr.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1000
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują kody bez siódemki: w każdej kratce zostaje $9$ cyfr.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 729
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.729
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.271
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie „co najmniej jeden”. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z $8$ losów $2$ wygrywają. Losujemy kolejno dwa losy bez zwracania. Zdarzenie $A$: co najmniej jeden los wygrywa. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Pierwszy los nie wraca.",
+     "work": "$8\\cdot7=56$"
+    },
+    {
+     "explain": "Nie pasują dwa puste losy. Pustych jest $6$.",
+     "work": "$6\\cdot5=30$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{30}{56}=\\frac{15}{28}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac{15}{28}=\\frac{13}{28}$"
+    }
+   ],
+   "answer": "$\\frac{13}{28}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6\\cdot5=30$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{13}{28}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Pierwszy los nie wraca.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 56
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują dwa puste losy. Pustych jest $6$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.5357142857142857,
+     "tolerance": 0.0006
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.4642857142857143,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "policz: ani jednego",
+       "1 − P(ani jednego)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie „co najmniej jeden”. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W tabeli jest liczba uczniów, którzy noszą okulary.\n\n![Tabela. dziew.: okulary 6, bez okularów 10; chłop.: okulary 5, bez okularów 9.](/rysunki/statystyka/k-p3d.svg)\n\nLosujemy jedną osobę z tej klasy. Oblicz prawdopodobieństwo, że nosi okulary.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$6+10+5+9=30$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$6+5=11$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{11}{30}$"
+    }
+   ],
+   "answer": "$\\frac{11}{30}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6+5=11$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{11}{30}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dodajemy kratki, które pasują.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.36666666666666664,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W tabeli jest liczba uczniów, którzy noszą okulary.\n\n![Tabela. dziew.: okulary 6, bez okularów 10; chłop.: okulary 5, bez okularów 9.](/rysunki/statystyka/k-p3d.svg)\n\nLosujemy jedną osobę **spośród dziewczyn**. Oblicz prawdopodobieństwo, że nosi okulary.",
+   "solution": [
+    {
+     "explain": "Losujemy tylko z dziewczyn. Dodajemy pierwszy wiersz.",
+     "work": "$6+10=16$"
+    },
+    {
+     "explain": "Pasuje jedna kratka: dziewczyny w okularach.",
+     "work": "$6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{16}=\\frac38$"
+    }
+   ],
+   "answer": "$\\frac38$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac38$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy tylko z dziewczyn. Dodajemy pierwszy wiersz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Pasuje jedna kratka: dziewczyny w okularach.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.375
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W tabeli są ulubione sporty uczniów.\n\n![Tabela. klasa A: piłka 12, tenis 3, inne 9; klasa B: piłka 8, tenis 7, inne 11.](/rysunki/statystyka/k-p3e.svg)\n\nLosujemy jednego ucznia. Oblicz prawdopodobieństwo, że lubi on tenis.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$12+3+9+8+7+11=50$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$3+7=10$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{10}{50}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+7=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dodajemy kratki, które pasują.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W tabeli są ulubione sporty uczniów.\n\n![Tabela. klasa A: piłka 12, tenis 3, inne 9; klasa B: piłka 8, tenis 7, inne 11.](/rysunki/statystyka/k-p3e.svg)\n\nLosujemy jednego ucznia. Oblicz prawdopodobieństwo, że jest on z klasy B i **nie** wybrał piłki.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$12+3+9+8+7+11=50$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$7+11=18$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{18}{50}=\\frac{9}{25}$"
+    }
+   ],
+   "answer": "$\\frac{9}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7+11=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{9}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dodajemy kratki, które pasują.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.36
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Sprzedawca zapisał, jakie bilety kupiono.\n\n![Tabela. rano: ulgowy 25, normalny 15; wieczór: ulgowy 20, normalny 40.](/rysunki/statystyka/k-p3f.svg)\n\nLosujemy jedną osobę. Oblicz prawdopodobieństwo, że kupiła bilet ulgowy.",
+   "solution": [
+    {
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "work": "$25+15+20+40=100$"
+    },
+    {
+     "explain": "Dodajemy kratki, które pasują.",
+     "work": "$25+20=45$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{45}{100}=\\frac{9}{20}$"
+    }
+   ],
+   "answer": "$\\frac{9}{20}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $25+20=45$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{9}{20}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dodajemy wszystkie kratki. Tyle jest osób.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Dodajemy kratki, które pasują.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.45
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Sprzedawca zapisał, jakie bilety kupiono.\n\n![Tabela. rano: ulgowy 25, normalny 15; wieczór: ulgowy 20, normalny 40.](/rysunki/statystyka/k-p3f.svg)\n\nLosujemy jedną osobę **spośród tych, które kupiły bilet normalny**. Oblicz prawdopodobieństwo, że kupiła go rano.",
+   "solution": [
+    {
+     "explain": "Losujemy tylko z biletów normalnych. Dodajemy drugą kolumnę.",
+     "work": "$15+40=55$"
+    },
+    {
+     "explain": "Pasuje jedna kratka: rano i normalny.",
+     "work": "$15$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{15}{55}=\\frac{3}{11}$"
+    }
+   ],
+   "answer": "$\\frac{3}{11}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3}{11}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Losujemy tylko z biletów normalnych. Dodajemy drugą kolumnę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 55
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Pasuje jedna kratka: rano i normalny.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2727272727272727,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wszystkie: dodaj kratki",
+       "pasujące: ?",
+       "pasujące : wszystkie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku są $3$ kule białe i $8$ czarnych. Ile kul białych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kuli białej było równe $\\frac12$?",
+   "solution": [
+    {
+     "explain": "Dokładamy $x$ białych. Rośnie góra i dół ułamka.",
+     "work": "$\\frac{3+x}{11+x}=\\frac12$"
+    },
+    {
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "work": "$11-3=8$, a ich szansa to $1-\\frac12=\\frac12$"
+    },
+    {
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "work": "$\\frac{8}{16}=\\frac12$, więc wszystkich jest $16$"
+    },
+    {
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "work": "$x=16-11=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $\\frac{8}{16}=\\frac12$, więc wszystkich jest $16$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest kul drugiego koloru?",
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile ma być wszystkich kul?",
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile kul trzeba dołożyć?",
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 3 z 11",
+       "po dołożeniu: 3 + x z 11 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zmiana liczby kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W pudełku są $4$ kule zielone i $12$ żółtych. Ile kul zielonych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kuli zielonej było równe $\\frac25$?",
+   "solution": [
+    {
+     "explain": "Dokładamy $x$ zielonych. Rośnie góra i dół ułamka.",
+     "work": "$\\frac{4+x}{16+x}=\\frac25$"
+    },
+    {
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "work": "$16-4=12$, a ich szansa to $1-\\frac25=\\frac35$"
+    },
+    {
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "work": "$\\frac{12}{20}=\\frac35$, więc wszystkich jest $20$"
+    },
+    {
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "work": "$x=20-16=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $\\frac{12}{20}=\\frac35$, więc wszystkich jest $20$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest kul drugiego koloru?",
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile ma być wszystkich kul?",
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile kul trzeba dołożyć?",
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 4 z 16",
+       "po dołożeniu: 4 + x z 16 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zmiana liczby kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W loterii są $2$ losy wygrywające i $18$ pustych. Ile losów wygrywających trzeba dołożyć, żeby prawdopodobieństwo wygranej było równe $\\frac14$?",
+   "solution": [
+    {
+     "explain": "Dokładamy $x$ losów wygrywających. Rośnie góra i dół ułamka.",
+     "work": "$\\frac{2+x}{20+x}=\\frac14$"
+    },
+    {
+     "explain": "Pustych losów nie przybywa. Zapisujemy ich udział.",
+     "work": "$20-2=18$, a ich szansa to $1-\\frac14=\\frac34$"
+    },
+    {
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich losów.",
+     "work": "$\\frac{18}{24}=\\frac34$, więc wszystkich jest $24$"
+    },
+    {
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "work": "$x=24-20=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $\\frac{18}{24}=\\frac34$, więc wszystkich jest $24$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest pustych losów?",
+     "explain": "Pustych losów nie przybywa. Zapisujemy ich udział.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile ma być wszystkich losów?",
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich losów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile losów trzeba dołożyć?",
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 2 z 20",
+       "po dołożeniu: 2 + x z 20 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zmiana liczby kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W pudełku jest $6$ kul czarnych i $5$ białych. Ile kul czarnych trzeba dołożyć, żeby prawdopodobieństwo wylosowania kuli czarnej było równe $\\frac23$?",
+   "solution": [
+    {
+     "explain": "Dokładamy $x$ czarnych. Rośnie góra i dół ułamka.",
+     "work": "$\\frac{6+x}{11+x}=\\frac23$"
+    },
+    {
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "work": "$11-6=5$, a ich szansa to $1-\\frac23=\\frac13$"
+    },
+    {
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "work": "$\\frac{5}{15}=\\frac13$, więc wszystkich jest $15$"
+    },
+    {
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "work": "$x=15-11=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $\\frac{5}{15}=\\frac13$, więc wszystkich jest $15$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest kul drugiego koloru?",
+     "explain": "Kul drugiego koloru nie przybywa. Zapisujemy ich udział.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile ma być wszystkich kul?",
+     "explain": "Z tego udziału liczymy, ile musi być wszystkich kul.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile kul trzeba dołożyć?",
+     "explain": "Odejmujemy tyle, ile było na początku.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Przed i po",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 6 z 11",
+       "po dołożeniu: 6 + x z 11 + x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zmiana liczby kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucamy raz monetą i raz sześcienną kostką. Oblicz prawdopodobieństwo, że wypadnie orzeł i liczba oczek większa od $4$.",
+   "solution": [
+    {
+     "explain": "Dwie kratki: moneta i kostka.",
+     "work": "$2\\cdot6=12$"
+    },
+    {
+     "explain": "Moneta: jedna możliwość. Kostka: $5$ lub $6$.",
+     "work": "$1\\cdot2=2$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{2}{12}=\\frac16$"
+    }
+   ],
+   "answer": "$\\frac16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1\\cdot2=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki: moneta i kostka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Moneta: jedna możliwość. Kostka: $5$ lub $6$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16666666666666666,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa rzędy kratek do uzupełnienia",
+    "panels": [
+     {
+      "type": "miejsca",
+      "miejsca": [
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "moneta"
+         },
+         {
+          "n": "?",
+          "top": "kostka"
+         }
+        ],
+        "label": "wszystkie"
+       },
+       {
+        "slots": [
+         {
+          "n": "?",
+          "top": "moneta"
+         },
+         {
+          "n": "?",
+          "top": "kostka"
+         }
+        ],
+        "label": "pasujące"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "mnozenie"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawdopodobieństwo i reguła mnożenia. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "klasyczne": {
+   "name": "Prawdopodobieństwo (karta CKE)",
+   "tex": "P(A)=\\frac{|A|}{|\\Omega|}",
+   "note": "liczba wyników, które **pasują**, podzielona przez liczbę **wszystkich** wyników. Wszystkie wyniki muszą być tak samo możliwe"
+  },
+  "przeciwne": {
+   "name": "Zdarzenie przeciwne (karta CKE)",
+   "tex": "P(A')=1-P(A)",
+   "note": "szansa, że coś się **nie** zdarzy, to $1$ minus szansa, że się zdarzy"
+  },
+  "mnozenie": {
+   "name": "Reguła mnożenia",
+   "tex": "n_1\\cdot n_2\\cdot\\ldots\\cdot n_k",
+   "note": "rysujesz kratki na kolejne miejsca, wpisujesz liczby możliwości i mnożysz"
+  },
+  "pary": {
+   "name": "Pary, gdy kolejność nie jest ważna",
+   "tex": "\\frac{n(n-1)}{2}",
+   "note": "wyciągasz dwie rzeczy naraz: parę liczysz raz, więc dzielisz przez $2$. Z $5$ rzeczy: $\\frac{5\\cdot4}2=10$"
+  }
+ }
+}

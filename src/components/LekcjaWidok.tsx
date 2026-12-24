@@ -131,7 +131,7 @@ export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zad
       );
     case "numeric":
       return (
-        <Liczbowe {...meta} tresc={tresc} odpowiedz={z.answer} wyjasnienie={<Md>{z.explanation}</Md>}
+        <Liczbowe {...meta} tresc={tresc} odpowiedz={z.answer} tolerancja={z.tolerance} wyjasnienie={<Md>{z.explanation}</Md>}
           odpowiedzTex={<Md inline>{z.answerLatex ?? String(z.answer)}</Md>} />
       );
     case "extended":

@@ -29,6 +29,16 @@ export function liczba(tekst: string): number | null {
   return Number.isFinite(x) ? x : null;
 }
 
+/** Liczba do pokazania w polu odpowiedzi: 0,25, a przy długim rozwinięciu ułamek zwykły, np. 5/36. */
+export function zapisLiczby(x: number) {
+  if (Math.abs(x * 1e4 - Math.round(x * 1e4)) >= 1e-6)
+    for (let m = 3; m <= 1000; m++) if (Math.abs(x * m - Math.round(x * m)) < 1e-9) return `${Math.round(x * m)}/${m}`;
+  return String(x).replace(".", ",");
+}
+
+/** Klawiatura telefonu: przy liczbie całkowitej cyfry, przy ułamku pełna, bo na klawiaturze z cyframi nie ma kreski „/”. */
+export const klawiatura = (x: number) => (Number.isInteger(x) ? "decimal" : "text");
+
 /** Czy liczba jest poprawna. Gdy wynik ma długie rozwinięcie (np. 256/3), wystarczy podać go do części setnych. */
 export function pasuje(x: number, e: { poprawna: number; tolerancja?: number }) {
   const skonczone = Math.abs(e.poprawna * 1e4 - Math.round(e.poprawna * 1e4)) < 1e-6;
@@ -94,8 +104,8 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
       ) : (
         <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={(ev) => { ev.preventDefault(); sprawdzLiczbe(); }}>
           {e.przed}
-          <input value={zamkniety && stan.wynik === "pokazane" ? String(e.poprawna).replace(".", ",") : wpis}
-            onChange={(ev) => setWpis(ev.target.value)} disabled={zamkniety} inputMode="decimal" aria-label={`Wynik kroku ${nr}`}
+          <input value={zamkniety && stan.wynik === "pokazane" ? zapisLiczby(e.poprawna) : wpis}
+            onChange={(ev) => setWpis(ev.target.value)} disabled={zamkniety} inputMode={klawiatura(e.poprawna)} aria-label={`Wynik kroku ${nr}`}
             className={`w-28 rounded-lg border-2 px-3 py-1.5 focus:border-indigo-500 focus:outline-none ${zamkniety ? "border-emerald-500 bg-emerald-50" : "border-slate-300 bg-white"}`} />
           {e.po}
           {!zamkniety && (

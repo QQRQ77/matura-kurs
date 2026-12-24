@@ -1,0 +1,3925 @@
+{
+ "schemaVersion": 1,
+ "id": "prawdopodobienstwo-mediana-dominanta",
+ "title": "Mediana i dominanta",
+ "module": {
+  "number": 12,
+  "title": "Rachunek prawdopodobieństwa i statystyka"
+ },
+ "estimatedMinutes": 55,
+ "ckeRequirements": [
+  "XII.2) znajduje medianę i dominantę"
+ ],
+ "examContext": "Mediana to środek, dominanta to najczęstsza liczba. Zadanie z nimi jest na maturze co roku, za 1 lub 2 punkty. Najwięcej osób traci punkty, bo zapomina ustawić liczby od najmniejszej do największej.",
+ "goals": [
+  "Znajdziesz medianę, gdy liczb jest nieparzyście i parzyście.",
+  "Wskażesz dominantę.",
+  "Znajdziesz brakującą liczbę, gdy znasz medianę.",
+  "Odróżnisz medianę, dominantę i średnią."
+ ],
+ "sections": [
+  {
+   "id": "nieparzyscie",
+   "title": "Mediana: liczba, która stoi w środku",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-nieparzyscie.svg",
+     "alt": "Pięć liczb pomieszanych i te same liczby ustawione rosnąco. Środkowa to 4.",
+     "caption": "Ustawiasz liczby jak dzieci według wzrostu. Mediana stoi pośrodku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pięcioro dzieci ustawia się od najniższego do najwyższego. Kto stoi **dokładnie w środku**? Wzrost tej osoby to **mediana**.\n\nZ liczbami robisz to samo:\n\n![Liczby 7, 2, 9, 4, 3 po ustawieniu: 2, 3, 4, 7, 9. Środkowa to 4. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-uklad-1.svg \"Najpierw ustaw, potem szukaj środka.\")![Liczby 7, 2, 9, 4, 3 po ustawieniu: 2, 3, 4, 7, 9. Środkowa to 4. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-uklad-2.svg)\n\n**Przepis:**\n\n1. **Ustaw** liczby od najmniejszej do największej. Żadnej nie zgub! Powtórki też wpisz.\n2. **Skreślaj** po jednej z lewej i z prawej.\n3. Ta, która zostanie w środku, to mediana.\n\n![Skreślamy 2 i 9, potem 3 i 7. Zostaje 4. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-skres-1.svg \"Zostaje ta w środku.\")![Skreślamy 2 i 9, potem 3 i 7. Zostaje 4. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-skres-2.svg)\n\nPo obu stronach mediany stoi **tyle samo** liczb. Tu po dwie.\n\n**Szybciej dla długiej listy:** dodaj $1$ do liczby danych i podziel przez $2$. Dla $5$ liczb: $(5+1):2=3$. Mediana ma numer $3$. Dla $15$ liczb: $16:2=8$, czyli numer $8$.",
+   "table": {
+    "headers": [
+     "Ile jest liczb",
+     "Numer środkowej",
+     "Po każdej stronie"
+    ],
+    "rows": [
+     [
+      "$5$",
+      "$3$",
+      "$2$"
+     ],
+     [
+      "$7$",
+      "$4$",
+      "$3$"
+     ],
+     [
+      "$9$",
+      "$5$",
+      "$4$"
+     ],
+     [
+      "$15$",
+      "$8$",
+      "$7$"
+     ]
+    ]
+   },
+   "widget": "mediana-kolejka",
+   "aiPrompts": [
+    {
+     "label": "Mediana na wzroście",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi medianę na przykładzie dzieci ustawionych według wzrostu. Potem daj mi 4 krótkie listy z nieparzystą liczbą danych, pomieszane."
+    },
+    {
+     "label": "Numer środka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi, ile jest danych, a ja mówię, który numer ma środkowa. Zacznij od 5, 7, 11, potem większe liczby."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Najpierw **ustaw liczby rosnąco**. Środek pomieszanej listy to nie jest mediana."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Jaka jest mediana liczb $8,1,5$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "8",
+         "1",
+         "5"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$8$",
+      "$5$",
+      "$\\frac{14}3$"
+     ],
+     "answer": 2,
+     "explanation": "Ustawiamy: $1,5,8$. W środku stoi $5$. Nie bierz środkowej z pomieszanej listy."
+    },
+    {
+     "id": "q1-2",
+     "question": "Jaka jest mediana liczb $3,3,9,1,7$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "3",
+         "3",
+         "9",
+         "1",
+         "7"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$3$",
+      "$7$",
+      "$4{,}6$"
+     ],
+     "answer": 1,
+     "explanation": "Ustawiamy: $1,3,3,7,9$. Trzecia liczba to $3$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Danych jest $11$ i są ustawione rosnąco. Który numer ma mediana?",
+     "options": [
+      "$6$",
+      "$5$",
+      "$11$",
+      "$5{,}5$"
+     ],
+     "answer": 0,
+     "explanation": "$(11+1):2=6$. Po obu stronach stoi po $5$ liczb."
+    }
+   ]
+  },
+  {
+   "id": "parzyscie",
+   "title": "Mediana, gdy liczb jest parzyście",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-parzyscie.svg",
+     "alt": "Sześć liczb ustawionych rosnąco, w środku 4 i 8. Mediana to 6.",
+     "caption": "Gdy w środku stoją dwie liczby, mediana leży w połowie drogi między nimi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Teraz dzieci jest sześcioro. W środku stoją **dwie** osoby. Co robić? Bierzesz obie i liczysz ich **średnią**.\n\n![Liczby 1, 3, 4, 8, 9, 9. Środkowe to 4 i 8, ich średnia to 6. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-dwie-1.svg \"Dwie w środku? Weź liczbę dokładnie pomiędzy nimi.\")![Liczby 1, 3, 4, 8, 9, 9. Środkowe to 4 i 8, ich średnia to 6. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-dwie-2.svg)\n\nMediana to $6$, chociaż na liście nie ma szóstki. To normalne!\n\n**Przepis:**\n\n1. Ustaw liczby rosnąco.\n2. Znajdź **dwie** środkowe.\n3. Dodaj je i podziel przez $2$.\n\nGdy obie środkowe są takie same, nie musisz liczyć. Dla $2,5,5,7$ mediana to $5$.\n\n**Numery środkowych:** dla $6$ liczb to $3$ i $4$. Dla $20$ liczb to $10$ i $11$. Dzielisz liczbę danych przez $2$ i bierzesz ten numer oraz następny.",
+   "table": {
+    "headers": [
+     "Ile jest liczb",
+     "Numery środkowych",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "$4$",
+      "$2$ i $3$",
+      "średnia tych dwóch"
+     ],
+     [
+      "$6$",
+      "$3$ i $4$",
+      "średnia tych dwóch"
+     ],
+     [
+      "$20$",
+      "$10$ i $11$",
+      "średnia tych dwóch"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Parzyście i nieparzyście",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi na zmianę listy z parzystą i nieparzystą liczbą danych. Najpierw mówię, ile liczb stoi w środku, a potem liczę medianę. 6 rund."
+    },
+    {
+     "label": "Połowa drogi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poćwicz ze mną liczenie liczby w połowie drogi między dwiema innymi: 4 i 8, 5 i 8, 2 i 11 i tak dalej."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Parzyście danych: mediana to **średnia dwóch środkowych**. Nie wybieraj jednej z nich."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Jaka jest mediana liczb $2,4,7,9$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "2",
+         "4",
+         "7",
+         "9"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$7$",
+      "$11$",
+      "$5{,}5$"
+     ],
+     "answer": 3,
+     "explanation": "$(4+7):2=5{,}5$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jaka jest mediana liczb $6,1,6,10$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "6",
+         "1",
+         "6",
+         "10"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$3{,}5$",
+      "$6$",
+      "$5{,}75$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "Ustawiamy: $1,6,6,10$. Obie środkowe to $6$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Danych jest $30$ i są ustawione rosnąco. Które numery stoją w środku?",
+     "options": [
+      "$14$ i $15$",
+      "$15$ i $16$",
+      "tylko $15$",
+      "$29$ i $30$"
+     ],
+     "answer": 1,
+     "explanation": "$30:2=15$. Bierzesz numer $15$ i następny."
+    }
+   ]
+  },
+  {
+   "id": "dominanta",
+   "title": "Dominanta: najczęstsza liczba",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-dominanta.svg",
+     "alt": "Liczby 5, 3, 5, 1, 5, 3. Piątka występuje trzy razy.",
+     "caption": "Dominanta to liczba, która pojawia się najwięcej razy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W sklepie sprzedano $10$ par butów. Jakiego rozmiaru zamówić najwięcej? Tego, który **najczęściej** kupują ludzie. To jest **dominanta**.\n\n![Sprzedane buty: rozmiar 36 jedna para, 37 dwie, 38 cztery, 39 dwie, 40 jedna.](/rysunki/statystyka/s-stat-mediana-dom-1.svg \"Dominanta to rozmiar 38, a nie liczba 4.\")\n\nUwaga na najczęstszą pomyłkę: dominanta to **rozmiar** ($38$), a nie liczba par ($4$). Pytamy „co?”, a nie „ile razy?”.\n\nNie musisz niczego ustawiać. Wystarczy policzyć powtórki.\n\n**Co jeszcze warto wiedzieć:**\n\n- Dominanta może być jedna albo może być ich kilka. Dla $1,1,4,4,9$ są dwie: $1$ i $4$.\n- Gdy wszystkie liczby są różne, zwykle mówimy, że dominanty **nie ma**.",
+   "table": {
+    "headers": [
+     "Dane",
+     "Dominanta",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$2,2,2,7$",
+      "$2$",
+      "jest trzy razy"
+     ],
+     [
+      "$1,1,4,4,9$",
+      "$1$ i $4$",
+      "obie po dwa razy"
+     ],
+     [
+      "$3,5,8$",
+      "nie ma",
+      "każda jest raz"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Średnia, mediana, dominanta",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi krótkie listy 5–7 liczb. Dla każdej podaję dominantę, medianę i średnią. Sprawdzaj każdą odpowiedź osobno."
+    },
+    {
+     "label": "Zapamiętać trzy słowa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi wymyślić skojarzenia, żeby nie mylić średniej, mediany i dominanty. Potem przepytaj mnie z 5 przykładów."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dominanta to liczba, która powtarza się **najczęściej**. Podajesz **tę liczbę**, a nie ile razy wystąpiła."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Jaka jest dominanta liczb $4,2,4,8,2,4$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "4",
+         "2",
+         "4",
+         "8",
+         "2",
+         "4"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$8$",
+      "$2$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "Czwórka jest trzy razy, najwięcej. Liczba $3$ mówi tylko, ile razy."
+    },
+    {
+     "id": "q3-2",
+     "question": "Oceny ze sprawdzianu: $2,3,3,5,5,5,1$. Jaka jest dominanta?",
+     "sketch": {
+      "alt": "Oceny",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "2",
+         "3",
+         "3",
+         "5",
+         "5",
+         "5",
+         "1"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$\\frac{24}7$",
+      "$5$",
+      "$1$"
+     ],
+     "answer": 2,
+     "explanation": "Piątka pojawia się trzy razy."
+    },
+    {
+     "id": "q3-3",
+     "question": "Do liczb $1,2,2,6,6$ dopisujesz jedną liczbę. Jaką, żeby jedyną dominantą była $6$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "1",
+         "2",
+         "2",
+         "6",
+         "6",
+         "?"
+        ],
+        "wyroznione": [
+         5
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2$",
+      "$6$",
+      "$1$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "Wtedy szóstka będzie trzy razy, a dwójka tylko dwa."
+    }
+   ]
+  },
+  {
+   "id": "niewiadoma",
+   "title": "Znasz medianę, szukasz liczby",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-niewiadoma.svg",
+     "alt": "Sześć liczb z niewiadomą x na trzecim miejscu. Mediana 8 daje x plus 10 równa się 16.",
+     "caption": "Liczby są już ustawione. Patrzysz tylko na środek."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Liczby $3,\\ 5,\\ x,\\ 10,\\ 12,\\ 15$ są ustawione od najmniejszej do największej. Mediana jest równa $8$. Ile to $x$?\n\n![Liczby 3, 5, x, 10, 12, 15 z medianą 8. Stąd x równa się 6. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-nie-1.svg \"Środkowe to x i 10. Ich średnia to 8.\")![Liczby 3, 5, x, 10, 12, 15 z medianą 8. Stąd x równa się 6. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-nie-2.svg)\n\nZobacz: liczby $3,5,12$ i $15$ **w ogóle nie są potrzebne**. W medianie liczy się tylko środek.\n\n**Sprawdź na końcu:** czy $x=6$ pasuje na swoje miejsce? Tak, bo $5\\le6\\le10$.\n\n**A gdy mediana to jedna środkowa liczba?** Liczby $2,4,x,9,11$ są ustawione i mediana to $7$. Wtedy od razu $x=7$.\n\n**Średnia i mediana razem.** Czasem najpierw liczysz brakującą liczbę ze średniej, a dopiero potem ustawiasz wszystko i szukasz mediany. To dwa zadania w jednym.",
+   "table": {
+    "headers": [
+     "Co jest dane",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "parzyście liczb, mediana $m$",
+      "suma dwóch środkowych $=2\\cdot m$"
+     ],
+     [
+      "nieparzyście liczb, mediana $m$",
+      "środkowa liczba to $m$"
+     ],
+     [
+      "średnia i brakująca liczba",
+      "najpierw suma, potem ustawianie"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Mediana z x",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania, w których liczby są ustawione rosnąco, jedna to x, a mediana jest znana. Sprawdzaj, czy x pasuje na swoje miejsce."
+    },
+    {
+     "label": "Średnia, a potem mediana",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania: ze średniej liczę brakującą liczbę, a potem szukam mediany. Prowadź mnie po jednym kroku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Suma dwóch środkowych liczb to **dwa razy mediana**. Reszty liczb nie używasz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Liczby $1,x,8,20$ są ustawione rosnąco, a mediana to $6$. Ile to $x$?",
+     "sketch": {
+      "alt": "Dane ustawione rosnąco",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "1",
+         "x",
+         "8",
+         "20"
+        ],
+        "wyroznione": [
+         1
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$6$",
+      "$2$",
+      "$7$"
+     ],
+     "answer": 0,
+     "explanation": "$x+8=12$, więc $x=4$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Liczby $2,5,x,9,30$ są ustawione rosnąco, a mediana to $8$. Ile to $x$?",
+     "sketch": {
+      "alt": "Dane ustawione rosnąco",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "2",
+         "5",
+         "x",
+         "9",
+         "30"
+        ],
+        "wyroznione": [
+         2
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$7$",
+      "$9{,}5$",
+      "$8$",
+      "$16$"
+     ],
+     "answer": 2,
+     "explanation": "Liczb jest pięć. Środkowa to właśnie $x$."
+    },
+    {
+     "id": "q4-3",
+     "question": "W zestawie $1,4,6,9$ zmieniasz $9$ na $900$. Co się stanie z medianą?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "1",
+         "4",
+         "6",
+         "9"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "bardzo wzrośnie",
+      "będzie równa $900$",
+      "nic, dalej jest $5$",
+      "zmaleje"
+     ],
+     "answer": 2,
+     "explanation": "Środkowe to dalej $4$ i $6$. Mediana nie patrzy na brzegi."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: kto jest „zwykły”?",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-ciekawostki.svg",
+     "alt": "Pięć słupków zarobków, średnia 12, mediana 5.",
+     "caption": "Średnia skacze przez jedną osobę. Mediana pokazuje kogoś ze środka."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Zarobki w Polsce.** W wiadomościach podają średnią płacę. Większość osób zarabia **mniej** niż średnia! Dlaczego? Bo kilka bardzo wysokich pensji podnosi średnią.\n\n![Zarobki 4, 5, 5, 6 i 40 tysięcy. Mediana 5, średnia 12.](/rysunki/statystyka/s-stat-mediana-ulica-1.svg \"Mediana nie boi się jednej wielkiej liczby.\")\n\nDlatego urzędy podają też **medianę** zarobków: połowa osób zarabia tyle lub mniej, a połowa tyle lub więcej.\n\n**Dominanta w sklepie.** Producent butów nie szyje najwięcej butów w średnim rozmiarze $40{,}3$. Szyje najwięcej w rozmiarze, który **najczęściej** ktoś kupuje.\n\n**Imiona.** Średniego imienia nie da się policzyć. Mediany też nie. Ale dominantę tak: to najpopularniejsze imię! Dominanta działa nawet wtedy, gdy dane nie są liczbami.",
+   "aiPrompts": [
+    {
+     "label": "Średnia czy mediana?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 4 sytuacje z życia (ceny mieszkań, zarobki, oceny, wzrost). Ja mówię, czy lepiej podać średnią, medianę czy dominantę, i dlaczego."
+    },
+    {
+     "label": "Jedna wielka liczba",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na 3 krótkich listach, jak jedna bardzo duża liczba zmienia średnią, a jak medianę."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Co mówi zdanie: „Mediana zarobków to $6000$ zł”?",
+     "options": [
+      "połowa osób zarabia $6000$ zł lub mniej",
+      "wszyscy zarabiają $6000$ zł",
+      "najwięcej osób zarabia $6000$ zł",
+      "najwyższa pensja to $6000$ zł"
+     ],
+     "answer": 0,
+     "explanation": "Mediana dzieli ustawione dane na dwie połowy."
+    },
+    {
+     "id": "q5-2",
+     "question": "Najczęściej wybierany smak lodów w ankiecie to…",
+     "options": [
+      "mediana",
+      "średnia",
+      "suma",
+      "dominanta"
+     ],
+     "answer": 3,
+     "explanation": "Najczęstszy znaczy dominanta. Smaków nie da się dodać ani ustawić rosnąco."
+    },
+    {
+     "id": "q5-3",
+     "question": "W bloku mieszka $5$ osób. Jedna z nich wygrywa milion. Co prawie się **nie** zmieni?",
+     "options": [
+      "średnia pieniędzy",
+      "suma pieniędzy",
+      "mediana pieniędzy",
+      "największa kwota"
+     ],
+     "answer": 2,
+     "explanation": "Mediana patrzy na osobę ze środka."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/stat-mediana-pulapki.svg",
+     "alt": "Źle: jedna piątka zgubiona. Dobrze: obie piątki przepisane.",
+     "caption": "Przy ustawianiu przepisz wszystkie liczby, także powtórki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: 2. Dobrze: po ustawieniu mediana to 7. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-z1-1.svg \"Środek pomieszanej listy to pułapka.\")![Źle: 2. Dobrze: po ustawieniu mediana to 7. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-z1-2.svg)\n\n![Źle: 3. Dobrze: 5. Część 1 z 2.](/rysunki/statystyka/s-stat-mediana-z2-1.svg \"Pytamy „która liczba”, a nie „ile razy”.\")![Źle: 3. Dobrze: 5. Część 2 z 2.](/rysunki/statystyka/s-stat-mediana-z2-2.svg)\n\n1. **Brak ustawienia.** Zawsze najpierw od najmniejszej do największej.\n2. **Zgubione powtórki.** Policz liczby przed ustawieniem i po nim. Ma być tyle samo.\n3. **Jedna z dwóch środkowych.** Gdy liczb jest parzyście, liczysz ich średnią.\n4. **Dominanta jako „ile razy”.** Podaj liczbę z listy.\n5. **Mylenie słów.** Średnia: podziel po równo. Mediana: środek. Dominanta: najczęstsza.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "mediana $3,1,8$ to $1$",
+      "$3$",
+      "po ustawieniu: $1,3,8$"
+     ],
+     [
+      "mediana $2,4,6,8$ to $4$",
+      "$5$",
+      "średnia z $4$ i $6$"
+     ],
+     [
+      "mediana to średnia",
+      "to dwie różne liczby",
+      "średnia używa wszystkich liczb"
+     ],
+     [
+      "dominanta $1,7,7$ to $2$",
+      "$7$",
+      "siódemka jest najczęściej"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu z medianą lub dominantą, czasem z błędem (brak ustawienia, zgubiona powtórka, zła środkowa). Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: mediana i dominanta zestawu danych. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD: mediana nieparzyście, mediana parzyście, dominanta, mediana z x, średnia czy mediana. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Jaka jest mediana liczb $9,1,4,2$?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "9",
+         "1",
+         "4",
+         "2"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2{,}5$",
+      "$3$",
+      "$4$",
+      "$2$"
+     ],
+     "answer": 1,
+     "explanation": "Ustawiamy: $1,2,4,9$. $(2+4):2=3$. Wynik $2{,}5$ to środek pomieszanej listy."
+    },
+    {
+     "id": "q6-2",
+     "question": "Liczby $2,2,3,5,8$. Które zdanie jest prawdziwe?",
+     "sketch": {
+      "alt": "Dane",
+      "panels": [
+       {
+        "type": "liczby",
+        "lines": [
+         "2",
+         "2",
+         "3",
+         "5",
+         "8"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "dominanta to $3$, a mediana to $2$",
+      "dominanta i mediana to $2$",
+      "dominanta to $8$, a mediana to $4$",
+      "dominanta to $2$, a mediana to $3$"
+     ],
+     "answer": 3,
+     "explanation": "Najczęstsza jest dwójka. Trzecia z pięciu liczb to $3$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Danych jest $7$. Ustawiasz je i zostaje Ci $6$ liczb. Co się stało?",
+     "options": [
+      "nic, tak ma być",
+      "mediana jest skreślona",
+      "trzeba dopisać zero",
+      "zgubiła się powtórzona liczba"
+     ],
+     "answer": 3,
+     "explanation": "Każda dana musi zostać, także powtórki."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Mediana pięciu liczb",
+   "problem": "Oblicz medianę liczb $12,5,8,20,3$.",
+   "steps": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$3$, $5$, $8$, $12$, $20$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $8$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=8$"
+    }
+   ],
+   "answer": "$8$",
+   "sketch": {
+    "alt": "Dane ułożone rosnąco, środek na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "5",
+       "8",
+       "12",
+       "20"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Mediana sześciu liczb",
+   "problem": "Oblicz medianę liczb $4,10,1,7,4,8$.",
+   "steps": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$1$, $4$, $4$, $7$, $8$, $10$"
+    },
+    {
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "work": "środek: $4$ i $7$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(4+7):2=5{,}5$"
+    }
+   ],
+   "answer": "$5{,}5$",
+   "sketch": {
+    "alt": "Dane ułożone rosnąco, środek na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "4",
+       "4",
+       "7",
+       "8",
+       "10"
+      ],
+      "wyroznione": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Dominanta",
+   "problem": "Zapytano $9$ osób, ile mają rodzeństwa. Odpowiedzi: $1,0,2,1,3,1,0,1,2$. Podaj dominantę.",
+   "steps": [
+    {
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "work": "$0$: 2 razy; $1$: 4 razy; $2$: 2 razy; $3$: 1 raz"
+    },
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "dominanta: $1$"
+    }
+   ],
+   "answer": "$1$",
+   "sketch": {
+    "alt": "Najczęstsza na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "0",
+       "0",
+       "1",
+       "1",
+       "1",
+       "1",
+       "2",
+       "2",
+       "3"
+      ],
+      "wyroznione": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dominanta i mediana razem",
+   "problem": "Punkty zdobyte w ośmiu rzutach do tarczy: $5,8,9,8,2,6,8,5$. Podaj dominantę i medianę.",
+   "steps": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$8$ występuje najwięcej razy: $3$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$2$, $5$, $5$, $6$, $8$, $8$, $8$, $9$"
+    },
+    {
+     "explain": "Liczb jest $8$, czyli parzyście. Środkowe są dwie: numer $4$ i $5$.",
+     "work": "środek: $6$ i $8$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(6+8):2=7$"
+    }
+   ],
+   "answer": "dominanta: $8$, mediana: $7$",
+   "sketch": {
+    "alt": "Dane ułożone rosnąco, środek na pomarańczowo",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "5",
+       "5",
+       "6",
+       "8",
+       "8",
+       "8",
+       "9"
+      ],
+      "wyroznione": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Mediana z iksem",
+   "problem": "Liczby $2,\\ 4,\\ x,\\ 11,\\ 13,\\ 20$ są ustawione od najmniejszej do największej. Mediana jest równa $9$. Oblicz $x$.",
+   "steps": [
+    {
+     "explain": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$.",
+     "work": "środek: $x$ i $11$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$x+11=2\\cdot9=18$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=18-11=7$"
+    }
+   ],
+   "answer": "$7$",
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "4",
+       "x",
+       "11",
+       "13",
+       "20"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Najpierw średnia, potem mediana",
+   "problem": "Średnia arytmetyczna liczb $3,\\ 9,\\ x,\\ 4,\\ 12$ jest równa $7$. Oblicz medianę tych pięciu liczb.",
+   "steps": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$7\\cdot5=35$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=35-28=7$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$3$, $4$, $7$, $9$, $12$"
+    },
+    {
+     "explain": "Szukamy środka.",
+     "work": "mediana: $7$"
+    }
+   ],
+   "answer": "$7$",
+   "sketch": {
+    "alt": "Dane ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "4",
+       "7",
+       "9",
+       "12"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Mediana liczb $6,2,9,4,11$ jest równa",
+   "options": {
+    "A": "$9$",
+    "B": "$6$",
+    "C": "$6{,}4$",
+    "D": "$7$"
+   },
+   "answer": "B",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $2$, $4$, $6$, $9$, $11$. Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$. Środek: $6$. Ta środkowa liczba to mediana. $M=6$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "6",
+       "2",
+       "9",
+       "4",
+       "11"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $7,3,3,10,1,5,8$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $1$, $3$, $3$, $5$, $7$, $8$, $10$. Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$. Środek: $5$. Ta środkowa liczba to mediana. $M=5$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "7",
+       "3",
+       "3",
+       "10",
+       "1",
+       "5",
+       "8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Mediana liczb $8,3,5,12$ jest równa",
+   "options": {
+    "A": "$6{,}5$",
+    "B": "$4$",
+    "C": "$7$",
+    "D": "$5$"
+   },
+   "answer": "A",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $3$, $5$, $8$, $12$. Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$. Środek: $5$ i $8$. Mediana to średnia dwóch środkowych liczb. $(5+8):2=6{,}5$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "8",
+       "3",
+       "5",
+       "12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $15,20,10,25,30,10$.",
+   "answer": 17.5,
+   "answerLatex": "$17{,}5$",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $10$, $10$, $15$, $20$, $25$, $30$. Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$. Środek: $15$ i $20$. Mediana to średnia dwóch środkowych liczb. $(15+20):2=17{,}5$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "15",
+       "20",
+       "10",
+       "25",
+       "30",
+       "10"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dominanta liczb $7,6,7,1,6,7,4$ jest równa",
+   "options": {
+    "A": "$3$",
+    "B": "$6$",
+    "C": "$1$",
+    "D": "$7$"
+   },
+   "answer": "D",
+   "explanation": "Liczymy, ile razy występuje każda liczba. $1$: 1 raz; $4$: 1 raz; $6$: 2 razy; $7$: 3 razy. Dominanta to liczba, która występuje najczęściej. Dominanta: $7$.",
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "7",
+       "6",
+       "7",
+       "1",
+       "6",
+       "7",
+       "4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Temperatura w południe w kolejne dni: $18,21,19,21,17,21,18$ stopni. Podaj dominantę.",
+   "answer": 21,
+   "answerLatex": "$21$",
+   "explanation": "Liczymy, ile razy występuje każda liczba. $17$: 1 raz; $18$: 2 razy; $19$: 1 raz; $21$: 3 razy. Dominanta to liczba, która występuje najczęściej. Dominanta: $21$.",
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "18",
+       "21",
+       "19",
+       "21",
+       "17",
+       "21",
+       "18"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Mediana liczb $-3,5,0,-1,4$ jest równa",
+   "options": {
+    "A": "$1$",
+    "B": "$-1$",
+    "C": "$0$",
+    "D": "$2$"
+   },
+   "answer": "C",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $-3$, $-1$, $0$, $4$, $5$. Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$. Środek: $0$. Ta środkowa liczba to mediana. $M=0$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "−3",
+       "5",
+       "0",
+       "−1",
+       "4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Czasy biegu na $100$ m to: $14{,}2;\\ 13{,}8;\\ 15{,}1;\\ 14{,}6$ sekundy. Oblicz medianę czasów.",
+   "answer": 14.4,
+   "answerLatex": "$14{,}4$ s",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $13{,}8$, $14{,}2$, $14{,}6$, $15{,}1$. Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$. Środek: $14{,}2$ i $14{,}6$. Mediana to średnia dwóch środkowych liczb. $(14{,}2+14{,}6):2=14{,}4$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "14,2",
+       "13,8",
+       "15,1",
+       "14,6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczby $1,\\ 5,\\ x,\\ 9,\\ 12,\\ 14$ są ustawione od najmniejszej do największej. Mediana jest równa $8$. Liczba $x$ jest równa",
+   "options": {
+    "A": "$7$",
+    "B": "$8$",
+    "C": "$6$",
+    "D": "$16$"
+   },
+   "answer": "A",
+   "explanation": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$. Środek: $x$ i $9$. Mediana to średnia środkowych, więc ich suma to dwa razy mediana. $x+9=2\\cdot8=16$. Odejmujemy znaną liczbę. $x=16-9=7$.",
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "5",
+       "x",
+       "9",
+       "12",
+       "14"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczby $3,\\ 6,\\ x,\\ 20$ są ustawione od najmniejszej do największej. Mediana jest równa $7$. Oblicz $x$.",
+   "answer": 8,
+   "answerLatex": "$8$",
+   "explanation": "Liczb jest $4$, więc środkowe mają numery $2$ i $3$. Środek: $6$ i $x$. Mediana to średnia środkowych, więc ich suma to dwa razy mediana. $6+x=2\\cdot7=14$. Odejmujemy znaną liczbę. $x=14-6=8$.",
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "6",
+       "x",
+       "20"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Mediana liczb $2,2,2,9,10,10$ jest równa",
+   "options": {
+    "A": "$5{,}5$",
+    "B": "$2$",
+    "C": "$9$",
+    "D": "$6{,}5$"
+   },
+   "answer": "A",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $2$, $2$, $2$, $9$, $10$, $10$. Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$. Środek: $2$ i $9$. Mediana to średnia dwóch środkowych liczb. $(2+9):2=5{,}5$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "2",
+       "2",
+       "9",
+       "10",
+       "10"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W ciągu $7$ dni sprzedano kolejno $30,42,28,35,50,28,41$ lodów. Oblicz medianę.",
+   "answer": 35,
+   "answerLatex": "$35$",
+   "explanation": "Ustawiamy liczby od najmniejszej do największej. $28$, $28$, $30$, $35$, $41$, $42$, $50$. Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$. Środek: $35$. Ta środkowa liczba to mediana. $M=35$.",
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "30",
+       "42",
+       "28",
+       "35",
+       "50",
+       "28",
+       "41"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $1,\\ x,\\ 8,\\ 3$ jest równa $5$. Mediana tych czterech liczb jest równa",
+   "options": {
+    "A": "$5$",
+    "B": "$8$",
+    "C": "$5{,}5$",
+    "D": "$6{,}5$"
+   },
+   "answer": "C",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb. $5\\cdot4=20$. Odejmujemy liczby, które znamy. $x=20-12=8$. Ustawiamy wszystkie liczby rosnąco, razem z $x$. $1$, $3$, $8$, $8$. W środku stoją dwie liczby. Liczymy ich średnią. $(3+8):2=5{,}5$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $10,\\ 2,\\ x,\\ 6,\\ 5$ jest równa $6$. Oblicz medianę tych pięciu liczb.",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Ze średniej liczymy sumę wszystkich liczb. $6\\cdot5=30$. Odejmujemy liczby, które znamy. $x=30-23=7$. Ustawiamy wszystkie liczby rosnąco, razem z $x$. $2$, $5$, $6$, $7$, $10$. Szukamy środka. Mediana: $6$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Liczba osób w kolejnych $10$ autobusach: $12,15,9,15,20,11,15,8,9,17$. Podaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$15$ występuje najwięcej razy: $3$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$8$, $9$, $9$, $11$, $12$, $15$, $15$, $15$, $17$, $20$"
+    },
+    {
+     "explain": "Liczb jest $10$, czyli parzyście. Środkowe są dwie: numer $5$ i $6$.",
+     "work": "środek: $12$ i $15$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(12+15):2=13{,}5$"
+    }
+   ],
+   "answer": "dominanta: $15$, mediana: $13{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $15$ występuje najwięcej razy: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $15$, mediana: $13{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $10$, czyli parzyście. Środkowe są dwie: numer $5$ i $6$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 13.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 15
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 13.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "12",
+       "15",
+       "9",
+       "15",
+       "20",
+       "11",
+       "15",
+       "8",
+       "9",
+       "17"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna sześciu liczb $4,\\ 7,\\ x,\\ 1,\\ 10,\\ 5$ jest równa $6$. Oblicz medianę tych liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$6\\cdot6=36$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=36-27=9$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$1$, $4$, $5$, $7$, $9$, $10$"
+    },
+    {
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "work": "$(5+7):2=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=36-27=9$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $1,\\ 2,\\ 6,\\ x,\\ 15,\\ 20$ są ustawione od najmniejszej do największej. Mediana jest równa $7{,}5$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$.",
+     "work": "środek: $6$ i $x$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$6+x=2\\cdot7{,}5=15$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=15-6=9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6+x=2\\cdot7{,}5=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "2",
+       "6",
+       "x",
+       "15",
+       "20"
+      ],
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $3,8,1,9,5$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$1$, $3$, $5$, $8$, $9$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $5$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "8",
+       "1",
+       "9",
+       "5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $11,4,6,6,20,2,9$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$2$, $4$, $6$, $6$, $9$, $11$, $20$"
+    },
+    {
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "work": "środek: $6$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "11",
+       "4",
+       "6",
+       "6",
+       "20",
+       "2",
+       "9"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $5,1,7,2$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$1$, $2$, $5$, $7$"
+    },
+    {
+     "explain": "Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$.",
+     "work": "środek: $2$ i $5$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(2+5):2=3{,}5$"
+    }
+   ],
+   "answer": "$3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $2$ i $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "5",
+       "1",
+       "7",
+       "2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $14,9,9,3,12,10$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$3$, $9$, $9$, $10$, $12$, $14$"
+    },
+    {
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "work": "środek: $9$ i $10$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(9+10):2=9{,}5$"
+    }
+   ],
+   "answer": "$9{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $9$ i $10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 9.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "14",
+       "9",
+       "9",
+       "3",
+       "12",
+       "10"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $0,6,2,0,8,1$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$0$, $0$, $1$, $2$, $6$, $8$"
+    },
+    {
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "work": "środek: $1$ i $2$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(1+2):2=1{,}5$"
+    }
+   ],
+   "answer": "$1{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $1$ i $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "0",
+       "6",
+       "2",
+       "0",
+       "8",
+       "1"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $21,25,19,30,22$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$19$, $21$, $22$, $25$, $30$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $22$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=22$"
+    }
+   ],
+   "answer": "$22$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $22$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $22$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 22
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "21",
+       "25",
+       "19",
+       "30",
+       "22"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $4,4,1,4,10,12,13$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$1$, $4$, $4$, $4$, $10$, $12$, $13$"
+    },
+    {
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "work": "środek: $4$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "4",
+       "1",
+       "4",
+       "10",
+       "12",
+       "13"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $100,80,95,60$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$60$, $80$, $95$, $100$"
+    },
+    {
+     "explain": "Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$.",
+     "work": "środek: $80$ i $95$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(80+95):2=87{,}5$"
+    }
+   ],
+   "answer": "$87{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $80$ i $95$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $87{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $4$, czyli parzyście. Środkowe są dwie: numer $2$ i $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 87.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "100",
+       "80",
+       "95",
+       "60"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oblicz medianę liczb $-5,2,-1,6,0$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$-5$, $-1$, $0$, $2$, $6$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $0$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=0$"
+    }
+   ],
+   "answer": "$0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "−5",
+       "2",
+       "−1",
+       "6",
+       "0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wzrost pięciu osób: $172,160,181,168,175$ cm. Oblicz medianę.",
+   "solution": [
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$160$, $168$, $172$, $175$, $181$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $172$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=172$"
+    }
+   ],
+   "answer": "$172$ cm",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: środek: $172$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $172$ cm."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 172
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "172",
+       "160",
+       "181",
+       "168",
+       "175"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Podaj dominantę liczb $5,2,5,9,2,5$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "work": "$2$: 2 razy; $5$: 3 razy; $9$: 1 raz"
+    },
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "dominanta: $5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2$: 2 razy; $5$: 3 razy; $9$: 1 raz."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy występuje najczęstsza liczba?",
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Która to liczba?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "5",
+       "2",
+       "5",
+       "9",
+       "2",
+       "5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Podaj dominantę ocen $4,3,4,2,3,4,6$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "work": "$2$: 1 raz; $3$: 2 razy; $4$: 3 razy; $6$: 1 raz"
+    },
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "dominanta: $4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2$: 1 raz; $3$: 2 razy; $4$: 3 razy; $6$: 1 raz."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy występuje najczęstsza liczba?",
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Która to liczba?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "3",
+       "4",
+       "2",
+       "3",
+       "4",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Numery butów sprzedanych jednego dnia: $38,40,39,38,41,38,40$. Podaj dominantę.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "work": "$38$: 3 razy; $39$: 1 raz; $40$: 2 razy; $41$: 1 raz"
+    },
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "dominanta: $38$"
+    }
+   ],
+   "answer": "$38$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $38$: 3 razy; $39$: 1 raz; $40$: 2 razy; $41$: 1 raz."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $38$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy występuje najczęstsza liczba?",
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Która to liczba?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 38
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "38",
+       "40",
+       "39",
+       "38",
+       "41",
+       "38",
+       "40"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Podaj dominantę liczb $0,1,0,3,1,0,0,2$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "work": "$0$: 4 razy; $1$: 2 razy; $2$: 1 raz; $3$: 1 raz"
+    },
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "dominanta: $0$"
+    }
+   ],
+   "answer": "$0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $0$: 4 razy; $1$: 2 razy; $2$: 1 raz; $3$: 1 raz."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy występuje najczęstsza liczba?",
+     "explain": "Liczymy, ile razy występuje każda liczba.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Która to liczba?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Dane",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "0",
+       "1",
+       "0",
+       "3",
+       "1",
+       "0",
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Podaj dominantę i medianę liczb $3,7,3,9,5$.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$3$ występuje najwięcej razy: $2$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$3$, $3$, $5$, $7$, $9$"
+    },
+    {
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "work": "środek: $5$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=5$"
+    }
+   ],
+   "answer": "dominanta: $3$, mediana: $5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $3$ występuje najwięcej razy: $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $3$, mediana: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $5$, czyli nieparzyście. Środkowa jest jedna: numer $3$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 3
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "3",
+       "7",
+       "3",
+       "9",
+       "5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Podaj dominantę i medianę liczb $6,1,6,8,3,6,2,4$.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$6$ występuje najwięcej razy: $3$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$1$, $2$, $3$, $4$, $6$, $6$, $6$, $8$"
+    },
+    {
+     "explain": "Liczb jest $8$, czyli parzyście. Środkowe są dwie: numer $4$ i $5$.",
+     "work": "środek: $4$ i $6$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(4+6):2=5$"
+    }
+   ],
+   "answer": "dominanta: $6$, mediana: $5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6$ występuje najwięcej razy: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $6$, mediana: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $8$, czyli parzyście. Środkowe są dwie: numer $4$ i $5$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 6
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "6",
+       "1",
+       "6",
+       "8",
+       "3",
+       "6",
+       "2",
+       "4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Oceny Oli: $5,3,4,5,2,5,4$. Podaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$5$ występuje najwięcej razy: $3$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$2$, $3$, $4$, $4$, $5$, $5$, $5$"
+    },
+    {
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "work": "środek: $4$"
+    },
+    {
+     "explain": "Ta środkowa liczba to mediana.",
+     "work": "$M=4$"
+    }
+   ],
+   "answer": "dominanta: $5$, mediana: $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5$ występuje najwięcej razy: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $5$, mediana: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Która liczba stoi na środku?",
+     "explain": "Liczb jest $7$, czyli nieparzyście. Środkowa jest jedna: numer $4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 5
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "5",
+       "3",
+       "4",
+       "5",
+       "2",
+       "5",
+       "4"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Liczba goli w $6$ meczach: $1,0,4,1,3,2$. Podaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$1$ występuje najwięcej razy: $2$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$0$, $1$, $1$, $2$, $3$, $4$"
+    },
+    {
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "work": "środek: $1$ i $2$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(1+2):2=1{,}5$"
+    }
+   ],
+   "answer": "dominanta: $1$, mediana: $1{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $1$ występuje najwięcej razy: $2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $1$, mediana: $1{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $6$, czyli parzyście. Środkowe są dwie: numer $3$ i $4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 1
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 1.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "0",
+       "4",
+       "1",
+       "3",
+       "2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wiek osób w grupie: $16,18,17,16,19,16,20,18$ lat. Podaj dominantę i medianę.",
+   "solution": [
+    {
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "work": "$16$ występuje najwięcej razy: $3$"
+    },
+    {
+     "explain": "Ustawiamy liczby od najmniejszej do największej.",
+     "work": "$16$, $16$, $16$, $17$, $18$, $18$, $19$, $20$"
+    },
+    {
+     "explain": "Liczb jest $8$, czyli parzyście. Środkowe są dwie: numer $4$ i $5$.",
+     "work": "środek: $17$ i $18$"
+    },
+    {
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "work": "$(17+18):2=17{,}5$"
+    }
+   ],
+   "answer": "dominanta: $16$, mediana: $17{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $16$ występuje najwięcej razy: $3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: dominanta: $16$, mediana: $17{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która liczba występuje najczęściej?",
+     "explain": "Dominanta to liczba, która występuje najczęściej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ustaw liczby rosnąco. Jaka jest **mniejsza** z dwóch środkowych liczb?",
+     "explain": "Liczb jest $8$, czyli parzyście. Środkowe są dwie: numer $4$ i $5$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 17
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Mediana to średnia dwóch środkowych liczb.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 17.5
+    }
+   ],
+   "final": [
+    {
+     "kind": "numeric",
+     "question": "Dominanta:",
+     "answer": 16
+    },
+    {
+     "kind": "numeric",
+     "question": "Mediana:",
+     "answer": 17.5
+    }
+   ],
+   "sketch": {
+    "alt": "Dane przed ułożeniem",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "16",
+       "18",
+       "17",
+       "16",
+       "19",
+       "16",
+       "20",
+       "18"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dominanta",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $1,\\ 3,\\ x,\\ 9,\\ 11,\\ 12$ są ustawione od najmniejszej do największej. Mediana jest równa $7$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$.",
+     "work": "środek: $x$ i $9$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$x+9=2\\cdot7=14$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=14-9=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x+9=2\\cdot7=14$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "3",
+       "x",
+       "9",
+       "11",
+       "12"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $4,\\ x,\\ 10,\\ 15$ są ustawione od najmniejszej do największej. Mediana jest równa $8$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $4$, więc środkowe mają numery $2$ i $3$.",
+     "work": "środek: $x$ i $10$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$x+10=2\\cdot8=16$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=16-10=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x+10=2\\cdot8=16$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "4",
+       "x",
+       "10",
+       "15"
+      ],
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $2,\\ 5,\\ 8,\\ x,\\ 14,\\ 16$ są ustawione od najmniejszej do największej. Mediana jest równa $10$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$.",
+     "work": "środek: $8$ i $x$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$8+x=2\\cdot10=20$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=20-8=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8+x=2\\cdot10=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "2",
+       "5",
+       "8",
+       "x",
+       "14",
+       "16"
+      ],
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $0,\\ 7,\\ x,\\ 30$ są ustawione od najmniejszej do największej. Mediana jest równa $9$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $4$, więc środkowe mają numery $2$ i $3$.",
+     "work": "środek: $7$ i $x$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$7+x=2\\cdot9=18$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=18-7=11$"
+    }
+   ],
+   "answer": "$11$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7+x=2\\cdot9=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $11$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 11
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "0",
+       "7",
+       "x",
+       "30"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $6,\\ 8,\\ x,\\ 13,\\ 17,\\ 19$ są ustawione od najmniejszej do największej. Mediana jest równa $11{,}5$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $6$, więc środkowe mają numery $3$ i $4$.",
+     "work": "środek: $x$ i $13$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$x+13=2\\cdot11{,}5=23$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=23-13=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x+13=2\\cdot11{,}5=23$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 23
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "6",
+       "8",
+       "x",
+       "13",
+       "17",
+       "19"
+      ],
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Liczby $1,\\ x,\\ 6,\\ 9$ są ustawione od najmniejszej do największej. Mediana jest równa $4{,}5$. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Liczb jest $4$, więc środkowe mają numery $2$ i $3$.",
+     "work": "środek: $x$ i $6$"
+    },
+    {
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "work": "$x+6=2\\cdot4{,}5=9$"
+    },
+    {
+     "explain": "Odejmujemy znaną liczbę.",
+     "work": "$x=9-6=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x+6=2\\cdot4{,}5=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma dwóch środkowych liczb?",
+     "explain": "Mediana to średnia środkowych, więc ich suma to dwa razy mediana.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy znaną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby ustawione rosnąco",
+    "panels": [
+     {
+      "type": "liczby",
+      "lines": [
+       "1",
+       "x",
+       "6",
+       "9"
+      ],
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $2,\\ 8,\\ x$ jest równa $6$. Oblicz medianę tych trzech liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$6\\cdot3=18$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=18-10=8$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$2$, $8$, $8$"
+    },
+    {
+     "explain": "Szukamy środka.",
+     "work": "mediana: $8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=18-10=8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Szukamy środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $5,\\ x,\\ 9,\\ 2$ jest równa $4$. Oblicz medianę tych czterech liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$4\\cdot4=16$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=16-16=0$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$0$, $2$, $5$, $9$"
+    },
+    {
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "work": "$(2+5):2=3{,}5$"
+    }
+   ],
+   "answer": "$3{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=16-16=0$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $3{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 3.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $1,\\ 7,\\ 12,\\ x,\\ 6$ jest równa $7$. Oblicz medianę tych pięciu liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$7\\cdot5=35$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=35-26=9$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$1$, $6$, $7$, $9$, $12$"
+    },
+    {
+     "explain": "Szukamy środka.",
+     "work": "mediana: $7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=35-26=9$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 35
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Szukamy środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $x,\\ 3,\\ 11,\\ 4$ jest równa $8$. Oblicz medianę tych czterech liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$8\\cdot4=32$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=32-18=14$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$3$, $4$, $11$, $14$"
+    },
+    {
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "work": "$(4+11):2=7{,}5$"
+    }
+   ],
+   "answer": "$7{,}5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=32-18=14$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $7{,}5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "W środku stoją dwie liczby. Liczymy ich średnią.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Średnia arytmetyczna liczb $10,\\ 20,\\ x,\\ 40,\\ 50$ jest równa $25$. Oblicz medianę tych pięciu liczb.",
+   "solution": [
+    {
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "work": "$25\\cdot5=125$"
+    },
+    {
+     "explain": "Odejmujemy liczby, które znamy.",
+     "work": "$x=125-120=5$"
+    },
+    {
+     "explain": "Ustawiamy wszystkie liczby rosnąco, razem z $x$.",
+     "work": "$5$, $10$, $20$, $40$, $50$"
+    },
+    {
+     "explain": "Szukamy środka.",
+     "work": "mediana: $20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=125-120=5$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma wszystkich liczb?",
+     "explain": "Ze średniej liczymy sumę wszystkich liczb.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 125
+    },
+    {
+     "question": "Ile jest równe $x$?",
+     "explain": "Odejmujemy liczby, które znamy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi mediana?",
+     "explain": "Szukamy środka.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "najpierw x ze średniej",
+       "ustaw rosnąco",
+       "znajdź środek"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srednia",
+    "mediana"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 25. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "mediana": {
+   "name": "Mediana (karta CKE)",
+   "tex": "\\text{środkowa liczba po ułożeniu}",
+   "note": "ustaw liczby rosnąco. Nieparzyście: weź środkową. Parzyście: weź średnią **dwóch** środkowych"
+  },
+  "dominanta": {
+   "name": "Dominanta",
+   "tex": "\\text{najczęstsza liczba}",
+   "note": "ta, która powtarza się najwięcej razy. Na diagramie: podpis pod najwyższym słupkiem"
+  },
+  "srednia": {
+   "name": "Średnia arytmetyczna (karta CKE)",
+   "tex": "\\overline{a}=\\frac{a_1+a_2+\\ldots+a_n}{n}",
+   "note": "dodaj wszystkie liczby i podziel przez to, ile ich jest"
+  }
+ }
+}

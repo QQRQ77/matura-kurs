@@ -1,0 +1,4830 @@
+{
+ "schemaVersion": 1,
+ "id": "prawdopodobienstwo-dwa-losowania",
+ "title": "Dwa rzuty i dwa losowania",
+ "module": {
+  "number": 12,
+  "title": "Rachunek prawdopodobieństwa i statystyka"
+ },
+ "estimatedMinutes": 70,
+ "ckeRequirements": [
+  "XII.1) oblicza prawdopodobieństwo w modelu klasycznym",
+  "XI.2) zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności"
+ ],
+ "examContext": "To najczęstsze zadanie z prawdopodobieństwa na maturze: dwa losowania ze zbioru liczb albo dwa rzuty kostką. Zwykle jest za 2 punkty. W maju 2023 i 2024 dostawało się średnio około 65% punktów. Rysujesz tabelkę i liczysz kratki.",
+ "goals": [
+  "Policzysz wszystkie wyniki dwóch losowań.",
+  "Zaznaczysz pasujące wyniki w tabelce.",
+  "Odróżnisz losowanie ze zwracaniem od losowania bez zwracania.",
+  "Narysujesz drzewko dla rzutów monetą."
+ ],
+ "sections": [
+  {
+   "id": "dwie-kostki",
+   "title": "Dwa rzuty kostką: tabelka",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-dwie-kostki.svg",
+     "alt": "Tabelka sum dwóch kostek z zaznaczoną siódemką. Szansa to 6 z 36, czyli jedna szósta.",
+     "caption": "Rzucasz dwa razy. Szansa, że suma oczek to $7$: $6$ kratek z $36$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Rzucasz kostką dwa razy. Ile jest różnych wyników? Pierwszy rzut to wiersz. Drugi to kolumna. Kratek jest $6\\cdot6=36$.\n\n![Tabelka 6 na 6. Zaznaczona kratka: wiersz 2, kolumna 5.](/rysunki/statystyka/s-prawd-dwa-losowania-pusta-1.svg \"Jedna kratka to jeden wynik.\")\n\n**Uwaga:** wynik „$2$, potem $5$” to **inna kratka** niż „$5$, potem $2$”. Liczysz obie.\n\nPytanie: jaka jest szansa, że suma oczek to $5$? Wpisz sumy w kratki i zaznacz piątki.\n\n![Tabelka sum dwóch kostek, zielone cztery kratki z sumą 5.](/rysunki/statystyka/s-prawd-dwa-losowania-suma5-1.svg \"W kratkach są sumy oczek. Zielone to suma 5.\")\n\n![Cztery trzydzieste szóste to jedna dziewiąta.](/rysunki/statystyka/s-prawd-dwa-losowania-licz5-1.svg \"Pasujące przez wszystkie, jak zawsze.\")\n\nNie musisz rysować całej tabelki. Wystarczy **wypisać po kolei**: pierwszy rzut $1$, potem $2$, potem $3$… i dopisać, co musi wypaść za drugim razem.\n\nPobaw się tabelką niżej. Znajdź sumę, która ma **największą** szansę.",
+   "table": {
+    "headers": [
+     "Suma oczek",
+     "Pasujące wyniki",
+     "Ile"
+    ],
+    "rows": [
+     [
+      "$2$",
+      "$(1,1)$",
+      "$1$"
+     ],
+     [
+      "$4$",
+      "$(1,3)$, $(2,2)$, $(3,1)$",
+      "$3$"
+     ],
+     [
+      "$7$",
+      "$(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$",
+      "$6$"
+     ],
+     [
+      "$11$",
+      "$(5,6)$, $(6,5)$",
+      "$2$"
+     ]
+    ]
+   },
+   "widget": "dwie-kostki",
+   "aiPrompts": [
+    {
+     "label": "Dwie kostki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadawaj mi po jednym pytaniu o dwa rzuty kostką: suma, różnica, iloczyn, takie same oczka. Prowadź mnie przez wypisywanie wyników po kolei."
+    },
+    {
+     "label": "Dlaczego 36, a nie 12 albo 21?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi na kolorowych kostkach (czerwona i niebieska), dlaczego wyników jest 36 i czemu (2,5) to co innego niż (5,2)."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dwa rzuty kostką to $36$ wyników. $(2,5)$ i $(5,2)$ to dwa różne wyniki."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Rzucasz dwa razy kostką. Jaka jest szansa, że suma oczek to $3$?",
+     "sketch": {
+      "alt": "Pusta tabelka 6 na 6",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac1{36}$",
+      "$\\frac1{12}$",
+      "$\\frac1{18}$",
+      "$\\frac16$"
+     ],
+     "answer": 2,
+     "explanation": "Pasują dwa wyniki: $(1,2)$ i $(2,1)$. $\\frac{2}{36}=\\frac1{18}$. Kto wybrał $\\frac1{36}$, zapomniał o zamianie."
+    },
+    {
+     "id": "q1-2",
+     "question": "Rzucasz dwa razy kostką. Ile wyników ma dwa razy tę samą liczbę oczek?",
+     "sketch": {
+      "alt": "Pusta tabelka 6 na 6",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$6$",
+      "$12$",
+      "$2$"
+     ],
+     "answer": 1,
+     "explanation": "$(1,1)$, $(2,2)$, … aż do $(6,6)$. W tabelce leżą na skos."
+    },
+    {
+     "id": "q1-3",
+     "question": "Która suma na dwóch kostkach ma największą szansę?",
+     "sketch": {
+      "alt": "Tabelka sum",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "op": "suma"
+       }
+      ]
+     },
+     "options": [
+      "$7$",
+      "$12$",
+      "$6$",
+      "każda ma taką samą"
+     ],
+     "answer": 0,
+     "explanation": "Siódemka ma $6$ kratek. Suma $12$ ma tylko jedną: $(6,6)$."
+    }
+   ]
+  },
+  {
+   "id": "zwracanie",
+   "title": "Ze zwracaniem i bez zwracania",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-zwracanie.svg",
+     "alt": "Dwie tabelki 3 na 3. W drugiej skreślony skos.",
+     "caption": "Losujesz dwa razy z liczb $1$, $2$, $3$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz karteczki z liczbami $3$, $4$, $5$, $6$, $7$. Losujesz dwa razy. Są dwa sposoby:\n\n![Karteczki 3, 4, 5, 6, 7. Ze zwracaniem jest 25 wyników, bez zwracania 20. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-zwr-1.svg \"Ze zwracaniem: wraca. Bez zwracania: nie wraca.\")![Karteczki 3, 4, 5, 6, 7. Ze zwracaniem jest 25 wyników, bez zwracania 20. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-zwr-2.svg)\n\n- **Ze zwracaniem:** po losowaniu karteczka wraca. Za drugim razem znów masz $5$ możliwości.\n- **Bez zwracania:** karteczka zostaje na stole. Za drugim razem masz tylko $4$ możliwości.\n\nW tabelce różnica to **skos**:\n\n![Tabelka 4 na 4. Bez zwracania skreślony jest skos, zostaje 12 kratek. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-skos-1.svg \"Bez zwracania nie wylosujesz dwa razy tej samej liczby. Skos odpada.\")![Tabelka 4 na 4. Bez zwracania skreślony jest skos, zostaje 12 kratek. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-skos-2.svg)\n\nJak to rozpoznać w zadaniu? Szukaj słów:\n\n- „losujemy **ze zwracaniem** kolejno dwa razy po jednej liczbie”: $n\\cdot n$,\n- „losujemy kolejno **bez zwracania**”: $n\\cdot(n-1)$.\n\nRzut kostką to zawsze „ze zwracaniem”. Szóstka może wypaść dwa razy.",
+   "table": {
+    "headers": [
+     "Losowanie z $n$ liczb",
+     "Wszystkie wyniki",
+     "Przykład dla $5$ liczb"
+    ],
+    "rows": [
+     [
+      "ze zwracaniem",
+      "$n\\cdot n$",
+      "$5\\cdot5=25$"
+     ],
+     [
+      "bez zwracania",
+      "$n\\cdot(n-1)$",
+      "$5\\cdot4=20$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zwracamy czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi krótkie opisy losowań. Ja mówię, czy to losowanie ze zwracaniem, czy bez, i ile jest wszystkich wyników. 8 rund."
+    },
+    {
+     "label": "Porównaj dwa losowania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Weź liczby 1, 2, 3, 4. Pokaż mi krok po kroku, jak zmienia się szansa na sumę 5, gdy losujemy ze zwracaniem i bez zwracania. Potem daj mi podobne zadanie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Ze zwracaniem: dwie takie same kratki. Bez zwracania: w drugiej kratce o $1$ mniej."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ze zbioru $6$ liczb losujesz kolejno dwie **bez zwracania**. Ile jest wszystkich wyników?",
+     "options": [
+      "$36$",
+      "$12$",
+      "$11$",
+      "$30$"
+     ],
+     "answer": 3,
+     "explanation": "$6\\cdot5=30$. Wynik $36$ jest dla losowania ze zwracaniem."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ze zbioru $\\{1,2,3,4,5,6,7,8\\}$ losujesz **ze zwracaniem** dwa razy po jednej liczbie. Ile jest wszystkich wyników?",
+     "options": [
+      "$56$",
+      "$64$",
+      "$16$",
+      "$28$"
+     ],
+     "answer": 1,
+     "explanation": "$8\\cdot8=64$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Losujesz bez zwracania dwie z liczb $1,2,3,4$. Czy możesz wylosować $(3,3)$?",
+     "sketch": {
+      "alt": "Tabelka 4 na 4",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "tak",
+      "nie",
+      "tylko za drugim razem",
+      "tak, ale to mało możliwe"
+     ],
+     "answer": 1,
+     "explanation": "Trójka po pierwszym losowaniu nie wraca. Dlatego skos w tabelce odpada."
+    }
+   ]
+  },
+  {
+   "id": "suma-iloczyn",
+   "title": "Suma i iloczyn dwóch liczb",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-suma-iloczyn.svg",
+     "alt": "Tabelka iloczynów liczb od 2 do 6. Zaznaczone 15, 15, 30 i 30.",
+     "caption": "Losujesz ze zwracaniem z liczb $2,3,4,5,6$. Szansa: $\\frac{4}{25}$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Tak wygląda typowe zadanie maturalne: „Ze zbioru $\\{2,3,4,5,6\\}$ losujemy ze zwracaniem dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że **iloczyn** jest podzielny przez $15$”.\n\nWszystkich wyników jest $5\\cdot5=25$. Pasujące znajdziesz na dwa sposoby. Pierwszy to **tabelka** z iloczynami. Drugi to **lista**: bierzesz po kolei pierwszą liczbę i pytasz, jaka druga pasuje.\n\n![Dla pierwszej liczby 3 pasuje 5, dla 5 pasują 3 i 6, dla 6 pasuje 5. Razem 4.](/rysunki/statystyka/s-prawd-dwa-losowania-pietn-1.svg \"Iloczyn podzielny przez 15: wypisujemy wiersz po wierszu.\")\n\nSzansa: $\\frac{4}{25}$.\n\nGdy pytają, czy wynik jest **parzysty**, jest szybciej. Popatrz na kolory:\n\n![Parzysta plus parzysta to parzysta. Nieparzysta plus nieparzysta to parzysta. Parzysta plus nieparzysta to nieparzysta. Nieparzysta razy nieparzysta to nieparzysta.](/rysunki/statystyka/s-prawd-dwa-losowania-par-1.svg \"Zamiast liczyć, patrz na parzystość.\")\n\nW zbiorze $\\{2,3,4,5,6\\}$ są $3$ liczby parzyste i $2$ nieparzyste. Iloczyn nieparzysty: obie nieparzyste, czyli $2\\cdot2=4$ wyniki. Suma parzysta: dwie parzyste albo dwie nieparzyste, czyli $3\\cdot3+2\\cdot2=13$ wyników.\n\n![Dwie tabelki 5 na 5: iloczyny z zaznaczonymi nieparzystymi i sumy z zaznaczonymi parzystymi. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-parz-1.svg \"Liczby 2, 3, 4, 5, 6, losowanie ze zwracaniem.\")![Dwie tabelki 5 na 5: iloczyny z zaznaczonymi nieparzystymi i sumy z zaznaczonymi parzystymi. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-parz-2.svg)",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Kiedy pasuje"
+    ],
+    "rows": [
+     [
+      "suma parzysta",
+      "obie parzyste **albo** obie nieparzyste"
+     ],
+     [
+      "suma nieparzysta",
+      "jedna parzysta i jedna nieparzysta"
+     ],
+     [
+      "iloczyn nieparzysty",
+      "obie nieparzyste"
+     ],
+     [
+      "iloczyn parzysty",
+      "co najmniej jedna parzysta"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadanie maturalne krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie: ze zbioru kilku liczb losujemy ze zwracaniem dwa razy, pytanie o iloczyn podzielny przez 6, 10 albo 12. Prowadź mnie wiersz po wierszu i sprawdzaj moje wypisywanie."
+    },
+    {
+     "label": "Parzystość bez liczenia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie, kiedy suma i iloczyn są parzyste. Zrób ze mną szybki test 8 pytań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Iloczyn jest nieparzysty tylko wtedy, gdy **obie** liczby są nieparzyste."
+    },
+    {
+     "kind": "brak-na-karcie",
+     "text": "Suma jest parzysta, gdy liczby są „takie same”: obie parzyste albo obie nieparzyste."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Losujesz ze zwracaniem dwie liczby z $\\{1,2,3,4,5\\}$. Ile wyników ma **nieparzysty iloczyn**?",
+     "sketch": {
+      "alt": "Tabelka 5 na 5",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$12$",
+      "$6$",
+      "$9$"
+     ],
+     "answer": 3,
+     "explanation": "Nieparzyste są $1,3,5$. Obie muszą być nieparzyste: $3\\cdot3=9$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Losujesz ze zwracaniem dwie liczby z $\\{1,2,3,4\\}$. Jaka jest szansa, że suma jest **większa od** $6$?",
+     "sketch": {
+      "alt": "Tabelka 4 na 4",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac38$",
+      "$\\frac1{16}$",
+      "$\\frac3{16}$",
+      "$\\frac3{12}$"
+     ],
+     "answer": 2,
+     "explanation": "$3+4$, $4+3$, $4+4$. To $3$ z $16$. Suma równa $6$ nie pasuje, bo nie jest większa od $6$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Suma dwóch liczb jest **nieparzysta**. Co o nich wiesz?",
+     "options": [
+      "obie są nieparzyste",
+      "jedna jest parzysta, a druga nieparzysta",
+      "obie są parzyste",
+      "druga jest większa"
+     ],
+     "answer": 1,
+     "explanation": "Na przykład $2+3=5$. Dwie nieparzyste dają sumę parzystą: $3+5=8$."
+    }
+   ]
+  },
+  {
+   "id": "monety",
+   "title": "Rzuty monetą: drzewko",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-monety.svg",
+     "alt": "Drzewko dwóch rzutów monetą. Szansa na dwa orły to jedna czwarta.",
+     "caption": "Dwa rzuty monetą to $4$ wyniki: OO, OR, RO, RR."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Moneta ma dwie strony. Każdy rzut **podwaja** liczbę wyników. Dwa rzuty: $4$. Trzy rzuty: $8$. Cztery: $16$.\n\n![Drzewko trzech rzutów monetą, osiem końców.](/rysunki/statystyka/s-prawd-dwa-losowania-drz3-1.svg \"O to orzeł, R to reszka.\")\n\nJaka jest szansa na **dokładnie dwa** orły w trzech rzutach? Wypisz pasujące:\n\n![Wyniki z dokładnie dwoma orłami: OOR, ORO, ROO.](/rysunki/statystyka/s-prawd-dwa-losowania-dwao-1.svg \"Reszka może być na końcu, w środku albo na początku.\")\n\nSzansa to $\\frac38$.\n\nUważaj na słowa:\n\n- „**dokładnie** dwa orły”: ani mniej, ani więcej, czyli $3$ wyniki,\n- „**co najmniej** dwa orły”: dwa lub trzy, czyli jeszcze OOO, razem $4$ wyniki,\n- „**co najwyżej** jeden orzeł”: jeden albo wcale.",
+   "table": {
+    "headers": [
+     "Ile rzutów",
+     "Ile wyników"
+    ],
+    "rows": [
+     [
+      "$2$",
+      "$2^2=4$"
+     ],
+     [
+      "$3$",
+      "$2^3=8$"
+     ],
+     [
+      "$4$",
+      "$2^4=16$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dokładnie, co najmniej, co najwyżej",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poćwicz ze mną te trzy zwroty na rzutach monetą. Podawaj pytanie, a ja wypisuję pasujące wyniki. 6 rund."
+    },
+    {
+     "label": "Drzewko z kulami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi, jak narysować drzewko dla losowania dwóch kul z pudełka, w którym są kule białe i czarne. Potem zadaj mi jedno proste zadanie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "„Co najmniej dwa” to dwa **lub więcej**. „Co najwyżej dwa” to dwa **lub mniej**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Rzucasz monetą dwa razy. Jaka jest szansa na **dokładnie jednego** orła?",
+     "sketch": {
+      "alt": "Drzewko dwóch rzutów",
+      "panels": [
+       {
+        "type": "drzewko",
+        "levels": [
+         [
+          "O",
+          "R"
+         ],
+         [
+          "O",
+          "R"
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac12$",
+      "$\\frac14$",
+      "$\\frac13$",
+      "$\\frac34$"
+     ],
+     "answer": 0,
+     "explanation": "Pasują OR i RO: $\\frac24=\\frac12$. Wynik $\\frac13$ bierze się z liczenia OR i RO jako jednego."
+    },
+    {
+     "id": "q4-2",
+     "question": "Rzucasz monetą trzy razy. Jaka jest szansa na same reszki?",
+     "sketch": {
+      "alt": "Drzewko trzech rzutów",
+      "panels": [
+       {
+        "type": "drzewko",
+        "levels": [
+         [
+          "O",
+          "R"
+         ],
+         [
+          "O",
+          "R"
+         ],
+         [
+          "O",
+          "R"
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac12$",
+      "$\\frac16$",
+      "$\\frac18$",
+      "$\\frac38$"
+     ],
+     "answer": 2,
+     "explanation": "Tylko RRR pasuje, a wyników jest $8$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Rzucasz monetą trzy razy. Które wyniki mają **co najmniej dwie** reszki?",
+     "options": [
+      "RRO, ROR, ORR",
+      "tylko RRR",
+      "RRO, ROR, ORR, RRR",
+      "ROO, ORO, OOR"
+     ],
+     "answer": 2,
+     "explanation": "Co najmniej dwie to dwie lub trzy, więc RRR też pasuje."
+    }
+   ]
+  },
+  {
+   "id": "dwie-kule",
+   "title": "Dwie kule z pudełka",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-dwie-kule.svg",
+     "alt": "Pudełko z 7 kulami i dwie kratki: 7 razy 6 to 42.",
+     "caption": "Losujesz dwie kule, jedną po drugiej, bez zwracania."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W pudełku są $3$ białe i $4$ czarne kule. Wyciągasz jedną, potem drugą. Pierwszej **nie oddajesz**. Jaka jest szansa, że obie są białe?\n\nTabelka byłaby duża. Lepsze są **kratki**, takie jak w kombinatoryce:\n\n![Pudełko: 3 białe i 4 czarne kule. Wszystkich wyników 42, obie białe w 6 wynikach. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-kul2-1.svg \"Bez zwracania: za drugim razem jest o jedną kulę mniej.\")![Pudełko: 3 białe i 4 czarne kule. Wszystkich wyników 42, obie białe w 6 wynikach. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-kul2-2.svg)\n\nSzansa: $\\frac{6}{42}=\\frac17$.\n\nA szansa, że kule mają **różne** kolory? Są dwa przypadki:\n\n![Biała i czarna: 12 wyników, czarna i biała: 12 wyników, razem 24.](/rysunki/statystyka/s-prawd-dwa-losowania-rozne-1.svg \"Różne kolory: dwa przypadki. Dodajemy.\")\n\nSzansa: $\\frac{24}{42}=\\frac47$.\n\n**Zasada:** jeśli wszystkie wyniki liczysz „po kolei”, to pasujące też licz „po kolei”.",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Pasujące wyniki"
+    ],
+    "rows": [
+     [
+      "obie białe",
+      "$3\\cdot2=6$"
+     ],
+     [
+      "obie czarne",
+      "$4\\cdot3=12$"
+     ],
+     [
+      "różne kolory",
+      "$3\\cdot4+4\\cdot3=24$"
+     ],
+     [
+      "razem",
+      "$6+12+24=42$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dwie kule",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania o losowaniu dwóch kul z pudełka, raz ze zwracaniem, raz bez. Pytaj mnie najpierw o liczby w kratkach."
+    },
+    {
+     "label": "Dlaczego dwa przypadki?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego przy pytaniu o różne kolory trzeba policzyć „biała, czarna” i „czarna, biała”. Użyj przykładu ze skarpetkami."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Różne kolory to **dwa** przypadki: biała i czarna **albo** czarna i biała."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "W pudełku jest $5$ kul białych i $3$ czarne. Losujesz kolejno dwie **bez zwracania**. Ile jest wszystkich wyników?",
+     "sketch": {
+      "alt": "Pudełko z kulami",
+      "panels": [
+       {
+        "type": "kule",
+        "kule": [
+         {
+          "n": 5,
+          "kolor": "biala",
+          "label": "białe: 5"
+         },
+         {
+          "n": 3,
+          "kolor": "czarna",
+          "label": "czarne: 3"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$56$",
+      "$64$",
+      "$15$",
+      "$28$"
+     ],
+     "answer": 0,
+     "explanation": "Kul jest $8$: $8\\cdot7=56$."
+    },
+    {
+     "id": "q5-2",
+     "question": "To samo pudełko: $5$ białych, $3$ czarne, bez zwracania. Ile wyników to „**obie czarne**”?",
+     "sketch": {
+      "alt": "Pudełko z kulami",
+      "panels": [
+       {
+        "type": "kule",
+        "kule": [
+         {
+          "n": 5,
+          "kolor": "biala",
+          "label": "białe: 5"
+         },
+         {
+          "n": 3,
+          "kolor": "czarna",
+          "label": "czarne: 3"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$3$",
+      "$5$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "Pierwsza czarna: $3$ możliwości, druga: $2$. Razem $6$."
+    },
+    {
+     "id": "q5-3",
+     "question": "W pudełku są $2$ białe i $2$ czarne kule. Losujesz dwie bez zwracania. Jaka jest szansa na **różne** kolory?",
+     "sketch": {
+      "alt": "Pudełko z kulami",
+      "panels": [
+       {
+        "type": "kule",
+        "kule": [
+         {
+          "n": 2,
+          "kolor": "biala",
+          "label": "białe: 2"
+         },
+         {
+          "n": 2,
+          "kolor": "czarna",
+          "label": "czarne: 2"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$\\frac13$",
+      "$\\frac12$",
+      "$\\frac23$",
+      "$\\frac14$"
+     ],
+     "answer": 2,
+     "explanation": "Wszystkich: $4\\cdot3=12$. Różne: $2\\cdot2+2\\cdot2=8$. $\\frac8{12}=\\frac23$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: kostki w grach",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-ciekawostki.svg",
+     "alt": "Diagram liczby kratek dla sum od 2 do 12, najwyższy słupek dla 7.",
+     "caption": "Sumy z brzegu są rzadkie, a te ze środka częste."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "*To dodatek. Pokazuje, gdzie to spotkasz.*\n\nW grach planszowych często rzuca się dwiema kostkami. Czy każda suma ma taką samą szansę? Zobacz:\n\n![Diagram: suma 2 ma 1 kratkę, 3 dwie, i tak rośnie do 7, która ma 6 kratek, potem maleje do 1 dla 12.](/rysunki/statystyka/s-prawd-dwa-losowania-gora-1.svg \"Siódemka wygrywa, bo można ją złożyć na najwięcej sposobów.\")\n\n- **Osadnicy z Catanu.** Pola z liczbami $6$ i $8$ dają surowce częściej niż pola z $2$ i $12$. Dobry gracz o tym wie.\n- **Dublet** (dwa razy to samo) ma szansę $\\frac{6}{36}=\\frac16$. Tyle samo co jedna szóstka na jednej kostce.\n- **Dwie szóstki** to tylko $\\frac{1}{36}$. Średnio raz na $36$ rzutów.\n\nDawno temu gracze myśleli, że sumy $9$ i $10$ na trzech kostkach mają równe szanse. Galileusz policzył wszystkie wyniki i pokazał, że $10$ jest trochę częstsza.",
+   "aiPrompts": [
+    {
+     "label": "Prawdopodobieństwo w grach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi prosto, jak szanse na dwóch kostkach działają w grach planszowych. Potem zadaj mi 3 krótkie pytania."
+    },
+    {
+     "label": "Która gra jest uczciwa?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl trzy proste gry na dwie kostki dla dwóch osób. Ja mam powiedzieć, czy są uczciwe. Pomóż mi policzyć szanse."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Rzucasz dwiema kostkami. Która suma wypada częściej: $6$ czy $10$?",
+     "sketch": {
+      "alt": "Tabelka sum",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "op": "suma"
+       }
+      ]
+     },
+     "options": [
+      "$10$",
+      "$6$",
+      "obie tak samo",
+      "nie da się tego policzyć"
+     ],
+     "answer": 1,
+     "explanation": "Suma $6$ ma $5$ kratek, a suma $10$ tylko $3$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Jaka jest szansa na dwie szóstki w dwóch rzutach?",
+     "options": [
+      "$\\frac1{12}$",
+      "$\\frac16$",
+      "$\\frac2{36}$",
+      "$\\frac1{36}$"
+     ],
+     "answer": 3,
+     "explanation": "Pasuje jedna kratka: $(6,6)$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Ola wygrywa, gdy suma na dwóch kostkach to $7$. Jan, gdy suma to $12$. Czy to uczciwa gra?",
+     "options": [
+      "nie, Jan ma większą szansę",
+      "tak, każdy ma jedną liczbę",
+      "tak, obie szanse to $\\frac12$",
+      "nie, Ola ma większą szansę"
+     ],
+     "answer": 3,
+     "explanation": "Ola: $\\frac6{36}$. Jan: $\\frac1{36}$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/statystyka/prawd-dwa-losowania-pulapki.svg",
+     "alt": "Bez zwracania z pięciu liczb: źle 5 razy 5, dobrze 5 razy 4.",
+     "caption": "Losujesz bez zwracania z $5$ liczb. Za drugim razem zostają $4$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Dwa rzuty kostką dają 36 wyników, a nie 12. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-z1-1.svg \"Ile jest wyników dwóch rzutów kostką?\")![Dwa rzuty kostką dają 36 wyników, a nie 12. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-z1-2.svg)\n\n![Suma 4 ma trzy wyniki: 1 i 3, 2 i 2, 3 i 1. Część 1 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-z2-1.svg \"Kolejność rzutów jest ważna.\")![Suma 4 ma trzy wyniki: 1 i 3, 2 i 2, 3 i 1. Część 2 z 2.](/rysunki/statystyka/s-prawd-dwa-losowania-z2-2.svg)\n\n1. **Zgubiona zamiana.** $(1,3)$ i $(3,1)$ to dwa wyniki. Ale $(2,2)$ jest tylko jeden.\n2. **Pomylone zwracanie.** Podkreśl w treści słowa „ze zwracaniem” albo „bez zwracania”.\n3. **„Większa od $8$” i „co najmniej $8$”.** W drugim przypadku ósemka też pasuje.\n4. **Suma zamiast iloczynu.** Podkreśl w treści, o co pytają.\n5. **Brak liczby wszystkich wyników.** Na maturze za samo $|\\Omega|=36$ i poprawne wypisywanie możesz dostać $1$ punkt. Zawsze to zapisz.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "dwie kostki: $12$ wyników",
+      "$36$",
+      "mnożymy"
+     ],
+     [
+      "suma $4$: $2$ wyniki",
+      "$3$ wyniki",
+      "$(1,3)$, $(2,2)$, $(3,1)$"
+     ],
+     [
+      "bez zwracania z $5$: $25$",
+      "$20$",
+      "skos odpada"
+     ],
+     [
+      "dwa orły w $3$ rzutach: $1$ wynik",
+      "$3$ wyniki",
+      "OOR, ORO, ROO"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu zadania o dwóch losowaniach, czasem dobrym, czasem z typowym błędem. Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: prawdopodobieństwo przy dwóch rzutach kostką, kilku rzutach monetą oraz dwóch losowaniach ze zwracaniem i bez zwracania. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD o dwóch rzutach kostką, monetach i losowaniu ze zwracaniem i bez. Po jednym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Rzucasz dwa razy kostką. Jaka jest szansa na sumę **co najmniej** $11$?",
+     "sketch": {
+      "alt": "Tabelka sum",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "op": "suma"
+       }
+      ]
+     },
+     "options": [
+      "$\\frac1{36}$",
+      "$\\frac1{12}$",
+      "$\\frac1{18}$",
+      "$\\frac16$"
+     ],
+     "answer": 1,
+     "explanation": "Suma $11$: $(5,6)$, $(6,5)$. Suma $12$: $(6,6)$. Razem $3$ z $36$."
+    },
+    {
+     "id": "q7-2",
+     "question": "Losujesz bez zwracania dwie z liczb $1,2,3,4,5$. Ile wyników ma sumę $6$?",
+     "sketch": {
+      "alt": "Tabelka bez skosu",
+      "panels": [
+       {
+        "type": "tabelka",
+        "kol": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "wier": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        "wyr": [
+         "x0000",
+         "0x000",
+         "00x00",
+         "000x0",
+         "0000x"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$5$",
+      "$2$",
+      "$3$"
+     ],
+     "answer": 0,
+     "explanation": "$(1,5)$, $(2,4)$, $(4,2)$, $(5,1)$. Wynik $(3,3)$ odpada, bo trójka nie wraca."
+    },
+    {
+     "id": "q7-3",
+     "question": "Rzucasz monetą dwa razy. Ania mówi, że są $3$ wyniki: dwa orły, dwie reszki, mieszany. Gdzie jest błąd?",
+     "options": [
+      "nie ma błędu",
+      "brakuje wyniku, że moneta stoi",
+      "dwa orły to też dwa wyniki",
+      "mieszany to dwa wyniki: OR i RO"
+     ],
+     "answer": 3,
+     "explanation": "Wyniki są cztery: OO, OR, RO, RR. Dlatego mieszany ma szansę $\\frac12$, a nie $\\frac13$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Dwa rzuty kostką: suma oczek",
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest równa $8$.",
+   "steps": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$: razem $5$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{5}{36}$"
+    }
+   ],
+   "answer": "$\\frac{5}{36}$",
+   "sketch": {
+    "alt": "Zielone kratki pasują",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma",
+      "wyr": [
+       "000000",
+       "000001",
+       "000010",
+       "000100",
+       "001000",
+       "010000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dwa rzuty kostką: iloczyn",
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że iloczyn liczb oczek jest równy $12$.",
+   "steps": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(2,6)$, $(3,4)$, $(4,3)$, $(6,2)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{36}=\\frac19$"
+    }
+   ],
+   "answer": "$\\frac19$",
+   "sketch": {
+    "alt": "Zielone kratki pasują",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "iloczyn",
+      "wyr": [
+       "000000",
+       "000001",
+       "000100",
+       "001000",
+       "000000",
+       "010000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Losowanie ze zwracaniem: iloczyn podzielny przez 10",
+   "problem": "Ze zbioru $\\{2, 3, 4, 5, 6, 7\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest podzielny przez $10$.",
+   "steps": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Potrzebna jest piątka i liczba parzysta. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(2,5)$, $(4,5)$, $(5,2)$, $(5,4)$, $(5,6)$, $(6,5)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{36}=\\frac16$"
+    }
+   ],
+   "answer": "$\\frac16$",
+   "sketch": {
+    "alt": "Zielone kratki pasują",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "op": "iloczyn",
+      "wyr": [
+       "000100",
+       "000000",
+       "000100",
+       "101010",
+       "000100",
+       "000000"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Losowanie ze zwracaniem: suma parzysta",
+   "problem": "Ze zbioru $\\{4, 5, 6, 7, 8\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest parzysta.",
+   "steps": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=5\\cdot5=25$"
+    },
+    {
+     "explain": "Obie parzyste ($3\\cdot3$) albo obie nieparzyste ($2\\cdot2$).",
+     "work": "$3\\cdot3+2\\cdot2=13$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{13}{25}$"
+    }
+   ],
+   "answer": "$\\frac{13}{25}$",
+   "sketch": {
+    "alt": "Zielone kratki pasują",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "wier": [
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "op": "suma",
+      "wyr": [
+       "10101",
+       "01010",
+       "10101",
+       "01010",
+       "10101"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Losowanie bez zwracania",
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że druga liczba jest o $2$ większa od pierwszej.",
+   "steps": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=6\\cdot5=30$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(1,3)$, $(2,4)$, $(3,5)$, $(4,6)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{30}=\\frac{2}{15}$"
+    }
+   ],
+   "answer": "$\\frac{2}{15}$",
+   "sketch": {
+    "alt": "Zielone kratki pasują",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wyr": [
+       "x01000",
+       "0x0100",
+       "00x010",
+       "000x01",
+       "0000x0",
+       "00000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Trzy rzuty monetą",
+   "problem": "Rzucamy trzy razy symetryczną monetą. Oblicz prawdopodobieństwo, że wypadnie dokładnie jeden orzeł.",
+   "steps": [
+    {
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "work": "$|\\Omega|=2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Orzeł może być pierwszy, drugi albo trzeci.",
+     "work": "ORR, ROR, RRO: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{3}{8}$"
+    }
+   ],
+   "answer": "$\\frac38$",
+   "sketch": {
+    "alt": "Drzewko 3 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Dwie kule bez zwracania",
+   "problem": "W pudełku są $4$ kule białe i $6$ czarnych. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że kule będą miały różne kolory.",
+   "steps": [
+    {
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=10\\cdot9=90$"
+    },
+    {
+     "explain": "Są dwa przypadki, bo kolory mogą być w dwóch kolejnościach. Dodajemy je.",
+     "work": "$4\\cdot6+6\\cdot4=48$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{48}{90}=\\frac{8}{15}$"
+    }
+   ],
+   "answer": "$\\frac{8}{15}$",
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 4,
+        "kolor": "biala",
+        "label": "białe: 4"
+       },
+       {
+        "n": 6,
+        "kolor": "czarna",
+        "label": "czarne: 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Prawdopodobieństwo, że suma wyrzuconych oczek jest równa $5$, jest równe",
+   "options": {
+    "A": "$\\frac{1}{36}$",
+    "B": "$\\frac18$",
+    "C": "$\\frac19$",
+    "D": "$\\frac89$"
+   },
+   "answer": "C",
+   "explanation": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości. $|\\Omega|=6\\cdot6=36$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi. $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$: razem $4$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{4}{36}=\\frac19$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest równa $10$.",
+   "answer": 0.08333333333333333,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac{1}{12}$",
+   "explanation": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości. $|\\Omega|=6\\cdot6=36$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi. $(4,6)$, $(5,5)$, $(6,4)$: razem $3$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{3}{36}=\\frac{1}{12}$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Prawdopodobieństwo, że za każdym razem wypadnie ta sama liczba oczek, jest równe",
+   "options": {
+    "A": "$\\frac16$",
+    "B": "$\\frac{1}{36}$",
+    "C": "$\\frac15$",
+    "D": "$\\frac56$"
+   },
+   "answer": "A",
+   "explanation": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości. $|\\Omega|=6\\cdot6=36$. Drugi rzut musi powtórzyć pierwszy. $(1,1)$, $(2,2)$, $(3,3)$, $(4,4)$, $(5,5)$, $(6,6)$: razem $6$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{6}{36}=\\frac16$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest większa od $9$.",
+   "answer": 0.16666666666666666,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac16$",
+   "explanation": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości. $|\\Omega|=6\\cdot6=36$. Większa od $9$ to $10$, $11$ lub $12$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi. $(4,6)$, $(5,5)$, $(5,6)$, $(6,4)$, $(6,5)$, $(6,6)$: razem $6$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{6}{36}=\\frac16$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Prawdopodobieństwo, że suma wylosowanych liczb jest równa $5$, jest równe",
+   "options": {
+    "A": "$\\frac14$",
+    "B": "$\\frac{1}{16}$",
+    "C": "$\\frac13$",
+    "D": "$\\frac34$"
+   },
+   "answer": "A",
+   "explanation": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości. $|\\Omega|=4\\cdot4=16$. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą. $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$: razem $4$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{4}{16}=\\frac14$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest równa $5$.",
+   "answer": 0.3333333333333333,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac13$",
+   "explanation": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej. $|\\Omega|=4\\cdot3=12$. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą. $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$: razem $4$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{4}{12}=\\frac13$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "op": "suma",
+      "wyr": [
+       "x000",
+       "0x00",
+       "00x0",
+       "000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 3, 4, 5, 7\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Prawdopodobieństwo, że iloczyn wylosowanych liczb jest nieparzysty, jest równe",
+   "options": {
+    "A": "$\\frac{4}{25}$",
+    "B": "$\\frac{9}{25}$",
+    "C": "$\\frac{16}{25}$",
+    "D": "$\\frac45$"
+   },
+   "answer": "C",
+   "explanation": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości. $|\\Omega|=5\\cdot5=25$. Obie liczby muszą być nieparzyste. Nieparzystych jest $4$. $4\\cdot4=16$. Dzielimy: pasujące przez wszystkie. $P(A)=\\frac{16}{25}$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "wier": [
+       "1",
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{3, 4, 5, 6, 7\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest podzielny przez $12$.",
+   "answer": 0.2,
+   "answerLatex": "$\\frac15$",
+   "explanation": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości. $|\\Omega|=5\\cdot5=25$. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą. $(3,4)$, $(4,3)$, $(4,6)$, $(6,4)$, $(6,6)$: razem $5$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{5}{25}=\\frac15$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Rzucamy trzy razy symetryczną monetą. Prawdopodobieństwo, że wypadną co najmniej dwa orły, jest równe",
+   "options": {
+    "A": "$\\frac18$",
+    "B": "$\\frac12$",
+    "C": "$\\frac14$",
+    "D": "$\\frac58$"
+   },
+   "answer": "B",
+   "explanation": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy. $|\\Omega|=2\\cdot2\\cdot2=8$. Co najmniej dwa to dwa albo trzy orły. OOO, OOR, ORO, ROO: razem $4$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{4}{8}=\\frac12$.",
+   "sketch": {
+    "alt": "Drzewko 3 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną monetą. Oblicz prawdopodobieństwo, że wypadną dwie reszki.",
+   "answer": 0.25,
+   "answerLatex": "$\\frac14$",
+   "explanation": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy. $|\\Omega|=2\\cdot2=4$. Pasuje tylko jeden wynik. RR: razem $1$. Dzielimy: pasujące przez wszystkie. $P(A)=\\frac{1}{4}$.",
+   "sketch": {
+    "alt": "Drzewko 2 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pudełku są $3$ kule białe i $5$ czarnych. Losujemy kolejno ze zwracaniem dwa razy po jednej kuli. Prawdopodobieństwo, że obie kule będą białe, jest równe",
+   "options": {
+    "A": "$\\frac{9}{64}$",
+    "B": "$\\frac{1}{64}$",
+    "C": "$\\frac{9}{55}$",
+    "D": "$\\frac{55}{64}$"
+   },
+   "answer": "A",
+   "explanation": "Dwie kratki. Kula wraca, więc możliwości jest tyle samo. $|\\Omega|=8\\cdot8=64$. Obie są białe: wypełniamy dwie kratki. $3\\cdot3=9$. Dzielimy: pasujące przez wszystkie. $P(A)=\\frac{9}{64}$.",
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 3,
+        "kolor": "biala",
+        "label": "białe: 3"
+       },
+       {
+        "n": 5,
+        "kolor": "czarna",
+        "label": "czarne: 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pudełku jest $5$ kul białych i $4$ czarne. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że obie kule będą czarne.",
+   "answer": 0.16666666666666666,
+   "tolerance": 0.0006,
+   "answerLatex": "$\\frac16$",
+   "explanation": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej. $|\\Omega|=9\\cdot8=72$. Obie są czarne: wypełniamy dwie kratki. $4\\cdot3=12$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{12}{72}=\\frac16$.",
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 5,
+        "kolor": "biala",
+        "label": "białe: 5"
+       },
+       {
+        "n": 4,
+        "kolor": "czarna",
+        "label": "czarne: 4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pudełku jest $6$ kul białych i $4$ czarne. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Prawdopodobieństwo, że obie kule będą miały ten sam kolor, jest równe",
+   "options": {
+    "A": "$\\frac{1}{90}$",
+    "B": "$\\frac78$",
+    "C": "$\\frac{8}{15}$",
+    "D": "$\\frac{7}{15}$"
+   },
+   "answer": "D",
+   "explanation": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej. $|\\Omega|=10\\cdot9=90$. Obie białe albo obie czarne. Dodajemy dwa przypadki. $6\\cdot5+4\\cdot3=42$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{42}{90}=\\frac{7}{15}$.",
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 6,
+        "kolor": "biala",
+        "label": "białe: 6"
+       },
+       {
+        "n": 4,
+        "kolor": "czarna",
+        "label": "czarne: 4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że pierwsza liczba jest większa od drugiej.",
+   "answer": 0.5,
+   "answerLatex": "$\\frac12$",
+   "explanation": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej. $|\\Omega|=5\\cdot4=20$. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą. $(2,1)$, $(3,1)$, $(3,2)$, $(4,1)$, $(4,2)$, $(4,3)$, $(5,1)$, $(5,2)$, $(5,3)$, $(5,4)$: razem $10$. Dzielimy: pasujące przez wszystkie. Skracamy ułamek. $P(A)=\\frac{10}{20}=\\frac12$.",
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "wyr": [
+       "x0000",
+       "0x000",
+       "00x00",
+       "000x0",
+       "0000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{5, 6, 7, 8, 9, 10\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest podzielny przez $30$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(5,6)$, $(6,5)$, $(6,10)$, $(9,10)$, $(10,6)$, $(10,9)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{36}=\\frac16$"
+    }
+   ],
+   "answer": "$\\frac16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(5,6)$, $(6,5)$, $(6,10)$, $(9,10)$, $(10,6)$, $(10,9)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16666666666666666,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "wier": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że iloczyn liczb oczek jest **mniejszy od** $6$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,1)$, $(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,1)$, $(2,2)$, $(3,1)$, $(4,1)$, $(5,1)$: razem $10$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{10}{36}=\\frac{5}{18}$"
+    }
+   ],
+   "answer": "$\\frac{5}{18}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,1)$, $(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,1)$, $(2,2)$, $(3,1)$, $(4,1)$, $(5,1)$: razem $10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{18}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2777777777777778,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Zdarzenie $A$: co najmniej raz wypadnie szóstka. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Nie pasują wyniki **bez** szóstki. W każdym rzucie zostaje $5$ liczb.",
+     "work": "$5\\cdot5=25$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{25}{36}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac{25}{36}=\\frac{11}{36}$"
+    }
+   ],
+   "answer": "$\\frac{11}{36}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot5=25$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{11}{36}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują wyniki **bez** szóstki. W każdym rzucie zostaje $5$ liczb.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6944444444444444,
+     "tolerance": 0.0006
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.3055555555555556,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne",
+    "dwa-ze"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest równa $6$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,5)$, $(2,4)$, $(3,3)$, $(4,2)$, $(5,1)$: razem $5$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{5}{36}$"
+    }
+   ],
+   "answer": "$\\frac{5}{36}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,5)$, $(2,4)$, $(3,3)$, $(4,2)$, $(5,1)$: razem $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{36}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1388888888888889,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest równa $9$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(3,6)$, $(4,5)$, $(5,4)$, $(6,3)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{36}=\\frac19$"
+    }
+   ],
+   "answer": "$\\frac19$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(3,6)$, $(4,5)$, $(5,4)$, $(6,3)$: razem $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac19$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1111111111111111,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 28. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest mniejsza od $5$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Mniejsza od $5$ to $2$, $3$ lub $4$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,1)$, $(1,2)$, $(1,3)$, $(2,1)$, $(2,2)$, $(3,1)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{36}=\\frac16$"
+    }
+   ],
+   "answer": "$\\frac16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,1)$, $(1,2)$, $(1,3)$, $(2,1)$, $(2,2)$, $(3,1)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Mniejsza od $5$ to $2$, $3$ lub $4$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16666666666666666,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest podzielna przez $5$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Podzielne przez $5$ są sumy $5$ i $10$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$, $(4,6)$, $(5,5)$, $(6,4)$: razem $7$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{7}{36}$"
+    }
+   ],
+   "answer": "$\\frac{7}{36}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$, $(4,6)$, $(5,5)$, $(6,4)$: razem $7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{7}{36}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Podzielne przez $5$ są sumy $5$ i $10$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.19444444444444445,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest podzielna przez $4$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Podzielne przez $4$ są sumy $4$, $8$ i $12$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,3)$, $(2,2)$, $(2,6)$, $(3,1)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$, $(6,6)$: razem $9$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{9}{36}=\\frac14$"
+    }
+   ],
+   "answer": "$\\frac14$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,3)$, $(2,2)$, $(2,6)$, $(3,1)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$, $(6,6)$: razem $9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac14$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Podzielne przez $4$ są sumy $4$, $8$ i $12$. Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.25
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że iloczyn liczb oczek jest równy $6$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,6)$, $(2,3)$, $(3,2)$, $(6,1)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{36}=\\frac19$"
+    }
+   ],
+   "answer": "$\\frac19$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,6)$, $(2,3)$, $(3,2)$, $(6,1)$: razem $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac19$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1111111111111111,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że iloczyn liczb oczek jest większy od $20$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(4,6)$, $(5,5)$, $(5,6)$, $(6,4)$, $(6,5)$, $(6,6)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{36}=\\frac16$"
+    }
+   ],
+   "answer": "$\\frac16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(4,6)$, $(5,5)$, $(5,6)$, $(6,4)$, $(6,5)$, $(6,6)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16666666666666666,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że w drugim rzucie wypadnie o $1$ oczko więcej niż w pierwszym.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "work": "$(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$, $(5,6)$: razem $5$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{5}{36}$"
+    }
+   ],
+   "answer": "$\\frac{5}{36}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$, $(5,6)$: razem $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{36}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei wynik pierwszego rzutu i dopisujemy pasujący drugi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1388888888888889,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo, że w obu rzutach wypadnie liczba większa od $4$.",
+   "solution": [
+    {
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "W każdym rzucie pasują $5$ i $6$, czyli po $2$ możliwości.",
+     "work": "$2\\cdot2=4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{36}=\\frac19$"
+    }
+   ],
+   "answer": "$\\frac19$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac19$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa rzuty to dwie kratki. W każdej jest $6$ możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "W każdym rzucie pasują $5$ i $6$, czyli po $2$ możliwości.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1111111111111111,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa rzuty kostką. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6, 7\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest równa $8$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=7\\cdot7=49$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$, $(7,1)$: razem $7$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{7}{49}=\\frac17$"
+    }
+   ],
+   "answer": "$\\frac17$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,7)$, $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$, $(7,1)$: razem $7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac17$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 49
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.14285714285714285,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{2, 3, 4, 5, 6, 7, 8\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest podzielny przez $14$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=7\\cdot7=49$"
+    },
+    {
+     "explain": "Potrzebna jest siódemka i liczba parzysta. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(2,7)$, $(4,7)$, $(6,7)$, $(7,2)$, $(7,4)$, $(7,6)$, $(7,8)$, $(8,7)$: razem $8$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{8}{49}$"
+    }
+   ],
+   "answer": "$\\frac{8}{49}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(2,7)$, $(4,7)$, $(6,7)$, $(7,2)$, $(7,4)$, $(7,6)$, $(7,8)$, $(8,7)$: razem $8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{8}{49}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 49
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Potrzebna jest siódemka i liczba parzysta. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16326530612244897,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "wier": [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest równy $18$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=9\\cdot9=81$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(2,9)$, $(3,6)$, $(6,3)$, $(9,2)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{4}{81}$"
+    }
+   ],
+   "answer": "$\\frac{4}{81}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(2,9)$, $(3,6)$, $(6,3)$, $(9,2)$: razem $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{4}{81}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.04938271604938271,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 34. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6, 7\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest **nieparzysta**.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=7\\cdot7=49$"
+    },
+    {
+     "explain": "Jedna parzysta ($3$ liczby) i jedna nieparzysta ($4$ liczby), w dwóch kolejnościach.",
+     "work": "$3\\cdot4+4\\cdot3=24$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{24}{49}$"
+    }
+   ],
+   "answer": "$\\frac{24}{49}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot4+4\\cdot3=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{24}{49}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 49
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Jedna parzysta ($3$ liczby) i jedna nieparzysta ($4$ liczby), w dwóch kolejnościach.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4897959183673469,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{2, 3, 5, 6, 8\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest nieparzysty.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=5\\cdot5=25$"
+    },
+    {
+     "explain": "Obie liczby muszą być nieparzyste. Są dwie takie: $3$ i $5$.",
+     "work": "$2\\cdot2=4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{4}{25}$"
+    }
+   ],
+   "answer": "$\\frac{4}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{4}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Obie liczby muszą być nieparzyste. Są dwie takie: $3$ i $5$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.16
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "2",
+       "3",
+       "5",
+       "6",
+       "8"
+      ],
+      "wier": [
+       "2",
+       "3",
+       "5",
+       "6",
+       "8"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{5, 6, 7, 8\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest większa od $13$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=4\\cdot4=16$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(6,8)$, $(7,7)$, $(7,8)$, $(8,6)$, $(8,7)$, $(8,8)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{16}=\\frac38$"
+    }
+   ],
+   "answer": "$\\frac38$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(6,8)$, $(7,7)$, $(7,8)$, $(8,6)$, $(8,7)$, $(8,8)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac38$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.375
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "wier": [
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "op": "suma"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 30. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że druga liczba jest większa od pierwszej.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=5\\cdot5=25$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,3)$, $(2,4)$, $(2,5)$, $(3,4)$, $(3,5)$, $(4,5)$: razem $10$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{10}{25}=\\frac25$"
+    }
+   ],
+   "answer": "$\\frac25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,3)$, $(2,4)$, $(2,5)$, $(3,4)$, $(3,5)$, $(4,5)$: razem $10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ze zbioru $\\{1, 2, 4, 8\\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że druga liczba jest dwa razy większa od pierwszej.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "work": "$|\\Omega|=4\\cdot4=16$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(1,2)$, $(2,4)$, $(4,8)$: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{3}{16}$"
+    }
+   ],
+   "answer": "$\\frac{3}{16}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,2)$, $(2,4)$, $(4,8)$: razem $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3}{16}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Po pierwszym losowaniu nic nie ubywa, więc w obu kratkach mamy tyle samo możliwości.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.1875
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "4",
+       "8"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "4",
+       "8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest równa $7$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=6\\cdot5=30$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{30}=\\frac15$"
+    }
+   ],
+   "answer": "$\\frac15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "op": "suma",
+      "wyr": [
+       "x00000",
+       "0x0000",
+       "00x000",
+       "000x00",
+       "0000x0",
+       "00000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że suma wylosowanych liczb jest parzysta.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=5\\cdot4=20$"
+    },
+    {
+     "explain": "Obie nieparzyste ($3\\cdot2$) albo obie parzyste ($2\\cdot1$).",
+     "work": "$3\\cdot2+2\\cdot1=8$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{8}{20}=\\frac25$"
+    }
+   ],
+   "answer": "$\\frac25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2+2\\cdot1=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Obie nieparzyste ($3\\cdot2$) albo obie parzyste ($2\\cdot1$).",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "op": "suma",
+      "wyr": [
+       "x0000",
+       "0x000",
+       "00x00",
+       "000x0",
+       "0000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{2, 4, 5, 6, 7\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że iloczyn wylosowanych liczb jest podzielny przez $10$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=5\\cdot4=20$"
+    },
+    {
+     "explain": "Potrzebna jest piątka i liczba parzysta. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(2,5)$, $(4,5)$, $(5,2)$, $(5,4)$, $(5,6)$, $(6,5)$: razem $6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{20}=\\frac{3}{10}$"
+    }
+   ],
+   "answer": "$\\frac{3}{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(2,5)$, $(4,5)$, $(5,2)$, $(5,4)$, $(5,6)$, $(6,5)$: razem $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3}{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Potrzebna jest piątka i liczba parzysta. Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.3
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "2",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "2",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "op": "iloczyn",
+      "wyr": [
+       "x0000",
+       "0x000",
+       "00x00",
+       "000x0",
+       "0000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1, 2, 3, 4, 5, 6, 7\\}$ losujemy bez zwracania kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo, że pierwsza liczba jest o $3$ większa od drugiej.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=7\\cdot6=42$"
+    },
+    {
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "work": "$(4,1)$, $(5,2)$, $(6,3)$, $(7,4)$: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{42}=\\frac{2}{21}$"
+    }
+   ],
+   "answer": "$\\frac{2}{21}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(4,1)$, $(5,2)$, $(6,3)$, $(7,4)$: razem $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2}{21}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Wylosowana liczba nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Bierzemy po kolei pierwszą liczbę i dopisujemy pasującą drugą.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.09523809523809523,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka wyników do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "wyr": [
+       "x000000",
+       "0x00000",
+       "00x0000",
+       "000x000",
+       "0000x00",
+       "00000x0",
+       "000000x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dwa losowania ze zbioru liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy trzy razy symetryczną monetą. Oblicz prawdopodobieństwo, że wypadną dokładnie dwie reszki.",
+   "solution": [
+    {
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "work": "$|\\Omega|=2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Orzeł jest wtedy tylko jeden: pierwszy, drugi albo trzeci.",
+     "work": "ORR, ROR, RRO: razem $3$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "work": "$P(A)=\\frac{3}{8}$"
+    }
+   ],
+   "answer": "$\\frac38$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ORR, ROR, RRO: razem $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac38$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Orzeł jest wtedy tylko jeden: pierwszy, drugi albo trzeci.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.375
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko 3 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy trzy razy symetryczną monetą. Oblicz prawdopodobieństwo, że za każdym razem wypadnie to samo.",
+   "solution": [
+    {
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "work": "$|\\Omega|=2\\cdot2\\cdot2=8$"
+    },
+    {
+     "explain": "Same orły albo same reszki.",
+     "work": "OOO, RRR: razem $2$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{2}{8}=\\frac14$"
+    }
+   ],
+   "answer": "$\\frac14$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: OOO, RRR: razem $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac14$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Same orły albo same reszki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.25
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko 3 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rzucamy cztery razy symetryczną monetą. Oblicz prawdopodobieństwo, że wypadnie dokładnie jeden orzeł.",
+   "solution": [
+    {
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "work": "$|\\Omega|=2\\cdot2\\cdot2\\cdot2=16$"
+    },
+    {
+     "explain": "Orzeł może być na jednym z czterech miejsc.",
+     "work": "ORRR, RORR, RROR, RRRO: razem $4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{16}=\\frac14$"
+    }
+   ],
+   "answer": "$\\frac14$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: ORRR, RORR, RROR, RRRO: razem $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac14$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Każdy rzut ma $2$ wyniki: orzeł (O) albo reszka (R). Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Orzeł może być na jednym z czterech miejsc.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.25
+    }
+   ],
+   "sketch": {
+    "alt": "Drzewko 4 rzutów monetą",
+    "panels": [
+     {
+      "type": "drzewko",
+      "levels": [
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ],
+       [
+        "O",
+        "R"
+       ]
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kilka rzutów monetą. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku jest $5$ kul białych i $5$ czarnych. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że obie kule będą białe.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=10\\cdot9=90$"
+    },
+    {
+     "explain": "Obie są białe: wypełniamy dwie kratki.",
+     "work": "$5\\cdot4=20$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{20}{90}=\\frac29$"
+    }
+   ],
+   "answer": "$\\frac29$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot4=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac29$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 90
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Obie są białe: wypełniamy dwie kratki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.2222222222222222,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 5,
+        "kolor": "biala",
+        "label": "białe: 5"
+       },
+       {
+        "n": 5,
+        "kolor": "czarna",
+        "label": "czarne: 5"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku są $4$ kule białe i $3$ czarne. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że kule będą miały różne kolory.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=7\\cdot6=42$"
+    },
+    {
+     "explain": "Są dwa przypadki, bo kolory mogą być w dwóch kolejnościach. Dodajemy je.",
+     "work": "$4\\cdot3+3\\cdot4=24$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{24}{42}=\\frac47$"
+    }
+   ],
+   "answer": "$\\frac47$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot3+3\\cdot4=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac47$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Są dwa przypadki, bo kolory mogą być w dwóch kolejnościach. Dodajemy je.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.5714285714285714,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 4,
+        "kolor": "biala",
+        "label": "białe: 4"
+       },
+       {
+        "n": 3,
+        "kolor": "czarna",
+        "label": "czarne: 3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku są $2$ kule białe i $6$ czarnych. Losujemy kolejno ze zwracaniem dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że obie kule będą białe.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Kula wraca, więc możliwości jest tyle samo.",
+     "work": "$|\\Omega|=8\\cdot8=64$"
+    },
+    {
+     "explain": "Obie są białe: wypełniamy dwie kratki.",
+     "work": "$2\\cdot2=4$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{4}{64}=\\frac{1}{16}$"
+    }
+   ],
+   "answer": "$\\frac{1}{16}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot2=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{1}{16}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Kula wraca, więc możliwości jest tyle samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Obie są białe: wypełniamy dwie kratki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.0625
+    }
+   ],
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 2,
+        "kolor": "biala",
+        "label": "białe: 2"
+       },
+       {
+        "n": 6,
+        "kolor": "czarna",
+        "label": "czarne: 6"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W pudełku jest $7$ kul białych i $3$ czarne. Losujemy kolejno bez zwracania dwa razy po jednej kuli. Oblicz prawdopodobieństwo, że obie kule będą czarne.",
+   "solution": [
+    {
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "work": "$|\\Omega|=10\\cdot9=90$"
+    },
+    {
+     "explain": "Obie są czarne: wypełniamy dwie kratki.",
+     "work": "$3\\cdot2=6$"
+    },
+    {
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "work": "$P(A)=\\frac{6}{90}=\\frac{1}{15}$"
+    }
+   ],
+   "answer": "$\\frac{1}{15}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot2=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{1}{15}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwie kratki. Pierwsza kula nie wraca, więc w drugiej kratce jest o $1$ mniej.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 90
+    },
+    {
+     "question": "Ile wyników **pasuje** do pytania?",
+     "explain": "Obie są czarne: wypełniamy dwie kratki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe prawdopodobieństwo? Możesz wpisać ułamek.",
+     "explain": "Dzielimy: pasujące przez wszystkie. Skracamy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.06666666666666667,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Pudełko",
+    "panels": [
+     {
+      "type": "kule",
+      "kule": [
+       {
+        "n": 7,
+        "kolor": "biala",
+        "label": "białe: 7"
+       },
+       {
+        "n": 3,
+        "kolor": "czarna",
+        "label": "czarne: 3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "dwa-bez"
+   ],
+   "note": "Wzorowane na typie zadania CKE: losowanie dwóch kul. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rzucamy dwa razy symetryczną sześcienną kostką do gry. Zdarzenie $A$: co najmniej raz wypadnie jedynka lub dwójka. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "work": "$|\\Omega|=6\\cdot6=36$"
+    },
+    {
+     "explain": "Nie pasują wyniki bez jedynki i dwójki. W każdym rzucie zostają $4$ liczby.",
+     "work": "$4\\cdot4=16$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{16}{36}=\\frac49$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac49=\\frac59$"
+    }
+   ],
+   "answer": "$\\frac59$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot4=16$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac59$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Nie pasują wyniki bez jedynki i dwójki. W każdym rzucie zostają $4$ liczby.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4444444444444444,
+     "tolerance": 0.0006
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.5555555555555556,
+     "tolerance": 0.0006
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zdarzenie przeciwne przy dwóch losowaniach. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ze zbioru $\\{1,2,3,4,5\\}$ losujemy ze zwracaniem dwa razy po jednej liczbie. Zdarzenie $A$: iloczyn jest **parzysty**. Oblicz $P(A)$.",
+   "solution": [
+    {
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "work": "$|\\Omega|=5\\cdot5=25$"
+    },
+    {
+     "explain": "Iloczyn jest nieparzysty, gdy obie liczby są nieparzyste. Nieparzyste są $3$.",
+     "work": "$3\\cdot3=9$"
+    },
+    {
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "work": "$P(A')=\\frac{9}{25}$"
+    },
+    {
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "work": "$P(A)=1-\\frac{9}{25}=\\frac{16}{25}$"
+    }
+   ],
+   "answer": "$\\frac{16}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3\\cdot3=9$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{16}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile jest **wszystkich** możliwych wyników?",
+     "explain": "Dwa losowania to dwie kratki. Mnożymy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wyników **nie** pasuje do zdarzenia $A$?",
+     "explain": "Iloczyn jest nieparzysty, gdy obie liczby są nieparzyste. Nieparzyste są $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile jest równe $P(A')$?",
+     "explain": "Dzielimy: niepasujące przez wszystkie. To prawdopodobieństwo zdarzenia przeciwnego.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.36
+    },
+    {
+     "question": "Ile jest równe $P(A)$?",
+     "explain": "Odejmujemy od $1$. To, co zostaje, pasuje.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.64
+    }
+   ],
+   "sketch": {
+    "alt": "Tabelka do uzupełnienia",
+    "panels": [
+     {
+      "type": "tabelka",
+      "kol": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "wier": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "op": "iloczyn"
+     }
+    ]
+   },
+   "formulas": [
+    "klasyczne",
+    "przeciwne",
+    "dwa-ze"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 30. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "klasyczne": {
+   "name": "Prawdopodobieństwo (karta CKE)",
+   "tex": "P(A)=\\frac{|A|}{|\\Omega|}",
+   "note": "liczba wyników, które **pasują**, podzielona przez liczbę **wszystkich** wyników. Wszystkie wyniki muszą być tak samo możliwe"
+  },
+  "dwa-ze": {
+   "name": "Dwa losowania ze zwracaniem",
+   "tex": "|\\Omega|=n\\cdot n",
+   "note": "liczba wraca do pudełka, więc za drugim razem możliwości jest tyle samo. Dwa rzuty kostką: $6\\cdot6=36$"
+  },
+  "dwa-bez": {
+   "name": "Dwa losowania bez zwracania",
+   "tex": "|\\Omega|=n\\cdot(n-1)",
+   "note": "to, co wylosowane, nie wraca, więc za drugim razem jest o $1$ mniej. Z $5$ liczb: $5\\cdot4=20$"
+  },
+  "przeciwne": {
+   "name": "Zdarzenie przeciwne (karta CKE)",
+   "tex": "P(A')=1-P(A)",
+   "note": "szansa, że coś się **nie** zdarzy, to $1$ minus szansa, że się zdarzy"
+  }
+ }
+}

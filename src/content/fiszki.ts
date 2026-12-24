@@ -29,6 +29,8 @@ const PROC = ["liczby-procenty", "liczby-procent-skladany", "matura-procenty"];
 const DOW = ["liczby-dowody-podzielnosci", "matura-dowod-podzielnosci"];
 const BRYLY = ["stereometria-bryly-obrotowe", "matura-bryly-obrotowe"];
 const KOMB = ["kombinatoryka-wypisywanie", "kombinatoryka-regula-mnozenia", "kombinatoryka-liczby-z-cyfr", "kombinatoryka-regula-dodawania", "kombinatoryka-kolejki-pary", "matura-kombinatoryka"];
+const PRAWD = ["prawdopodobienstwo-klasyczne", "prawdopodobienstwo-dwa-losowania", "prawdopodobienstwo-kratki-przypadki", "matura-prawdopodobienstwo"];
+const STAT = ["prawdopodobienstwo-srednia", "prawdopodobienstwo-mediana-dominanta", "prawdopodobienstwo-diagramy", "matura-statystyka"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -207,7 +209,53 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "„**Co najmniej jedna** piątka” najszybciej policzysz tak:", dobra: "wszystkie minus te bez piątki", zle: ["tylko te z jedną piątką", "wszystkie minus te z jedną piątką", "te bez piątki"],
     tyl: "Odejmujesz to, czego nie chcesz: zapisy bez ani jednej piątki." },
 
+  // ---------- prawdopodobieństwo ----------
+  { id: "prawd-dol", lekcje: [PRAWD[0], PRAWD[3]], temat: "Prawdopodobieństwo", rodzaj: "pytanie",
+    przod: "W pudełku są $3$ kule białe i $7$ czarnych. Jakie jest prawdopodobieństwo wylosowania białej?", dobra: "$\\frac{3}{10}$", zle: ["$\\frac37$", "$\\frac13$", "$\\frac{7}{10}$"],
+    tyl: "Na dole są **wszystkie** kule: $3+7=10$." },
+  { id: "prawd-dwucyfrowe", lekcje: [PRAWD[0], PRAWD[3]], temat: "Prawdopodobieństwo", rodzaj: "pytanie",
+    przod: "Ile jest wszystkich liczb dwucyfrowych?", dobra: "$90$", zle: ["$99$", "$100$", "$89$"],
+    tyl: "Od $10$ do $99$: $99-9=90$." },
+  { id: "prawd-dwie-kostki", lekcje: [PRAWD[1], PRAWD[3]], temat: "Prawdopodobieństwo", rodzaj: "pytanie",
+    przod: "Rzucasz dwa razy kostką. Ile jest wszystkich wyników?", dobra: "$36$", zle: ["$12$", "$21$", "$6$"],
+    tyl: "$6\\cdot6=36$. Wynik $(2,5)$ i wynik $(5,2)$ to dwa różne wyniki." },
+  { id: "prawd-bez-zwracania", lekcje: [PRAWD[1], PRAWD[3]], temat: "Prawdopodobieństwo", rodzaj: "pytanie",
+    przod: "Z $6$ liczb losujesz **bez zwracania** kolejno dwie. Ile jest wszystkich wyników?", dobra: "$30$", zle: ["$36$", "$12$", "$15$"],
+    tyl: "$6\\cdot5=30$. Pierwsza liczba nie wraca, więc w drugiej kratce jest o $1$ mniej." },
+  { id: "prawd-co-najmniej", lekcje: [PRAWD[2], PRAWD[3]], temat: "Prawdopodobieństwo", rodzaj: "pytanie",
+    przod: "Jak najszybciej policzyć szansę na **co najmniej jednego** orła?", dobra: "$1$ minus szansa na ani jednego orła", zle: ["szansa na dokładnie jednego orła", "$1$ minus szansa na jednego orła", "szansa na same orły"],
+    tyl: "Przeciwieństwem „co najmniej jeden” jest „ani jeden”." },
+
+  // ---------- statystyka ----------
+  { id: "stat-suma", lekcje: [STAT[0], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Średnia $5$ liczb jest równa $8$. Ile jest równa ich suma?", dobra: "$40$", zle: ["$13$", "$1{,}6$", "$8$"],
+    tyl: "Suma to średnia razy liczba danych: $8\\cdot5=40$. Od tego zaczynasz zadanie z brakującą liczbą." },
+  { id: "stat-wazona", lekcje: [STAT[0], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Przez co dzielisz, gdy liczysz średnią **ważoną**?", dobra: "przez sumę wag", zle: ["przez liczbę ocen", "przez największą wagę", "przez sumę ocen"],
+    tyl: "Najpierw liczba razy waga i dodawanie, potem dzielenie przez sumę wag." },
+  { id: "stat-mediana-ustaw", lekcje: [STAT[1], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Szukasz mediany. Co robisz najpierw?", dobra: "ustawiam liczby od najmniejszej do największej", zle: ["dodaję wszystkie liczby", "biorę środkową liczbę z listy", "szukam najczęstszej liczby"],
+    tyl: "Dopiero w ustawionej liście liczba ze środka jest medianą." },
+  { id: "stat-mediana-parzyscie", lekcje: [STAT[1], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Jaka jest mediana liczb $2,4,7,10$?", dobra: "$5{,}5$", zle: ["$4$", "$7$", "$5{,}75$"],
+    tyl: "W środku stoją $4$ i $7$. Mediana to ich średnia: $(4+7):2=5{,}5$." },
+  { id: "stat-dominanta", lekcje: [STAT[1], STAT[2], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Najwyższy słupek na diagramie ma podpis $3$ i wysokość $9$. Jaka jest dominanta?", dobra: "$3$", zle: ["$9$", "$12$", "$27$"],
+    tyl: "Dominanta to najczęstsza **wartość**, czyli podpis pod słupkiem. Wysokość mówi tylko, ile razy." },
+  { id: "stat-diagram-srednia", lekcje: [STAT[2], STAT[3]], temat: "Statystyka", rodzaj: "pytanie",
+    przod: "Liczysz średnią z diagramu słupkowego. Przez co dzielisz na końcu?", dobra: "przez liczbę wszystkich danych", zle: ["przez liczbę słupków", "przez wysokość najwyższego słupka", "przez największą wartość"],
+    tyl: "Liczba danych to suma wysokości wszystkich słupków." },
+
   // ---------- gdzie na karcie wzorów ----------
+  { id: "karta-prawdopodobienstwo", lekcje: PRAWD, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest wzór $P(A)=\\frac{|A|}{|\\Omega|}$?", dzial: 14, opcje: [13, 14, 15, 4],
+    tyl: "Dział „Rachunek prawdopodobieństwa”. Jest tam też wzór na zdarzenie przeciwne." },
+  { id: "karta-srednia", lekcje: STAT, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest wzór na średnią i medianę?", dzial: 15, opcje: [15, 14, 8, 13],
+    tyl: "Dział „Parametry danych statystycznych”: średnia, średnia ważona i mediana." },
+  { id: "karta-dominanta", lekcje: STAT, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest napisane, co to jest dominanta?", dzial: null, opcje: [15, 14, null, 13],
+    tyl: "Nie ma jej na karcie. Zapamiętaj: dominanta to liczba, która występuje najczęściej." },
   { id: "karta-delta", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest wzór na deltę i miejsca zerowe paraboli?", dzial: 7, opcje: [6, 7, 11, 8],
     tyl: "Dział „Funkcja kwadratowa”: delta, miejsca zerowe, wierzchołek i postacie wzoru." },

@@ -62,7 +62,7 @@ export type WierszMiejsc = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -79,6 +79,19 @@ export type Panel = {
   levels?: string[][];
   /** Panel „pary”: `lines` to napisy w kółkach; true = same kółka, bez linii między nimi. */
   bezLinii?: boolean;
+  /** Panel „diagram”: słupki (podpis pod słupkiem i wysokość) oraz podpisy osi. */
+  slupki?: { x: string; y: number; color?: string }[];
+  osX?: string;
+  osY?: string;
+  /** Panel „kule”: grupy kul w pudełku; kolor: biala, czarna, czerwona, niebieska, zielona, zolta. */
+  kule?: { n: number; kolor: string; label: string }[];
+  /** Panel „tabelka” (dwa losowania): nagłówki kolumn i wierszy, co wpisać w kratki, `wyr` = rzędy znaków: „1” pasuje, „0” nie, „x” nie ma takiego wyniku. */
+  kol?: string[];
+  wier?: string[];
+  op?: "suma" | "iloczyn";
+  wyr?: string[];
+  /** Panel „liczby”: numery (od 0) wyróżnionych karteczek; same liczby są w `lines`. */
+  wyroznione?: number[];
   /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
   min?: number;
   max?: number;
@@ -152,6 +165,8 @@ export type ZadanieZamkniete = ZadanieWspolne & {
 export type ZadanieLiczbowe = ZadanieWspolne & {
   type: "numeric";
   answer: number;
+  /** Dopuszczalna różnica (np. 0.0006, gdy wynik 5/36 można podać jako 0,139). */
+  tolerance?: number;
   answerLatex?: string;
   explanation: string;
 };
