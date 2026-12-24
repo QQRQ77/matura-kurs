@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ZadanieWidok, maTryg, przyciskTryg } from "@/components/LekcjaWidok";
 import Md from "@/components/Md";
 import { PytanieSolo } from "@/components/Quiz";
+import { SzkicPytania } from "@/components/Szkic";
 import { Otwarte } from "@/components/zadania";
 import { zadaniaBazy } from "./bank";
 import { idPowtorki } from "./idPowtorki";
@@ -40,6 +41,7 @@ export function elementyPowtorek(l: Lekcja): ElementPowtorki[] {
           <PytanieSolo etykieta={`Pytanie z quizu · część ${nr + 1}: ${s.title}`} pomoc={maTryg(q) ? przyciskTryg : undefined}
             p={{
               tresc: <Md inline>{q.question}</Md>,
+              rysunek: q.sketch && <SzkicPytania szkic={q.sketch} />,
               opcje: q.options.map((o, j) => <Md inline key={j}>{o}</Md>),
               poprawna: q.answer,
               wyjasnienie: <Md inline>{q.explanation}</Md>,

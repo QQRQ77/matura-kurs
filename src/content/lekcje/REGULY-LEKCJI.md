@@ -45,6 +45,8 @@ Wzorzec stylu: „Proste, płaszczyzny i kąty w przestrzeni” (`proste-katy.js
 Kolejność: rysunek (`figures`), tekst, tabela wzorów „Co liczymy | Wzór | Jak to rozumieć” (z informacją, co jest na karcie CKE),
 widget (`widget`) gdy ruch tłumaczy lepiej, `aiPrompts` (2–3: wyjaśnij inaczej, przykłady, ćwiczenia po jednym; wspólny wstęp tutora),
 `quiz` (3–5 pytań ABCD na zrozumienie; błędne odpowiedzi = typowe pomyłki, każda z wyjaśnieniem).
+**Rysunek w pytaniu quizu** (`sketch`, życzenie Toma 24.12): jeśli do rozwiązania trzeba coś zobaczyć (bryła, figura, kąt, przedział na osi), pytanie ma rysunek
+widoczny od razu. Rysunek pokazuje dane i „?”, ale nie zdradza odpowiedzi. Pytanie wraca w powtórkach bez lekcji obok, więc musi być zrozumiałe samo.
 **Ramka „Ważne! Zapamiętaj” (`remember`, życzenie Toma 22.12)** w każdej części teorii i w każdym typie zadania ścieżki maturalnej, jeśli jest co zapamiętać:
 - `brak-na-karcie`: tego nie ma na karcie wzorów CKE (np. kolejność działań, procenty, przekątna kwadratu, $\log_a 1=0$). Sprawdź w karcie, nie z pamięci.
 - `rozumienie`: wzór jest na karcie, ale trzeba wiedzieć, co znaczy litera albo kiedy wzór działa (np. $H$ to wysokość bryły, nie ściany).
@@ -74,7 +76,7 @@ Strona /moduly/<dział>/<lekcja>/sprawdzian losuje tylko z banku tej lekcji, a /
 - Rysunki w `public/rysunki/<temat>/`. Kopia JSON i FORMAT.md w folderze projektu `kurs/lekcje/`.
 
 ## 7. Lista kontrolna przed publikacją
-- [ ] Każda część: rysunek/widget, wzory ze słownym wyjaśnieniem, 2–3 prompty AI, quiz 3–5 pytań.
+- [ ] Każda część: rysunek/widget, wzory ze słownym wyjaśnieniem, 2–3 prompty AI, quiz 3–5 pytań (z rysunkiem, gdy trzeba coś zobaczyć).
 - [ ] Prosty język (punkt 1a): krótkie zdania, obraz z życia przed nazwą, trudne słowa wyjaśnione, także w zadaniach i quizie.
 - [ ] Co najmniej jeden rysunek w tekście każdej części (poza rysunkiem na górze) i pary źle/dobrze w pułapkach.
 - [ ] Ramka „Zapamiętaj” (`remember`) tam, gdzie trzeba coś umieć na pamięć lub dobrze rozumieć wzór; sprawdzone z kartą CKE.

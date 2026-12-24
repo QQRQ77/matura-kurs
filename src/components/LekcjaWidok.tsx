@@ -5,7 +5,7 @@ import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
 import ZapytajAI from "./ZapytajAI";
 import Zapamietaj from "./Zapamietaj";
-import Szkic from "./Szkic";
+import Szkic, { SzkicPytania } from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
@@ -244,6 +244,7 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
             <Quiz czesc={nr + 1} pomoc={maTryg(s.quiz) ? przyciskTryg : undefined}
               pytania={s.quiz.map((q) => ({
                 tresc: <Md inline>{q.question}</Md>,
+                rysunek: q.sketch && <SzkicPytania szkic={q.sketch} />,
                 opcje: q.options.map((o, j) => <Md inline key={j}>{o}</Md>),
                 poprawna: q.answer,
                 wyjasnienie: <Md inline>{q.explanation}</Md>,
