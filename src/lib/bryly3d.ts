@@ -18,6 +18,7 @@ export type RodzajBryly =
   | "ostroslup6"
   | "kwadrat"
   | "prostokat"
+  | "romb"
   | "trojkat-rownoboczny"
   | "szesciokat"
   | "trojkat-prostokatny";
@@ -105,6 +106,10 @@ export function zbuduj(rodzaj: RodzajBryly, a = 4, b?: number, h = 5, apex?: str
     case "prostokat":
       plaski([[0, 0], [a, 0], [a, b ?? a / 2], [0, b ?? a / 2]]);
       break;
+    case "romb":
+      // a – przekątna pozioma AC, b – przekątna pionowa BD
+      plaski([[-a / 2, 0], [0, -(b ?? a) / 2], [a / 2, 0], [0, (b ?? a) / 2]]);
+      break;
     case "trojkat-rownoboczny":
       plaski(wielokat(3, a));
       break;
@@ -116,7 +121,7 @@ export function zbuduj(rodzaj: RodzajBryly, a = 4, b?: number, h = 5, apex?: str
       plaski([[0, 0], [a, 0], [a, h]]);
       break;
   }
-  return { pts, faces, plaska: rodzaj === "kwadrat" || rodzaj === "prostokat" || rodzaj === "trojkat-rownoboczny" || rodzaj === "szesciokat" || rodzaj === "trojkat-prostokatny" };
+  return { pts, faces, plaska: rodzaj === "kwadrat" || rodzaj === "prostokat" || rodzaj === "romb" || rodzaj === "trojkat-rownoboczny" || rodzaj === "szesciokat" || rodzaj === "trojkat-prostokatny" };
 }
 
 /** Punkt po nazwie: wierzchołek, O, O', albo „mid(X,Y)” (środek odcinka), albo nazwa z mapy `nazwane`. */

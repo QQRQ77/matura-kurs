@@ -1,5 +1,5 @@
 /**
- * Rysunki pomocnicze do zadań, generowane z danych (pole `sketch` w przykładzie lub zadaniu).
+ * Rysunki pomocnicze do zadań, generowane z danych (pole `sketch` w przykładzie, zadaniu lub pytaniu quizu).
  * Każdy rysunek to jeden lub kilka paneli obok siebie; proporcje brył wynikają z liczb r i h,
  * a podpisy (np. „r = 3”, „h = ?”) są dowolnym tekstem.
  */
@@ -168,12 +168,27 @@ function PanelSvg({ p }: { p: Panel }) {
         </g>
       );
     }
+    case "kolo-os": {
+      // koło o promieniu r odsunięte od osi obrotu
+      const odstep = p.odstep ?? r;
+      const s = Math.min(150 / (odstep + 2 * r), 130 / (2 * r));
+      const R = r * s, x0 = CX - ((odstep + 2 * r) * s) / 2, cx = x0 + odstep * s + R, cy = CY + 8;
+      return (
+        <g>
+          <circle cx={cx} cy={cy} r={R} fill={fill} stroke={kolor.kontur} strokeWidth={2} />
+          <circle cx={cx} cy={cy} r={3} fill={kolor.kontur} />
+          <Os x={x0} y1={18} y2={196} />
+          <Obrot x={x0} y={26} />
+        </g>
+      );
+    }
     case "prostokat-os":
     case "trojkat-os": {
       // płaska figura z osią obrotu wzdłuż lewego boku; r = bok prostopadły do osi, h = bok na osi
-      const s = Math.min(130 / r, 140 / h);
+      const odstep = p.odstep ?? 0;
+      const s = Math.min(130 / (r + odstep), 140 / h);
       const R = r * s, Hh = h * s;
-      const x0 = CX - R / 2, yT = CY - Hh / 2 + 8, yB = CY + Hh / 2 + 8;
+      const xOs = CX - (R + odstep * s) / 2, x0 = xOs + odstep * s, yT = CY - Hh / 2 + 8, yB = CY + Hh / 2 + 8;
       const ksztalt =
         p.type === "prostokat-os"
           ? `M${x0},${yT} L${x0 + R},${yT} L${x0 + R},${yB} L${x0},${yB} Z`
@@ -184,8 +199,8 @@ function PanelSvg({ p }: { p: Panel }) {
           <line x1={x0} y1={yT} x2={x0} y2={yB} stroke={kolor.h} strokeWidth={3} />
           <line x1={x0} y1={yB} x2={x0 + R} y2={yB} stroke={kolor.r} strokeWidth={3} />
           {p.type === "trojkat-os" && <Prosty x={x0} y={yB} />}
-          <Os x={x0} y1={yT - 22} y2={yB + 12} />
-          <Obrot x={x0} y={yT - 14} />
+          <Os x={xOs} y1={yT - 22} y2={yB + 12} />
+          <Obrot x={xOs} y={yT - 14} />
           {L.h && <Etykieta x={x0 - 6} y={(yT + yB) / 2 + 5} k={kolor.h} anchor="end">{L.h}</Etykieta>}
           {L.r && <Etykieta x={x0 + R / 2} y={yB + 18} k={kolor.r}>{L.r}</Etykieta>}
           {L.l && <Etykieta x={x0 + R / 2 + 8} y={(yT + yB) / 2} k={kolor.l} anchor="start">{L.l}</Etykieta>}
@@ -349,6 +364,7 @@ function szerWiersza(w: WierszCzynnikow) {
 
 function wymiary(p: Panel) {
   if (p.type === "przedzialy") return { w: PW, h: wysPrzedzialow(p) };
+  if (p.type === "os-liczbowa") return { w: W, h: 150 };
   if (p.type !== "czynniki") return { w: W, h: H };
   const rows = p.rows ?? [];
   const h = 14 + rows.reduce((s, w) => s + wysWiersza(w), 0) + (p.caption ? 24 : 4);
@@ -403,6 +419,20 @@ function PanelCzynniki({ p, szer }: { p: Panel; szer: number }) {
         );
       })}
     </g>
+  );
+}
+
+/** Rysunek w pytaniu quizu: kilka paneli to osobne rysunki, które na telefonie układają się jeden pod drugim. */
+export function SzkicPytania({ szkic }: { szkic: SzkicDane }) {
+  if (szkic.panels.length === 1 || szkic.arrows) return <Szkic szkic={szkic} />;
+  return (
+    <div className="flex flex-wrap justify-center gap-x-2 gap-y-4">
+      {szkic.panels.map((p, i) => (
+        <div key={i} className="max-w-[300px] flex-[1_1_220px]">
+          <Szkic szkic={{ alt: p.caption ? `${szkic.alt} (${p.caption})` : szkic.alt, panels: [p] }} />
+        </div>
+      ))}
+    </div>
   );
 }
 

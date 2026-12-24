@@ -8,7 +8,7 @@ import TerminPowtorki from "./powtorki/TerminPowtorki";
 
 const LITERY = ["A", "B", "C", "D"];
 
-export type PytanieWidok = { tresc: ReactNode; opcje: ReactNode[]; poprawna: number; wyjasnienie: ReactNode; idPowtorki?: string };
+export type PytanieWidok = { tresc: ReactNode; rysunek?: ReactNode; opcje: ReactNode[]; poprawna: number; wyjasnienie: ReactNode; idPowtorki?: string };
 
 /** Jedno pytanie quizu: wybór odpowiedzi, od razu wyjaśnienie; wynik trafia do powtórek. */
 export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: PytanieWidok; nr?: number; wybrana: number | null; onWybor: (j: number) => void; pokazTermin?: boolean }) {
@@ -19,6 +19,7 @@ export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: P
       <div className="mb-3 font-medium">
         {nr !== undefined && <span className="mr-1 text-violet-700">{nr}.</span>} {p.tresc}
       </div>
+      {p.rysunek && <div className="mb-4 rounded-lg border border-slate-200 bg-white p-3">{p.rysunek}</div>}
       <div className="grid gap-2 sm:grid-cols-2">
         {p.opcje.map((o, j) => {
           let styl = "border-slate-300 hover:border-violet-400 hover:bg-violet-50";

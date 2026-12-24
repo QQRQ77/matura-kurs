@@ -31,6 +31,8 @@ export type DoZapamietania = { kind: "brak-na-karcie" | "rozumienie"; text: stri
 /** Pytanie quizu: 2–4 odpowiedzi, answer to indeks poprawnej (od 0), explanation pokazuje się po wyborze. */
 export type PytanieQuizu = {
   id: string;
+  /** Rysunek widoczny od razu pod treścią pytania; nie może zdradzać odpowiedzi. */
+  sketch?: Szkic;
   question: string;
   options: string[];
   answer: number;
@@ -52,11 +54,13 @@ export type WierszCzynnikow = { label?: string; factors?: string[]; den?: string
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
   h?: number;
+  /** Panele „prostokat-os” i „kolo-os”: odstęp figury od osi obrotu (w tych samych jednostkach co r). */
+  odstep?: number;
   labels?: { r?: string; h?: string; l?: string; d?: string; alpha?: string; beta?: string; a?: string; P?: string; V?: string };
   caption?: string;
   /** Panel „schemat”: linijki tekstu (zwykły tekst z indeksami Unicode, np. „2³ · 2⁴”), każda w osobnej ramce. */
@@ -94,7 +98,7 @@ export type Panel = {
   texts?: { at: string; text: string; color?: string }[];
 };
 
-/** Rysunek pomocniczy do przykładu lub zadania (przycisk „Pokaż rysunek”). */
+/** Rysunek pomocniczy: w przykładzie i zadaniu pod przyciskiem „Pokaż rysunek”, w pytaniu quizu widoczny od razu. */
 export type Szkic = { alt: string; panels: Panel[]; arrows?: boolean };
 
 /** Krok rozwiązania: sam zapis albo zapis z wyjaśnieniem, co się w tym kroku dzieje. */
