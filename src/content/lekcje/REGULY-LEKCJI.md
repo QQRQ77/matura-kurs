@@ -56,9 +56,11 @@ Jedna część na lekcję z ciekawostkami z życia (oznaczona jako dodatek).
 - Każdy przykład i zadanie: kroki `{explain, work}`, `sketch` („Pokaż rysunek”), `formulas` (klucze z katalogu lekcji, „Pokaż wzory”).
   Przycisk „Wartości sin, cos, tg” pojawia się sam przy trygonometrii.
 - Typy: `closed` (ABCD), `numeric` (przecinek, ułamek a/b; π lub jednostka w `suffix`), `extended` (prowadzone + samoocena CKE).
-- Każde zadanie otwarte ma `guided[]`: najpierw kartka, kroki za przyciskiem „Sprawdź wyniki”, sprawdzane po kolei
+- Najpierw wynik, potem kroki (Tom, 24.12): uczeń liczy na kartce i podaje sam wynik końcowy (`final`, zob. FORMAT.md).
+  Dobry wynik: całe rozwiązanie z punktacją przy krokach (`scoring[].step`). Zły: przycisk „Rozwiąż krok po kroku”.
+- Każde zadanie otwarte ma `guided[]`: kroki sprawdzane po kolei
   (`choice` rysunek/równanie, potem `numeric` z `tolerance` przy przybliżeniach), „Nie wiem, pokaż ten krok” po błędzie,
-  pełne rozwiązanie i samoocena dopiero na końcu. Nigdy „pokaż rozwiązanie” od razu.
+  pełne rozwiązanie i samoocena dopiero na końcu. Nigdy „pokaż rozwiązanie” od razu (wyjątek: dowody, `final: []`).
 
 ## 5. Sprawdzian modułu
 `bank[]` ok. 30 własnych zadań extended z `guided`, krokami, `sketch`, `formulas` i `note`; `bankDraw: 5`.
@@ -78,7 +80,7 @@ Strona /moduly/<dział>/<lekcja>/sprawdzian losuje tylko z banku tej lekcji, a /
 - [ ] Ramka „Zapamiętaj” (`remember`) tam, gdzie trzeba coś umieć na pamięć lub dobrze rozumieć wzór; sprawdzone z kartą CKE.
 - [ ] Jest „Najczęstsze błędy” i część z ciekawostkami.
 - [ ] Każdy przykład i zadanie ma `{explain, work}`, `sketch`, `formulas`.
-- [ ] Każde zadanie otwarte ma `guided[]` i kryteria CKE.
+- [ ] Każde zadanie otwarte ma `guided[]`, kryteria CKE ze `step` i `final`, gdy ma kilka wyników; pytanie o wynik niczego nie podpowiada.
 - [ ] Bank ok. 30 własnych zadań z `note`; nic nie przepisane z arkusza.
 - [ ] Wyniki przeliczone; test poprawnych odpowiedzi przechodzi dla każdego `guided`.
 - [ ] `npm run build` i lint bez błędów, brak błędów KaTeX i konsoli.

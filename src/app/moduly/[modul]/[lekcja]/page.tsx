@@ -37,7 +37,7 @@ export default async function LekcjaPage(props: PageProps<"/moduly/[modul]/[lekc
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">Koniec lekcji</p>
           <p className="mt-1 text-xl font-bold">Sprawdzian z tej lekcji: losowe zadania wzorowane na maturze</p>
           <p className="mt-1 text-slate-700">
-            {lekcja.bank.length} zadań w bazie tej lekcji. Wybierasz, ile chcesz wylosować, i rozwiązujesz je krok po kroku, jak zadania otwarte w tej lekcji.
+            {lekcja.bank.length} zadań w bazie tej lekcji. Wybierasz, ile chcesz wylosować, i rozwiązujesz je jak zadania otwarte w tej lekcji: najpierw wynik, a gdy jest zły, krok po kroku.
           </p>
           <Link href={`/moduly/${modul.slug}/${l}/sprawdzian`} className="mt-4 inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
             Przejdź do sprawdzianu →

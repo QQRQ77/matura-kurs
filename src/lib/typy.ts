@@ -142,10 +142,18 @@ export type ZadanieOtwarte = ZadanieWspolne & {
   type: "extended";
   solution: Krok[];
   answer: string;
-  scoring: { points: number; criterion: string }[];
-  /** Rozwiązanie prowadzone: uczeń po rozwiązaniu na kartce wpisuje wyniki kolejnych kroków, zanim zobaczy całe rozwiązanie. */
+  /** Zasady oceniania; points to suma punktów po tym etapie, step – numer kroku z solution (od 0), przy którym pokazujemy przyznany punkt. */
+  scoring: { points: number; step: number; criterion: string }[];
+  /** Rozwiązanie prowadzone: gdy wynik końcowy jest zły, uczeń wpisuje wyniki kolejnych kroków, zanim zobaczy całe rozwiązanie. */
   guided?: EtapProwadzony[];
+  /** Wynik końcowy, sprawdzany przed krokami: numery etapów z guided albo osobne pytania (bez explain).
+   *  Bez tego pola sprawdzamy ostatni etap, pod neutralnym poleceniem „Wpisz wynik końcowy”. Pusta lista = dowód, bez wyniku do wpisania. */
+  final?: (number | PytanieKoncowe)[];
 };
+
+export type PytanieKoncowe =
+  | { kind: "choice"; question: string; options: ({ text: string } | { sketch: Szkic })[]; answer: number }
+  | { kind: "numeric"; question: string; answer: number; prefix?: string; suffix?: string; tolerance?: number };
 
 /** Etap rozwiązania prowadzonego. step to numer kroku z solution (od 0) pokazywanego przyciskiem „Pokaż ten krok”. */
 export type EtapProwadzony = {

@@ -1,17 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import type { EtapWidok } from "./Prowadzone";
-import { ZadanieSprawdzianu, type Meta } from "./zadania";
+import { useState } from "react";
+import { Otwarte, type Meta, type TrescOtwartego } from "./zadania";
 
 /** Zadanie z bazy, już wyrenderowane po stronie serwera (KaTeX, rysunki). */
-export type ZadanieBazy = {
+export type ZadanieBazy = TrescOtwartego & {
   id: string;
   meta: Omit<Meta, "numer">;
-  tresc: ReactNode;
-  etapy: EtapWidok[];
-  kroki: ReactNode[];
-  odpowiedz: ReactNode;
 };
 
 function losuj(n: number, k: number) {
@@ -23,14 +18,13 @@ function losuj(n: number, k: number) {
   return ind.slice(0, k).sort((a, b) => a - b);
 }
 
-/** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje kroki rozwiązane samodzielnie. */
 /** Możliwe liczby zadań w zestawie (gdy `wybor`), przycięte do wielkości bazy; ostatnia opcja to cała baza. */
 function opcjeLiczby(n: number, ile: number) {
   const opcje = new Set([...[5, 10, 15, 20, 30].filter((k) => k < n), Math.min(ile, n), n]);
   return [...opcje].sort((a, b) => a - b);
 }
 
-/** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje kroki rozwiązane samodzielnie.
+/** Sprawdzian modułu: losuje kilka zadań z bazy i podsumowuje zdobyte punkty.
  *  `wybor` – uczeń sam wybiera, ile zadań wylosować (domyślnie `ile`). */
 export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = false, baza }: { zadania: ZadanieBazy[]; ile: number; zrodla: string; wybor?: boolean; baza?: number }) {
   const [ile, setIle] = useState(Math.min(domyslnie, zadania.length));
@@ -61,8 +55,8 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
       <div className="rounded-xl border-2 border-indigo-200 bg-white p-6">
         <p className="text-lg font-semibold">Baza: {baza ?? zadania.length} zadań wzorowanych na typach zadań z {zrodla}.</p>
         <p className="mt-2 text-slate-600">
-          Wylosujemy {ile} z nich. Rozwiąż każde na kartce, a potem wpisuj wyniki kolejnych kroków. Na końcu zobaczysz,
-          ile kroków udało Ci się zrobić samodzielnie.
+          Wylosujemy {ile} z nich. Rozwiąż każde na kartce i podaj wynik końcowy. Jeśli będzie zły, przejdziesz
+          zadanie krok po kroku. Na końcu zobaczysz, ile masz punktów.
         </p>
         {wybierz}
         <button type="button" onClick={() => nowy()} className="mt-4 rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
@@ -72,10 +66,10 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
     );
 
   const wybrane = zestaw.map((i) => zadania[i]);
-  const wszystkieKroki = wybrane.reduce((s, z) => s + z.etapy.length, 0);
+  const pula = wybrane.reduce((s, z) => s + z.meta.punkty, 0);
   const gotowe = wybrane.filter((z) => wyniki[z.id] !== undefined).length;
-  const samodzielnie = wybrane.reduce((s, z) => s + (wyniki[z.id] ?? 0), 0);
-  const procent = Math.round((100 * samodzielnie) / wszystkieKroki);
+  const punkty = wybrane.reduce((s, z) => s + (wyniki[z.id] ?? 0), 0);
+  const procent = Math.round((100 * punkty) / pula);
 
   return (
     <div key={runda}>
@@ -89,15 +83,14 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
         {wybierz && <div className="w-full [&>div]:mt-0">{wybierz}</div>}
       </div>
 
-      {wybrane.map((z, i) => (
-        <ZadanieSprawdzianu key={`${runda}-${z.id}`} {...z.meta} numer={i + 1} tresc={z.tresc} etapy={z.etapy} kroki={z.kroki}
-          odpowiedz={z.odpowiedz} onKoniec={(s) => setWyniki((w) => ({ ...w, [z.id]: s }))} />
+      {wybrane.map(({ id, meta, ...tresc }, i) => (
+        <Otwarte key={`${runda}-${id}`} {...meta} {...tresc} numer={i + 1} onPunkty={(p) => setWyniki((w) => ({ ...w, [id]: p }))} />
       ))}
 
       {gotowe === wybrane.length && (
         <div role="status" className={`mt-6 rounded-xl p-6 ${procent >= 70 ? "bg-emerald-50 text-emerald-900" : procent >= 40 ? "bg-amber-50 text-amber-900" : "bg-rose-50 text-rose-900"}`}>
           <p className="text-xl font-bold">
-            Wynik: {samodzielnie} z {wszystkieKroki} kroków samodzielnie ({procent}%)
+            Wynik: {punkty} z {pula} pkt ({procent}%)
           </p>
           <p className="mt-2">
             {procent >= 70

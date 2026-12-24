@@ -38,7 +38,7 @@ export default function PowtorkiPage() {
         <summary className="cursor-pointer font-medium text-indigo-700">Jak oceniamy zadania?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-6">
           <li>Zadanie zamknięte, liczbowe i pytanie z quizu: liczy się pierwsza odpowiedź. Dobra = „dobrze”, zła = „nie umiem”.</li>
-          <li>Zadanie otwarte i zadanie ze sprawdzianu: liczy się, ile kroków zrobisz sam za pierwszym razem albo ile punktów przyznasz sobie wg kryteriów. Wszystko = „dobrze”, co najmniej połowa = „trudne”, mniej = „nie umiem”.</li>
+          <li>Zadanie otwarte i zadanie ze sprawdzianu: dobry wynik końcowy za pierwszym razem = „dobrze”. Po rozwiązaniu krok po kroku: co najmniej połowa kroków zrobiona samodzielnie = „trudne”, mniej = „nie umiem”. Możesz to zmienić, gdy przyznasz sobie punkty wg kryteriów.</li>
           <li>Quiz z teorii: wybierasz jedną z czterech odpowiedzi. Dobra = „dobrze”, zła = „nie umiem”, a po odpowiedzi widzisz wyjaśnienie.</li>
           <li>Terminy liczy algorytm FSRS (następca algorytmu SuperMemo, używany m.in. w Anki), tak żeby zadanie wracało, gdy szansa, że je pamiętasz, spada do około 90%.</li>
         </ul>

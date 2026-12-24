@@ -33,7 +33,7 @@ export default async function SprawdzianLekcjiPage(props: PageProps<"/moduly/[mo
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Sprawdzian lekcji</p>
       <h1 className="text-3xl font-bold">Sprawdź się: {lekcja.title.toLowerCase()}</h1>
       <p className="mb-6 mt-2 text-slate-600">
-        Tylko zadania z tej lekcji, wzorowane na typach zadań z arkuszy maturalnych, rozwiązywane krok po kroku. Wybierz, ile zadań chcesz rozwiązać; każde losowanie daje inny zestaw.
+        Tylko zadania z tej lekcji, wzorowane na typach zadań z arkuszy maturalnych. Najpierw podajesz wynik, a gdy jest zły, rozwiązujesz zadanie krok po kroku. Wybierz, ile zadań chcesz rozwiązać; każde losowanie daje inny zestaw.
       </p>
       <Sprawdzian zadania={zadaniaBazy([lekcja])} ile={lekcja.bankDraw ?? 5} wybor zrodla="arkuszy maturalnych 2003–2026 i informatorów CKE" />
     </div>

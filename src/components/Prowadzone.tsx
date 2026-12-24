@@ -4,25 +4,50 @@ import { useState, type ReactNode } from "react";
 
 const LITERY = ["A", "B", "C", "D"];
 
-export type EtapWidok = {
+/** Miejsce na odpowiedź: wybór ABCD albo liczba. */
+export type PoleOdpowiedzi =
+  | { rodzaj: "wybor"; opcje: ReactNode[]; poprawna: number; obrazki: boolean }
+  | { rodzaj: "liczba"; poprawna: number; przed?: ReactNode; po?: ReactNode; tolerancja?: number };
+
+export type EtapWidok = PoleOdpowiedzi & {
   pytanie: ReactNode;
   wyjasnienie: ReactNode;
   /** krok z pełnego rozwiązania, pokazywany po „Pokaż ten krok” */
   krok?: ReactNode;
-} & (
-  | { rodzaj: "wybor"; opcje: ReactNode[]; poprawna: number; obrazki: boolean }
-  | { rodzaj: "liczba"; poprawna: number; przed?: ReactNode; po?: ReactNode; tolerancja?: number }
-);
+};
 
 type Stan = { proby: number; wynik: "dobrze" | "pokazane" | null; wybrana?: number };
 
-/** Odczytuje liczbę wpisaną przez ucznia: przecinek lub kropka, także ułamek a/b. */
+/** Odczytuje liczbę wpisaną przez ucznia: przecinek lub kropka, także ułamek a/b i liczba mieszana „1 1/6”. */
 export function liczba(tekst: string): number | null {
+  const m = tekst.trim().replace(/\u2212/g, "-").match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m && Number(m[4]) !== 0) return (m[1] ? -1 : 1) * (Number(m[2]) + Number(m[3]) / Number(m[4]));
   const t = tekst.replace(/\s/g, "").replace(/,/g, ".").replace(/\u2212/g, "-");
   if (t === "") return null;
   const u = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   const x = u ? Number(u[1]) / Number(u[2]) : Number(t);
   return Number.isFinite(x) ? x : null;
+}
+
+/** Czy liczba jest poprawna. Gdy wynik ma długie rozwinięcie (np. 256/3), wystarczy podać go do części setnych. */
+export function pasuje(x: number, e: { poprawna: number; tolerancja?: number }) {
+  const skonczone = Math.abs(e.poprawna * 1e4 - Math.round(e.poprawna * 1e4)) < 1e-6;
+  return Math.abs(x - e.poprawna) <= (e.tolerancja ?? (skonczone ? 1e-6 : 0.005));
+}
+
+/** Przyciski odpowiedzi A–D; `styl` mówi, jak wygląda dana odpowiedź. */
+export function WyborABCD({ e, zablokowane, wybrana, styl, onWybor }: { e: Extract<PoleOdpowiedzi, { rodzaj: "wybor" }>; zablokowane: boolean; wybrana?: number; styl: (j: number) => string; onWybor: (j: number) => void }) {
+  return (
+    <div className={`mt-3 grid gap-2 ${e.obrazki ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      {e.opcje.map((o, j) => (
+        <button key={j} type="button" disabled={zablokowane} aria-pressed={j === wybrana} onClick={() => onWybor(j)}
+          className={`flex gap-2 rounded-lg border-2 p-2 text-left transition ${e.obrazki ? "flex-col items-center" : "items-center"} ${styl(j)}`}>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
+          <span className="w-full">{o}</span>
+        </button>
+      ))}
+    </div>
+  );
 }
 
 function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; onStan: (s: Stan) => void }) {
@@ -34,7 +59,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
     if (e.rodzaj !== "liczba") return;
     const x = liczba(wpis);
     if (x === null) return setBlad("Wpisz liczbę, np. 12 albo 2,5.");
-    if (Math.abs(x - e.poprawna) <= (e.tolerancja ?? 1e-6)) {
+    if (pasuje(x, e)) {
       setBlad(null);
       onStan({ ...stan, proby: stan.proby + 1, wynik: "dobrze" });
     } else {
@@ -60,21 +85,12 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
       </p>
 
       {e.rodzaj === "wybor" ? (
-        <div className={`mt-3 grid gap-2 ${e.obrazki ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-          {e.opcje.map((o, j) => {
-            let styl = "border-slate-300 bg-white hover:border-indigo-400";
-            if (zamkniety && j === e.poprawna) styl = "border-emerald-500 bg-emerald-50";
-            else if (j === stan.wybrana && j !== e.poprawna) styl = "border-rose-400 bg-rose-50";
-            else if (zamkniety) styl = "border-slate-200 bg-white opacity-60";
-            return (
-              <button key={j} type="button" disabled={zamkniety} onClick={() => wybierz(j)}
-                className={`flex gap-2 rounded-lg border-2 p-2 text-left transition ${e.obrazki ? "flex-col items-center" : "items-center"} ${styl}`}>
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
-                <span className="w-full">{o}</span>
-              </button>
-            );
-          })}
-        </div>
+        <WyborABCD e={e} zablokowane={zamkniety} wybrana={stan.wybrana} onWybor={wybierz}
+          styl={(j) =>
+            zamkniety && j === e.poprawna ? "border-emerald-500 bg-emerald-50"
+            : j === stan.wybrana && j !== e.poprawna ? "border-rose-400 bg-rose-50"
+            : zamkniety ? "border-slate-200 bg-white opacity-60"
+            : "border-slate-300 bg-white hover:border-indigo-400"} />
       ) : (
         <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={(ev) => { ev.preventDefault(); sprawdzLiczbe(); }}>
           {e.przed}
@@ -111,48 +127,30 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
 }
 
 /** Rozwiązanie prowadzone: kolejne kroki odblokowują się po poprawnej odpowiedzi albo po „Pokaż ten krok”. */
-export default function Prowadzone({ etapy, naKoniec, onKoniec, bezWstepu = false }: { etapy: EtapWidok[]; naKoniec: (samodzielnie: number) => ReactNode; onKoniec?: (samodzielnie: number) => void; bezWstepu?: boolean }) {
+export default function Prowadzone({ etapy, onKoniec }: { etapy: EtapWidok[]; onKoniec: (samodzielnie: number) => void }) {
   const [stany, setStany] = useState<Stan[]>(() => etapy.map(() => ({ proby: 0, wynik: null })));
   const ile = stany.findIndex((s) => s.wynik === null);
   const widoczne = ile === -1 ? etapy.length : ile + 1;
-  const samodzielnie = stany.filter((s) => s.wynik === "dobrze" && s.proby === 1).length;
-  const [start, setStart] = useState(false);
-
-  if (!start)
-    return (
-      <div className="rounded-lg bg-indigo-50 p-4 text-indigo-900">
-        <p className="text-sm">
-          ✍️ Najpierw rozwiąż zadanie na kartce. Gdy skończysz, sprawdź wyniki kolejnych kroków.
-        </p>
-        <button type="button" onClick={() => setStart(true)}
-          className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800">
-          Sprawdź wyniki
-        </button>
-      </div>
-    );
+  const policz = (lista: Stan[]) => lista.filter((s) => s.wynik === "dobrze" && s.proby === 1).length;
 
   return (
     <div>
-      {!bezWstepu && <p className="mb-3 text-sm text-slate-600">
-        Wpisuj wyniki kolejnych kroków z kartki. Każdy krok sprawdzimy od razu, a całe rozwiązanie zobaczysz na końcu.
-      </p>}
+      <p className="mb-3 text-sm text-slate-600">
+        Wpisuj wyniki kolejnych kroków. Każdy krok sprawdzimy od razu, a całe rozwiązanie zobaczysz na końcu.
+      </p>
       <ol className="space-y-3" style={{ listStyle: "none", paddingLeft: 0 }}>
         {etapy.slice(0, widoczne).map((e, i) => (
           <Etap key={i} e={e} nr={i + 1} stan={stany[i]} onStan={(s) => {
             const nowe = stany.map((x, k) => (k === i ? s : x));
             setStany(nowe);
-            if (s.wynik !== null && nowe.every((x) => x.wynik !== null))
-              onKoniec?.(nowe.filter((x) => x.wynik === "dobrze" && x.proby === 1).length);
+            if (nowe.every((x) => x.wynik !== null)) onKoniec(policz(nowe));
           }} />
         ))}
       </ol>
       {ile === -1 && (
-        <div className="mt-4">
-          <p className="mb-3 font-semibold">
-            Samodzielnie i za pierwszym razem: {samodzielnie} z {etapy.length} kroków.
-          </p>
-          {naKoniec(samodzielnie)}
-        </div>
+        <p className="mt-4 font-semibold">
+          Samodzielnie i za pierwszym razem: {policz(stany)} z {etapy.length} kroków.
+        </p>
       )}
     </div>
   );

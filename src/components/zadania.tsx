@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import Prowadzone, { liczba, type EtapWidok } from "./Prowadzone";
+import WynikKoncowy, { type PytanieWyniku } from "./WynikKoncowy";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 import TerminPowtorki from "./powtorki/TerminPowtorki";
 import { useOcena, type Wpis } from "@/lib/powtorki";
@@ -135,61 +136,96 @@ export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; od
   );
 }
 
-/** Zadanie otwarte: uczeń rozwiązuje na kartce, odsłania rozwiązanie i sam przyznaje punkty wg kryteriów CKE. */
-export function Otwarte(props: Meta & { tresc: ReactNode; kroki: ReactNode[]; odpowiedz: ReactNode; kryteria: { punkty: number; opis: ReactNode }[]; etapy?: EtapWidok[] }) {
-  const [odsloniete, setOdsloniete] = useState(false);
-  const [ocena, setOcena] = useState<number | null>(null);
+/** Treść zadania otwartego gotowa do pokazania (patrz trescOtwartego w LekcjaWidok). */
+export type TrescOtwartego = {
+  tresc: ReactNode;
+  /** części wyniku końcowego; pusta lista = dowód, w którym nie ma wyniku do wpisania */
+  wynik: PytanieWyniku[];
+  etapy: EtapWidok[];
+  /** kroki pełnego rozwiązania z punktami przyznawanymi za dany krok */
+  kroki: { tresc: ReactNode; punkty: number }[];
+  odpowiedz: ReactNode;
+  kryteria: { punkty: number; opis: ReactNode }[];
+};
+
+/**
+ * Zadanie otwarte (lekcja, sprawdzian, powtórki). Najpierw uczeń podaje sam wynik końcowy, żeby kroki nic nie podpowiadały.
+ * Dobry wynik: całe rozwiązanie z punktacją. Zły: przycisk „Rozwiąż krok po kroku”, a rozwiązanie dopiero po krokach.
+ */
+export function Otwarte({ onPunkty, ...props }: Meta & TrescOtwartego & { onPunkty?: (punkty: number) => void }) {
+  const nazwa = useId();
+  const [droga, setDroga] = useState<"wynik" | "dobrze" | "dowod" | "kroki">("wynik");
+  const [gotowe, setGotowe] = useState(false);
+  const [punkty, setPunkty] = useState<number | null>(null);
   const { ocen, wpis } = useOcena(props.idPowtorki);
-  const przycisk = (napis: string) => (
-    <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
-      {napis}
-    </button>
-  );
+  const { etapy, wynik, kroki } = props;
+
+  const zapiszPunkty = (p: number) => { setPunkty(p); onPunkty?.(p); };
+  const dobryWynik = (zaPierwszymRazem: boolean) => {
+    setDroga("dobrze");
+    setGotowe(true);
+    zapiszPunkty(zaPierwszymRazem ? props.punkty : Math.max(1, props.punkty - 1));
+    ocen(zaPierwszymRazem ? 1 : 0.5);
+  };
+  // Po krokach z podpowiedziami nie ma już pełnej puli punktów ani oceny „dobrze” w powtórkach.
+  const poKrokach = (samodzielnie: number) => {
+    const czesc = samodzielnie / etapy.length;
+    setGotowe(true);
+    zapiszPunkty(Math.min(props.punkty - 1, Math.round(props.punkty * czesc)));
+    ocen(Math.min(0.9, czesc));
+  };
+
   return (
     <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
-      {props.etapy && (
-        <div className="mb-4">
-          <Prowadzone etapy={props.etapy} onKoniec={(s) => ocen(s / props.etapy!.length)} naKoniec={() => !odsloniete && przycisk("Sprawdź całe rozwiązanie i oceń się")} />
-        </div>
-      )}
-      {!odsloniete ? (
-        !props.etapy && przycisk("Rozwiązałem na kartce, pokaż rozwiązanie")
+      {droga === "wynik" && (wynik.length > 0 ? (
+        <WynikKoncowy pytania={wynik} onDobrze={dobryWynik} onKroki={() => setDroga("kroki")} />
       ) : (
-        <div className="space-y-4">
-          <ol className="list-decimal space-y-3 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>
+        <div className="rounded-lg bg-indigo-50 p-4">
+          <p className="text-sm text-indigo-900">✍️ Zapisz cały dowód na kartce. Potem porównaj go z rozwiązaniem. Jeśli utkniesz, rozwiąż zadanie krok po kroku.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => { setDroga("dowod"); setGotowe(true); }} className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800">
+              Mam dowód, pokaż rozwiązanie
+            </button>
+            {etapy.length > 0 && (
+              <button type="button" onClick={() => setDroga("kroki")} className="rounded-lg border-2 border-indigo-700 bg-white px-4 py-2 font-semibold text-indigo-700">
+                Rozwiąż krok po kroku
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+      {droga === "kroki" && <Prowadzone etapy={etapy} onKoniec={poKrokach} />}
+      {gotowe && (
+        <div className={`space-y-4 ${droga === "kroki" ? "mt-4" : ""}`}>
+          {droga === "dobrze" && (
+            <div role="status" className="rounded-lg bg-emerald-50 p-4 text-emerald-900">
+              <p className="font-semibold">Dobrze! Wynik końcowy jest poprawny.</p>
+              <p className="mt-1 text-sm">Porównaj rozwiązanie ze swoją kartką. Na maturze punkty są za zapisane kroki, nie tylko za wynik.</p>
+            </div>
+          )}
+          <ol className="list-decimal space-y-3 pl-6">
+            {kroki.map((k, i) => (
+              <li key={i}>
+                {k.tresc}
+                {k.punkty > 0 && (
+                  <span className="mt-1 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">+{k.punkty} pkt za ten krok</span>
+                )}
+              </li>
+            ))}
+          </ol>
           <div className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
           <fieldset className="rounded-lg bg-slate-50 p-4">
             <legend className="px-1 text-sm font-semibold">Oceń się jak egzaminator CKE</legend>
             {[{ punkty: 0, opis: <>Brak postępu lub błędna metoda.</> }, ...props.kryteria].map((k) => (
               <label key={k.punkty} className="flex cursor-pointer gap-3 py-1">
-                <input type="radio" name={`ocena-${props.numer}`} checked={ocena === k.punkty} onChange={() => { setOcena(k.punkty); ocen(props.punkty ? k.punkty / props.punkty : 0, true); }} />
+                <input type="radio" name={nazwa} checked={punkty === k.punkty} onChange={() => { zapiszPunkty(k.punkty); ocen(props.punkty ? k.punkty / props.punkty : 0, true); }} />
                 <span><b>{k.punkty} pkt</b> – {k.opis}</span>
               </label>
             ))}
-            {ocena !== null && <p className="mt-2 text-sm font-semibold text-indigo-800">Twój wynik: {ocena} / {props.punkty} pkt</p>}
+            <p className="mt-2 text-sm font-semibold text-indigo-800">
+              {punkty === null ? "Zaznacz, ile punktów ma Twoje rozwiązanie." : `Twój wynik: ${punkty} / ${props.punkty} pkt. Jeśli na kartce masz więcej albo mniej, zmień zaznaczenie.`}
+            </p>
           </fieldset>
-        </div>
-      )}
-    </Ramka>
-  );
-}
-
-/** Zadanie w sprawdzianie modułu: tylko kroki prowadzone, a po nich pełne rozwiązanie do wglądu. */
-export function ZadanieSprawdzianu(props: Meta & { tresc: ReactNode; etapy: EtapWidok[]; kroki: ReactNode[]; odpowiedz: ReactNode; onKoniec?: (samodzielnie: number) => void }) {
-  const [odsloniete, setOdsloniete] = useState(false);
-  const { ocen, wpis } = useOcena(props.idPowtorki);
-  return (
-    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
-      <Prowadzone etapy={props.etapy} bezWstepu onKoniec={(s) => { ocen(props.etapy.length ? s / props.etapy.length : 0); props.onKoniec?.(s); }}
-        naKoniec={() => !odsloniete && (
-          <button type="button" onClick={() => setOdsloniete(true)} className="rounded-lg border-2 border-indigo-700 px-4 py-2 font-semibold text-indigo-700">
-            Pokaż całe rozwiązanie
-          </button>
-        )} />
-      {odsloniete && (
-        <div className="mt-4 space-y-3">
-          <ol className="list-decimal space-y-3 pl-6">{props.kroki.map((k, i) => <li key={i}>{k}</li>)}</ol>
-          <div className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
         </div>
       )}
     </Ramka>
