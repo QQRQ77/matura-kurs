@@ -40,7 +40,7 @@ export default async function LekcjaSciezkiPage(props: PageProps<"/matura/[lekcj
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">Na koniec</p>
           <p className="mt-1 text-xl font-bold">Sprawdzian: losowe zadania wzorowane na maturze</p>
           <p className="mt-1 text-slate-700">
-            {lekcja.bank.length} zadań w bazie, za każdym razem losujesz {lekcja.bankDraw ?? 5}. Rozwiązujesz je krok po kroku.
+            {lekcja.bank.length} zadań w bazie, za każdym razem losujesz {lekcja.bankDraw ?? 5}. Najpierw podajesz wynik, a gdy jest zły, rozwiązujesz zadanie krok po kroku.
           </p>
           <Link href={`/matura/${slug}/sprawdzian`} className="mt-4 inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
             Przejdź do sprawdzianu →

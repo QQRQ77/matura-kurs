@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { ListaWzorow, KrokWidok, etapWidok, maTryg, przyciskTryg } from "@/components/LekcjaWidok";
+import { ListaWzorow, maTryg, przyciskTryg, trescOtwartego } from "@/components/LekcjaWidok";
 import Md from "@/components/Md";
 import { idPowtorki } from "@/lib/idPowtorki";
 import Sprawdzian, { type ZadanieBazy } from "@/components/Sprawdzian";
@@ -50,7 +50,7 @@ export default async function SprawdzianPage(props: PageProps<"/moduly/[modul]/s
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Sprawdzian z całego działu</p>
       <h1 className="text-3xl font-bold">Sprawdź się: {modul.tytul.toLowerCase()}</h1>
       <p className="mb-6 mt-2 text-slate-600">
-        Zadania ze wszystkich lekcji działu, wzorowane na typach zadań z arkuszy maturalnych, rozwiązywane krok po kroku. Wybierz, ile zadań chcesz rozwiązać; każde losowanie daje inny zestaw.
+        Zadania ze wszystkich lekcji działu, wzorowane na typach zadań z arkuszy maturalnych. Najpierw podajesz wynik, a gdy jest zły, rozwiązujesz zadanie krok po kroku. Wybierz, ile zadań chcesz rozwiązać; każde losowanie daje inny zestaw.
       </p>
       <Suspense fallback={<p className="text-slate-500">Losuję zadania…</p>}>
         <Pula slug={modul.slug} ile={ile} baza={baza} />
@@ -78,10 +78,7 @@ async function Pula({ slug, ile, baza }: { slug: string; ile: number; baza: numb
       return {
         id: `${l.id}/${z.id}`,
         meta,
-        tresc: <Md>{z.problem}</Md>,
-        etapy: (z.guided ?? []).map((e) => etapWidok(e, z.solution)),
-        kroki: z.solution.map((k, i) => <KrokWidok key={i} krok={k} />),
-        odpowiedz: <Md inline>{z.answer}</Md>,
+        ...trescOtwartego(z),
       };
     }),
   );

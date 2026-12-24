@@ -1,5 +1,5 @@
-import type { EtapProwadzony, Krok, Lekcja, Sekcja, Wzor, Zadanie } from "@/lib/typy";
-import type { EtapWidok } from "./Prowadzone";
+import type { EtapProwadzony, Krok, Lekcja, PytanieKoncowe, Sekcja, Wzor, Zadanie, ZadanieOtwarte } from "@/lib/typy";
+import type { EtapWidok, PoleOdpowiedzi } from "./Prowadzone";
 import Md from "./Md";
 import Pomoce from "./PokazRysunek";
 import Quiz from "./Quiz";
@@ -63,22 +63,46 @@ export function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: 
   );
 }
 
-/** Etap rozwiązania prowadzonego: treści z JSON-a zamienione na gotowe węzły (KaTeX, rysunki). */
-export function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
-  const wspolne = {
+/** Pole odpowiedzi (liczba albo wybór ABCD) z JSON-a zamienione na gotowe węzły (KaTeX, rysunki). */
+function poleOdpowiedzi(e: EtapProwadzony | PytanieKoncowe): PoleOdpowiedzi {
+  if (e.kind === "numeric")
+    return { rodzaj: "liczba", poprawna: e.answer, tolerancja: e.tolerance, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
+  return {
+    rodzaj: "wybor",
+    poprawna: e.answer,
+    obrazki: e.options.some((o) => "sketch" in o),
+    opcje: e.options.map((o, j) => ("sketch" in o ? <Szkic key={j} szkic={o.sketch} /> : <Md inline key={j}>{o.text}</Md>)),
+  };
+}
+
+/** Etap rozwiązania prowadzonego. */
+function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
+  return {
+    ...poleOdpowiedzi(e),
     pytanie: <Md inline>{e.question}</Md>,
     wyjasnienie: <Md inline>{e.explain}</Md>,
     krok: e.step !== undefined && rozwiazanie[e.step] ? <KrokWidok krok={rozwiazanie[e.step]} /> : undefined,
   };
-  if (e.kind === "numeric")
-    return { ...wspolne, rodzaj: "liczba", poprawna: e.answer, tolerancja: e.tolerance, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
-  const obrazki = e.options.some((o) => "sketch" in o);
+}
+
+/** Treść zadania otwartego (z lekcji, sprawdzianu i powtórek) w postaci gotowej dla komponentu Otwarte. */
+export function trescOtwartego(z: ZadanieOtwarte) {
+  const etapy = z.guided ?? [];
+  const punktyKroku = z.solution.map(() => 0);
+  z.scoring.forEach((s, i) => { punktyKroku[s.step] += s.points - (z.scoring[i - 1]?.points ?? 0); });
   return {
-    ...wspolne,
-    rodzaj: "wybor",
-    poprawna: e.answer,
-    obrazki,
-    opcje: e.options.map((o, j) => ("sketch" in o ? <Szkic key={j} szkic={o.sketch} /> : <Md inline key={j}>{o.text}</Md>)),
+    tresc: <Md>{z.problem}</Md>,
+    // Bez pola final pytanie ostatniego etapu pomijamy: mogłoby podpowiadać sposób („Oblicz 65% z 120”).
+    wynik: z.final
+      ? z.final.map((f) => {
+          const e = typeof f === "number" ? etapy[f] : f;
+          return { ...poleOdpowiedzi(e), pytanie: <Md inline>{e.question}</Md> };
+        })
+      : etapy.slice(-1).map((e) => ({ ...poleOdpowiedzi(e) })),
+    etapy: etapy.map((e) => etapWidok(e, z.solution)),
+    kroki: z.solution.map((k, i) => ({ tresc: <KrokWidok krok={k} />, punkty: punktyKroku[i] })),
+    odpowiedz: <Md inline>{z.answer}</Md>,
+    kryteria: z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> })),
   };
 }
 
@@ -112,10 +136,7 @@ export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zad
       );
     case "extended":
       return (
-        <Otwarte {...meta} tresc={tresc} odpowiedz={<Md inline>{z.answer}</Md>}
-          kroki={z.solution.map((k, i) => <KrokWidok key={i} krok={k} />)}
-          kryteria={z.scoring.map((s) => ({ punkty: s.points, opis: <Md inline>{s.criterion}</Md> }))}
-          etapy={z.guided?.map((e) => etapWidok(e, z.solution))} />
+        <Otwarte {...meta} {...trescOtwartego(z)} />
       );
   }
 }

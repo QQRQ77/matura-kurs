@@ -27,7 +27,7 @@ export default async function SprawdzianSciezkiPage(props: PageProps<"/matura/[l
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">Sprawdzian · ścieżka maturalna</p>
       <h1 className="text-3xl font-bold">Sprawdź się: {lekcja.title.toLowerCase()}</h1>
       <p className="mb-6 mt-2 text-slate-600">
-        Własne zadania wzorowane na typach zadań z arkuszy maturalnych, rozwiązywane krok po kroku. Każde losowanie daje inny zestaw.
+        Własne zadania wzorowane na typach zadań z arkuszy maturalnych. Najpierw podajesz wynik, a gdy jest zły, rozwiązujesz zadanie krok po kroku. Każde losowanie daje inny zestaw.
       </p>
       <Sprawdzian zadania={zadaniaBazy([lekcja])} ile={lekcja.bankDraw ?? 5} zrodla="arkuszy maturalnych CKE 2016–2025" />
     </div>

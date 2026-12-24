@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ZadanieWidok, maTryg, przyciskTryg } from "@/components/LekcjaWidok";
 import Md from "@/components/Md";
 import { PytanieSolo } from "@/components/Quiz";
-import { ZadanieSprawdzianu } from "@/components/zadania";
+import { Otwarte } from "@/components/zadania";
 import { zadaniaBazy } from "./bank";
 import { idPowtorki } from "./idPowtorki";
 import { lekcjaPoId, liczbaElementowLekcji } from "./kurs";
@@ -53,10 +53,10 @@ export function elementyPowtorek(l: Lekcja): ElementPowtorki[] {
     id: idPowtorki(l.id, "z", z.id),
     widok: <ZadanieWidok z={z} numer={i + 1} katalog={l.formulas} lekcjaId={l.id} etykieta={`Zadanie ${i + 1} z lekcji`} />,
   }));
-  const bank = zadaniaBazy([l]).map((z) => ({
-    id: z.meta.idPowtorki!,
+  const bank = zadaniaBazy([l]).map(({ meta, tresc, wynik, etapy, kroki, odpowiedz, kryteria }) => ({
+    id: meta.idPowtorki!,
     widok: (
-      <ZadanieSprawdzianu {...z.meta} numer={0} etykieta="Zadanie ze sprawdzianu" tresc={z.tresc} etapy={z.etapy} kroki={z.kroki} odpowiedz={z.odpowiedz} />
+      <Otwarte {...meta} {...{ tresc, wynik, etapy, kroki, odpowiedz, kryteria }} numer={0} etykieta="Zadanie ze sprawdzianu" />
     ),
   }));
   return [...quizy, ...zadania, ...bank];
