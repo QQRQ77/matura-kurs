@@ -7,6 +7,7 @@ import SzkicBryla from "./SzkicBryla";
 import SzkicKomb, { wymiaryKomb } from "./SzkicKomb";
 import SzkicRown, { jestRown, wymiaryRown } from "./SzkicRown";
 import SzkicStat, { jestStat, wymiaryStat } from "./SzkicStat";
+import SzkicWykres, { wymiaryWykresu } from "./SzkicWykres";
 import type { Panel, PasekPrzedzialow, Szkic as SzkicDane, WierszCzynnikow } from "@/lib/typy";
 
 const W = 240; // szerokość panelu
@@ -371,6 +372,7 @@ function wymiary(p: Panel) {
   if (jestKomb(p)) return wymiaryKomb(p);
   if (jestStat(p)) return wymiaryStat(p);
   if (jestRown(p)) return wymiaryRown(p);
+  if (p.type === "wykres") return wymiaryWykresu(p);
   if (p.type === "przedzialy") return { w: PW, h: wysPrzedzialow(p) };
   if (p.type === "os-liczbowa") return { w: W, h: 150 };
   if (p.type !== "czynniki") return { w: W, h: H };
@@ -456,7 +458,7 @@ export default function Szkic({ szkic }: { szkic: SzkicDane }) {
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
         <g key={i} transform={`translate(${x[i]},0)`}>
-          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : jestKomb(p) ? <SzkicKomb p={p} /> : jestStat(p) ? <SzkicStat p={p} /> : jestRown(p) ? <SzkicRown p={p} /> : <PanelSvg p={p} />}
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : jestKomb(p) ? <SzkicKomb p={p} /> : jestStat(p) ? <SzkicStat p={p} /> : jestRown(p) ? <SzkicRown p={p} /> : p.type === "wykres" ? <SzkicWykres p={p} /> : <PanelSvg p={p} />}
           {p.caption && (
             <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}

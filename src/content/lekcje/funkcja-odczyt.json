@@ -1,0 +1,6951 @@
+{
+ "schemaVersion": 1,
+ "id": "funkcje-odczyt-z-wykresu",
+ "title": "Odczyt z wykresu: dziedzina, zbiór wartości, miejsca zerowe",
+ "module": {
+  "number": 5,
+  "title": "Funkcje"
+ },
+ "estimatedMinutes": 80,
+ "ckeRequirements": [
+  "V.3) odczytuje i interpretuje wartości funkcji określonych za pomocą wykresów",
+  "V.4) odczytuje z wykresu funkcji: dziedzinę, zbiór wartości, miejsca zerowe, przedziały, w których funkcja przyjmuje wartości dodatnie i ujemne"
+ ],
+ "examContext": "Odczyt z wykresu jest w każdym arkuszu, zwykle za 2 do 4 punktów. To najłatwiejsze punkty: w maju 2023 dwa z trzech takich pytań zrobiło ponad 90% osób. Nic nie liczysz, tylko patrzysz w dobre miejsce.",
+ "goals": [
+  "Odczytasz wartość funkcji dla podanego $x$.",
+  "Podasz dziedzinę i zbiór wartości z dobrymi nawiasami.",
+  "Znajdziesz miejsca zerowe.",
+  "Powiesz, gdzie funkcja jest dodatnia, a gdzie ujemna."
+ ],
+ "sections": [
+  {
+   "id": "wartosc",
+   "title": "Dwie osie, dwa pytania",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-wartosc.svg",
+     "alt": "Łamana z zaznaczonym punktem (3, 2).",
+     "caption": "Na osi $x$ jest argument. Na osi $y$ jest wartość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wykres to mapa. Oś $x$ leży poziomo i mówi, **gdzie jesteś**. Oś $y$ stoi pionowo i mówi, **jak wysoko**.\n\n**Pytanie 1: ile to $f(3)$?** Trójka jest w nawiasie, więc to $x$.\n\n1. Znajdź $3$ na osi $x$.\n2. Idź pionowo (w górę albo w dół), aż trafisz w linię.\n3. Skręć do osi $y$ i przeczytaj wysokość.\n\n![Wykres: od trójki na osi x w dół do linii, potem w lewo do minus jeden na osi y.](/rysunki/funkcje/s-funkcja-odczyt-wdol-1.svg \"Odczytujemy f(3).\")\n\n**Pytanie 2: dla jakich $x$ jest $f(x)=1$?** Teraz znasz wysokość. Rysujesz poziomą kreskę na wysokości $1$.\n\n![Pozioma kreska na wysokości jeden przecina wykres w trzech punktach.](/rysunki/funkcje/s-funkcja-odczyt-kreska-1.svg \"Równanie f(x) = 1 ma tu trzy rozwiązania.\")\n\nIle punktów, tyle rozwiązań. Pod każdym punktem czytasz $x$.",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Gdzie zaczynasz",
+     "Gdzie czytasz wynik"
+    ],
+    "rows": [
+     [
+      "$f(3)=?$",
+      "na osi $x$",
+      "na osi $y$"
+     ],
+     [
+      "$f(x)=1$, $x=?$",
+      "na osi $y$",
+      "na osi $x$"
+     ],
+     [
+      "ile rozwiązań ma $f(x)=1$?",
+      "kreska na wysokości $1$",
+      "liczysz punkty"
+     ]
+    ]
+   },
+   "widget": "funkcja-spacer",
+   "aiPrompts": [
+    {
+     "label": "Mapa wykresu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi słowami łamaną, podając jej punkty. Zadawaj pytania na zmianę: „ile to f(2)?” i „dla jakiego x jest f(x) = 3?”. Po jednym."
+    },
+    {
+     "label": "Kreska pozioma",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, skąd wiadomo, ile rozwiązań ma równanie f(x) = m, gdy mam tylko rysunek. Potem opisz mi 4 wykresy i pytaj o liczbę rozwiązań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Liczba **w nawiasie** to $x$. Liczba **po znaku równości** to wysokość, czyli $y$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynosi $f(-2)$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         6
+        ],
+        "y": [
+         -5,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            2
+           ],
+           [
+            -2,
+            4
+           ],
+           [
+            2,
+            -4
+           ],
+           [
+            5,
+            -1
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-2$",
+      "$0$",
+      "$4$",
+      "$2$"
+     ],
+     "answer": 2,
+     "explanation": "Od $-2$ na osi $x$ idziesz w górę do linii. Wysokość to $4$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile rozwiązań ma równanie $f(x)=2$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         6
+        ],
+        "y": [
+         -5,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            2
+           ],
+           [
+            -2,
+            4
+           ],
+           [
+            2,
+            -4
+           ],
+           [
+            5,
+            -1
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$0$"
+     ],
+     "answer": 1,
+     "explanation": "Kreska na wysokości $2$ trafia w lewy koniec wykresu i jeszcze w jedno miejsce."
+    },
+    {
+     "id": "q1-3",
+     "question": "Chcesz odczytać $f(5)$. Gdzie szukasz piątki?",
+     "options": [
+      "na osi $x$",
+      "na osi $y$",
+      "na linii wykresu",
+      "w punkcie $(0,0)$"
+     ],
+     "answer": 0,
+     "explanation": "Piątka jest w nawiasie, więc to argument, czyli $x$."
+    }
+   ]
+  },
+  {
+   "id": "dziedzina",
+   "title": "Dziedzina: od lewej do prawej",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-dziedzina.svg",
+     "alt": "Dwa wykresy z zaznaczonym cieniem na osi x.",
+     "caption": "Dziedzina to wszystkie $x$, nad którymi lub pod którymi jest linia."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wyobraź sobie, że świecisz latarką na wykres z góry i z dołu. Na osi $x$ powstaje cień. Ten cień to **dziedzina**: wszystkie $x$, dla których funkcja ma wynik.\n\n![Wykres i zaznaczony na osi x kawałek od minus 5 do 5.](/rysunki/funkcje/s-funkcja-odczyt-cien-1.svg \"Świecisz latarką z góry i z dołu. Cień na osi x to dziedzina.\")\n\n**Przepis:**\n\n1. Znajdź najbardziej **lewy** punkt wykresu. Przeczytaj jego $x$.\n2. Znajdź najbardziej **prawy** punkt. Przeczytaj jego $x$.\n3. Dobierz nawiasy według kropek.\n\n![Dwa odcinki od 1 do 4: raz z dwiema pełnymi kropkami, raz z pustą prawą. Część 1 z 2.](/rysunki/funkcje/s-funkcja-odczyt-kropki-1.svg \"Pełna kropka zaprasza koniec do środka. Pusta go wyrzuca.\")![Dwa odcinki od 1 do 4: raz z dwiema pełnymi kropkami, raz z pustą prawą. Część 2 z 2.](/rysunki/funkcje/s-funkcja-odczyt-kropki-2.svg)\n\nPełna kropka: nawias kwadratowy $[$ albo $]$. Pusta kropka: nawias okrągły $($ albo $)$.\n\n**Gdy wykres idzie bez końca** (nie ma kropki, linia ucieka za rysunek), piszesz nieskończoność, na przykład $[-2,+\\infty)$.",
+   "table": {
+    "headers": [
+     "Na końcu",
+     "Nawias",
+     "Znaczy"
+    ],
+    "rows": [
+     [
+      "pełna kropka",
+      "$[\\ ]$",
+      "ten $x$ należy"
+     ],
+     [
+      "pusta kropka",
+      "$(\\ )$",
+      "ten $x$ nie należy"
+     ],
+     [
+      "linia bez końca",
+      "$-\\infty$ lub $+\\infty$",
+      "zawsze nawias okrągły"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Cień na osi x",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi wykresy słowami: od jakiego punktu do jakiego, jakie kropki. Ja podaję dziedzinę z nawiasami. 6 przykładów po jednym."
+    },
+    {
+     "label": "Pełna i pusta kropka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na przykładzie z życia (kolejka, wiek na karuzelę), czym się różni nawias kwadratowy od okrągłego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "**Dziedzina** jest na osi $x$. Czytasz ją **od lewej do prawej**. Karta wzorów tego nie przypomni."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Jaka jest dziedzina tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -7,
+         5
+        ],
+        "y": [
+         -5,
+         4
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -6,
+            3
+           ],
+           [
+            -4,
+            0
+           ],
+           [
+            -2,
+            -4
+           ],
+           [
+            1,
+            2
+           ],
+           [
+            4,
+            -1
+           ]
+          ],
+          "konce": "po"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-4,3]$",
+      "$(-6,4]$",
+      "$[-6,4]$",
+      "$[-6,4)$"
+     ],
+     "answer": 3,
+     "explanation": "Lewy koniec ma pełną kropkę, prawy pustą. Przedział $[-4,3]$ to zbiór wartości."
+    },
+    {
+     "id": "q2-2",
+     "question": "Lewy koniec wykresu to pusta kropka w $(-2,5)$, a prawy to pełna w $(3,1)$. Dziedzina to",
+     "options": [
+      "$[-2,3)$",
+      "$(-2,3]$",
+      "$[1,5)$",
+      "$(1,5]$"
+     ],
+     "answer": 1,
+     "explanation": "Bierzemy pierwsze liczby: $-2$ i $3$. Pusta to nawias okrągły."
+    },
+    {
+     "id": "q2-3",
+     "question": "Na której osi czytasz dziedzinę?",
+     "options": [
+      "na osi $y$",
+      "na osi $x$",
+      "na obu",
+      "na wykresie"
+     ],
+     "answer": 1,
+     "explanation": "Dziedzina to wszystkie $x$."
+    }
+   ]
+  },
+  {
+   "id": "zbior-wartosci",
+   "title": "Zbiór wartości: od dołu do góry",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-zbior-wartosci.svg",
+     "alt": "Dwa wykresy z zaznaczonym cieniem na osi y.",
+     "caption": "Zbiór wartości to wszystkie wysokości, na których bywa wykres."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Teraz latarka świeci z boku. Cień pada na oś $y$. To **zbiór wartości**: wszystkie wysokości, na których bywa wykres.\n\n![Wykres i zaznaczony na osi y kawałek od minus 2 do 3.](/rysunki/funkcje/s-funkcja-odczyt-cieny-1.svg \"Teraz latarka świeci z boku. Cień pada na oś y.\")\n\n**Przepis:**\n\n1. Znajdź **najniższy** punkt wykresu. Przeczytaj jego wysokość.\n2. Znajdź **najwyższy** punkt. Przeczytaj jego wysokość.\n3. Dobierz nawiasy.\n\n![Dwa wykresy: pierwszy ma zbiór wartości od 1 do 4, drugi od 1 do 4 bez czwórki. Część 1 z 2.](/rysunki/funkcje/s-funkcja-odczyt-pusta-1.svg \"Pusta kropka na samej górze: tej wysokości wykres nie osiąga.\")![Dwa wykresy: pierwszy ma zbiór wartości od 1 do 4, drugi od 1 do 4 bez czwórki. Część 2 z 2.](/rysunki/funkcje/s-funkcja-odczyt-pusta-2.svg)\n\n**Uwaga!** Najwyższy punkt wcale nie musi być na końcu wykresu. Często jest w środku, na szczycie górki. Dlatego nie patrz tylko na kropki po bokach.",
+   "table": {
+    "headers": [
+     "",
+     "Dziedzina",
+     "Zbiór wartości"
+    ],
+    "rows": [
+     [
+      "która oś",
+      "pozioma, $x$",
+      "pionowa, $y$"
+     ],
+     [
+      "jak czytasz",
+      "od lewej do prawej",
+      "od dołu do góry"
+     ],
+     [
+      "co szukasz",
+      "lewy i prawy koniec",
+      "najniższy i najwyższy punkt"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dziedzina czy zbiór wartości?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi opis wykresu (najdalszy lewy, prawy, najniższy i najwyższy punkt) i losowo pytaj o dziedzinę albo zbiór wartości. 6 rund."
+    },
+    {
+     "label": "Dlaczego nie końce?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi przykład wykresu, w którym najwyższy punkt jest w środku, i wyjaśnij, dlaczego zbiór wartości nie zależy tylko od końców."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "**Zbiór wartości** jest na osi $y$. Szukasz **najniższego i najwyższego** punktu, a nie końców wykresu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Jaki jest zbiór wartości tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         7
+        ],
+        "y": [
+         -1,
+         6
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -3,
+            1
+           ],
+           [
+            -1,
+            5
+           ],
+           [
+            2,
+            2
+           ],
+           [
+            6,
+            4
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-3,6]$",
+      "$[1,4]$",
+      "$[2,5]$",
+      "$[1,5]$"
+     ],
+     "answer": 3,
+     "explanation": "Najniżej jest lewy koniec, na wysokości $1$. Najwyżej jest szczyt, na wysokości $5$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Najniższy punkt wykresu to $(4,-2)$, a najwyższy to $(-1,6)$. Zbiór wartości to",
+     "options": [
+      "$[-1,4]$",
+      "$[-2,4]$",
+      "$[-2,6]$",
+      "$[-1,6]$"
+     ],
+     "answer": 2,
+     "explanation": "Bierzemy drugie liczby: $-2$ i $6$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Jaki jest zbiór wartości tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         7
+        ],
+        "y": [
+         -4,
+         4
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -3,
+            -3
+           ],
+           [
+            0,
+            3
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            6,
+            3
+           ]
+          ],
+          "konce": "op"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(-3,6]$",
+      "$(-3,3]$",
+      "$[-3,3]$",
+      "$[0,3]$"
+     ],
+     "answer": 1,
+     "explanation": "Najniżej jest pusta kropka na wysokości $-3$. Najwyżej jest $3$, z pełną kropką."
+    }
+   ]
+  },
+  {
+   "id": "miejsca-zerowe",
+   "title": "Miejsca zerowe: spotkania z osią x",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-miejsca-zerowe.svg",
+     "alt": "Wykres spotyka oś x w minus 2 i w 4.",
+     "caption": "Na osi $x$ wysokość jest równa $0$. Dlatego te punkty dają wynik zero."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Oś $x$ jest jak poziom wody. Na niej wysokość to $0$. Gdy wykres **dotyka** osi $x$ albo ją **przecina**, wynik funkcji to zero. Taki $x$ to **miejsce zerowe**.\n\n![Wykres spotyka oś x w minus 4, zerze i 4.](/rysunki/funkcje/s-funkcja-odczyt-zera-1.svg \"Miejsca zerowe to spotkania linii z osią x.\")\n\nW odpowiedzi podajesz samą liczbę $x$. Nie piszesz punktu $(4,0)$, tylko $4$.\n\n**Nie pomyl osi.** Spotkanie z osią $y$ to co innego. To $f(0)$.\n\n![Ta sama prosta: spotyka oś x w 2 i oś y w minus 2. Część 1 z 2.](/rysunki/funkcje/s-funkcja-odczyt-dwa-1.svg \"Dwa różne spotkania z osiami.\")![Ta sama prosta: spotyka oś x w 2 i oś y w minus 2. Część 2 z 2.](/rysunki/funkcje/s-funkcja-odczyt-dwa-2.svg)\n\nMiejsc zerowych może być kilka, jedno albo wcale. Jeśli cały wykres leży nad osią $x$, miejsc zerowych nie ma.",
+   "table": {
+    "headers": [
+     "Spotkanie",
+     "Jak się nazywa",
+     "Jak zapisać"
+    ],
+    "rows": [
+     [
+      "z osią $x$",
+      "miejsce zerowe",
+      "$f(x)=0$"
+     ],
+     [
+      "z osią $y$",
+      "wartość dla zera",
+      "$f(0)$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Poziom wody",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi miejsca zerowe na obrazie poziomu wody i skaczącego delfina. Potem opisz mi 5 wykresów punktami i pytaj o miejsca zerowe."
+    },
+    {
+     "label": "Ile miejsc zerowych?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi listy punktów łamanej. Ja mówię, ile jest miejsc zerowych i między którymi punktami. Po jednym."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Miejsce zerowe to **liczba na osi $x$**. Spotkań z osią $y$ nie bierzesz pod uwagę."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Jakie są miejsca zerowe tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         5
+        ],
+        "y": [
+         -4,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            -3
+           ],
+           [
+            -1,
+            0
+           ],
+           [
+            1,
+            4
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            4,
+            -2
+           ]
+          ],
+          "gladka": true
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-1$ i $3$",
+      "$2$",
+      "$-4$ i $4$",
+      "$-3$ i $-2$"
+     ],
+     "answer": 0,
+     "explanation": "Linia spotyka oś $x$ w dwóch miejscach. Wysokość $f(0)$ nie ma tu nic do rzeczy."
+    },
+    {
+     "id": "q4-2",
+     "question": "Ile miejsc zerowych ma ta funkcja?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         7
+        ],
+        "y": [
+         -1,
+         6
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -3,
+            1
+           ],
+           [
+            -1,
+            5
+           ],
+           [
+            2,
+            2
+           ],
+           [
+            6,
+            4
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$2$",
+      "$0$",
+      "$3$"
+     ],
+     "answer": 2,
+     "explanation": "Cały wykres jest nad osią $x$. Ani razu jej nie dotyka."
+    },
+    {
+     "id": "q4-3",
+     "question": "Wykres przechodzi przez punkty $(0,3)$ i $(5,0)$. Miejscem zerowym jest",
+     "options": [
+      "$3$",
+      "$0$",
+      "$5$",
+      "$8$"
+     ],
+     "answer": 2,
+     "explanation": "W punkcie $(5,0)$ wysokość to $0$. Więc $x=5$."
+    }
+   ]
+  },
+  {
+   "id": "znak",
+   "title": "Gdzie funkcja jest dodatnia, a gdzie ujemna",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-znak.svg",
+     "alt": "Wykres z zaznaczonym na osi x kawałkiem od minus 1 do 3.",
+     "caption": "Wykres jest nad osią $x$ między $-1$ a $3$. Zapis: $f(x)>0$ dla $x\\in(-1,3)$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "$f(x)>0$ znaczy: wynik jest większy od zera. Na rysunku: wykres jest **nad** osią $x$. $f(x)<0$ znaczy: **pod** osią.\n\n![Wykres i oś x pokolorowana na zielono od minus 5 do minus 1 i od 3 do 5, na czerwono w pozostałych miejscach.](/rysunki/funkcje/s-funkcja-odczyt-nad-1.svg \"Kolorujesz oś x: zielono tam, gdzie wykres jest nad nią.\")\n\nZielone kawałki to $[-5,-1]$ i $[3,5]$, ale **bez** miejsc zerowych. Dla $f(x)>0$ zapisujemy:\n\n$$\n(-5,-1)\\cup(3,5]\n$$\n\nZnak $\\cup$ skleja dwa kawałki w jedną odpowiedź. Piątka ma nawias kwadratowy, bo na końcu jest pełna kropka i jest ona nad osią.\n\n![Przepis: miejsca zerowe, kawałki nad osią, odczyt x, nawiasy.](/rysunki/funkcje/s-funkcja-odczyt-spos-1.svg \"Cztery kroki do f(x) > 0.\")\n\n**Najważniejsze:** patrzysz w górę i w dół, ale **odpowiadasz z osi $x$**.",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Gdzie patrzysz",
+     "Miejsca zerowe"
+    ],
+    "rows": [
+     [
+      "$f(x)>0$",
+      "nad osią $x$",
+      "nie należą"
+     ],
+     [
+      "$f(x)\\ge0$",
+      "nad osią i na osi",
+      "należą"
+     ],
+     [
+      "$f(x)<0$",
+      "pod osią $x$",
+      "nie należą"
+     ],
+     [
+      "$f(x)\\le0$",
+      "pod osią i na osi",
+      "należą"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Nad wodą i pod wodą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz mi słowami wykres z miejscami zerowymi. Pytaj: gdzie f(x) > 0, gdzie f(x) < 0. Sprawdzaj też moje nawiasy. 5 przykładów."
+    },
+    {
+     "label": "Co znaczy ∪?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi bardzo prosto znak sumy przedziałów. Daj 3 przykłady z wykresów, w których odpowiedź ma dwa kawałki."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Odpowiedź na $f(x)>0$ to **przedział z osi $x$**. Miejsce zerowe ma nawias okrągły, bo tam wynik to $0$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Dla jakich $x$ jest $f(x)<0$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         7
+        ],
+        "y": [
+         -4,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -3,
+            4
+           ],
+           [
+            -1,
+            0
+           ],
+           [
+            1,
+            -3
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            6,
+            2
+           ]
+          ],
+          "gladka": true,
+          "konce": "op"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(-1,4)$",
+      "$[-1,4]$",
+      "$(-3,0)$",
+      "$[-3,0]$"
+     ],
+     "answer": 0,
+     "explanation": "Wykres jest pod osią $x$ między miejscami zerowymi $-1$ i $4$. One same nie należą."
+    },
+    {
+     "id": "q5-2",
+     "question": "Dla jakich $x$ jest $f(x)>0$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         7
+        ],
+        "y": [
+         -5,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            4
+           ],
+           [
+            -2,
+            0
+           ],
+           [
+            0,
+            -4
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            6,
+            2
+           ]
+          ],
+          "konce": "po"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(-2,4)$",
+      "$(0,4]$",
+      "$[-4,-2]\\cup[4,6]$",
+      "$[-4,-2)\\cup(4,6)$"
+     ],
+     "answer": 3,
+     "explanation": "Wykres jest nad osią z lewej i z prawej strony. Lewy koniec ma pełną kropkę, prawy pustą."
+    },
+    {
+     "id": "q5-3",
+     "question": "Wykres jest nad osią $x$ między $2$ a $7$, a w $2$ i $7$ są miejsca zerowe. Dla jakich $x$ jest $f(x)\\ge0$?",
+     "options": [
+      "$(2,7)$",
+      "$(0,7]$",
+      "$[2,7]$",
+      "$[2,7)$"
+     ],
+     "answer": 2,
+     "explanation": "Znak $\\ge$ pozwala na zero, więc miejsca zerowe należą."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: kto czyta wykresy?",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-ciekawostki.svg",
+     "alt": "Profil trasy rowerowej: linia z górkami i dolinami.",
+     "caption": "Profil trasy to wykres funkcji: wysokość zależy od przejechanej drogi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Pogoda.** Prognoza na telefonie to wykres funkcji. $x$ to godzina, a $y$ to temperatura.\n\n![Temperatura od minus 5 stopni o czwartej rano do 7 stopni o czternastej. Zero jest o 8 i o 20.](/rysunki/funkcje/s-funkcja-odczyt-temp-1.svg \"Wykres temperatury w ciągu doby.\")\n\nMiejsca zerowe to $8$ i $20$. O tej porze jest dokładnie $0$ stopni. Zbiór wartości $[-5,7]$ mówi, jaki był najmniejszy mróz i największe ciepło.\n\n**Serce.** EKG to wykres napięcia. Lekarz sprawdza, czy skoki są w równych odstępach.\n\n![Linia EKG z powtarzającymi się skokami.](/rysunki/funkcje/s-funkcja-odczyt-ekg-1.svg \"EKG: lekarz czyta wykres pracy serca.\")\n\n**Kolarze** patrzą na profil trasy. Szukają najwyższego punktu i miejsc, w których droga idzie pod górę. Robią to samo, co Ty na maturze.",
+   "aiPrompts": [
+    {
+     "label": "Wykres z mojego dnia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zaproponuj mi wykres mojej energii w ciągu dnia. Ja go opisuję, a Ty pytasz o dziedzinę, zbiór wartości i miejsca zerowe."
+    },
+    {
+     "label": "Prognoza jako funkcja",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi zmyśloną prognozę temperatury na dobę w kilku punktach i zadaj 5 pytań: kiedy zero, kiedy najcieplej, kiedy mróz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Na wykresie temperatury zero jest o $8$ i o $20$, a między nimi wykres jest nad osią. Kiedy nie było mrozu?",
+     "sketch": {
+      "alt": "Temperatura w ciągu doby",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         0,
+         24
+        ],
+        "y": [
+         -6,
+         9
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            0,
+            -2
+           ],
+           [
+            4,
+            -5
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            14,
+            7
+           ],
+           [
+            20,
+            0
+           ],
+           [
+            24,
+            -3
+           ]
+          ],
+          "gladka": true
+         }
+        ],
+        "kx": 4,
+        "ky": 3,
+        "osX": "godzina",
+        "osY": "°C",
+        "sy": 0.8
+       }
+      ]
+     },
+     "options": [
+      "od $20$ do $8$",
+      "od $8$ do $20$",
+      "tylko o $14$",
+      "cały dzień"
+     ],
+     "answer": 1,
+     "explanation": "Nad osią temperatura jest dodatnia."
+    },
+    {
+     "id": "q6-2",
+     "question": "Co mówi zbiór wartości wykresu temperatury?",
+     "options": [
+      "od której do której godziny",
+      "ile godzin był mróz",
+      "kiedy było najcieplej",
+      "od jakiej do jakiej temperatury"
+     ],
+     "answer": 3,
+     "explanation": "Zbiór wartości jest na osi $y$, a tam jest temperatura."
+    },
+    {
+     "id": "q6-3",
+     "question": "Prognoza obejmuje całą dobę. Jaka jest dziedzina tej funkcji w godzinach?",
+     "options": [
+      "$[0,12]$",
+      "$[-5,7]$",
+      "$[8,20]$",
+      "$[0,24]$"
+     ],
+     "answer": 3,
+     "explanation": "Dziedzina to czas: od północy do północy."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-odczyt-pulapki.svg",
+     "alt": "Oś x: dziedzina i miejsca zerowe. Oś y: zbiór wartości i wysokości.",
+     "caption": "Zanim odpowiesz, zapytaj: która to oś?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: przedział z osi x. Dobrze: przedział z osi y. Część 1 z 2.](/rysunki/funkcje/s-funkcja-odczyt-z1-1.svg \"Dla wykresu od x równego −5 do 5 i wysokości od −2 do 3.\")![Źle: przedział z osi x. Dobrze: przedział z osi y. Część 2 z 2.](/rysunki/funkcje/s-funkcja-odczyt-z1-2.svg)\n\n![Źle: nawiasy kwadratowe. Dobrze: okrągłe. Część 1 z 2.](/rysunki/funkcje/s-funkcja-odczyt-z2-1.svg \"Miejsca zerowe nie są dodatnie.\")![Źle: nawiasy kwadratowe. Dobrze: okrągłe. Część 2 z 2.](/rysunki/funkcje/s-funkcja-odczyt-z2-2.svg)\n\n1. **Pomylone osie.** Dziedzina jest na $x$, zbiór wartości na $y$.\n2. **Tylko końce wykresu.** Najwyższy punkt bywa w środku.\n3. **Pusta kropka z nawiasem kwadratowym.** Pusta to zawsze okrągły.\n4. **Spotkanie z osią $y$ jako miejsce zerowe.** Liczy się tylko oś $x$.\n5. **$f(x)>0$ z wysokościami w odpowiedzi.** Odpowiadasz przedziałem $x$.\n6. **Zgubiony drugi kawałek.** Sprawdź całą oś, od lewej do prawej.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "pusta kropka: $[2$",
+      "$(2$",
+      "ten punkt nie należy"
+     ],
+     [
+      "miejsce zerowe $(4,0)$",
+      "$4$",
+      "to liczba, a nie punkt"
+     ],
+     [
+      "$f(x)>0$ dla $(0,3]$",
+      "przedział z osi $x$",
+      "$(0,3]$ to wysokości"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisz wykres i podawaj moje rzekome odpowiedzi: dziedzina, zbiór wartości, f(x) > 0. Czasem z błędem. Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: odczytywanie z wykresu funkcji: wartość, dziedzina, zbiór wartości, miejsca zerowe, znak funkcji. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań ABCD do jednego wykresu opisanego punktami: dziedzina, zbiór wartości, miejsca zerowe, f(1), f(x) > 0, liczba rozwiązań."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Która odpowiedź to dziedzina tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -6,
+         4
+        ],
+        "y": [
+         -4,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -5,
+            -3
+           ],
+           [
+            -2,
+            0
+           ],
+           [
+            0,
+            2
+           ],
+           [
+            2,
+            0
+           ],
+           [
+            3,
+            -1
+           ]
+          ],
+          "gladka": true,
+          "konce": "po"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-3,2]$",
+      "$[-5,3)$",
+      "$(-5,3]$",
+      "$[-3,2)$"
+     ],
+     "answer": 1,
+     "explanation": "Dziedzina jest na osi $x$. Prawy koniec to pusta kropka."
+    },
+    {
+     "id": "q7-2",
+     "question": "A zbiór wartości tej samej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -6,
+         4
+        ],
+        "y": [
+         -4,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -5,
+            -3
+           ],
+           [
+            -2,
+            0
+           ],
+           [
+            0,
+            2
+           ],
+           [
+            2,
+            0
+           ],
+           [
+            3,
+            -1
+           ]
+          ],
+          "gladka": true,
+          "konce": "po"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-3,2]$",
+      "$[-5,3)$",
+      "$[-3,-1)$",
+      "$[-1,2]$"
+     ],
+     "answer": 0,
+     "explanation": "Najniżej jest $-3$ (pełna kropka), najwyżej $2$ (szczyt w środku)."
+    },
+    {
+     "id": "q7-3",
+     "question": "Dla jakich $x$ ta funkcja jest dodatnia?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -6,
+         4
+        ],
+        "y": [
+         -4,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -5,
+            -3
+           ],
+           [
+            -2,
+            0
+           ],
+           [
+            0,
+            2
+           ],
+           [
+            2,
+            0
+           ],
+           [
+            3,
+            -1
+           ]
+          ],
+          "gladka": true,
+          "konce": "po"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-2,2]$",
+      "$(0,2]$",
+      "$(-5,3)$",
+      "$(-2,2)$"
+     ],
+     "answer": 3,
+     "explanation": "Wykres jest nad osią między miejscami zerowymi $-2$ i $2$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Dziedzina",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 3), (−4, 0), (−2, −4), (1, 2), (4, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-702a018b45.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "steps": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-6$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$[-6,\\ 4)$"
+    }
+   ],
+   "answer": "$[-6,\\ 4)$",
+   "sketch": {
+    "alt": "Cień wykresu na osi x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       5
+      ],
+      "y": [
+       -5,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          3
+         ],
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          -4
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          4,
+          -1
+         ]
+        ],
+        "konce": "po"
+       }
+      ],
+      "pasma": [
+       {
+        "od": -6,
+        "do": 4,
+        "color": "wynik"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Zbiór wartości",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 4), (−3, 0), (−2, −2), (−1, 0), (0, 3), (2, 0), (4, −3).](/rysunki/funkcje/w-94ea52d107.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "steps": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-3,\\ 4]$"
+    }
+   ],
+   "answer": "$[-3,\\ 4]$",
+   "sketch": {
+    "alt": "Cień wykresu na osi y",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          4
+         ],
+         [
+          -3,
+          0
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          0,
+          3
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          4,
+          -3
+         ]
+        ],
+        "gladka": true
+       }
+      ],
+      "pasma": [
+       {
+        "od": -3,
+        "do": 4,
+        "os": "y",
+        "color": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Miejsca zerowe",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−7, 0), (−4, 3), (−1, 0), (1, −2), (4, 1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-40f9e9ad65.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "steps": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $3$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-7$, $-1$, $3$"
+    }
+   ],
+   "answer": "$-7$, $-1$, $3$",
+   "sketch": {
+    "alt": "Miejsca zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       5
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -7,
+          0
+         ],
+         [
+          -4,
+          3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "po"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -7,
+        "y": 0,
+        "label": "−7"
+       },
+       {
+        "x": -1,
+        "y": 0,
+        "label": "−1"
+       },
+       {
+        "x": 3,
+        "y": 0,
+        "label": "3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Funkcja dodatnia",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −2), (−3, 2), (0, 2), (2, 0), (3, −1), (4, 0), (6, 2).](/rysunki/funkcje/w-4ba559db4d.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)> 0$, to",
+   "steps": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-4,\\ 2) \\cup (4,\\ 6]$"
+    }
+   ],
+   "answer": "$(-4,\\ 2) \\cup (4,\\ 6]$",
+   "sketch": {
+    "alt": "Zaznaczony kawałek osi x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       7
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -2
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          3,
+          -1
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ]
+       }
+      ],
+      "pasma": [
+       {
+        "od": -4,
+        "do": 2,
+        "color": "wynik"
+       },
+       {
+        "od": 4,
+        "do": 6,
+        "color": "wynik"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Funkcja ujemna",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 1), (−2, −2), (0, 0), (3, 3), (5, 1).](/rysunki/funkcje/w-f2b4123e14.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)< 0$, to",
+   "steps": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-4,\\ 0)$"
+    }
+   ],
+   "answer": "$(-4,\\ 0)$",
+   "sketch": {
+    "alt": "Zaznaczony kawałek osi x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          1
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          5,
+          1
+         ]
+        ]
+       }
+      ],
+      "pasma": [
+       {
+        "od": -4,
+        "do": 0,
+        "color": "wynik"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ile rozwiązań?",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 2), (−2, 4), (2, −4), (5, −1).](/rysunki/funkcje/w-1ddec7ee09.svg)\n\nIle rozwiązań ma równanie $f(x)=2$?",
+   "steps": [
+    {
+     "explain": "Rysujemy poziomą kreskę na wysokości $2$.",
+     "work": "$y=2$"
+    },
+    {
+     "explain": "Liczymy punkty, w których wykres ma tę wysokość.",
+     "work": "dla $x$ równych: $-4$, $-1$"
+    }
+   ],
+   "answer": "$2$",
+   "sketch": {
+    "alt": "Pozioma kreska",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       6
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          2
+         ],
+         [
+          -2,
+          4
+         ],
+         [
+          2,
+          -4
+         ],
+         [
+          5,
+          -1
+         ]
+        ]
+       }
+      ],
+      "linie": [
+       {
+        "y": 2,
+        "color": "r",
+        "label": "y = 2"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 2
+       },
+       {
+        "x": -1,
+        "y": 2
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "poziom",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Zadanie maturalne: trzy odczyty",
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−3, 4), (−1, 0), (1, −3), (4, 0), (6, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-b3a7157576.svg)\n\nPodaj dziedzinę, zbiór wartości i miejsca zerowe funkcji $f$.",
+   "steps": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-3$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $6$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$(-3,\\ 6]$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pusta kropka: tej wysokości wykres nie osiąga.",
+     "work": "$[-3,\\ 4)$"
+    },
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $2$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-1$, $4$"
+    }
+   ],
+   "answer": "dziedzina: $(-3,\\ 6]$; zbiór wartości: $[-3,\\ 4)$; miejsca zerowe: $-1$, $4$",
+   "sketch": {
+    "alt": "Miejsca zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       7
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          4
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -3
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "gladka": true,
+        "konce": "op"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 0,
+        "label": "−1"
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "miejsce-zerowe"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, −3), (−1, 0), (1, 4), (3, 0), (4, −2).](/rysunki/funkcje/w-3497a0dbe2.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "options": {
+    "A": "$[-3,\\ 4]$",
+    "B": "$[-4,\\ 4)$",
+    "C": "$[-4,\\ 4]$",
+    "D": "$(-4,\\ 4]$"
+   },
+   "answer": "C",
+   "explanation": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres: lewy koniec: $-4$. Teraz prawy koniec wykresu: prawy koniec: $4$. Dobieramy nawiasy. Oba końce to pełne kropki, więc należą: $[-4,\\ 4]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -2
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, −3), (−1, 0), (1, 4), (3, 0), (4, −2).](/rysunki/funkcje/w-3497a0dbe2.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "options": {
+    "A": "$[-3,\\ 4]$",
+    "B": "$[-4,\\ 4]$",
+    "C": "$[-3,\\ -2]$",
+    "D": "$[-3,\\ 4)$"
+   },
+   "answer": "A",
+   "explanation": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu: najniżej: $-3$. Teraz najwyższy punkt: najwyżej: $4$. Dobieramy nawiasy. Oba punkty należą do wykresu: $[-3,\\ 4]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -2
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 2), (−2, 4), (2, −4), (5, −1).](/rysunki/funkcje/w-1ddec7ee09.svg)\n\nOblicz $f(2)$. Odczytaj z wykresu.",
+   "answer": -4,
+   "answerLatex": "$-4$",
+   "explanation": "Na osi $x$ szukamy liczby $2$. Idziemy pionowo do wykresu: $x=2$. Z wykresu idziemy poziomo do osi $y$ i czytamy wysokość: $f(2)=-4$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       6
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          2
+         ],
+         [
+          -2,
+          4
+         ],
+         [
+          2,
+          -4
+         ],
+         [
+          5,
+          -1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, −3), (−1, 0), (1, 4), (3, 0), (4, −2).](/rysunki/funkcje/w-3497a0dbe2.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "options": {
+    "A": "$-1$, $3$",
+    "B": "$-3$, $1$",
+    "C": "$-1$",
+    "D": "$2$"
+   },
+   "answer": "A",
+   "explanation": "Szukamy punktów, w których wykres spotyka oś $x$: takich punktów jest $2$. Czytamy ich $x$: $-1$, $3$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -2
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, −3), (−1, 0), (1, 4), (3, 0), (4, −2).](/rysunki/funkcje/w-3497a0dbe2.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)< 0$, to",
+   "options": {
+    "A": "$(-1,\\ 3)$",
+    "B": "$[-4,\\ -1] \\cup [3,\\ 4]$",
+    "C": "$[-4,\\ -1) \\cup (3,\\ 4]$",
+    "D": "$[-4,\\ 4]$"
+   },
+   "answer": "C",
+   "explanation": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$: takich kawałków jest $2$. Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo: $[-4,\\ -1) \\cup (3,\\ 4]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          -2
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −1), (−5, 0), (−3, 2), (−1, 0), (1, −2), (3, 0), (5, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-f49a56f055.svg)\n\nIle rozwiązań ma równanie $f(x)=1$?",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Rysujemy poziomą kreskę na wysokości $1$: $y=1$. Liczymy punkty, w których wykres ma tę wysokość: dla $x$ równych: $-4$, $-2$, $4$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          -5,
+          0
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "poziom",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 2), (−3, −1), (−1, 3), (2, 3), (5, −3). Oba końce to puste kropki.](/rysunki/funkcje/w-bfa82441bb.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "options": {
+    "A": "$(-3,\\ 3]$",
+    "B": "$(-6,\\ 5)$",
+    "C": "$[-6,\\ 5]$",
+    "D": "$[-6,\\ 5)$"
+   },
+   "answer": "B",
+   "explanation": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres: lewy koniec: $-6$. Teraz prawy koniec wykresu: prawy koniec: $5$. Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy: $(-6,\\ 5)$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          2
+         ],
+         [
+          -3,
+          -1
+         ],
+         [
+          -1,
+          3
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          5,
+          -3
+         ]
+        ],
+        "konce": "oo"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−2, 5), (0, 1), (2, 1), (5, −2), (7, 0).](/rysunki/funkcje/w-12fd738852.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "options": {
+    "A": "$[-2,\\ 5]$",
+    "B": "$[-2,\\ 7]$",
+    "C": "$[0,\\ 5]$",
+    "D": "$[-2,\\ 5)$"
+   },
+   "answer": "A",
+   "explanation": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu: najniżej: $-2$. Teraz najwyższy punkt: najwyżej: $5$. Dobieramy nawiasy. Oba punkty należą do wykresu: $[-2,\\ 5]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       8
+      ],
+      "y": [
+       -3,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          5
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          5,
+          -2
+         ],
+         [
+          7,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−2, 5), (0, 1), (2, 1), (5, −2), (7, 0).](/rysunki/funkcje/w-12fd738852.svg)\n\nOblicz $f(5)$. Odczytaj z wykresu.",
+   "answer": -2,
+   "answerLatex": "$-2$",
+   "explanation": "Na osi $x$ szukamy liczby $5$. Idziemy pionowo do wykresu: $x=5$. Z wykresu idziemy poziomo do osi $y$ i czytamy wysokość: $f(5)=-2$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       8
+      ],
+      "y": [
+       -3,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          5
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          5,
+          -2
+         ],
+         [
+          7,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 4), (−2, 0), (0, −4), (4, 0), (6, 2). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-387e891d93.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "options": {
+    "A": "$-4$, $2$",
+    "B": "$-2$",
+    "C": "$-4$",
+    "D": "$-2$, $4$"
+   },
+   "answer": "D",
+   "explanation": "Szukamy punktów, w których wykres spotyka oś $x$: takich punktów jest $2$. Czytamy ich $x$: $-2$, $4$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          4
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          -4
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 0), (−2, 3), (0, 0), (2, −2), (4, 0), (6, 4).](/rysunki/funkcje/w-d203ecdeda.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)> 0$, to",
+   "options": {
+    "A": "$(0,\\ 4)$",
+    "B": "$(-4,\\ 0) \\cup (4,\\ 6]$",
+    "C": "$[-4,\\ 0] \\cup [4,\\ 6]$",
+    "D": "$[-4,\\ 6]$"
+   },
+   "answer": "B",
+   "explanation": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$: takich kawałków jest $2$. Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo: $(-4,\\ 0) \\cup (4,\\ 6]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          3
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          -2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          4
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 3), (−4, 0), (−2, −4), (1, 2), (4, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-702a018b45.svg)\n\nIle rozwiązań ma równanie $f(x)=0$?",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Rysujemy poziomą kreskę na wysokości $0$: $y=0$. Liczymy punkty, w których wykres ma tę wysokość: dla $x$ równych: $-4$, $0$, $3$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       5
+      ],
+      "y": [
+       -5,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          3
+         ],
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          -4
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          4,
+          -1
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "poziom",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 3), (−4, 0), (−2, −4), (1, 2), (4, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-702a018b45.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "options": {
+    "A": "$[-6,\\ 4)$",
+    "B": "$[-4,\\ 3]$",
+    "C": "$[-1,\\ 3]$",
+    "D": "$[-4,\\ 3)$"
+   },
+   "answer": "B",
+   "explanation": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu: najniżej: $-4$. Teraz najwyższy punkt: najwyżej: $3$. Dobieramy nawiasy. Oba punkty należą do wykresu: $[-4,\\ 3]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       5
+      ],
+      "y": [
+       -5,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          3
+         ],
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          -4
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          4,
+          -1
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−7, 0), (−4, 3), (−1, 0), (1, −2), (4, 1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-40f9e9ad65.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)\\le 0$, to",
+   "options": {
+    "A": "$[-7,\\ -1] \\cup [3,\\ 4)$",
+    "B": "$(-1,\\ 3)$",
+    "C": "$[-7,\\ 3]$",
+    "D": "$\\{-7\\} \\cup [-1,\\ 3]$"
+   },
+   "answer": "D",
+   "explanation": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest na osi $x$ lub pod nią: takich kawałków jest $2$. Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi też pasują, bo może być równo: $\\{-7\\} \\cup [-1,\\ 3]$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       5
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -7,
+          0
+         ],
+         [
+          -4,
+          3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 4), (−3, 0), (−2, −2), (−1, 0), (0, 3), (2, 0), (4, −3).](/rysunki/funkcje/w-94ea52d107.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)> 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-5$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-5,\\ 4]$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-3,\\ 4]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$[-5,\\ -3) \\cup (-1,\\ 2)$"
+    }
+   ],
+   "answer": "dziedzina: $[-5,\\ 4]$; zbiór wartości: $[-3,\\ 4]$; $f(x)> 0$: $[-5,\\ -3) \\cup (-1,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $[-5,\\ 4]$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-3,\\ 4]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $[-5,\\ 4]$; zbiór wartości: $[-3,\\ 4]$; $f(x)> 0$: $[-5,\\ -3) \\cup (-1,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4]$"
+      },
+      {
+       "text": "$[-5,\\ 4)$"
+      },
+      {
+       "text": "$(-5,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4)$"
+      },
+      {
+       "text": "$(-3,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4]$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ -1) \\cup (2,\\ 4]$"
+      },
+      {
+       "text": "$[-5,\\ -3] \\cup [-1,\\ 2]$"
+      },
+      {
+       "text": "$[-5,\\ -3) \\cup (-1,\\ 2)$"
+      },
+      {
+       "text": "$[-5,\\ 2]$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          4
+         ],
+         [
+          -3,
+          0
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          0,
+          3
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          4,
+          -3
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −3), (−2, 0), (0, 2), (2, 0), (3, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-f48ecf8f43.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)< 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-5$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $3$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$[-5,\\ 3)$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $2$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-3,\\ 2]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$[-5,\\ -2) \\cup (2,\\ 3)$"
+    }
+   ],
+   "answer": "dziedzina: $[-5,\\ 3)$; zbiór wartości: $[-3,\\ 2]$; $f(x)< 0$: $[-5,\\ -2) \\cup (2,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $[-5,\\ 3)$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-3,\\ 2]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $[-5,\\ 3)$; zbiór wartości: $[-3,\\ 2]$; $f(x)< 0$: $[-5,\\ -2) \\cup (2,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-3,\\ 2]$"
+      },
+      {
+       "text": "$[-5,\\ 3]$"
+      },
+      {
+       "text": "$(-5,\\ 3]$"
+      },
+      {
+       "text": "$[-5,\\ 3)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-3,\\ 2]$"
+      },
+      {
+       "text": "$[-5,\\ 3)$"
+      },
+      {
+       "text": "$[-3,\\ -1]$"
+      },
+      {
+       "text": "$[-3,\\ 2)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile kawałków wykresu leży pod osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 2)$"
+      },
+      {
+       "text": "$[-5,\\ -2) \\cup (2,\\ 3)$"
+      },
+      {
+       "text": "$[-5,\\ -2] \\cup [2,\\ 3)$"
+      },
+      {
+       "text": "$[-5,\\ 3]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       4
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -3
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          3,
+          -1
+         ]
+        ],
+        "gladka": true,
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −2), (−2, −2), (0, 0), (2, 2), (4, 0), (5, −1). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-5284c3abc8.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)> 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-6$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $5$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$(-6,\\ 5]$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $2$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 2]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(0,\\ 4)$"
+    }
+   ],
+   "answer": "dziedzina: $(-6,\\ 5]$; zbiór wartości: $[-2,\\ 2]$; $f(x)> 0$: $(0,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $(-6,\\ 5]$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-2,\\ 2]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $(-6,\\ 5]$; zbiór wartości: $[-2,\\ 2]$; $f(x)> 0$: $(0,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$[-6,\\ 5]$"
+      },
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-6,\\ 5)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-2,\\ -1]$"
+      },
+      {
+       "text": "$[-2,\\ 2)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ 0) \\cup (4,\\ 5]$"
+      },
+      {
+       "text": "$[0,\\ 4]$"
+      },
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$(0,\\ 4)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -2
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          5,
+          -1
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −2), (−3, 2), (0, 2), (3, −1), (5, 3).](/rysunki/funkcje/w-2be45fa54c.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-5$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $5$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-5,\\ 5]$"
+    }
+   ],
+   "answer": "$[-5,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-5,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ 5]$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      },
+      {
+       "text": "$[-5,\\ 5)$"
+      },
+      {
+       "text": "$(-5,\\ 5]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -2
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          3,
+          -1
+         ],
+         [
+          5,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −1), (−5, 0), (−3, 2), (−1, 0), (1, −2), (3, 0), (5, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-f49a56f055.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-6$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $5$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$(-6,\\ 5]$"
+    }
+   ],
+   "answer": "$(-6,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-6,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$[-6,\\ 5]$"
+      },
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-6,\\ 5)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          -5,
+          0
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 2), (−2, 4), (2, −4), (5, −1).](/rysunki/funkcje/w-1ddec7ee09.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-4$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $5$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-4,\\ 5]$"
+    }
+   ],
+   "answer": "$[-4,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-4,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 4]$"
+      },
+      {
+       "text": "$[-4,\\ 5]$"
+      },
+      {
+       "text": "$[-4,\\ 5)$"
+      },
+      {
+       "text": "$(-4,\\ 5]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       6
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          2
+         ],
+         [
+          -2,
+          4
+         ],
+         [
+          2,
+          -4
+         ],
+         [
+          5,
+          -1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−3, −3), (0, 3), (3, 0), (6, 3). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-951b99c188.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-3$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $6$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$(-3,\\ 6]$"
+    }
+   ],
+   "answer": "$(-3,\\ 6]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ 6]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ 3]$"
+      },
+      {
+       "text": "$[-3,\\ 6]$"
+      },
+      {
+       "text": "$[-3,\\ 6)$"
+      },
+      {
+       "text": "$(-3,\\ 6]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       7
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          -3
+         ],
+         [
+          0,
+          3
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          6,
+          3
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, −4), (1, 0), (3, 4), (5, 0), (7, −1).](/rysunki/funkcje/w-d63c0faadc.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-1$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $7$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-1,\\ 7]$"
+    }
+   ],
+   "answer": "$[-1,\\ 7]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-1,\\ 7]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 4]$"
+      },
+      {
+       "text": "$[-1,\\ 7]$"
+      },
+      {
+       "text": "$[-1,\\ 7)$"
+      },
+      {
+       "text": "$(-1,\\ 7]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -4
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          3,
+          4
+         ],
+         [
+          5,
+          0
+         ],
+         [
+          7,
+          -1
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −2), (−2, −2), (0, 0), (2, 2), (4, 0), (5, −1). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-5284c3abc8.svg)\n\nDziedziną funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-6$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $5$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$(-6,\\ 5]$"
+    }
+   ],
+   "answer": "$(-6,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: prawy koniec: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-6,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$[-6,\\ 5]$"
+      },
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-6,\\ 5)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -2
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          5,
+          -1
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −2), (−3, 2), (0, 2), (3, −1), (5, 3).](/rysunki/funkcje/w-2be45fa54c.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $3$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 3]$"
+    }
+   ],
+   "answer": "$[-2,\\ 3]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 3]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ 5]$"
+      },
+      {
+       "text": "$[-2,\\ 3)$"
+      },
+      {
+       "text": "$(-2,\\ 3]$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -2
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          3,
+          -1
+         ],
+         [
+          5,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−3, 4), (−1, 0), (1, −3), (4, 0), (6, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-b3a7157576.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pusta kropka: tej wysokości wykres nie osiąga.",
+     "work": "$[-3,\\ 4)$"
+    }
+   ],
+   "answer": "$[-3,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-3,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Pusta kropka: tej wysokości wykres nie osiąga.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ 6]$"
+      },
+      {
+       "text": "$[2,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       7
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          4
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -3
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "gladka": true,
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −1), (−5, 0), (−3, 2), (−1, 0), (1, −2), (3, 0), (5, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-f49a56f055.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $2$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 2]$"
+    }
+   ],
+   "answer": "$[-2,\\ 2]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 2]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-1,\\ 2]$"
+      },
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$[-2,\\ 2)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          -5,
+          0
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 1), (−2, −2), (0, 0), (3, 3), (5, 1).](/rysunki/funkcje/w-f2b4123e14.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $3$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 3]$"
+    }
+   ],
+   "answer": "$[-2,\\ 3]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 3]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ 5]$"
+      },
+      {
+       "text": "$[-2,\\ 3)$"
+      },
+      {
+       "text": "$(-2,\\ 3]$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          1
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          5,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 12.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 2), (−3, −1), (−1, 3), (2, 3), (5, −3). Oba końce to puste kropki.](/rysunki/funkcje/w-bfa82441bb.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-3$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $3$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pusta kropka: tej wysokości wykres nie osiąga.",
+     "work": "$(-3,\\ 3]$"
+    }
+   ],
+   "answer": "$(-3,\\ 3]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ 3]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Pusta kropka: tej wysokości wykres nie osiąga.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ 5)$"
+      },
+      {
+       "text": "$[-3,\\ 2]$"
+      },
+      {
+       "text": "$[-3,\\ 3]$"
+      },
+      {
+       "text": "$(-3,\\ 3]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          2
+         ],
+         [
+          -3,
+          -1
+         ],
+         [
+          -1,
+          3
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          5,
+          -3
+         ]
+        ],
+        "konce": "oo"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zbiór wartości z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 4), (−2, 0), (0, −4), (4, 0), (6, 2). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-387e891d93.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-4$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-4,\\ 4]$"
+    }
+   ],
+   "answer": "$[-4,\\ 4]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-4,\\ 4]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 6)$"
+      },
+      {
+       "text": "$[2,\\ 4]$"
+      },
+      {
+       "text": "$[-4,\\ 4)$"
+      },
+      {
+       "text": "$[-4,\\ 4]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          4
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          -4
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zbiór wartości z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −2), (−2, −2), (0, 0), (2, 2), (4, 0), (5, −1). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-5284c3abc8.svg)\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $2$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 2]$"
+    }
+   ],
+   "answer": "$[-2,\\ 2]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: najwyżej: $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 2]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$(-6,\\ 5]$"
+      },
+      {
+       "text": "$[-2,\\ -1]$"
+      },
+      {
+       "text": "$[-2,\\ 2)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -2
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          5,
+          -1
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na typie zadania CKE: zbiór wartości z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −1), (−5, 0), (−3, 2), (−1, 0), (1, −2), (3, 0), (5, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-f49a56f055.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $3$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-5$, $-1$, $3$"
+    }
+   ],
+   "answer": "$-5$, $-1$, $3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$, $-1$, $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-3$, $1$, $5$"
+      },
+      {
+       "text": "$-5$, $-1$"
+      },
+      {
+       "text": "$-5$, $-1$, $3$"
+      },
+      {
+       "text": "$-1$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          -5,
+          0
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 4), (−3, 0), (−2, −2), (−1, 0), (0, 3), (2, 0), (4, −3).](/rysunki/funkcje/w-94ea52d107.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $3$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-3$, $-1$, $2$"
+    }
+   ],
+   "answer": "$-3$, $-1$, $2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$, $-1$, $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-2$, $1$, $3$"
+      },
+      {
+       "text": "$-3$, $-1$, $2$"
+      },
+      {
+       "text": "$-3$, $-1$"
+      },
+      {
+       "text": "$3$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          4
+         ],
+         [
+          -3,
+          0
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          0,
+          3
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          4,
+          -3
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 0), (−2, 3), (0, 0), (2, −2), (4, 0), (6, 4).](/rysunki/funkcje/w-d203ecdeda.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $3$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-4$, $0$, $4$"
+    }
+   ],
+   "answer": "$-4$, $0$, $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$, $0$, $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-4$, $0$"
+      },
+      {
+       "text": "$-4$, $0$, $4$"
+      },
+      {
+       "text": "$0$"
+      },
+      {
+       "text": "$-3$, $1$, $5$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          3
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          -2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          4
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, −4), (1, 0), (3, 4), (5, 0), (7, −1).](/rysunki/funkcje/w-d63c0faadc.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $2$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$1$, $5$"
+    }
+   ],
+   "answer": "$1$, $5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$, $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-5$, $-1$"
+      },
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$-2$"
+      },
+      {
+       "text": "$1$, $5$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -4
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          3,
+          4
+         ],
+         [
+          5,
+          0
+         ],
+         [
+          7,
+          -1
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −3), (−2, 0), (0, 2), (2, 0), (3, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-f48ecf8f43.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $2$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$-2$, $2$"
+    }
+   ],
+   "answer": "$-2$, $2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$, $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-2$"
+      },
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$-1$, $3$"
+      },
+      {
+       "text": "$-2$, $2$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       4
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -3
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          3,
+          -1
+         ]
+        ],
+        "gladka": true,
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −2), (−2, −2), (0, 0), (2, 2), (4, 0), (5, −1). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-5284c3abc8.svg)\n\nWszystkie miejsca zerowe funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "work": "takich punktów jest $2$"
+    },
+    {
+     "explain": "Czytamy ich $x$.",
+     "work": "$0$, $4$"
+    }
+   ],
+   "answer": "$0$, $4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich punktów jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$, $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach wykres spotyka oś $x$?",
+     "explain": "Szukamy punktów, w których wykres spotyka oś $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jakie to miejsca zerowe?",
+     "explain": "Czytamy ich $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-4$, $0$"
+      },
+      {
+       "text": "$0$, $4$"
+      },
+      {
+       "text": "$0$"
+      },
+      {
+       "text": "$1$, $5$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -2
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          5,
+          -1
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: miejsca zerowe z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 4), (−3, 0), (−2, −2), (−1, 0), (0, 3), (2, 0), (4, −3).](/rysunki/funkcje/w-94ea52d107.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)< 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-3,\\ -1) \\cup (2,\\ 4]$"
+    }
+   ],
+   "answer": "$(-3,\\ -1) \\cup (2,\\ 4]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ -1) \\cup (2,\\ 4]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży pod osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ -1) \\cup (2,\\ 4]$"
+      },
+      {
+       "text": "$[-5,\\ -3) \\cup (-1,\\ 2)$"
+      },
+      {
+       "text": "$[-3,\\ -1] \\cup [2,\\ 4]$"
+      },
+      {
+       "text": "$[-3,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       5
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          4
+         ],
+         [
+          -3,
+          0
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          0,
+          3
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          4,
+          -3
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 14.2. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−3, 4), (−1, 0), (1, −3), (4, 0), (6, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-b3a7157576.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)> 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-3,\\ -1) \\cup (4,\\ 6]$"
+    }
+   ],
+   "answer": "$(-3,\\ -1) \\cup (4,\\ 6]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ -1) \\cup (4,\\ 6]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-1,\\ 4)$"
+      },
+      {
+       "text": "$(-3,\\ -1] \\cup [4,\\ 6]$"
+      },
+      {
+       "text": "$[-3,\\ 6]$"
+      },
+      {
+       "text": "$(-3,\\ -1) \\cup (4,\\ 6]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       7
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          4
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -3
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "gladka": true,
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 14.2. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, −4), (1, 0), (3, 4), (5, 0), (7, −1).](/rysunki/funkcje/w-d63c0faadc.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)\\ge 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest na osi $x$ lub nad nią.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi też pasują, bo może być równo.",
+     "work": "$[1,\\ 5]$"
+    }
+   ],
+   "answer": "$[1,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[1,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży na osi $x$ lub nad nią?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest na osi $x$ lub nad nią.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi też pasują, bo może być równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[1,\\ 5]$"
+      },
+      {
+       "text": "$[-1,\\ 1] \\cup [5,\\ 7]$"
+      },
+      {
+       "text": "$(1,\\ 5)$"
+      },
+      {
+       "text": "$[-4,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -4
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          3,
+          4
+         ],
+         [
+          5,
+          0
+         ],
+         [
+          7,
+          -1
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na typie zadania CKE: nierówność z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 4), (−2, 0), (0, −4), (4, 0), (6, 2). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-387e891d93.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)< 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-2,\\ 4)$"
+    }
+   ],
+   "answer": "$(-2,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-2,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży pod osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 4)$"
+      },
+      {
+       "text": "$[-4,\\ -2) \\cup (4,\\ 6)$"
+      },
+      {
+       "text": "$[-2,\\ 4]$"
+      },
+      {
+       "text": "$[-4,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          4
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          -4
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na typie zadania CKE: nierówność z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, −1), (−5, 0), (−3, 2), (−1, 0), (1, −2), (3, 0), (5, 2). Lewy koniec to pusta kropka.](/rysunki/funkcje/w-f49a56f055.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)> 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-5,\\ -1) \\cup (3,\\ 5]$"
+    }
+   ],
+   "answer": "$(-5,\\ -1) \\cup (3,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-5,\\ -1) \\cup (3,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ -5) \\cup (-1,\\ 3)$"
+      },
+      {
+       "text": "$[-5,\\ -1] \\cup [3,\\ 5]$"
+      },
+      {
+       "text": "$[-5,\\ 5]$"
+      },
+      {
+       "text": "$(-5,\\ -1) \\cup (3,\\ 5]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          -5,
+          0
+         ],
+         [
+          -3,
+          2
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "op"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 14.2. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, −3), (−2, 0), (0, 2), (2, 0), (3, −1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-f48ecf8f43.svg)\n\nZbiór wszystkich argumentów $x$, dla których $f(x)\\ge 0$, to",
+   "solution": [
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest na osi $x$ lub nad nią.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi też pasują, bo może być równo.",
+     "work": "$[-2,\\ 2]$"
+    }
+   ],
+   "answer": "$[-2,\\ 2]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: takich kawałków jest $1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 2]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kawałków wykresu leży na osi $x$ lub nad nią?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest na osi $x$ lub nad nią.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi też pasują, bo może być równo.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-5,\\ -2] \\cup [2,\\ 3)$"
+      },
+      {
+       "text": "$(-2,\\ 2)$"
+      },
+      {
+       "text": "$[-2,\\ 2]$"
+      },
+      {
+       "text": "$[-3,\\ 2]$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       4
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -3
+         ],
+         [
+          -2,
+          0
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          3,
+          -1
+         ]
+        ],
+        "gladka": true,
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak"
+   ],
+   "note": "Wzorowane na typie zadania CKE: nierówność z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−7, 0), (−4, 3), (−1, 0), (1, −2), (4, 1). Prawy koniec to pusta kropka.](/rysunki/funkcje/w-40f9e9ad65.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)> 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-7$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "work": "$[-7,\\ 4)$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $3$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 3]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $2$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(-7,\\ -1) \\cup (3,\\ 4)$"
+    }
+   ],
+   "answer": "dziedzina: $[-7,\\ 4)$; zbiór wartości: $[-2,\\ 3]$; $f(x)> 0$: $(-7,\\ -1) \\cup (3,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $[-7,\\ 4)$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-2,\\ 3]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $[-7,\\ 4)$; zbiór wartości: $[-2,\\ 3]$; $f(x)> 0$: $(-7,\\ -1) \\cup (3,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Pełna kropka: koniec należy. Pusta: nie należy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-7,\\ 4)$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      },
+      {
+       "text": "$[-7,\\ 4]$"
+      },
+      {
+       "text": "$(-7,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-7,\\ 4)$"
+      },
+      {
+       "text": "$[0,\\ 1]$"
+      },
+      {
+       "text": "$[-2,\\ 3)$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-7,\\ -1) \\cup (3,\\ 4)$"
+      },
+      {
+       "text": "$(-1,\\ 3)$"
+      },
+      {
+       "text": "$[-7,\\ -1] \\cup [3,\\ 4)$"
+      },
+      {
+       "text": "$[-7,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       5
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -7,
+          0
+         ],
+         [
+          -4,
+          3
+         ],
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          -2
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "po"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−4, 0), (−2, 3), (0, 0), (2, −2), (4, 0), (6, 4).](/rysunki/funkcje/w-d203ecdeda.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)< 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-4$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $6$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-4,\\ 6]$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-2$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-2,\\ 4]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(0,\\ 4)$"
+    }
+   ],
+   "answer": "dziedzina: $[-4,\\ 6]$; zbiór wartości: $[-2,\\ 4]$; $f(x)< 0$: $(0,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $[-4,\\ 6]$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-2,\\ 4]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $[-4,\\ 6]$; zbiór wartości: $[-2,\\ 4]$; $f(x)< 0$: $(0,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 4]$"
+      },
+      {
+       "text": "$[-4,\\ 6]$"
+      },
+      {
+       "text": "$[-4,\\ 6)$"
+      },
+      {
+       "text": "$(-4,\\ 6]$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 6]$"
+      },
+      {
+       "text": "$[0,\\ 4]$"
+      },
+      {
+       "text": "$[-2,\\ 4]$"
+      },
+      {
+       "text": "$[-2,\\ 4)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile kawałków wykresu leży pod osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest pod osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-4,\\ 0) \\cup (4,\\ 6]$"
+      },
+      {
+       "text": "$\\{-4\\} \\cup [0,\\ 4]$"
+      },
+      {
+       "text": "$[0,\\ 4]$"
+      },
+      {
+       "text": "$(0,\\ 4)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          0
+         ],
+         [
+          -2,
+          3
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          -2
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          6,
+          4
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, −4), (1, 0), (3, 4), (5, 0), (7, −1).](/rysunki/funkcje/w-d63c0faadc.svg)\n\nPodaj dziedzinę, zbiór wartości i zbiór wszystkich $x$, dla których $f(x)> 0$.",
+   "solution": [
+    {
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "work": "lewy koniec: $-1$"
+    },
+    {
+     "explain": "Teraz prawy koniec wykresu.",
+     "work": "prawy koniec: $7$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "work": "$[-1,\\ 7]$"
+    },
+    {
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "work": "najniżej: $-4$"
+    },
+    {
+     "explain": "Teraz najwyższy punkt.",
+     "work": "najwyżej: $4$"
+    },
+    {
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "work": "$[-4,\\ 4]$"
+    },
+    {
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "work": "takich kawałków jest $1$"
+    },
+    {
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "work": "$(1,\\ 5)$"
+    }
+   ],
+   "answer": "dziedzina: $[-1,\\ 7]$; zbiór wartości: $[-4,\\ 4]$; $f(x)> 0$: $(1,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $[-1,\\ 7]$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Poprawny kolejny etap: $[-4,\\ 4]$."
+    },
+    {
+     "points": 3,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: dziedzina: $[-1,\\ 7]$; zbiór wartości: $[-4,\\ 4]$; $f(x)> 0$: $(1,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Od jakiego $x$ zaczyna się wykres?",
+     "explain": "Patrzymy na oś $x$. Szukamy, od którego $x$ zaczyna się wykres.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Na jakim $x$ kończy się wykres?",
+     "explain": "Teraz prawy koniec wykresu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jaka jest dziedzina?",
+     "explain": "Dobieramy nawiasy. Oba końce to pełne kropki, więc należą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 4]$"
+      },
+      {
+       "text": "$[-1,\\ 7]$"
+      },
+      {
+       "text": "$[-1,\\ 7)$"
+      },
+      {
+       "text": "$(-1,\\ 7]$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Na jakiej wysokości jest najniższy punkt?",
+     "explain": "Patrzymy na oś $y$. Szukamy najniższego punktu wykresu.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Na jakiej wysokości jest najwyższy punkt?",
+     "explain": "Teraz najwyższy punkt.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki jest zbiór wartości?",
+     "explain": "Dobieramy nawiasy. Oba punkty należą do wykresu.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 4]$"
+      },
+      {
+       "text": "$[-1,\\ 7]$"
+      },
+      {
+       "text": "$[-4,\\ -1]$"
+      },
+      {
+       "text": "$[-4,\\ 4)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile kawałków wykresu leży nad osią $x$?",
+     "explain": "Nie trzeba kreski: porównujemy z osią $x$. Szukamy, gdzie wykres jest nad osią $x$.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to zbiór?",
+     "explain": "Czytamy z osi $x$, od którego do którego miejsca. Kropki na osi nie pasują, bo tam jest równo.",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(1,\\ 5)$"
+      },
+      {
+       "text": "$[-1,\\ 1) \\cup (5,\\ 7]$"
+      },
+      {
+       "text": "$[1,\\ 5]$"
+      },
+      {
+       "text": "$[-4,\\ 4]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    2,
+    5,
+    7
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -4
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          3,
+          4
+         ],
+         [
+          5,
+          0
+         ],
+         [
+          7,
+          -1
+         ]
+        ],
+        "gladka": true
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "dziedzina",
+    "zbior-wartosci",
+    "znak"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 11. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−6, 2), (−3, −1), (−1, 3), (2, 3), (5, −3). Oba końce to puste kropki.](/rysunki/funkcje/w-bfa82441bb.svg)\n\nIle rozwiązań ma równanie $f(x)=2$?",
+   "solution": [
+    {
+     "explain": "Rysujemy poziomą kreskę na wysokości $2$.",
+     "work": "$y=2$"
+    },
+    {
+     "explain": "Liczymy punkty, w których wykres ma tę wysokość.",
+     "work": "dla $x$ równych: $-\\frac32$, $\\frac52$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W ilu punktach kreska spotyka wykres?",
+     "explain": "Liczymy punkty, w których wykres ma tę wysokość.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          2
+         ],
+         [
+          -3,
+          -1
+         ],
+         [
+          -1,
+          3
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          5,
+          -3
+         ]
+        ],
+        "konce": "oo"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "poziom",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie f(x) = m z wykresu. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−5, 1), (−2, −2), (0, 0), (3, 3), (5, 1).](/rysunki/funkcje/w-f2b4123e14.svg)\n\nOblicz $f(5)$. Odczytaj z wykresu.",
+   "solution": [
+    {
+     "explain": "Na osi $x$ szukamy liczby $5$. Idziemy pionowo do wykresu.",
+     "work": "$x=5$"
+    },
+    {
+     "explain": "Z wykresu idziemy poziomo do osi $y$ i czytamy wysokość.",
+     "work": "$f(5)=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości jest wykres dla $x=5$?",
+     "explain": "Z wykresu idziemy poziomo do osi $y$ i czytamy wysokość.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -3,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          1
+         ],
+         [
+          -2,
+          -2
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          5,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartość odczytana z wykresu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "dziedzina": {
+   "name": "Dziedzina",
+   "tex": "\\text{wszystkie }x\\text{, od lewej do prawej}",
+   "note": "cień wykresu na osi $x$. Pełna kropka: koniec należy, nawias $[$ lub $]$. Pusta: nie należy, nawias $($ lub $)$"
+  },
+  "zbior-wartosci": {
+   "name": "Zbiór wartości",
+   "tex": "\\text{wszystkie }y\\text{, od dołu do góry}",
+   "note": "cień wykresu na osi $y$. Czytasz od najniższego do najwyższego punktu"
+  },
+  "miejsce-zerowe": {
+   "name": "Miejsce zerowe",
+   "tex": "f(x)=0",
+   "note": "taki $x$, dla którego wartość to $0$. Na wykresie: miejsce, w którym linia dotyka osi $x$ albo ją przecina"
+  },
+  "znak": {
+   "name": "Gdzie wartości są dodatnie",
+   "tex": "f(x)>0:\\ \\text{wykres nad osią }x",
+   "note": "szukasz kawałków **nad** osią, a w odpowiedzi podajesz $x$. Dla $f(x)<0$ patrzysz **pod** oś"
+  },
+  "poziom": {
+   "name": "Porównanie z liczbą $m$",
+   "tex": "f(x)>m:\\ \\text{wykres nad prostą }y=m",
+   "note": "rysujesz poziomą kreskę na wysokości $m$ i patrzysz, gdzie wykres jest wyżej. Dla $f(x)=m$: gdzie ją przecina"
+  },
+  "wartosc": {
+   "name": "Wartość funkcji",
+   "tex": "f(\\text{liczba})",
+   "note": "w miejsce każdego $x$ wstaw tę liczbę (ujemną w nawiasie) i policz. $f(x)=x^2+1$: $f(-3)=(-3)^2+1=10$"
+  },
+  "punkt": {
+   "name": "Punkt na wykresie",
+   "tex": "P=(x,\\,y)\\iff f(x)=y",
+   "note": "punkt leży na wykresie, gdy po wstawieniu pierwszej liczby wychodzi druga"
+  }
+ }
+}
