@@ -62,7 +62,7 @@ export type WierszMiejsc = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -92,6 +92,10 @@ export type Panel = {
   wyr?: string[];
   /** Panel „liczby”: numery (od 0) wyróżnionych karteczek; same liczby są w `lines`. */
   wyroznione?: number[];
+  /** Panel „proste” (układ współrzędnych od −zakres do zakres, domyślnie 5): proste y = a·x + b albo pionowe x = c; `label` stoi pod rysunkiem. */
+  zakres?: number;
+  linie?: { a?: number; b?: number; x?: number; color?: string; label?: string; dash?: boolean }[];
+  punkty?: { x: number; y: number; label?: string; color?: string }[];
   /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
   min?: number;
   max?: number;

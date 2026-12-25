@@ -20,6 +20,7 @@ import KwadratSumy from "./KwadratSumy";
 import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
 import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, SredniaWyrownanie } from "./Statystyka";
+import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -86,6 +87,12 @@ export const WIDZETY: Record<string, ComponentType> = {
   "srednia-wyrownanie": SredniaWyrownanie,
   "mediana-kolejka": MedianaKolejka,
   "diagram-ocen": DiagramOcen,
+  "uklad-para": UkladPara,
+  "uklad-podstawianie": UkladPodstawianie,
+  "uklad-dodawanie": UkladDodawanie,
+  "uklad-proste": UkladProste,
+  "uklad-tlumacz": UkladTlumacz,
+  "uklad-procenty": UkladProcenty,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },

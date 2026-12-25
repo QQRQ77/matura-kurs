@@ -31,6 +31,9 @@ const BRYLY = ["stereometria-bryly-obrotowe", "matura-bryly-obrotowe"];
 const KOMB = ["kombinatoryka-wypisywanie", "kombinatoryka-regula-mnozenia", "kombinatoryka-liczby-z-cyfr", "kombinatoryka-regula-dodawania", "kombinatoryka-kolejki-pary", "matura-kombinatoryka"];
 const PRAWD = ["prawdopodobienstwo-klasyczne", "prawdopodobienstwo-dwa-losowania", "prawdopodobienstwo-kratki-przypadki", "matura-prawdopodobienstwo"];
 const STAT = ["prawdopodobienstwo-srednia", "prawdopodobienstwo-mediana-dominanta", "prawdopodobienstwo-diagramy", "matura-statystyka"];
+const UKL = ["uklady-co-to-jest", "uklady-podstawianie", "uklady-dodawanie", "matura-uklady-rownan"];
+const UKLPR = ["uklady-dwie-proste", "matura-uklady-rownan"];
+const UKLTX = ["uklady-zadania-tekstowe", "uklady-procenty-zmiany", "matura-uklady-rownan"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -295,4 +298,26 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-regula-mnozenia", lekcje: [...DIAG, KOMB[1], KOMB[5]], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest **reguła mnożenia**?", dzial: null, opcje: [13, 14, 15, null],
     tyl: "Nigdzie. Zapamiętaj: jedno i drugie to mnożenie, jedno albo drugie to dodawanie." },
+  // ---------- układy równań ----------
+  { id: "uklad-para", lekcje: UKL, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Kiedy para liczb jest rozwiązaniem układu dwóch równań?", dobra: "gdy pasuje do obu równań", zle: ["gdy pasuje do jednego z nich", "gdy obie liczby są dodatnie", "gdy suma liczb jest równa zero"],
+    tyl: "Zawsze sprawdź parę w obu równaniach. W testach często jest para, która pasuje tylko do jednego." },
+  { id: "uklad-zero-zero", lekcje: UKL, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Po dodaniu równań zostało $0=0$. Ile rozwiązań ma układ?", dobra: "nieskończenie wiele", zle: ["żadnego", "jedno: $x=0$ i $y=0$", "dwa"],
+    tyl: "$0=0$ to zawsze prawda: oba równania mówią to samo. Gdy zostaje np. $0=5$, rozwiązań nie ma." },
+  { id: "uklad-rownolegle", lekcje: UKLPR, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Układ $y=3x+1$ i $y=3x-4$. Ile ma rozwiązań?", dobra: "żadnego", zle: ["jedno", "nieskończenie wiele", "dwa"],
+    tyl: "Liczby przy $x$ są takie same, a bez $x$ różne. Proste są równoległe, więc nie mają punktu wspólnego." },
+  { id: "uklad-na-rysunku", lekcje: UKLPR, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Czym na rysunku jest rozwiązanie układu dwóch równań liniowych?", dobra: "punktem wspólnym obu prostych", zle: ["punktem przecięcia z osią $Oy$", "odległością między prostymi", "początkiem układu współrzędnych"],
+    tyl: "Punkt leży na obu prostych, więc pasuje do obu równań." },
+  { id: "uklad-o-ile", lekcje: UKLTX, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Ola ma $x$ zł, Jan ma $y$ zł. Ola ma o $8$ zł więcej. Które równanie pasuje?", dobra: "$x=y+8$", zle: ["$y=x+8$", "$x=8y$", "$x+y=8$"],
+    tyl: "Dokładasz temu, kto ma mniej. „O 8 więcej” to dodawanie, „8 razy więcej” to mnożenie." },
+  { id: "uklad-procent-z-x", lekcje: UKLTX, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Cena $x$ spadła o $20\\%$. Jaka jest nowa cena?", dobra: "$0{,}8x$", zle: ["$0{,}2x$", "$1{,}2x$", "$x-20$"],
+    tyl: "Ze $100\\%$ zostaje $80\\%$. Samo $20\\%$ z $x$ to $0{,}2x$." },
+  { id: "uklad-punkt", lekcje: UKLTX, temat: "Układy równań", rodzaj: "pytanie",
+    przod: "Umiesz ułożyć układ do zadania z treścią, ale nie umiesz go rozwiązać. Co robisz na maturze?", dobra: "zapisuję układ, bo to zwykle 1 punkt", zle: ["zostawiam pustą kartkę", "przepisuję treść zadania", "piszę dowolny wynik"],
+    tyl: "W zadaniu za 2 punkty pierwszy punkt jest zwykle za poprawnie zapisany układ." },
 ];
