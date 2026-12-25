@@ -204,7 +204,7 @@ export function UkladProste() {
         <div className="space-y-1 text-red-700"><p className="font-bold">{kierunkowa(c, d)}</p><Licznik nazwa="liczba przy x" n={c} min={-3} max={3} zmien={zmien(2)} /><Licznik nazwa="liczba bez x" n={d} min={-4} max={4} zmien={zmien(3)} /></div>
       </div>
       <div className={KARTA}>
-        <Szkic szkic={{ alt: `Proste ${kierunkowa(a, b)} oraz ${kierunkowa(c, d)}`, panels: [{ type: "proste", zakres: 6, linie: [{ a, b }, { a: c, b: d, dash: x === null && b === d }], punkty: widac ? [{ x: x!, y }] : [] }] }} />
+        <Szkic szkic={{ alt: `Proste ${kierunkowa(a, b)} oraz ${kierunkowa(c, d)}`, panels: [{ type: "proste", zakres: 6, proste: [{ a, b }, { a: c, b: d, dash: x === null && b === d }], punkty: widac ? [{ x: x!, y }] : [] }] }} />
         <p className="mt-2 text-center font-semibold text-indigo-900" aria-live="polite">{opis}</p>
       </div>
     </div>

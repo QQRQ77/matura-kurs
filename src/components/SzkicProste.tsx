@@ -11,7 +11,7 @@ const MARG = 13;
 const W = BOK + 2 * MARG;
 const WIERSZ = 21;
 
-const podpisane = (p: Panel) => (p.linie ?? []).filter((q) => q.label);
+const podpisane = (p: Panel) => (p.proste ?? []).filter((q) => q.label);
 
 export const wymiaryProste = (p: Panel) => ({ w: W, h: BOK + 2 * MARG + podpisane(p).length * WIERSZ + (p.caption ? 24 : 0) });
 
@@ -34,7 +34,7 @@ export default function SzkicProste({ p }: { p: Panel }) {
   const Y = (y: number) => c - y * s;
   const co = z > 6 ? 2 : 1;
   const liczby = Array.from({ length: 2 * z + 1 }, (_, i) => i - z);
-  const linie = p.linie ?? [];
+  const linie = p.proste ?? [];
   const kolorLinii = (i: number) => KOL[linie[i].color ?? DOMYSLNE[i % DOMYSLNE.length]];
   return (
     <g fontFamily="system-ui, sans-serif">

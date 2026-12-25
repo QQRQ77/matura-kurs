@@ -20,6 +20,8 @@ import KwadratSumy from "./KwadratSumy";
 import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
 import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, SredniaWyrownanie } from "./Statystyka";
+import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from "./Rownania";
+import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
@@ -75,6 +77,10 @@ export const WIDZETY: Record<string, ComponentType> = {
     return <OstroslupKaty tryb="sciana" />;
   },
   "bryly-podobne": BrylyPodobne,
+  "waga-rownanie": WagaRownanie,
+  "delta-kalkulator": DeltaKalkulator,
+  "parabola-nierownosc": ParabolaNierownosc,
+  "ulamek-zero": UlamekZero,
   "drzewko-mozliwosci": DrzewkoMozliwosci,
   "fabryka-liczb": FabrykaLiczb,
   "fabryka-kodow": function FabrykaKodow() {
@@ -87,6 +93,17 @@ export const WIDZETY: Record<string, ComponentType> = {
   "srednia-wyrownanie": SredniaWyrownanie,
   "mediana-kolejka": MedianaKolejka,
   "diagram-ocen": DiagramOcen,
+  "funkcja-maszynka": Maszynka,
+  "funkcja-spacer": SpacerPoWykresie,
+  "funkcja-kreska": PoziomaKreska,
+  "funkcja-przesuwanie": PrzesuwanieWykresu,
+  "funkcja-prosta": ProstaAB,
+  "funkcja-dwa-punkty": DwaPunkty,
+  "funkcja-wierzcholek": ParabolaWierzcholek,
+  "funkcja-delta": ParabolaDelta,
+  "funkcja-przedzial": ParabolaPrzedzial,
+  "funkcja-wykladnicza": Wykladnicza,
+  "funkcja-pizza": PodzialPizzy,
   "uklad-para": UkladPara,
   "uklad-podstawianie": UkladPodstawianie,
   "uklad-dodawanie": UkladDodawanie,
