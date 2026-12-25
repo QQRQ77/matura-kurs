@@ -22,6 +22,7 @@ import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, SredniaWyrownanie } from "./Statystyka";
 import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from "./Rownania";
 import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
+import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -103,6 +104,12 @@ export const WIDZETY: Record<string, ComponentType> = {
   "funkcja-przedzial": ParabolaPrzedzial,
   "funkcja-wykladnicza": Wykladnicza,
   "funkcja-pizza": PodzialPizzy,
+  "uklad-para": UkladPara,
+  "uklad-podstawianie": UkladPodstawianie,
+  "uklad-dodawanie": UkladDodawanie,
+  "uklad-proste": UkladProste,
+  "uklad-tlumacz": UkladTlumacz,
+  "uklad-procenty": UkladProcenty,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },

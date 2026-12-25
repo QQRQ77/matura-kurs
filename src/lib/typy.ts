@@ -80,7 +80,7 @@ export type KrzywaWykresu = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "waga" | "znaki" | "wykres";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste" | "waga" | "znaki" | "wykres";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -114,6 +114,9 @@ export type Panel = {
   waga?: { lewa: string[]; prawa: string[] };
   /** Panel „znaki” (nierówność kwadratowa): parabola na osi x; `zera` = podpisy miejsc zerowych (0–2), `rozw` = zielona część nad albo pod osią, `pelne` = miejsca zerowe należą. */
   znaki?: { ramiona: "gora" | "dol"; zera: string[]; rozw?: "nad" | "pod"; pelne?: boolean };
+  /** Panel „proste” (układ współrzędnych od −zakres do zakres, domyślnie 5): proste y = a·x + b albo pionowe x = c; `label` stoi pod rysunkiem. Punkty są w `punkty`. */
+  zakres?: number;
+  proste?: { a?: number; b?: number; x?: number; color?: string; label?: string; dash?: boolean }[];
   /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
   min?: number;
   max?: number;
