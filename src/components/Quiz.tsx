@@ -15,11 +15,11 @@ export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: P
   const { ocen, wpis } = useOcena(p.idPowtorki);
   const w = wybrana;
   return (
-    <>
-      <div className="mb-3 font-medium">
+    <div data-m={p.idPowtorki} className="contents">
+      <div data-pole="question" className="mb-3 font-medium">
         {nr !== undefined && <span className="mr-1 text-violet-700">{nr}.</span>} {p.tresc}
       </div>
-      {p.rysunek && <div className="mb-4 rounded-lg border border-slate-200 bg-white p-3">{p.rysunek}</div>}
+      {p.rysunek && <div data-pole="sketch" className="mb-4 rounded-lg border border-slate-200 bg-white p-3">{p.rysunek}</div>}
       <div className="grid gap-2 sm:grid-cols-2">
         {p.opcje.map((o, j) => {
           let styl = "border-slate-300 hover:border-violet-400 hover:bg-violet-50";
@@ -27,7 +27,7 @@ export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: P
           else if (w !== null && j === w) styl = "border-rose-500 bg-rose-50";
           else if (w !== null) styl = "border-slate-200 opacity-60";
           return (
-            <button key={j} type="button" disabled={w !== null}
+            <button key={j} data-pole={`options[${j}]`} type="button" disabled={w !== null}
               onClick={() => { onWybor(j); ocen(j === p.poprawna ? 1 : 0); }}
               className={`flex items-center gap-3 rounded-lg border-2 px-3 py-2 text-left transition ${styl}`}>
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
@@ -37,13 +37,13 @@ export function Pytanie({ p, nr, wybrana, onWybor, pokazTermin = false }: { p: P
         })}
       </div>
       {w !== null && (
-        <div role="status" className={`mt-3 rounded-md p-3 text-sm ${w === p.poprawna ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
+        <div role="status" data-pole="explanation" className={`mt-3 rounded-md p-3 text-sm ${w === p.poprawna ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
           <b>{w === p.poprawna ? "Dobrze! " : `Nie. Poprawna odpowiedź to ${LITERY[p.poprawna]}. `}</b>
           {p.wyjasnienie}
         </div>
       )}
       {pokazTermin && <TerminPowtorki wpis={wpis} id={p.idPowtorki} className="mt-3" />}
-    </>
+    </div>
   );
 }
 

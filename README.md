@@ -43,6 +43,13 @@ Bez zmiennych środowiskowych strona działa jak dawniej, tylko bez przycisku �
 Kod: `src/lib/supabase/` (klienci i odświeżanie sesji), `src/proxy.ts`, `src/app/auth/` (akcje i potwierdzanie linku),
 strony `/logowanie`, `/rejestracja`, `/haslo`, `/haslo/nowe`, `/konto`.
 
+## Markery miejsc (tryb admina)
+
+Zalogowane konto, którego id (Supabase → Authentication → Users → UID) jest w zmiennej `ADMIN_ID` (Vercel i `.env.local`),
+widzi przy każdym tekście (różowe) i grafice (pomarańczowe) marker z kodem, np. `S3.T2`. Kliknięcie kopiuje adres miejsca
+do wklejenia Claude'owi. Przycisk „Markery” w prawym dolnym rogu włącza je i wyłącza. Inni użytkownicy tego nie widzą.
+Jak odczytać adres: `AGENTS.md`. Kod: `src/components/admin/`, `src/lib/markery.ts`.
+
 ## Powtórki rozłożone w czasie
 
 Każde rozwiązane pytanie quizu po sekcji, zadanie „Sprawdź się” z lekcji i zadanie ze sprawdzianu (bazy `bank`) dostaje ocenę

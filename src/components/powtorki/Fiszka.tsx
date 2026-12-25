@@ -14,7 +14,7 @@ export default function Fiszka({ id, etykieta, przod, tyl, opcje, poprawna }: {
   const [wybor, setWybor] = useState<number | null>(null);
 
   return (
-    <div className="my-6 rounded-2xl border-2 border-teal-200 bg-white p-5 shadow-sm">
+    <div data-m={id} className="my-6 rounded-2xl border-2 border-teal-200 bg-white p-5 shadow-sm">
       <p className="mb-3 inline-block rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-800">🧠 {etykieta}</p>
       <div className="text-lg font-medium">{przod}</div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -24,7 +24,7 @@ export default function Fiszka({ id, etykieta, przod, tyl, opcje, poprawna }: {
           else if (wybor === j) styl = "border-rose-500 bg-rose-50";
           else if (wybor !== null) styl = "border-slate-200 opacity-60";
           return (
-            <button key={j} type="button" disabled={wybor !== null}
+            <button key={j} data-pole={`options[${j}]`} type="button" disabled={wybor !== null}
               onClick={() => { setWybor(j); ocen(j === poprawna ? 1 : 0); }}
               className={`flex min-w-0 items-center gap-3 rounded-lg border-2 px-3 py-2 text-left transition ${styl}`}>
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>

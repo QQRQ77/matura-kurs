@@ -27,7 +27,7 @@ export default function ZapytajAI({ prompty }: { prompty: { label: string; promp
       </p>
       <ul className="mt-3 space-y-2" style={{ listStyle: "none", paddingLeft: 0 }}>
         {prompty.map((p, i) => (
-          <li key={i} className="rounded-lg bg-white p-3">
+          <li key={i} data-pole={`aiPrompts[${i}]`} className="rounded-lg bg-white p-3">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => setOtwarty(otwarty === i ? null : i)} aria-expanded={otwarty === i}
                 className="text-left font-medium text-slate-800 hover:text-sky-800">

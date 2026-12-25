@@ -37,8 +37,8 @@ export function KrokWidok({ krok }: { krok: Krok }) {
   if (typeof krok === "string") return <Md inline>{krok}</Md>;
   return (
     <div>
-      <div className="text-slate-700"><Md inline>{krok.explain}</Md></div>
-      <div className="mt-1 rounded-md bg-white/70 px-3 py-1.5"><Md inline>{krok.work}</Md></div>
+      <div data-pole="explain" className="text-slate-700"><Md inline>{krok.explain}</Md></div>
+      <div data-pole="work" className="mt-1 rounded-md bg-white/70 px-3 py-1.5"><Md inline>{krok.work}</Md></div>
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: 
         const w = katalog?.[k];
         if (!w) throw new Error(`Brak wzoru "${k}" w katalogu formulas lekcji`);
         return (
-          <li key={k} className="rounded-md bg-white px-3 py-2">
+          <li key={k} data-pole={`formulas.${k}`} className="rounded-md bg-white px-3 py-2">
             <div className="text-sm font-semibold text-slate-700"><Md inline>{w.name}</Md></div>
             <div className="overflow-x-auto py-1"><Md inline>{`$\\displaystyle ${w.tex}$`}</Md></div>
             {w.note && <div className="text-sm text-slate-600"><Md inline>{w.note}</Md></div>}
@@ -142,8 +142,8 @@ export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zad
 }
 
 function Rysunki({ s }: { s: Sekcja }) {
-  return s.figures?.map((f) => (
-    <figure key={f.src} className="my-6 rounded-xl border border-slate-200 bg-white p-4">
+  return s.figures?.map((f, i) => (
+    <figure key={f.src} data-pole={`figures[${i}]`} className="my-6 rounded-xl border border-slate-200 bg-white p-4">
       {/* eslint-disable-next-line @next/next/no-img-element -- rysunki SVG, optymalizacja niepotrzebna */}
       <img src={f.src} alt={f.alt} className="mx-auto w-full max-w-2xl" />
       {f.caption && <figcaption className="mt-2 text-center text-sm text-slate-600"><Md inline>{f.caption}</Md></figcaption>}
@@ -151,8 +151,8 @@ function Rysunki({ s }: { s: Sekcja }) {
   ));
 }
 
-const H2 = ({ children, odstep = "mt-12" }: { children: React.ReactNode; odstep?: string }) => (
-  <h2 className={`${odstep} mb-4 text-2xl font-bold`}>{children}</h2>
+const H2 = ({ children, odstep = "mt-12", pole }: { children: React.ReactNode; odstep?: string; pole?: string }) => (
+  <h2 data-pole={pole} className={`${odstep} mb-4 text-2xl font-bold`}>{children}</h2>
 );
 
 export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
@@ -164,14 +164,14 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
           {lekcja.goals && (
             <>
               <p className="font-semibold">Po tej lekcji:</p>
-              <ul className="mt-2 list-disc space-y-1 pl-6">{lekcja.goals.map((g, i) => <li key={i}><Md inline>{g}</Md></li>)}</ul>
+              <ul className="mt-2 list-disc space-y-1 pl-6">{lekcja.goals.map((g, i) => <li key={i} data-pole={`goals[${i}]`}><Md inline>{g}</Md></li>)}</ul>
             </>
           )}
-          {lekcja.examContext && <p className="mt-3 text-sm text-indigo-900"><b>Na maturze:</b> <Md inline>{lekcja.examContext}</Md></p>}
+          {lekcja.examContext && <p data-pole="examContext" className="mt-3 text-sm text-indigo-900"><b>Na maturze:</b> <Md inline>{lekcja.examContext}</Md></p>}
           {lekcja.ckeRequirements && (
             <details className="mt-3 text-sm">
               <summary className="cursor-pointer font-medium">Wymagania z podstawy programowej</summary>
-              <ul className="mt-2 list-disc pl-6">{lekcja.ckeRequirements.map((r, i) => <li key={i}><Md inline>{r}</Md></li>)}</ul>
+              <ul className="mt-2 list-disc pl-6">{lekcja.ckeRequirements.map((r, i) => <li key={i} data-pole={`ckeRequirements[${i}]`}><Md inline>{r}</Md></li>)}</ul>
             </details>
           )}
         </div>
@@ -214,29 +214,29 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
       </nav>
 
       {lekcja.sections.map((s, nr) => (
-        <section key={s.id} id={s.id} className="mt-12 scroll-mt-4 border-t-2 border-slate-200 pt-6">
+        <section key={s.id} id={s.id} data-m={`${lekcja.id}#s:${s.id}`} className="mt-12 scroll-mt-4 border-t-2 border-slate-200 pt-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Część {nr + 1} z {lekcja.sections.length}</p>
           {s.figuresPlacement === "top" && <div className="mt-4"><Rysunki s={s} /></div>}
-          <H2 odstep={s.figuresPlacement === "top" ? "mt-6" : "mt-1"}>{s.title}</H2>
+          <H2 odstep={s.figuresPlacement === "top" ? "mt-6" : "mt-1"} pole="title">{s.title}</H2>
           {s.table && (
-            <div className="my-4 overflow-x-auto">
+            <div data-pole="table" className="my-4 overflow-x-auto">
               <table className="w-full border-collapse bg-white text-left">
-                <thead><tr>{s.table.headers.map((h, i) => <th key={i} className="border border-slate-300 bg-slate-100 px-3 py-2">{h}</th>)}</tr></thead>
+                <thead><tr>{s.table.headers.map((h, i) => <th key={i} data-pole={`headers[${i}]`} className="border border-slate-300 bg-slate-100 px-3 py-2">{h}</th>)}</tr></thead>
                 <tbody>
                   {s.table.rows.map((r, i) => (
-                    <tr key={i}>{r.map((c, j) => <td key={j} className="border border-slate-300 px-3 py-2 align-top"><Md inline>{c}</Md></td>)}</tr>
+                    <tr key={i}>{r.map((c, j) => <td key={j} data-pole={`rows[${i}][${j}]`} className="border border-slate-300 px-3 py-2 align-top"><Md inline>{c}</Md></td>)}</tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
-          {s.body && <Md>{s.body}</Md>}
+          {s.body && <div data-pole="body" className="contents"><Md>{s.body}</Md></div>}
           {s.fullLesson && <OdnosnikTeorii odn={s.fullLesson} />}
-          {s.list && <ul>{s.list.map((x, i) => <li key={i}><Md inline>{x}</Md></li>)}</ul>}
+          {s.list && <ul>{s.list.map((x, i) => <li key={i} data-pole={`list[${i}]`}><Md inline>{x}</Md></li>)}</ul>}
           {s.figuresPlacement !== "top" && <Rysunki s={s} />}
           {[s.widget, ...(s.widgets ?? [])].map((nazwa) => {
             const W = nazwa ? WIDZETY[nazwa] : undefined;
-            return W && <W key={nazwa} />;
+            return W && <div key={nazwa} data-pole={`widget:${nazwa}`} className="contents"><W /></div>;
           })}
           {s.remember && s.remember.length > 0 && <Zapamietaj punkty={s.remember} />}
           {s.aiPrompts && s.aiPrompts.length > 0 && <ZapytajAI prompty={s.aiPrompts} />}
@@ -256,18 +256,18 @@ export default function LekcjaWidok({ lekcja }: { lekcja: Lekcja }) {
 
       {lekcja.examples.length > 0 && <div id="przyklady" className="scroll-mt-4 border-t-2 border-slate-200 pt-2 mt-12"><H2 odstep="mt-6">Przykłady krok po kroku</H2></div>}
       {lekcja.examples.map((p) => (
-        <div key={p.id} className="my-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
+        <div key={p.id} data-m={`${lekcja.id}#p:${p.id}`} className="my-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-semibold">{p.title}</p>
+            <p data-pole="title" className="font-semibold">{p.title}</p>
             {maTryg(p) && przyciskTryg}
           </div>
-          <Md>{p.problem}</Md>
+          <div data-pole="problem" className="contents"><Md>{p.problem}</Md></div>
           <Pomoce rysunek={p.sketch && <Szkic szkic={p.sketch} />}
             wzory={p.formulas?.length ? <ListaWzorow klucze={p.formulas} katalog={lekcja.formulas} /> : undefined} />
           <details className="mt-2">
             <summary className="cursor-pointer text-sm font-medium text-amber-800">Pokaż rozwiązanie</summary>
-            <ol className="mt-2 space-y-3">{p.steps.map((k, i) => <li key={i}><KrokWidok krok={k} /></li>)}</ol>
-            <p className="font-semibold">Odpowiedź: <Md inline>{p.answer}</Md></p>
+            <ol className="mt-2 space-y-3">{p.steps.map((k, i) => <li key={i} data-pole={`steps[${i}]`}><KrokWidok krok={k} /></li>)}</ol>
+            <p data-pole="answer" className="font-semibold">Odpowiedź: <Md inline>{p.answer}</Md></p>
           </details>
         </div>
       ))}
