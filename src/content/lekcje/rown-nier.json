@@ -1,0 +1,5353 @@
+{
+ "schemaVersion": 1,
+ "id": "rownania-nierownosci-nierownosci-liniowe",
+ "title": "Nierówności liniowe",
+ "module": {
+  "number": 3,
+  "title": "Równania i nierówności"
+ },
+ "estimatedMinutes": 75,
+ "ckeRequirements": [
+  "III.3) rozwiązuje nierówności liniowe z jedną niewiadomą",
+  "III.1) przekształca nierówności w sposób równoważny"
+ ],
+ "examContext": "Nierówność liniowa była w arkuszach maj 2023, 2024 i 2025, zawsze jako zadanie 6 za $1$ punkt. Liczysz prawie tak samo jak w równaniu. Jest tylko **jedna** nowa zasada, i to na niej uciekają punkty.",
+ "goals": [
+  "Rozwiążesz nierówność i zapiszesz wynik jako przedział.",
+  "Będziesz wiedzieć, kiedy obrócić znak.",
+  "Poradzisz sobie z nierównością podwójną.",
+  "Znajdziesz największą lub najmniejszą liczbę całkowitą."
+ ],
+ "sections": [
+  {
+   "id": "zakres",
+   "title": "Nie jedna liczba, tylko cały zakres",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-zakres.svg",
+     "alt": "Oś liczbowa z zaznaczoną częścią na lewo od 4, puste kółko przy 4.",
+     "caption": "Rozwiązania nierówności $x<4$: cała zielona część osi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz $14$ zł. Zapłaciłeś $2$ zł za torbę. Jabłko kosztuje $3$ zł. Ile jabłek kupisz, żeby **coś jeszcze zostało**?\n\nTu nie ma jednej odpowiedzi. Możesz kupić $1$, $2$ albo $3$. Zapis to $3x+2<14$. Taki zapis ze znakiem $<$, $>$, $\\le$ lub $\\ge$ nazywa się **nierówność**.\n\nLiczysz tak samo jak w równaniu:\n\n![Nierówność 3x plus 2 mniejsze od 14 daje x mniejsze od 4. Na osi zaznaczone wszystko na lewo od 4. Część 1 z 2.](/rysunki/rownania/s-rown-nier-r1-1.svg \"Liczysz jak w równaniu. Wynikiem jest cały kawałek osi.\")![Nierówność 3x plus 2 mniejsze od 14 daje x mniejsze od 4. Na osi zaznaczone wszystko na lewo od 4. Część 2 z 2.](/rysunki/rownania/s-rown-nier-r1-2.svg)\n\nWynik $x<4$ to **zbiór** liczb. Pasuje $3$, pasuje $0$, pasuje $-100$. Zapisujesz go jako przedział: $(-\\infty,4)$.\n\n![Po lewej x mniejsze od 4 z pustym kółkiem. Po prawej x mniejsze lub równe 4 z pełnym kółkiem. Część 1 z 2.](/rysunki/rownania/s-rown-nier-kr-1.svg \"Kreseczka pod znakiem znaczy: ta liczba też pasuje.\")![Po lewej x mniejsze od 4 z pustym kółkiem. Po prawej x mniejsze lub równe 4 z pełnym kółkiem. Część 2 z 2.](/rysunki/rownania/s-rown-nier-kr-2.svg)\n\n- Znak **bez** kreseczki ($<$, $>$): koniec nie należy. Nawias **okrągły**.\n- Znak **z** kreseczką ($\\le$, $\\ge$): koniec należy. Nawias **kwadratowy**.\n- Przy $\\infty$ zawsze okrągły.",
+   "table": {
+    "headers": [
+     "Wynik",
+     "Przedział",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "$x<4$",
+      "$(-\\infty,4)$",
+      "na lewo od $4$, bez $4$"
+     ],
+     [
+      "$x\\le 4$",
+      "$(-\\infty,4]$",
+      "na lewo od $4$, razem z $4$"
+     ],
+     [
+      "$x>4$",
+      "$(4,+\\infty)$",
+      "na prawo od $4$, bez $4$"
+     ],
+     [
+      "$x\\ge 4$",
+      "$[4,+\\infty)$",
+      "na prawo od $4$, razem z $4$"
+     ]
+    ]
+   },
+   "widget": "przedzialy-zgadnij",
+   "aiPrompts": [
+    {
+     "label": "Znak na przedział",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wyniki typu x ≥ −2. Ja mówię, jaki to przedział i jakie kółko na osi. 8 rund na czas."
+    },
+    {
+     "label": "Po co nierówności?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 4 sytuacje z życia, w których odpowiedzią jest zakres, a nie jedna liczba. Do każdej ułóżmy razem nierówność."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Kreseczka pod znakiem ($\\le$, $\\ge$) to **nawias kwadratowy** $[\\ ]$ i pełne kółko. Bez kreseczki: nawias okrągły i puste kółko."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Który przedział pasuje do $x\\ge -1$?",
+     "options": [
+      "$(-1,+\\infty)$",
+      "$(-\\infty,-1]$",
+      "$[-1,+\\infty)$",
+      "$(-\\infty,-1)$"
+     ],
+     "answer": 2,
+     "explanation": "Większe lub równe: na prawo, a $-1$ należy."
+    },
+    {
+     "id": "q1-2",
+     "question": "Która liczba **nie** spełnia nierówności $x<4$?",
+     "options": [
+      "$3{,}9$",
+      "$4$",
+      "$0$",
+      "$-20$"
+     ],
+     "answer": 1,
+     "explanation": "$4<4$ to nieprawda."
+    },
+    {
+     "id": "q1-3",
+     "question": "Jaki wynik widzisz na osi?",
+     "sketch": {
+      "alt": "Zbiór na osi",
+      "panels": [
+       {
+        "type": "przedzialy",
+        "bands": [
+         {
+          "color": "l",
+          "parts": [
+           {
+            "a": 2.0,
+            "b": null,
+            "ca": false,
+            "cb": false
+           }
+          ]
+         }
+        ],
+        "ticks": [
+         {
+          "x": 2.0,
+          "label": "2"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$x>2$",
+      "$x\\ge 2$",
+      "$x<2$",
+      "$x\\le 2$"
+     ],
+     "answer": 0,
+     "explanation": "Puste kółko i strzałka w prawo: $x>2$."
+    }
+   ]
+  },
+  {
+   "id": "obrot",
+   "title": "Jedna nowa zasada: obrót znaku",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-obrot.svg",
+     "alt": "Minus 2x mniejsze od 6, po podzieleniu przez minus 2: x większe od minus 3.",
+     "caption": "To jedyna różnica między równaniem a nierównością."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wiesz, że $2<5$. Pomnóż obie liczby przez $-1$. Czy $-2<-5$? **Nie!** Na mrozie $-2$ to cieplej niż $-5$. Więc $-2>-5$.\n\n![Liczby 2 i 5 na osi, potem minus 5 i minus 2. Kolejność się odwróciła. Część 1 z 2.](/rysunki/rownania/s-rown-nier-ob-1.svg \"Minus działa jak lustro. Zamienia kolejność.\")![Liczby 2 i 5 na osi, potem minus 5 i minus 2. Kolejność się odwróciła. Część 2 z 2.](/rysunki/rownania/s-rown-nier-ob-2.svg)\n\nDlatego gdy mnożysz lub dzielisz nierówność przez liczbę **ujemną**, znak musi się obrócić:\n\n![Minus 2x mniejsze od 6, więc x większe od minus 3.](/rysunki/rownania/s-rown-nier-ob2-1.svg \"Dzielisz przez liczbę ujemną? Znak robi obrót.\")\n\n**Sprawdź liczbą.** Weź $x=0$. W $-2\\cdot0<6$ jest prawda. A $0>-3$? Też prawda. Zgadza się.\n\n![Dzielisz przez liczbę dodatnią: znak zostaje. Przez ujemną: obróć znak.](/rysunki/rownania/s-rown-nier-obt-1.svg \"Tylko to jedno pytanie decyduje o znaku.\")\n\n**Kiedy NIE obracasz?** Gdy przenosisz kawałek na drugą stronę. Gdy dodajesz lub odejmujesz. Gdy dzielisz przez liczbę dodatnią. Nawet jeśli po drugiej stronie stoi minus: z $2x<-6$ wychodzi $x<-3$.",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Dzielisz przez",
+     "Wynik"
+    ],
+    "rows": [
+     [
+      "$2x<6$",
+      "$2$",
+      "$x<3$, znak zostaje"
+     ],
+     [
+      "$-2x<6$",
+      "$-2$",
+      "$x>-3$, znak się obraca"
+     ],
+     [
+      "$2x<-6$",
+      "$2$",
+      "$x<-3$, znak zostaje"
+     ],
+     [
+      "$-x\\ge 5$",
+      "$-1$",
+      "$x\\le -5$, znak się obraca"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Obracać czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi nierówności typu −3x < 12 albo 4x > −8. Ja mówię tylko, czy obracam znak i jaki jest wynik. 8 rund."
+    },
+    {
+     "label": "Dlaczego znak się obraca?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi obrót znaku na termometrze. Potem zadaj 3 pytania, które sprawdzą, czy rozumiem."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Mnożysz lub dzielisz nierówność przez liczbę **ujemną**? **Obróć znak.** Tej zasady nie ma w tablicach."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Co wychodzi z $-3x>12$?",
+     "options": [
+      "$x>-4$",
+      "$x<4$",
+      "$x>4$",
+      "$x<-4$"
+     ],
+     "answer": 3,
+     "explanation": "$12:(-3)=-4$, a znak się obraca."
+    },
+    {
+     "id": "q2-2",
+     "question": "Co wychodzi z $5x\\le -20$?",
+     "options": [
+      "$x\\ge -4$",
+      "$x\\le -4$",
+      "$x\\le 4$",
+      "$x\\ge 4$"
+     ],
+     "answer": 1,
+     "explanation": "Dzielisz przez $5$, czyli liczbę dodatnią. Znak zostaje."
+    },
+    {
+     "id": "q2-3",
+     "question": "Przy której czynności obracasz znak?",
+     "options": [
+      "dodanie $-4$ do obu stron",
+      "dzielenie przez $-4$",
+      "przeniesienie $4x$ na lewo",
+      "dzielenie przez $4$"
+     ],
+     "answer": 1,
+     "explanation": "Tylko mnożenie i dzielenie przez liczbę ujemną."
+    },
+    {
+     "id": "q2-4",
+     "question": "Co wychodzi z $-x<7$?",
+     "options": [
+      "$x<-7$",
+      "$x>7$",
+      "$x<7$",
+      "$x>-7$"
+     ],
+     "answer": 3,
+     "explanation": "Mnożysz przez $-1$: $7$ zmienia się w $-7$, a znak się obraca."
+    }
+   ]
+  },
+  {
+   "id": "dluzsze",
+   "title": "Dłuższe nierówności krok po kroku",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-dluzsze.svg",
+     "alt": "Plan: nawiasy i ułamki, iksy na lewo, dzielenie z pytaniem o obrót, przedział.",
+     "caption": "Trzy pierwsze kroki znasz z równań. Nowe jest tylko pytanie o obrót."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Teraz dłuższy przykład, taki jak na maturze:\n\n![Nierówność 5 minus 2 razy nawias x plus 1 większe lub równe x minus 9. Wynik x mniejsze lub równe 4.](/rysunki/rownania/s-rown-nier-pe-1.svg \"Do przedostatniego kroku wszystko jak w równaniu.\")\n\nWynik to $(-\\infty,4]$.\n\n**Boisz się obrotu?** Możesz zebrać iksy po tej stronie, gdzie jest ich **więcej**. Wtedy liczba przy $x$ będzie dodatnia:\n\n![Nierówność 2x minus 7 mniejsze od 5x plus 2. Iksy zebrane po prawej, wynik x większe od minus 3.](/rysunki/rownania/s-rown-nier-pp-1.svg \"Sprytnie: bez liczby ujemnej przy x nie ma obrotu.\")\n\nZapis $-3<x$ czytaj od iksa: „$x$ jest większe od $-3$”.\n\n**Ułamki** usuwasz jak w równaniu. Mnożysz każdy kawałek przez wspólny dół:\n\n![x przez 2 minus x przez 3 większe od 1. Po pomnożeniu przez 6: x większe od 6.](/rysunki/rownania/s-rown-nier-ulc-1.svg \"Mnożysz przez 6. To liczba dodatnia, więc znak zostaje.\")",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co robisz",
+     "Czy obracasz znak?"
+    ],
+    "rows": [
+     [
+      "1",
+      "usuwasz nawiasy",
+      "nie"
+     ],
+     [
+      "2",
+      "mnożysz przez wspólny dół (dodatni)",
+      "nie"
+     ],
+     [
+      "3",
+      "przenosisz na drugą stronę",
+      "nie"
+     ],
+     [
+      "4",
+      "dzielisz przez liczbę przy $x$",
+      "tylko gdy jest **ujemna**"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Nierówność jak na maturze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 nierówności z nawiasami, podobne do zadania 6 z matury. Sprawdzaj każdy krok, a na końcu przedział."
+    },
+    {
+     "label": "Dwa sposoby",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na 2 przykładach nierówność rozwiązaną z obrotem znaku i bez obrotu. Potem ja zrobię trzeci na oba sposoby."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Zapis $-3<x$ znaczy to samo co $x>-3$. Czytaj go **od iksa**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Co wychodzi z $4x-3<6x+5$?",
+     "options": [
+      "$x<-4$",
+      "$x>4$",
+      "$x>-4$",
+      "$x<4$"
+     ],
+     "answer": 2,
+     "explanation": "$-2x<8$. Dzielisz przez $-2$ i obracasz: $x>-4$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Nierówność $8>2x$ znaczy to samo co:",
+     "options": [
+      "$x>4$",
+      "$x<4$",
+      "$x\\le 4$",
+      "$x\\ge 4$"
+     ],
+     "answer": 1,
+     "explanation": "$4>x$, czyli $x$ jest mniejsze od $4$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Mnożysz $\\frac x4\\ge -2$ przez $4$. Co wychodzi?",
+     "options": [
+      "$x\\ge -8$",
+      "$x\\le -8$",
+      "$x\\ge 8$",
+      "$x\\ge -\\frac12$"
+     ],
+     "answer": 0,
+     "explanation": "Czwórka jest dodatnia, więc znak zostaje."
+    }
+   ]
+  },
+  {
+   "id": "podwojna",
+   "title": "Nierówność podwójna: kanapka",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-podwojna.svg",
+     "alt": "Nierówność podwójna i jej wynik na osi: od minus 2 do 3.",
+     "caption": "Wszystko robisz z trzema częściami **naraz**."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem $x$ jest ściśnięty z dwóch stron: $-3<2x+1\\le 7$. To jak kanapka. Chleb, środek, chleb.\n\nChcesz, żeby w środku zostało samo $x$. Co robisz ze środkiem, robisz też z **obiema** kromkami:\n\n![Nierówność podwójna minus 3 mniejsze od 2x plus 1 mniejsze lub równe 7. Wynik od minus 2 bez końca do 3 z końcem. Część 1 z 2.](/rysunki/rownania/s-rown-nier-po-1.svg \"Kanapka: iks siedzi w środku.\")![Nierówność podwójna minus 3 mniejsze od 2x plus 1 mniejsze lub równe 7. Wynik od minus 2 bez końca do 3 z końcem. Część 2 z 2.](/rysunki/rownania/s-rown-nier-po-2.svg)\n\nWynik $-2<x\\le 3$ to przedział $(-2,3]$.\n\n**Ile liczb całkowitych tu pasuje?** Wypisz je: $-1$, $0$, $1$, $2$, $3$. Jest ich $5$. Liczby $-2$ nie ma, bo nawias jest okrągły. Zero też liczysz!\n\n**W środku jest $-x$?** Dzielisz przez $-1$ i obracasz **oba** znaki. Potem ustawiasz od mniejszej: z $-5<-x<2$ wychodzi $5>x>-2$, czyli $-2<x<5$.",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Przedział",
+     "Liczby całkowite"
+    ],
+    "rows": [
+     [
+      "$-2<x\\le 3$",
+      "$(-2,3]$",
+      "$-1,0,1,2,3$"
+     ],
+     [
+      "$-2\\le x\\le 3$",
+      "$[-2,3]$",
+      "$-2,-1,0,1,2,3$"
+     ],
+     [
+      "$-2<x<3$",
+      "$(-2,3)$",
+      "$-1,0,1,2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kanapka z iksem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 nierówności podwójne, od łatwej do takiej z minusem przy x. Prowadź mnie i pytaj o każdą z trzech części."
+    },
+    {
+     "label": "Ile całkowitych?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi przedziały z różnymi nawiasami. Ja liczę liczby całkowite. 6 rund, zwracaj uwagę na końce i zero."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W nierówności podwójnej każdą czynność robisz z **trzema** częściami. Przy liczeniu liczb całkowitych nie zapomnij o zerze."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Co wychodzi z $1\\le x-2<6$?",
+     "options": [
+      "$-1\\le x<4$",
+      "$3\\le x<6$",
+      "$3\\le x<8$",
+      "$1\\le x<8$"
+     ],
+     "answer": 2,
+     "explanation": "Do trzech części dodajesz $2$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Ile liczb całkowitych spełnia nierówność $-3<x\\le 2$?",
+     "sketch": {
+      "alt": "Zbiór na osi",
+      "panels": [
+       {
+        "type": "przedzialy",
+        "bands": [
+         {
+          "color": "l",
+          "parts": [
+           {
+            "a": -3.0,
+            "b": 2.0,
+            "ca": false,
+            "cb": true
+           }
+          ]
+         }
+        ],
+        "ticks": [
+         {
+          "x": -3.0,
+          "label": "−3"
+         },
+         {
+          "x": 2.0,
+          "label": "2"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$6$",
+      "$4$",
+      "$5$",
+      "$3$"
+     ],
+     "answer": 2,
+     "explanation": "To $-2,-1,0,1,2$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Co wychodzi z $-4<2x<10$?",
+     "options": [
+      "$-2<x<5$",
+      "$-4<x<5$",
+      "$-2<x<10$",
+      "$-8<x<20$"
+     ],
+     "answer": 0,
+     "explanation": "Wszystkie trzy części dzielisz przez $2$."
+    }
+   ]
+  },
+  {
+   "id": "calkowite",
+   "title": "Największa i najmniejsza liczba całkowita",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-calkowite.svg",
+     "alt": "Oś z zaznaczoną częścią na lewo od 3,67.",
+     "caption": "Ostatnia liczba całkowita **w zielonej części** to $3$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Częste pytanie: „Podaj **największą** liczbę całkowitą, która spełnia nierówność”. Idziesz po zielonej części osi i szukasz ostatniej całej liczby.\n\n![Trzy osie: x mniejsze od 3,67 daje 3, x mniejsze od 4 daje 3, x mniejsze lub równe 4 daje 4. Część 1 z 3.](/rysunki/rownania/s-rown-nier-ca-1.svg \"Spójrz na koniec przedziału. Należy czy nie?\")![Trzy osie: x mniejsze od 3,67 daje 3, x mniejsze od 4 daje 3, x mniejsze lub równe 4 daje 4. Część 2 z 3.](/rysunki/rownania/s-rown-nier-ca-2.svg)![Trzy osie: x mniejsze od 3,67 daje 3, x mniejsze od 4 daje 3, x mniejsze lub równe 4 daje 4. Część 3 z 3.](/rysunki/rownania/s-rown-nier-ca-3.svg)\n\n**Uwaga na liczby ujemne.** Gdy $x>-2{,}5$, najmniejsza całkowita to $-2$, a nie $-3$. Bo $-3$ leży na lewo, poza zieloną częścią.\n\n**Z życia.** Masz $60$ zł. Dostawa kosztuje $15$ zł, a ciastko $7$ zł. Ile ciastek najwyżej kupisz?\n\n![Nierówność 15 plus 7x mniejsze lub równe 60. x mniejsze lub równe 6,43, więc 6 ciastek.](/rysunki/rownania/s-rown-nier-zy-1.svg \"W życiu wynik często musi być liczbą całkowitą.\")\n\nSłowa „**co najwyżej**” to $\\le$. Słowa „**co najmniej**” to $\\ge$.",
+   "table": {
+    "headers": [
+     "Słowa",
+     "Znak",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "co najwyżej $10$",
+      "$x\\le 10$",
+      "nie więcej niż $10$"
+     ],
+     [
+      "co najmniej $10$",
+      "$x\\ge 10$",
+      "$10$ albo więcej"
+     ],
+     [
+      "mniej niż $10$",
+      "$x<10$",
+      "$10$ już nie"
+     ],
+     [
+      "więcej niż $10$",
+      "$x>10$",
+      "$10$ już nie"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ostatnia całkowita",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wyniki nierówności, także z ułamkami i minusami. Ja mówię największą lub najmniejszą liczbę całkowitą. 8 rund."
+    },
+    {
+     "label": "Co najwyżej, co najmniej",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 zdań z życia z „co najwyżej” i „co najmniej”. Ja zapisuję nierówność."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "„Co najwyżej” to $\\le$. „Co najmniej” to $\\ge$. Brzmią na odwrót, więc zapamiętaj."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Jaka jest największa liczba całkowita, która spełnia $x<\\frac{13}{2}$?",
+     "options": [
+      "$7$",
+      "$5$",
+      "$13$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{13}2=6{,}5$, więc ostatnia pasująca to $6$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Jaka jest najmniejsza liczba całkowita, która spełnia $x>-4$?",
+     "sketch": {
+      "alt": "Zbiór na osi",
+      "panels": [
+       {
+        "type": "przedzialy",
+        "bands": [
+         {
+          "color": "l",
+          "parts": [
+           {
+            "a": -4.0,
+            "b": null,
+            "ca": false,
+            "cb": false
+           }
+          ]
+         }
+        ],
+        "ticks": [
+         {
+          "x": -4.0,
+          "label": "−4"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-4$",
+      "$-5$",
+      "$-3$",
+      "$0$"
+     ],
+     "answer": 2,
+     "explanation": "$-4$ nie należy. Następna w prawo to $-3$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Winda unosi co najwyżej $300$ kg. Jak to zapisać?",
+     "options": [
+      "$x<300$",
+      "$x\\le 300$",
+      "$x\\ge 300$",
+      "$x>300$"
+     ],
+     "answer": 1,
+     "explanation": "„Co najwyżej” znaczy: $300$ albo mniej."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: nierówności na znakach i w lodówce",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-ciekawostki.svg",
+     "alt": "Oś temperatury z zaznaczonym przedziałem od 2 do 8 stopni.",
+     "caption": "Wiele leków trzyma się w temperaturze od $2$ do $8$ stopni: $2\\le t\\le 8$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Na drodze.** Czerwone kółko z $50$ to nierówność $v\\le 50$. Niebieskie koło z liczbą $30$ znaczy coś odwrotnego: jedź **co najmniej** $30$, czyli $v\\ge 30$.\n\n![Czerwony znak ograniczenia do 50: prędkość co najwyżej 50. Niebieski znak minimum 30: prędkość co najmniej 30.](/rysunki/rownania/s-rown-nier-ta-1.svg \"Znaki drogowe to nierówności.\")\n\n**W lodówce.** Na wielu lekach jest napis „przechowywać w temperaturze $2$–$8^\\circ$C”. To nierówność podwójna.\n\n**W wesołym miasteczku.** „Wzrost od $140$ cm” to $w\\ge 140$.\n\n**Skąd znaki $<$ i $>$?** Pojawiły się w książce angielskiego matematyka Thomasa Harriota, wydanej w $1631$ roku. Szeroka strona znaku pokazuje **większą** liczbę.",
+   "aiPrompts": [
+    {
+     "label": "Nierówności dookoła mnie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 6 napisów z życia (znaki, opakowania, regulaminy). Ja zapisuję każdy jako nierówność lub przedział."
+    },
+    {
+     "label": "Historia znaków",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi krótko i prosto, skąd wzięły się znaki <, > i ≤. Na końcu zadaj mi 2 pytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Na etykiecie jest „od $5$ do $15$ stopni”. Jaki to zapis?",
+     "options": [
+      "$t\\ge 15$",
+      "$t\\le 5$",
+      "$5\\ge t\\ge 15$",
+      "$5\\le t\\le 15$"
+     ],
+     "answer": 3,
+     "explanation": "Temperatura jest ściśnięta z dwóch stron."
+    },
+    {
+     "id": "q6-2",
+     "question": "Kolejka górska: „wzrost co najmniej $140$ cm”. Kto wejdzie?",
+     "options": [
+      "tylko osoby wyższe niż $140$ cm",
+      "osoby niższe niż $140$ cm",
+      "osoba, która ma $139$ cm",
+      "osoba, która ma dokładnie $140$ cm"
+     ],
+     "answer": 3,
+     "explanation": "Co najmniej to $\\ge$, więc $140$ też pasuje."
+    },
+    {
+     "id": "q6-3",
+     "question": "Znak ograniczenia do $90$ km/h oznacza:",
+     "options": [
+      "$v<90$",
+      "$v\\le 90$",
+      "$v\\ge 90$",
+      "$v>90$"
+     ],
+     "answer": 1,
+     "explanation": "Dokładnie $90$ wolno jechać."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-nier-pulapki.svg",
+     "alt": "Źle: nawias okrągły przy 5. Dobrze: nawias kwadratowy przy 5.",
+     "caption": "Kreseczka pod znakiem to nawias kwadratowy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: x większe od minus 2. Dobrze: x mniejsze od minus 2. Część 1 z 2.](/rysunki/rownania/s-rown-nier-z1-1.svg \"Najdroższa pomyłka w tym temacie.\")![Źle: x większe od minus 2. Dobrze: x mniejsze od minus 2. Część 2 z 2.](/rysunki/rownania/s-rown-nier-z1-2.svg)\n\n![Źle: x większe od minus 3. Dobrze: x mniejsze od minus 3. Część 1 z 2.](/rysunki/rownania/s-rown-nier-z2-1.svg \"Minus po prawej nie obraca znaku.\")![Źle: x większe od minus 3. Dobrze: x mniejsze od minus 3. Część 2 z 2.](/rysunki/rownania/s-rown-nier-z2-2.svg)\n\n1. **Brak obrotu** przy dzieleniu przez liczbę ujemną.\n2. **Obrót na zapas**, gdy minus stoi po prawej stronie.\n3. **Zły nawias.** Kreseczka to nawias kwadratowy.\n4. **Przedział w złą stronę.** Z $3<x$ wychodzi $(3,+\\infty)$.\n5. **Zapomniane zero** przy liczeniu liczb całkowitych.\n\n**Sprawdź jedną liczbą.** Weź liczbę ze swojego przedziału i wstaw ją do nierówności z zadania. Najwygodniejsze jest $0$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$-x<3$, więc $x<-3$",
+      "$x>-3$",
+      "mnożysz przez $-1$, więc obrót"
+     ],
+     [
+      "$2x>-8$, więc $x<-4$",
+      "$x>-4$",
+      "dzielisz przez $2$"
+     ],
+     [
+      "$5<x$ to $(-\\infty,5)$",
+      "$(5,+\\infty)$",
+      "czytaj od iksa"
+     ],
+     [
+      "$x\\le 2$ to $(-\\infty,2)$",
+      "$(-\\infty,2]$",
+      "$2$ należy"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu nierówności liniowej, czasem z błędem (obrót, nawias, kierunek). Ja szukam błędu. 6 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: nierówności liniowe i zapisywanie wyniku jako przedział. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD z nierówności liniowych w stylu matury. Po jednym, z wyjaśnieniem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Która liczba pokaże, że wynik $x>2$ dla nierówności $-3x>-6$ jest zły?",
+     "options": [
+      "$x=5$",
+      "$x=2$",
+      "$x=0$",
+      "$x=-1$"
+     ],
+     "answer": 0,
+     "explanation": "$5>2$, ale $-3\\cdot5=-15$, a $-15>-6$ to nieprawda. Dobry wynik to $x<2$."
+    },
+    {
+     "id": "q7-2",
+     "question": "Który przedział pasuje do $6\\ge x$?",
+     "options": [
+      "$[6,+\\infty)$",
+      "$(-\\infty,6)$",
+      "$(6,+\\infty)$",
+      "$(-\\infty,6]$"
+     ],
+     "answer": 3,
+     "explanation": "$x$ jest mniejsze lub równe $6$."
+    },
+    {
+     "id": "q7-3",
+     "question": "Ktoś z $2x-1>5$ zrobił $2x>4$. Co jest źle?",
+     "options": [
+      "trzeba obrócić znak",
+      "nic",
+      "$-1$ przechodzi jako $+1$, ma być $2x>6$",
+      "trzeba dodać $5$"
+     ],
+     "answer": 2,
+     "explanation": "$5+1=6$, więc $x>3$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Prosta nierówność",
+   "problem": "Rozwiąż nierówność $3x+2<14$. Zapisz wynik jako przedział.",
+   "steps": [
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$3x<14-2$, czyli $3x<12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x<4$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ 4)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 4)$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": null,
+          "b": 4.0,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": 4.0,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Obrót znaku",
+   "problem": "Rozwiąż nierówność $7-4x\\ge 19$. Zapisz wynik jako przedział.",
+   "steps": [
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$-4x+7\\ge 19$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$-4x\\ge 19-7$, czyli $-4x\\ge 12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-4$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le -3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ -3]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -3]$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": null,
+          "b": -3.0,
+          "ca": false,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -3.0,
+        "label": "−3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Nawias, jak na maturze",
+   "problem": "Rozwiąż nierówność $5-2(x+1)\\ge x-9$. Zapisz wynik jako przedział.",
+   "steps": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$5-2x-2\\ge x-9$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$-2x+3\\ge x-9$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$-2x-x\\ge -9-3$, czyli $-3x\\ge -12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-3$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le 4$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 4]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 4]$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": null,
+          "b": 4.0,
+          "ca": false,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": 4.0,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Ułamki",
+   "problem": "Rozwiąż nierówność $\\frac{x}{2}-\\frac{x-1}{3}>1$. Zapisz wynik jako przedział.",
+   "steps": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $6$.",
+     "work": "$3x-2(x-1)>6$"
+    },
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$3x-2x+2>6$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$x+2>6$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$x>6-2$, czyli $x>4$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(4,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(4,\\ +\\infty)$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": 4.0,
+          "b": null,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": 4.0,
+        "label": "4"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias",
+    "ulamki"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Kanapka",
+   "problem": "Rozwiąż nierówność $-3<2x+1\\le 7$. Zapisz wynik jako przedział.",
+   "steps": [
+    {
+     "explain": "Odejmujemy $1$ od **trzech** części naraz.",
+     "work": "$-4<2x\\le 6$"
+    },
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $2$.",
+     "work": "$-2<x\\le 3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in(-2,\\ 3]$"
+    }
+   ],
+   "answer": "$(-2,\\ 3]$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": -2.0,
+          "b": 3.0,
+          "ca": false,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": -2.0,
+        "label": "−2"
+       },
+       {
+        "x": 3.0,
+        "label": "3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Największa liczba całkowita",
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $4(x-1)<x+7$.",
+   "steps": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$4x-4<x+7$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$4x-x<7+4$, czyli $3x<11$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x<\\frac{11}{3}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ \\frac{11}{3})$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{11}{3}\\approx3{,}67$).",
+     "work": "największa liczba całkowita: $3$"
+    }
+   ],
+   "answer": "$3$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": null,
+          "b": 3.6667,
+          "ca": false,
+          "cb": false
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": 3.6667,
+        "label": "11/3"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Z życia",
+   "problem": "Masz $60$ zł. Dostawa kosztuje $15$ zł, a jedno ciastko $7$ zł. Ile ciastek możesz najwyżej kupić?",
+   "steps": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: liczba ciastek"
+    },
+    {
+     "explain": "Dostawa i ciastka razem kosztują co najwyżej $60$ zł.",
+     "work": "$15+7x\\le 60$"
+    },
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$7x+15\\le 60$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$7x\\le 60-15$, czyli $7x\\le 45$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $7$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\le \\frac{45}{7}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ \\frac{45}{7}]$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{45}{7}\\approx6{,}43$).",
+     "work": "największa liczba całkowita: $6$"
+    }
+   ],
+   "answer": "$6$",
+   "sketch": {
+    "alt": "Rozwiązanie na osi",
+    "panels": [
+     {
+      "type": "przedzialy",
+      "bands": [
+       {
+        "color": "l",
+        "parts": [
+         {
+          "a": null,
+          "b": 6.4286,
+          "ca": false,
+          "cb": true
+         }
+        ]
+       }
+      ],
+      "ticks": [
+       {
+        "x": 6.4286,
+        "label": "45/7"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $2x-5>3$ jest przedział",
+   "options": {
+    "A": "$(4,\\ +\\infty)$",
+    "B": "$(-\\infty,\\ 4)$",
+    "C": "$(-1,\\ +\\infty)$",
+    "D": "$[4,\\ +\\infty)$"
+   },
+   "answer": "A",
+   "explanation": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $2x>3+5$, czyli $2x>8$. Dzielimy obie strony przez $2$. Jest dodatnia, więc znak zostaje. $x>4$. Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(4,\\ +\\infty)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x−5>3",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $4x+1\\le -11$ jest przedział",
+   "options": {
+    "A": "$(-\\infty,\\ -3]$",
+    "B": "$[-3,\\ +\\infty)$",
+    "C": "$(-\\infty,\\ -\\frac52]$",
+    "D": "$(-\\infty,\\ -3)$"
+   },
+   "answer": "A",
+   "explanation": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $4x\\le -11-1$, czyli $4x\\le -12$. Dzielimy obie strony przez $4$. Jest dodatnia, więc znak zostaje. $x\\le -3$. Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in(-\\infty,\\ -3]$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x + 1 ≤ −11",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $-5x<15$ jest przedział",
+   "options": {
+    "A": "$(-\\infty,\\ -3)$",
+    "B": "$(3,\\ +\\infty)$",
+    "C": "$(-3,\\ +\\infty)$",
+    "D": "$[-3,\\ +\\infty)$"
+   },
+   "answer": "C",
+   "explanation": "Dzielimy obie strony przez $-5$. Ta liczba jest **ujemna**, więc **obracamy znak**. $x>-3$. Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-3,\\ +\\infty)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−5x<15",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $3x-8<7$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $3x<7+8$, czyli $3x<15$. Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje. $x<5$. Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-\\infty,\\ 5)$. Szukamy liczby całkowitej: największa w tym przedziale. Największa liczba całkowita: $4$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x−8<7",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $6-x\\ge 2$ jest przedział",
+   "options": {
+    "A": "$[4,\\ +\\infty)$",
+    "B": "$(-\\infty,\\ 4]$",
+    "C": "$(-\\infty,\\ -8]$",
+    "D": "$(-\\infty,\\ 4)$"
+   },
+   "answer": "B",
+   "explanation": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba. $-x+6\\ge 2$. Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $-x\\ge 2-6$, czyli $-x\\ge -4$. Dzielimy obie strony przez $-1$. Ta liczba jest **ujemna**, więc **obracamy znak**. $x\\le 4$. Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in(-\\infty,\\ 4]$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 − x ≥ 2",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj najmniejszą liczbę całkowitą, która spełnia nierówność $2x+9>-4$.",
+   "answer": -6,
+   "answerLatex": "$-6$",
+   "explanation": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $2x>-4-9$, czyli $2x>-13$. Dzielimy obie strony przez $2$. Jest dodatnia, więc znak zostaje. $x>-\\frac{13}{2}$. Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-\\frac{13}{2},\\ +\\infty)$. Szukamy liczby całkowitej: najmniejsza w tym przedziale ($-\\frac{13}{2}\\approx-6{,}5$). Najmniejsza liczba całkowita: $-6$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x+9>−4",
+       "x ? liczba",
+       "najmniejsza całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $7x-3>9x+5$ jest przedział",
+   "options": {
+    "A": "$(-\\infty,\\ -4)$",
+    "B": "$(-4,\\ +\\infty)$",
+    "C": "$(-\\infty,\\ -1)$",
+    "D": "$(-\\infty,\\ -4]$"
+   },
+   "answer": "A",
+   "explanation": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**. $7x-9x>5+3$, czyli $-2x>8$. Dzielimy obie strony przez $-2$. Ta liczba jest **ujemna**, więc **obracamy znak**. $x<-4$. Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-\\infty,\\ -4)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7x−3>9x+5",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $4-3(1-x)\\ge 2x-6$ jest przedział",
+   "options": {
+    "A": "$(-\\infty,\\ -7]$",
+    "B": "$[-5,\\ +\\infty)$",
+    "C": "$(-7,\\ +\\infty)$",
+    "D": "$[-7,\\ +\\infty)$"
+   },
+   "answer": "D",
+   "explanation": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku. $4+3x-3\\ge 2x-6$. Zbieramy podobne kawałki: iksy do iksów, liczby do liczb. $3x+1\\ge 2x-6$. Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**. $3x-2x\\ge -6-1$, czyli $x\\ge -7$. Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in[-7,\\ +\\infty)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4 − 3(1 − x) ≥ 2x − 6",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $5(x+2)\\le 2x+20$.",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku. $5x+10\\le 2x+20$. Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**. $5x-2x\\le 20-10$, czyli $3x\\le 10$. Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje. $x\\le \\frac{10}{3}$. Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in(-\\infty,\\ \\frac{10}{3}]$. Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{10}{3}\\approx3{,}33$). Największa liczba całkowita: $3$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5(x + 2) ≤ 2x + 20",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $\\frac{x}{3}+1<4$ jest przedział",
+   "options": {
+    "A": "$(9,\\ +\\infty)$",
+    "B": "$(-\\infty,\\ 9)$",
+    "C": "$(-\\infty,\\ 15)$",
+    "D": "$(-\\infty,\\ 9]$"
+   },
+   "answer": "B",
+   "explanation": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $3$. $x+3<12$. Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $x<12-3$, czyli $x<9$. Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-\\infty,\\ 9)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x/3 + 1 < 4",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $\\frac{2-x}{4}\\ge 2$ jest przedział",
+   "options": {
+    "A": "$[-6,\\ +\\infty)$",
+    "B": "$(-\\infty,\\ -6]$",
+    "C": "$(-\\infty,\\ -10]$",
+    "D": "$(-\\infty,\\ -6)$"
+   },
+   "answer": "B",
+   "explanation": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $4$. $2-x\\ge 8$. Ustawiamy kawałki po kolei: najpierw $x$, potem liczba. $-x+2\\ge 8$. Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $-x\\ge 8-2$, czyli $-x\\ge 6$. Dzielimy obie strony przez $-1$. Ta liczba jest **ujemna**, więc **obracamy znak**. $x\\le -6$. Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in(-\\infty,\\ -6]$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2 − x)/4 ≥ 2",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "ulamki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $-4\\le 3x+2<11$ jest przedział",
+   "options": {
+    "A": "$(-2,\\ 3]$",
+    "B": "$(-3,\\ 2]$",
+    "C": "$[-2,\\ 4)$",
+    "D": "$[-2,\\ 3)$"
+   },
+   "answer": "D",
+   "explanation": "Odejmujemy $2$ od **trzech** części naraz. $-6\\le 3x<9$. Dzielimy wszystkie trzy części przez $3$. $-2\\le x<3$. Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy. $x\\in[-2,\\ 3)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−4 ≤ 3x + 2 < 11",
+       "samo x w środku",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile liczb całkowitych spełnia nierówność $-5<2x-1\\le 7$?",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Dodajemy $1$ do **trzech** części naraz. $-4<2x\\le 8$. Dzielimy wszystkie trzy części przez $2$. $-2<x\\le 4$. Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy. $x\\in(-2,\\ 4]$. Wypisujemy liczby całkowite z tego przedziału i liczymy je. $-1$, $0$, $1$, $2$, $3$, $4$: razem $6$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−5 < 2x − 1 ≤ 7",
+       "samo x w środku",
+       "ile całkowitych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Zbiorem wszystkich rozwiązań nierówności $-3<5-x<4$ jest przedział",
+   "options": {
+    "A": "$[1,\\ 8]$",
+    "B": "$(-8,\\ -1)$",
+    "C": "$(1,\\ 8)$",
+    "D": "$(1,\\ 9)$"
+   },
+   "answer": "C",
+   "explanation": "Odejmujemy $5$ od **trzech** części naraz. $-8<-x<-1$. Dzielimy wszystkie trzy części przez $-1$. Liczba jest ujemna, więc oba znaki się obracają. $8>x>1$, czyli $1<x<8$. Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy. $x\\in(1,\\ 8)$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−3<5−x<4",
+       "samo x w środku",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $1-2x>8$.",
+   "answer": -4,
+   "answerLatex": "$-4$",
+   "explanation": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba. $-2x+1>8$. Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $-2x>8-1$, czyli $-2x>7$. Dzielimy obie strony przez $-2$. Ta liczba jest **ujemna**, więc **obracamy znak**. $x<-\\frac72$. Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły). $x\\in(-\\infty,\\ -\\frac72)$. Szukamy liczby całkowitej: największa w tym przedziale ($-\\frac72\\approx-3{,}5$). Największa liczba całkowita: $-4$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1−2x>8",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z16",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Winda unosi co najwyżej $400$ kg. W środku jest już skrzynia $70$ kg. Jedna paczka waży $25$ kg. Ile paczek można jeszcze załadować?",
+   "answer": 13,
+   "answerLatex": "$13$",
+   "explanation": "Oznaczamy literą to, czego nie znamy. $x$: liczba paczek. Skrzynia i paczki ważą razem co najwyżej $400$ kg. $70+25x\\le 400$. Ustawiamy kawałki po kolei: najpierw $x$, potem liczba. $25x+70\\le 400$. Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak. $25x\\le 400-70$, czyli $25x\\le 330$. Dzielimy obie strony przez $25$. Jest dodatnia, więc znak zostaje. $x\\le \\frac{66}{5}$. Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy). $x\\in(-\\infty,\\ \\frac{66}{5}]$. Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{66}{5}\\approx13{,}2$). Największa liczba całkowita: $13$.",
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "skrzynia: 70 kg",
+       "paczka: 25 kg",
+       "limit: 400 kg"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $3(x-2)-2(2x+1)>x+4$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$3x-6-4x-2>x+4$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$-x-8>x+4$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$-x-x>4+8$, czyli $-2x>12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-2$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x<-6$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ -6)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -6)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x<-6$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x>-6$"
+      },
+      {
+       "text": "$x<-6$"
+      },
+      {
+       "text": "$x<6$"
+      },
+      {
+       "text": "$x>6$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ -6)$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ -6)$"
+      },
+      {
+       "text": "$(-6,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ 2)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -6]$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x<-6$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -6)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3(x−2)−2(2x+1)>x+4",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rozwiąż nierówność $\\frac{x-1}{2}-\\frac{x+3}{5}\\le 1$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $10$.",
+     "work": "$5(x-1)-2(x+3)\\le 10$"
+    },
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$5x-5-2x-6\\le 10$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$3x-11\\le 10$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$3x\\le 10+11$, czyli $3x\\le 21$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\le 7$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 7]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 7]$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le 7$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 7$"
+      },
+      {
+       "text": "$x\\le -7$"
+      },
+      {
+       "text": "$x\\le 7$"
+      },
+      {
+       "text": "$x\\ge -7$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 7]$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[7,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac13]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 7]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 7)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 4,
+     "criterion": "Poprawny pierwszy etap: $x\\le 7$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ 7]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 1)/2 − (x + 3)/5 ≤ 1",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Karnet na basen kosztuje $90$ zł i pozwala wchodzić bez limitu. Pojedyncze wejście kosztuje $14$ zł. Od ilu wejść karnet się opłaca, czyli jest **tańszy**?",
+   "solution": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: liczba wejść"
+    },
+    {
+     "explain": "Wejścia mają kosztować więcej niż karnet.",
+     "work": "$14x>90$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $14$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x>\\frac{45}{7}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(\\frac{45}{7},\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($\\frac{45}{7}\\approx6{,}43$).",
+     "work": "najmniejsza liczba całkowita: $7$"
+    }
+   ],
+   "answer": "$7$",
+   "guided": [
+    {
+     "question": "Która nierówność pasuje?",
+     "explain": "Wejścia mają kosztować więcej niż karnet.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$14x<90$"
+      },
+      {
+       "text": "$14+x>90$"
+      },
+      {
+       "text": "$14x>90$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>\\frac{45}{7}$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<\\frac{45}{7}$"
+      },
+      {
+       "text": "$x>-\\frac{45}{7}$"
+      },
+      {
+       "text": "$x<-\\frac{45}{7}$"
+      },
+      {
+       "text": "$x>\\frac{45}{7}$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(\\frac{45}{7},\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ \\frac{45}{7})$"
+      },
+      {
+       "text": "$(-\\frac{45}{7},\\ +\\infty)$"
+      },
+      {
+       "text": "$(\\frac{45}{7},\\ +\\infty)$"
+      },
+      {
+       "text": "$[\\frac{45}{7},\\ +\\infty)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($\\frac{45}{7}\\approx6{,}43$).",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $14x>90$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "karnet: 90 zł",
+       "wejście: 14 zł"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $8x-3>5x+12$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$8x-5x>12+3$, czyli $3x>15$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x>5$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(5,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(5,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>5$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<5$"
+      },
+      {
+       "text": "$x>5$"
+      },
+      {
+       "text": "$x>-5$"
+      },
+      {
+       "text": "$x<-5$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(5,\\ +\\infty)$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 5)$"
+      },
+      {
+       "text": "$(3,\\ +\\infty)$"
+      },
+      {
+       "text": "$[5,\\ +\\infty)$"
+      },
+      {
+       "text": "$(5,\\ +\\infty)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x>5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(5,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "8x−3>5x+12",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $3-7x\\le 24$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$-7x+3\\le 24$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$-7x\\le 24-3$, czyli $-7x\\le 21$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-7$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\ge -3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in[-3,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$[-3,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-7x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\ge -3$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le -3$"
+      },
+      {
+       "text": "$x\\ge 3$"
+      },
+      {
+       "text": "$x\\le 3$"
+      },
+      {
+       "text": "$x\\ge -3$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$[-3,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ -3]$"
+      },
+      {
+       "text": "$[-3,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-\\frac{27}{7},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-3,\\ +\\infty)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\ge -3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-3,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3 − 7x ≤ 24",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $2(3x-1)<4x+10$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$6x-2<4x+10$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$6x-4x<10+2$, czyli $2x<12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $2$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x<6$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ 6)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 6)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x<6$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<6$"
+      },
+      {
+       "text": "$x>6$"
+      },
+      {
+       "text": "$x<-6$"
+      },
+      {
+       "text": "$x>-6$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 6)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(6,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ 4)$"
+      },
+      {
+       "text": "$(-\\infty,\\ 6]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 6)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x<6$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ 6)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2(3x−1)<4x+10",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $6-3(x+2)\\ge x-8$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$6-3x-6\\ge x-8$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$-3x\\ge x-8$"
+    },
+    {
+     "explain": "Przenosimy iksy na lewą stronę. Przy przejściu zmieniają znak.",
+     "work": "$-3x-x\\ge -8$, czyli $-4x\\ge -8$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-4$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le 2$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 2]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 2]$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-4x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy iksy na lewą stronę. Przy przejściu zmieniają znak.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le 2$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 2$"
+      },
+      {
+       "text": "$x\\le -2$"
+      },
+      {
+       "text": "$x\\le 2$"
+      },
+      {
+       "text": "$x\\ge -2$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 2]$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 2]$"
+      },
+      {
+       "text": "$[2,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -2]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 2)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x\\le 2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ 2]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6 − 3(x + 2) ≥ x − 8",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $4(1-2x)>7-5x$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$-8x+4>7-5x$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$-8x+5x>7-4$, czyli $-3x>3$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-3$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x<-1$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ -1)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -1)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x<-1$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<-1$"
+      },
+      {
+       "text": "$x>-1$"
+      },
+      {
+       "text": "$x<1$"
+      },
+      {
+       "text": "$x>1$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ -1)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-1,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac{11}{3})$"
+      },
+      {
+       "text": "$(-\\infty,\\ -1)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -1]$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x<-1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -1)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4(1−2x)>7−5x",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $-2(x+3)\\le 5x+8$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$-2x-6\\le 5x+8$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$-2x-5x\\le 8+6$, czyli $-7x\\le 14$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-7$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\ge -2$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in[-2,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$[-2,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-7x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\ge -2$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le -2$"
+      },
+      {
+       "text": "$x\\ge -2$"
+      },
+      {
+       "text": "$x\\ge 2$"
+      },
+      {
+       "text": "$x\\le 2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$[-2,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -2]$"
+      },
+      {
+       "text": "$[-\\frac27,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-2,\\ +\\infty)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\ge -2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−2(x + 3) ≤ 5x + 8",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $7-2(3-2x)\\ge 6x-9$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$7+4x-6\\ge 6x-9$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$4x+1\\ge 6x-9$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$4x-6x\\ge -9-1$, czyli $-2x\\ge -10$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-2$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le 5$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 5]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 5]$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -10
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le 5$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 5$"
+      },
+      {
+       "text": "$x\\le -5$"
+      },
+      {
+       "text": "$x\\ge -5$"
+      },
+      {
+       "text": "$x\\le 5$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 5]$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[5,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ 5]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 4]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 5)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x\\le 5$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ 5]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "7 − 2(3 − 2x) ≥ 6x − 9",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $3(x+1)-5(x-1)<2$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$3x+3-5x+5<2$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$-2x+8<2$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$-2x<2-8$, czyli $-2x<-6$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-2$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x>3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(3,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(3,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>3$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<3$"
+      },
+      {
+       "text": "$x>3$"
+      },
+      {
+       "text": "$x>-3$"
+      },
+      {
+       "text": "$x<-3$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(3,\\ +\\infty)$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 3)$"
+      },
+      {
+       "text": "$(-5,\\ +\\infty)$"
+      },
+      {
+       "text": "$[3,\\ +\\infty)$"
+      },
+      {
+       "text": "$(3,\\ +\\infty)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x>3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3(x+1)−5(x−1)<2",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $\\frac{3-x}{2}>5$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $2$.",
+     "work": "$3-x>10$"
+    },
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$-x+3>10$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$-x>10-3$, czyli $-x>7$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-1$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x<-7$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ -7)$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ -7)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x<-7$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x>-7$"
+      },
+      {
+       "text": "$x<7$"
+      },
+      {
+       "text": "$x<-7$"
+      },
+      {
+       "text": "$x>7$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ -7)$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-7,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -7)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -13)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -7]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x<-7$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ -7)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(3 − x)/2 > 5",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "ulamki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $\\frac{2x+1}{3}\\le x-1$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $3$.",
+     "work": "$2x+1\\le 3x-3$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$2x-3x\\le -3-1$, czyli $-x\\le -4$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-1$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\ge 4$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in[4,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$[4,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\ge 4$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 4$"
+      },
+      {
+       "text": "$x\\le 4$"
+      },
+      {
+       "text": "$x\\ge -4$"
+      },
+      {
+       "text": "$x\\le -4$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$[4,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 4]$"
+      },
+      {
+       "text": "$[2,\\ +\\infty)$"
+      },
+      {
+       "text": "$[4,\\ +\\infty)$"
+      },
+      {
+       "text": "$(4,\\ +\\infty)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\ge 4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $[4,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x + 1)/3 ≤ x − 1",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "ulamki"
+   ],
+   "note": "Wzorowane na: matura maj 2018 (formuła 2015), zad. 5. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $\\frac{x}{4}-\\frac{x}{3}<1$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $12$.",
+     "work": "$3x-4x<12$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$-x<12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-1$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x>-12$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-12,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(-12,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>-12$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<-12$"
+      },
+      {
+       "text": "$x>12$"
+      },
+      {
+       "text": "$x>-12$"
+      },
+      {
+       "text": "$x<12$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-12,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-12,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -12)$"
+      },
+      {
+       "text": "$(12,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-12,\\ +\\infty)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x>-12$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-12,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x/4 − x/3 < 1",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "ulamki"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $\\frac{x+2}{5}\\ge \\frac{x-1}{2}$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $10$.",
+     "work": "$2(x+2)\\ge 5(x-1)$"
+    },
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$2x+4\\ge 5x-5$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$2x-5x\\ge -5-4$, czyli $-3x\\ge -9$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-3$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le 3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 3]$"
+    }
+   ],
+   "answer": "$(-\\infty,\\ 3]$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -9
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le 3$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 3$"
+      },
+      {
+       "text": "$x\\le -3$"
+      },
+      {
+       "text": "$x\\ge -3$"
+      },
+      {
+       "text": "$x\\le 3$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 3]$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[3,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac13]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 3]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 3)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 3,
+     "criterion": "Poprawny pierwszy etap: $x\\le 3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-\\infty,\\ 3]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 2)/5 ≥ (x − 1)/2",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $x-\\frac{x-3}{4}>6$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $4$.",
+     "work": "$4x-(x-3)>24$"
+    },
+    {
+     "explain": "Usuwamy nawiasy. Minus przed nawiasem zmienia **wszystkie** znaki w środku.",
+     "work": "$4x-x+3>24$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$3x+3>24$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$3x>24-3$, czyli $3x>21$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x>7$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(7,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$(7,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>7$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<7$"
+      },
+      {
+       "text": "$x>7$"
+      },
+      {
+       "text": "$x>-7$"
+      },
+      {
+       "text": "$x<-7$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(7,\\ +\\infty)$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 7)$"
+      },
+      {
+       "text": "$(9,\\ +\\infty)$"
+      },
+      {
+       "text": "$[7,\\ +\\infty)$"
+      },
+      {
+       "text": "$(7,\\ +\\infty)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 4,
+     "criterion": "Poprawny pierwszy etap: $x>7$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $(7,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x − (x − 3)/4 > 6",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $1-\\frac{2x}{3}\\le \\frac{x}{2}+8$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $6$.",
+     "work": "$6-4x\\le 3x+48$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$-4x-3x\\le 48-6$, czyli $-7x\\le 42$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-7$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\ge -6$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in[-6,\\ +\\infty)$"
+    }
+   ],
+   "answer": "$[-6,\\ +\\infty)$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-7x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\ge -6$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le -6$"
+      },
+      {
+       "text": "$x\\ge 6$"
+      },
+      {
+       "text": "$x\\le 6$"
+      },
+      {
+       "text": "$x\\ge -6$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$[-6,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ -6]$"
+      },
+      {
+       "text": "$[-6,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-\\frac{54}{7},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-6,\\ +\\infty)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\ge -6$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-6,\\ +\\infty)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "1 − 2x/3 ≤ x/2 + 8",
+       "samo x po lewej",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "ulamki"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 6. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $5x-9<2x+4$.",
+   "solution": [
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$5x-2x<4+9$, czyli $3x<13$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x<\\frac{13}{3}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $<$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\infty,\\ \\frac{13}{3})$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{13}{3}\\approx4{,}33$).",
+     "work": "największa liczba całkowita: $4$"
+    }
+   ],
+   "answer": "$4$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x<\\frac{13}{3}$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<\\frac{13}{3}$"
+      },
+      {
+       "text": "$x>\\frac{13}{3}$"
+      },
+      {
+       "text": "$x<-\\frac{13}{3}$"
+      },
+      {
+       "text": "$x>-\\frac{13}{3}$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ \\frac{13}{3})$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(\\frac{13}{3},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac53)$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{13}{3}]$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{13}{3})$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest największa liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{13}{3}\\approx4{,}33$).",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x<\\frac{13}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x−9<2x+4",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj najmniejszą liczbę całkowitą, która spełnia nierówność $3-4x<12$.",
+   "solution": [
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$-4x+3<12$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$-4x<12-3$, czyli $-4x<9$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-4$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x>-\\frac94$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\frac94,\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($-\\frac94\\approx-2{,}25$).",
+     "work": "najmniejsza liczba całkowita: $-2$"
+    }
+   ],
+   "answer": "$-2$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-4x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>-\\frac94$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<-\\frac94$"
+      },
+      {
+       "text": "$x>\\frac94$"
+      },
+      {
+       "text": "$x>-\\frac94$"
+      },
+      {
+       "text": "$x<\\frac94$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\frac94,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\frac94,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac94)$"
+      },
+      {
+       "text": "$(-\\frac{15}{4},\\ +\\infty)$"
+      },
+      {
+       "text": "$[-\\frac94,\\ +\\infty)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($-\\frac94\\approx-2{,}25$).",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x>-\\frac94$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3−4x<12",
+       "x ? liczba",
+       "najmniejsza całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $2(x-5)\\ge 7x+3$.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$2x-10\\ge 7x+3$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$2x-7x\\ge 3+10$, czyli $-5x\\ge 13$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-5$. Ta liczba jest **ujemna**, więc **obracamy znak**.",
+     "work": "$x\\le -\\frac{13}{5}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ -\\frac{13}{5}]$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($-\\frac{13}{5}\\approx-2{,}6$).",
+     "work": "największa liczba całkowita: $-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $-5x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le -\\frac{13}{5}$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le -\\frac{13}{5}$"
+      },
+      {
+       "text": "$x\\ge -\\frac{13}{5}$"
+      },
+      {
+       "text": "$x\\le \\frac{13}{5}$"
+      },
+      {
+       "text": "$x\\ge \\frac{13}{5}$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ -\\frac{13}{5}]$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-\\frac{13}{5},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac75]$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac{13}{5}]$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac{13}{5})$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest największa liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($-\\frac{13}{5}\\approx-2{,}6$).",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\le -\\frac{13}{5}$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2(x − 5) ≥ 7x + 3",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "obrot",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj najmniejszą liczbę całkowitą, która spełnia nierówność $6x+1>4(x-2)$.",
+   "solution": [
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$6x+1>4x-8$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$6x-4x>-8-1$, czyli $2x>-9$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $2$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x>-\\frac92$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-\\frac92,\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($-\\frac92\\approx-4{,}5$).",
+     "work": "najmniejsza liczba całkowita: $-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -9
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>-\\frac92$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x<-\\frac92$"
+      },
+      {
+       "text": "$x>-\\frac92$"
+      },
+      {
+       "text": "$x>\\frac92$"
+      },
+      {
+       "text": "$x<\\frac92$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\frac92,\\ +\\infty)$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\frac92,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ -\\frac92)$"
+      },
+      {
+       "text": "$(-\\frac72,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-\\frac92,\\ +\\infty)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($-\\frac92\\approx-4{,}5$).",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x>-\\frac92$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "6x+1>4(x−2)",
+       "x ? liczba",
+       "najmniejsza całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj największą liczbę całkowitą, która spełnia nierówność $\\frac{x}{2}-3\\le \\frac{x}{5}$.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $10$.",
+     "work": "$5x-30\\le 2x$"
+    },
+    {
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "work": "$5x-2x\\le 30$, czyli $3x\\le 30$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\le 10$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ 10]$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale.",
+     "work": "największa liczba całkowita: $10$"
+    }
+   ],
+   "answer": "$10$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $3x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Iksy zbieramy po lewej, liczby po prawej. Kto przechodzi na drugą stronę, **zmienia znak**.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le 10$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge 10$"
+      },
+      {
+       "text": "$x\\le -10$"
+      },
+      {
+       "text": "$x\\ge -10$"
+      },
+      {
+       "text": "$x\\le 10$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ 10]$.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[10,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ 10]$"
+      },
+      {
+       "text": "$(-\\infty,\\ -10]$"
+      },
+      {
+       "text": "$(-\\infty,\\ 10)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest największa liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\le 10$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x/2 − 3 ≤ x/5",
+       "x ? liczba",
+       "największa całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Podaj najmniejszą liczbę całkowitą, która spełnia nierówność $\\frac{x+1}{3}>-2$.",
+   "solution": [
+    {
+     "explain": "Pozbywamy się ułamków. **Każdy** kawałek po obu stronach mnożymy przez $3$.",
+     "work": "$x+1>-6$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$x>-6-1$, czyli $x>-7$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(-7,\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale.",
+     "work": "najmniejsza liczba całkowita: $-6$"
+    }
+   ],
+   "answer": "$-6$",
+   "guided": [
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-7,\\ +\\infty)$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ -7)$"
+      },
+      {
+       "text": "$(-7,\\ +\\infty)$"
+      },
+      {
+       "text": "$(-5,\\ +\\infty)$"
+      },
+      {
+       "text": "$[-7,\\ +\\infty)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -6
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\in(-7,\\ +\\infty)$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $-6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 1)/3 > −2",
+       "x ? liczba",
+       "najmniejsza całkowita: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "ulamki"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $-7\\le 4x+1<13$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Odejmujemy $1$ od **trzech** części naraz.",
+     "work": "$-8\\le 4x<12$"
+    },
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $4$.",
+     "work": "$-2\\le x<3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in[-2,\\ 3)$"
+    }
+   ],
+   "answer": "$[-2,\\ 3)$",
+   "guided": [
+    {
+     "question": "Jaka liczba stoi teraz po **lewej** stronie?",
+     "explain": "Odejmujemy $1$ od **trzech** części naraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 3]$"
+      },
+      {
+       "text": "$(-3,\\ 2]$"
+      },
+      {
+       "text": "$[-2,\\ 4)$"
+      },
+      {
+       "text": "$[-2,\\ 3)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-8\\le 4x<12$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-2,\\ 3)$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−7 ≤ 4x + 1 < 13",
+       "samo x w środku",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż nierówność $2<3x-4\\le 11$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Dodajemy $4$ do **trzech** części naraz.",
+     "work": "$6<3x\\le 15$"
+    },
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $3$.",
+     "work": "$2<x\\le 5$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in(2,\\ 5]$"
+    }
+   ],
+   "answer": "$(2,\\ 5]$",
+   "guided": [
+    {
+     "question": "Jaka liczba stoi teraz po **lewej** stronie?",
+     "explain": "Dodajemy $4$ do **trzech** części naraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[2,\\ 5)$"
+      },
+      {
+       "text": "$[-5,\\ -2)$"
+      },
+      {
+       "text": "$(2,\\ 5]$"
+      },
+      {
+       "text": "$(2,\\ 6]$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6<3x\\le 15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(2,\\ 5]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2 < 3x − 4 ≤ 11",
+       "samo x w środku",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rozwiąż nierówność $-1\\le 5-2x<9$. Zapisz wynik jako przedział.",
+   "solution": [
+    {
+     "explain": "Odejmujemy $5$ od **trzech** części naraz.",
+     "work": "$-6\\le -2x<4$"
+    },
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $-2$. Liczba jest ujemna, więc oba znaki się obracają.",
+     "work": "$3\\ge x>-2$, czyli $-2<x\\le 3$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in(-2,\\ 3]$"
+    }
+   ],
+   "answer": "$(-2,\\ 3]$",
+   "guided": [
+    {
+     "question": "Jaka liczba stoi teraz po **lewej** stronie?",
+     "explain": "Odejmujemy $5$ od **trzech** części naraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 3)$"
+      },
+      {
+       "text": "$(-2,\\ 3]$"
+      },
+      {
+       "text": "$[-3,\\ 2)$"
+      },
+      {
+       "text": "$(-2,\\ 4]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-6\\le -2x<4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-2,\\ 3]$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−1 ≤ 5 − 2x < 9",
+       "samo x w środku",
+       "przedział: ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci",
+    "obrot"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile liczb całkowitych spełnia nierówność $-6<3x\\le 12$?",
+   "solution": [
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $3$.",
+     "work": "$-2<x\\le 4$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in(-2,\\ 4]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "work": "$-1$, $0$, $1$, $2$, $3$, $4$: razem $6$"
+    }
+   ],
+   "answer": "$6$",
+   "guided": [
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 4]$"
+      },
+      {
+       "text": "$[-2,\\ 4)$"
+      },
+      {
+       "text": "$[-4,\\ 2)$"
+      },
+      {
+       "text": "$(-2,\\ 5]$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile jest tych liczb całkowitych?",
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x\\in(-2,\\ 4]$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−6 < 3x ≤ 12",
+       "samo x w środku",
+       "ile całkowitych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile liczb całkowitych spełnia nierówność $-4\\le 2x+3<8$?",
+   "solution": [
+    {
+     "explain": "Odejmujemy $3$ od **trzech** części naraz.",
+     "work": "$-7\\le 2x<5$"
+    },
+    {
+     "explain": "Dzielimy wszystkie trzy części przez $2$.",
+     "work": "$-\\frac72\\le x<\\frac52$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in[-\\frac72,\\ \\frac52)$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "work": "$-3$, $-2$, $-1$, $0$, $1$, $2$: razem $6$"
+    }
+   ],
+   "answer": "$6$",
+   "guided": [
+    {
+     "question": "Jaka liczba stoi teraz po **lewej** stronie?",
+     "explain": "Odejmujemy $3$ od **trzech** części naraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\frac72,\\ \\frac52]$"
+      },
+      {
+       "text": "$(-\\frac52,\\ \\frac72]$"
+      },
+      {
+       "text": "$[-\\frac72,\\ \\frac52)$"
+      },
+      {
+       "text": "$[-\\frac72,\\ \\frac72)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile jest tych liczb całkowitych?",
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\in[-\\frac72,\\ \\frac52)$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "−4 ≤ 2x + 3 < 8",
+       "samo x w środku",
+       "ile całkowitych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ile liczb całkowitych spełnia nierówność $0<\\frac{x}{2}+1\\le 4$?",
+   "solution": [
+    {
+     "explain": "Odejmujemy $1$ od **trzech** części naraz.",
+     "work": "$-1<\\frac12x\\le 3$"
+    },
+    {
+     "explain": "Mnożymy wszystkie trzy części przez $2$, żeby zniknął ułamek przy $x$.",
+     "work": "$-2<x\\le 6$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "work": "$x\\in(-2,\\ 6]$"
+    },
+    {
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "work": "$-1$, $0$, $1$, $2$, $3$, $4$, $5$, $6$: razem $8$"
+    }
+   ],
+   "answer": "$8$",
+   "guided": [
+    {
+     "question": "Jaka liczba stoi teraz po **lewej** stronie?",
+     "explain": "Odejmujemy $1$ od **trzech** części naraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "Zapisujemy przedział. Znak z kreseczką pod spodem daje nawias kwadratowy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-2,\\ 6)$"
+      },
+      {
+       "text": "$[-6,\\ 2)$"
+      },
+      {
+       "text": "$(-2,\\ 6]$"
+      },
+      {
+       "text": "$(-2,\\ 7]$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile jest tych liczb całkowitych?",
+     "explain": "Wypisujemy liczby całkowite z tego przedziału i liczymy je.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x\\in(-2,\\ 6]$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "0 < x/2 + 1 ≤ 4",
+       "samo x w środku",
+       "ile całkowitych?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "trzy-czesci"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Bilet do kina kosztuje $24$ zł, a parking $13$ zł. Masz $120$ zł. Ile biletów możesz najwyżej kupić, jeśli płacisz też za parking?",
+   "solution": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: liczba biletów"
+    },
+    {
+     "explain": "Parking i bilety kosztują razem co najwyżej $120$ zł.",
+     "work": "$13+24x\\le 120$"
+    },
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$24x+13\\le 120$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$24x\\le 120-13$, czyli $24x\\le 107$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $24$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\le \\frac{107}{24}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ \\frac{107}{24}]$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{107}{24}\\approx4{,}46$).",
+     "work": "największa liczba całkowita: $4$"
+    }
+   ],
+   "answer": "$4$",
+   "guided": [
+    {
+     "question": "Która nierówność pasuje?",
+     "explain": "Parking i bilety kosztują razem co najwyżej $120$ zł.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$13+24x\\le 120$"
+      },
+      {
+       "text": "$13+24x\\ge 120$"
+      },
+      {
+       "text": "$13x+24\\le 120$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $24x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 107
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le \\frac{107}{24}$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\ge \\frac{107}{24}$"
+      },
+      {
+       "text": "$x\\le -\\frac{107}{24}$"
+      },
+      {
+       "text": "$x\\ge -\\frac{107}{24}$"
+      },
+      {
+       "text": "$x\\le \\frac{107}{24}$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ \\frac{107}{24}]$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[\\frac{107}{24},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{133}{24}]$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{107}{24}]$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{107}{24})$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest największa liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{107}{24}\\approx4{,}46$).",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $13+24x\\le 120$."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "parking: 13 zł",
+       "bilet: 24 zł",
+       "masz: 120 zł"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ola ma $85$ zł i co tydzień odkłada $30$ zł. Chce kupić słuchawki za $290$ zł. Po ilu tygodniach będzie ją na nie stać?",
+   "solution": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: liczba tygodni"
+    },
+    {
+     "explain": "Pieniędzy ma być co najmniej $290$ zł.",
+     "work": "$85+30x\\ge 290$"
+    },
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$30x+85\\ge 290$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$30x\\ge 290-85$, czyli $30x\\ge 205$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $30$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\ge \\frac{41}{6}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\ge$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in[\\frac{41}{6},\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($\\frac{41}{6}\\approx6{,}83$).",
+     "work": "najmniejsza liczba całkowita: $7$"
+    }
+   ],
+   "answer": "$7$",
+   "guided": [
+    {
+     "question": "Która nierówność pasuje?",
+     "explain": "Pieniędzy ma być co najmniej $290$ zł.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$85+30x\\ge 290$"
+      },
+      {
+       "text": "$85+30x\\le 290$"
+      },
+      {
+       "text": "$85x+30\\ge 290$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $30x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 205
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\ge \\frac{41}{6}$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le \\frac{41}{6}$"
+      },
+      {
+       "text": "$x\\ge -\\frac{41}{6}$"
+      },
+      {
+       "text": "$x\\le -\\frac{41}{6}$"
+      },
+      {
+       "text": "$x\\ge \\frac{41}{6}$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$[\\frac{41}{6},\\ +\\infty)$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ \\frac{41}{6}]$"
+      },
+      {
+       "text": "$[\\frac{25}{2},\\ +\\infty)$"
+      },
+      {
+       "text": "$(\\frac{41}{6},\\ +\\infty)$"
+      },
+      {
+       "text": "$[\\frac{41}{6},\\ +\\infty)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale ($\\frac{41}{6}\\approx6{,}83$).",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $85+30x\\ge 290$."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "teraz: 85 zł",
+       "co tydzień: 30 zł",
+       "cena: 290 zł"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Taryfa A: $40$ zł na miesiąc bez limitu. Taryfa B: $12$ zł na miesiąc i $2$ zł za każdy gigabajt. Od ilu pełnych gigabajtów taryfa A jest tańsza?",
+   "solution": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: liczba gigabajtów"
+    },
+    {
+     "explain": "Taryfa B ma kosztować więcej niż $40$ zł.",
+     "work": "$12+2x>40$"
+    },
+    {
+     "explain": "Ustawiamy kawałki po kolei: najpierw $x$, potem liczba.",
+     "work": "$2x+12>40$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$2x>40-12$, czyli $2x>28$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $2$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x>14$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $>$ znaczy, że koniec **nie należy** (nawias okrągły).",
+     "work": "$x\\in(14,\\ +\\infty)$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale.",
+     "work": "najmniejsza liczba całkowita: $15$"
+    }
+   ],
+   "answer": "$15$",
+   "guided": [
+    {
+     "question": "Która nierówność pasuje?",
+     "explain": "Taryfa B ma kosztować więcej niż $40$ zł.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$12+2x<40$"
+      },
+      {
+       "text": "$12x+2>40$"
+      },
+      {
+       "text": "$12+2x>40$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $2x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x>14$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x>14$"
+      },
+      {
+       "text": "$x<14$"
+      },
+      {
+       "text": "$x>-14$"
+      },
+      {
+       "text": "$x<-14$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(14,\\ +\\infty)$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ 14)$"
+      },
+      {
+       "text": "$(26,\\ +\\infty)$"
+      },
+      {
+       "text": "$[14,\\ +\\infty)$"
+      },
+      {
+       "text": "$(14,\\ +\\infty)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest najmniejsza liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: najmniejsza w tym przedziale.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12+2x>40$."
+    },
+    {
+     "points": 2,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A: 40 zł",
+       "B: 12 + 2x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Obwód prostokąta ma być co najwyżej $50$ cm. Długość jest o $4$ cm większa od szerokości. Jaka może być **największa** całkowita szerokość?",
+   "solution": [
+    {
+     "explain": "Oznaczamy literą to, czego nie znamy.",
+     "work": "$x$: szerokość, $x+4$: długość"
+    },
+    {
+     "explain": "Cztery boki mają razem co najwyżej $50$ cm.",
+     "work": "$2x+2(x+4)\\le 50$"
+    },
+    {
+     "explain": "Usuwamy nawiasy. Liczba przed nawiasem mnoży **każdy** kawałek w środku.",
+     "work": "$2x+2x+8\\le 50$"
+    },
+    {
+     "explain": "Zbieramy podobne kawałki: iksy do iksów, liczby do liczb.",
+     "work": "$4x+8\\le 50$"
+    },
+    {
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "work": "$4x\\le 50-8$, czyli $4x\\le 42$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $4$. Jest dodatnia, więc znak zostaje.",
+     "work": "$x\\le \\frac{21}{2}$"
+    },
+    {
+     "explain": "Zapisujemy przedział. Znak $\\le$ znaczy, że koniec **należy** (nawias kwadratowy).",
+     "work": "$x\\in(-\\infty,\\ \\frac{21}{2}]$"
+    },
+    {
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{21}{2}\\approx10{,}5$).",
+     "work": "największa liczba całkowita: $10$"
+    }
+   ],
+   "answer": "$10$ cm",
+   "guided": [
+    {
+     "question": "Która nierówność pasuje?",
+     "explain": "Cztery boki mają razem co najwyżej $50$ cm.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x+(x+4)\\le 50$"
+      },
+      {
+       "text": "$2x+2(x+4)\\ge 50$"
+      },
+      {
+       "text": "$2x+2(x+4)\\le 50$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Zbierz iksy po lewej, liczby po prawej. Wychodzi $4x$ i znak. Jaka liczba stoi po prawej stronie?",
+     "explain": "Przenosimy liczbę na prawą stronę. Przy przejściu zmienia znak.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "Jaki warunek na $x$ wychodzi?",
+     "explain": "$x\\le \\frac{21}{2}$.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x\\le \\frac{21}{2}$"
+      },
+      {
+       "text": "$x\\ge \\frac{21}{2}$"
+      },
+      {
+       "text": "$x\\le -\\frac{21}{2}$"
+      },
+      {
+       "text": "$x\\ge -\\frac{21}{2}$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz przedział.",
+     "explain": "$(-\\infty,\\ \\frac{21}{2}]$.",
+     "step": 6,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-\\infty,\\ \\frac{21}{2}]$"
+      },
+      {
+       "text": "$[\\frac{21}{2},\\ +\\infty)$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{29}{2}]$"
+      },
+      {
+       "text": "$(-\\infty,\\ \\frac{21}{2})$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest największa liczba całkowita w tym przedziale?",
+     "explain": "Szukamy liczby całkowitej: największa w tym przedziale ($\\frac{21}{2}\\approx10{,}5$).",
+     "step": 7,
+     "kind": "numeric",
+     "answer": 10,
+     "suffix": "cm"
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2x+2(x+4)\\le 50$."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ cm."
+    }
+   ],
+   "sketch": {
+    "alt": "Dane z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "szerokość: x",
+       "długość: x + 4",
+       "obwód: najwyżej 50"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przenoszenie",
+    "bez-obrotu",
+    "nawias"
+   ],
+   "note": "Zadanie własne na wymaganie III.3 podstawy programowej (nierówności liniowe)."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "przenoszenie": {
+   "name": "Przenoszenie na drugą stronę",
+   "tex": "x+a=b\\ \\Rightarrow\\ x=b-a",
+   "note": "kawałek, który przechodzi na drugą stronę, **zmienia znak**"
+  },
+  "nawias": {
+   "name": "Usuwanie nawiasu",
+   "tex": "a(b+c)=ab+ac",
+   "note": "liczba przed nawiasem mnoży **każdy** kawałek w środku. Minus przed nawiasem zmienia wszystkie znaki"
+  },
+  "ulamki": {
+   "name": "Pozbywanie się ułamków",
+   "tex": "\\frac x2+\\frac x3=5\\ \\ |\\cdot6",
+   "note": "mnożysz **każdy** kawałek przez wspólny mianownik, także liczby bez ułamka"
+  },
+  "obrot": {
+   "name": "Dzielenie nierówności przez liczbę ujemną",
+   "tex": "-2x<6\\ \\Rightarrow\\ x>-3",
+   "note": "dzielisz lub mnożysz przez liczbę **ujemną**? Obróć znak"
+  },
+  "bez-obrotu": {
+   "name": "Dzielenie nierówności przez liczbę dodatnią",
+   "tex": "2x<6\\ \\Rightarrow\\ x<3",
+   "note": "liczba dodatnia: znak zostaje taki sam"
+  },
+  "trzy-czesci": {
+   "name": "Nierówność podwójna",
+   "tex": "-3<2x+1\\le7\\ \\Rightarrow\\ -4<2x\\le6",
+   "note": "to samo robisz z **trzema** częściami naraz"
+  }
+ }
+}

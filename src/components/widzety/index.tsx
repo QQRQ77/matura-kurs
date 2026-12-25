@@ -20,6 +20,7 @@ import KwadratSumy from "./KwadratSumy";
 import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
 import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, SredniaWyrownanie } from "./Statystyka";
+import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from "./Rownania";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -74,6 +75,10 @@ export const WIDZETY: Record<string, ComponentType> = {
     return <OstroslupKaty tryb="sciana" />;
   },
   "bryly-podobne": BrylyPodobne,
+  "waga-rownanie": WagaRownanie,
+  "delta-kalkulator": DeltaKalkulator,
+  "parabola-nierownosc": ParabolaNierownosc,
+  "ulamek-zero": UlamekZero,
   "drzewko-mozliwosci": DrzewkoMozliwosci,
   "fabryka-liczb": FabrykaLiczb,
   "fabryka-kodow": function FabrykaKodow() {
