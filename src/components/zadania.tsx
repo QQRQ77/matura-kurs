@@ -13,7 +13,7 @@ function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: Reac
   const [rysunek, setRysunek] = useState(false);
   const [wzory, setWzory] = useState(false);
   return (
-    <div className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div data-m={meta.idPowtorki} className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
         <Naglowek {...meta} />
         {(meta.pomoc || meta.rysunek || meta.wzory) && (
@@ -24,7 +24,7 @@ function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: Reac
           </span>
         )}
       </div>
-      <div className="mb-4 font-medium">{tresc}</div>
+      <div data-pole="problem" className="mb-4 font-medium">{tresc}</div>
       {wzory && meta.wzory && <RamkaWzorow>{meta.wzory}</RamkaWzorow>}
       {rysunek && meta.rysunek && <RamkaRysunku>{meta.rysunek}</RamkaRysunku>}
       {children}
@@ -37,7 +37,7 @@ function Informacja({ dobrze, tytul, children, onReset }: { dobrze: boolean; tyt
   return (
     <div role="status" className={`mt-4 rounded-lg p-4 ${dobrze ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
       <p className="font-semibold">{tytul}</p>
-      <div className="mt-1">{children}</div>
+      <div data-pole="explanation" className="mt-1">{children}</div>
       <button type="button" onClick={onReset} className="mt-3 text-sm font-medium underline">
         Spróbuj ponownie
       </button>
@@ -68,7 +68,7 @@ function Naglowek({ numer, punkty, trudnosc, uwaga, etykieta }: Meta) {
       <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">{etykieta ?? `Zadanie ${numer}`}</span>
       <span>{punkty} pkt</span>
       <span title="Trudność">{"●".repeat(trudnosc)}{"○".repeat(Math.max(0, 3 - trudnosc))}</span>
-      {uwaga && <span className="font-normal italic">{uwaga}</span>}
+      {uwaga && <span data-pole="note" className="font-normal italic">{uwaga}</span>}
     </>
   );
 }
@@ -87,7 +87,7 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
           else if (sprawdzone && l === wybrana) styl = "border-rose-500 bg-rose-50";
           else if (sprawdzone) styl = "border-slate-200 opacity-60";
           return (
-            <button key={l} type="button" disabled={sprawdzone} onClick={() => { setWybrana(l); ocen(l === props.poprawna ? 1 : 0); }}
+            <button key={l} data-pole={`options.${l}`} type="button" disabled={sprawdzone} onClick={() => { setWybrana(l); ocen(l === props.poprawna ? 1 : 0); }}
               className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{l}</span>
               <span className="min-w-0 flex-1">{props.opcje[l]}</span>
@@ -205,7 +205,7 @@ export function Otwarte({ onPunkty, ...props }: Meta & TrescOtwartego & { onPunk
           )}
           <ol className="list-decimal space-y-3 pl-6">
             {kroki.map((k, i) => (
-              <li key={i}>
+              <li key={i} data-pole={`solution[${i}]`}>
                 {k.tresc}
                 {k.punkty > 0 && (
                   <span className="mt-1 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">+{k.punkty} pkt za ten krok</span>
@@ -213,11 +213,11 @@ export function Otwarte({ onPunkty, ...props }: Meta & TrescOtwartego & { onPunk
               </li>
             ))}
           </ol>
-          <div className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
+          <div data-pole="answer" className="font-semibold">Odpowiedź: {props.odpowiedz}</div>
           <fieldset className="rounded-lg bg-slate-50 p-4">
             <legend className="px-1 text-sm font-semibold">Oceń się jak egzaminator CKE</legend>
-            {[{ punkty: 0, opis: <>Brak postępu lub błędna metoda.</> }, ...props.kryteria].map((k) => (
-              <label key={k.punkty} className="flex cursor-pointer gap-3 py-1">
+            {[{ punkty: 0, opis: <>Brak postępu lub błędna metoda.</> }, ...props.kryteria].map((k, i) => (
+              <label key={k.punkty} data-pole={i ? `scoring[${i - 1}]` : undefined} className="flex cursor-pointer gap-3 py-1">
                 <input type="radio" name={nazwa} checked={punkty === k.punkty} onChange={() => { zapiszPunkty(k.punkty); ocen(props.punkty ? k.punkty / props.punkty : 0, true); }} />
                 <span><b>{k.punkty} pkt</b> – {k.opis}</span>
               </label>

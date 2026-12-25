@@ -50,7 +50,7 @@ export function WyborABCD({ e, zablokowane, wybrana, styl, onWybor }: { e: Extra
   return (
     <div className={`mt-3 grid gap-2 ${e.obrazki ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
       {e.opcje.map((o, j) => (
-        <button key={j} type="button" disabled={zablokowane} aria-pressed={j === wybrana} onClick={() => onWybor(j)}
+        <button key={j} data-pole={`options[${j}]`} type="button" disabled={zablokowane} aria-pressed={j === wybrana} onClick={() => onWybor(j)}
           className={`flex gap-2 rounded-lg border-2 p-2 text-left transition ${e.obrazki ? "flex-col items-center" : "items-center"} ${styl(j)}`}>
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
           <span className="w-full">{o}</span>
@@ -89,8 +89,8 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
   };
 
   return (
-    <li className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-      <p className="font-medium">
+    <li data-pole={`guided[${nr - 1}]`} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <p data-pole="question" className="font-medium">
         <span className="mr-1 text-indigo-700">Krok {nr}.</span> {e.pytanie}
       </p>
 
@@ -127,7 +127,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
       )}
 
       {zamkniety && (
-        <div role="status" className={`mt-3 rounded-md p-3 text-sm ${stan.wynik === "dobrze" ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
+        <div role="status" data-pole="explain" className={`mt-3 rounded-md p-3 text-sm ${stan.wynik === "dobrze" ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
           <b>{stan.wynik === "dobrze" ? (stan.proby === 1 ? "Dobrze! " : "Dobrze, za kolejnym razem. ") : "Tak należało to zrobić: "}</b>
           {stan.wynik === "pokazane" && e.krok ? <div className="mt-1">{e.krok}</div> : e.wyjasnienie}
         </div>

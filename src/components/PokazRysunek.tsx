@@ -29,7 +29,7 @@ export function PrzyciskWzorow({ widoczny, onClick }: { widoczny: boolean; onCli
 }
 
 export function RamkaRysunku({ children }: { children: ReactNode }) {
-  return <div className="my-3 rounded-lg border border-slate-200 bg-white p-3">{children}</div>;
+  return <div data-pole="sketch" className="my-3 rounded-lg border border-slate-200 bg-white p-3">{children}</div>;
 }
 
 export function RamkaWzorow({ children }: { children: ReactNode }) {

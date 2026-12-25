@@ -23,14 +23,14 @@ export default async function LekcjaSciezkiPage(props: PageProps<"/matura/[lekcj
   const nastepna = lekcje[lekcje.indexOf(lekcja) + 1];
 
   return (
-    <article>
+    <article data-m={lekcja.id}>
       <Link href="/matura" className="text-sm text-indigo-700 hover:underline">
         ← Ścieżka maturalna{krok && `: krok ${krok.numer}. ${krok.tytul}`}
       </Link>
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-700">
         Ścieżka maturalna{krok?.etap && ` · etap ${krok.etap}`}
       </p>
-      <h1 className="text-3xl font-bold">{lekcja.title}</h1>
+      <h1 data-pole="title" className="text-3xl font-bold">{lekcja.title}</h1>
       <p className="mt-1 text-sm text-slate-500">ok. {lekcja.estimatedMinutes} min</p>
 
       <LekcjaWidok lekcja={lekcja} />

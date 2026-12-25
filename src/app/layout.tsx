@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { TrybMarkerow } from "@/components/admin/TrybMarkerow";
 import { MenuKonta } from "@/components/konto/MenuKonta";
 import LicznikSerii from "@/components/postepy/LicznikSerii";
 import LicznikPowtorek from "@/components/powtorki/LicznikPowtorek";
@@ -44,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
           Kurs do matury podstawowej z matematyki 2027
         </footer>
+        <Suspense>
+          <TrybMarkerow />
+        </Suspense>
       </body>
     </html>
   );

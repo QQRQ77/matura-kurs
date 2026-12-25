@@ -42,8 +42,8 @@ export default function WynikKoncowy({ pytania, onDobrze, onKroki }: { pytania: 
     <form className="rounded-lg bg-indigo-50 p-4" onSubmit={(ev) => { ev.preventDefault(); sprawdz(); }}>
       <p className="text-sm text-indigo-900">✍️ Rozwiąż zadanie na kartce, a potem podaj wynik końcowy.</p>
       {pytania.map((p, i) => (
-        <div key={i} className="mt-3">
-          <div id={`${id}-${i}`} className="font-medium">
+        <div key={i} data-pole={`final[${i}]`} className="mt-3">
+          <div id={`${id}-${i}`} data-pole="question" className="font-medium">
             {p.pytanie ?? (p.rodzaj === "liczba" ? "Wpisz wynik końcowy:" : "Wybierz wynik końcowy:")}
           </div>
           {p.rodzaj === "wybor" ? (

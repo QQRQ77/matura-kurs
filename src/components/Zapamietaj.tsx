@@ -18,8 +18,8 @@ export default function Zapamietaj({ punkty }: { punkty: DoZapamietania[] }) {
         <div key={g.kind} className="mt-4">
           <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${ETYKIETY[g.kind].styl}`}>{ETYKIETY[g.kind].tekst}</span>
           <ul className="mt-1 text-slate-900">
-            {g.punkty.map((p, i) => (
-              <li key={i} className="leading-relaxed" style={{ marginTop: "0.5rem" }}><Md inline>{p.text}</Md></li>
+            {g.punkty.map((p) => (
+              <li key={p.text} data-pole={`remember[${punkty.indexOf(p)}]`} className="leading-relaxed" style={{ marginTop: "0.5rem" }}><Md inline>{p.text}</Md></li>
             ))}
           </ul>
         </div>

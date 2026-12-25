@@ -23,11 +23,11 @@ export default async function LekcjaPage(props: PageProps<"/moduly/[modul]/[lekc
   const nastepna = lekcje[lekcje.indexOf(lekcja) + 1];
 
   return (
-    <article>
+    <article data-m={lekcja.id}>
       <Link href={`/moduly/${modul.slug}`} className="text-sm text-indigo-700 hover:underline">
         ← Moduł {modul.numer}: {modul.tytul}
       </Link>
-      <h1 className="mt-4 text-3xl font-bold">{lekcja.title}</h1>
+      <h1 data-pole="title" className="mt-4 text-3xl font-bold">{lekcja.title}</h1>
       <p className="mt-1 text-sm text-slate-500">ok. {lekcja.estimatedMinutes} min</p>
 
       <LekcjaWidok lekcja={lekcja} />
