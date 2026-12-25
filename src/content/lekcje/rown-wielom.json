@@ -1,0 +1,5791 @@
+{
+ "schemaVersion": 1,
+ "id": "rownania-nierownosci-wielomianowe",
+ "title": "Równania wielomianowe",
+ "module": {
+  "number": 3,
+  "title": "Równania i nierówności"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "III.5) rozwiązuje równania wielomianowe w postaci W(x) = 0, gdy W jest iloczynem albo daje się łatwo na iloczyn zamienić"
+ ],
+ "examContext": "W maju 2023 i 2024 było zadanie 9: równanie z $x^3$ za **$3$ punkty**. Zdający zdobywali tam średnio ponad $70\\%$ punktów. Zawsze ten sam przepis: cztery kawałki, dwie pary, wspólny nawias.",
+ "goals": [
+  "Rozwiążesz równanie, w którym iloczyn jest równy zero.",
+  "Znajdziesz kawałki, które nigdy nie są zerem.",
+  "Zamienisz sumę z $x^3$ na iloczyn.",
+  "Rozwiążesz równanie za $3$ punkty krok po kroku."
+ ],
+ "sections": [
+  {
+   "id": "iloczyn",
+   "title": "Łańcuch kawałków równy zero",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-iloczyn.svg",
+     "alt": "Kafelki: x razy x minus 2 razy x plus 5 równa się 0.",
+     "caption": "Cały iloczyn jest zerem, gdy **choć jeden** kawałek jest zerem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Łańcuch pęka, gdy pęknie **jedno** ogniwo. Tak samo jest z mnożeniem. Wystarczy jedno zero i cały wynik to zero.\n\n![Iloczyn x razy x minus 2 razy x plus 5 równy zero. Rozwiązania 0, 2 i minus 5.](/rysunki/rownania/s-rown-wielom-la-1.svg \"Trzy ogniwa, trzy rozwiązania.\")\n\n**Wielomian** to po prostu wyrażenie z potęgami $x$, na przykład $x^3+2x^2-9$. Równanie wielomianowe wygląda groźnie. Ale gdy jest zapisane jako **iloczyn równy zero**, robisz je w minutę:\n\n![Iloczyn x minus 1 razy x kwadrat minus 9 równy zero. Rozwiązania minus 3, 1 i 3.](/rysunki/rownania/s-rown-wielom-tz-1.svg \"Kawałek z kwadratem może dać dwie liczby.\")\n\n**Przepis:** weź każdy kawałek osobno i przyrównaj go do zera. Potem zbierz wszystkie wyniki.\n\n**Powtórki piszesz raz.** W $(x-4)(x-4)=0$ jest jedno rozwiązanie: $4$.",
+   "table": {
+    "headers": [
+     "Kawałek",
+     "Co daje",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x-2$",
+      "$x=2$",
+      "przenosisz $-2$"
+     ],
+     [
+      "$3x+6$",
+      "$x=-2$",
+      "przenosisz i dzielisz przez $3$"
+     ],
+     [
+      "$x^2-9$",
+      "$x=3$ lub $x=-3$",
+      "kwadrat: dwie liczby"
+     ],
+     [
+      "$(x-4)^2$",
+      "$x=4$",
+      "zerem musi być to, co w nawiasie"
+     ],
+     [
+      "$x^3-8$",
+      "$x=2$",
+      "bo $2\\cdot2\\cdot2=8$, tylko jedna liczba"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ogniwo po ogniwie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi iloczyny równe zero z 2 lub 3 kawałkami, także z x² − 9 i samym x. Ja podaję rozwiązania. 6 rund."
+    },
+    {
+     "label": "Kwadrat i sześcian",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego x² = 4 ma dwa rozwiązania, a x³ = 8 tylko jedno. Potem 4 pytania."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Najpierw zobacz, czy po prawej stoi **zero**, a po lewej **mnożenie**. Wtedy każdy kawałek przyrównaj do zera."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Jakie rozwiązania ma równanie $x(x+7)(x-1)=0$?",
+     "options": [
+      "$-7$ i $1$",
+      "$-1$, $0$ i $7$",
+      "$-7$, $0$ i $1$",
+      "$7$ i $1$"
+     ],
+     "answer": 2,
+     "explanation": "Samo $x$ daje $0$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile różnych rozwiązań ma równanie $(x-3)(x-3)(x+3)=0$?",
+     "options": [
+      "trzy",
+      "dwa",
+      "jedno",
+      "zero"
+     ],
+     "answer": 1,
+     "explanation": "$3$ powtarza się, więc liczysz je raz. Zostają $3$ i $-3$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Jakie rozwiązania daje kawałek $x^2-16$?",
+     "options": [
+      "$4$ i $-4$",
+      "tylko $4$",
+      "$8$ i $-8$",
+      "$16$"
+     ],
+     "answer": 0,
+     "explanation": "$x^2=16$."
+    }
+   ]
+  },
+  {
+   "id": "pusty-kawalek",
+   "title": "Kawałek, który nic nie daje",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-pusty-kawalek.svg",
+     "alt": "x kwadrat minus 25 ma rozwiązania 5 i minus 5. x kwadrat plus 25 nie ma rozwiązań.",
+     "caption": "Jeden znak, a taka różnica."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "To ulubiony haczyk na maturze. Kawałek $x^2+25$ **nigdy** nie jest zerem. Kwadrat to zero albo plus. Dodajesz jeszcze $25$. Wychodzi co najmniej $25$.\n\n![x kwadrat plus 25 równa się 0. Brak rozwiązań.](/rysunki/rownania/s-rown-wielom-kp-1.svg \"Ten kawałek jest pusty. Skreślasz go.\")\n\nWięc w równaniu $(x-6)(x^2+25)=0$ zostaje tylko $x=6$:\n\n![Iloczyn x minus 6 razy x kwadrat plus 25. Pierwszy kawałek daje 6, drugi nic nie daje. Część 1 z 3.](/rysunki/rownania/s-rown-wielom-pu-1.svg \"Minus w kawałku: dwie liczby. Plus: żadnej.\")![Iloczyn x minus 6 razy x kwadrat plus 25. Pierwszy kawałek daje 6, drugi nic nie daje. Część 2 z 3.](/rysunki/rownania/s-rown-wielom-pu-2.svg)![Iloczyn x minus 6 razy x kwadrat plus 25. Pierwszy kawałek daje 6, drugi nic nie daje. Część 3 z 3.](/rysunki/rownania/s-rown-wielom-pu-3.svg)\n\n**Inne puste kawałki:**\n\n- sama liczba, na przykład $4$ albo $\\sqrt3$,\n- $x^2+x+1$, bo delta jest ujemna.\n\nPusty kawałek po prostu **skreślasz**. Nie psuje on reszty.\n\n**Sprytne pytanie z matury:** „Ile rozwiązań ma to równanie?”. Wtedy liczysz różne liczby, a puste kawałki pomijasz.",
+   "table": {
+    "headers": [
+     "Kawałek",
+     "Ile rozwiązań",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x^2-7$",
+      "dwa: $\\sqrt7$ i $-\\sqrt7$",
+      "minus przed liczbą"
+     ],
+     [
+      "$x^2+7$",
+      "zero",
+      "plus przed liczbą"
+     ],
+     [
+      "$x^2$",
+      "jedno: $0$",
+      "tylko zero do kwadratu daje zero"
+     ],
+     [
+      "$x^3+8$",
+      "jedno: $-2$",
+      "sześcian może być ujemny"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Pusty czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi kawałki typu x² + 4, x² − 4, x³ + 1, 5, x² + x + 1. Ja mówię, ile mają rozwiązań. 8 rund na czas."
+    },
+    {
+     "label": "Haczyk z matury",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 równania z iloczynem równym zero, w których jeden kawałek nic nie daje. Pytaj o liczbę lub sumę rozwiązań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$x^2+\\text{liczba dodatnia}$ **nigdy** nie jest zerem. Kawałek z $x^3$ działa inaczej: $x^3=-8$ ma rozwiązanie $-2$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Jakie rozwiązania ma równanie $(x+2)(x^2+9)=0$?",
+     "options": [
+      "$-2$, $3$ i $-3$",
+      "$-2$ i $-3$",
+      "$2$",
+      "tylko $-2$"
+     ],
+     "answer": 3,
+     "explanation": "$x^2+9$ nigdy nie jest zerem."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile rozwiązań ma równanie $5(x^2-1)(x^2+1)=0$?",
+     "options": [
+      "cztery",
+      "dwa",
+      "jedno",
+      "trzy"
+     ],
+     "answer": 1,
+     "explanation": "$x^2-1$ daje $1$ i $-1$. Piątka i $x^2+1$ nic nie dają."
+    },
+    {
+     "id": "q2-3",
+     "question": "Jakie rozwiązanie ma $x^3=-27$?",
+     "options": [
+      "nie ma",
+      "$-3$",
+      "$3$ i $-3$",
+      "$-9$"
+     ],
+     "answer": 1,
+     "explanation": "$(-3)\\cdot(-3)\\cdot(-3)=-27$."
+    }
+   ]
+  },
+  {
+   "id": "x-przed-nawias",
+   "title": "Suma na iloczyn: x przed nawias",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-x-przed-nawias.svg",
+     "alt": "x sześcian minus 5x kwadrat plus 6x zamienione na iloczyn. Rozwiązania 0, 2, 3.",
+     "caption": "Brakuje samej liczby? $x$ jest w każdym kawałku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zasada zera działa tylko przy **mnożeniu**. A w $x^3-5x^2+6x=0$ masz dodawanie i odejmowanie. Trzeba to **przerobić na iloczyn**.\n\nW każdym kawałku siedzi $x$. Wyjmij go przed nawias:\n\n![x sześcian minus 5x kwadrat plus 6x równa się 0. Po wyciągnięciu x przed nawias rozwiązania 0, 2 i 3.](/rysunki/rownania/s-rown-wielom-px-1.svg \"Trzy rozwiązania: 0, 2 i 3.\")\n\nZauważ: w nawiasie zostało zwykłe **równanie kwadratowe**. Deltę już umiesz.\n\nGdy coś stoi po prawej, najpierw przenieś. Nigdy nie dziel przez $x$:\n\n![2x sześcian równa się 18x. Rozwiązania 0, 3 i minus 3.](/rysunki/rownania/s-rown-wielom-px2-1.svg \"Dzielenie przez x zjadłoby zero.\")\n\nMożesz wyciągnąć też $x^2$. Z $x^4-4x^2=0$ robi się $x^2(x^2-4)=0$. Rozwiązania: $0$, $2$ i $-2$.",
+   "table": {
+    "headers": [
+     "Równanie",
+     "Iloczyn",
+     "Rozwiązania"
+    ],
+    "rows": [
+     [
+      "$x^3-4x=0$",
+      "$x(x^2-4)=0$",
+      "$0,\\ 2,\\ -2$"
+     ],
+     [
+      "$x^3+x=0$",
+      "$x(x^2+1)=0$",
+      "tylko $0$"
+     ],
+     [
+      "$x^3-6x^2=0$",
+      "$x^2(x-6)=0$",
+      "$0,\\ 6$"
+     ],
+     [
+      "$x^3-5x^2+6x=0$",
+      "$x(x^2-5x+6)=0$",
+      "$0,\\ 2,\\ 3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wyciągamy x",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 równań z x³, w których brakuje samej liczby. Sprawdzaj najpierw nawias, potem wszystkie rozwiązania."
+    },
+    {
+     "label": "Gdzie jest zero?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania takich równań, w których ktoś zgubił x = 0. Ja mówię, w którym kroku to się stało. 3 przykłady."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Brakuje samej liczby? Wyciągnij $x$ przed nawias. Jedno rozwiązanie masz od razu: **$x=0$**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Jakie rozwiązania ma równanie $x^3-9x=0$?",
+     "options": [
+      "$-3$ i $3$",
+      "$0$ i $9$",
+      "$0$ i $3$",
+      "$-3$, $0$ i $3$"
+     ],
+     "answer": 3,
+     "explanation": "$x(x^2-9)=0$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Jakie rozwiązania ma równanie $x^3+4x=0$?",
+     "options": [
+      "$0$, $2$ i $-2$",
+      "$0$ i $-4$",
+      "tylko $0$",
+      "brak"
+     ],
+     "answer": 2,
+     "explanation": "$x(x^2+4)=0$, a $x^2+4$ nigdy nie jest zerem."
+    },
+    {
+     "id": "q3-3",
+     "question": "Jak wygląda $x^3+2x^2-3x$ po wyciągnięciu $x$?",
+     "options": [
+      "$x(x^2+2x-3x)$",
+      "$x(x^2+2x-3)$",
+      "$x^2(x+2-3)$",
+      "$x(x^3+2x^2-3)$"
+     ],
+     "answer": 1,
+     "explanation": "Każdy kawałek traci jeden $x$."
+    }
+   ]
+  },
+  {
+   "id": "grupowanie",
+   "title": "Cztery kawałki? Dwie pary",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-grupowanie.svg",
+     "alt": "Cztery kawałki zamienione na dwie pary, potem na iloczyn x plus 2 razy x kwadrat minus 9.",
+     "caption": "Pary, wspólny nawias, iloczyn. Trzy ruchy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz cztery kawałki i nic wspólnego w **całości**: $x^3+2x^2-9x-18=0$. Poukładaj je w pary, jak skarpetki.\n\n![x sześcian plus 2x kwadrat minus 9x minus 18 równa się 0. Grupowanie daje nawias x plus 2 razy nawias x kwadrat minus 9.](/rysunki/rownania/s-rown-wielom-pa-1.svg \"Zadanie za 3 punkty w pięciu linijkach.\")\n\nNajważniejszy moment to środek. W obu parach musi zostać **ten sam nawias**:\n\n![x kwadrat razy nawias x plus 2 minus 9 razy nawias x plus 2 daje nawias x plus 2 razy nawias x kwadrat minus 9. Część 1 z 2.](/rysunki/rownania/s-rown-wielom-pp-1.svg \"Zielony nawias wyciągasz, resztę zbierasz w drugi nawias.\")![x kwadrat razy nawias x plus 2 minus 9 razy nawias x plus 2 daje nawias x plus 2 razy nawias x kwadrat minus 9. Część 2 z 2.](/rysunki/rownania/s-rown-wielom-pp-2.svg)\n\n**Kiedy w drugiej parze stoi minus**, wyciągnij liczbę **z minusem**. Z $-9x-18$ robisz $-9(x+2)$. Sprawdź: $-9\\cdot2=-18$. Zgadza się.\n\n**Nawiasy wyszły różne?** Sprawdź znaki. Najczęściej to pomyłka przy minusie.\n\n**Za co są punkty?** Jeden za dwie pary, drugi za iloczyn, trzeci za **wszystkie** rozwiązania.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co robisz",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "1",
+      "z pierwszej pary wyciągasz $x^2$",
+      "$x^2(x+2)$"
+     ],
+     [
+      "2",
+      "z drugiej pary wyciągasz liczbę",
+      "$-9(x+2)$"
+     ],
+     [
+      "3",
+      "wspólny nawias przed nawias",
+      "$(x+2)(x^2-9)$"
+     ],
+     [
+      "4",
+      "każdy kawałek do zera",
+      "$-2,\\ 3,\\ -3$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dwie pary z trenerem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 równania z czterema wyrazami i x³, w stylu matury za 3 punkty. Sprawdzaj każdy krok osobno i mów, za co jest punkt."
+    },
+    {
+     "label": "Minus w drugiej parze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi pary typu −4x − 12 albo −6x + 18. Ja wyciągam liczbę z minusem przed nawias. 6 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dobry znak: w obu parach został **identyczny** nawias. Jeśli nie, szukaj błędu w znakach."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Jak wygląda $-4x+12$ po wyciągnięciu $-4$?",
+     "options": [
+      "$-4(x-3)$",
+      "$-4(x+3)$",
+      "$-4(x-12)$",
+      "$4(x-3)$"
+     ],
+     "answer": 0,
+     "explanation": "$-4\\cdot x=-4x$ i $-4\\cdot(-3)=12$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Masz $x^2(x-5)+3(x-5)=0$. Jaki to iloczyn?",
+     "options": [
+      "$(x-5)(x^2-3)$",
+      "$3x^2(x-5)$",
+      "$(x-5)(x^2+3)$",
+      "$(x-5)^2(x^2+3)$"
+     ],
+     "answer": 2,
+     "explanation": "Wspólny nawias przed nawias, reszta w drugi."
+    },
+    {
+     "id": "q4-3",
+     "question": "Ile rozwiązań ma równanie $(x-5)(x^2+3)=0$?",
+     "options": [
+      "trzy",
+      "dwa",
+      "jedno",
+      "zero"
+     ],
+     "answer": 2,
+     "explanation": "$x^2+3$ nigdy nie jest zerem. Zostaje $5$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: pojedynki na równania",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-ciekawostki.svg",
+     "alt": "Napis: x do trzeciej, x do czwartej, x do piątej, co dalej?",
+     "caption": "Dla $x^2$ jest delta. A dla $x^3$?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Skąd się bierze $x^3$?** Z objętości. Pudełko ma trzy wymiary, więc mnożysz trzy razy:\n\n![Pudełko o krawędziach x, x i x plus 2. Objętość x kwadrat razy nawias x plus 2.](/rysunki/rownania/s-rown-wielom-pd-1.svg \"Trzy wymiary mnożą się i wychodzi x³.\")\n\nPytanie „jakie pudełko pomieści $96$ litrów?” to równanie wielomianowe.\n\n**Pojedynki.** W XVI wieku we Włoszech uczeni wyzywali się na pojedynki. Zamiast szpad były równania z $x^3$. Każdy dostawał listę zadań od przeciwnika. Tartaglia znał tajny sposób i wygrał. Potem zdradził go Cardanowi, a ten wydrukował go w książce. Kłótnia trwała latami.\n\n**Czego się nie da.** Dla $x^2$, $x^3$ i $x^4$ są ogólne wzory. Dla $x^5$ takiego wzoru **nie ma** i nigdy nie będzie. Udowodnił to młody Norweg, Niels Abel, około $1824$ roku.\n\nNa maturze podstawowej nie potrzebujesz żadnego z tych wzorów. Wystarczy iloczyn.",
+   "aiPrompts": [
+    {
+     "label": "Pojedynek na równania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zagrajmy w pojedynek: Ty dajesz mi 3 równania z iloczynem równym zero, a ja Tobie 1. Sędziuj uczciwie i tłumacz pomyłki."
+    },
+    {
+     "label": "Historia Tartaglii",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi krótko i ciekawie historię Tartaglii i Cardana. Na końcu 2 pytania."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Sześcian ma objętość $64$. Jaką ma krawędź?",
+     "sketch": {
+      "alt": "Sześcian",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "krawędź: x",
+         "objętość: x³ = 64"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$8$",
+      "$4$ lub $-4$",
+      "$16$"
+     ],
+     "answer": 0,
+     "explanation": "$x^3=64$, a $4\\cdot4\\cdot4=64$. Trzecia potęga daje jedną liczbę."
+    },
+    {
+     "id": "q5-2",
+     "question": "Pudełko ma wymiary $x$, $x$ i $x+2$. Jaka jest objętość dla $x=4$?",
+     "sketch": {
+      "alt": "Pudełko",
+      "panels": [
+       {
+        "type": "schemat",
+        "lines": [
+         "długość: x",
+         "szerokość: x",
+         "wysokość: x + 2"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$24$",
+      "$32$",
+      "$48$",
+      "$96$"
+     ],
+     "answer": 3,
+     "explanation": "$4\\cdot4\\cdot6=96$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Które równanie najłatwiej rozwiązać?",
+     "options": [
+      "$x^3-6x^2+11x-6=0$",
+      "$x^3+x=7$",
+      "$(x-1)(x-2)(x-3)=0$",
+      "$x^5-x=1$"
+     ],
+     "answer": 2,
+     "explanation": "Iloczyn równy zero daje rozwiązania od razu."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/rownania/rown-wielom-pulapki.svg",
+     "alt": "Źle: minus 9 razy nawias x minus 2. Dobrze: minus 9 razy nawias x plus 2.",
+     "caption": "Minus przed nawiasem zmienia znak w środku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na te pomyłki uważaj:\n\n![Źle: 1, 2 i minus 2. Dobrze: tylko 1. Część 1 z 2.](/rysunki/rownania/s-rown-wielom-z1-1.svg \"Plus w kawałku z kwadratem to pułapka.\")![Źle: 1, 2 i minus 2. Dobrze: tylko 1. Część 2 z 2.](/rysunki/rownania/s-rown-wielom-z1-2.svg)\n\n![Źle: 2 i minus 2. Dobrze: 0, 2 i minus 2. Część 1 z 2.](/rysunki/rownania/s-rown-wielom-z2-1.svg \"Zero też jest rozwiązaniem.\")![Źle: 2 i minus 2. Dobrze: 0, 2 i minus 2. Część 2 z 2.](/rysunki/rownania/s-rown-wielom-z2-2.svg)\n\n1. **Puste kawałki.** $x^2+4$ nie daje rozwiązań.\n2. **Zgubione zero** po podzieleniu przez $x$.\n3. **Zły znak w drugiej parze** przy grupowaniu.\n4. **Zgubiony minus.** $x^2-9$ daje $3$ **i** $-3$.\n5. **Koniec w połowie.** Iloczyn to nie odpowiedź. Wypisz rozwiązania.\n6. **Zły znak rozwiązania.** Kawałek $x+2$ daje $-2$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x^3=8$, więc $2$ i $-2$",
+      "tylko $2$",
+      "$(-2)^3=-8$"
+     ],
+     [
+      "$(x-1)(x+2)=5$, więc $x-1=5$",
+      "pomnóż i przenieś $5$",
+      "zasada działa tylko dla zera"
+     ],
+     [
+      "$x^2(x-1)=0$, więc $x=1$",
+      "$0$ i $1$",
+      "$x^2$ też jest kawałkiem"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi po jednym rozwiązaniu równania z x³, czasem z błędem (pusty kawałek, zgubione zero, znak w parze). Ja szukam błędu. 5 rund."
+    },
+    {
+     "label": "Szybki test",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równania z x³ i wyższymi potęgami: iloczyn równy zero, x przed nawias, grupowanie. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań ABCD z równań wielomianowych na poziomie podstawowym. Po jednym, z wyjaśnieniem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Ktoś ma $x^2(x-3)-4(x+3)=0$. Co to znaczy?",
+     "options": [
+      "wszystko dobrze, idziemy dalej",
+      "w grupowaniu jest błąd znaku",
+      "nie ma rozwiązań",
+      "trzeba użyć delty"
+     ],
+     "answer": 1,
+     "explanation": "Nawiasy muszą być **identyczne**."
+    },
+    {
+     "id": "q6-2",
+     "question": "Ile rozwiązań ma równanie $x(x-2)(x^2+2)=0$?",
+     "options": [
+      "trzy",
+      "cztery",
+      "jedno",
+      "dwa"
+     ],
+     "answer": 3,
+     "explanation": "$0$ i $2$. Kawałek $x^2+2$ jest pusty."
+    },
+    {
+     "id": "q6-3",
+     "question": "Doszedłeś do $(x+1)(x^2-4)=0$. Co dalej?",
+     "options": [
+      "to już koniec",
+      "mnożę nawiasy",
+      "dzielę przez $x+1$",
+      "każdy kawałek przyrównuję do zera"
+     ],
+     "answer": 3,
+     "explanation": "Rozwiązania to $-1$, $2$ i $-2$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Trzy ogniwa",
+   "problem": "Rozwiąż równanie $x(x-4)(2x+6)=0$.",
+   "steps": [
+    {
+     "explain": "Sam $x$ też jest kawałkiem. Daje zero.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-4=0$, więc $x=4$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$2x+6=0$, więc $x=-3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-3$ lub $x=0$ lub $x=4$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=0$ lub $x=4$",
+   "sketch": {
+    "alt": "Każdy kawałek osobno",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x=0",
+       "x−4=0",
+       "2x+6=0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Kwadrat w środku",
+   "problem": "Rozwiąż równanie $(x+1)(x^2-16)=0$.",
+   "steps": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+1=0$, więc $x=-1$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-16=0$, czyli $x^2=16$, więc $x=-4$ lub $x=4$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-4$ lub $x=-1$ lub $x=4$"
+    }
+   ],
+   "answer": "$x=-4$ lub $x=-1$ lub $x=4$",
+   "sketch": {
+    "alt": "Każdy kawałek osobno",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x+1=0",
+       "x² − 16 = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Pusty kawałek",
+   "problem": "Rozwiąż równanie $(x-6)(x^2+25)=0$.",
+   "steps": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-6=0$, więc $x=6$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+25=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=6$"
+    }
+   ],
+   "answer": "$x=6$",
+   "sketch": {
+    "alt": "Każdy kawałek osobno",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x−6=0",
+       "x² + 25 = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "x przed nawias",
+   "problem": "Rozwiąż równanie $x^3-5x^2+6x=0$.",
+   "steps": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2-5x+6)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=-5$, $c=6$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=(-5)^2-4\\cdot1\\cdot6=25-24=1$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=1$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{5-1}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{5+1}{2}=\\frac{6}{2}=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=0$ lub $x=2$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=0$ lub $x=2$ lub $x=3$",
+   "sketch": {
+    "alt": "Najważniejsze zapisy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(x² − 5x + 6) = 0",
+       "x = 0, x = 2, x = 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Bez delty",
+   "problem": "Rozwiąż równanie $2x^3=18x$.",
+   "steps": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę. **Nie dzielimy** przez $x$, bo zgubimy rozwiązanie.",
+     "work": "$2x^3-18x=0$"
+    },
+    {
+     "explain": "W każdym kawałku jest $2x$. Wyciągamy to przed nawias.",
+     "work": "$2x(x^2-9)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $2x$ jest zerem dla $x=0$.",
+     "work": "$2x=0$, więc $x=0$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-3$ lub $x=0$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=0$ lub $x=3$",
+   "sketch": {
+    "alt": "Najważniejsze zapisy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x(x² − 9) = 0",
+       "x = −3, x = 0, x = 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Cztery kawałki",
+   "problem": "Rozwiąż równanie $x^3+2x^2-9x-18=0$.",
+   "steps": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x+2)-9(x+2)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+2)(x^2-9)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+2=0$, więc $x=-2$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-3$ lub $x=-2$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=-2$ lub $x=3$",
+   "sketch": {
+    "alt": "Najważniejsze zapisy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x²(x + 2) − 9(x + 2) = 0",
+       "(x + 2)(x² − 9) = 0",
+       "x = −3, x = −2, x = 3"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Grupowanie z pustym kawałkiem",
+   "problem": "Rozwiąż równanie $2x^3-x^2+6x-3=0$.",
+   "steps": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(2x-1)+3(2x-1)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(2x-1)(x^2+3)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$2x-1=0$, więc $x=\\frac12$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+3=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=\\frac12$"
+    }
+   ],
+   "answer": "$x=\\frac12$",
+   "sketch": {
+    "alt": "Najważniejsze zapisy",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x²(2x − 1) + 3(2x − 1) = 0",
+       "(2x − 1)(x² + 3) = 0",
+       "x = 1/2"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wszystkie rozwiązania równania $x(x-3)(x+8)=0$ to",
+   "options": {
+    "A": "$x=-3$ lub $x=0$ lub $x=8$",
+    "B": "$x=-8$ lub $x=0$ lub $x=3$",
+    "C": "$x=-8$ lub $x=3$",
+    "D": "$x=0$ lub $x=3$"
+   },
+   "answer": "B",
+   "explanation": "Sam $x$ też jest kawałkiem. Daje zero. $x=0$. Przyrównujemy nawias do zera. $x-3=0$, więc $x=3$. Przyrównujemy nawias do zera. $x+8=0$, więc $x=-8$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-8$ lub $x=0$ lub $x=3$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(x−3)(x+8)=0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Oblicz sumę wszystkich rozwiązań równania $(x-2)(x+5)(x-7)=0$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Przyrównujemy nawias do zera. $x-2=0$, więc $x=2$. Przyrównujemy nawias do zera. $x+5=0$, więc $x=-5$. Przyrównujemy nawias do zera. $x-7=0$, więc $x=7$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-5$ lub $x=2$ lub $x=7$. Dodajemy wszystkie rozwiązania. $-5+2+7=4$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x−2)(x+5)(x−7)=0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wszystkie rozwiązania równania $(x+4)(x^2-1)=0$ to",
+   "options": {
+    "A": "$x=-4$ lub $x=-1$ lub $x=1$",
+    "B": "$x=-4$ lub $x=1$",
+    "C": "$x=-1$ lub $x=1$ lub $x=4$",
+    "D": "$x=-1$ lub $x=1$"
+   },
+   "answer": "A",
+   "explanation": "Przyrównujemy nawias do zera. $x+4=0$, więc $x=-4$. Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-4$ lub $x=-1$ lub $x=1$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 4)(x² − 1) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkie rozwiązania równania $(x-9)(x^2+4)=0$ to",
+   "options": {
+    "A": "$x=-2$ lub $x=2$ lub $x=9$",
+    "B": "$x=-2$ lub $x=9$",
+    "C": "$x=-9$",
+    "D": "$x=9$"
+   },
+   "answer": "D",
+   "explanation": "Przyrównujemy nawias do zera. $x-9=0$, więc $x=9$. Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje. $x^2+4=0$: brak rozwiązań. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=9$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 9)(x² + 4) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile różnych rozwiązań ma równanie $3(x^2-9)(x^2+9)=0$?",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Liczba $3$ nigdy nie jest zerem. Nic nie daje. $3\\ne0$. Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$. Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje. $x^2+9=0$: brak rozwiązań. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-3$ lub $x=3$. Liczymy różne rozwiązania. $2$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3(x² − 9)(x² + 9) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oblicz iloczyn wszystkich rozwiązań równania $(2x-1)(x+3)(x-4)=0$.",
+   "answer": -6,
+   "answerLatex": "$-6$",
+   "explanation": "Przyrównujemy nawias do zera. $2x-1=0$, więc $x=\\frac12$. Przyrównujemy nawias do zera. $x+3=0$, więc $x=-3$. Przyrównujemy nawias do zera. $x-4=0$, więc $x=4$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-3$ lub $x=\\frac12$ lub $x=4$. Mnożymy wszystkie rozwiązania. $-3\\cdot\\frac12\\cdot4=-6$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x−1)(x+3)(x−4)=0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkie rozwiązania równania $(x^2-5)(x+2)=0$ to",
+   "options": {
+    "A": "$x=-2$ lub $x=\\sqrt{5}$",
+    "B": "$x=-\\sqrt{5}$ lub $x=2$ lub $x=\\sqrt{5}$",
+    "C": "$x=-\\sqrt{5}$ lub $x=-2$ lub $x=\\sqrt{5}$",
+    "D": "$x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+   },
+   "answer": "C",
+   "explanation": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-5=0$, czyli $x^2=5$, więc $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$. Przyrównujemy nawias do zera. $x+2=0$, więc $x=-2$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-\\sqrt{5}$ lub $x=-2$ lub $x=\\sqrt{5}$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x² − 5)(x + 2) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wszystkie rozwiązania równania $x^3-25x=0$ to",
+   "options": {
+    "A": "$x=-5$ lub $x=0$ lub $x=5$",
+    "B": "$x=-5$ lub $x=5$",
+    "C": "$x=0$ lub $x=5$",
+    "D": "$x=-5$ lub $x=0$"
+   },
+   "answer": "A",
+   "explanation": "W każdym kawałku jest $x$. Wyciągamy to przed nawias. $x(x^2-25)=0$. Pierwszy kawałek: $x$ jest zerem dla $x=0$. $x=0$. Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-25=0$, czyli $x^2=25$, więc $x=-5$ lub $x=5$. Zapisujemy wszystkie rozwiązania. Zero też!. $x=-5$ lub $x=0$ lub $x=5$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 25x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile różnych rozwiązań ma równanie $x^3+49x=0$?",
+   "answer": 1,
+   "answerLatex": "$1$",
+   "explanation": "W każdym kawałku jest $x$. Wyciągamy to przed nawias. $x(x^2+49)=0$. Pierwszy kawałek: $x$ jest zerem dla $x=0$. $x=0$. Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje. $x^2+49=0$: brak rozwiązań. Zapisujemy wszystkie rozwiązania. Zero też!. $x=0$. Liczymy różne rozwiązania. $1$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 49x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkie rozwiązania równania $x^3=8x^2$ to",
+   "options": {
+    "A": "$x=0$ lub $x=8$",
+    "B": "$x=8$",
+    "C": "$x=-8$ lub $x=0$",
+    "D": "$x=0$"
+   },
+   "answer": "A",
+   "explanation": "Przenosimy wszystko na lewą stronę. **Nie dzielimy** przez $x$, bo zgubimy rozwiązanie. $x^3-8x^2=0$. W każdym kawałku jest $x^2$. Wyciągamy to przed nawias. $x^2(x-8)=0$. Pierwszy kawałek: $x^2$ jest zerem dla $x=0$. $x^2=0$, więc $x=0$. Przyrównujemy nawias do zera. $x-8=0$, więc $x=8$. Zapisujemy wszystkie rozwiązania. Zero też!. $x=0$ lub $x=8$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ = 8x²",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Podaj **największe** rozwiązanie równania $x^3-x^2-12x=0$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "W każdym kawałku jest $x$. Wyciągamy to przed nawias. $x(x^2-x-12)=0$. Pierwszy kawałek: $x$ jest zerem dla $x=0$. $x=0$. Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami. $a=1$, $b=-1$, $c=-12$. Liczymy deltę ze wzoru z karty. $\\Delta=b^2-4ac=(-1)^2-4\\cdot1\\cdot(-12)=1+48=49$. Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty. $\\sqrt{\\Delta}=7$. Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek. $x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{1-7}{2}=\\frac{-6}{2}=-3$. Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek. $x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{1+7}{2}=\\frac{8}{2}=4$. Zapisujemy wszystkie rozwiązania. Zero też!. $x=-3$ lub $x=0$ lub $x=4$. Wybieramy największą z tych liczb. $4$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − x² − 12x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkie rozwiązania równania $3x^3-12x=0$ to",
+   "options": {
+    "A": "$x=-2$ lub $x=2$",
+    "B": "$x=0$ lub $x=2$",
+    "C": "$x=-2$ lub $x=0$ lub $x=2$",
+    "D": "$x=-2$ lub $x=0$"
+   },
+   "answer": "C",
+   "explanation": "W każdym kawałku jest $3x$. Wyciągamy to przed nawias. $3x(x^2-4)=0$. Pierwszy kawałek: $3x$ jest zerem dla $x=0$. $3x=0$, więc $x=0$. Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$. Zapisujemy wszystkie rozwiązania. Zero też!. $x=-2$ lub $x=0$ lub $x=2$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ − 12x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wszystkie rozwiązania równania $x^3-3x^2-4x+12=0$ to",
+   "options": {
+    "A": "$x=-3$ lub $x=-2$ lub $x=2$",
+    "B": "$x=-2$ lub $x=2$ lub $x=3$",
+    "C": "$x=2$ lub $x=3$",
+    "D": "$x=-2$ lub $x=3$"
+   },
+   "answer": "B",
+   "explanation": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne. $x^2(x-3)-4(x-3)=0$. W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias. $(x-3)(x^2-4)=0$. Przyrównujemy nawias do zera. $x-3=0$, więc $x=3$. Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem. $x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$. Zapisujemy wszystkie rozwiązania. $x=-2$ lub $x=2$ lub $x=3$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 3x² − 4x + 12 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ile różnych rozwiązań ma równanie $x^3+5x^2+2x+10=0$?",
+   "answer": 1,
+   "answerLatex": "$1$",
+   "explanation": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne. $x^2(x+5)+2(x+5)=0$. W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias. $(x+5)(x^2+2)=0$. Przyrównujemy nawias do zera. $x+5=0$, więc $x=-5$. Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje. $x^2+2=0$: brak rozwiązań. Zapisujemy wszystkie rozwiązania. $x=-5$. Liczymy różne rozwiązania. $1$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 5x² + 2x + 10 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Oblicz sumę wszystkich rozwiązań równania $(x^3-8)(x+1)=0$.",
+   "answer": 1,
+   "answerLatex": "$1$",
+   "explanation": "Tu jest sześcian. Szukamy liczby, która trzy razy pomnożona przez siebie daje taki wynik. Jest **jedna**. $x^3=8$, więc $x=2$. Przyrównujemy nawias do zera. $x+1=0$, więc $x=-1$. Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz. $x=-1$ lub $x=2$. Dodajemy wszystkie rozwiązania. $-1+2=1$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x³ − 8)(x + 1) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z16",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Wszystkie rozwiązania równania $3x^3-x^2+3x-1=0$ to",
+   "options": {
+    "A": "$x=\\frac13$",
+    "B": "$x=-1$ lub $x=\\frac13$ lub $x=1$",
+    "C": "$x=-\\frac13$",
+    "D": "$x=-1$ lub $x=1$"
+   },
+   "answer": "A",
+   "explanation": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne. $x^2(3x-1)+1(3x-1)=0$. W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias. $(3x-1)(x^2+1)=0$. Przyrównujemy nawias do zera. $3x-1=0$, więc $x=\\frac13$. Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje. $x^2+1=0$: brak rozwiązań. Zapisujemy wszystkie rozwiązania. $x=\\frac13$.",
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ − x² + 3x − 1 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+x^2-25x-25=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x+1)-25(x+1)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+1)(x^2-25)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+1=0$, więc $x=-1$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-25=0$, czyli $x^2=25$, więc $x=-5$ lub $x=5$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-5$ lub $x=-1$ lub $x=5$"
+    }
+   ],
+   "answer": "$x=-5$ lub $x=-1$ lub $x=5$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x+1)+25(x+1)=0$"
+      },
+      {
+       "text": "$x^2(x+1)-25(x+1)=0$"
+      },
+      {
+       "text": "$x^2(x+1)-25(x-1)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+1)(x^2-25)=0$"
+      },
+      {
+       "text": "$(x+1)(x^2+25)=0$"
+      },
+      {
+       "text": "$(x-1)(x^2-25)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+1)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-25)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-5$ lub $x=1$ lub $x=5$"
+      },
+      {
+       "text": "$x=-1$ lub $x=5$"
+      },
+      {
+       "text": "$x=-5$ lub $x=5$"
+      },
+      {
+       "text": "$x=-5$ lub $x=-1$ lub $x=5$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x+1)-25(x+1)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x+1)(x^2-25)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-5$ lub $x=-1$ lub $x=5$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + x² − 25x − 25 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Rozwiąż równanie $x^3+3x^2=10x$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę. **Nie dzielimy** przez $x$, bo zgubimy rozwiązanie.",
+     "work": "$x^3+3x^2-10x=0$"
+    },
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2+3x-10)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=3$, $c=-10$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=3^2-4\\cdot1\\cdot(-10)=9+40=49$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=7$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{-3-7}{2}=\\frac{-10}{2}=-5$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{-3+7}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-5$ lub $x=0$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=-5$ lub $x=0$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2+3x-10)=0$"
+      },
+      {
+       "text": "$x(x^2+3x+10)=0$"
+      },
+      {
+       "text": "$x(x^2+3x-20)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=49$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 49
+    },
+    {
+     "question": "Ile wynosi $\\sqrt\\Delta$?",
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile jest równe $x_1$ (z minusem przed pierwiastkiem)?",
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile jest równe $x_2$ (z plusem przed pierwiastkiem)?",
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "step": 7,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 8,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-5$ lub $x=2$"
+      },
+      {
+       "text": "$x=-5$ lub $x=0$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=0$ lub $x=5$"
+      },
+      {
+       "text": "$x=0$ lub $x=2$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x(x^2+3x-10)=0$."
+    },
+    {
+     "points": 2,
+     "step": 8,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-5$ lub $x=0$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 3x² = 10x",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Rozwiąż równanie $2x^3+5x^2-8x-20=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(2x+5)-4(2x+5)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(2x+5)(x^2-4)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$2x+5=0$, więc $x=-\\frac52$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-\\frac52$ lub $x=-2$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=-\\frac52$ lub $x=-2$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(2x+5)-4(2x+5)=0$"
+      },
+      {
+       "text": "$x^2(2x+5)+4(2x+5)=0$"
+      },
+      {
+       "text": "$x^2(2x+5)-4(2x-5)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(2x+5)(x^2+4)=0$"
+      },
+      {
+       "text": "$(2x-5)(x^2-4)=0$"
+      },
+      {
+       "text": "$(2x+5)(x^2-4)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(2x+5)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2.5
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-4)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\frac52$ lub $x=-2$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=2$ lub $x=\\frac52$"
+      },
+      {
+       "text": "$x=-2$ lub $x=2$"
+      },
+      {
+       "text": "$x=-\\frac52$ lub $x=2$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(2x+5)-4(2x+5)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(2x+5)(x^2-4)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-\\frac52$ lub $x=-2$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ + 5x² − 8x − 20 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x-1)(x+6)(x-10)=0$.",
+   "solution": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-1=0$, więc $x=1$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+6=0$, więc $x=-6$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-10=0$, więc $x=10$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-6$ lub $x=1$ lub $x=10$"
+    }
+   ],
+   "answer": "$x=-6$ lub $x=1$ lub $x=10$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-1)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+6)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-10)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-10$ lub $x=-1$ lub $x=6$"
+      },
+      {
+       "text": "$x=1$ lub $x=10$"
+      },
+      {
+       "text": "$x=-6$ lub $x=10$"
+      },
+      {
+       "text": "$x=-6$ lub $x=1$ lub $x=10$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x-10=0$, więc $x=10$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-6$ lub $x=1$ lub $x=10$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x−1)(x+6)(x−10)=0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x(3x-9)(x+2)=0$.",
+   "solution": [
+    {
+     "explain": "Sam $x$ też jest kawałkiem. Daje zero.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$3x-9=0$, więc $x=3$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+2=0$, więc $x=-2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-2$ lub $x=0$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-2$ lub $x=0$ lub $x=3$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $x$ jest zerem?",
+     "explain": "Sam $x$ też jest kawałkiem. Daje zero.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(3x-9)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+2)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-3$ lub $x=0$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=3$"
+      },
+      {
+       "text": "$x=-2$ lub $x=0$ lub $x=3$"
+      },
+      {
+       "text": "$x=0$ lub $x=3$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x+2=0$, więc $x=-2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-2$ lub $x=0$ lub $x=3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x(3x−9)(x+2)=0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x+3)(x^2-36)=0$.",
+   "solution": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+3=0$, więc $x=-3$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-36=0$, czyli $x^2=36$, więc $x=-6$ lub $x=6$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-6$ lub $x=-3$ lub $x=6$"
+    }
+   ],
+   "answer": "$x=-6$ lub $x=-3$ lub $x=6$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+3)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-36)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-3$ lub $x=6$"
+      },
+      {
+       "text": "$x=-6$ lub $x=3$ lub $x=6$"
+      },
+      {
+       "text": "$x=-6$ lub $x=6$"
+      },
+      {
+       "text": "$x=-6$ lub $x=-3$ lub $x=6$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2-36=0$, czyli $x^2=36$, więc $x=-6$ lub $x=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-6$ lub $x=-3$ lub $x=6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x + 3)(x² − 36) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 7. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x-5)(x^2+16)=0$.",
+   "solution": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-5=0$, więc $x=5$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+16=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=5$"
+    }
+   ],
+   "answer": "$x=5$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-5)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2+16)$?",
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-4$ lub $x=4$ lub $x=5$"
+      },
+      {
+       "text": "$x=5$"
+      },
+      {
+       "text": "$x=-4$ lub $x=5$"
+      },
+      {
+       "text": "$x=-5$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2+16=0$: brak rozwiązań."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=5$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − 5)(x² + 16) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 7. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(2x+7)(x^2-9)=0$.",
+   "solution": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$2x+7=0$, więc $x=-\\frac72$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-\\frac72$ lub $x=-3$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-\\frac72$ lub $x=-3$ lub $x=3$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(2x+7)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3.5
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-9)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\frac72$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=3$ lub $x=\\frac72$"
+      },
+      {
+       "text": "$x=-3$ lub $x=3$"
+      },
+      {
+       "text": "$x=-\\frac72$ lub $x=-3$ lub $x=3$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-\\frac72$ lub $x=-3$ lub $x=3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(2x + 7)(x² − 9) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 7. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x^2-4)(x^2+4)=0$.",
+   "solution": [
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+4=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-2$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=-2$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-4)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2+4)$?",
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-2$ lub $x=2$"
+      },
+      {
+       "text": "$x=2$"
+      },
+      {
+       "text": "$x=-2$"
+      },
+      {
+       "text": "brak rozwiązań"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2+4=0$: brak rozwiązań."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-2$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x² − 4)(x² + 4) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x^3-27)(x^2-16)=0$.",
+   "solution": [
+    {
+     "explain": "Tu jest sześcian. Szukamy liczby, która trzy razy pomnożona przez siebie daje taki wynik. Jest **jedna**.",
+     "work": "$x^3=27$, więc $x=3$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-16=0$, czyli $x^2=16$, więc $x=-4$ lub $x=4$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-4$ lub $x=3$ lub $x=4$"
+    }
+   ],
+   "answer": "$x=-4$ lub $x=3$ lub $x=4$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(x^3-27)$ jest zerem?",
+     "explain": "Tu jest sześcian. Szukamy liczby, która trzy razy pomnożona przez siebie daje taki wynik. Jest **jedna**.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-16)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=3$ lub $x=4$"
+      },
+      {
+       "text": "$x=-4$ lub $x=3$ lub $x=4$"
+      },
+      {
+       "text": "$x=-4$ lub $x=-3$ lub $x=4$"
+      },
+      {
+       "text": "$x=-4$ lub $x=4$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2-16=0$, czyli $x^2=16$, więc $x=-4$ lub $x=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-4$ lub $x=3$ lub $x=4$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x³ − 27)(x² − 16) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2018 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x^3+8)(x^2-9)=0$.",
+   "solution": [
+    {
+     "explain": "Tu jest sześcian. Szukamy liczby, która trzy razy pomnożona przez siebie daje taki wynik. Jest **jedna**.",
+     "work": "$x^3=-8$, więc $x=-2$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-3$ lub $x=-2$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=-2$ lub $x=3$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(x^3+8)$ jest zerem?",
+     "explain": "Tu jest sześcian. Szukamy liczby, która trzy razy pomnożona przez siebie daje taki wynik. Jest **jedna**.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-9)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-2$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=2$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=-2$ lub $x=3$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$ lub $x=-2$ lub $x=3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x³ + 8)(x² − 9) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2019 (formuła 2015), zad. 26. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(x^2-1)(x^2-10x)=0$.",
+   "solution": [
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$"
+    },
+    {
+     "explain": "Ten kawałek to równanie kwadratowe. Rozwiązujemy je z deltą.",
+     "work": "$x^2-10x=0$, więc $x=0$ lub $x=10$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-1$ lub $x=0$ lub $x=1$ lub $x=10$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=0$ lub $x=1$ lub $x=10$",
+   "guided": [
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-10x)$?",
+     "explain": "Ten kawałek to równanie kwadratowe. Rozwiązujemy je z deltą.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=1$ lub $x=10$"
+      },
+      {
+       "text": "$x=0$ lub $x=1$ lub $x=10$"
+      },
+      {
+       "text": "$x=-10$ lub $x=-1$ lub $x=0$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=0$ lub $x=1$ lub $x=10$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2-10x=0$, więc $x=0$ lub $x=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=0$ lub $x=1$ lub $x=10$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x² − 1)(x² − 10x) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 27. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $(4x-3)(x^2+1)(x+1)=0$.",
+   "solution": [
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$4x-3=0$, więc $x=\\frac34$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+1=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+1=0$, więc $x=-1$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "work": "$x=-1$ lub $x=\\frac34$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=\\frac34$",
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ kawałek $(4x-3)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.75
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2+1)$?",
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+1)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania razem. Powtórki piszemy raz.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=\\frac34$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=\\frac34$"
+      },
+      {
+       "text": "$x=-\\frac34$ lub $x=1$"
+      },
+      {
+       "text": "$x=\\frac34$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $x+1=0$, więc $x=-1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=\\frac34$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(4x − 3)(x² + 1)(x + 1) = 0",
+       "każdy kawałek = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3-7x^2+10x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2-7x+10)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=-7$, $c=10$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=(-7)^2-4\\cdot1\\cdot10=49-40=9$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=3$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{7-3}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{7+3}{2}=\\frac{10}{2}=5$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=0$ lub $x=2$ lub $x=5$"
+    }
+   ],
+   "answer": "$x=0$ lub $x=2$ lub $x=5$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2-7x-10)=0$"
+      },
+      {
+       "text": "$x(x^2-7x+20)=0$"
+      },
+      {
+       "text": "$x(x^2-7x+10)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=9$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $\\sqrt\\Delta$?",
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe $x_1$ (z minusem przed pierwiastkiem)?",
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest równe $x_2$ (z plusem przed pierwiastkiem)?",
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=2$ lub $x=5$"
+      },
+      {
+       "text": "$x=-5$ lub $x=-2$ lub $x=0$"
+      },
+      {
+       "text": "$x=0$ lub $x=2$ lub $x=5$"
+      },
+      {
+       "text": "$x=0$ lub $x=5$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(x^2-7x+10)=0$."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=0$ lub $x=2$ lub $x=5$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 7x² + 10x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+2x^2-8x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2+2x-8)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=2$, $c=-8$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=2^2-4\\cdot1\\cdot(-8)=4+32=36$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=6$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{-2-6}{2}=\\frac{-8}{2}=-4$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{-2+6}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-4$ lub $x=0$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=-4$ lub $x=0$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2+2x+8)=0$"
+      },
+      {
+       "text": "$x(x^2+2x-16)=0$"
+      },
+      {
+       "text": "$x(x^2+2x-8)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=36$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi $\\sqrt\\Delta$?",
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile jest równe $x_1$ (z minusem przed pierwiastkiem)?",
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile jest równe $x_2$ (z plusem przed pierwiastkiem)?",
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-4$ lub $x=0$ lub $x=2$"
+      },
+      {
+       "text": "$x=-4$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=0$ lub $x=4$"
+      },
+      {
+       "text": "$x=0$ lub $x=2$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(x^2+2x-8)=0$."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-4$ lub $x=0$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 2x² − 8x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3-36x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2-36)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-36=0$, czyli $x^2=36$, więc $x=-6$ lub $x=6$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-6$ lub $x=0$ lub $x=6$"
+    }
+   ],
+   "answer": "$x=-6$ lub $x=0$ lub $x=6$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2+36)=0$"
+      },
+      {
+       "text": "$x(x^2-36)=0$"
+      },
+      {
+       "text": "$x(x^2-72)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-36)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-6$ lub $x=6$"
+      },
+      {
+       "text": "$x=-6$ lub $x=0$ lub $x=6$"
+      },
+      {
+       "text": "$x=0$ lub $x=6$"
+      },
+      {
+       "text": "$x=-6$ lub $x=0$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(x^2-36)=0$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-6$ lub $x=0$ lub $x=6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 36x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $5x^3=5x$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę. **Nie dzielimy** przez $x$, bo zgubimy rozwiązanie.",
+     "work": "$5x^3-5x=0$"
+    },
+    {
+     "explain": "W każdym kawałku jest $5x$. Wyciągamy to przed nawias.",
+     "work": "$5x(x^2-1)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $5x$ jest zerem dla $x=0$.",
+     "work": "$5x=0$, więc $x=0$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-1$ lub $x=0$ lub $x=1$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=0$ lub $x=1$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $5x$. Wyciągamy to przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5x(x^2-1)=0$"
+      },
+      {
+       "text": "$5x(x^2+1)=0$"
+      },
+      {
+       "text": "$5x(x^2-5)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $5x$ jest zerem dla $x=0$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=0$ lub $x=1$"
+      },
+      {
+       "text": "$x=0$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=0$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5x(x^2-1)=0$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=0$ lub $x=1$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x³ = 5x",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+6x^2+9x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2+6x+9)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=6$, $c=9$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=6^2-4\\cdot1\\cdot9=36-36=0$"
+    },
+    {
+     "explain": "Delta jest równa $0$, więc jest **jedno** rozwiązanie. Używamy wzoru z karty.",
+     "work": "$x_0=\\frac{-b}{2a}=\\frac{-6}{2}=-3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-3$ lub $x=0$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=0$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2+6x+9)=0$"
+      },
+      {
+       "text": "$x(x^2+6x-9)=0$"
+      },
+      {
+       "text": "$x(x^2+6x+18)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=0$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile jest równe to jedno rozwiązanie?",
+     "explain": "Delta jest równa $0$, więc jest **jedno** rozwiązanie. Używamy wzoru z karty.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-3$"
+      },
+      {
+       "text": "$x=0$ lub $x=3$"
+      },
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "$x=-3$ lub $x=0$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(x^2+6x+9)=0$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$ lub $x=0$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 6x² + 9x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $2x^3-8x^2=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $2x^2$. Wyciągamy to przed nawias.",
+     "work": "$2x^2(x-4)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $2x^2$ jest zerem dla $x=0$.",
+     "work": "$2x^2=0$, więc $x=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-4=0$, więc $x=4$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=0$ lub $x=4$"
+    }
+   ],
+   "answer": "$x=0$ lub $x=4$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $2x^2$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2x^2(x-4)=0$"
+      },
+      {
+       "text": "$2x^2(x+4)=0$"
+      },
+      {
+       "text": "$2x^2(x-8)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $2x^2$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-4)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=0$ lub $x=4$"
+      },
+      {
+       "text": "$x=4$"
+      },
+      {
+       "text": "$x=-4$ lub $x=0$"
+      },
+      {
+       "text": "$x=0$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2x^2(x-4)=0$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=0$ lub $x=4$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ − 8x² = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+x^2+3x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(x^2+x+3)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=1$, $b=1$, $c=3$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=1^2-4\\cdot1\\cdot3=1-12=-11$"
+    },
+    {
+     "explain": "Delta jest **ujemna**. Nie ma pierwiastka z liczby ujemnej.",
+     "work": "brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=0$"
+    }
+   ],
+   "answer": "$x=0$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(x^2+x+3)=0$"
+      },
+      {
+       "text": "$x(x^2+x-3)=0$"
+      },
+      {
+       "text": "$x(x^2+x+6)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=-11$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -11
+    },
+    {
+     "question": "Ile rozwiązań ma to równanie?",
+     "explain": "Delta jest **ujemna**. Nie ma pierwiastka z liczby ujemnej.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "zero"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=1$"
+      },
+      {
+       "text": "$x=0$"
+      },
+      {
+       "text": "brak rozwiązań"
+      },
+      {
+       "text": "$x=0$ lub $x=1$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(x^2+x+3)=0$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=0$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + x² + 3x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^4=9x^2$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę. **Nie dzielimy** przez $x$, bo zgubimy rozwiązanie.",
+     "work": "$x^4-9x^2=0$"
+    },
+    {
+     "explain": "W każdym kawałku jest $x^2$. Wyciągamy to przed nawias.",
+     "work": "$x^2(x^2-9)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x^2$ jest zerem dla $x=0$.",
+     "work": "$x^2=0$, więc $x=0$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-3$ lub $x=0$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=0$ lub $x=3$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x^2$. Wyciągamy to przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x^2+9)=0$"
+      },
+      {
+       "text": "$x^2(x^2-18)=0$"
+      },
+      {
+       "text": "$x^2(x^2-9)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x^2$ jest zerem dla $x=0$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-9)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-3$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=0$ lub $x=3$"
+      },
+      {
+       "text": "$x=0$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=0$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2(x^2-9)=0$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$ lub $x=0$ lub $x=3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x⁴ = 9x²",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $2x^3-5x^2+2x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "work": "$x(2x^2-5x+2)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "work": "$x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=2$, $b=-5$, $c=2$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=(-5)^2-4\\cdot2\\cdot2=25-16=9$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=3$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{5-3}{4}=\\frac{2}{4}=\\frac12$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{5+3}{4}=\\frac{8}{4}=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=0$ lub $x=\\frac12$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=0$ lub $x=\\frac12$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x(2x^2-5x-2)=0$"
+      },
+      {
+       "text": "$x(2x^2-5x+4)=0$"
+      },
+      {
+       "text": "$x(2x^2-5x+2)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=9$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $\\sqrt\\Delta$?",
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile jest równe $x_1$ (z minusem przed pierwiastkiem)?",
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile jest równe $x_2$ (z plusem przed pierwiastkiem)?",
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=\\frac12$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=-\\frac12$ lub $x=0$"
+      },
+      {
+       "text": "$x=0$ lub $x=2$"
+      },
+      {
+       "text": "$x=0$ lub $x=\\frac12$ lub $x=2$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x(2x^2-5x+2)=0$."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=0$ lub $x=\\frac12$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ − 5x² + 2x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $4x^3-2x^2-6x=0$.",
+   "solution": [
+    {
+     "explain": "W każdym kawałku jest $2x$. Wyciągamy to przed nawias.",
+     "work": "$2x(2x^2-x-3)=0$"
+    },
+    {
+     "explain": "Pierwszy kawałek: $2x$ jest zerem dla $x=0$.",
+     "work": "$2x=0$, więc $x=0$"
+    },
+    {
+     "explain": "Drugi kawałek to równanie kwadratowe. Wypisujemy liczby $a$, $b$, $c$ razem ze znakami.",
+     "work": "$a=2$, $b=-1$, $c=-3$"
+    },
+    {
+     "explain": "Liczymy deltę ze wzoru z karty.",
+     "work": "$\\Delta=b^2-4ac=(-1)^2-4\\cdot2\\cdot(-3)=1+24=25$"
+    },
+    {
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "work": "$\\sqrt{\\Delta}=5$"
+    },
+    {
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "work": "$x_1=\\frac{-b-\\sqrt\\Delta}{2a}=\\frac{1-5}{4}=\\frac{-4}{4}=-1$"
+    },
+    {
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "work": "$x_2=\\frac{-b+\\sqrt\\Delta}{2a}=\\frac{1+5}{4}=\\frac{6}{4}=\\frac32$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "work": "$x=-1$ lub $x=0$ lub $x=\\frac32$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=0$ lub $x=\\frac32$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis po wyciągnięciu przed nawias.",
+     "explain": "W każdym kawałku jest $2x$. Wyciągamy to przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2x(2x^2-x+3)=0$"
+      },
+      {
+       "text": "$2x(2x^2-x-3)=0$"
+      },
+      {
+       "text": "$2x(2x^2-x-6)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ pierwszy kawałek jest zerem?",
+     "explain": "Pierwszy kawałek: $2x$ jest zerem dla $x=0$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\Delta$?",
+     "explain": "$\\Delta=25$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi $\\sqrt\\Delta$?",
+     "explain": "Delta jest dodatnia, więc są **dwa** rozwiązania. Liczymy pierwiastek z delty.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile jest równe $x_1$ (z minusem przed pierwiastkiem)?",
+     "explain": "Liczymy pierwsze rozwiązanie. W liczniku jest minus pierwiastek.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile jest równe $x_2$ (z plusem przed pierwiastkiem)?",
+     "explain": "Liczymy drugie rozwiązanie. W liczniku jest plus pierwiastek.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1.5
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania. Zero też!",
+     "step": 7,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=\\frac32$"
+      },
+      {
+       "text": "$x=-1$ lub $x=0$ lub $x=\\frac32$"
+      },
+      {
+       "text": "$x=-\\frac32$ lub $x=0$ lub $x=1$"
+      },
+      {
+       "text": "$x=0$ lub $x=\\frac32$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2x(2x^2-x-3)=0$."
+    },
+    {
+     "points": 2,
+     "step": 7,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=0$ lub $x=\\frac32$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x³ − 2x² − 6x = 0",
+       "x przed nawias",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przed-nawias",
+    "iloczyn-zero",
+    "delta",
+    "pierwiastki"
+   ],
+   "note": "Zadanie własne na wymaganie III.5 podstawy programowej (równania wielomianowe)."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3-2x^2-9x+18=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x-2)-9(x-2)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x-2)(x^2-9)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-2=0$, więc $x=2$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-9=0$, czyli $x^2=9$, więc $x=-3$ lub $x=3$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-3$ lub $x=2$ lub $x=3$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=2$ lub $x=3$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x-2)+9(x-2)=0$"
+      },
+      {
+       "text": "$x^2(x-2)-9(x-2)=0$"
+      },
+      {
+       "text": "$x^2(x-2)-9(x+2)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-2)(x^2-9)=0$"
+      },
+      {
+       "text": "$(x-2)(x^2+9)=0$"
+      },
+      {
+       "text": "$(x+2)(x^2-9)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-2)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-9)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-3$ lub $x=2$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=-2$ lub $x=3$"
+      },
+      {
+       "text": "$x=2$ lub $x=3$"
+      },
+      {
+       "text": "$x=-3$ lub $x=3$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x-2)-9(x-2)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x-2)(x^2-9)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$ lub $x=2$ lub $x=3$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 2x² − 9x + 18 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+4x^2-x-4=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x+4)-1(x+4)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+4)(x^2-1)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+4=0$, więc $x=-4$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-4$ lub $x=-1$ lub $x=1$"
+    }
+   ],
+   "answer": "$x=-4$ lub $x=-1$ lub $x=1$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x+4)-1(x+4)=0$"
+      },
+      {
+       "text": "$x^2(x+4)+1(x+4)=0$"
+      },
+      {
+       "text": "$x^2(x+4)-1(x-4)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+4)(x^2-1)=0$"
+      },
+      {
+       "text": "$(x+4)(x^2+1)=0$"
+      },
+      {
+       "text": "$(x-4)(x^2-1)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+4)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=1$ lub $x=4$"
+      },
+      {
+       "text": "$x=-1$ lub $x=1$"
+      },
+      {
+       "text": "$x=-4$ lub $x=1$"
+      },
+      {
+       "text": "$x=-4$ lub $x=-1$ lub $x=1$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x+4)-1(x+4)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x+4)(x^2-1)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-4$ lub $x=-1$ lub $x=1$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 4x² − x − 4 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3-6x^2-4x+24=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x-6)-4(x-6)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x-6)(x^2-4)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-6=0$, więc $x=6$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-2$ lub $x=2$ lub $x=6$"
+    }
+   ],
+   "answer": "$x=-2$ lub $x=2$ lub $x=6$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x-6)-4(x-6)=0$"
+      },
+      {
+       "text": "$x^2(x-6)+4(x-6)=0$"
+      },
+      {
+       "text": "$x^2(x-6)-4(x+6)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-6)(x^2+4)=0$"
+      },
+      {
+       "text": "$(x+6)(x^2-4)=0$"
+      },
+      {
+       "text": "$(x-6)(x^2-4)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-6)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-4)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-6$ lub $x=-2$ lub $x=2$"
+      },
+      {
+       "text": "$x=2$ lub $x=6$"
+      },
+      {
+       "text": "$x=-2$ lub $x=6$"
+      },
+      {
+       "text": "$x=-2$ lub $x=2$ lub $x=6$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x-6)-4(x-6)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x-6)(x^2-4)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-2$ lub $x=2$ lub $x=6$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − 6x² − 4x + 24 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $3x^3+x^2-12x-4=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(3x+1)-4(3x+1)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(3x+1)(x^2-4)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$3x+1=0$, więc $x=-\\frac13$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-4=0$, czyli $x^2=4$, więc $x=-2$ lub $x=2$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-2$ lub $x=-\\frac13$ lub $x=2$"
+    }
+   ],
+   "answer": "$x=-2$ lub $x=-\\frac13$ lub $x=2$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(3x+1)+4(3x+1)=0$"
+      },
+      {
+       "text": "$x^2(3x+1)-4(3x-1)=0$"
+      },
+      {
+       "text": "$x^2(3x+1)-4(3x+1)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3x+1)(x^2+4)=0$"
+      },
+      {
+       "text": "$(3x+1)(x^2-4)=0$"
+      },
+      {
+       "text": "$(3x-1)(x^2-4)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(3x+1)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -0.3333333333333333,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-4)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-2$ lub $x=\\frac13$ lub $x=2$"
+      },
+      {
+       "text": "$x=-\\frac13$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=-\\frac13$ lub $x=2$"
+      },
+      {
+       "text": "$x=-2$ lub $x=2$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(3x+1)-4(3x+1)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(3x+1)(x^2-4)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-2$ lub $x=-\\frac13$ lub $x=2$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "3x³ + x² − 12x − 4 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $2x^3-3x^2-2x+3=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(2x-3)-1(2x-3)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(2x-3)(x^2-1)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$2x-3=0$, więc $x=\\frac32$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-1$ lub $x=1$ lub $x=\\frac32$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=1$ lub $x=\\frac32$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(2x-3)+1(2x-3)=0$"
+      },
+      {
+       "text": "$x^2(2x-3)-1(2x-3)=0$"
+      },
+      {
+       "text": "$x^2(2x-3)-1(2x+3)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(2x-3)(x^2+1)=0$"
+      },
+      {
+       "text": "$(2x-3)(x^2-1)=0$"
+      },
+      {
+       "text": "$(2x+3)(x^2-1)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(2x-3)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.5
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\frac32$ lub $x=-1$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=1$ lub $x=\\frac32$"
+      },
+      {
+       "text": "$x=1$ lub $x=\\frac32$"
+      },
+      {
+       "text": "$x=-1$ lub $x=\\frac32$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(2x-3)-1(2x-3)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(2x-3)(x^2-1)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=1$ lub $x=\\frac32$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "2x³ − 3x² − 2x + 3 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3-x^2+5x-5=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x-1)+5(x-1)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x-1)(x^2+5)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x-1=0$, więc $x=1$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+5=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=1$"
+    }
+   ],
+   "answer": "$x=1$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x-1)-5(x-1)=0$"
+      },
+      {
+       "text": "$x^2(x-1)+5(x-1)=0$"
+      },
+      {
+       "text": "$x^2(x-1)+5(x+1)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)(x^2+5)=0$"
+      },
+      {
+       "text": "$(x-1)(x^2-5)=0$"
+      },
+      {
+       "text": "$(x+1)(x^2+5)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x-1)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2+5)$?",
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\sqrt{5}$ lub $x=1$ lub $x=\\sqrt{5}$"
+      },
+      {
+       "text": "$x=1$"
+      },
+      {
+       "text": "$x=-1$"
+      },
+      {
+       "text": "$x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x-1)+5(x-1)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x-1)(x^2+5)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=1$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ − x² + 5x − 5 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+7x^2+4x+28=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x+7)+4(x+7)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+7)(x^2+4)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+7=0$, więc $x=-7$"
+    },
+    {
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "work": "$x^2+4=0$: brak rozwiązań"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-7$"
+    }
+   ],
+   "answer": "$x=-7$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x+7)+4(x+7)=0$"
+      },
+      {
+       "text": "$x^2(x+7)-4(x+7)=0$"
+      },
+      {
+       "text": "$x^2(x+7)+4(x-7)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+7)(x^2-4)=0$"
+      },
+      {
+       "text": "$(x-7)(x^2+4)=0$"
+      },
+      {
+       "text": "$(x+7)(x^2+4)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+7)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2+4)$?",
+     "explain": "Kwadrat plus liczba dodatnia **nigdy** nie da zera. Ten kawałek nic nie daje.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-7$"
+      },
+      {
+       "text": "$x=-7$ lub $x=-2$ lub $x=2$"
+      },
+      {
+       "text": "$x=7$"
+      },
+      {
+       "text": "$x=-2$ lub $x=2$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x+7)+4(x+7)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x+7)(x^2+4)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-7$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 7x² + 4x + 28 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "kwadrat-plus"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rozwiąż równanie $x^3+3x^2-5x-15=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(x+3)-5(x+3)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+3)(x^2-5)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+3=0$, więc $x=-3$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-5=0$, czyli $x^2=5$, więc $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-3$ lub $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+    }
+   ],
+   "answer": "$x=-3$ lub $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(x+3)+5(x+3)=0$"
+      },
+      {
+       "text": "$x^2(x+3)-5(x-3)=0$"
+      },
+      {
+       "text": "$x^2(x+3)-5(x+3)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+3)(x^2+5)=0$"
+      },
+      {
+       "text": "$(x-3)(x^2-5)=0$"
+      },
+      {
+       "text": "$(x+3)(x^2-5)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+3)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-5)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "ani jednego"
+      },
+      {
+       "text": "dwa"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\sqrt{5}$ lub $x=\\sqrt{5}$ lub $x=3$"
+      },
+      {
+       "text": "$x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+      },
+      {
+       "text": "$x=-3$ lub $x=\\sqrt{5}$"
+      },
+      {
+       "text": "$x=-3$ lub $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2(x+3)-5(x+3)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x+3)(x^2-5)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-3$ lub $x=-\\sqrt{5}$ lub $x=\\sqrt{5}$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "x³ + 3x² − 5x − 15 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Rozwiąż równanie $5x^3-2x^2=5x-2$.",
+   "solution": [
+    {
+     "explain": "Przenosimy wszystko na lewą stronę, żeby po prawej zostało $0$.",
+     "work": "$5x^3-2x^2-5x+2=0$"
+    },
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$x^2(5x-2)-1(5x-2)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(5x-2)(x^2-1)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$5x-2=0$, więc $x=\\frac25$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$x^2-1=0$, czyli $x^2=1$, więc $x=-1$ lub $x=1$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-1$ lub $x=\\frac25$ lub $x=1$"
+    }
+   ],
+   "answer": "$x=-1$ lub $x=\\frac25$ lub $x=1$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2(5x-2)+1(5x-2)=0$"
+      },
+      {
+       "text": "$x^2(5x-2)-1(5x+2)=0$"
+      },
+      {
+       "text": "$x^2(5x-2)-1(5x-2)=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(5x-2)(x^2+1)=0$"
+      },
+      {
+       "text": "$(5x-2)(x^2-1)=0$"
+      },
+      {
+       "text": "$(5x+2)(x^2-1)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(5x-2)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 0.4
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 5,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-1$ lub $x=-\\frac25$ lub $x=1$"
+      },
+      {
+       "text": "$x=\\frac25$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=1$"
+      },
+      {
+       "text": "$x=-1$ lub $x=\\frac25$ lub $x=1$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x^2(5x-2)-1(5x-2)=0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $(5x-2)(x^2-1)=0$."
+    },
+    {
+     "points": 3,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-1$ lub $x=\\frac25$ lub $x=1$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "5x³ − 2x² = 5x − 2",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 9. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Rozwiąż równanie $4x^3+8x^2-x-2=0$.",
+   "solution": [
+    {
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "work": "$4x^2(x+2)-1(x+2)=0$"
+    },
+    {
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "work": "$(x+2)(4x^2-1)=0$"
+    },
+    {
+     "explain": "Przyrównujemy nawias do zera.",
+     "work": "$x+2=0$, więc $x=-2$"
+    },
+    {
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "work": "$4x^2-1=0$, czyli $x^2=\\frac14$, więc $x=-\\frac12$ lub $x=\\frac12$"
+    },
+    {
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "work": "$x=-2$ lub $x=-\\frac12$ lub $x=\\frac12$"
+    }
+   ],
+   "answer": "$x=-2$ lub $x=-\\frac12$ lub $x=\\frac12$",
+   "guided": [
+    {
+     "question": "Wybierz dobry zapis dwóch par.",
+     "explain": "Dzielimy na dwie pary. Z każdej pary wyciągamy przed nawias to, co wspólne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4x^2(x+2)+1(x+2)=0$"
+      },
+      {
+       "text": "$4x^2(x+2)-1(x+2)=0$"
+      },
+      {
+       "text": "$4x^2(x+2)-1(x-2)=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki iloczyn powstaje?",
+     "explain": "W obu parach jest **ten sam** nawias. Wyciągamy go przed nawias.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+2)(4x^2-1)=0$"
+      },
+      {
+       "text": "$(x+2)(4x^2+1)=0$"
+      },
+      {
+       "text": "$(x-2)(4x^2-1)=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dla jakiego $x$ kawałek $(x+2)$ jest zerem?",
+     "explain": "Przyrównujemy nawias do zera.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile rozwiązań daje kawałek $(4x^2-1)$?",
+     "explain": "Tu jest kwadrat, więc wychodzą **dwie** liczby: z plusem i z minusem.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jedno"
+      },
+      {
+       "text": "dwa"
+      },
+      {
+       "text": "ani jednego"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wybierz wszystkie rozwiązania.",
+     "explain": "Zapisujemy wszystkie rozwiązania.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x=-\\frac12$ lub $x=\\frac12$ lub $x=2$"
+      },
+      {
+       "text": "$x=-\\frac12$ lub $x=\\frac12$"
+      },
+      {
+       "text": "$x=-2$ lub $x=-\\frac12$ lub $x=\\frac12$"
+      },
+      {
+       "text": "$x=-2$ lub $x=\\frac12$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $4x^2(x+2)-1(x+2)=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $(x+2)(4x^2-1)=0$."
+    },
+    {
+     "points": 3,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=-2$ lub $x=-\\frac12$ lub $x=\\frac12$."
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat rozwiązania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "4x³ + 8x² − x − 2 = 0",
+       "dwie pary",
+       "nawias · nawias = 0",
+       "x = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "pary",
+    "iloczyn-zero",
+    "dwa-pierwiastki"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 9. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "iloczyn-zero": {
+   "name": "Iloczyn równy zero",
+   "tex": "A\\cdot B=0\\ \\Rightarrow\\ A=0\\ \\text{lub}\\ B=0",
+   "note": "mnożenie daje zero tylko wtedy, gdy któryś kawałek jest zerem"
+  },
+  "kwadrat-plus": {
+   "name": "Kwadrat plus liczba",
+   "tex": "x^2+9>0",
+   "note": "kwadrat jest zerem albo dodatni. Po dodaniu liczby dodatniej **nigdy** nie będzie zera"
+  },
+  "dwa-pierwiastki": {
+   "name": "Kwadrat równy liczbie",
+   "tex": "x^2=a\\ \\Rightarrow\\ x=\\sqrt a\\ \\text{lub}\\ x=-\\sqrt a",
+   "note": "gdy $a>0$, są **dwie** liczby. Gdy $a<0$, nie ma żadnej"
+  },
+  "przed-nawias": {
+   "name": "x przed nawias",
+   "tex": "ax^2+bx=x(ax+b)",
+   "note": "gdy w każdym kawałku jest $x$, wyciągasz go przed nawias. Nie dziel przez $x$"
+  },
+  "pary": {
+   "name": "Dwie pary (grupowanie)",
+   "tex": "x^3+2x^2-9x-18=x^2(x+2)-9(x+2)",
+   "note": "cztery kawałki dzielisz na dwie pary. W obu musi zostać **ten sam** nawias"
+  },
+  "delta": {
+   "name": "Delta (karta CKE)",
+   "tex": "\\Delta=b^2-4ac",
+   "note": "liczba przy $x$ do kwadratu minus cztery razy $a$ razy $c$. Pilnuj znaków"
+  },
+  "pierwiastki": {
+   "name": "Rozwiązania równania kwadratowego (karta CKE)",
+   "tex": "x_1=\\frac{-b-\\sqrt{\\Delta}}{2a},\\quad x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}",
+   "note": "$\\Delta>0$: dwa rozwiązania. $\\Delta=0$: jedno, $x_0=\\frac{-b}{2a}$. $\\Delta<0$: brak"
+  }
+ }
+}

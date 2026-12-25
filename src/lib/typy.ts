@@ -80,7 +80,7 @@ export type KrzywaWykresu = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "wykres";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "waga" | "znaki" | "wykres";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -110,6 +110,10 @@ export type Panel = {
   wyr?: string[];
   /** Panel „liczby”: numery (od 0) wyróżnionych karteczek; same liczby są w `lines`. */
   wyroznione?: number[];
+  /** Panel „waga” (równanie): co leży na szalkach, "x" = pudełko, liczba = odważnik. */
+  waga?: { lewa: string[]; prawa: string[] };
+  /** Panel „znaki” (nierówność kwadratowa): parabola na osi x; `zera` = podpisy miejsc zerowych (0–2), `rozw` = zielona część nad albo pod osią, `pelne` = miejsca zerowe należą. */
+  znaki?: { ramiona: "gora" | "dol"; zera: string[]; rozw?: "nad" | "pod"; pelne?: boolean };
   /** Panel „os-liczbowa”: zakres osi i zaznaczone punkty. */
   min?: number;
   max?: number;
