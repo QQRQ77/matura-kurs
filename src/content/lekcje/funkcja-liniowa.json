@@ -1,0 +1,4117 @@
+{
+ "schemaVersion": 1,
+ "id": "funkcje-liniowa",
+ "title": "Funkcja liniowa: wzór, wykres, miejsce zerowe",
+ "module": {
+  "number": 5,
+  "title": "Funkcje"
+ },
+ "estimatedMinutes": 85,
+ "ckeRequirements": [
+  "V.5) interpretuje współczynniki występujące we wzorze funkcji liniowej",
+  "V.2) oblicza wartość funkcji zadanej wzorem algebraicznym"
+ ],
+ "examContext": "Funkcja liniowa jest w każdym arkuszu, zwykle w 1 lub 2 zadaniach. W maju 2026 były aż trzy takie pytania. Najczęściej chodzi o miejsce zerowe, znaki $a$ i $b$ albo o to, czy funkcja rośnie.",
+ "goals": [
+  "Narysujesz prostą z dwóch punktów.",
+  "Powiesz, co znaczą $a$ i $b$.",
+  "Ustalisz, czy funkcja rośnie, czy maleje.",
+  "Policzysz miejsce zerowe."
+ ],
+ "sections": [
+  {
+   "id": "wzor",
+   "title": "Co to jest funkcja liniowa?",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-wzor.svg",
+     "alt": "Pięć punktów na jednej prostej: 10, 15, 20, 25, 30 złotych.",
+     "caption": "Punkty układają się w linię prostą."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz w skarbonce $10$ zł. Co tydzień dorzucasz $5$ zł. Ile będzie po $x$ tygodniach?\n\n![Tabelka: tygodnie 0 do 4 i kwoty 10, 15, 20, 25, 30.](/rysunki/funkcje/s-funkcja-liniowa-skarb-1.svg \"Skarbonka: startujesz z 10 zł i co tydzień dorzucasz 5 zł.\")\n\nZapisujemy to jednym wzorem:\n\n$$\nf(x)=5x+10\n$$\n\n![Wzór f od x równa się 5x plus 10. Piątka to przyrost, dziesiątka to start.](/rysunki/funkcje/s-funkcja-liniowa-wzor-1.svg \"Dwie liczby mówią wszystko.\")\n\nKażda funkcja postaci $f(x)=ax+b$ to **funkcja liniowa**. Jej wykres to zawsze **prosta**.\n\nLiczba $a$ stoi **przy $x$**. Liczba $b$ stoi **sama**. Kolejność nie ma znaczenia: w $f(x)=7-2x$ jest $a=-2$ i $b=7$.",
+   "table": {
+    "headers": [
+     "Wzór",
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "$f(x)=3x-4$",
+      "$3$",
+      "$-4$"
+     ],
+     [
+      "$f(x)=7-2x$",
+      "$-2$",
+      "$7$"
+     ],
+     [
+      "$f(x)=x$",
+      "$1$",
+      "$0$"
+     ],
+     [
+      "$f(x)=6$",
+      "$0$",
+      "$6$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Skarbonka",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi funkcję liniową na skarbonce: kwota na start i stała wpłata co tydzień. Daj 3 historyjki, a ja układam wzór."
+    },
+    {
+     "label": "Szukam a i b",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wzory funkcji liniowych w różnej kolejności, także z ułamkami i minusami. Ja mówię, ile to a i b. 8 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "$a$ to liczba **przy $x$**, a $b$ to liczba **bez $x$**. Bierzesz je razem ze znakiem, który stoi przed nimi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynoszą $a$ i $b$ dla $f(x)=5-3x$?",
+     "options": [
+      "$a=5$, $b=-3$",
+      "$a=3$, $b=5$",
+      "$a=-3$, $b=5$",
+      "$a=5$, $b=3$"
+     ],
+     "answer": 2,
+     "explanation": "Przy $x$ stoi $-3$, a sama jest piątka."
+    },
+    {
+     "id": "q1-2",
+     "question": "Na starcie masz $20$ zł i co tydzień dokładasz $4$ zł. Który wzór pasuje?",
+     "options": [
+      "$f(x)=20x+4$",
+      "$f(x)=4x+20$",
+      "$f(x)=24x$",
+      "$f(x)=4x-20$"
+     ],
+     "answer": 1,
+     "explanation": "Co tydzień dochodzi $4$, więc czwórka stoi przy $x$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Który wzór **nie** jest funkcją liniową?",
+     "options": [
+      "$f(x)=x^2+1$",
+      "$f(x)=\\frac12x$",
+      "$f(x)=8-x$",
+      "$f(x)=-3$"
+     ],
+     "answer": 0,
+     "explanation": "W funkcji liniowej $x$ nie ma kwadratu."
+    }
+   ]
+  },
+  {
+   "id": "wykres",
+   "title": "Rysujemy prostą",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-wykres.svg",
+     "alt": "Prosta przez punkty (0, −1) i (2, 3).",
+     "caption": "Wykres funkcji $f(x)=2x-1$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Do narysowania prostej wystarczą **dwa punkty**. Weźmy $f(x)=2x-1$.\n\n1. Wybierz dwa łatwe $x$, na przykład $0$ i $2$.\n2. Policz wartości: $f(0)=-1$ i $f(2)=2\\cdot2-1=3$.\n3. Zaznacz punkty i połącz je linijką.\n\n![Prosta przez punkty (0, −1) i (2, 3).](/rysunki/funkcje/s-funkcja-liniowa-rys-1.svg \"Zaznaczasz dwa punkty i prowadzisz linijkę.\")\n\n**Skąd wiadomo, jak stroma jest prosta?** Mówi to $a$. Każdy krok w prawo to $a$ kratek w górę. Gdy $a$ jest ujemne, idziesz w dół.\n\n![Prosta i schodki: krok w prawo, dwa kroki w górę.](/rysunki/funkcje/s-funkcja-liniowa-schodki-1.svg \"Liczba a mówi, jakie są schody.\")\n\n**Gdzie prosta przecina oś $y$?** Na wysokości $b$. Tu $b=-1$, więc w punkcie $(0,-1)$.",
+   "table": {
+    "headers": [
+     "Liczba",
+     "Co widać na wykresie",
+     "Dla 2x-1"
+    ],
+    "rows": [
+     [
+      "$a$",
+      "o ile w górę na jeden krok w prawo",
+      "$2$ w górę"
+     ],
+     [
+      "$b$",
+      "wysokość na osi $y$",
+      "punkt $(0,-1)$"
+     ]
+    ]
+   },
+   "widget": "funkcja-prosta",
+   "aiPrompts": [
+    {
+     "label": "Rysuję z dwóch punktów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wzory funkcji liniowych. Ja liczę dwa punkty, a Ty sprawdzasz. Zacznij od łatwych, potem daj a ujemne."
+    },
+    {
+     "label": "Schodki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na schodach, co znaczy a = 3, a = −2 i a = 1/2. Potem pytaj, o ile zmieni się y po 4 krokach."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Prosta przecina oś $y$ zawsze w punkcie $(0,b)$. Liczbę $b$ odczytasz z wykresu bez liczenia."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "W jakim punkcie wykres $f(x)=-2x+5$ przecina oś $y$?",
+     "options": [
+      "$(5,0)$",
+      "$(0,-2)$",
+      "$(-2,5)$",
+      "$(0,5)$"
+     ],
+     "answer": 3,
+     "explanation": "Dla $x=0$ zostaje samo $b$, czyli $5$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Idziesz po wykresie $f(x)=3x+1$ jeden krok w prawo. Co się dzieje?",
+     "options": [
+      "idziesz $1$ w górę",
+      "idziesz $3$ w górę",
+      "idziesz $4$ w górę",
+      "idziesz $3$ w dół"
+     ],
+     "answer": 1,
+     "explanation": "$a=3$, więc każdy krok w prawo to $3$ w górę."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ile wynosi $b$?",
+     "sketch": {
+      "alt": "Wykres funkcji liniowej",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         1
+        ],
+        "y": [
+         -1,
+         3
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": 0,
+          "b": 0.5,
+          "c": 2
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-4$",
+      "$2$",
+      "$4$",
+      "$-2$"
+     ],
+     "answer": 1,
+     "explanation": "Prosta przecina oś $y$ na wysokości $2$."
+    }
+   ]
+  },
+  {
+   "id": "znak-a",
+   "title": "Rosnąca, malejąca, stała",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-znak-a.svg",
+     "alt": "Prosta rosnąca i prosta malejąca.",
+     "caption": "O kierunku decyduje tylko liczba $a$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czy trzeba rysować, żeby wiedzieć, czy funkcja rośnie? Nie! Wystarczy znak liczby $a$.\n\n![Trzy proste: rosnąca, malejąca i pozioma. Część 1 z 3.](/rysunki/funkcje/s-funkcja-liniowa-trzy-1.svg \"Patrzysz tylko na znak a.\")![Trzy proste: rosnąca, malejąca i pozioma. Część 2 z 3.](/rysunki/funkcje/s-funkcja-liniowa-trzy-2.svg)![Trzy proste: rosnąca, malejąca i pozioma. Część 3 z 3.](/rysunki/funkcje/s-funkcja-liniowa-trzy-3.svg)\n\n- $f(x)=4x-9$: $a=4$, plus, więc **rosnąca**,\n- $f(x)=3-x$: $a=-1$, minus, więc **malejąca**,\n- $f(x)=6$: nie ma $x$, więc $a=0$ i funkcja jest **stała**.\n\nLiczba $b$ nie ma tu nic do rzeczy. Ona tylko podnosi albo opuszcza prostą.\n\n![Cztery proste z różnymi znakami a i b. Część 1 z 4.](/rysunki/funkcje/s-funkcja-liniowa-cztery-1.svg \"Cztery możliwe układy znaków.\")![Cztery proste z różnymi znakami a i b. Część 2 z 4.](/rysunki/funkcje/s-funkcja-liniowa-cztery-2.svg)![Cztery proste z różnymi znakami a i b. Część 3 z 4.](/rysunki/funkcje/s-funkcja-liniowa-cztery-3.svg)![Cztery proste z różnymi znakami a i b. Część 4 z 4.](/rysunki/funkcje/s-funkcja-liniowa-cztery-4.svg)\n\n**Zadanie z literką.** Dla jakich $m$ funkcja $f(x)=(m-2)x+5$ jest rosnąca? Przy $x$ stoi $m-2$. Ma być dodatnie:\n\n$$\nm-2>0\\quad\\text{czyli}\\quad m>2\n$$",
+   "table": {
+    "headers": [
+     "Znak",
+     "Funkcja",
+     "Prosta"
+    ],
+    "rows": [
+     [
+      "$a>0$",
+      "rosnąca",
+      "idzie pod górę"
+     ],
+     [
+      "$a<0$",
+      "malejąca",
+      "idzie w dół"
+     ],
+     [
+      "$a=0$",
+      "stała",
+      "pozioma"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Szybki znak",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wzory funkcji liniowych, w tym typu 5 − 2x. Ja mówię: rosnąca, malejąca albo stała. 10 szybkich rund."
+    },
+    {
+     "label": "Funkcja z literką m",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dla jakich m funkcja f(x) = (m − 3)x + 1 jest rosnąca. Potem daj mi 3 podobne zadania po jednym."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$a>0$: **rosnąca**, $a<0$: **malejąca**, $a=0$: **stała**. Na karcie wzorów tego nie ma."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Funkcja $f(x)=8-x$ jest",
+     "options": [
+      "rosnąca",
+      "stała",
+      "raz rosnąca, raz malejąca",
+      "malejąca"
+     ],
+     "answer": 3,
+     "explanation": "Przy $x$ stoi $-1$, czyli $a<0$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Co wynika z rysunku?",
+     "sketch": {
+      "alt": "Wykres funkcji f(x)=ax+b",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -3,
+         3
+        ],
+        "y": [
+         -3,
+         3
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": 0,
+          "b": -0.5,
+          "c": -1
+         }
+        ],
+        "bezLiczb": true
+       }
+      ]
+     },
+     "options": [
+      "$a<0$ i $b>0$",
+      "$a>0$ i $b<0$",
+      "$a<0$ i $b<0$",
+      "$a>0$ i $b>0$"
+     ],
+     "answer": 2,
+     "explanation": "Prosta idzie w dół, więc $a<0$. Oś $y$ przecina pod zerem, więc $b<0$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Funkcja $f(x)=(m+4)x-1$ jest stała dla",
+     "options": [
+      "$m=4$",
+      "$m=-4$",
+      "$m=1$",
+      "$m=0$"
+     ],
+     "answer": 1,
+     "explanation": "Liczba przy $x$ ma być zerem: $m+4=0$."
+    }
+   ]
+  },
+  {
+   "id": "miejsce-zerowe",
+   "title": "Miejsce zerowe funkcji liniowej",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-miejsce-zerowe.svg",
+     "alt": "Prosta przecina oś x w 3.",
+     "caption": "W miejscu zerowym prosta przecina oś $x$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Miejsce zerowe to $x$, dla którego wynik jest zerem. Nie potrzebujesz żadnego gotowego wzoru. Przyrównaj funkcję do zera i rozwiąż równanie.\n\nPrzykład: $f(x)=2x-6$.\n\n![Kroki: 2x − 6 = 0, 2x = 6, x = 3.](/rysunki/funkcje/s-funkcja-liniowa-kroki-1.svg \"Zwykłe równanie w trzech krokach.\")\n\n![Prosta przecina oś x w punkcie (3, 0).](/rysunki/funkcje/s-funkcja-liniowa-zero-1.svg \"Miejsce zerowe: tu wysokość to 0.\")\n\n**Sprawdzenie:** $f(3)=2\\cdot3-6=0$. Zgadza się!\n\n**A kiedy $f(x)>0$?** Ta prosta rośnie. Przed trójką jest pod osią, a za trójką nad osią. Więc $f(x)>0$ dla $x>3$.",
+   "table": {
+    "headers": [
+     "Funkcja",
+     "Równanie",
+     "Miejsce zerowe"
+    ],
+    "rows": [
+     [
+      "$f(x)=2x-6$",
+      "$2x-6=0$",
+      "$3$"
+     ],
+     [
+      "$f(x)=-3x+12$",
+      "$-3x+12=0$",
+      "$4$"
+     ],
+     [
+      "$f(x)=5x$",
+      "$5x=0$",
+      "$0$"
+     ],
+     [
+      "$f(x)=7$",
+      "$7=0$, to nieprawda",
+      "nie ma"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Równanie do zera",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 funkcji liniowych, po jednej. Liczę miejsce zerowe, a Ty sprawdzasz każdy krok i pilnujesz znaków."
+    },
+    {
+     "label": "Miejsce zerowe a b",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, czym różni się miejsce zerowe od liczby b. Pokaż to na trzech prostych."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Miejsce zerowe: **przyrównaj wzór do zera**. Liczba $b$ to **nie** miejsce zerowe, tylko punkt na osi $y$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Miejsce zerowe funkcji $f(x)=4x+8$ to",
+     "options": [
+      "$-2$",
+      "$2$",
+      "$8$",
+      "$-8$"
+     ],
+     "answer": 0,
+     "explanation": "$4x=-8$, więc $x=-2$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Rozwiązujesz $-3x+12=0$. Co wychodzi po przeniesieniu $12$?",
+     "options": [
+      "$-3x=12$",
+      "$3x=-12$",
+      "$-3x=-12$",
+      "$x=9$"
+     ],
+     "answer": 2,
+     "explanation": "Przeniesiona liczba zmienia znak. Potem dzielisz przez $-3$ i masz $x=4$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Odczytaj miejsce zerowe.",
+     "sketch": {
+      "alt": "Wykres funkcji liniowej",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         1
+        ],
+        "y": [
+         -1,
+         3
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": 0,
+          "b": 0.5,
+          "c": 2
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2$",
+      "$4$",
+      "$-4$",
+      "$0$"
+     ],
+     "answer": 2,
+     "explanation": "Prosta przecina oś $x$ w $-4$. Dwójka to $b$, na osi $y$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: świeca, burza i termometr",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-ciekawostki.svg",
+     "alt": "Prosta malejąca od 20 do 0.",
+     "caption": "Wysokość świecy z godziny na godzinę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Świeca.** Ma $20$ cm i co godzinę traci $4$ cm. Wzór: $f(x)=-4x+20$. Miejsce zerowe to moment, w którym świeca zgaśnie.\n\n![Prosta malejąca od 20 cm do zera po 5 godzinach.](/rysunki/funkcje/s-funkcja-liniowa-swiecz-1.svg \"Tu a jest ujemne.\")\n\n**Burza.** Ile kilometrów stąd uderzył piorun?\n\n![Błysk, liczenie sekund, dzielenie przez 3, odległość burzy w kilometrach.](/rysunki/funkcje/s-funkcja-liniowa-burza-1.svg \"Dźwięk leci około 1 km w 3 sekundy.\")\n\nTo funkcja $f(x)=\\frac13x$. Zwykła prosta przez punkt $(0,0)$.\n\n**Fahrenheit.** W USA temperaturę podaje się inaczej. Zamiana to funkcja liniowa: $F=1{,}8C+32$. Woda zamarza przy $32$ stopniach Fahrenheita, bo $b=32$.",
+   "aiPrompts": [
+    {
+     "label": "Funkcje w domu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Znajdź 4 przykłady funkcji liniowej w domu: woda, prąd, świeca, telefon. Powiedz, co w każdym znaczy a i co znaczy b."
+    },
+    {
+     "label": "Celsjusz i Fahrenheit",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ćwicz ze mną zamianę stopni wzorem F = 1,8C + 32. Zacznij od 10, 20 i 100 stopni."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Świeca ma $18$ cm i co godzinę traci $3$ cm. Po ilu godzinach zgaśnie?",
+     "options": [
+      "$6$",
+      "$15$",
+      "$18$",
+      "$3$"
+     ],
+     "answer": 0,
+     "explanation": "$-3x+18=0$, więc $x=6$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Od błysku do grzmotu minęło $12$ sekund. Burza jest około",
+     "options": [
+      "$12$ km stąd",
+      "$36$ km stąd",
+      "$3$ km stąd",
+      "$4$ km stąd"
+     ],
+     "answer": 3,
+     "explanation": "$12:3=4$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Ile to $10$ stopni Celsjusza w skali Fahrenheita?",
+     "options": [
+      "$42$",
+      "$18$",
+      "$50$",
+      "$320$"
+     ],
+     "answer": 2,
+     "explanation": "$1{,}8\\cdot10+32=18+32=50$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-liniowa-pulapki.svg",
+     "alt": "a: kierunek i stromość; b: miejsce na osi y.",
+     "caption": "Dwie liczby, dwie różne role."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: a równe 5. Dobrze: a równe −2. Część 1 z 2.](/rysunki/funkcje/s-funkcja-liniowa-z1-1.svg \"Kolejność we wzorze potrafi zmylić.\")![Źle: a równe 5. Dobrze: a równe −2. Część 2 z 2.](/rysunki/funkcje/s-funkcja-liniowa-z1-2.svg)\n\n![Dwie takie same proste. Źle zaznaczony punkt na osi y, dobrze na osi x. Część 1 z 2.](/rysunki/funkcje/s-funkcja-liniowa-z2-1.svg \"Miejsce zerowe jest na osi x.\")![Dwie takie same proste. Źle zaznaczony punkt na osi y, dobrze na osi x. Część 2 z 2.](/rysunki/funkcje/s-funkcja-liniowa-z2-2.svg)\n\n1. **Pomylone $a$ i $b$.** Szukaj $x$: przy nim stoi $a$.\n2. **$b$ jako miejsce zerowe.** Punkt $(0,b)$ leży na osi $y$.\n3. **Zgubiony minus.** W $f(x)=-x+4$ jest $a=-1$, a nie $1$.\n4. **Zły znak po przeniesieniu.** Z $2x+6=0$ robi się $2x=-6$.\n5. **Stała funkcja uznana za rosnącą.** $f(x)=6$ to prosta pozioma.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$2x+6=0$, $2x=6$",
+      "$2x=-6$",
+      "zmiana znaku"
+     ],
+     [
+      "$3-x$ rośnie",
+      "$3-x$ maleje",
+      "$a=-1$"
+     ],
+     [
+      "$(b,0)$",
+      "$(0,b)$",
+      "$x$ jest zerem na osi $y$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi rozwiązania zadań o funkcji liniowej z typowymi błędami. Ja mówię, co jest źle. 6 przykładów."
+    },
+    {
+     "label": "Test z prostych",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja liniowa f(x) = ax + b: wykres, znaczenie liczb a i b, monotoniczność i miejsce zerowe. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: a i b, znak a, miejsce zerowe, przecięcie z osią y. Bez liczenia na kalkulatorze."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Która funkcja jest rosnąca?",
+     "options": [
+      "$f(x)=5-2x$",
+      "$f(x)=-5+2x$",
+      "$f(x)=-2$",
+      "$f(x)=-x$"
+     ],
+     "answer": 1,
+     "explanation": "Tylko tu przy $x$ stoi liczba dodatnia: $2$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Wykres $f(x)=3x-9$ przecina oś $x$ w punkcie",
+     "options": [
+      "$(0,-9)$",
+      "$(-9,0)$",
+      "$(-3,0)$",
+      "$(3,0)$"
+     ],
+     "answer": 3,
+     "explanation": "$3x-9=0$, więc $x=3$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Uczeń napisał: $4x+2=0$, więc $4x=2$, więc $x=\\frac12$. Gdzie jest błąd?",
+     "options": [
+      "źle podzielił",
+      "nie ma błędu",
+      "powinien wstawić $x=0$",
+      "nie zmienił znaku dwójki"
+     ],
+     "answer": 3,
+     "explanation": "Ma być $4x=-2$, czyli $x=-\\frac12$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Miejsce zerowe",
+   "problem": "Miejsce zerowe funkcji $f(x)=3x-12$ to",
+   "steps": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$3x-12=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$3x=12$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $3$.",
+     "work": "$x=4$"
+    }
+   ],
+   "answer": "$4$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Miejsce zerowe, gdy a jest ujemne",
+   "problem": "Miejsce zerowe funkcji $f(x)=-4x+10$ to",
+   "steps": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$-4x+10=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$-4x=-10$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-4$.",
+     "work": "$x=\\frac52$"
+    }
+   ],
+   "answer": "$\\frac52$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Punkty na obu osiach",
+   "problem": "Wykres funkcji $f(x)=-2x+8$ przecina osie układu współrzędnych w punktach",
+   "steps": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=8$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$-2x+8=0$, więc $x=4$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(4,\\ 0)$ i $(0,\\ 8)$"
+    }
+   ],
+   "answer": "$(4,\\ 0)$ i $(0,\\ 8)$",
+   "sketch": {
+    "alt": "Dwa punkty na osiach",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -2,
+        "c": 8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 0
+       },
+       {
+        "x": 0,
+        "y": 8
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Znaki z rysunku",
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie w dół i przecina oś y nad zerem.](/rysunki/funkcje/w-3762c9b67c.svg)\n\nWynika z tego, że",
+   "steps": [
+    {
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "work": "$a< 0$"
+    },
+    {
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "work": "$b> 0$"
+    }
+   ],
+   "answer": "$a< 0$ i $b> 0$",
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -1,
+        "c": 2
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Kiedy rosnąca?",
+   "problem": "Funkcja liniowa $f(x)=(3m-6)x+4$ jest rosnąca, gdy",
+   "steps": [
+    {
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "work": "$3m-6> 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$3m> 6$, więc $m> 2$"
+    }
+   ],
+   "answer": "$m> 2$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Kiedy malejąca?",
+   "problem": "Funkcja liniowa $f(x)=(-m+5)x-2$ jest malejąca, gdy",
+   "steps": [
+    {
+     "explain": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna.",
+     "work": "$-m+5< 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność. Dzielimy przez liczbę ujemną, więc odwracamy znak.",
+     "work": "$-m< -5$, więc $m> 5$"
+    }
+   ],
+   "answer": "$m> 5$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Pole trójkąta między prostą a osiami",
+   "problem": "Wykres funkcji $f(x)=-2x+6$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "steps": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $6$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$-2x+6=0$, więc $x=3$. Długość $3$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{3\\cdot 6}2=9$"
+    }
+   ],
+   "answer": "$9$",
+   "sketch": {
+    "alt": "Trójkąt",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -2,
+        "c": 6
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 0
+       },
+       {
+        "x": 0,
+        "y": 6
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=2x-14$ to",
+   "answer": 7,
+   "answerLatex": "$7$",
+   "explanation": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera: $2x-14=0$. Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak: $2x=14$. Dzielimy obie strony przez $2$: $x=7$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie pod górę i przecina oś y pod zerem.](/rysunki/funkcje/w-6463c7800c.svg)\n\nWynika z tego, że",
+   "options": {
+    "A": "$a> 0$ i $b> 0$",
+    "B": "$a> 0$ i $b< 0$",
+    "C": "$a< 0$ i $b> 0$",
+    "D": "$a< 0$ i $b< 0$"
+   },
+   "answer": "B",
+   "explanation": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne: $a> 0$. Patrzymy, gdzie prosta przecina oś $y$. To jest $b$: $b< 0$.",
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 1,
+        "c": -2
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem $f(x)=-3x+4$. Oblicz $f(5)$.",
+   "answer": -11,
+   "answerLatex": "$-11$",
+   "explanation": "Zamiast każdego $x$ wstawiamy $5$: $f(5)=-3\\cdot 5+4$. Najpierw mnożenie: $-15+4$. Na końcu dodajemy i odejmujemy: $f(5)=-11$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw liczbę za x",
+       "potęga, mnożenie",
+       "dodawanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(m-7)x+3$ jest rosnąca, gdy",
+   "options": {
+    "A": "$m> 7$",
+    "B": "$m< 7$",
+    "C": "$m> -7$",
+    "D": "$m< -7$"
+   },
+   "answer": "A",
+   "explanation": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia: $m-7> 0$. Rozwiązujemy nierówność: $m> 7$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=3x+6$ przecina osie układu współrzędnych w punktach",
+   "options": {
+    "A": "$(2,\\ 0)$ i $(0,\\ 6)$",
+    "B": "$(6,\\ 0)$ i $(0,\\ -2)$",
+    "C": "$(-2,\\ 0)$ i $(0,\\ -6)$",
+    "D": "$(-2,\\ 0)$ i $(0,\\ 6)$"
+   },
+   "answer": "D",
+   "explanation": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$: $f(0)=6$. Oś $x$: przyrównujemy wzór do zera: $3x+6=0$, więc $x=-2$. Zapisujemy oba punkty: $(-2,\\ 0)$ i $(0,\\ 6)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=-5x-15$ to",
+   "answer": -3,
+   "answerLatex": "$-3$",
+   "explanation": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera: $-5x-15=0$. Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak: $-5x=15$. Dzielimy obie strony przez $-5$: $x=-3$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Do wykresu funkcji $f(x)=2x-3$ należy punkt",
+   "options": {
+    "A": "$(5,\\ 4)$",
+    "B": "$(-4,\\ 5)$",
+    "C": "$(4,\\ 5)$",
+    "D": "$(4,\\ -5)$"
+   },
+   "answer": "C",
+   "explanation": "Punkt leży na wykresie, gdy po wstawieniu pierwszej liczby wychodzi druga. Sprawdzamy po kolei: $f(4)=2\\cdot 4-3=5$. Zgadza się tylko w jednym punkcie: $(4,\\ 5)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "punkt (x, y)",
+       "wstaw x do wzoru",
+       "czy wyszło y?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(2m+8)x-1$ jest malejąca, gdy",
+   "options": {
+    "A": "$m< -4$",
+    "B": "$m> -4$",
+    "C": "$m< 4$",
+    "D": "$m> 4$"
+   },
+   "answer": "A",
+   "explanation": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna: $2m+8< 0$. Rozwiązujemy nierówność: $2m< -8$, więc $m< -4$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=\\frac12x+3$ to",
+   "answer": -6,
+   "answerLatex": "$-6$",
+   "explanation": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera: $\\frac12x+3=0$. Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak: $\\frac12x=-3$. Dzielimy obie strony przez $\\frac12$, czyli mnożymy przez $2$: $x=-6$.",
+   "sketch": {
+    "alt": "Miejsce zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       1
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 0.5,
+        "c": 3
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie w dół i przecina oś y pod zerem.](/rysunki/funkcje/w-ddefa3f2c2.svg)\n\nWynika z tego, że",
+   "options": {
+    "A": "$a< 0$ i $b< 0$",
+    "B": "$a> 0$ i $b> 0$",
+    "C": "$a> 0$ i $b< 0$",
+    "D": "$a< 0$ i $b> 0$"
+   },
+   "answer": "A",
+   "explanation": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne: $a< 0$. Patrzymy, gdzie prosta przecina oś $y$. To jest $b$: $b< 0$.",
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       1
+      ],
+      "y": [
+       -2,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -2,
+        "c": -1
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(m+6)x+2$ jest stała. Oblicz $m$.",
+   "answer": -6,
+   "answerLatex": "$-6$",
+   "explanation": "Funkcja jest stała, gdy liczba przy $x$ to $0$: $m+6=0$. Rozwiązujemy równanie: $m=-6$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "stała: ma być 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=-x+5$ przecina osie układu współrzędnych w punktach",
+   "options": {
+    "A": "$(-5,\\ 0)$ i $(0,\\ 5)$",
+    "B": "$(5,\\ 0)$ i $(0,\\ -5)$",
+    "C": "$(5,\\ 0)$ i $(0,\\ 5)$",
+    "D": "$(-1,\\ 0)$ i $(0,\\ 5)$"
+   },
+   "answer": "C",
+   "explanation": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$: $f(0)=5$. Oś $x$: przyrównujemy wzór do zera: $-x+5=0$, więc $x=5$. Zapisujemy oba punkty: $(5,\\ 0)$ i $(0,\\ 5)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=4x-6$ to",
+   "answer": 1.5,
+   "answerLatex": "$\\frac32$",
+   "explanation": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera: $4x-6=0$. Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak: $4x=6$. Dzielimy obie strony przez $4$: $x=\\frac32$.",
+   "sketch": {
+    "alt": "Miejsce zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -7,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 4,
+        "c": -6
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie pod górę i przecina oś y nad zerem.](/rysunki/funkcje/w-4920304a3c.svg)\n\nWynika z tego, że",
+   "options": {
+    "A": "$a> 0$ i $b< 0$",
+    "B": "$a> 0$ i $b> 0$",
+    "C": "$a< 0$ i $b> 0$",
+    "D": "$a< 0$ i $b< 0$"
+   },
+   "answer": "B",
+   "explanation": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne: $a> 0$. Patrzymy, gdzie prosta przecina oś $y$. To jest $b$: $b> 0$.",
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       1
+      ],
+      "y": [
+       -1,
+       2
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 2,
+        "c": 1
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=2x+8$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $8$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$2x+8=0$, więc $x=-4$. Długość $4$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{4\\cdot 8}2=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $2x+8=0$, więc $x=-4$. Długość $4$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=-3x+9$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=9$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$-3x+9=0$, więc $x=3$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(3,\\ 0)$ i $(0,\\ 9)$"
+    }
+   ],
+   "answer": "$(3,\\ 0)$ i $(0,\\ 9)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-3x+9=0$, więc $x=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3,\\ 0)$ i $(0,\\ 9)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ 0)$ i $(0,\\ 9)$"
+      },
+      {
+       "text": "$(9,\\ 0)$ i $(0,\\ 3)$"
+      },
+      {
+       "text": "$(3,\\ 0)$ i $(0,\\ 9)$"
+      },
+      {
+       "text": "$(3,\\ 0)$ i $(0,\\ -9)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=-x+6$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $6$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$-x+6=0$, więc $x=6$. Długość $6$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{6\\cdot 6}2=18$"
+    }
+   ],
+   "answer": "$18$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-x+6=0$, więc $x=6$. Długość $6$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=6x-18$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$6x-18=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$6x=18$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $6$.",
+     "work": "$x=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6x=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $6$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=-2x+14$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$-2x+14=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$-2x=-14$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-2$.",
+     "work": "$x=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-2x=-14$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -14
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $-2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=5x+20$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$5x+20=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$5x=-20$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $5$.",
+     "work": "$x=-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5x=-20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -20
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $5$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "ax + b = 0",
+       "przenieś b",
+       "podziel przez a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=\\frac13x-2$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$\\frac13x-2=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$\\frac13x=2$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $\\frac13$, czyli mnożymy przez $3$.",
+     "work": "$x=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac13x=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $\\frac13$, czyli mnożymy przez $3$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsce zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 0.3333,
+        "c": -2
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=-4x-2$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$-4x-2=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$-4x=2$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $-4$.",
+     "work": "$x=-\\frac12$"
+    }
+   ],
+   "answer": "$-\\frac12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-4x=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $-4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -0.5
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsce zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       1
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -4,
+        "c": -2
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Miejsce zerowe funkcji $f(x)=8x-4$ to",
+   "solution": [
+    {
+     "explain": "W miejscu zerowym wartość to $0$. Przyrównujemy wzór do zera.",
+     "work": "$8x-4=0$"
+    },
+    {
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "work": "$8x=4$"
+    },
+    {
+     "explain": "Dzielimy obie strony przez $8$.",
+     "work": "$x=\\frac12$"
+    }
+   ],
+   "answer": "$\\frac12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8x=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co jest po prawej stronie, gdy zostawisz po lewej tylko $x$ z jego liczbą?",
+     "explain": "Przenosimy liczbę bez $x$ na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Dzielimy obie strony przez $8$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.5
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsce zerowe",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       2
+      ],
+      "y": [
+       -5,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 8,
+        "c": -4
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa-zero",
+    "miejsce-zerowe"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 13.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=2x-10$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=-10$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$2x-10=0$, więc $x=5$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(5,\\ 0)$ i $(0,\\ -10)$"
+    }
+   ],
+   "answer": "$(5,\\ 0)$ i $(0,\\ -10)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2x-10=0$, więc $x=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(5,\\ 0)$ i $(0,\\ -10)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -10
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-5,\\ 0)$ i $(0,\\ -10)$"
+      },
+      {
+       "text": "$(5,\\ 0)$ i $(0,\\ -10)$"
+      },
+      {
+       "text": "$(-10,\\ 0)$ i $(0,\\ 5)$"
+      },
+      {
+       "text": "$(5,\\ 0)$ i $(0,\\ 10)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty przecięcia prostej z osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=-4x+12$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=12$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$-4x+12=0$, więc $x=3$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(3,\\ 0)$ i $(0,\\ 12)$"
+    }
+   ],
+   "answer": "$(3,\\ 0)$ i $(0,\\ 12)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-4x+12=0$, więc $x=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(3,\\ 0)$ i $(0,\\ 12)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3,\\ 0)$ i $(0,\\ 12)$"
+      },
+      {
+       "text": "$(-3,\\ 0)$ i $(0,\\ 12)$"
+      },
+      {
+       "text": "$(12,\\ 0)$ i $(0,\\ 3)$"
+      },
+      {
+       "text": "$(3,\\ 0)$ i $(0,\\ -12)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty przecięcia prostej z osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=\\frac12x+4$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=4$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$\\frac12x+4=0$, więc $x=-8$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(-8,\\ 0)$ i $(0,\\ 4)$"
+    }
+   ],
+   "answer": "$(-8,\\ 0)$ i $(0,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac12x+4=0$, więc $x=-8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-8,\\ 0)$ i $(0,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(8,\\ 0)$ i $(0,\\ 4)$"
+      },
+      {
+       "text": "$(4,\\ 0)$ i $(0,\\ -8)$"
+      },
+      {
+       "text": "$(-8,\\ 0)$ i $(0,\\ 4)$"
+      },
+      {
+       "text": "$(-8,\\ 0)$ i $(0,\\ -4)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty przecięcia prostej z osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=5x+15$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=15$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$5x+15=0$, więc $x=-3$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(-3,\\ 0)$ i $(0,\\ 15)$"
+    }
+   ],
+   "answer": "$(-3,\\ 0)$ i $(0,\\ 15)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5x+15=0$, więc $x=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ 0)$ i $(0,\\ 15)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3,\\ 0)$ i $(0,\\ 15)$"
+      },
+      {
+       "text": "$(-3,\\ 0)$ i $(0,\\ 15)$"
+      },
+      {
+       "text": "$(15,\\ 0)$ i $(0,\\ -3)$"
+      },
+      {
+       "text": "$(-3,\\ 0)$ i $(0,\\ -15)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty przecięcia prostej z osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f(x)=-x-7$ przecina osie układu współrzędnych w punktach",
+   "solution": [
+    {
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "work": "$f(0)=-7$"
+    },
+    {
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "work": "$-x-7=0$, więc $x=-7$"
+    },
+    {
+     "explain": "Zapisujemy oba punkty.",
+     "work": "$(-7,\\ 0)$ i $(0,\\ -7)$"
+    }
+   ],
+   "answer": "$(-7,\\ 0)$ i $(0,\\ -7)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-x-7=0$, więc $x=-7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-7,\\ 0)$ i $(0,\\ -7)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Na jakiej wysokości prosta przecina oś $y$?",
+     "explain": "Oś $y$: wstawiamy $x=0$. Wychodzi liczba $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "W jakim $x$ prosta przecina oś $x$?",
+     "explain": "Oś $x$: przyrównujemy wzór do zera.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Które to punkty?",
+     "explain": "Zapisujemy oba punkty.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(7,\\ 0)$ i $(0,\\ -7)$"
+      },
+      {
+       "text": "$(-7,\\ 0)$ i $(0,\\ 7)$"
+      },
+      {
+       "text": "$(-1,\\ 0)$ i $(0,\\ -7)$"
+      },
+      {
+       "text": "$(-7,\\ 0)$ i $(0,\\ -7)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "oś y: x = 0",
+       "oś x: y = 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty przecięcia prostej z osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(2m-10)x+7$ jest rosnąca, gdy",
+   "solution": [
+    {
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "work": "$2m-10> 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$2m> 10$, więc $m> 5$"
+    }
+   ],
+   "answer": "$m> 5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2m-10> 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $m> 5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2m-10> 0$"
+      },
+      {
+       "text": "$2m-10< 0$"
+      },
+      {
+       "text": "$2m-10> 7$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jakie ma być $m$?",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m> 5$"
+      },
+      {
+       "text": "$m< 5$"
+      },
+      {
+       "text": "$m> -5$"
+      },
+      {
+       "text": "$m< -5$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(m+9)x-4$ jest malejąca, gdy",
+   "solution": [
+    {
+     "explain": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna.",
+     "work": "$m+9< 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$m< -9$"
+    }
+   ],
+   "answer": "$m< -9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $m+9< 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $m< -9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m+9> 0$"
+      },
+      {
+       "text": "$m+9< 0$"
+      },
+      {
+       "text": "$m+9< -4$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jakie ma być $m$?",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m< -9$"
+      },
+      {
+       "text": "$m> -9$"
+      },
+      {
+       "text": "$m< 9$"
+      },
+      {
+       "text": "$m> 9$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(-2m+6)x+1$ jest rosnąca, gdy",
+   "solution": [
+    {
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "work": "$-2m+6> 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność. Dzielimy przez liczbę ujemną, więc odwracamy znak.",
+     "work": "$-2m> -6$, więc $m< 3$"
+    }
+   ],
+   "answer": "$m< 3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-2m+6> 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $m< 3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-2m+6< 0$"
+      },
+      {
+       "text": "$-2m+6> 0$"
+      },
+      {
+       "text": "$-2m+6> 1$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jakie ma być $m$?",
+     "explain": "Rozwiązujemy nierówność. Dzielimy przez liczbę ujemną, więc odwracamy znak.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m< 3$"
+      },
+      {
+       "text": "$m> 3$"
+      },
+      {
+       "text": "$m< -3$"
+      },
+      {
+       "text": "$m> -3$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(-3m-12)x+5$ jest malejąca, gdy",
+   "solution": [
+    {
+     "explain": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna.",
+     "work": "$-3m-12< 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność. Dzielimy przez liczbę ujemną, więc odwracamy znak.",
+     "work": "$-3m< 12$, więc $m> -4$"
+    }
+   ],
+   "answer": "$m> -4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-3m-12< 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $m> -4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Funkcja jest malejąca, gdy liczba przy $x$ jest ujemna.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-3m-12> 0$"
+      },
+      {
+       "text": "$-3m-12< 5$"
+      },
+      {
+       "text": "$-3m-12< 0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jakie ma być $m$?",
+     "explain": "Rozwiązujemy nierówność. Dzielimy przez liczbę ujemną, więc odwracamy znak.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m> -4$"
+      },
+      {
+       "text": "$m< -4$"
+      },
+      {
+       "text": "$m> 4$"
+      },
+      {
+       "text": "$m< 4$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(4m-2)x+3$ jest rosnąca, gdy",
+   "solution": [
+    {
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "work": "$4m-2> 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$4m> 2$, więc $m> \\frac12$"
+    }
+   ],
+   "answer": "$m> \\frac12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $4m-2> 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $m> \\frac12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Funkcja jest rosnąca, gdy liczba przy $x$ jest dodatnia.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4m-2< 0$"
+      },
+      {
+       "text": "$4m-2> 3$"
+      },
+      {
+       "text": "$4m-2> 0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jakie ma być $m$?",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$m< \\frac12$"
+      },
+      {
+       "text": "$m> -\\frac12$"
+      },
+      {
+       "text": "$m> \\frac12$"
+      },
+      {
+       "text": "$m< -\\frac12$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "rosnąca: większa od 0",
+       "malejąca: mniejsza od 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja liniowa $f(x)=(5m-10)x+6$ jest stała. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Funkcja jest stała, gdy liczba przy $x$ to $0$.",
+     "work": "$5m-10=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$m=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5m-10=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Funkcja jest stała, gdy liczba przy $x$ to $0$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5m-10=0$"
+      },
+      {
+       "text": "$5m-10=1$"
+      },
+      {
+       "text": "$5m-10=6$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "liczba przy x",
+       "stała: ma być 0"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=x+4$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $4$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$x+4=0$, więc $x=-4$. Długość $4$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{4\\cdot 4}2=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $x+4=0$, więc $x=-4$. Długość $4$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąt ograniczony prostą i osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=-2x+10$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $10$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$-2x+10=0$, więc $x=5$. Długość $5$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{5\\cdot 10}2=25$"
+    }
+   ],
+   "answer": "$25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-2x+10=0$, więc $x=5$. Długość $5$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąt ograniczony prostą i osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=3x-12$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $12$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$3x-12=0$, więc $x=4$. Długość $4$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{4\\cdot 12}2=24$"
+    }
+   ],
+   "answer": "$24$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $3x-12=0$, więc $x=4$. Długość $4$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąt ograniczony prostą i osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=-\\frac12x+5$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $5$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$-\\frac12x+5=0$, więc $x=10$. Długość $10$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{10\\cdot 5}2=25$"
+    }
+   ],
+   "answer": "$25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-\\frac12x+5=0$, więc $x=10$. Długość $10$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąt ograniczony prostą i osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Wykres funkcji $f(x)=4x+8$ i obie osie układu współrzędnych ograniczają trójkąt. Oblicz jego pole.",
+   "solution": [
+    {
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "work": "długość $8$"
+    },
+    {
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "work": "$4x+8=0$, więc $x=-2$. Długość $2$"
+    },
+    {
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "work": "$\\frac{2\\cdot 8}2=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: długość $8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $4x+8=0$, więc $x=-2$. Długość $2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaką długość ma bok na osi $y$?",
+     "explain": "Jeden bok leży na osi $y$: od zera do $b$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Jaką długość ma bok na osi $x$?",
+     "explain": "Drugi bok leży na osi $x$: od zera do miejsca zerowego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Trójkąt jest prostokątny. Mnożymy boki i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "bok na osi y",
+       "bok na osi x",
+       "pole: razy i na pół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "liniowa",
+    "liniowa-zero"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąt ograniczony prostą i osiami. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie pod górę i przecina oś y nad zerem.](/rysunki/funkcje/w-34b8c6dacf.svg)\n\nWynika z tego, że",
+   "solution": [
+    {
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "work": "$a> 0$"
+    },
+    {
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "work": "$b> 0$"
+    }
+   ],
+   "answer": "$a> 0$ i $b> 0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a> 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a> 0$ i $b> 0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki znak ma $a$?",
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Co wynika z rysunku?",
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a> 0$ i $b< 0$"
+      },
+      {
+       "text": "$a> 0$ i $b> 0$"
+      },
+      {
+       "text": "$a< 0$ i $b> 0$"
+      },
+      {
+       "text": "$a< 0$ i $b< 0$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       1
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 0.5,
+        "c": 2
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie pod górę i przecina oś y pod zerem.](/rysunki/funkcje/w-1adf5cd7af.svg)\n\nWynika z tego, że",
+   "solution": [
+    {
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "work": "$a> 0$"
+    },
+    {
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "work": "$b< 0$"
+    }
+   ],
+   "answer": "$a> 0$ i $b< 0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a> 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a> 0$ i $b< 0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki znak ma $a$?",
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "dodatni"
+      },
+      {
+       "text": "ujemny"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Co wynika z rysunku?",
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a> 0$ i $b< 0$"
+      },
+      {
+       "text": "$a> 0$ i $b> 0$"
+      },
+      {
+       "text": "$a< 0$ i $b> 0$"
+      },
+      {
+       "text": "$a< 0$ i $b< 0$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       2
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": 3,
+        "c": -2
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres funkcji liniowej $f(x)=ax+b$.\n\n![Prosta w układzie współrzędnych bez podziałki: idzie w dół i przecina oś y nad zerem.](/rysunki/funkcje/w-c8d6dda453.svg)\n\nWynika z tego, że",
+   "solution": [
+    {
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "work": "$a< 0$"
+    },
+    {
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "work": "$b> 0$"
+    }
+   ],
+   "answer": "$a< 0$ i $b> 0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a< 0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a< 0$ i $b> 0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki znak ma $a$?",
+     "explain": "Patrzymy od lewej do prawej. Pod górę: $a$ dodatnie. W dół: $a$ ujemne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ujemny"
+      },
+      {
+       "text": "dodatni"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Co wynika z rysunku?",
+     "explain": "Patrzymy, gdzie prosta przecina oś $y$. To jest $b$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a> 0$ i $b> 0$"
+      },
+      {
+       "text": "$a> 0$ i $b< 0$"
+      },
+      {
+       "text": "$a< 0$ i $b> 0$"
+      },
+      {
+       "text": "$a< 0$ i $b< 0$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ta sama prosta",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0,
+        "b": -2,
+        "c": 3
+       }
+      ],
+      "bezLiczb": true
+     }
+    ]
+   },
+   "formulas": [
+    "znak-a",
+    "liniowa"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $(4,\\ 5)$ należy do wykresu funkcji $f(x)=ax-7$. Oblicz $a$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy $4$ za $x$. Ma wyjść $5$.",
+     "work": "$4a-7=5$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$a=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $4a-7=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy $4$ za $x$. Ma wyjść $5$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4a-7=4$"
+      },
+      {
+       "text": "$4a-7=5$"
+      },
+      {
+       "text": "$4a-7=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw x i y punktu",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba we wzorze z punktu na wykresie. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $(3,\\ 1)$ należy do wykresu funkcji $f(x)=-2x+b$. Oblicz $b$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy $3$ za $x$. Ma wyjść $1$.",
+     "work": "$-6+b=1$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$b=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-6+b=1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy $3$ za $x$. Ma wyjść $1$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-6+b=1$"
+      },
+      {
+       "text": "$-6+b=3$"
+      },
+      {
+       "text": "$-6+b=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw x i y punktu",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba we wzorze z punktu na wykresie. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $(-2,\\ 0)$ należy do wykresu funkcji $f(x)=ax+6$. Oblicz $a$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy $-2$ za $x$. Ma wyjść $0$.",
+     "work": "$-2a+6=0$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$a=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-2a+6=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy $-2$ za $x$. Ma wyjść $0$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-2a+6=0$"
+      },
+      {
+       "text": "$-2a+6=-2$"
+      },
+      {
+       "text": "$-2a+6=1$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw x i y punktu",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba we wzorze z punktu na wykresie. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $(-1,\\ -8)$ należy do wykresu funkcji $f(x)=5x+b$. Oblicz $b$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy $-1$ za $x$. Ma wyjść $-8$.",
+     "work": "$-5+b=-8$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$b=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-5+b=-8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy $-1$ za $x$. Ma wyjść $-8$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-5+b=-1$"
+      },
+      {
+       "text": "$-5+b=0$"
+      },
+      {
+       "text": "$-5+b=-8$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw x i y punktu",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba we wzorze z punktu na wykresie. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $(6,\\ 5)$ należy do wykresu funkcji $f(x)=ax+2$. Oblicz $a$.",
+   "solution": [
+    {
+     "explain": "Wstawiamy $6$ za $x$. Ma wyjść $5$.",
+     "work": "$6a+2=5$"
+    },
+    {
+     "explain": "Rozwiązujemy równanie.",
+     "work": "$a=\\frac12$"
+    }
+   ],
+   "answer": "$\\frac12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $6a+2=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy $6$ za $x$. Ma wyjść $5$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$6a+2=6$"
+      },
+      {
+       "text": "$6a+2=5$"
+      },
+      {
+       "text": "$6a+2=0$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Rozwiązujemy równanie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wstaw x i y punktu",
+       "rozwiąż równanie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba we wzorze z punktu na wykresie. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "liniowa": {
+   "name": "Funkcja liniowa",
+   "tex": "f(x)=ax+b",
+   "note": "$a$ mówi, o ile wykres idzie w górę na każdy krok w prawo. $b$ to miejsce, w którym prosta przecina oś $y$: punkt $(0,b)$"
+  },
+  "znak-a": {
+   "name": "Znak liczby $a$",
+   "tex": "a>0\\ \\text{rosnąca},\\quad a<0\\ \\text{malejąca},\\quad a=0\\ \\text{stała}",
+   "note": "dotyczy funkcji liniowej. Plus: pod górę. Minus: w dół"
+  },
+  "liniowa-zero": {
+   "name": "Miejsce zerowe funkcji liniowej",
+   "tex": "ax+b=0\\ \\Rightarrow\\ x=-\\frac ba",
+   "note": "nie musisz pamiętać gotowego wzoru: przyrównaj $ax+b$ do zera i rozwiąż równanie"
+  },
+  "miejsce-zerowe": {
+   "name": "Miejsce zerowe",
+   "tex": "f(x)=0",
+   "note": "taki $x$, dla którego wartość to $0$. Na wykresie: miejsce, w którym linia dotyka osi $x$ albo ją przecina"
+  },
+  "wartosc": {
+   "name": "Wartość funkcji",
+   "tex": "f(\\text{liczba})",
+   "note": "w miejsce każdego $x$ wstaw tę liczbę (ujemną w nawiasie) i policz. $f(x)=x^2+1$: $f(-3)=(-3)^2+1=10$"
+  },
+  "punkt": {
+   "name": "Punkt na wykresie",
+   "tex": "P=(x,\\,y)\\iff f(x)=y",
+   "note": "punkt leży na wykresie, gdy po wstawieniu pierwszej liczby wychodzi druga"
+  }
+ }
+}

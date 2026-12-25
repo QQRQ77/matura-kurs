@@ -60,9 +60,27 @@ export type WierszMiejsc = {
   result?: string;
 };
 
+/** Krzywa panelu „wykres”: linia przez punkty `pts` (`gladka` = zaokrąglona) albo wzór `fn`:
+ *  kwadratowa ax²+bx+c (prosta, gdy a = 0), wykladnicza b·aˣ+c, odwrotna a/x, log = logarytm o podstawie a. */
+export type KrzywaWykresu = {
+  pts?: number[][];
+  gladka?: boolean;
+  fn?: "kwadratowa" | "wykladnicza" | "odwrotna" | "log";
+  a?: number;
+  b?: number;
+  c?: number;
+  /** Przedział, na którym rysujemy wzór. */
+  od?: number;
+  do?: number;
+  /** Lewy i prawy koniec: „p” pełna kropka, „o” pusta, „-” bez kropki (domyślnie „pp”). */
+  konce?: string;
+  color?: string;
+  dash?: boolean;
+};
+
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "wykres";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -99,6 +117,21 @@ export type Panel = {
   /** Panel „przedzialy”: osie jedna pod drugą (każda z przedziałami) i podpisane wartości na osi. */
   bands?: PasekPrzedzialow[];
   ticks?: (number | { x: number; label: string })[];
+  /** Panel „wykres”: zakres osi, co ile działek podpis i siatka (kx, ky), rozciągnięcie w pionie (sy). */
+  x?: number[];
+  y?: number[];
+  kx?: number;
+  ky?: number;
+  sy?: number;
+  krzywe?: KrzywaWykresu[];
+  punkty?: { x: number; y: number; label?: string; color?: string; pusty?: boolean; poz?: "g" | "d" | "p" | "l" }[];
+  /** Panel „wykres”: proste pionowe (`x`) i poziome (`y`), domyślnie przerywane; od–do ogranicza ich długość. */
+  linie?: { x?: number; y?: number; od?: number; do?: number; label?: string; color?: string; ciagla?: boolean }[];
+  /** Panel „wykres”: zaznaczony kawałek osi x (albo osi y). */
+  pasma?: { od: number; do: number; os?: "x" | "y"; color?: string }[];
+  nazwa?: { x: number; y: number; label: string };
+  bezSiatki?: boolean;
+  bezLiczb?: boolean;
   /** Panel „bryla”: graniastosłup, ostrosłup albo figura płaska (rysunek z danych, src/lib/bryly3d.ts). */
   solid?: RodzajBryly;
   a?: number;

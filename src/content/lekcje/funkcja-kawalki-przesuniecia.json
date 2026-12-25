@@ -1,0 +1,4736 @@
+{
+ "schemaVersion": 1,
+ "id": "funkcje-kawalki-przesuniecia",
+ "title": "Wzór przedziałami i przesuwanie wykresu",
+ "module": {
+  "number": 5,
+  "title": "Funkcje"
+ },
+ "estimatedMinutes": 85,
+ "ckeRequirements": [
+  "V.1) określa funkcje jako jednoznaczne przyporządkowanie za pomocą opisu słownego, tabeli, wykresu, wzoru (także różnymi wzorami na różnych przedziałach)",
+  "V.2) oblicza wartość funkcji zadanej wzorem algebraicznym",
+  "V.12) na podstawie wykresu funkcji $y=f(x)$ szkicuje wykresy funkcji $y=f(x-a)$, $y=f(x)+b$"
+ ],
+ "examContext": "Oba typy zadań pojawiają się na maturze jako krótkie zadania za 1 punkt. Trzeba znać tylko jedną zasadę na każdy z nich.",
+ "goals": [
+  "Wybierzesz właściwy wzór, gdy funkcja jest dana przedziałami.",
+  "Narysujesz i odczytasz wykres złożony z kawałków.",
+  "Powiesz, w którą stronę przesuwa się wykres.",
+  "Zapiszesz wzór funkcji po przesunięciu."
+ ],
+ "sections": [
+  {
+   "id": "dwa-wzory",
+   "title": "Jedna funkcja, kilka wzorów",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-dwa-wzory.svg",
+     "alt": "Wykres z dwóch kawałków: do 1 prosta idzie w górę, od 1 w dół.",
+     "caption": "Do $x=1$ działa jeden wzór, dalej drugi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem jedna zasada nie wystarcza. Bilet do parku: dzieci płacą inaczej niż dorośli.\n\n![Rozgałęzienie: młodsi niż 16 lat płacą 10 zł, reszta 25 zł.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-szatnia-1.svg \"Najpierw pytanie o wiek, potem cena.\")\n\nTak samo działa funkcja **określona przedziałami**. Ma kilka wzorów, a obok każdego jest **warunek**: kiedy go używać.\n\n$$\nf(x)=\\begin{cases}2x+1&\\text{dla }x\\le1\\\\-x+5&\\text{dla }x>1\\end{cases}\n$$\n\nCzytamy to tak: gdy $x$ jest najwyżej $1$, licz $2x+1$. Gdy $x$ jest większe od $1$, licz $-x+5$.\n\n**Policzmy $f(4)$.** Czy $4\\le1$? Nie. Czy $4>1$? Tak! Bierzemy drugi wzór:\n\n$$\nf(4)=-4+5=1\n$$\n\n**Policzmy $f(1)$.** Tu trzeba uważać. Jedynka spełnia $x\\le1$, więc pierwszy wzór: $f(1)=2\\cdot1+1=3$.\n\n![Cztery kroki: szukam warunku, biorę jeden wzór, liczę.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-ktory-1.svg \"Reszta wzorów jest niepotrzebna.\")",
+   "table": {
+    "headers": [
+     "Znak w warunku",
+     "Czy koniec pasuje?",
+     "Kropka na wykresie"
+    ],
+    "rows": [
+     [
+      "$\\le$ lub $\\ge$",
+      "tak",
+      "pełna"
+     ],
+     [
+      "$<$ lub $>$",
+      "nie",
+      "pusta"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Bilety i wiek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi funkcję określoną przedziałami na przykładzie cen biletów. Potem podaj wzór z dwoma warunkami i pytaj o 5 wartości, w tym na granicy."
+    },
+    {
+     "label": "Który wzór?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi funkcję z trzema warunkami i liczbę x. Ja mówię tylko, który wzór wybieram i dlaczego. 6 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Najpierw **warunek**, potem wzór. Używasz **tylko jednego** wzoru, tego, do którego pasuje Twój $x$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Funkcja ma wzór $x+3$ dla $x<0$, $-2x+3$ dla $0\\le x\\le3$ i $-3$ dla $x>3$. Którego wzoru użyjesz dla $x=0$?",
+     "options": [
+      "$x+3$",
+      "$-3$",
+      "$-2x+3$",
+      "wszystkich trzech"
+     ],
+     "answer": 2,
+     "explanation": "Zero nie spełnia $x<0$. Spełnia $0\\le x\\le3$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile wynosi $f(-5)$ dla funkcji z poprzedniego pytania?",
+     "options": [
+      "$13$",
+      "$-2$",
+      "$-3$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$-5<0$, więc bierzemy $x+3$: $-5+3=-2$."
+    },
+    {
+     "id": "q1-3",
+     "question": "A ile wynosi $f(10)$?",
+     "options": [
+      "$-3$",
+      "$13$",
+      "$-17$",
+      "$10$"
+     ],
+     "answer": 0,
+     "explanation": "$10>3$, więc działa ostatni wiersz. Tam zawsze jest $-3$."
+    }
+   ]
+  },
+  {
+   "id": "wykres",
+   "title": "Wykres z kawałków",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-wykres.svg",
+     "alt": "Wykres złożony z trzech kawałków.",
+     "caption": "Trzy wzory, trzy kawałki linii."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Każdy wzór rysujesz tylko tam, gdzie pozwala jego warunek. Weźmy:\n\n$$\nf(x)=\\begin{cases}x+3&\\text{dla }x<0\\\\-2x+3&\\text{dla }0\\le x\\le3\\\\-3&\\text{dla }x>3\\end{cases}\n$$\n\nDla każdego kawałka policz wartości na jego końcach, zaznacz kropki i połącz.\n\n![Odcinek prostej na lewo od osi y z pustą kropką w (0, 3).](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-k1-1.svg \"Koniec w x = 0 jest pusty, bo zero nie pasuje.\")\n\n![Pełny wykres: rosnąca prosta, potem malejący odcinek do (3, −3), potem poziomo na wysokości −3.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-k2-1.svg \"Drugi kawałek zaczyna się w tym samym miejscu i wypełnia pustą kropkę.\")\n\nKawałki nie zawsze się spotykają. Wtedy wykres ma **skok**:\n\n![Dwa poziome odcinki: na wysokości −1 do zera z pustą kropką, i na wysokości 2 od zera z pełną.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-skok-1.svg \"Wykres może mieć skok.\")\n\nNad jednym $x$ może być tylko **jedna** pełna kropka. Inaczej to nie byłaby funkcja.",
+   "table": {
+    "headers": [
+     "Kawałek",
+     "Końce",
+     "Kropki"
+    ],
+    "rows": [
+     [
+      "$x+3$ dla $x<0$",
+      "dochodzi do $(0,3)$",
+      "pusta"
+     ],
+     [
+      "$-2x+3$ dla $0\\le x\\le3$",
+      "od $(0,3)$ do $(3,-3)$",
+      "pełne"
+     ],
+     [
+      "$-3$ dla $x>3$",
+      "od $(3,-3)$ w prawo",
+      "pusta, ale wypełnia ją drugi kawałek"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Rysuję kawałek po kawałku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poprowadź mnie krok po kroku przez narysowanie funkcji z dwoma wzorami. Pytaj o wartości na końcach i rodzaj kropek."
+    },
+    {
+     "label": "Skoki na wykresie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, skąd bierze się skok na wykresie, na przykładzie ceny parkingu za każdą rozpoczętą godzinę."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Gdy w jednym miejscu są dwie kropki, wartością funkcji jest ta **pełna**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile wynosi $f(0)$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         5
+        ],
+        "y": [
+         -2,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            -1
+           ],
+           [
+            0,
+            -1
+           ]
+          ],
+          "konce": "po"
+         },
+         {
+          "pts": [
+           [
+            0,
+            2
+           ],
+           [
+            4,
+            2
+           ]
+          ],
+          "konce": "pp"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-1$",
+      "$0$",
+      "nie da się powiedzieć",
+      "$2$"
+     ],
+     "answer": 3,
+     "explanation": "Nad $x=0$ pełna kropka jest na wysokości $2$. Pusta się nie liczy."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jaki jest zbiór wartości tej funkcji?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -5,
+         5
+        ],
+        "y": [
+         -2,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -4,
+            -1
+           ],
+           [
+            0,
+            -1
+           ]
+          ],
+          "konce": "po"
+         },
+         {
+          "pts": [
+           [
+            0,
+            2
+           ],
+           [
+            4,
+            2
+           ]
+          ],
+          "konce": "pp"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$[-1,2]$",
+      "$\\{-1,2\\}$",
+      "$[-4,4]$",
+      "$(-1,2)$"
+     ],
+     "answer": 1,
+     "explanation": "Są tylko dwie wysokości: $-1$ i $2$. Między nimi nic nie ma."
+    },
+    {
+     "id": "q2-3",
+     "question": "Który wzór pasuje do kawałka na lewo od osi $y$?",
+     "sketch": {
+      "alt": "Wykres funkcji",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -6,
+         5
+        ],
+        "y": [
+         -4,
+         4
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -6,
+            -3
+           ],
+           [
+            0,
+            3
+           ]
+          ],
+          "konce": "--"
+         },
+         {
+          "pts": [
+           [
+            0,
+            3
+           ],
+           [
+            3,
+            -3
+           ]
+          ],
+          "konce": "pp"
+         },
+         {
+          "pts": [
+           [
+            3,
+            -3
+           ],
+           [
+            5,
+            -3
+           ]
+          ],
+          "konce": "--"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-2x+3$",
+      "$x+3$",
+      "$-3$",
+      "$x-3$"
+     ],
+     "answer": 1,
+     "explanation": "Ten kawałek przechodzi przez $(-3,0)$ i idzie do $(0,3)$. Sprawdź: $-3+3=0$."
+    }
+   ]
+  },
+  {
+   "id": "gora-dol",
+   "title": "Przesuwanie w górę i w dół",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-gora-dol.svg",
+     "alt": "Szary wykres i taki sam czerwony wykres dwie kratki wyżej.",
+     "caption": "Każdy punkt idzie o $2$ w górę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz wykres narysowany na folii. Przesuwasz folię po kartce. Kształt się nie zmienia, zmienia się tylko miejsce.\n\nCo znaczy $g(x)=f(x)+2$? Do każdego wyniku dodajemy $2$. Każdy punkt jest więc $2$ kratki **wyżej**.\n\n![Dwa rysunki: ten sam wykres przesunięty o 2 w górę i o 2 w dół. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-gora-1.svg \"Szary: wykres f. Czerwony: po przesunięciu.\")![Dwa rysunki: ten sam wykres przesunięty o 2 w górę i o 2 w dół. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-gora-2.svg)\n\nLiczba **za nawiasem** działa zwyczajnie: plus to góra, minus to dół.\n\nPunkt $(0,3)$ zmienia się w $(0,5)$. Pierwsza liczba zostaje, druga rośnie o $2$.",
+   "table": {
+    "headers": [
+     "Wzór",
+     "Ruch",
+     "Punkt (1,4)"
+    ],
+    "rows": [
+     [
+      "$f(x)+3$",
+      "$3$ w górę",
+      "$(1,7)$"
+     ],
+     [
+      "$f(x)-3$",
+      "$3$ w dół",
+      "$(1,1)$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Folia z wykresem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi f(x) + 3 na obrazie przesuwanej folii. Potem podawaj punkty, a ja mówię, gdzie trafią po przesunięciu w pionie."
+    },
+    {
+     "label": "Co się zmienia?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pytaj mnie, co się stanie z dziedziną, zbiorem wartości i największą wartością po przesunięciu w górę albo w dół. 5 pytań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$f(x)+q$: wykres idzie o $q$ **w górę**. $f(x)-q$: o $q$ **w dół**. Dziedzina się nie zmienia, zmienia się zbiór wartości."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Wykres $g(x)=f(x)-4$ powstaje przez przesunięcie wykresu $f$ o $4$",
+     "options": [
+      "w górę",
+      "w lewo",
+      "w prawo",
+      "w dół"
+     ],
+     "answer": 3,
+     "explanation": "Minus jest za nawiasem. Każdy wynik jest o $4$ mniejszy."
+    },
+    {
+     "id": "q3-2",
+     "question": "Największa wartość funkcji $f$ to $6$. Największa wartość $g(x)=f(x)+1$ to",
+     "options": [
+      "$6$",
+      "$5$",
+      "$7$",
+      "$1$"
+     ],
+     "answer": 2,
+     "explanation": "Szczyt jest o $1$ wyżej."
+    },
+    {
+     "id": "q3-3",
+     "question": "Zbiór wartości $f$ to $[-2,3]$. Zbiór wartości $f(x)+2$ to",
+     "options": [
+      "$[-4,1]$",
+      "$[0,5]$",
+      "$[-2,5]$",
+      "$[-2,3]$"
+     ],
+     "answer": 1,
+     "explanation": "Oba końce idą o $2$ w górę."
+    }
+   ]
+  },
+  {
+   "id": "lewo-prawo",
+   "title": "Przesuwanie w prawo i w lewo",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-lewo-prawo.svg",
+     "alt": "Szary wykres i taki sam czerwony trzy kratki w prawo.",
+     "caption": "$f(x-3)$: cały wykres $3$ kratki w prawo."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Teraz liczba jest **w nawiasie**, razem z $x$. Tu czeka pułapka: działa **na odwrót**.\n\n![Dwa rysunki: ten sam wykres przesunięty o 3 w prawo i o 3 w lewo. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-bok-1.svg \"Szary: wykres f. Czerwony: po przesunięciu. W nawiasie jest „na odwrót”.\")![Dwa rysunki: ten sam wykres przesunięty o 3 w prawo i o 3 w lewo. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-bok-2.svg)\n\n- $f(x-3)$: minus, a wykres idzie w **prawo**,\n- $f(x+3)$: plus, a wykres idzie w **lewo**.\n\n**Dlaczego?** Pomyśl o filmie, który zaczyna się $3$ minuty później. To, co było w minucie $0$, zobaczysz w minucie $3$.\n\n![Tabelka: g od 3 to f od 0, g od 4 to f od 1.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-czemu-1.svg \"Dlaczego minus to prawo? Bo wszystko dzieje się 3 później.\")\n\n**Oba ruchy naraz:** $g(x)=f(x-3)+2$ to $3$ w prawo i $2$ w górę. Punkt $(1,4)$ trafi do $(4,6)$.",
+   "table": {
+    "headers": [
+     "Wzór",
+     "Ruch",
+     "Dziedzina"
+    ],
+    "rows": [
+     [
+      "$f(x-p)$",
+      "$p$ w prawo",
+      "przesuwa się o $p$ w prawo"
+     ],
+     [
+      "$f(x+p)$",
+      "$p$ w lewo",
+      "przesuwa się o $p$ w lewo"
+     ],
+     [
+      "$f(x)+q$",
+      "$q$ w górę",
+      "bez zmian"
+     ]
+    ]
+   },
+   "widget": "funkcja-przesuwanie",
+   "aiPrompts": [
+    {
+     "label": "Dlaczego na odwrót?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego f(x − 3) przesuwa wykres w prawo. Użyj przykładu filmu, który zaczyna się 3 minuty później."
+    },
+    {
+     "label": "Cztery kierunki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wzory typu f(x + 2) − 5. Ja mówię, w które strony idzie wykres. 8 szybkich rund, po jednej."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W nawiasie jest **na odwrót**: $f(x-3)$ to $3$ w **prawo**, $f(x+3)$ to $3$ w **lewo**. Tego nie ma na karcie wzorów!"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Wykres $g(x)=f(x+5)$ to wykres $f$ przesunięty o $5$",
+     "options": [
+      "w lewo",
+      "w prawo",
+      "w górę",
+      "w dół"
+     ],
+     "answer": 0,
+     "explanation": "Plus w nawiasie to lewo."
+    },
+    {
+     "id": "q4-2",
+     "question": "Szary to wykres $f$, czerwony to wykres $g$. Jaki jest wzór $g$?",
+     "sketch": {
+      "alt": "Dwa wykresy",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -3,
+         5
+        ],
+        "y": [
+         -1,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -2,
+            1
+           ],
+           [
+            0,
+            3
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          "color": "m"
+         },
+         {
+          "pts": [
+           [
+            0,
+            2
+           ],
+           [
+            2,
+            4
+           ],
+           [
+            4,
+            1
+           ]
+          ],
+          "color": "r"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$g(x)=f(x+2)+1$",
+      "$g(x)=f(x-1)+2$",
+      "$g(x)=f(x-2)+1$",
+      "$g(x)=f(x+2)-1$"
+     ],
+     "answer": 2,
+     "explanation": "Szczyt przeszedł z $(0,3)$ do $(2,4)$: $2$ w prawo i $1$ w górę. Prawo to minus w nawiasie."
+    },
+    {
+     "id": "q4-3",
+     "question": "Miejscem zerowym $f$ jest $4$. Miejscem zerowym $f(x-1)$ jest",
+     "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$-4$"
+     ],
+     "answer": 2,
+     "explanation": "Wykres idzie o $1$ w prawo, więc miejsce zerowe też."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: taksówka i echo",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-ciekawostki.svg",
+     "alt": "Wykres ceny taksówki.",
+     "caption": "Cena przejazdu zależy od drogi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Taksówka.** Za krótki kurs płacisz stałą opłatę. Dalej płacisz za kilometry. To funkcja określona przedziałami:\n\n![Wykres ceny taksówki: poziomo na 8 zł do 2 km, potem prosta w górę.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-taxi-1.svg \"Cena taksówki to dwa wzory.\")\n\n**Podatki.** W Polsce od części dochodu płaci się $12\\%$, a od nadwyżki ponad próg $32\\%$. Urząd też używa dwóch wzorów.\n\n**Echo.** Krzyczysz w górach i po chwili słyszysz siebie. Echo to ten sam wykres przesunięty w prawo, czyli $f(x-6)$.\n\n![Dwie takie same fale, druga przesunięta w prawo o 6.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-echo-1.svg \"Echo to ten sam wykres przesunięty w prawo.\")\n\n**Muzyka.** W programie do nagrań przeciągasz ścieżkę w prawo, gdy ma zagrać później. Właśnie robisz $f(x-p)$.",
+   "aiPrompts": [
+    {
+     "label": "Mój cennik",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl cennik parkingu z trzema progami. Pomóż mi zapisać go jako funkcję przedziałami i pytaj o ceny."
+    },
+    {
+     "label": "Echo i przesunięcia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj 3 przykłady z życia, w których coś dzieje się tak samo, tylko później albo wyżej. Zapisz je jako f(x − p) + q."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Taksówka kosztuje $8$ zł do $2$ km, a dalej $3x+2$ zł za $x$ km. Ile zapłacisz za $5$ km?",
+     "options": [
+      "$17$ zł",
+      "$8$ zł",
+      "$23$ zł",
+      "$25$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$5>2$, więc $3\\cdot5+2=17$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Ile zapłacisz za $1$ km?",
+     "options": [
+      "$5$ zł",
+      "$3$ zł",
+      "$2$ zł",
+      "$8$ zł"
+     ],
+     "answer": 3,
+     "explanation": "Do $2$ km działa pierwszy wzór: stała opłata."
+    },
+    {
+     "id": "q5-3",
+     "question": "Film zaczyna się $10$ minut później niż zwykle. Jego wykres przesuwa się",
+     "options": [
+      "w lewo",
+      "w górę",
+      "w prawo",
+      "w dół"
+     ],
+     "answer": 2,
+     "explanation": "Później na osi czasu to dalej w prawo."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kawalki-przesuniecia-pulapki.svg",
+     "alt": "Cztery wiersze: f od x minus 3 w prawo, f od x plus 3 w lewo, f od x plus 3 za nawiasem w górę, minus 3 w dół.",
+     "caption": "Ściąga z czterech kierunków."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: plus w nawiasie w prawo. Dobrze: w lewo. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-z1-1.svg \"Najczęstsza pomyłka przy przesuwaniu.\")![Źle: plus w nawiasie w prawo. Dobrze: w lewo. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-z1-2.svg)\n\n![Źle: użyte dwa wzory. Dobrze: tylko ten, do którego pasuje warunek. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-z2-1.svg \"Funkcja ma dla każdego x jeden wynik.\")![Źle: użyte dwa wzory. Dobrze: tylko ten, do którego pasuje warunek. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kawalki-przesuniecia-z2-2.svg)\n\n1. **Zły kierunek w nawiasie.** Zapamiętaj: w nawiasie na odwrót.\n2. **Dwa wzory dla jednego $x$.** Warunek wskazuje tylko jeden.\n3. **Granica do złego wzoru.** Sprawdź, przy którym warunku stoi $\\le$ albo $\\ge$.\n4. **Pomylone liczby punktu.** Prawo i lewo zmienia pierwszą liczbę. Góra i dół zmienia drugą.\n5. **Przesunięta dziedzina przy $f(x)+q$.** W pionie dziedzina zostaje taka sama.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$f(x+2)$: w prawo",
+      "$f(x+2)$: w lewo",
+      "w nawiasie na odwrót"
+     ],
+     [
+      "$(1,4)$ po $f(x)+2$: $(3,4)$",
+      "$(1,6)$",
+      "góra zmienia $y$"
+     ],
+     [
+      "warunek $x<0$ dla $x=0$",
+      "szukaj $x\\ge0$",
+      "zero nie jest mniejsze od zera"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Test na przesunięcia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 8 pytań ABCD: kierunki przesunięć i nowe współrzędne punktów. Omawiaj każdy błąd."
+    },
+    {
+     "label": "Pułapka na granicy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: funkcja określona różnymi wzorami w różnych przedziałach oraz przesunięcia wykresu: y = f(x) + b i y = f(x − a). Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj funkcje przedziałami i pytaj tylko o wartości na granicach przedziałów. 5 przykładów."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Punkt $(2,5)$ leży na wykresie $f$. Na wykresie $f(x+4)$ leży",
+     "options": [
+      "$(6,5)$",
+      "$(-2,5)$",
+      "$(2,9)$",
+      "$(2,1)$"
+     ],
+     "answer": 1,
+     "explanation": "Plus w nawiasie to $4$ w lewo: $2-4=-2$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Który wzór daje przesunięcie o $1$ w lewo i $6$ w dół?",
+     "options": [
+      "$f(x-1)-6$",
+      "$f(x+6)-1$",
+      "$f(x-6)+1$",
+      "$f(x+1)-6$"
+     ],
+     "answer": 3,
+     "explanation": "Lewo to plus w nawiasie. Dół to minus za nawiasem."
+    },
+    {
+     "id": "q6-3",
+     "question": "Dziedzina $f$ to $[0,4]$. Dziedzina $f(x)+3$ to",
+     "options": [
+      "$[3,7]$",
+      "$[-3,1]$",
+      "$[0,7]$",
+      "$[0,4]$"
+     ],
+     "answer": 3,
+     "explanation": "Ruch w górę nie zmienia dziedziny."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Który wzór wybrać?",
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+3&\\text{dla }x< 0\\\\-2x+3&\\text{dla }0\\le x\\le 3\\\\-3&\\text{dla }x> 3\\end{cases}\n$$\n\nWartość $f(2)$ jest równa",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=2$.",
+     "work": "pasuje: $0\\le x\\le 3$"
+    },
+    {
+     "explain": "Wstawiamy $2$ tylko do tego wzoru.",
+     "work": "$f(2)=-2\\cdot 2+3=-1$"
+    }
+   ],
+   "answer": "$-1$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Wartość na granicy",
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nWartość $f(-1)$ jest równa",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-1$.",
+     "work": "pasuje: $-1\\le x< 2$"
+    },
+    {
+     "explain": "Wstawiamy $-1$ tylko do tego wzoru.",
+     "work": "$f(-1)=(-1)^2+2=3$"
+    }
+   ],
+   "answer": "$3$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Dwie wartości i suma",
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}-2x+1&\\text{dla }x\\le 0\\\\3x+1&\\text{dla }x> 0\\end{cases}\n$$\n\nOblicz $f(-3)+f(2)$.",
+   "steps": [
+    {
+     "explain": "$-3$ spełnia warunek $x\\le 0$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-3)=-2\\cdot (-3)+1=7$"
+    },
+    {
+     "explain": "$2$ spełnia warunek $x> 0$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(2)=3\\cdot 2+1=7$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$7+7=14$"
+    }
+   ],
+   "answer": "$14$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "W którą stronę?",
+   "problem": "Wykres funkcji $g(x)=f(x+4)+2$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "steps": [
+    {
+     "explain": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo.",
+     "work": "$x+4$: o $4$ w lewo"
+    },
+    {
+     "explain": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół.",
+     "work": "$+2$: o $2$ w górę"
+    },
+    {
+     "explain": "Składamy odpowiedź.",
+     "work": "o $4$ w lewo i o $2$ w górę"
+    }
+   ],
+   "answer": "o $4$ w lewo i o $2$ w górę",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Punkt po przesunięciu",
+   "problem": "Punkt $A=(3,\\ -1)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x-2)+5$ leży punkt",
+   "steps": [
+    {
+     "explain": "W nawiasie jest $x-2$, więc wykres idzie o $2$ w prawo. Zmieniamy pierwszą liczbę.",
+     "work": "$3+2=5$"
+    },
+    {
+     "explain": "Za nawiasem jest $+5$, więc wykres idzie o $5$ w górę. Zmieniamy drugą liczbę.",
+     "work": "$-1+5=4$, czyli $(5,\\ 4)$"
+    }
+   ],
+   "answer": "$(5,\\ 4)$",
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -1,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Wzór po przesunięciu",
+   "problem": "Wykres funkcji $f$ przesunięto o $6$ w prawo i o $1$ w dół. Powstał wykres funkcji $g$. Wtedy",
+   "steps": [
+    {
+     "explain": "Przesuwamy o $6$ w prawo. W nawiasie znak jest „na odwrót”.",
+     "work": "$f(x-6)$"
+    },
+    {
+     "explain": "Przesuwamy o $1$ w dół. Tę liczbę dopisujemy za nawiasem.",
+     "work": "$g(x)=f(x-6)-1$"
+    }
+   ],
+   "answer": "$g(x)=f(x-6)-1$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Dziedzina po przesunięciu",
+   "problem": "Dziedziną funkcji $f$ jest przedział $[-3,\\ 5)$. Dziedziną funkcji $g(x)=f(x-4)$ jest przedział",
+   "steps": [
+    {
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "work": "wykres idzie o $4$ w prawo"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$[1,\\ 9)$"
+    }
+   ],
+   "answer": "$[1,\\ 9)$",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "dziedzina"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+3&\\text{dla }x< 0\\\\-2x+3&\\text{dla }0\\le x\\le 3\\\\-3&\\text{dla }x> 3\\end{cases}\n$$\n\nWartość $f(-4)$ jest równa",
+   "options": {
+    "A": "$11$",
+    "B": "$-1$",
+    "C": "$-3$",
+    "D": "$7$"
+   },
+   "answer": "B",
+   "explanation": "Sprawdzamy, który warunek pasuje do $x=-4$: pasuje: $x< 0$. Wstawiamy $-4$ tylko do tego wzoru: $f(-4)=(-4)+3=-1$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}-2x+1&\\text{dla }x\\le 0\\\\3x+1&\\text{dla }x> 0\\end{cases}\n$$\n\nWartość $f(5)$ jest równa",
+   "answer": 16,
+   "answerLatex": "$16$",
+   "explanation": "Sprawdzamy, który warunek pasuje do $x=5$: pasuje: $x> 0$. Wstawiamy $5$ tylko do tego wzoru: $f(5)=3\\cdot 5+1=16$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wykres funkcji $g(x)=f(x)-7$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "options": {
+    "A": "o $7$ w dół",
+    "B": "o $7$ w górę",
+    "C": "o $7$ w lewo",
+    "D": "o $7$ w prawo"
+   },
+   "answer": "A",
+   "explanation": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół: $-7$: o $7$ w dół. Składamy odpowiedź: o $7$ w dół.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wykres funkcji $g(x)=f(x-3)$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "options": {
+    "A": "o $3$ w lewo",
+    "B": "o $3$ w górę",
+    "C": "o $3$ w dół",
+    "D": "o $3$ w prawo"
+   },
+   "answer": "D",
+   "explanation": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo: $x-3$: o $3$ w prawo. Składamy odpowiedź: o $3$ w prawo.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}5&\\text{dla }x< -3\\\\2x-1&\\text{dla }-3\\le x\\le 4\\\\x^2-9&\\text{dla }x> 4\\end{cases}\n$$\n\nWartość $f(5)$ jest równa",
+   "answer": 16,
+   "answerLatex": "$16$",
+   "explanation": "Sprawdzamy, który warunek pasuje do $x=5$: pasuje: $x> 4$. Wstawiamy $5$ tylko do tego wzoru: $f(5)=5^2-9=16$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Punkt $A=(-2,\\ 4)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x)-3$ leży punkt",
+   "options": {
+    "A": "$(-2,\\ 7)$",
+    "B": "$(-5,\\ 4)$",
+    "C": "$(-2,\\ 1)$",
+    "D": "$(-2,\\ 4)$"
+   },
+   "answer": "C",
+   "explanation": "W nawiasie jest samo $x$, więc pierwsza liczba się nie zmienia: $x=-2$. Za nawiasem jest $-3$, więc wykres idzie o $3$ w dół. Zmieniamy drugą liczbę: $4-3=1$, czyli $(-2,\\ 1)$.",
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       2
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 4,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $2$ w lewo. Powstał wykres funkcji $g$. Wtedy",
+   "options": {
+    "A": "$g(x)=f(x+2)$",
+    "B": "$g(x)=f(x-2)$",
+    "C": "$g(x)=f(x)-2$",
+    "D": "$g(x)=f(x)+2$"
+   },
+   "answer": "A",
+   "explanation": "Przesuwamy o $2$ w lewo. W nawiasie znak jest „na odwrót”: $f(x+2)$. W pionie nic się nie zmienia: $g(x)=f(x+2)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nWartość $f(2)$ jest równa",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Sprawdzamy, który warunek pasuje do $x=2$: pasuje: $x\\ge 2$. Wstawiamy $2$ tylko do tego wzoru: $f(2)=-2+8=6$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zbiorem wartości funkcji $f$ jest przedział $[-1,\\ 6]$. Zbiorem wartości funkcji $g(x)=f(x)-2$ jest przedział",
+   "options": {
+    "A": "$[-3,\\ 4]$",
+    "B": "$[1,\\ 8]$",
+    "C": "$[-1,\\ 6]$",
+    "D": "$[-2,\\ 5]$"
+   },
+   "answer": "A",
+   "explanation": "Zbiór wartości leży na osi $y$. Zmienia go tylko ruch w górę lub w dół: wykres idzie o $2$ w dół. Oba końce przesuwamy tak samo. Nawiasy zostają: $[-3,\\ 4]$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-pion",
+    "zbior-wartosci"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Wykres funkcji $g(x)=f(x+5)-1$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "options": {
+    "A": "o $5$ w prawo i o $1$ w dół",
+    "B": "o $5$ w lewo i o $1$ w górę",
+    "C": "o $5$ w lewo i o $1$ w dół",
+    "D": "o $5$ w prawo i o $1$ w górę"
+   },
+   "answer": "C",
+   "explanation": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo: $x+5$: o $5$ w lewo. Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół: $-1$: o $1$ w dół. Składamy odpowiedź: o $5$ w lewo i o $1$ w dół.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, 0), (0, 2), (2, 1).](/rysunki/funkcje/w-dbf647a311.svg)\n\nNa którym rysunku jest wykres funkcji $g(x)=f(x-2)-1$?",
+   "options": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": ""
+   },
+   "optionSketches": {
+    "A": {
+     "alt": "Jeden z czterech wykresów do wyboru",
+     "panels": [
+      {
+       "type": "wykres",
+       "x": [
+        -4,
+        5
+       ],
+       "y": [
+        -2,
+        4
+       ],
+       "krzywe": [
+        {
+         "pts": [
+          [
+           -3,
+           -1
+          ],
+          [
+           -2,
+           1
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "B": {
+     "alt": "Jeden z czterech wykresów do wyboru",
+     "panels": [
+      {
+       "type": "wykres",
+       "x": [
+        -4,
+        5
+       ],
+       "y": [
+        -2,
+        4
+       ],
+       "krzywe": [
+        {
+         "pts": [
+          [
+           1,
+           -1
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           4,
+           0
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "C": {
+     "alt": "Jeden z czterech wykresów do wyboru",
+     "panels": [
+      {
+       "type": "wykres",
+       "x": [
+        -4,
+        5
+       ],
+       "y": [
+        -2,
+        4
+       ],
+       "krzywe": [
+        {
+         "pts": [
+          [
+           1,
+           1
+          ],
+          [
+           2,
+           3
+          ],
+          [
+           4,
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "D": {
+     "alt": "Jeden z czterech wykresów do wyboru",
+     "panels": [
+      {
+       "type": "wykres",
+       "x": [
+        -4,
+        5
+       ],
+       "y": [
+        -2,
+        4
+       ],
+       "krzywe": [
+        {
+         "pts": [
+          [
+           -3,
+           1
+          ],
+          [
+           -2,
+           3
+          ],
+          [
+           0,
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "answer": "B",
+   "explanation": "Czytamy kierunek ze wzoru: o $2$ w prawo i o $1$ w dół. Przesuwamy tak samo każdy punkt. Kształt się nie zmienia: cały wykres o $2$ w prawo i o $1$ w dół.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       3
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          0
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          2,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Punkt $A=(4,\\ 0)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x+3)+2$ leży punkt",
+   "options": {
+    "A": "$(1,\\ 2)$",
+    "B": "$(7,\\ 2)$",
+    "C": "$(1,\\ -2)$",
+    "D": "$(6,\\ -3)$"
+   },
+   "answer": "A",
+   "explanation": "W nawiasie jest $x+3$, więc wykres idzie o $3$ w lewo. Zmieniamy pierwszą liczbę: $4-3=1$. Za nawiasem jest $+2$, więc wykres idzie o $2$ w górę. Zmieniamy drugą liczbę: $0+2=2$, czyli $(1,\\ 2)$.",
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 0,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+3&\\text{dla }x< 0\\\\-2x+3&\\text{dla }0\\le x\\le 3\\\\-3&\\text{dla }x> 3\\end{cases}\n$$\n\nOblicz $f(0)+f(7)$.",
+   "answer": 0,
+   "answerLatex": "$0$",
+   "explanation": "$0$ spełnia warunek $0\\le x\\le 3$. Wstawiamy do wzoru z tego wiersza: $f(0)=-2\\cdot 0+3=3$. $7$ spełnia warunek $x> 3$. Wstawiamy do wzoru z tego wiersza: $f(7)=-3$. Dodajemy oba wyniki: $3-3=0$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $1$ w prawo i o $4$ w górę. Powstał wykres funkcji $g$. Wtedy",
+   "options": {
+    "A": "$g(x)=f(x+1)+4$",
+    "B": "$g(x)=f(x-1)-4$",
+    "C": "$g(x)=f(x+1)-4$",
+    "D": "$g(x)=f(x-1)+4$"
+   },
+   "answer": "D",
+   "explanation": "Przesuwamy o $1$ w prawo. W nawiasie znak jest „na odwrót”: $f(x-1)$. Przesuwamy o $4$ w górę. Tę liczbę dopisujemy za nawiasem: $g(x)=f(x-1)+4$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nOblicz $f(-3)+f(5)$.",
+   "solution": [
+    {
+     "explain": "$-3$ spełnia warunek $x< -1$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-3)=(-3)+4=1$"
+    },
+    {
+     "explain": "$5$ spełnia warunek $x\\ge 2$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(5)=-5+8=3$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$1+3=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(5)=-5+8=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(-3)$?",
+     "explain": "$-3$ spełnia warunek $x< -1$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile to $f(5)$?",
+     "explain": "$5$ spełnia warunek $x\\ge 2$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $A=(-6,\\ 2)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x-5)-8$ leży punkt",
+   "solution": [
+    {
+     "explain": "W nawiasie jest $x-5$, więc wykres idzie o $5$ w prawo. Zmieniamy pierwszą liczbę.",
+     "work": "$-6+5=-1$"
+    },
+    {
+     "explain": "Za nawiasem jest $-8$, więc wykres idzie o $8$ w dół. Zmieniamy drugą liczbę.",
+     "work": "$2-8=-6$, czyli $(-1,\\ -6)$"
+    }
+   ],
+   "answer": "$(-1,\\ -6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-6+5=-1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-1,\\ -6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest nowa pierwsza liczba?",
+     "explain": "W nawiasie jest $x-5$, więc wykres idzie o $5$ w prawo. Zmieniamy pierwszą liczbę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Jaki to punkt?",
+     "explain": "Za nawiasem jest $-8$, więc wykres idzie o $8$ w dół. Zmieniamy drugą liczbę.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-1,\\ -6)$"
+      },
+      {
+       "text": "$(-11,\\ -6)$"
+      },
+      {
+       "text": "$(-1,\\ 10)$"
+      },
+      {
+       "text": "$(-14,\\ 7)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       1
+      ],
+      "y": [
+       -7,
+       5
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": 2,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dziedziną funkcji $f$ jest przedział $(-7,\\ 2]$. Dziedziną funkcji $g(x)=f(x+3)$ jest przedział",
+   "solution": [
+    {
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "work": "wykres idzie o $3$ w lewo"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$(-10,\\ -1]$"
+    }
+   ],
+   "answer": "$(-10,\\ -1]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: wykres idzie o $3$ w lewo."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-10,\\ -1]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile dodajesz do końców przedziału?",
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Jaki to przedział?",
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-4,\\ 5]$"
+      },
+      {
+       "text": "$(-10,\\ -1]$"
+      },
+      {
+       "text": "$(-7,\\ 2]$"
+      },
+      {
+       "text": "$(-9,\\ 0]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "dziedzina"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nWartość $f(0)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=0$.",
+     "work": "pasuje: $-1\\le x< 2$"
+    },
+    {
+     "explain": "Wstawiamy $0$ tylko do tego wzoru.",
+     "work": "$f(0)=0^2+2=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $-1\\le x< 2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=0$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x+4$"
+      },
+      {
+       "text": "$x^2+2$"
+      },
+      {
+       "text": "$-x+8$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $0$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nWartość $f(-6)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-6$.",
+     "work": "pasuje: $x< -1$"
+    },
+    {
+     "explain": "Wstawiamy $-6$ tylko do tego wzoru.",
+     "work": "$f(-6)=(-6)+4=-2$"
+    }
+   ],
+   "answer": "$-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $x< -1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-6$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2+2$"
+      },
+      {
+       "text": "$-x+8$"
+      },
+      {
+       "text": "$x+4$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $-6$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}5&\\text{dla }x< -3\\\\2x-1&\\text{dla }-3\\le x\\le 4\\\\x^2-9&\\text{dla }x> 4\\end{cases}\n$$\n\nWartość $f(-3)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-3$.",
+     "work": "pasuje: $-3\\le x\\le 4$"
+    },
+    {
+     "explain": "Wstawiamy $-3$ tylko do tego wzoru.",
+     "work": "$f(-3)=2\\cdot (-3)-1=-7$"
+    }
+   ],
+   "answer": "$-7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $-3\\le x\\le 4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-3$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$x^2-9$"
+      },
+      {
+       "text": "$2x-1$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $-3$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x^2-4&\\text{dla }x\\le 1\\\\-4x+1&\\text{dla }x> 1\\end{cases}\n$$\n\nWartość $f(1)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=1$.",
+     "work": "pasuje: $x\\le 1$"
+    },
+    {
+     "explain": "Wstawiamy $1$ tylko do tego wzoru.",
+     "work": "$f(1)=1^2-4=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $x\\le 1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=1$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-4x+1$"
+      },
+      {
+       "text": "$x^2-4$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $1$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}4x&\\text{dla }x< 2\\\\-x+10&\\text{dla }2\\le x\\le 6\\\\4&\\text{dla }x> 6\\end{cases}\n$$\n\nWartość $f(2)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=2$.",
+     "work": "pasuje: $2\\le x\\le 6$"
+    },
+    {
+     "explain": "Wstawiamy $2$ tylko do tego wzoru.",
+     "work": "$f(2)=-2+10=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $2\\le x\\le 6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4x$"
+      },
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$-x+10$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $2$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}4x&\\text{dla }x< 2\\\\-x+10&\\text{dla }2\\le x\\le 6\\\\4&\\text{dla }x> 6\\end{cases}\n$$\n\nWartość $f(-3)$ jest równa",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-3$.",
+     "work": "pasuje: $x< 2$"
+    },
+    {
+     "explain": "Wstawiamy $-3$ tylko do tego wzoru.",
+     "work": "$f(-3)=4\\cdot (-3)=-12$"
+    }
+   ],
+   "answer": "$-12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: pasuje: $x< 2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór bierzesz?",
+     "explain": "Sprawdzamy, który warunek pasuje do $x=-3$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-x+10$"
+      },
+      {
+       "text": "$4x$"
+      },
+      {
+       "text": "$4$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy $-3$ tylko do tego wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -12
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "który warunek pasuje do x?",
+       "weź tylko ten wzór",
+       "wstaw x"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja określona przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}5&\\text{dla }x< -3\\\\2x-1&\\text{dla }-3\\le x\\le 4\\\\x^2-9&\\text{dla }x> 4\\end{cases}\n$$\n\nOblicz $f(-4)+f(1)$.",
+   "solution": [
+    {
+     "explain": "$-4$ spełnia warunek $x< -3$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-4)=5$"
+    },
+    {
+     "explain": "$1$ spełnia warunek $-3\\le x\\le 4$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(1)=2\\cdot 1-1=1$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$5+1=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(1)=2\\cdot 1-1=1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(-4)$?",
+     "explain": "$-4$ spełnia warunek $x< -3$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile to $f(1)$?",
+     "explain": "$1$ spełnia warunek $-3\\le x\\le 4$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x^2-4&\\text{dla }x\\le 1\\\\-4x+1&\\text{dla }x> 1\\end{cases}\n$$\n\nOblicz $f(-3)+f(3)$.",
+   "solution": [
+    {
+     "explain": "$-3$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-3)=(-3)^2-4=5$"
+    },
+    {
+     "explain": "$3$ spełnia warunek $x> 1$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(3)=-4\\cdot 3+1=-11$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$5-11=-6$"
+    }
+   ],
+   "answer": "$-6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(3)=-4\\cdot 3+1=-11$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(-3)$?",
+     "explain": "$-3$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile to $f(3)$?",
+     "explain": "$3$ spełnia warunek $x> 1$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -11
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}4x&\\text{dla }x< 2\\\\-x+10&\\text{dla }2\\le x\\le 6\\\\4&\\text{dla }x> 6\\end{cases}\n$$\n\nOblicz $f(1)+f(8)$.",
+   "solution": [
+    {
+     "explain": "$1$ spełnia warunek $x< 2$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(1)=4\\cdot 1=4$"
+    },
+    {
+     "explain": "$8$ spełnia warunek $x> 6$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(8)=4$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$4+4=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(8)=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(1)$?",
+     "explain": "$1$ spełnia warunek $x< 2$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile to $f(8)$?",
+     "explain": "$8$ spełnia warunek $x> 6$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}-2x+1&\\text{dla }x\\le 0\\\\3x+1&\\text{dla }x> 0\\end{cases}\n$$\n\nOblicz $f(0)+f(4)$.",
+   "solution": [
+    {
+     "explain": "$0$ spełnia warunek $x\\le 0$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(0)=-2\\cdot 0+1=1$"
+    },
+    {
+     "explain": "$4$ spełnia warunek $x> 0$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(4)=3\\cdot 4+1=13$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$1+13=14$"
+    }
+   ],
+   "answer": "$14$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(4)=3\\cdot 4+1=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $14$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(0)$?",
+     "explain": "$0$ spełnia warunek $x\\le 0$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile to $f(4)$?",
+     "explain": "$4$ spełnia warunek $x> 0$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 14
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}x+4&\\text{dla }x< -1\\\\x^2+2&\\text{dla }-1\\le x< 2\\\\-x+8&\\text{dla }x\\ge 2\\end{cases}\n$$\n\nOblicz $f(1)+f(3)$.",
+   "solution": [
+    {
+     "explain": "$1$ spełnia warunek $-1\\le x< 2$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(1)=1^2+2=3$"
+    },
+    {
+     "explain": "$3$ spełnia warunek $x\\ge 2$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(3)=-3+8=5$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$3+5=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(3)=-3+8=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(1)$?",
+     "explain": "$1$ spełnia warunek $-1\\le x< 2$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile to $f(3)$?",
+     "explain": "$3$ spełnia warunek $x\\ge 2$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}2x+1&\\text{dla }x\\le 1\\\\-x+5&\\text{dla }x> 1\\end{cases}\n$$\n\nOblicz $f(-2)+f(1)$.",
+   "solution": [
+    {
+     "explain": "$-2$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-2)=2\\cdot (-2)+1=-3$"
+    },
+    {
+     "explain": "$1$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(1)=2\\cdot 1+1=3$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$-3+3=0$"
+    }
+   ],
+   "answer": "$0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(1)=2\\cdot 1+1=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(-2)$?",
+     "explain": "$-2$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile to $f(1)$?",
+     "explain": "$1$ spełnia warunek $x\\le 1$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $A=(1,\\ 3)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x-4)$ leży punkt",
+   "solution": [
+    {
+     "explain": "W nawiasie jest $x-4$, więc wykres idzie o $4$ w prawo. Zmieniamy pierwszą liczbę.",
+     "work": "$1+4=5$"
+    },
+    {
+     "explain": "Za nawiasem nic nie ma, więc druga liczba się nie zmienia.",
+     "work": "$(5,\\ 3)$"
+    }
+   ],
+   "answer": "$(5,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $1+4=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(5,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest nowa pierwsza liczba?",
+     "explain": "W nawiasie jest $x-4$, więc wykres idzie o $4$ w prawo. Zmieniamy pierwszą liczbę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaki to punkt?",
+     "explain": "Za nawiasem nic nie ma, więc druga liczba się nie zmienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ 3)$"
+      },
+      {
+       "text": "$(1,\\ 7)$"
+      },
+      {
+       "text": "$(5,\\ 3)$"
+      },
+      {
+       "text": "$(1,\\ 3)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       6
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 3,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $A=(0,\\ -5)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x+2)+1$ leży punkt",
+   "solution": [
+    {
+     "explain": "W nawiasie jest $x+2$, więc wykres idzie o $2$ w lewo. Zmieniamy pierwszą liczbę.",
+     "work": "$0-2=-2$"
+    },
+    {
+     "explain": "Za nawiasem jest $+1$, więc wykres idzie o $1$ w górę. Zmieniamy drugą liczbę.",
+     "work": "$-5+1=-4$, czyli $(-2,\\ -4)$"
+    }
+   ],
+   "answer": "$(-2,\\ -4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $0-2=-2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-2,\\ -4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest nowa pierwsza liczba?",
+     "explain": "W nawiasie jest $x+2$, więc wykres idzie o $2$ w lewo. Zmieniamy pierwszą liczbę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Jaki to punkt?",
+     "explain": "Za nawiasem jest $+1$, więc wykres idzie o $1$ w górę. Zmieniamy drugą liczbę.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ -4)$"
+      },
+      {
+       "text": "$(2,\\ -4)$"
+      },
+      {
+       "text": "$(-2,\\ -6)$"
+      },
+      {
+       "text": "$(1,\\ -7)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -8,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -5,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $A=(-3,\\ 7)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x-3)-6$ leży punkt",
+   "solution": [
+    {
+     "explain": "W nawiasie jest $x-3$, więc wykres idzie o $3$ w prawo. Zmieniamy pierwszą liczbę.",
+     "work": "$-3+3=0$"
+    },
+    {
+     "explain": "Za nawiasem jest $-6$, więc wykres idzie o $6$ w dół. Zmieniamy drugą liczbę.",
+     "work": "$7-6=1$, czyli $(0,\\ 1)$"
+    }
+   ],
+   "answer": "$(0,\\ 1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-3+3=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(0,\\ 1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest nowa pierwsza liczba?",
+     "explain": "W nawiasie jest $x-3$, więc wykres idzie o $3$ w prawo. Zmieniamy pierwszą liczbę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Jaki to punkt?",
+     "explain": "Za nawiasem jest $-6$, więc wykres idzie o $6$ w dół. Zmieniamy drugą liczbę.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ 1)$"
+      },
+      {
+       "text": "$(0,\\ 13)$"
+      },
+      {
+       "text": "$(0,\\ 1)$"
+      },
+      {
+       "text": "$(-9,\\ 10)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       1
+      ],
+      "y": [
+       -1,
+       10
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 7,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Punkt $A=(5,\\ -2)$ leży na wykresie funkcji $f$. Na wykresie funkcji $g(x)=f(x+1)-4$ leży punkt",
+   "solution": [
+    {
+     "explain": "W nawiasie jest $x+1$, więc wykres idzie o $1$ w lewo. Zmieniamy pierwszą liczbę.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Za nawiasem jest $-4$, więc wykres idzie o $4$ w dół. Zmieniamy drugą liczbę.",
+     "work": "$-2-4=-6$, czyli $(4,\\ -6)$"
+    }
+   ],
+   "answer": "$(4,\\ -6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5-1=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(4,\\ -6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest nowa pierwsza liczba?",
+     "explain": "W nawiasie jest $x+1$, więc wykres idzie o $1$ w lewo. Zmieniamy pierwszą liczbę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki to punkt?",
+     "explain": "Za nawiasem jest $-4$, więc wykres idzie o $4$ w dół. Zmieniamy drugą liczbę.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(6,\\ -6)$"
+      },
+      {
+       "text": "$(4,\\ -6)$"
+      },
+      {
+       "text": "$(4,\\ 2)$"
+      },
+      {
+       "text": "$(1,\\ -3)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       9
+      ],
+      "y": [
+       -7,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -2,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $4$ w prawo i o $3$ w górę. Powstał wykres funkcji $g$. Wtedy",
+   "solution": [
+    {
+     "explain": "Przesuwamy o $4$ w prawo. W nawiasie znak jest „na odwrót”.",
+     "work": "$f(x-4)$"
+    },
+    {
+     "explain": "Przesuwamy o $3$ w górę. Tę liczbę dopisujemy za nawiasem.",
+     "work": "$g(x)=f(x-4)+3$"
+    }
+   ],
+   "answer": "$g(x)=f(x-4)+3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x-4)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $g(x)=f(x-4)+3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wpisujesz w nawiasie?",
+     "explain": "Przesuwamy o $4$ w prawo. W nawiasie znak jest „na odwrót”.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x-4$"
+      },
+      {
+       "text": "$x+4$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Przesuwamy o $3$ w górę. Tę liczbę dopisujemy za nawiasem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$g(x)=f(x-4)+3$"
+      },
+      {
+       "text": "$g(x)=f(x+4)+3$"
+      },
+      {
+       "text": "$g(x)=f(x-4)-3$"
+      },
+      {
+       "text": "$g(x)=f(x+4)-3$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $6$ w lewo. Powstał wykres funkcji $g$. Wtedy",
+   "solution": [
+    {
+     "explain": "Przesuwamy o $6$ w lewo. W nawiasie znak jest „na odwrót”.",
+     "work": "$f(x+6)$"
+    },
+    {
+     "explain": "W pionie nic się nie zmienia.",
+     "work": "$g(x)=f(x+6)$"
+    }
+   ],
+   "answer": "$g(x)=f(x+6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x+6)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $g(x)=f(x+6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wpisujesz w nawiasie?",
+     "explain": "Przesuwamy o $6$ w lewo. W nawiasie znak jest „na odwrót”.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x-6$"
+      },
+      {
+       "text": "$x+6$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "W pionie nic się nie zmienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$g(x)=f(x+6)$"
+      },
+      {
+       "text": "$g(x)=f(x-6)$"
+      },
+      {
+       "text": "$g(x)=f(x)-6$"
+      },
+      {
+       "text": "$g(x)=f(x)+6$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $3$ w lewo i o $5$ w dół. Powstał wykres funkcji $g$. Wtedy",
+   "solution": [
+    {
+     "explain": "Przesuwamy o $3$ w lewo. W nawiasie znak jest „na odwrót”.",
+     "work": "$f(x+3)$"
+    },
+    {
+     "explain": "Przesuwamy o $5$ w dół. Tę liczbę dopisujemy za nawiasem.",
+     "work": "$g(x)=f(x+3)-5$"
+    }
+   ],
+   "answer": "$g(x)=f(x+3)-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x+3)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $g(x)=f(x+3)-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wpisujesz w nawiasie?",
+     "explain": "Przesuwamy o $3$ w lewo. W nawiasie znak jest „na odwrót”.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x-3$"
+      },
+      {
+       "text": "$x+3$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Przesuwamy o $5$ w dół. Tę liczbę dopisujemy za nawiasem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$g(x)=f(x-3)-5$"
+      },
+      {
+       "text": "$g(x)=f(x+3)+5$"
+      },
+      {
+       "text": "$g(x)=f(x-3)+5$"
+      },
+      {
+       "text": "$g(x)=f(x+3)-5$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wykres funkcji $f$ przesunięto o $2$ w prawo i o $7$ w dół. Powstał wykres funkcji $g$. Wtedy",
+   "solution": [
+    {
+     "explain": "Przesuwamy o $2$ w prawo. W nawiasie znak jest „na odwrót”.",
+     "work": "$f(x-2)$"
+    },
+    {
+     "explain": "Przesuwamy o $7$ w dół. Tę liczbę dopisujemy za nawiasem.",
+     "work": "$g(x)=f(x-2)-7$"
+    }
+   ],
+   "answer": "$g(x)=f(x-2)-7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x-2)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $g(x)=f(x-2)-7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wpisujesz w nawiasie?",
+     "explain": "Przesuwamy o $2$ w prawo. W nawiasie znak jest „na odwrót”.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x+2$"
+      },
+      {
+       "text": "$x-2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Przesuwamy o $7$ w dół. Tę liczbę dopisujemy za nawiasem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$g(x)=f(x+2)-7$"
+      },
+      {
+       "text": "$g(x)=f(x-2)-7$"
+      },
+      {
+       "text": "$g(x)=f(x-2)+7$"
+      },
+      {
+       "text": "$g(x)=f(x+2)+7$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "prawo lub lewo: w nawiasie",
+       "góra lub dół: za nawiasem"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wykres funkcji $g(x)=f(x-7)-2$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "solution": [
+    {
+     "explain": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo.",
+     "work": "$x-7$: o $7$ w prawo"
+    },
+    {
+     "explain": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół.",
+     "work": "$-2$: o $2$ w dół"
+    },
+    {
+     "explain": "Składamy odpowiedź.",
+     "work": "o $7$ w prawo i o $2$ w dół"
+    }
+   ],
+   "answer": "o $7$ w prawo i o $2$ w dół",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-2$: o $2$ w dół."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: o $7$ w prawo i o $2$ w dół."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W którą stronę: w prawo czy w lewo?",
+     "explain": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "w lewo"
+      },
+      {
+       "text": "w prawo"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "W górę czy w dół?",
+     "explain": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "w górę"
+      },
+      {
+       "text": "w dół"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jak przesuwamy wykres?",
+     "explain": "Składamy odpowiedź.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "o $7$ w lewo i o $2$ w dół"
+      },
+      {
+       "text": "o $7$ w prawo i o $2$ w dół"
+      },
+      {
+       "text": "o $7$ w prawo i o $2$ w górę"
+      },
+      {
+       "text": "o $7$ w lewo i o $2$ w górę"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Wykres funkcji $g(x)=f(x+1)+3$ powstaje z wykresu funkcji $f$ przez przesunięcie",
+   "solution": [
+    {
+     "explain": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo.",
+     "work": "$x+1$: o $1$ w lewo"
+    },
+    {
+     "explain": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół.",
+     "work": "$+3$: o $3$ w górę"
+    },
+    {
+     "explain": "Składamy odpowiedź.",
+     "work": "o $1$ w lewo i o $3$ w górę"
+    }
+   ],
+   "answer": "o $1$ w lewo i o $3$ w górę",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $+3$: o $3$ w górę."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: o $1$ w lewo i o $3$ w górę."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W którą stronę: w prawo czy w lewo?",
+     "explain": "Patrzymy do nawiasu. Tam jest „na odwrót”: minus to prawo, plus to lewo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "w lewo"
+      },
+      {
+       "text": "w prawo"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "W górę czy w dół?",
+     "explain": "Liczba za nawiasem działa zwyczajnie: plus to góra, minus to dół.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "w górę"
+      },
+      {
+       "text": "w dół"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak przesuwamy wykres?",
+     "explain": "Składamy odpowiedź.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "o $1$ w lewo i o $3$ w górę"
+      },
+      {
+       "text": "o $1$ w prawo i o $3$ w górę"
+      },
+      {
+       "text": "o $1$ w lewo i o $3$ w dół"
+      },
+      {
+       "text": "o $1$ w prawo i o $3$ w dół"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "w nawiasie: na odwrót",
+       "za nawiasem: normalnie"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: przesunięcie wykresu funkcji. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dziedziną funkcji $f$ jest przedział $[0,\\ 6]$. Dziedziną funkcji $g(x)=f(x+5)$ jest przedział",
+   "solution": [
+    {
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "work": "wykres idzie o $5$ w lewo"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$[-5,\\ 1]$"
+    }
+   ],
+   "answer": "$[-5,\\ 1]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: wykres idzie o $5$ w lewo."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-5,\\ 1]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile dodajesz do końców przedziału?",
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Jaki to przedział?",
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[5,\\ 11]$"
+      },
+      {
+       "text": "$[0,\\ 6]$"
+      },
+      {
+       "text": "$[-5,\\ 1]$"
+      },
+      {
+       "text": "$[-4,\\ 2]$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "dziedzina"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina i zbiór wartości po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zbiorem wartości funkcji $f$ jest przedział $(-4,\\ 1]$. Zbiorem wartości funkcji $g(x)=f(x)+3$ jest przedział",
+   "solution": [
+    {
+     "explain": "Zbiór wartości leży na osi $y$. Zmienia go tylko ruch w górę lub w dół.",
+     "work": "wykres idzie o $3$ w górę"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$(-1,\\ 4]$"
+    }
+   ],
+   "answer": "$(-1,\\ 4]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: wykres idzie o $3$ w górę."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-1,\\ 4]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile dodajesz do końców przedziału?",
+     "explain": "Zbiór wartości leży na osi $y$. Zmienia go tylko ruch w górę lub w dół.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki to przedział?",
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-7,\\ -2]$"
+      },
+      {
+       "text": "$(-1,\\ 4]$"
+      },
+      {
+       "text": "$(-4,\\ 1]$"
+      },
+      {
+       "text": "$(0,\\ 5]$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-pion",
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina i zbiór wartości po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dziedziną funkcji $f$ jest przedział $[-2,\\ 3]$. Dziedziną funkcji $g(x)=f(x-2)-1$ jest przedział",
+   "solution": [
+    {
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "work": "wykres idzie o $2$ w prawo"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$[0,\\ 5]$"
+    }
+   ],
+   "answer": "$[0,\\ 5]$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: wykres idzie o $2$ w prawo."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[0,\\ 5]$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile dodajesz do końców przedziału?",
+     "explain": "Dziedzina leży na osi $x$. Zmienia ją tylko ruch w prawo lub w lewo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to przedział?",
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[-4,\\ 1]$"
+      },
+      {
+       "text": "$[-3,\\ 2]$"
+      },
+      {
+       "text": "$[-2,\\ 3]$"
+      },
+      {
+       "text": "$[0,\\ 5]$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "dziedzina"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina i zbiór wartości po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zbiorem wartości funkcji $f$ jest przedział $[2,\\ 9)$. Zbiorem wartości funkcji $g(x)=f(x+1)-6$ jest przedział",
+   "solution": [
+    {
+     "explain": "Zbiór wartości leży na osi $y$. Zmienia go tylko ruch w górę lub w dół.",
+     "work": "wykres idzie o $6$ w dół"
+    },
+    {
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "work": "$[-4,\\ 3)$"
+    }
+   ],
+   "answer": "$[-4,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: wykres idzie o $6$ w dół."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $[-4,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile dodajesz do końców przedziału?",
+     "explain": "Zbiór wartości leży na osi $y$. Zmienia go tylko ruch w górę lub w dół.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Jaki to przedział?",
+     "explain": "Oba końce przesuwamy tak samo. Nawiasy zostają.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$[8,\\ 15)$"
+      },
+      {
+       "text": "$[1,\\ 8)$"
+      },
+      {
+       "text": "$[2,\\ 9)$"
+      },
+      {
+       "text": "$[-4,\\ 3)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "dziedzina: prawo, lewo",
+       "zbiór wartości: góra, dół"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-pion",
+    "zbior-wartosci"
+   ],
+   "note": "Wzorowane na typie zadania CKE: dziedzina i zbiór wartości po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−2, −1), (0, 1), (1, −1).](/rysunki/funkcje/w-f92dccc6a5.svg)\n\nNa którym rysunku jest wykres funkcji $g(x)=f(x+3)+1$?",
+   "solution": [
+    {
+     "explain": "Czytamy kierunek ze wzoru.",
+     "work": "o $3$ w lewo i o $1$ w górę"
+    },
+    {
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "work": "cały wykres o $3$ w lewo i o $1$ w górę"
+    }
+   ],
+   "answer": "wykres przesunięty o $3$ w lewo i o $1$ w górę",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: o $3$ w lewo i o $1$ w górę."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: wykres przesunięty o $3$ w lewo i o $1$ w górę."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak przesuwamy wykres?",
+     "explain": "Czytamy kierunek ze wzoru.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "o $3$ w prawo i o $1$ w dół"
+      },
+      {
+       "text": "o $3$ w lewo i o $1$ w górę"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który to rysunek?",
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -6,
+           5
+          ],
+          "y": [
+           -3,
+           3
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              1,
+              0
+             ],
+             [
+              3,
+              2
+             ],
+             [
+              4,
+              0
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -6,
+           5
+          ],
+          "y": [
+           -3,
+           3
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -5,
+              -2
+             ],
+             [
+              -3,
+              0
+             ],
+             [
+              -2,
+              -2
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -6,
+           5
+          ],
+          "y": [
+           -3,
+           3
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              1,
+              -2
+             ],
+             [
+              3,
+              0
+             ],
+             [
+              4,
+              -2
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -6,
+           5
+          ],
+          "y": [
+           -3,
+           3
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -5,
+              0
+             ],
+             [
+              -3,
+              2
+             ],
+             [
+              -2,
+              0
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       2
+      ],
+      "y": [
+       -2,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          -1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          -1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozpoznanie wykresu po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (−1, 2), (1, −1), (2, 0).](/rysunki/funkcje/w-83f03526f6.svg)\n\nNa którym rysunku jest wykres funkcji $g(x)=f(x-1)+3$?",
+   "solution": [
+    {
+     "explain": "Czytamy kierunek ze wzoru.",
+     "work": "o $1$ w prawo i o $3$ w górę"
+    },
+    {
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "work": "cały wykres o $1$ w prawo i o $3$ w górę"
+    }
+   ],
+   "answer": "wykres przesunięty o $1$ w prawo i o $3$ w górę",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: o $1$ w prawo i o $3$ w górę."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: wykres przesunięty o $1$ w prawo i o $3$ w górę."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak przesuwamy wykres?",
+     "explain": "Czytamy kierunek ze wzoru.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "o $1$ w prawo i o $3$ w górę"
+      },
+      {
+       "text": "o $1$ w lewo i o $3$ w dół"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który to rysunek?",
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           4
+          ],
+          "y": [
+           -5,
+           6
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -2,
+              5
+             ],
+             [
+              0,
+              2
+             ],
+             [
+              1,
+              3
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           4
+          ],
+          "y": [
+           -5,
+           6
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              0,
+              -1
+             ],
+             [
+              2,
+              -4
+             ],
+             [
+              3,
+              -3
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           4
+          ],
+          "y": [
+           -5,
+           6
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              0,
+              5
+             ],
+             [
+              2,
+              2
+             ],
+             [
+              3,
+              3
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           4
+          ],
+          "y": [
+           -5,
+           6
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -2,
+              -1
+             ],
+             [
+              0,
+              -4
+             ],
+             [
+              1,
+              -3
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       3
+      ],
+      "y": [
+       -2,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          2
+         ],
+         [
+          1,
+          -1
+         ],
+         [
+          2,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozpoznanie wykresu po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji $f$.\n\n![Wykres funkcji. Przechodzi kolejno przez punkty (0, 0), (1, 3), (3, 0).](/rysunki/funkcje/w-27b989bafb.svg)\n\nNa którym rysunku jest wykres funkcji $g(x)=f(x+2)-1$?",
+   "solution": [
+    {
+     "explain": "Czytamy kierunek ze wzoru.",
+     "work": "o $2$ w lewo i o $1$ w dół"
+    },
+    {
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "work": "cały wykres o $2$ w lewo i o $1$ w dół"
+    }
+   ],
+   "answer": "wykres przesunięty o $2$ w lewo i o $1$ w dół",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: o $2$ w lewo i o $1$ w dół."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: wykres przesunięty o $2$ w lewo i o $1$ w dół."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak przesuwamy wykres?",
+     "explain": "Czytamy kierunek ze wzoru.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "o $2$ w prawo i o $1$ w górę"
+      },
+      {
+       "text": "o $2$ w lewo i o $1$ w dół"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który to rysunek?",
+     "explain": "Przesuwamy tak samo każdy punkt. Kształt się nie zmienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           6
+          ],
+          "y": [
+           -2,
+           5
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              2,
+              -1
+             ],
+             [
+              3,
+              2
+             ],
+             [
+              5,
+              -1
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           6
+          ],
+          "y": [
+           -2,
+           5
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -2,
+              -1
+             ],
+             [
+              -1,
+              2
+             ],
+             [
+              1,
+              -1
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           6
+          ],
+          "y": [
+           -2,
+           5
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              -2,
+              1
+             ],
+             [
+              -1,
+              4
+             ],
+             [
+              1,
+              1
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "sketch": {
+        "alt": "Jeden z czterech wykresów do wyboru",
+        "panels": [
+         {
+          "type": "wykres",
+          "x": [
+           -3,
+           6
+          ],
+          "y": [
+           -2,
+           5
+          ],
+          "krzywe": [
+           {
+            "pts": [
+             [
+              2,
+              1
+             ],
+             [
+              3,
+              4
+             ],
+             [
+              5,
+              1
+             ]
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          3
+         ],
+         [
+          3,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przes-poziom",
+    "przes-pion"
+   ],
+   "note": "Wzorowane na typie zadania CKE: rozpoznanie wykresu po przesunięciu. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Funkcja $f$ jest określona wzorem\n\n$$\nf(x)=\\begin{cases}5&\\text{dla }x< -3\\\\2x-1&\\text{dla }-3\\le x\\le 4\\\\x^2-9&\\text{dla }x> 4\\end{cases}\n$$\n\nOblicz $f(4)+f(-5)$.",
+   "solution": [
+    {
+     "explain": "$4$ spełnia warunek $-3\\le x\\le 4$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(4)=2\\cdot 4-1=7$"
+    },
+    {
+     "explain": "$-5$ spełnia warunek $x< -3$. Wstawiamy do wzoru z tego wiersza.",
+     "work": "$f(-5)=5$"
+    },
+    {
+     "explain": "Dodajemy oba wyniki.",
+     "work": "$7+5=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-5)=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile to $f(4)$?",
+     "explain": "$4$ spełnia warunek $-3\\le x\\le 4$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile to $f(-5)$?",
+     "explain": "$-5$ spełnia warunek $x< -3$. Wstawiamy do wzoru z tego wiersza.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy oba wyniki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "osobno pierwsza wartość",
+       "osobno druga wartość",
+       "dodaj"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kawalki",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wartości funkcji danej przedziałami. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "kawalki": {
+   "name": "Funkcja przedziałami",
+   "tex": "f(x)=\\begin{cases}\\text{wzór 1}&\\text{warunek 1}\\\\\\text{wzór 2}&\\text{warunek 2}\\end{cases}",
+   "note": "najpierw sprawdź, który warunek spełnia $x$. Potem użyj **tylko tego** wzoru"
+  },
+  "wartosc": {
+   "name": "Wartość funkcji",
+   "tex": "f(\\text{liczba})",
+   "note": "w miejsce każdego $x$ wstaw tę liczbę (ujemną w nawiasie) i policz. $f(x)=x^2+1$: $f(-3)=(-3)^2+1=10$"
+  },
+  "przes-pion": {
+   "name": "Przesunięcie w górę i w dół",
+   "tex": "y=f(x)+q",
+   "note": "cały wykres idzie o $q$ w górę. Gdy $q$ jest ujemne, idzie w dół. Dodajesz do $y$"
+  },
+  "przes-poziom": {
+   "name": "Przesunięcie w prawo i w lewo",
+   "tex": "y=f(x-p)",
+   "note": "cały wykres idzie o $p$ w **prawo**. $f(x-3)$ to $3$ w prawo, $f(x+3)$ to $3$ w lewo. W nawiasie jest „na odwrót”"
+  },
+  "dziedzina": {
+   "name": "Dziedzina",
+   "tex": "\\text{wszystkie }x\\text{, od lewej do prawej}",
+   "note": "cień wykresu na osi $x$. Pełna kropka: koniec należy, nawias $[$ lub $]$. Pusta: nie należy, nawias $($ lub $)$"
+  },
+  "zbior-wartosci": {
+   "name": "Zbiór wartości",
+   "tex": "\\text{wszystkie }y\\text{, od dołu do góry}",
+   "note": "cień wykresu na osi $y$. Czytasz od najniższego do najwyższego punktu"
+  }
+ }
+}

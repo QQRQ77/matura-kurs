@@ -1,0 +1,4737 @@
+{
+ "schemaVersion": 1,
+ "id": "funkcje-kwadratowa-wzor",
+ "title": "Funkcja kwadratowa: układamy wzór, szukamy największej wartości",
+ "module": {
+  "number": 5,
+  "title": "Funkcje"
+ },
+ "estimatedMinutes": 100,
+ "ckeRequirements": [
+  "V.9) wyznacza wzór funkcji kwadratowej na podstawie informacji o tej funkcji lub o jej wykresie",
+  "V.10) wyznacza największą i najmniejszą wartość funkcji kwadratowej w przedziale domkniętym",
+  "V.11) wykorzystuje własności funkcji liniowej i kwadratowej do interpretacji zagadnień geometrycznych, fizycznych itp., także osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Ułożenie wzoru paraboli to typowe zadanie otwarte. W maju 2026 zadanie z parabolą było warte 4 punkty. Schemat jest zawsze ten sam: wybierz postać, wstaw punkt, policz $a$.",
+ "goals": [
+  "Ułożysz wzór z wierzchołka i punktu.",
+  "Ułożysz wzór z miejsc zerowych i punktu.",
+  "Znajdziesz największą i najmniejszą wartość w przedziale.",
+  "Rozwiążesz zadanie z życia z parabolą."
+ ],
+ "sections": [
+  {
+   "id": "z-wierzcholka",
+   "title": "Znasz wierzchołek i punkt",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-z-wierzcholka.svg",
+     "alt": "Parabola z wierzchołkiem (2, −1) przechodzi przez (4, 7).",
+     "caption": "Wierzchołek i jeden punkt wyznaczają całą parabolę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Znasz wierzchołek? Zacznij od **postaci kanonicznej**, bo tam wierzchołek wpisujesz od razu.\n\n$$\nf(x)=a(x-p)^2+q\n$$\n\nBrakuje tylko $a$. Policzysz je z drugiego punktu.\n\n![Kroki: wpisz wierzchołek, wstaw punkt, policz a równe 2, zapisz wzór.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-kr-1.svg \"Wierzchołek plus jeden punkt.\")\n\n**Sprawdzenie na oko:** $a=2$ jest dodatnie, więc ramiona są w górę. Punkt $A$ leży wyżej niż wierzchołek. Zgadza się!",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "1",
+      "wpisujesz $p$ i $q$ do postaci kanonicznej"
+     ],
+     [
+      "2",
+      "wstawiasz drugi punkt za $x$ i $y$"
+     ],
+     [
+      "3",
+      "liczysz $a$"
+     ],
+     [
+      "4",
+      "zapisujesz cały wzór"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wierzchołek i punkt",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania: wierzchołek i punkt, a ja układam wzór. Prowadź mnie po krokach i sprawdzaj a."
+    },
+    {
+     "label": "Czy a ma dobry znak?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj wierzchołek i punkt. Ja, bez liczenia, mówię, czy a będzie dodatnie, czy ujemne, i dlaczego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Znasz **wierzchołek**: zacznij od postaci **kanonicznej**. Liczbę $a$ policzysz, wstawiając drugi punkt."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Wierzchołek to $(-3,4)$. Od czego zaczniesz?",
+     "options": [
+      "$a(x-3)^2+4$",
+      "$a(x+3)(x-4)$",
+      "$a(x+3)^2+4$",
+      "$a(x-4)^2-3$"
+     ],
+     "answer": 2,
+     "explanation": "W nawiasie znak odwrotny, za nawiasem bez zmian."
+    },
+    {
+     "id": "q1-2",
+     "question": "Masz $f(x)=a(x-1)^2+2$ i punkt $(3,10)$. Które równanie jest dobre?",
+     "options": [
+      "$3=81a+2$",
+      "$10=4a+2$",
+      "$10=2a+2$",
+      "$10=4a-2$"
+     ],
+     "answer": 1,
+     "explanation": "$(3-1)^2=4$, więc $10=4a+2$ i $a=2$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Wierzchołek jest w $(0,5)$, a parabola przechodzi przez $(1,2)$. Jakie jest $a$?",
+     "sketch": {
+      "alt": "Dwa punkty",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         4
+        ],
+        "y": [
+         -2,
+         6
+        ],
+        "punkty": [
+         {
+          "x": 0,
+          "y": 5,
+          "label": "W"
+         },
+         {
+          "x": 1,
+          "y": 2,
+          "label": "A"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$-3$",
+      "$3$",
+      "$2$",
+      "$-5$"
+     ],
+     "answer": 0,
+     "explanation": "$2=a\\cdot1+5$, więc $a=-3$. Punkt jest niżej, więc ramiona są w dół."
+    }
+   ]
+  },
+  {
+   "id": "z-miejsc-zerowych",
+   "title": "Znasz miejsca zerowe i punkt",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-z-miejsc-zerowych.svg",
+     "alt": "Parabola przecina oś x w −1 i 3, a oś y w −6.",
+     "caption": "Dwa miejsca zerowe i jeden punkt."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Znasz miejsca zerowe? Zacznij od **postaci iloczynowej**.\n\n$$\nf(x)=a(x-x_1)(x-x_2)\n$$\n\n![Kroki: wpisz miejsca zerowe, wstaw punkt, a równe 2, zapisz wzór.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-kr2-1.svg \"Miejsca zerowe plus jeden punkt.\")\n\nSkąd wiadomo, którą postać wybrać? Zobacz, co masz podane:\n\n![Rozgałęzienie: wierzchołek prowadzi do postaci kanonicznej, miejsca zerowe do iloczynowej.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-wyb-1.svg \"Wybór postaci to połowa sukcesu.\")\n\n**Często punktem $A$ jest przecięcie z osią $y$**, czyli $(0,c)$. Wtedy liczy się najłatwiej, bo $x=0$.",
+   "table": {
+    "headers": [
+     "Masz podane",
+     "Zaczynasz od"
+    ],
+    "rows": [
+     [
+      "wierzchołek i punkt",
+      "$a(x-p)^2+q$"
+     ],
+     [
+      "miejsca zerowe i punkt",
+      "$a(x-x_1)(x-x_2)$"
+     ],
+     [
+      "oś symetrii i jedno zero",
+      "liczysz drugie zero, potem iloczynowa"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zera i punkt",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania: dwa miejsca zerowe i punkt. Ja układam wzór w postaci iloczynowej. Sprawdzaj znaki w nawiasach."
+    },
+    {
+     "label": "Wybór postaci",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi różne zestawy danych o paraboli. Ja mówię tylko, od której postaci zacznę. 8 szybkich rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Znasz **miejsca zerowe**: zacznij od postaci **iloczynowej**. Nie zakładaj, że $a=1$. Zawsze je policz."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Miejsca zerowe to $-4$ i $1$. Od czego zaczniesz?",
+     "options": [
+      "$a(x-4)(x+1)$",
+      "$a(x+4)^2+1$",
+      "$(x+4)(x-1)$",
+      "$a(x+4)(x-1)$"
+     ],
+     "answer": 3,
+     "explanation": "Znaki odwrotne i koniecznie $a$ z przodu."
+    },
+    {
+     "id": "q2-2",
+     "question": "$f(x)=a(x-2)(x+2)$ i $f(0)=8$. Ile wynosi $a$?",
+     "options": [
+      "$2$",
+      "$-2$",
+      "$8$",
+      "$-4$"
+     ],
+     "answer": 1,
+     "explanation": "$8=a\\cdot(-2)\\cdot2=-4a$, więc $a=-2$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Na rysunku widać wierzchołek i jeszcze jeden punkt. Która postać?",
+     "sketch": {
+      "alt": "Parabola",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -1,
+         3
+        ],
+        "y": [
+         -1,
+         4
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": 1,
+          "b": -2,
+          "c": 2
+         }
+        ],
+        "punkty": [
+         {
+          "x": 1,
+          "y": 1,
+          "label": "W"
+         },
+         {
+          "x": 2,
+          "y": 2,
+          "label": "A"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "iloczynowa",
+      "kanoniczna",
+      "ogólna",
+      "obojętnie"
+     ],
+     "answer": 1,
+     "explanation": "Wierzchołek wpisujesz prosto do $a(x-p)^2+q$."
+    }
+   ]
+  },
+  {
+   "id": "na-przedziale",
+   "title": "Największa i najmniejsza wartość w przedziale",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-na-przedziale.svg",
+     "alt": "Parabola z zaznaczonym przedziałem od 0 do 5.",
+     "caption": "Patrzymy tylko na kawałek od $0$ do $5$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zadanie: podaj największą i najmniejszą wartość $f(x)=x^2-4x+1$ dla $x\\in[0,5]$.\n\nNajwyższy i najniższy punkt mogą być tylko w trzech miejscach: na lewym końcu, na prawym końcu albo w wierzchołku.\n\n![Plan: p, końce, ewentualnie wierzchołek, wybór.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-plan-1.svg \"Cztery kroki, zawsze te same.\")\n\nLiczymy: $p=\\frac42=2$. Dwójka leży w $[0,5]$, więc wierzchołek się liczy.\n\n- $f(0)=1$\n- $f(5)=25-20+1=6$\n- $f(2)=4-8+1=-3$\n\nNajmniejsza to $-3$, największa to $6$.\n\n![Parabola na przedziale od 0 do 5: na końcach wartości 1 i 6, w wierzchołku −3.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-wew-1.svg \"Przedział od 0 do 5. Sprawdzamy trzy liczby.\")\n\n**A gdy przedział to $[3,5]$?** Wtedy $p=2$ jest poza nim. Porównujesz tylko $f(3)=-2$ i $f(5)=6$.\n\n![Ta sama parabola na przedziale od 3 do 5: na końcach wartości −2 i 6.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-zew-1.svg \"Przedział od 3 do 5. Wystarczą dwa końce.\")",
+   "table": {
+    "headers": [
+     "Gdzie jest p",
+     "Co porównujesz"
+    ],
+    "rows": [
+     [
+      "w przedziale",
+      "$f(m)$, $f(n)$ i $f(p)$"
+     ],
+     [
+      "poza przedziałem",
+      "tylko $f(m)$ i $f(n)$"
+     ]
+    ]
+   },
+   "widget": "funkcja-przedzial",
+   "aiPrompts": [
+    {
+     "label": "Trzy liczby",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 funkcje kwadratowe z przedziałem. Ja liczę p, sprawdzam, czy jest w środku, i porównuję wartości."
+    },
+    {
+     "label": "Dlaczego tylko trzy miejsca?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego na paraboli wystarczy sprawdzić końce i wierzchołek. Użyj obrazu dołka albo górki."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Zawsze sprawdź, czy **$p$ leży w przedziale**. Jeśli nie, wierzchołka nie bierzesz pod uwagę."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$p=4$, a przedział to $[-1,3]$. Czy liczysz $f(4)$?",
+     "options": [
+      "tak, zawsze",
+      "tak, bo to wierzchołek",
+      "tylko gdy $a>0$",
+      "nie, bo $4$ jest poza przedziałem"
+     ],
+     "answer": 3,
+     "explanation": "Patrzymy wyłącznie na $x$ od $-1$ do $3$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$f(1)=5$, $f(6)=10$, wierzchołek w środku: $f(3)=1$. Najmniejsza wartość to",
+     "options": [
+      "$5$",
+      "$3$",
+      "$1$",
+      "$10$"
+     ],
+     "answer": 2,
+     "explanation": "Wybieramy najmniejszą z trzech wartości."
+    },
+    {
+     "id": "q3-3",
+     "question": "Jaka jest największa wartość w zaznaczonym przedziale?",
+     "sketch": {
+      "alt": "Parabola na przedziale",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -1,
+         6
+        ],
+        "y": [
+         -4,
+         7
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": 1,
+          "b": -4,
+          "c": 1
+         }
+        ],
+        "punkty": [
+         {
+          "x": 0,
+          "y": 1
+         },
+         {
+          "x": 5,
+          "y": 6
+         },
+         {
+          "x": 2,
+          "y": -3,
+          "label": "W"
+         }
+        ],
+        "pasma": [
+         {
+          "od": 0,
+          "do": 5
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$5$",
+      "$6$",
+      "$-3$",
+      "$1$"
+     ],
+     "answer": 1,
+     "explanation": "Najwyżej jest prawy koniec, punkt $(5,6)$."
+    }
+   ]
+  },
+  {
+   "id": "z-zycia",
+   "title": "Zadania z życia: kiedy jest najlepiej?",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-z-zycia.svg",
+     "alt": "Parabola pola ogródka ze szczytem w x równym 5.",
+     "caption": "Szczyt paraboli to najlepszy wybór."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz $20$ m siatki i chcesz ogrodzić ogródek przy murze. Jakie wymiary dadzą największe pole?\n\n![Prostokąt przy murze: dwa boki x i jeden 20 minus 2x.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-ogrod-1.svg \"20 metrów siatki na trzy boki. Czwarty bok to mur.\")\n\nDwa boki mają długość $x$. Na trzeci zostaje $20-2x$. Pole:\n\n$$\nP(x)=x(20-2x)=-2x^2+20x\n$$\n\nTo parabola z ramionami w dół. Najwyżej jest w wierzchołku:\n\n$$\np=\\frac{-20}{2\\cdot(-2)}=5\\qquad P(5)=5\\cdot10=50\n$$\n\n![Parabola pola: zera w 0 i 10, szczyt 50 dla x równego 5.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-polew-1.svg \"Pole ogródka zależy od x. Wykres to parabola.\")\n\n**Dwa różne pytania:** „kiedy?” albo „dla jakiego $x$?” to $p$. „Ile najwięcej?” to $q$.",
+   "table": {
+    "headers": [
+     "Pytanie w zadaniu",
+     "Szukasz"
+    ],
+    "rows": [
+     [
+      "po ilu sekundach, dla jakiej ceny, dla jakiego $x$",
+      "$p$"
+     ],
+     [
+      "jaka największa wysokość, pole, zysk",
+      "$q=f(p)$"
+     ],
+     [
+      "kiedy spadnie na ziemię",
+      "miejsca zerowego"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ogródek przy murze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zmień długość siatki w zadaniu o ogródku na 24 m, potem na 40 m. Prowadź mnie przez wzór na pole i wierzchołek."
+    },
+    {
+     "label": "p czy q w historyjce?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Czytaj mi krótkie zadania o rzucie piłką, zysku i polu. Ja mówię, czy szukam p, q, czy miejsca zerowego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "„**Dla jakiego** $x$ jest najwięcej” to $p$. „**Ile** jest najwięcej” to $q$. Przeczytaj pytanie jeszcze raz przed odpowiedzią."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Wysokość piłki po $t$ sekundach to $h(t)=-5t^2+20t$. Po ilu sekundach jest najwyżej?",
+     "options": [
+      "$2$",
+      "$20$",
+      "$4$",
+      "$5$"
+     ],
+     "answer": 0,
+     "explanation": "$p=\\frac{-20}{-10}=2$. Czwórka to chwila upadku."
+    },
+    {
+     "id": "q4-2",
+     "question": "Jak wysoko wzleci ta piłka?",
+     "options": [
+      "$2$ m",
+      "$40$ m",
+      "$20$ m",
+      "$5$ m"
+     ],
+     "answer": 2,
+     "explanation": "$h(2)=-20+40=20$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Kiedy ta piłka spadnie na ziemię?",
+     "options": [
+      "po $2$ sekundach",
+      "po $20$ sekundach",
+      "po $4$ sekundach",
+      "po $5$ sekundach"
+     ],
+     "answer": 2,
+     "explanation": "Na ziemi wysokość to $0$: $-5t(t-4)=0$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: Księżyc i cena lemoniady",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-ciekawostki.svg",
+     "alt": "Słupki wysokości rzutu: Ziemia 1, Mars 2,6, Księżyc 6.",
+     "caption": "Ten sam rzut na trzech globach."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Rzut na Księżycu.** Tam wszystko też leci po paraboli. Tylko $a$ jest bliżej zera, bo Księżyc słabiej przyciąga. Parabola jest więc szersza i wyższa.\n\n![Słupki: Ziemia 1, Mars 2,6, Księżyc 6.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-mars-1.svg \"Jak wysoko poleci ta sama piłka?\")\n\n**Cena lemoniady.** Gdy cena jest za niska, zarobisz mało na kubku. Gdy za wysoka, nikt nie kupi. Utarg jest często podobny do paraboli i ma szczyt pośrodku.\n\n![Parabola utargu zależnego od ceny ze szczytem dla ceny 5.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-cena-1.svg \"Najlepsza cena leży pośrodku.\")\n\n**Siatka na ogrodzenie.** Gdy ogradzasz prostokąt ze wszystkich stron, największe pole daje **kwadrat**. Przy murze najlepszy jest prostokąt dwa razy dłuższy niż szerszy.",
+   "aiPrompts": [
+    {
+     "label": "Moje stoisko",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl ze mną stoisko z lemoniadą. Podaj, ile osób kupi przy różnych cenach, i pomóż mi znaleźć najlepszą cenę."
+    },
+    {
+     "label": "Rzut na innej planecie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego na Księżycu piłka leci wyżej i dłużej. Pokaż, co się zmienia we wzorze paraboli."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Masz $20$ m siatki na wszystkie cztery boki. Największe pole ma prostokąt",
+     "options": [
+      "$5\\times5$",
+      "$8\\times2$",
+      "$9\\times1$",
+      "$6\\times4$"
+     ],
+     "answer": 0,
+     "explanation": "Kwadrat: $25$ m². Pozostałe: $16$, $9$ i $24$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Utarg jest zerem przy cenie $0$ zł i $12$ zł. Najlepsza cena to",
+     "options": [
+      "$12$ zł",
+      "$3$ zł",
+      "$0$ zł",
+      "$6$ zł"
+     ],
+     "answer": 3,
+     "explanation": "Szczyt jest w połowie między miejscami zerowymi."
+    },
+    {
+     "id": "q5-3",
+     "question": "Na Księżycu parabola rzutu jest",
+     "options": [
+      "niższa",
+      "taka sama",
+      "wyższa i szersza",
+      "odwrócona"
+     ],
+     "answer": 2,
+     "explanation": "Słabsze przyciąganie, więc piłka leci wyżej i dłużej."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/funkcje/funkcja-kwadratowa-wzor-pulapki.svg",
+     "alt": "Rozgałęzienie: p w przedziale albo poza nim.",
+     "caption": "To pytanie zadaj sobie zawsze."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: wzór bez a. Dobrze: z a z przodu. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-z1-1.svg \"Bez a parabola może być zupełnie inna.\")![Źle: wzór bez a. Dobrze: z a z przodu. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-z1-2.svg)\n\n![Źle: wartość w wierzchołku spoza przedziału. Dobrze: wartość na końcu. Część 1 z 2.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-z2-1.svg \"Dla funkcji x² − 4x + 1.\")![Źle: wartość w wierzchołku spoza przedziału. Dobrze: wartość na końcu. Część 2 z 2.](/rysunki/funkcje/s-funkcja-kwadratowa-wzor-z2-2.svg)\n\n1. **Zgubione $a$.** Zawsze zapisz $a$ z przodu i policz je z punktu.\n2. **Wierzchołek spoza przedziału.** Najpierw sprawdź, gdzie leży $p$.\n3. **Tylko końce, gdy $p$ jest w środku.** Wtedy gubisz dołek albo szczyt.\n4. **Podane $p$ zamiast $q$.** „Największa wartość” to $q$.\n5. **Zły znak w nawiasie.** Wierzchołek $(-3,4)$ to $(x+3)^2+4$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$7=a\\cdot2-1$",
+      "$7=a\\cdot2^2-1$",
+      "nawias jest do kwadratu"
+     ],
+     [
+      "największa wartość: $p$",
+      "największa wartość: $q$",
+      "wartość to wysokość"
+     ],
+     [
+      "zawsze trzy liczby",
+      "$p$ poza: dwie liczby",
+      "patrzysz tylko na przedział"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań: wzór z wierzchołka, wzór z miejsc zerowych, wartości w przedziale. Czasem z błędem. Ja szukam."
+    },
+    {
+     "label": "Mini egzamin",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: wyznaczanie wzoru funkcji kwadratowej, największa i najmniejsza wartość w przedziale, zadania z życia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 3 zadania otwarte z parabolą na poziomie matury. Oceniaj po krokach i pokaż, za co są punkty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "$f(x)=-x^2+6x$, przedział $[4,6]$. Największa wartość to",
+     "sketch": {
+      "alt": "Parabola na przedziale",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -1,
+         7
+        ],
+        "y": [
+         -1,
+         9
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": -1,
+          "b": 6,
+          "c": 0
+         }
+        ],
+        "punkty": [
+         {
+          "x": 4,
+          "y": 8
+         },
+         {
+          "x": 6,
+          "y": 0
+         }
+        ],
+        "pasma": [
+         {
+          "od": 4,
+          "do": 6
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$8$",
+      "$0$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "$p=3$ jest poza przedziałem. $f(4)=8$, $f(6)=0$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Uczeń zapisał $f(x)=(x-1)(x-4)$, bo zera to $1$ i $4$. Punkt $(0,8)$ leży na wykresie. Co powinno być?",
+     "options": [
+      "$(x-1)(x-4)$",
+      "$8(x-1)(x-4)$",
+      "$(x-1)(x-4)+8$",
+      "$2(x-1)(x-4)$"
+     ],
+     "answer": 3,
+     "explanation": "$8=a\\cdot(-1)\\cdot(-4)=4a$, więc $a=2$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Wierzchołek $(-2,-5)$. Który zapis jest dobry?",
+     "options": [
+      "$a(x-2)^2-5$",
+      "$a(x+2)^2+5$",
+      "$a(x-5)^2-2$",
+      "$a(x+2)^2-5$"
+     ],
+     "answer": 3,
+     "explanation": "Tylko znak w nawiasie się odwraca."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Wzór z wierzchołka i punktu",
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(1,\\ -4)$. Parabola przechodzi przez punkt $A=(3,\\ 0)$. Wzór funkcji $f$ to",
+   "steps": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-1)^2-4$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=0$. Liczymy $a$.",
+     "work": "$0=a\\cdot 2^2-4$, więc $a=1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=(x-1)^2-4$"
+    }
+   ],
+   "answer": "$f(x)=(x-1)^2-4$",
+   "sketch": {
+    "alt": "Parabola",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       4
+      ],
+      "y": [
+       -5,
+       2
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 1,
+        "b": -2,
+        "c": -3
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -4,
+        "label": "W"
+       },
+       {
+        "x": 3,
+        "y": 0,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Wzór z miejsc zerowych i punktu",
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $-2$ i $4$. Wykres przechodzi przez punkt $A=(0,\\ 8)$. Wzór funkcji $f$ to",
+   "steps": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x+2)(x-4)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=8$. Liczymy $a$.",
+     "work": "$8=a\\cdot 2\\cdot (-4)$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-(x+2)(x-4)$"
+    }
+   ],
+   "answer": "$f(x)=-(x+2)(x-4)$",
+   "sketch": {
+    "alt": "Parabola",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -2,
+       10
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 2,
+        "c": 8
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 0
+       },
+       {
+        "x": 4,
+        "y": 0
+       },
+       {
+        "x": 0,
+        "y": 8,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Wzór z rysunku",
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$. Punkt $W$ to wierzchołek paraboli.\n\n![Parabola z ramionami w dół, wierzchołek w punkcie (−1, 5). Parabola przechodzi też przez punkt A (1, 1).](/rysunki/funkcje/w-f922a7a33e.svg)\n\nWzór funkcji $f$ to",
+   "steps": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x+1)^2+5$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=1$, $y=1$. Liczymy $a$.",
+     "work": "$1=a\\cdot 2^2+5$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-(x+1)^2+5$"
+    }
+   ],
+   "answer": "$f(x)=-(x+1)^2+5$",
+   "sketch": {
+    "alt": "Parabola",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       3
+      ],
+      "y": [
+       -2,
+       6
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": -2,
+        "c": 4
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 5,
+        "label": "W"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Najmniejsza wartość, wierzchołek w środku",
+   "problem": "Dana jest funkcja $f(x)=x^2-6x+4$. Jej najmniejsza wartość w przedziale $[1,\\ 5]$ jest równa",
+   "steps": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=3$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(1)=-1$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(5)=-1$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(3)=-5$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "work": "$-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "sketch": {
+    "alt": "Parabola na przedziale",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -6,
+       1
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 1,
+        "b": -6,
+        "c": 4
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -1
+       },
+       {
+        "x": 5,
+        "y": -1
+       },
+       {
+        "x": 3,
+        "y": -5,
+        "label": "W"
+       }
+      ],
+      "pasma": [
+       {
+        "od": 1,
+        "do": 5
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Największa wartość, wierzchołek poza przedziałem",
+   "problem": "Dana jest funkcja $f(x)=-x^2+2x+5$. Jej największa wartość w przedziale $[2,\\ 4]$ jest równa",
+   "steps": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=1$, leży poza przedziałem"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(2)=5$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(4)=-3$"
+    },
+    {
+     "explain": "Wybieramy największą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem.",
+     "work": "$5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Parabola na przedziale",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 2,
+        "c": 5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 5
+       },
+       {
+        "x": 4,
+        "y": -3
+       }
+      ],
+      "pasma": [
+       {
+        "od": 2,
+        "do": 4
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Rzut piłką: jak wysoko?",
+   "problem": "Wysokość piłki (w metrach) po $t$ sekundach od wyrzutu opisuje wzór $h(t)=-5t^2+30t$. Jaka jest największa wysokość piłki?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-30}{-10}=3$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$45$"
+    }
+   ],
+   "answer": "$45$ m",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Najlepsza cena",
+   "problem": "Dzienny zysk sklepu (w zł) przy cenie $x$ zł za kubek opisuje wzór $Z(x)=-4x^2+80x-150$. Dla jakiej ceny zysk jest największy?",
+   "steps": [
+    {
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "work": "$a=-4$, $b=80$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-80}{-8}=10$"
+    }
+   ],
+   "answer": "$10$ zł",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p = −b : 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(2,\\ 3)$. Parabola przechodzi przez punkt $A=(3,\\ 1)$. Wzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=2(x-2)^2+3$",
+    "B": "$f(x)=-2(x-2)^2+3$",
+    "C": "$f(x)=-2(x+2)^2+3$",
+    "D": "$f(x)=(x-2)^2+3$"
+   },
+   "answer": "B",
+   "explanation": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej: $f(x)=a(x-2)^2+3$. Wstawiamy punkt $A$: $x=3$, $y=1$. Liczymy $a$: $1=a\\cdot 1^2+3$, więc $a=-2$. Zapisujemy wzór: $f(x)=-2(x-2)^2+3$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $1$ i $5$. Wykres przechodzi przez punkt $A=(0,\\ 5)$. Wzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=(x-1)(x-5)$",
+    "B": "$f(x)=-(x-1)(x-5)$",
+    "C": "$f(x)=(x+1)(x+5)$",
+    "D": "$f(x)=2(x-1)(x-5)$"
+   },
+   "answer": "A",
+   "explanation": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej: $f(x)=a(x-1)(x-5)$. Wstawiamy punkt $A$: $x=0$, $y=5$. Liczymy $a$: $5=a\\cdot (-1)\\cdot (-5)$, więc $a=1$. Zapisujemy wzór: $f(x)=(x-1)(x-5)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2-4x$. Jej najmniejsza wartość w przedziale $[0,\\ 3]$ jest równa",
+   "answer": -4,
+   "answerLatex": "$-4$",
+   "explanation": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale: $p=2$, leży w przedziale. Liczymy wartość na lewym końcu: $f(0)=0$. Liczymy wartość na prawym końcu: $f(3)=-3$. Wierzchołek jest w środku przedziału, więc jego też sprawdzamy: $f(2)=-4$. Wybieramy najmniejszą z tych liczb: $-4$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2+2x-1$. Jej największa wartość w przedziale $[-2,\\ 1]$ jest równa",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale: $p=-1$, leży w przedziale. Liczymy wartość na lewym końcu: $f(-2)=-1$. Liczymy wartość na prawym końcu: $f(1)=2$. Wierzchołek jest w środku przedziału, więc jego też sprawdzamy: $f(-1)=-2$. Wybieramy największą z tych liczb: $2$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(-3,\\ -1)$. Parabola przechodzi przez punkt $A=(-1,\\ 7)$. Wzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=-2(x+3)^2-1$",
+    "B": "$f(x)=2(x-3)^2-1$",
+    "C": "$f(x)=(x+3)^2-1$",
+    "D": "$f(x)=2(x+3)^2-1$"
+   },
+   "answer": "D",
+   "explanation": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej: $f(x)=a(x+3)^2-1$. Wstawiamy punkt $A$: $x=-1$, $y=7$. Liczymy $a$: $7=a\\cdot 2^2-1$, więc $a=2$. Zapisujemy wzór: $f(x)=2(x+3)^2-1$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Strumień fontanny ma wysokość $h(x)=-x^2+4x$ metrów, gdzie $x$ to odległość od dyszy w metrach. Jak wysoko sięga woda?",
+   "answer": 4,
+   "answerLatex": "$4$ m",
+   "explanation": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek: $p=\\frac{-b}{2a}=\\frac{-4}{-2}=2$. Wstawiamy tę liczbę do wzoru: $4$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$.\n\n![Parabola przecina oś x w punktach −3 i 2 i przechodzi przez punkt A (1, −8).](/rysunki/funkcje/w-4db2055ea4.svg)\n\nWzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=-2(x+3)(x-2)$",
+    "B": "$f(x)=2(x-3)(x+2)$",
+    "C": "$f(x)=2(x+3)(x-2)$",
+    "D": "$f(x)=(x+3)(x-2)$"
+   },
+   "answer": "C",
+   "explanation": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej: $f(x)=a(x+3)(x-2)$. Wstawiamy punkt $A$: $x=1$, $y=-8$. Liczymy $a$: $-8=a\\cdot 4\\cdot (-1)$, więc $a=2$. Zapisujemy wzór: $f(x)=2(x+3)(x-2)$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       4
+      ],
+      "y": [
+       -14,
+       2
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 2,
+        "b": 2,
+        "c": -12
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 0
+       },
+       {
+        "x": 2,
+        "y": 0
+       },
+       {
+        "x": 1,
+        "y": -8,
+        "label": "A"
+       }
+      ],
+      "sy": 0.75,
+      "ky": 2
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=-2x^2+4x+3$. Jej największa wartość w przedziale $[-1,\\ 2]$ jest równa",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale: $p=1$, leży w przedziale. Liczymy wartość na lewym końcu: $f(-1)=-3$. Liczymy wartość na prawym końcu: $f(2)=3$. Wierzchołek jest w środku przedziału, więc jego też sprawdzamy: $f(1)=5$. Wybieramy największą z tych liczb: $5$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2-10x+7$. Jej najmniejsza wartość w przedziale $[0,\\ 3]$ jest równa",
+   "answer": -14,
+   "answerLatex": "$-14$",
+   "explanation": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale: $p=5$, leży poza przedziałem. Liczymy wartość na lewym końcu: $f(0)=7$. Liczymy wartość na prawym końcu: $f(3)=-14$. Wybieramy najmniejszą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem: $-14$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$. Punkt $W$ to wierzchołek paraboli.\n\n![Parabola z ramionami w górę, wierzchołek w punkcie (4, 0). Parabola przechodzi też przez punkt A (6, 2).](/rysunki/funkcje/w-c9fb871bdf.svg)\n\nWzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=\\frac12(x-4)^2$",
+    "B": "$f(x)=-\\frac12(x-4)^2$",
+    "C": "$f(x)=\\frac12(x+4)^2$",
+    "D": "$f(x)=(x-4)^2$"
+   },
+   "answer": "A",
+   "explanation": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej: $f(x)=a(x-4)^2$. Wstawiamy punkt $A$: $x=6$, $y=2$. Liczymy $a$: $2=a\\cdot 2^2$, więc $a=\\frac12$. Zapisujemy wzór: $f(x)=\\frac12(x-4)^2$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": -4,
+        "c": 8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 0,
+        "label": "W"
+       },
+       {
+        "x": 6,
+        "y": 2,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Koszt produkcji jednej zabawki (w zł) przy $x$ tysiącach sztuk opisuje wzór $K(x)=x^2-12x+50$. Dla ilu tysięcy sztuk koszt jest najmniejszy?",
+   "answer": 6,
+   "answerLatex": "$6$ tys. sztuk",
+   "explanation": "Odczytujemy liczby $a$ i $b$ ze wzoru: $a=1$, $b=-12$. Wykres to parabola z ramionami w górę. Najniższy punkt to wierzchołek: $p=\\frac{-b}{2a}=\\frac{12}{2}=6$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p = −b : 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $0$ i $6$. Wykres przechodzi przez punkt $A=(2,\\ 8)$. Wzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=-x(x-6)$",
+    "B": "$f(x)=x(x-6)$",
+    "C": "$f(x)=-x(x+6)$",
+    "D": "$f(x)=-2x(x-6)$"
+   },
+   "answer": "A",
+   "explanation": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej: $f(x)=ax(x-6)$. Wstawiamy punkt $A$: $x=2$, $y=8$. Liczymy $a$: $8=a\\cdot 2\\cdot (-4)$, więc $a=-1$. Zapisujemy wzór: $f(x)=-x(x-6)$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=3x^2+6x$. Jej najmniejsza wartość w przedziale $[-3,\\ 0]$ jest równa",
+   "answer": -3,
+   "answerLatex": "$-3$",
+   "explanation": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale: $p=-1$, leży w przedziale. Liczymy wartość na lewym końcu: $f(-3)=9$. Liczymy wartość na prawym końcu: $f(0)=0$. Wierzchołek jest w środku przedziału, więc jego też sprawdzamy: $f(-1)=-3$. Wybieramy najmniejszą z tych liczb: $-3$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(0,\\ -6)$. Parabola przechodzi przez punkt $A=(2,\\ 2)$. Wzór funkcji $f$ to",
+   "options": {
+    "A": "$f(x)=-2x^2-6$",
+    "B": "$f(x)=2(x-1)^2-6$",
+    "C": "$f(x)=2x^2-6$",
+    "D": "$f(x)=x^2-6$"
+   },
+   "answer": "C",
+   "explanation": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej: $f(x)=ax^2-6$. Wstawiamy punkt $A$: $x=2$, $y=2$. Liczymy $a$: $2=a\\cdot 2^2-6$, więc $a=2$. Zapisujemy wzór: $f(x)=2x^2-6$.",
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(3,\\ 8)$. Parabola przechodzi przez punkt $A=(5,\\ 0)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-3)^2+8$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=5$, $y=0$. Liczymy $a$.",
+     "work": "$0=a\\cdot 2^2+8$, więc $a=-2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-2(x-3)^2+8$"
+    }
+   ],
+   "answer": "$f(x)=-2(x-3)^2+8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-3)^2+8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $0=a\\cdot 2^2+8$, więc $a=-2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-2(x-3)^2+8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+3)^2+8$"
+      },
+      {
+       "text": "$f(x)=a(x-3)^2+8$"
+      },
+      {
+       "text": "$f(x)=a(x-3)^2-8$"
+      },
+      {
+       "text": "$f(x)=a(x-8)^2+3$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=5$, $y=0$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=2(x-3)^2+8$"
+      },
+      {
+       "text": "$f(x)=-2(x+3)^2+8$"
+      },
+      {
+       "text": "$f(x)=(x-3)^2+8$"
+      },
+      {
+       "text": "$f(x)=-2(x-3)^2+8$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2-8x+3$. Jej najmniejsza wartość w przedziale $[1,\\ 6]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=4$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(1)=-4$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(6)=-9$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(4)=-13$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "work": "$-13$"
+    }
+   ],
+   "answer": "$-13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(1)=-4$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $f(1)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi $f(6)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -9
+    },
+    {
+     "question": "Ile wynosi $f(4)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -13
+    },
+    {
+     "question": "Która wartość jest najmniejsza?",
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -13
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Z $40$ m siatki ogradzamy prostokątny wybieg przy ścianie stodoły. Ściana jest jednym z boków, więc siatka idzie na trzy boki. Dwa boki mają po $x$ metrów, a pole wybiegu to $P(x)=x(40-2x)=-2x^2+40x$. Jakie jest największe możliwe pole?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-40}{-4}=10$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$200$"
+    }
+   ],
+   "answer": "$200$ m²",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-40}{-4}=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $200$ m²."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 200,
+     "suffix": "m²"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(2,\\ -9)$. Parabola przechodzi przez punkt $A=(5,\\ 0)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-2)^2-9$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=5$, $y=0$. Liczymy $a$.",
+     "work": "$0=a\\cdot 3^2-9$, więc $a=1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=(x-2)^2-9$"
+    }
+   ],
+   "answer": "$f(x)=(x-2)^2-9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-2)^2-9$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $0=a\\cdot 3^2-9$, więc $a=1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=(x-2)^2-9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+2)^2-9$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2+9$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2-9$"
+      },
+      {
+       "text": "$f(x)=a(x+9)^2+2$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=5$, $y=0$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-(x-2)^2-9$"
+      },
+      {
+       "text": "$f(x)=(x+2)^2-9$"
+      },
+      {
+       "text": "$f(x)=(x-2)^2-9$"
+      },
+      {
+       "text": "$f(x)=2(x-2)^2-9$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(-1,\\ 4)$. Parabola przechodzi przez punkt $A=(0,\\ 1)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x+1)^2+4$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=1$. Liczymy $a$.",
+     "work": "$1=a\\cdot 1^2+4$, więc $a=-3$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-3(x+1)^2+4$"
+    }
+   ],
+   "answer": "$f(x)=-3(x+1)^2+4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+1)^2+4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $1=a\\cdot 1^2+4$, więc $a=-3$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-3(x+1)^2+4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x-1)^2+4$"
+      },
+      {
+       "text": "$f(x)=a(x+1)^2-4$"
+      },
+      {
+       "text": "$f(x)=a(x-4)^2-1$"
+      },
+      {
+       "text": "$f(x)=a(x+1)^2+4$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=1$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=3(x+1)^2+4$"
+      },
+      {
+       "text": "$f(x)=-3(x-1)^2+4$"
+      },
+      {
+       "text": "$f(x)=-3(x+1)^2+4$"
+      },
+      {
+       "text": "$f(x)=(x+1)^2+4$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(5,\\ 2)$. Parabola przechodzi przez punkt $A=(3,\\ 10)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-5)^2+2$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=10$. Liczymy $a$.",
+     "work": "$10=a\\cdot (-2)^2+2$, więc $a=2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=2(x-5)^2+2$"
+    }
+   ],
+   "answer": "$f(x)=2(x-5)^2+2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-5)^2+2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $10=a\\cdot (-2)^2+2$, więc $a=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=2(x-5)^2+2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+5)^2+2$"
+      },
+      {
+       "text": "$f(x)=a(x-5)^2-2$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2+5$"
+      },
+      {
+       "text": "$f(x)=a(x-5)^2+2$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=10$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-2(x-5)^2+2$"
+      },
+      {
+       "text": "$f(x)=2(x+5)^2+2$"
+      },
+      {
+       "text": "$f(x)=(x-5)^2+2$"
+      },
+      {
+       "text": "$f(x)=2(x-5)^2+2$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(-4,\\ -3)$. Parabola przechodzi przez punkt $A=(-2,\\ -1)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x+4)^2-3$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=-2$, $y=-1$. Liczymy $a$.",
+     "work": "$-1=a\\cdot 2^2-3$, więc $a=\\frac12$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=\\frac12(x+4)^2-3$"
+    }
+   ],
+   "answer": "$f(x)=\\frac12(x+4)^2-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+4)^2-3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-1=a\\cdot 2^2-3$, więc $a=\\frac12$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=\\frac12(x+4)^2-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x-4)^2-3$"
+      },
+      {
+       "text": "$f(x)=a(x+4)^2-3$"
+      },
+      {
+       "text": "$f(x)=a(x+4)^2+3$"
+      },
+      {
+       "text": "$f(x)=a(x+3)^2-4$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=-2$, $y=-1$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-\\frac12(x+4)^2-3$"
+      },
+      {
+       "text": "$f(x)=\\frac12(x+4)^2-3$"
+      },
+      {
+       "text": "$f(x)=\\frac12(x-4)^2-3$"
+      },
+      {
+       "text": "$f(x)=(x+4)^2-3$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Wierzchołkiem paraboli, która jest wykresem funkcji kwadratowej $f$, jest punkt $W=(0,\\ 7)$. Parabola przechodzi przez punkt $A=(3,\\ -2)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=ax^2+7$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=-2$. Liczymy $a$.",
+     "work": "$-2=a\\cdot 3^2+7$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-x^2+7$"
+    }
+   ],
+   "answer": "$f(x)=-x^2+7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=ax^2+7$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-2=a\\cdot 3^2+7$, więc $a=-1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-x^2+7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=ax^2-7$"
+      },
+      {
+       "text": "$f(x)=ax^2+7$"
+      },
+      {
+       "text": "$f(x)=a(x-7)^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=-2$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-x^2+7$"
+      },
+      {
+       "text": "$f(x)=x^2+7$"
+      },
+      {
+       "text": "$f(x)=-(x-1)^2+7$"
+      },
+      {
+       "text": "$f(x)=-x^2-7$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać kanoniczna",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31.1. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$. Punkt $W$ to wierzchołek paraboli.\n\n![Parabola z ramionami w górę, wierzchołek w punkcie (1, −2). Parabola przechodzi też przez punkt A (3, 6).](/rysunki/funkcje/w-e52f810997.svg)\n\nWzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-1)^2-2$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=6$. Liczymy $a$.",
+     "work": "$6=a\\cdot 2^2-2$, więc $a=2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=2(x-1)^2-2$"
+    }
+   ],
+   "answer": "$f(x)=2(x-1)^2-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-1)^2-2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $6=a\\cdot 2^2-2$, więc $a=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=2(x-1)^2-2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+1)^2-2$"
+      },
+      {
+       "text": "$f(x)=a(x-1)^2-2$"
+      },
+      {
+       "text": "$f(x)=a(x-1)^2+2$"
+      },
+      {
+       "text": "$f(x)=a(x+2)^2+1$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=6$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-2(x-1)^2-2$"
+      },
+      {
+       "text": "$f(x)=2(x+1)^2-2$"
+      },
+      {
+       "text": "$f(x)=(x-1)^2-2$"
+      },
+      {
+       "text": "$f(x)=2(x-1)^2-2$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -3,
+       7
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 2,
+        "b": -4,
+        "c": 0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -2,
+        "label": "W"
+       },
+       {
+        "x": 3,
+        "y": 6,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$. Punkt $W$ to wierzchołek paraboli.\n\n![Parabola z ramionami w dół, wierzchołek w punkcie (2, 4). Parabola przechodzi też przez punkt A (4, 0).](/rysunki/funkcje/w-87b48dd9f1.svg)\n\nWzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x-2)^2+4$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=4$, $y=0$. Liczymy $a$.",
+     "work": "$0=a\\cdot 2^2+4$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-(x-2)^2+4$"
+    }
+   ],
+   "answer": "$f(x)=-(x-2)^2+4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-2)^2+4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $0=a\\cdot 2^2+4$, więc $a=-1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-(x-2)^2+4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+2)^2+4$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2-4$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2+4$"
+      },
+      {
+       "text": "$f(x)=a(x-4)^2+2$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=4$, $y=0$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=(x-2)^2+4$"
+      },
+      {
+       "text": "$f(x)=-(x+2)^2+4$"
+      },
+      {
+       "text": "$f(x)=-(x-2)^2+4$"
+      },
+      {
+       "text": "$f(x)=-(x-2)^2-4$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 4,
+        "c": 0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 4,
+        "label": "W"
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$. Punkt $W$ to wierzchołek paraboli.\n\n![Parabola z ramionami w górę, wierzchołek w punkcie (−2, −1). Parabola przechodzi też przez punkt A (0, 3).](/rysunki/funkcje/w-cd290e9fab.svg)\n\nWzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "work": "$f(x)=a(x+2)^2-1$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=3$. Liczymy $a$.",
+     "work": "$3=a\\cdot 2^2-1$, więc $a=1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=(x+2)^2-1$"
+    }
+   ],
+   "answer": "$f(x)=(x+2)^2-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+2)^2-1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $3=a\\cdot 2^2-1$, więc $a=1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=(x+2)^2-1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis pasuje do wierzchołka?",
+     "explain": "Znamy wierzchołek, więc zaczynamy od postaci kanonicznej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+2)^2-1$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2-1$"
+      },
+      {
+       "text": "$f(x)=a(x+2)^2+1$"
+      },
+      {
+       "text": "$f(x)=a(x+1)^2-2$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=3$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-(x+2)^2-1$"
+      },
+      {
+       "text": "$f(x)=(x-2)^2-1$"
+      },
+      {
+       "text": "$f(x)=(x+2)^2-1$"
+      },
+      {
+       "text": "$f(x)=2(x+2)^2-1$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       1
+      ],
+      "y": [
+       -2,
+       4
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 1,
+        "b": 4,
+        "c": 3
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": -1,
+        "label": "W"
+       },
+       {
+        "x": 0,
+        "y": 3,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "kanoniczna",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $-1$ i $6$. Wykres przechodzi przez punkt $A=(0,\\ -12)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x+1)(x-6)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=-12$. Liczymy $a$.",
+     "work": "$-12=a\\cdot 1\\cdot (-6)$, więc $a=2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=2(x+1)(x-6)$"
+    }
+   ],
+   "answer": "$f(x)=2(x+1)(x-6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+1)(x-6)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-12=a\\cdot 1\\cdot (-6)$, więc $a=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=2(x+1)(x-6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+1)(x-6)$"
+      },
+      {
+       "text": "$f(x)=a(x-1)(x+6)$"
+      },
+      {
+       "text": "$f(x)=a(x-1)(x-6)$"
+      },
+      {
+       "text": "$f(x)=a(x+1)(x+6)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=-12$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-2(x+1)(x-6)$"
+      },
+      {
+       "text": "$f(x)=2(x-1)(x+6)$"
+      },
+      {
+       "text": "$f(x)=(x+1)(x-6)$"
+      },
+      {
+       "text": "$f(x)=2(x+1)(x-6)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór funkcji kwadratowej z miejsc zerowych i punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $2$ i $3$. Wykres przechodzi przez punkt $A=(1,\\ 4)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x-2)(x-3)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=1$, $y=4$. Liczymy $a$.",
+     "work": "$4=a\\cdot (-1)\\cdot (-2)$, więc $a=2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=2(x-2)(x-3)$"
+    }
+   ],
+   "answer": "$f(x)=2(x-2)(x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-2)(x-3)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $4=a\\cdot (-1)\\cdot (-2)$, więc $a=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=2(x-2)(x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+2)(x+3)$"
+      },
+      {
+       "text": "$f(x)=a(x+2)(x-3)$"
+      },
+      {
+       "text": "$f(x)=a(x-2)(x-3)$"
+      },
+      {
+       "text": "$f(x)=a(x-2)(x+3)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=1$, $y=4$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-2(x-2)(x-3)$"
+      },
+      {
+       "text": "$f(x)=2(x+2)(x+3)$"
+      },
+      {
+       "text": "$f(x)=2(x-2)(x-3)$"
+      },
+      {
+       "text": "$f(x)=(x-2)(x-3)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór funkcji kwadratowej z miejsc zerowych i punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $-5$ i $-1$. Wykres przechodzi przez punkt $A=(0,\\ -5)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x+5)(x+1)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=-5$. Liczymy $a$.",
+     "work": "$-5=a\\cdot 5\\cdot 1$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-(x+5)(x+1)$"
+    }
+   ],
+   "answer": "$f(x)=-(x+5)(x+1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+5)(x+1)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-5=a\\cdot 5\\cdot 1$, więc $a=-1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-(x+5)(x+1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x-5)(x-1)$"
+      },
+      {
+       "text": "$f(x)=a(x-5)(x+1)$"
+      },
+      {
+       "text": "$f(x)=a(x+5)(x+1)$"
+      },
+      {
+       "text": "$f(x)=a(x+5)(x-1)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=-5$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=(x+5)(x+1)$"
+      },
+      {
+       "text": "$f(x)=-(x+5)(x+1)$"
+      },
+      {
+       "text": "$f(x)=-(x-5)(x-1)$"
+      },
+      {
+       "text": "$f(x)=-2(x+5)(x+1)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór funkcji kwadratowej z miejsc zerowych i punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $0$ i $4$. Wykres przechodzi przez punkt $A=(3,\\ -9)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=ax(x-4)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=-9$. Liczymy $a$.",
+     "work": "$-9=a\\cdot 3\\cdot (-1)$, więc $a=3$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=3x(x-4)$"
+    }
+   ],
+   "answer": "$f(x)=3x(x-4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=ax(x-4)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $-9=a\\cdot 3\\cdot (-1)$, więc $a=3$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=3x(x-4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=ax(x+4)$"
+      },
+      {
+       "text": "$f(x)=ax(x-4)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=3$, $y=-9$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=3x(x-4)$"
+      },
+      {
+       "text": "$f(x)=-3x(x-4)$"
+      },
+      {
+       "text": "$f(x)=3x(x+4)$"
+      },
+      {
+       "text": "$f(x)=x(x-4)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór funkcji kwadratowej z miejsc zerowych i punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Miejsca zerowe funkcji kwadratowej $f$ to $-2$ i $2$. Wykres przechodzi przez punkt $A=(0,\\ 2)$. Wzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x+2)(x-2)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=2$. Liczymy $a$.",
+     "work": "$2=a\\cdot 2\\cdot (-2)$, więc $a=-\\frac12$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-\\frac12(x+2)(x-2)$"
+    }
+   ],
+   "answer": "$f(x)=-\\frac12(x+2)(x-2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+2)(x-2)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $2=a\\cdot 2\\cdot (-2)$, więc $a=-\\frac12$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-\\frac12(x+2)(x-2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x-2)(x+2)$"
+      },
+      {
+       "text": "$f(x)=a(x-2)^2$"
+      },
+      {
+       "text": "$f(x)=a(x+2)(x-2)$"
+      },
+      {
+       "text": "$f(x)=a(x+2)^2$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=2$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -0.5
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=\\frac12(x+2)(x-2)$"
+      },
+      {
+       "text": "$f(x)=-\\frac12(x+1)(x-3)$"
+      },
+      {
+       "text": "$f(x)=(x+2)(x-2)$"
+      },
+      {
+       "text": "$f(x)=-\\frac12(x+2)(x-2)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "postać iloczynowa",
+       "wstaw punkt A",
+       "policz a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór funkcji kwadratowej z miejsc zerowych i punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$.\n\n![Parabola przecina oś x w punktach −1 i 5 i przechodzi przez punkt A (2, 9).](/rysunki/funkcje/w-5993d1d98d.svg)\n\nWzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x+1)(x-5)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=2$, $y=9$. Liczymy $a$.",
+     "work": "$9=a\\cdot 3\\cdot (-3)$, więc $a=-1$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=-(x+1)(x-5)$"
+    }
+   ],
+   "answer": "$f(x)=-(x+1)(x-5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x+1)(x-5)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $9=a\\cdot 3\\cdot (-3)$, więc $a=-1$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=-(x+1)(x-5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x-1)(x+5)$"
+      },
+      {
+       "text": "$f(x)=a(x-1)(x-5)$"
+      },
+      {
+       "text": "$f(x)=a(x+1)(x-5)$"
+      },
+      {
+       "text": "$f(x)=a(x+1)(x+5)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=2$, $y=9$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=(x+1)(x-5)$"
+      },
+      {
+       "text": "$f(x)=-(x+1)(x-5)$"
+      },
+      {
+       "text": "$f(x)=-(x-1)(x+5)$"
+      },
+      {
+       "text": "$f(x)=-2(x+1)(x-5)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -2,
+       10
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 4,
+        "c": 5
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 0
+       },
+       {
+        "x": 5,
+        "y": 0
+       },
+       {
+        "x": 2,
+        "y": 9,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Na rysunku jest wykres funkcji kwadratowej $f$.\n\n![Parabola przecina oś x w punktach 1 i 3 i przechodzi przez punkt A (0, 6).](/rysunki/funkcje/w-ad824c6229.svg)\n\nWzór funkcji $f$ to",
+   "solution": [
+    {
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "work": "$f(x)=a(x-1)(x-3)$"
+    },
+    {
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=6$. Liczymy $a$.",
+     "work": "$6=a\\cdot (-1)\\cdot (-3)$, więc $a=2$"
+    },
+    {
+     "explain": "Zapisujemy wzór.",
+     "work": "$f(x)=2(x-1)(x-3)$"
+    }
+   ],
+   "answer": "$f(x)=2(x-1)(x-3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $f(x)=a(x-1)(x-3)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $6=a\\cdot (-1)\\cdot (-3)$, więc $a=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $f(x)=2(x-1)(x-3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który zapis ma takie miejsca zerowe?",
+     "explain": "Znamy miejsca zerowe, więc zaczynamy od postaci iloczynowej.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=a(x+1)(x+3)$"
+      },
+      {
+       "text": "$f(x)=a(x+1)(x-3)$"
+      },
+      {
+       "text": "$f(x)=a(x-1)(x-3)$"
+      },
+      {
+       "text": "$f(x)=a(x-1)(x+3)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Wstawiamy punkt $A$: $x=0$, $y=6$. Liczymy $a$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zapisujemy wzór.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f(x)=-2(x-1)(x-3)$"
+      },
+      {
+       "text": "$f(x)=2(x+1)(x+3)$"
+      },
+      {
+       "text": "$f(x)=2(x-1)(x-3)$"
+      },
+      {
+       "text": "$f(x)=(x-1)(x-3)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -3,
+       7
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 2,
+        "b": -8,
+        "c": 6
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 0
+       },
+       {
+        "x": 3,
+        "y": 0
+       },
+       {
+        "x": 0,
+        "y": 6,
+        "label": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "iloczynowa",
+    "punkt"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2-2x-5$. Jej najmniejsza wartość w przedziale $[-1,\\ 4]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=1$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(-1)=-2$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(4)=3$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(1)=-6$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "work": "$-6$"
+    }
+   ],
+   "answer": "$-6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-1)=-2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $f(-1)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $f(4)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $f(1)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Która wartość jest najmniejsza?",
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -6
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2-2x-5$. Jej największa wartość w przedziale $[-1,\\ 4]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=1$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(-1)=-2$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(4)=3$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(1)=-6$"
+    },
+    {
+     "explain": "Wybieramy największą z tych liczb.",
+     "work": "$3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-1)=-2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $f(-1)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $f(4)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $f(1)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Która wartość jest największa?",
+     "explain": "Wybieramy największą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=-x^2+6x$. Jej największa wartość w przedziale $[0,\\ 4]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=3$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(0)=0$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(4)=8$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(3)=9$"
+    },
+    {
+     "explain": "Wybieramy największą z tych liczb.",
+     "work": "$9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(0)=0$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $f(0)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $f(4)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $f(3)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Która wartość jest największa?",
+     "explain": "Wybieramy największą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=-x^2-4x+2$. Jej największa wartość w przedziale $[-1,\\ 2]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=-2$, leży poza przedziałem"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(-1)=5$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(2)=-10$"
+    },
+    {
+     "explain": "Wybieramy największą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem.",
+     "work": "$5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-1)=5$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $f(-1)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $f(2)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -10
+    },
+    {
+     "question": "Która wartość jest największa?",
+     "explain": "Wybieramy największą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=2x^2-8x+1$. Jej najmniejsza wartość w przedziale $[0,\\ 3]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=2$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(0)=1$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(3)=-5$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(2)=-7$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "work": "$-7$"
+    }
+   ],
+   "answer": "$-7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(0)=1$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $f(0)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $f(3)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi $f(2)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Która wartość jest najmniejsza?",
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -7
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=x^2+6x+10$. Jej najmniejsza wartość w przedziale $[-2,\\ 1]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=-3$, leży poza przedziałem"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(-2)=2$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(1)=17$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem.",
+     "work": "$2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-2)=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi $f(-2)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $f(1)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 17
+    },
+    {
+     "question": "Która wartość jest najmniejsza?",
+     "explain": "Wybieramy najmniejszą z tych liczb. Wierzchołka nie liczymy, bo leży poza przedziałem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=-3x^2+6x+4$. Jej najmniejsza wartość w przedziale $[0,\\ 3]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=1$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(0)=4$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(3)=-5$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(1)=7$"
+    },
+    {
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "work": "$-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(0)=4$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $f(0)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $f(3)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi $f(1)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Która wartość jest najmniejsza?",
+     "explain": "Wybieramy najmniejszą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dana jest funkcja $f(x)=\\frac12x^2-2x+3$. Jej największa wartość w przedziale $[-2,\\ 4]$ jest równa",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "work": "$p=2$, leży w przedziale"
+    },
+    {
+     "explain": "Liczymy wartość na lewym końcu.",
+     "work": "$f(-2)=9$"
+    },
+    {
+     "explain": "Liczymy wartość na prawym końcu.",
+     "work": "$f(4)=3$"
+    },
+    {
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "work": "$f(2)=1$"
+    },
+    {
+     "explain": "Wybieramy największą z tych liczb.",
+     "work": "$9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $f(-2)=9$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Liczymy pierwszą liczbę wierzchołka i sprawdzamy, czy leży w przedziale.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $f(-2)$?",
+     "explain": "Liczymy wartość na lewym końcu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $f(4)$?",
+     "explain": "Liczymy wartość na prawym końcu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $f(2)$?",
+     "explain": "Wierzchołek jest w środku przedziału, więc jego też sprawdzamy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Która wartość jest największa?",
+     "explain": "Wybieramy największą z tych liczb.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "koniec lewy",
+       "koniec prawy",
+       "wierzchołek, jeśli w środku"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "na-przedziale",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: największa i najmniejsza wartość funkcji kwadratowej w przedziale. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rakieta z butelki jest po $t$ sekundach na wysokości $h(t)=-5t^2+40t$ metrów. Po ilu sekundach jest najwyżej?",
+   "solution": [
+    {
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "work": "$a=-5$, $b=40$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-40}{-10}=4$"
+    }
+   ],
+   "answer": "$4$ s",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a=-5$, $b=40$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ s."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4,
+     "suffix": "s"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p = −b : 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zysk kawiarni (w zł) przy cenie $x$ zł za ciastko to $Z(x)=-10x^2+160x-400$. Jaki jest największy zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-160}{-20}=8$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$240$"
+    }
+   ],
+   "answer": "$240$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-160}{-20}=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 240,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zużycie paliwa (w litrach na $100$ km) przy prędkości $10x$ km/h opisuje wzór $S(x)=\\frac14x^2-4x+21$. Dla jakiego $x$ zużycie jest najmniejsze?",
+   "solution": [
+    {
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "work": "$a=\\frac14$, $b=-4$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w górę. Najniższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{4}{\\frac12}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a=\\frac14$, $b=-4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w górę. Najniższy punkt to wierzchołek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p = −b : 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kamień rzucony z balkonu jest po $t$ sekundach na wysokości $h(t)=-5t^2+10t+15$ metrów. Jaka jest jego największa wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-10}{-10}=1$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$20$"
+    }
+   ],
+   "answer": "$20$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-10}{-10}=1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Suma dwóch liczb to $18$. Jedna z nich to $x$, a ich iloczyn to $f(x)=x(18-x)=-x^2+18x$. Jaki jest największy możliwy iloczyn?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-18}{-2}=9$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$81$"
+    }
+   ],
+   "answer": "$81$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-18}{-2}=9$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $81$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Temperatura w szklarni po $x$ godzinach od północy to $T(x)=x^2-10x+31$ stopni, dla $x$ od $0$ do $12$. Jaka była najniższa temperatura?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę. Najniższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{10}{2}=5$"
+    },
+    {
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "work": "$6$"
+    }
+   ],
+   "answer": "$6$ °C",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{10}{2}=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$ °C."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w górę. Najniższy punkt to wierzchołek.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Wstawiamy tę liczbę do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6,
+     "suffix": "°C"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p",
+       "wstaw p do wzoru"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Boki prostokąta mają długości $x$ i $30-x$ metrów. Jego pole to $P(x)=-x^2+30x$. Dla jakiego $x$ pole jest największe?",
+   "solution": [
+    {
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "work": "$a=-1$, $b=30$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-30}{-2}=15$"
+    }
+   ],
+   "answer": "$15$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a=-1$, $b=30$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Odczytujemy liczby $a$ i $b$ ze wzoru.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi $p$?",
+     "explain": "Wykres to parabola z ramionami w dół. Najwyższy punkt to wierzchołek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Schemat",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "wierzchołek: p = −b : 2a"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji praktycznej. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "kanoniczna": {
+   "name": "Postać kanoniczna (karta CKE)",
+   "tex": "f(x)=a(x-p)^2+q",
+   "note": "od razu widać wierzchołek $W=(p,q)$. Uwaga na znak: przy $(x+3)^2$ jest $p=-3$"
+  },
+  "iloczynowa": {
+   "name": "Postać iloczynowa (karta CKE)",
+   "tex": "f(x)=a(x-x_1)(x-x_2)",
+   "note": "od razu widać miejsca zerowe $x_1$ i $x_2$. Przy $(x+5)$ miejscem zerowym jest $-5$"
+  },
+  "na-przedziale": {
+   "name": "Największa i najmniejsza na przedziale $[m,n]$",
+   "tex": "\\text{porównaj }f(m),\\ f(n)\\ \\text{i }q\\text{, gdy }p\\in[m,n]",
+   "note": "policz wartości na obu końcach. Jeśli $p$ leży w przedziale, dołóż jeszcze wierzchołek"
+  },
+  "wierzcholek": {
+   "name": "Wierzchołek (karta CKE)",
+   "tex": "p=\\frac{-b}{2a},\\qquad q=\\frac{-\\Delta}{4a}",
+   "note": "$p$ to pierwsza liczba wierzchołka. Drugą najprościej policzysz tak: $q=f(p)$"
+  },
+  "punkt": {
+   "name": "Punkt na wykresie",
+   "tex": "P=(x,\\,y)\\iff f(x)=y",
+   "note": "punkt leży na wykresie, gdy po wstawieniu pierwszej liczby wychodzi druga"
+  }
+ }
+}

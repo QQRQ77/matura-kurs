@@ -20,6 +20,7 @@ import KwadratSumy from "./KwadratSumy";
 import { BrylyPodobne, KatDwuscienny, KatyProstopadloscianu, OstroslupKaty, ProsteWPrzestrzeni, SiatkaBryly } from "./Stereometria";
 import { DrzewkoMozliwosci, FabrykaLiczb, UsciskiDloni } from "./Kombinatoryka";
 import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, SredniaWyrownanie } from "./Statystyka";
+import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
 export const WIDZETY: Record<string, ComponentType> = {
@@ -86,6 +87,17 @@ export const WIDZETY: Record<string, ComponentType> = {
   "srednia-wyrownanie": SredniaWyrownanie,
   "mediana-kolejka": MedianaKolejka,
   "diagram-ocen": DiagramOcen,
+  "funkcja-maszynka": Maszynka,
+  "funkcja-spacer": SpacerPoWykresie,
+  "funkcja-kreska": PoziomaKreska,
+  "funkcja-przesuwanie": PrzesuwanieWykresu,
+  "funkcja-prosta": ProstaAB,
+  "funkcja-dwa-punkty": DwaPunkty,
+  "funkcja-wierzcholek": ParabolaWierzcholek,
+  "funkcja-delta": ParabolaDelta,
+  "funkcja-przedzial": ParabolaPrzedzial,
+  "funkcja-wykladnicza": Wykladnicza,
+  "funkcja-pizza": PodzialPizzy,
   "bryly-ciekawostki": function BrylyCiekawostki() {
     return <BrylaObrotowa zestaw="ciekawostki" />;
   },
