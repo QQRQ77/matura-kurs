@@ -31,6 +31,14 @@ const BRYLY = ["stereometria-bryly-obrotowe", "matura-bryly-obrotowe"];
 const KOMB = ["kombinatoryka-wypisywanie", "kombinatoryka-regula-mnozenia", "kombinatoryka-liczby-z-cyfr", "kombinatoryka-regula-dodawania", "kombinatoryka-kolejki-pary", "matura-kombinatoryka"];
 const PRAWD = ["prawdopodobienstwo-klasyczne", "prawdopodobienstwo-dwa-losowania", "prawdopodobienstwo-kratki-przypadki", "matura-prawdopodobienstwo"];
 const STAT = ["prawdopodobienstwo-srednia", "prawdopodobienstwo-mediana-dominanta", "prawdopodobienstwo-diagramy", "matura-statystyka"];
+const LIN = ["rownania-nierownosci-rownania-liniowe", "rownania-nierownosci-zadania-tekstowe"];
+const NIER = ["rownania-nierownosci-nierownosci-liniowe", "rownania-nierownosci-nierownosci-kwadratowe", "matura-nierownosc-kwadratowa"];
+const KWADR = ["rownania-nierownosci-kwadratowe-bez-delty"];
+const DELTA = ["rownania-nierownosci-delta"];
+const NKW = ["rownania-nierownosci-nierownosci-kwadratowe", "matura-nierownosc-kwadratowa"];
+const RMAT = ["matura-rownania"];
+const WIEL = ["rownania-nierownosci-wielomianowe", ...RMAT];
+const WYM = ["rownania-nierownosci-wymierne", ...RMAT];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -246,7 +254,36 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "Liczysz średnią z diagramu słupkowego. Przez co dzielisz na końcu?", dobra: "przez liczbę wszystkich danych", zle: ["przez liczbę słupków", "przez wysokość najwyższego słupka", "przez największą wartość"],
     tyl: "Liczba danych to suma wysokości wszystkich słupków." },
 
+  // ---------- równania i nierówności ----------
+  { id: "rown-obrot-znaku", lekcje: NIER, temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Kiedy obracasz znak nierówności?", dobra: "gdy mnożę lub dzielę strony przez liczbę ujemną", zle: ["gdy przenoszę liczbę na drugą stronę", "gdy dodaję liczbę ujemną do obu stron", "gdy usuwam nawias"],
+    tyl: "Przenoszenie i dodawanie nie obraca znaku. Np. $-2x<6$ daje $x>-3$." },
+  { id: "rown-ile-rozwiazan", lekcje: LIN, temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Po uproszczeniu równania wyszło $0=5$. Co to znaczy?", dobra: "równanie nie ma rozwiązań", zle: ["rozwiązaniem jest $x=5$", "rozwiązaniem jest $x=0$", "pasuje każda liczba"],
+    tyl: "$0=5$ to fałsz dla każdego $x$. Gdyby wyszło $0=0$, pasowałaby każda liczba." },
+  { id: "rown-kwadrat-dwa", lekcje: [...KWADR, ...RMAT], temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Jakie rozwiązania ma równanie $x^2=9$?", dobra: "$x=3$ lub $x=-3$", zle: ["tylko $x=3$", "$x=81$", "$x=4{,}5$"],
+    tyl: "$3^2=9$ i $(-3)^2=9$. Zwykle zapomina się o liczbie ujemnej." },
+  { id: "rown-nie-dziel", lekcje: [...KWADR, ...RMAT], temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Dlaczego w równaniu $x^2=5x$ nie dzielisz przez $x$?", dobra: "zgubię rozwiązanie $x=0$", zle: ["wyjdzie zła piątka", "trzeba by obrócić znak", "bo $x$ jest ujemny"],
+    tyl: "Przenieś i wyciągnij $x$ przed nawias: $x(x-5)=0$, więc $x=0$ lub $x=5$." },
+  { id: "rown-delta-ujemna", lekcje: [...DELTA, ...RMAT], temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Delta równania kwadratowego wyszła ujemna. Ile jest rozwiązań?", dobra: "zero", zle: ["jedno", "dwa", "zależy od $a$"],
+    tyl: "$\\Delta>0$: dwa, $\\Delta=0$: jedno, $\\Delta<0$: żadnego." },
+  { id: "rown-nkw-odczyt", lekcje: NKW, temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Parabola ma ramiona w górę i dwa miejsca zerowe. Gdzie jest **pod** osią?", dobra: "między miejscami zerowymi", zle: ["na lewo i na prawo od nich", "tylko w miejscach zerowych", "nigdzie"],
+    tyl: "Ramiona w górę: pod osią środek, nad osią boki. Ramiona w dół: na odwrót." },
+  { id: "rown-pusty-kawalek", lekcje: WIEL, temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Który kawałek iloczynu **nigdy** nie jest zerem?", dobra: "$x^2+4$", zle: ["$x^2-4$", "$x+4$", "$x^3+4$"],
+    tyl: "$x^2$ nie jest ujemne, więc $x^2+4$ to co najmniej $4$." },
+  { id: "rown-zakazane", lekcje: WYM, temat: "Równania i nierówności", rodzaj: "pytanie",
+    przod: "Rozwiązujesz $\\frac{x^2-9}{x-3}=0$. Która liczba jest zakazana?", dobra: "$3$", zle: ["$-3$", "$0$", "$9$"],
+    tyl: "Dla $x=3$ dół jest zerem, a przez zero nie dzielimy. Zostaje tylko $x=-3$." },
+
   // ---------- gdzie na karcie wzorów ----------
+  { id: "karta-nierownosc-kwadratowa", lekcje: NKW, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest przepis na **nierówność kwadratową**?", dzial: null, opcje: [7, 1, null, 6],
+    tyl: "Nigdzie. Na karcie są delta i miejsca zerowe, a szkic i odczyt przedziału musisz znać." },
   { id: "karta-prawdopodobienstwo", lekcje: PRAWD, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest wzór $P(A)=\\frac{|A|}{|\\Omega|}$?", dzial: 14, opcje: [13, 14, 15, 4],
     tyl: "Dział „Rachunek prawdopodobieństwa”. Jest tam też wzór na zdarzenie przeciwne." },
@@ -256,7 +293,7 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-dominanta", lekcje: STAT, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest napisane, co to jest dominanta?", dzial: null, opcje: [15, 14, null, 13],
     tyl: "Nie ma jej na karcie. Zapamiętaj: dominanta to liczba, która występuje najczęściej." },
-  { id: "karta-delta", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
+  { id: "karta-delta", lekcje: [...DIAG, ...DELTA, ...RMAT, ...NKW], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest wzór na deltę i miejsca zerowe paraboli?", dzial: 7, opcje: [6, 7, 11, 8],
     tyl: "Dział „Funkcja kwadratowa”: delta, miejsca zerowe, wierzchołek i postacie wzoru." },
   { id: "karta-stozek", lekcje: [...DIAG, ...BRYLY], temat: "Karta wzorów", rodzaj: "karta",
