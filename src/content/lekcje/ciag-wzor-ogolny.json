@@ -1,0 +1,4687 @@
+{
+ "schemaVersion": 1,
+ "id": "ciagi-wzor-ogolny",
+ "title": "Co to jest ciąg? Wzór ogólny",
+ "module": {
+  "number": 6,
+  "title": "Ciągi"
+ },
+ "estimatedMinutes": 85,
+ "ckeRequirements": [
+  "VI.1) oblicza wyrazy ciągu określonego wzorem ogólnym",
+  "VI.7) wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Prawie w każdym arkuszu jest zadanie za 1 punkt: masz wzór i liczysz wyraz. W maju 2023 rozwiązało je dobrze 96% zdających. To jeden z najłatwiejszych punktów na maturze.",
+ "goals": [
+  "Powiesz, co znaczy $a_5$.",
+  "Policzysz dowolny wyraz ze wzoru.",
+  "Znajdziesz numer wyrazu, gdy znasz jego wartość.",
+  "Policzysz, ile wyrazów jest dodatnich albo ujemnych."
+ ],
+ "sections": [
+  {
+   "id": "co-to-ciag",
+   "title": "Ciąg, czyli liczby w kolejce",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-co-to-ciag.svg",
+     "alt": "Cztery dni tygodnia, a pod nimi temperatury 12, 15, 11 i 16 stopni.",
+     "caption": "Temperatura dzień po dniu. To też jest ciąg."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wyobraź sobie kolejkę do kasy. Każdy ma swoje miejsce: pierwsze, drugie, trzecie.\n\n**Ciąg** to liczby ustawione w kolejce. Ważne jest, która stoi gdzie.\n\n![Pięć karteczek z liczbami 4, 7, 1, 9, 3, pod nimi napisy a1, a2, a3, a4, a5.](/rysunki/ciagi/s-ciag-wzor-ogolny-kol-1.svg \"Liczby stoją w kolejce. Każda ma swój numer.\")\n\nLiczba w kolejce nazywa się **wyraz**. Zapisujemy ją literą $a$ z małym numerem na dole.\n\n![Zapis a z indeksem 3 równa się 1 i opis: 3 to numer miejsca, 1 to liczba na tym miejscu.](/rysunki/ciagi/s-ciag-wzor-ogolny-czyt-1.svg \"Mała liczba na dole to numer, a nie mnożenie.\")\n\n- $a_1$ to pierwszy wyraz,\n- $a_2$ to drugi wyraz,\n- $a_n$ to wyraz na miejscu $n$. Za $n$ możesz wziąć dowolny numer.\n\nNumery to zawsze $1,2,3,4$ i tak dalej. Nie ma miejsca zerowego ani miejsca $2{,}5$. Dlatego na wykresie są osobne kropki.\n\n![Wykres ciągu: kropki (1, 4), (2, 7), (3, 1), (4, 9), (5, 3).](/rysunki/ciagi/s-ciag-wzor-ogolny-kr-1.svg \"Wykres ciągu to osobne kropki.\")",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Jak czytać"
+    ],
+    "rows": [
+     [
+      "$a_1$",
+      "pierwszy wyraz"
+     ],
+     [
+      "$a_7$",
+      "siódmy wyraz"
+     ],
+     [
+      "$a_{n+1}$",
+      "wyraz zaraz po $a_n$"
+     ],
+     [
+      "$n\\ge1$",
+      "numery zaczynają się od $1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Numer czy wyraz?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi krótkie ciągi, np. (3, 8, 5, 2). Pytaj raz o wyraz a₃, a raz o numer miejsca, na którym stoi dana liczba."
+    },
+    {
+     "label": "Ciągi z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 przykładów ciągów z codziennego życia. Do każdego zapytaj, co znaczy a₁ i a₄."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$n$ to **numer miejsca**. Zawsze jest liczbą naturalną: $1,2,3,\\ldots$ $a_n$ to **liczba** na tym miejscu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Dany jest ciąg $(6,\\ 2,\\ 8,\\ 5)$. Ile wynosi $a_3$?",
+     "options": [
+      "$2$",
+      "$3$",
+      "$8$",
+      "$5$"
+     ],
+     "answer": 2,
+     "explanation": "$a_3$ to liczba na trzecim miejscu."
+    },
+    {
+     "id": "q1-2",
+     "question": "Dany jest ciąg $(6,\\ 2,\\ 8,\\ 5)$. Na którym miejscu stoi liczba $5$?",
+     "options": [
+      "na piątym",
+      "na czwartym",
+      "na pierwszym",
+      "na trzecim"
+     ],
+     "answer": 1,
+     "explanation": "Liczba $5$ to $a_4$. Numer i liczba to dwie różne rzeczy."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ile wynosi $a_2$ w ciągu z rysunku?",
+     "sketch": {
+      "alt": "Wykres ciągu",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         0,
+         5
+        ],
+        "y": [
+         -1,
+         5
+        ],
+        "punkty": [
+         {
+          "x": 1,
+          "y": 1
+         },
+         {
+          "x": 2,
+          "y": 4
+         },
+         {
+          "x": 3,
+          "y": 2
+         },
+         {
+          "x": 4,
+          "y": 3
+         }
+        ],
+        "osX": "n",
+        "osY": "aₙ"
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$2$",
+      "$3$",
+      "$1$"
+     ],
+     "answer": 0,
+     "explanation": "Szukasz kropki nad numerem $2$ i czytasz jej wysokość."
+    },
+    {
+     "id": "q1-4",
+     "question": "Która liczba **nie może** być numerem wyrazu?",
+     "options": [
+      "$1$",
+      "$100$",
+      "$7$",
+      "$1{,}5$"
+     ],
+     "answer": 3,
+     "explanation": "Numery miejsc to $1,2,3$ i tak dalej. Nie ma miejsca półtora."
+    }
+   ]
+  },
+  {
+   "id": "wzor-ogolny",
+   "title": "Wzór ogólny: przepis na każdy wyraz",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-wzor-ogolny.svg",
+     "alt": "Maszynka: wchodzi numer 5, przepis 3n minus 1, wychodzi 14.",
+     "caption": "Wzór działa jak maszynka."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Nie da się wypisać tysiąca liczb. Dlatego często dostajesz **przepis**, czyli **wzór ogólny**.\n\n$$\na_n=3n-1\n$$\n\nCzytasz: „weź numer, pomnóż przez $3$ i odejmij $1$”.\n\n![Wzór 3n minus 1, wstawiamy 5, wychodzi 14.](/rysunki/ciagi/s-ciag-wzor-ogolny-wst-1.svg \"Wstaw numer i policz.\")\n\n![Tabelka: dla n równego 1, 2, 3, 4, 10 wychodzi 2, 5, 8, 11, 29.](/rysunki/ciagi/s-ciag-wzor-ogolny-tab-1.svg \"Nawet dziesiąty wyraz od razu, bez poprzednich.\")\n\nZamiast **każdego** $n$ wstawiasz ten sam numer:\n\n![Obliczanie trzeciego wyrazu ciągu n kwadrat minus 4n. Wynik minus 3.](/rysunki/ciagi/s-ciag-wzor-ogolny-kwa-1.svg \"Kolejność: potęga, mnożenie, odejmowanie.\")",
+   "table": {
+    "headers": [
+     "Wzór",
+     "Przepis słowami",
+     "a_4"
+    ],
+    "rows": [
+     [
+      "$a_n=2n+3$",
+      "numer razy $2$, plus $3$",
+      "$11$"
+     ],
+     [
+      "$a_n=n^2$",
+      "numer razy numer",
+      "$16$"
+     ],
+     [
+      "$a_n=\\frac{n}{n+1}$",
+      "numer przez numer większy o $1$",
+      "$\\frac45$"
+     ]
+    ]
+   },
+   "widget": "ciag-maszynka",
+   "aiPrompts": [
+    {
+     "label": "Wstawianie do wzoru",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi proste wzory ogólne ciągów i numer wyrazu. Ja liczę. Po każdej odpowiedzi pokaż mi rachunek w dwóch krokach."
+    },
+    {
+     "label": "Wzór z opisu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Mów mi przepis słowami, np. „numer razy 5, minus 2”. Ja piszę wzór a_n. Potem na odwrót."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Zamiast **każdego** $n$ wstaw ten sam numer. Potem licz w kolejności: potęga, mnożenie i dzielenie, na końcu dodawanie i odejmowanie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$a_n=4n-7$. Ile wynosi $a_3$?",
+     "options": [
+      "$36$",
+      "$5$",
+      "$-3$",
+      "$19$"
+     ],
+     "answer": 1,
+     "explanation": "$4\\cdot3-7=12-7=5$."
+    },
+    {
+     "id": "q2-2",
+     "question": "$a_n=n^2+1$. Ile wynosi $a_5$?",
+     "options": [
+      "$11$",
+      "$26$",
+      "$36$",
+      "$25$"
+     ],
+     "answer": 1,
+     "explanation": "$5^2=25$, plus $1$. Uwaga: $5^2$ to nie $5\\cdot2$."
+    },
+    {
+     "id": "q2-3",
+     "question": "$a_n=10-2n$. Ile wynosi $a_1$?",
+     "options": [
+      "$10$",
+      "$12$",
+      "$0$",
+      "$8$"
+     ],
+     "answer": 3,
+     "explanation": "$10-2\\cdot1=8$. Pierwszy wyraz to nie jest liczba $10$ ze wzoru."
+    }
+   ]
+  },
+  {
+   "id": "trudniejsze-wzory",
+   "title": "Trudniejsze wzory: potęga, ułamek, znak",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-trudniejsze-wzory.svg",
+     "alt": "Wykres ciągu: kropki 4, minus 3, 2, minus 1, 0, 1.",
+     "caption": "Kropki skaczą raz nad oś, raz pod oś."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na maturze wzór bywa dłuższy. Sposób jest ten sam: wstaw numer i licz kawałek po kawałku.\n\n**Potęga i nawias.**\n\n![Obliczanie czwartego wyrazu ciągu 2 do n razy nawias n minus 1. Wynik 48.](/rysunki/ciagi/s-ciag-wzor-ogolny-pot-1.svg \"Najpierw potęga i nawias, potem mnożenie.\")\n\n**Przełącznik znaku.** Gdy widzisz $(-1)^n$, znak zmienia się na przemian.\n\n![Tabelka: minus 1 do potęgi 1, 2, 3, 4, 5 to minus 1, 1, minus 1, 1, minus 1.](/rysunki/ciagi/s-ciag-wzor-ogolny-zn-1.svg \"Minus jeden do potęgi to przełącznik znaku.\")\n\nPrzykład: $a_n=(-1)^n\\cdot(n-5)$. Trzeci wyraz to $(-1)^3\\cdot(3-5)=-1\\cdot(-2)=2$.\n\n![Wyrazy 4, minus 3, 2, minus 1, 0.](/rysunki/ciagi/s-ciag-wzor-ogolny-nap-1.svg \"Znaki skaczą na przemian.\")\n\n**Ułamek.** Policz osobno górę i osobno dół. Potem podziel. Dla $a_n=\\frac{2n+6}{n+1}$ jest $a_3=\\frac{12}{4}=3$.",
+   "table": {
+    "headers": [
+     "Co widzisz",
+     "Co robisz najpierw"
+    ],
+    "rows": [
+     [
+      "$2^n\\cdot(n+1)$",
+      "potęga, nawias, mnożenie"
+     ],
+     [
+      "$(-1)^n\\cdot(n-5)$",
+      "znak, nawias, mnożenie"
+     ],
+     [
+      "$\\frac{2n+6}{n+1}$",
+      "góra, dół, dzielenie"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przełącznik znaku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ćwicz ze mną wzory z (−1)ⁿ i (−1)ⁿ⁺¹. Pytaj o kolejne wyrazy po jednym i sprawdzaj znak."
+    },
+    {
+     "label": "Ułamek i potęga",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi wzory ciągów z ułamkiem albo potęgą 2ⁿ, 3ⁿ. Ja liczę wyraz dla małego numeru. 6 zadań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$(-1)^n$ to $1$ dla parzystego $n$ i $-1$ dla nieparzystego $n$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$a_n=(-1)^n\\cdot n$. Ile wynosi $a_6$?",
+     "options": [
+      "$-6$",
+      "$1$",
+      "$6$",
+      "$-1$"
+     ],
+     "answer": 2,
+     "explanation": "$6$ jest parzyste, więc $(-1)^6=1$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$a_n=3^n-n$. Ile wynosi $a_2$?",
+     "options": [
+      "$4$",
+      "$7$",
+      "$1$",
+      "$9$"
+     ],
+     "answer": 1,
+     "explanation": "$3^2-2=9-2=7$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$a_n=\\frac{n+4}{n-1}$ dla $n\\ge2$. Ile wynosi $a_6$?",
+     "options": [
+      "$2$",
+      "$\\frac12$",
+      "$10$",
+      "$-4$"
+     ],
+     "answer": 0,
+     "explanation": "Góra: $10$. Dół: $5$. $10:5=2$."
+    }
+   ]
+  },
+  {
+   "id": "ktory-wyraz",
+   "title": "Na odwrót: który to wyraz?",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-ktory-wyraz.svg",
+     "alt": "Wyrazy 7, 11, 15, trzy kropki i 51 z pytaniem o numer.",
+     "caption": "Znasz liczbę. Szukasz numeru jej miejsca."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Do tej pory znałeś numer i szukałeś liczby. Teraz odwrotnie: znasz **liczbę** i szukasz **numeru**.\n\n![Równanie 4n plus 3 równa się 51. Wynik n równe 12.](/rysunki/ciagi/s-ciag-wzor-ogolny-row-1.svg \"Szukasz numeru, więc rozwiązujesz równanie.\")\n\nSprawdzenie: $4\\cdot12+3=51$. Zgadza się.\n\n**A gdy wyjdzie ułamek?** Pytanie: czy liczba $20$ jest wyrazem ciągu $a_n=4n+3$? Równanie $4n+3=20$ daje $n=4{,}25$. Nie ma takiego miejsca, więc liczby $20$ nie ma w tym ciągu.\n\n![Źle: n równe 6,5. Dobrze: n równe 6. Część 1 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-nie-1.svg \"Numer musi być liczbą naturalną.\")![Źle: n równe 6,5. Dobrze: n równe 6. Część 2 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-nie-2.svg)\n\n**A gdy jest $n^2$?** Wychodzi równanie kwadratowe. Liczysz deltę i bierzesz tylko dodatni numer.",
+   "table": {
+    "headers": [
+     "Pytanie",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "ile wynosi $a_8$?",
+      "wstawiasz $8$ za $n$"
+     ],
+     [
+      "który wyraz to $8$?",
+      "rozwiązujesz $a_n=8$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Wyraz czy numer?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadawaj mi na zmianę dwa rodzaje pytań: „ile wynosi a₇?” i „który wyraz jest równy 7?”. Najpierw ja mówię, co robię: wstawiam czy rozwiązuję równanie."
+    },
+    {
+     "label": "Czy liczba jest w ciągu?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj wzór ciągu i liczbę. Ja sprawdzam, czy jest wyrazem. Niech czasem wyjdzie ułamek."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Wynik $n$ musi być **liczbą naturalną**. Ułamek, zero albo minus znaczy: takiego wyrazu nie ma."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$a_n=5n-1$. Który wyraz jest równy $34$?",
+     "options": [
+      "szósty",
+      "trzydziesty czwarty",
+      "siódmy",
+      "ósmy"
+     ],
+     "answer": 2,
+     "explanation": "$5n=35$, więc $n=7$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$a_n=2n+1$. Czy liczba $20$ jest wyrazem tego ciągu?",
+     "options": [
+      "tak, dziesiątym",
+      "tak, dziewiątym",
+      "nie, bo $n=9{,}5$",
+      "tak, dwudziestym"
+     ],
+     "answer": 2,
+     "explanation": "$2n=19$ daje $9{,}5$. Nie ma takiego miejsca. Ten ciąg to same liczby nieparzyste."
+    },
+    {
+     "id": "q4-3",
+     "question": "Z równania wyszło $n_1=-5$ i $n_2=8$. Który to wyraz?",
+     "options": [
+      "ósmy",
+      "piąty",
+      "trzynasty",
+      "ósmy i piąty"
+     ],
+     "answer": 0,
+     "explanation": "Numer nie może być ujemny."
+    }
+   ]
+  },
+  {
+   "id": "ile-wyrazow",
+   "title": "Ile wyrazów jest dodatnich?",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-ile-wyrazow.svg",
+     "alt": "Wykres ciągu: kropki 9, 6, 3, 0, minus 3, minus 6.",
+     "caption": "Policz kropki nad osią."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem pytają: „ile wyrazów tego ciągu jest dodatnich?”.\n\n![Wyrazy 9, 6, 3, 0, minus 3. Trzy pierwsze zaznaczone na zielono.](/rysunki/ciagi/s-ciag-wzor-ogolny-zm-1.svg \"Zero nie jest ani dodatnie, ani ujemne.\")\n\n**Gdy liczb jest dużo, ułóż nierówność.** Weźmy $a_n=20-3n$.\n\n![Nierówność 20 minus 3n większe od zera. Pasuje 6 numerów.](/rysunki/ciagi/s-ciag-wzor-ogolny-nr-1.svg \"Na końcu policz, ile numerów pasuje.\")\n\n**Gdy są dwa nawiasy**, na przykład $a_n=(n+2)(7-n)$: pierwszy nawias jest zawsze dodatni, bo $n$ jest dodatnie. Patrzysz tylko na drugi: $7-n>0$, więc $n<7$. Numery $1,2,3,4,5,6$ to $6$ wyrazów.\n\n![Dodatni: większy od zera. Ujemny: mniejszy. Nieujemny: większy lub równy. Niedodatni: mniejszy lub równy.](/rysunki/ciagi/s-ciag-wzor-ogolny-slo-1.svg \"Słowa z zadań i ich znaki.\")",
+   "table": {
+    "headers": [
+     "Słowo",
+     "Nierówność",
+     "Czy zero pasuje?"
+    ],
+    "rows": [
+     [
+      "dodatni",
+      "$a_n>0$",
+      "nie"
+     ],
+     [
+      "ujemny",
+      "$a_n<0$",
+      "nie"
+     ],
+     [
+      "nieujemny",
+      "$a_n\\ge0$",
+      "tak"
+     ],
+     [
+      "niedodatni",
+      "$a_n\\le0$",
+      "tak"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dodatni czy nieujemny?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi krótkie ciągi z zerem w środku. Pytaj o liczbę wyrazów dodatnich, ujemnych, nieujemnych i niedodatnich."
+    },
+    {
+     "label": "Ile numerów pasuje?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi warunki typu n < 8, n ≤ 8, n < 7,5. Ja mówię, ile numerów wyrazów pasuje."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Liczysz **numery** od $1$. Gdy $n<7$, pasuje $1,2,\\ldots,6$, czyli **sześć** wyrazów, a nie siedem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Ciąg: $5,\\ 2,\\ 0,\\ -1,\\ -4$. Ile wyrazów jest **nieujemnych**?",
+     "options": [
+      "$2$",
+      "$4$",
+      "$1$",
+      "$3$"
+     ],
+     "answer": 3,
+     "explanation": "Nieujemne to dodatnie i zero: $5$, $2$, $0$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Wyszło $n<9$. Ile numerów pasuje?",
+     "options": [
+      "$9$",
+      "$10$",
+      "$8$",
+      "nieskończenie wiele"
+     ],
+     "answer": 2,
+     "explanation": "Pasuje $1,2,\\ldots,8$."
+    },
+    {
+     "id": "q5-3",
+     "question": "$a_n=(n+1)(5-n)$. Ile wyrazów jest dodatnich?",
+     "options": [
+      "$5$",
+      "$4$",
+      "$6$",
+      "$3$"
+     ],
+     "answer": 1,
+     "explanation": "$5-n>0$, więc $n<5$: numery $1,2,3,4$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: ciągi w przyrodzie i w telefonie",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-ciekawostki.svg",
+     "alt": "Liczby Fibonacciego: 1, 1, 2, 3, 5, 8, 13, 21.",
+     "caption": "Ciąg, który lubią kwiaty."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Słonecznik umie liczyć.** Policz spirale z pestek w słoneczniku. Często wychodzi $21$ i $34$ albo $34$ i $55$. To liczby z ciągu Fibonacciego.\n\n![Liczby 1, 1, 2, 3, 5, 8, 13.](/rysunki/ciagi/s-ciag-wzor-ogolny-fib-1.svg \"Liczby Fibonacciego.\")\n\n**Kwadraty z kropek.** Liczby $1,4,9,16$ to ciąg $a_n=n^2$. Da się z nich ułożyć kwadrat, stąd nazwa „do kwadratu”.\n\n![Kwadraty ułożone z kropek: 1, 4, 9 i 16 kropek.](/rysunki/ciagi/s-ciag-wzor-ogolny-kwd-1.svg \"Kwadraty z kropek: 1, 4, 9, 16.\")\n\n**Telefon.** Muzyka w telefonie to też ciąg liczb. Na każdą sekundę piosenki przypada zwykle $44\\,100$ wyrazów.",
+   "aiPrompts": [
+    {
+     "label": "Fibonacci w przyrodzie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi prosto, gdzie w przyrodzie widać liczby Fibonacciego, i zapytaj mnie o trzy kolejne wyrazy po 21."
+    },
+    {
+     "label": "Ciągi z kropek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi ciąg liczb trójkątnych: 1, 3, 6, 10. Narysuj je kropkami i pytaj o następne wyrazy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Jaka liczba stoi w ciągu Fibonacciego po $5,\\ 8,\\ 13$?",
+     "options": [
+      "$18$",
+      "$26$",
+      "$20$",
+      "$21$"
+     ],
+     "answer": 3,
+     "explanation": "$8+13=21$."
+    },
+    {
+     "id": "q6-2",
+     "question": "$a_n=n^2$. Ile kropek ma szósty kwadrat?",
+     "options": [
+      "$12$",
+      "$25$",
+      "$30$",
+      "$36$"
+     ],
+     "answer": 3,
+     "explanation": "$6\\cdot6=36$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Trzy sekundy muzyki po $44\\,100$ liczb to",
+     "options": [
+      "$44\\,103$ liczby",
+      "$132\\,300$ liczb",
+      "$88\\,200$ liczb",
+      "$14\\,700$ liczb"
+     ],
+     "answer": 1,
+     "explanation": "$3\\cdot44\\,100=132\\,300$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-wzor-ogolny-pulapki.svg",
+     "alt": "Numer: które miejsce. Wyraz: jaka liczba.",
+     "caption": "Dwie różne rzeczy. Nie myl ich."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: a4 równa się 4. Dobrze: a4 to 2 razy 4 plus 1, czyli 9. Część 1 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-z1-1.svg \"Ciąg o wzorze 2n + 1.\")![Źle: a4 równa się 4. Dobrze: a4 to 2 razy 4 plus 1, czyli 9. Część 2 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-z1-2.svg)\n\n![Źle: 3 do kwadratu to 6. Dobrze: 9. Część 1 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-z2-1.svg \"Potęga to nie mnożenie przez dwa.\")![Źle: 3 do kwadratu to 6. Dobrze: 9. Część 2 z 2.](/rysunki/ciagi/s-ciag-wzor-ogolny-z2-2.svg)\n\n1. **Numer zamiast wyrazu.** $a_4$ to liczba na czwartym miejscu, a nie liczba $4$.\n2. **Wstawienie w jedno miejsce.** W $n^2-3n$ numer wstawiasz **dwa** razy.\n3. **Zły znak przy $(-1)^n$.** Parzysty numer: plus. Nieparzysty: minus.\n4. **Ułamek jako numer.** Gdy $n=6{,}5$, takiego wyrazu nie ma.\n5. **Zero liczone jako dodatnie.** Zero nie jest dodatnie ani ujemne.\n6. **O jeden za dużo.** $n<7$ to sześć numerów, a nie siedem.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$2\\cdot3^2=36$",
+      "$2\\cdot3^2=18$",
+      "najpierw potęga: $2\\cdot9$"
+     ],
+     [
+      "$(-1)^4=-1$",
+      "$(-1)^4=1$",
+      "cztery minusy dają plus"
+     ],
+     [
+      "$n>0$, więc $n$ od zera",
+      "$n$ od $1$",
+      "pierwszy wyraz ma numer $1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi krótkie rozwiązania z jednym błędem: zła potęga, zły znak, numer zamiast wyrazu. Ja szukam błędu."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg liczbowy, numer wyrazu i wyraz, wzór ogólny ciągu, numer wyrazu o podanej wartości, liczba dodatnich i ujemnych wyrazów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: wyraz ze wzoru, wzór z potęgą, wzór ze znakiem, numer wyrazu, ile wyrazów dodatnich."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "$a_n=2n^2$. Ile wynosi $a_3$?",
+     "options": [
+      "$18$",
+      "$36$",
+      "$12$",
+      "$6$"
+     ],
+     "answer": 0,
+     "explanation": "Najpierw $3^2=9$, potem razy $2$."
+    },
+    {
+     "id": "q7-2",
+     "question": "$a_n=8-n$. Ile wyrazów jest dodatnich?",
+     "options": [
+      "$8$",
+      "$9$",
+      "$6$",
+      "$7$"
+     ],
+     "answer": 3,
+     "explanation": "$n<8$: numery od $1$ do $7$. Ósmy wyraz to $0$."
+    },
+    {
+     "id": "q7-3",
+     "question": "$a_n=(-1)^{n+1}$. Ile wynosi $a_1$?",
+     "options": [
+      "$-1$",
+      "$2$",
+      "$1$",
+      "$0$"
+     ],
+     "answer": 2,
+     "explanation": "$(-1)^2=1$. Patrz na cały wykładnik, nie tylko na $n$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Najprostszy wzór",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=4n-3$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{6}$.",
+   "steps": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $6$. Najpierw mnożenie.",
+     "work": "$4\\cdot 6=24$"
+    },
+    {
+     "explain": "Dopisujemy resztę wzoru i liczymy.",
+     "work": "$a_{6}=24-3=21$"
+    }
+   ],
+   "answer": "$21$",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Potęga i nawias",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2^n\\cdot(n-2)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "steps": [
+    {
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $5$.",
+     "work": "$2^{5}=32$"
+    },
+    {
+     "explain": "Teraz nawias.",
+     "work": "$5-2=3$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{5}=32\\cdot 3=96$"
+    }
+   ],
+   "answer": "$96$",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Przełącznik znaku",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n-4)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{7}$.",
+   "steps": [
+    {
+     "explain": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$.",
+     "work": "$(-1)^{7}=-1$"
+    },
+    {
+     "explain": "Teraz druga część.",
+     "work": "$7-4=3$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{7}=-1\\cdot 3=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Różnica dwóch wyrazów",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=3n^2$ dla każdej liczby naturalnej $n\\ge1$. Oblicz różnicę $a_{4}-a_{2}$.",
+   "steps": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "work": "$a_{4}=3\\cdot 4^2=48$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "work": "$a_{2}=3\\cdot 2^2=12$"
+    },
+    {
+     "explain": "Odejmujemy.",
+     "work": "$48-12=36$"
+    }
+   ],
+   "answer": "$36$",
+   "sketch": {
+    "alt": "Dwa wyrazy i różnica",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "?"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Który to wyraz?",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=6n-5$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $67$? Podaj numer $n$.",
+   "steps": [
+    {
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "work": "$6n-5=67$"
+    },
+    {
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "work": "$6n=72$"
+    },
+    {
+     "explain": "Dzielimy przez $6$.",
+     "work": "$n=12$"
+    }
+   ],
+   "answer": "$12$",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "7",
+        "…",
+        "67"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Który to wyraz, gdy jest kwadrat",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2+n$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $56$? Podaj numer $n$.",
+   "steps": [
+    {
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "work": "$n^2+n-56=0$"
+    },
+    {
+     "explain": "Liczymy deltę.",
+     "work": "$\\Delta=1^2-4\\cdot1\\cdot(-56)=225$, $\\sqrt{\\Delta}=15$"
+    },
+    {
+     "explain": "Liczymy dwa rozwiązania.",
+     "work": "$n_1=-8$, $n_2=7$"
+    },
+    {
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "work": "$n=7$"
+    }
+   ],
+   "answer": "$7$",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "6",
+        "…",
+        "56"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny",
+    "delta"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Ile wyrazów dodatnich?",
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(n+3)(6-n)$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich dodatnich wyrazów tego ciągu?",
+   "steps": [
+    {
+     "explain": "Nawias $(n+3)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "work": "$6-n>0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$n<6$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=6$ wyraz to $0$, a zero nie jest dodatnie.",
+     "work": "$n=1,2,\\dots,5$. To $5$ wyrazów"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "20",
+        "…",
+        "8",
+        "0",
+        "−10"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=7n+2$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "answer": 37,
+   "answerLatex": "$37$",
+   "explanation": "Zamiast $n$ wstawiamy $5$. Najpierw mnożenie: $7\\cdot 5=35$. Dopisujemy resztę wzoru i liczymy: $a_{5}=35+2=37$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-5n$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{3}$.",
+   "options": {
+    "A": "$-6$",
+    "B": "$-9$",
+    "C": "$24$",
+    "D": "$-4$"
+   },
+   "answer": "A",
+   "explanation": "Zamiast $n$ wstawiamy $3$. Najpierw potęga: $3^2=9$. Teraz mnożenie: $-5\\cdot 3=-15$. Składamy wszystko razem: $a_{3}=9-15=-6$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      },
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=3^n\\cdot(n-1)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{3}$.",
+   "answer": 54,
+   "answerLatex": "$54$",
+   "explanation": "Najpierw potęga. Zamiast $n$ wstawiamy $3$: $3^{3}=27$. Teraz nawias: $3-1=2$. Mnożymy: $a_{3}=27\\cdot 2=54$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      },
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{3n^2-20n}{n}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{4}$.",
+   "options": {
+    "A": "$-8$",
+    "B": "$-32$",
+    "C": "$8$",
+    "D": "$32$"
+   },
+   "answer": "A",
+   "explanation": "Zamiast $n$ wstawiamy $4$. Liczymy górę ułamka: $3\\cdot 4^2-20\\cdot 4=-32$. Dzielimy przez $n$, czyli przez $4$: $a_{4}=-32:4=-8$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n+2)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "options": {
+    "A": "$7$",
+    "B": "$-35$",
+    "C": "$-7$",
+    "D": "$8$"
+   },
+   "answer": "C",
+   "explanation": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$: $(-1)^{5}=-1$. Teraz druga część: $5+2=7$. Mnożymy: $a_{5}=-1\\cdot 7=-7$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{3n+4}{n+2}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{8}$.",
+   "answer": 2.8,
+   "answerLatex": "$\\frac{14}{5}$",
+   "explanation": "Zamiast $n$ wstawiamy $8$. Liczymy górę ułamka: $3\\cdot 8+4=28$. Liczymy dół: $8+2=10$. Dzielimy górę przez dół: $a_{8}=\\frac{28}{10}=\\frac{14}{5}$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Na rysunku jest wykres ciągu $(a_n)$. Każda kropka to jeden wyraz.\n\n![Wykres ciągu, kropki kolejno: (1, 2), (2, 5), (3, 3), (4, −1), (5, 4).](/rysunki/ciagi/w-9806c1d541.svg)\n\nWtedy $a_4$ jest równe",
+   "options": {
+    "A": "$4$",
+    "B": "$-1$",
+    "C": "$3$",
+    "D": "$5$"
+   },
+   "answer": "B",
+   "explanation": "Szukamy kropki nad numerem $4$ i czytamy jej wysokość: $a_4=-1$.",
+   "sketch": {
+    "alt": "Ten sam wykres",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       6
+      ],
+      "y": [
+       -2,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 2
+       },
+       {
+        "x": 2,
+        "y": 5
+       },
+       {
+        "x": 3,
+        "y": 3
+       },
+       {
+        "x": 4,
+        "y": -1
+       },
+       {
+        "x": 5,
+        "y": 4
+       }
+      ],
+      "osX": "n",
+      "osY": "aₙ"
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2n^2+1$ dla każdej liczby naturalnej $n\\ge1$. Oblicz różnicę $a_{5}-a_{3}$.",
+   "answer": 32,
+   "answerLatex": "$32$",
+   "explanation": "Zamiast $n$ wstawiamy $5$: $a_{5}=50+1=51$. Zamiast $n$ wstawiamy $3$: $a_{3}=18+1=19$. Odejmujemy: $51-19=32$.",
+   "sketch": {
+    "alt": "Dwa wyrazy i różnica",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "?"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2n+5$ dla każdej liczby naturalnej $n\\ge1$. Oblicz sumę trzech początkowych wyrazów tego ciągu.",
+   "answer": 27,
+   "answerLatex": "$27$",
+   "explanation": "Zamiast $n$ wstawiamy $1$: $a_{1}=2+5=7$. Zamiast $n$ wstawiamy $2$: $a_{2}=4+5=9$. Zamiast $n$ wstawiamy $3$: $a_{3}=6+5=11$. Dodajemy wszystkie wyrazy: $7+9+11=27$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-2n+50$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $12$? Podaj numer $n$.",
+   "answer": 19,
+   "answerLatex": "$19$",
+   "explanation": "Wyraz ma być równy tej liczbie. Układamy równanie: $-2n+50=12$. Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak: $-2n=-38$. Dzielimy przez $-2$: $n=19$.",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "48",
+        "46",
+        "…",
+        "12"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=5n+3$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $78$? Podaj numer $n$.",
+   "options": {
+    "A": "$15$",
+    "B": "$393$",
+    "C": "$16$",
+    "D": "$14$"
+   },
+   "answer": "A",
+   "explanation": "Wyraz ma być równy tej liczbie. Układamy równanie: $5n+3=78$. Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak: $5n=75$. Dzielimy przez $5$: $n=15$.",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "13",
+        "…",
+        "78"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-4n+26$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich dodatnich wyrazów tego ciągu?",
+   "options": {
+    "A": "$7$",
+    "B": "$5$",
+    "C": "$8$",
+    "D": "$6$"
+   },
+   "answer": "D",
+   "explanation": "Wyraz ma być większy od zera. Układamy nierówność: $-4n+26>0$. Rozwiązujemy ją. Dzielimy przez liczbę ujemną, więc znak się odwraca: $n<\\frac{13}{2}$, czyli $n<6{,}5$. Liczymy, ile numerów pasuje. Numery zaczynają się od $1$: $n=1,2,\\dots,6$. To $6$ wyrazów.",
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "22",
+        "18",
+        "…",
+        "2",
+        "−2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "?",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-9n$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich ujemnych wyrazów tego ciągu?",
+   "answer": 8,
+   "answerLatex": "$8$",
+   "explanation": "Wyciągamy $n$ przed nawias: $n^2-9n=n(n-9)$. $n$ jest zawsze dodatnie. O znaku decyduje nawias: $n-9<0$, więc $n<9$. Liczymy pasujące numery od $1$. Dla $n=9$ wyraz to $0$, a zero nie jest ujemne: $n=1,2,\\dots,8$. To $8$ wyrazów.",
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−8",
+        "−14",
+        "…",
+        "−8",
+        "0"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₈",
+        "a₉"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(n+1)(9-n)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{4}$.",
+   "answer": 25,
+   "answerLatex": "$25$",
+   "explanation": "Zamiast $n$ wstawiamy $4$. Liczymy pierwszy nawias: $4+1=5$. Liczymy drugi nawias: $9-4=5$. Mnożymy: $a_{4}=5\\cdot 5=25$.",
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n-3)$ dla każdej liczby naturalnej $n\\ge1$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Czwarty wyraz tego ciągu jest równy $1$.\n\n**Zdanie 2.** Trzeci i piąty wyraz są równe.",
+   "options": {
+    "A": "oba zdania są prawdziwe",
+    "B": "tylko zdanie 1 jest prawdziwe",
+    "C": "tylko zdanie 2 jest prawdziwe",
+    "D": "oba zdania są fałszywe"
+   },
+   "answer": "B",
+   "explanation": "Zdanie 1. Wstawiamy $4$: potęga parzysta, więc plus: $a_4=1\\cdot(4-3)=1$. Zdanie 2. Liczymy oba wyrazy: $a_3=-1\\cdot0=0$, $a_5=-1\\cdot2=-2$.",
+   "sketch": {
+    "alt": "Policz kolejne wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2+3n$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $70$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "work": "$n^2+3n-70=0$"
+    },
+    {
+     "explain": "Liczymy deltę.",
+     "work": "$\\Delta=3^2-4\\cdot1\\cdot(-70)=289$, $\\sqrt{\\Delta}=17$"
+    },
+    {
+     "explain": "Liczymy dwa rozwiązania.",
+     "work": "$n_1=-10$, $n_2=7$"
+    },
+    {
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "work": "$n=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $n^2+3n-70=0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $n_1=-10$, $n_2=7$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n^2+3n+70=0$"
+      },
+      {
+       "text": "$n^2+3n=0$"
+      },
+      {
+       "text": "$n^2+3n-70=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 289
+    },
+    {
+     "question": "Jakie jest **większe** rozwiązanie?",
+     "explain": "Liczymy dwa rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Którym wyrazem jest ta liczba?",
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "10",
+        "…",
+        "70"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny",
+    "delta"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-2n$ dla każdej liczby naturalnej $n\\ge1$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "work": "$a_{1}=1-2=-1$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "work": "$a_{2}=4-4=0$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "work": "$a_{3}=9-6=3$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "work": "$a_{4}=16-8=8$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "work": "$-1+0+3+8=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{2}=4-4=0$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{1}$?",
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=3n-25$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich ujemnych wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Wyraz ma być mniejszy od zera. Układamy nierówność.",
+     "work": "$3n-25<0$"
+    },
+    {
+     "explain": "Rozwiązujemy ją.",
+     "work": "$n<\\frac{25}{3}$"
+    },
+    {
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "work": "$n=1,2,\\dots,8$. To $8$ wyrazów"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n<\\frac{25}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Wyraz ma być mniejszy od zera. Układamy nierówność.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3n-25>0$"
+      },
+      {
+       "text": "$n<0$"
+      },
+      {
+       "text": "$3n-25<0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Od jakiej liczby $n$ ma być mniejsze?",
+     "explain": "Rozwiązujemy ją.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8.333333333333334,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile jest ujemnych wyrazów?",
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−22",
+        "−19",
+        "…",
+        "−1",
+        "2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "?",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2^n\\cdot(n+3)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{3}$.",
+   "solution": [
+    {
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $3$.",
+     "work": "$2^{3}=8$"
+    },
+    {
+     "explain": "Teraz nawias.",
+     "work": "$3+3=6$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{3}=8\\cdot 6=48$"
+    }
+   ],
+   "answer": "$48$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+3=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $2^{3}$?",
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $3$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi nawias?",
+     "explain": "Teraz nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      },
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=3^n\\cdot(n-2)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $4$.",
+     "work": "$3^{4}=81$"
+    },
+    {
+     "explain": "Teraz nawias.",
+     "work": "$4-2=2$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{4}=81\\cdot 2=162$"
+    }
+   ],
+   "answer": "$162$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4-2=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $162$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $3^{4}$?",
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $4$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wynosi nawias?",
+     "explain": "Teraz nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 162
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2^n\\cdot(n-5)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $4$.",
+     "work": "$2^{4}=16$"
+    },
+    {
+     "explain": "Teraz nawias.",
+     "work": "$4-5=-1$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{4}=16\\cdot (-1)=-16$"
+    }
+   ],
+   "answer": "$-16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4-5=-1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $2^{4}$?",
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $4$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wynosi nawias?",
+     "explain": "Teraz nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -16
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=5^n\\cdot(n+1)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{2}$.",
+   "solution": [
+    {
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $2$.",
+     "work": "$5^{2}=25$"
+    },
+    {
+     "explain": "Teraz nawias.",
+     "work": "$2+1=3$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{2}=25\\cdot 3=75$"
+    }
+   ],
+   "answer": "$75$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2+1=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $75$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $5^{2}$?",
+     "explain": "Najpierw potęga. Zamiast $n$ wstawiamy $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi nawias?",
+     "explain": "Teraz nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 75
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{2n^2-17n}{n}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{6}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $6$. Liczymy górę ułamka.",
+     "work": "$2\\cdot 6^2-17\\cdot 6=-30$"
+    },
+    {
+     "explain": "Dzielimy przez $n$, czyli przez $6$.",
+     "work": "$a_{6}=-30:6=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $2\\cdot 6^2-17\\cdot 6=-30$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi na górze?",
+     "explain": "Zamiast $n$ wstawiamy $6$. Liczymy górę ułamka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -30
+    },
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Dzielimy przez $n$, czyli przez $6$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{5n^2+4n}{n}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{3}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$. Liczymy górę ułamka.",
+     "work": "$5\\cdot 3^2+4\\cdot 3=57$"
+    },
+    {
+     "explain": "Dzielimy przez $n$, czyli przez $3$.",
+     "work": "$a_{3}=57:3=19$"
+    }
+   ],
+   "answer": "$19$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $5\\cdot 3^2+4\\cdot 3=57$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $19$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi na górze?",
+     "explain": "Zamiast $n$ wstawiamy $3$. Liczymy górę ułamka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 57
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Dzielimy przez $n$, czyli przez $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 19
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      },
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{4n^2-30n}{n}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $5$. Liczymy górę ułamka.",
+     "work": "$4\\cdot 5^2-30\\cdot 5=-50$"
+    },
+    {
+     "explain": "Dzielimy przez $n$, czyli przez $5$.",
+     "work": "$a_{5}=-50:5=-10$"
+    }
+   ],
+   "answer": "$-10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $4\\cdot 5^2-30\\cdot 5=-50$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi na górze?",
+     "explain": "Zamiast $n$ wstawiamy $5$. Liczymy górę ułamka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -50
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Dzielimy przez $n$, czyli przez $5$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -10
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 13. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n-6)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "solution": [
+    {
+     "explain": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$.",
+     "work": "$(-1)^{5}=-1$"
+    },
+    {
+     "explain": "Teraz druga część.",
+     "work": "$5-6=-1$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{5}=-1\\cdot (-1)=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-6=-1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $(-1)^{5}$?",
+     "explain": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $n-6$ dla $n=5$?",
+     "explain": "Teraz druga część.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^{n+1}\\cdot(n+1)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{8}$.",
+   "solution": [
+    {
+     "explain": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$.",
+     "work": "$(-1)^{9}=-1$"
+    },
+    {
+     "explain": "Teraz druga część.",
+     "work": "$8+1=9$"
+    },
+    {
+     "explain": "Mnożymy.",
+     "work": "$a_{8}=-1\\cdot 9=-9$"
+    }
+   ],
+   "answer": "$-9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8+1=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $(-1)^{9}$?",
+     "explain": "Najpierw znak. Potęga parzysta daje $1$, a nieparzysta $-1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $n+1$ dla $n=8$?",
+     "explain": "Teraz druga część.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $a_{8}$?",
+     "explain": "Mnożymy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -9
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{5n-3}{n+1}$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{3}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$. Liczymy górę ułamka.",
+     "work": "$5\\cdot 3-3=12$"
+    },
+    {
+     "explain": "Liczymy dół.",
+     "work": "$3+1=4$"
+    },
+    {
+     "explain": "Dzielimy górę przez dół.",
+     "work": "$a_{3}=\\frac{12}{4}=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3+1=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi na górze?",
+     "explain": "Zamiast $n$ wstawiamy $3$. Liczymy górę ułamka.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wychodzi na dole?",
+     "explain": "Liczymy dół.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Dzielimy górę przez dół.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      },
+      "wyroznione": [
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2n^2-7n+1$ dla każdej liczby naturalnej $n\\ge1$. Oblicz $a_{5}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $5$. Najpierw potęga.",
+     "work": "$5^2=25$, więc $2\\cdot 25=50$"
+    },
+    {
+     "explain": "Teraz mnożenie.",
+     "work": "$-7\\cdot 5=-35$"
+    },
+    {
+     "explain": "Składamy wszystko razem.",
+     "work": "$a_{5}=50-35+1=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-7\\cdot 5=-35$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $2\\cdot 5^2$?",
+     "explain": "Zamiast $n$ wstawiamy $5$. Najpierw potęga.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile wynosi $-7\\cdot 5$?",
+     "explain": "Teraz mnożenie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -35
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Składamy wszystko razem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Miejsca w kolejce",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=4n^2$ dla każdej liczby naturalnej $n\\ge1$. Oblicz różnicę $a_{3}-a_{2}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "work": "$a_{3}=4\\cdot 3^2=36$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "work": "$a_{2}=4\\cdot 2^2=16$"
+    },
+    {
+     "explain": "Odejmujemy.",
+     "work": "$36-16=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{2}=4\\cdot 2^2=16$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wynosi różnica?",
+     "explain": "Odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa wyrazy i różnica",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "?"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2+3n$ dla każdej liczby naturalnej $n\\ge1$. Oblicz różnicę $a_{6}-a_{4}$.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $6$.",
+     "work": "$a_{6}=36+18=54$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "work": "$a_{4}=16+12=28$"
+    },
+    {
+     "explain": "Odejmujemy.",
+     "work": "$54-28=26$"
+    }
+   ],
+   "answer": "$26$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{4}=16+12=28$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $26$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Zamiast $n$ wstawiamy $6$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 54
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile wynosi różnica?",
+     "explain": "Odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 26
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa wyrazy i różnica",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "?"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2^n\\cdot(n+0)$ dla każdej liczby naturalnej $n\\ge1$. Oblicz sumę trzech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "work": "$a_{1}=2\\cdot 1=2$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "work": "$a_{2}=4\\cdot 2=8$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "work": "$a_{3}=8\\cdot 3=24$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "work": "$2+8+24=34$"
+    }
+   ],
+   "answer": "$34$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{2}=4\\cdot 2=8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $34$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{1}$?",
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 34
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma kilku początkowych wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-3n+10$ dla każdej liczby naturalnej $n\\ge1$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "work": "$a_{1}=-3+10=7$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "work": "$a_{2}=-6+10=4$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "work": "$a_{3}=-9+10=1$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "work": "$a_{4}=-12+10=-2$"
+    },
+    {
+     "explain": "Zamiast $n$ wstawiamy $5$.",
+     "work": "$a_{5}=-15+10=-5$"
+    },
+    {
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "work": "$7+4+1-2-5=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $a_{3}=-9+10=1$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{1}$?",
+     "explain": "Zamiast $n$ wstawiamy $1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Zamiast $n$ wstawiamy $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $a_{3}$?",
+     "explain": "Zamiast $n$ wstawiamy $3$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Zamiast $n$ wstawiamy $4$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Zamiast $n$ wstawiamy $5$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Dodajemy wszystkie wyrazy.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma kilku początkowych wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=7n-4$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $80$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "work": "$7n-4=80$"
+    },
+    {
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "work": "$7n=84$"
+    },
+    {
+     "explain": "Dzielimy przez $7$.",
+     "work": "$n=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7n=84$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$7n-4=80$"
+      },
+      {
+       "text": "$n=7\\cdot 80-4$"
+      },
+      {
+       "text": "$7n-4+80=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $7n$?",
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 84
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Dzielimy przez $7$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "10",
+        "…",
+        "80"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu o podanej wartości. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-5n+60$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $-15$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "work": "$-5n+60=-15$"
+    },
+    {
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "work": "$-5n=-75$"
+    },
+    {
+     "explain": "Dzielimy przez $-5$.",
+     "work": "$n=15$"
+    }
+   ],
+   "answer": "$15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-5n=-75$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n=-5\\cdot (-15)+60$"
+      },
+      {
+       "text": "$-5n+60+(-15)=0$"
+      },
+      {
+       "text": "$-5n+60=-15$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $-5n$?",
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -75
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Dzielimy przez $-5$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "55",
+        "50",
+        "…",
+        "−15"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu o podanej wartości. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=4n+9$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $101$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "work": "$4n+9=101$"
+    },
+    {
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "work": "$4n=92$"
+    },
+    {
+     "explain": "Dzielimy przez $4$.",
+     "work": "$n=23$"
+    }
+   ],
+   "answer": "$23$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4n=92$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $23$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wyraz ma być równy tej liczbie. Układamy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4n+9=101$"
+      },
+      {
+       "text": "$n=4\\cdot 101+9$"
+      },
+      {
+       "text": "$4n+9+101=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $4n$?",
+     "explain": "Liczbę bez $n$ przenosimy na drugą stronę. Zmienia znak.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 92
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Dzielimy przez $4$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 23
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "13",
+        "17",
+        "…",
+        "101"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu o podanej wartości. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2+5n$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $84$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "work": "$n^2+5n-84=0$"
+    },
+    {
+     "explain": "Liczymy deltę.",
+     "work": "$\\Delta=5^2-4\\cdot1\\cdot(-84)=361$, $\\sqrt{\\Delta}=19$"
+    },
+    {
+     "explain": "Liczymy dwa rozwiązania.",
+     "work": "$n_1=-12$, $n_2=7$"
+    },
+    {
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "work": "$n=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $n^2+5n-84=0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $n_1=-12$, $n_2=7$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n^2+5n+84=0$"
+      },
+      {
+       "text": "$n^2+5n=0$"
+      },
+      {
+       "text": "$n^2+5n-84=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 361
+    },
+    {
+     "question": "Jakie jest **większe** rozwiązanie?",
+     "explain": "Liczymy dwa rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Którym wyrazem jest ta liczba?",
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "14",
+        "…",
+        "84"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny",
+    "delta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu, równanie kwadratowe. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-3n$ dla każdej liczby naturalnej $n\\ge1$. Którym wyrazem tego ciągu jest liczba $40$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "work": "$n^2-3n-40=0$"
+    },
+    {
+     "explain": "Liczymy deltę.",
+     "work": "$\\Delta=(-3)^2-4\\cdot1\\cdot(-40)=169$, $\\sqrt{\\Delta}=13$"
+    },
+    {
+     "explain": "Liczymy dwa rozwiązania.",
+     "work": "$n_1=-5$, $n_2=8$"
+    },
+    {
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "work": "$n=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $n^2-3n-40=0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $n_1=-5$, $n_2=8$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Układamy równanie i przenosimy wszystko na lewą stronę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n^2-3n-40=0$"
+      },
+      {
+       "text": "$n^2-3n+40=0$"
+      },
+      {
+       "text": "$n^2-3n=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 169
+    },
+    {
+     "question": "Jakie jest **większe** rozwiązanie?",
+     "explain": "Liczymy dwa rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Którym wyrazem jest ta liczba?",
+     "explain": "Numer wyrazu to $1$, $2$, $3$ i tak dalej. Liczba ujemna odpada.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−2",
+        "−2",
+        "…",
+        "40"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny",
+    "delta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu, równanie kwadratowe. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(n+4)(11-n)$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich dodatnich wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Nawias $(n+4)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "work": "$11-n>0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$n<11$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=11$ wyraz to $0$, a zero nie jest dodatnie.",
+     "work": "$n=1,2,\\dots,10$. To $10$ wyrazów"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n<11$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który nawias decyduje o znaku?",
+     "explain": "Nawias $(n+4)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(n+4)$"
+      },
+      {
+       "text": "$(11-n)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka liczba stoi po prawej stronie w $n<\\ ?$",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile jest dodatnich wyrazów?",
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=11$ wyraz to $0$, a zero nie jest dodatnie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "50",
+        "54",
+        "…",
+        "14",
+        "0",
+        "−16"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(n+1)(8-n)$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich nieujemnych wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Nawias $(n+1)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "work": "$8-n\\ge 0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$n\\le 8$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=8$ wyraz to $0$. Zero też pasuje.",
+     "work": "$n=1,2,\\dots,8$. To $8$ wyrazów"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n\\le 8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który nawias decyduje o znaku?",
+     "explain": "Nawias $(n+1)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(n+1)$"
+      },
+      {
+       "text": "$(8-n)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka liczba stoi po prawej stronie w $n\\le\\ ?$",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile jest nieujemnych wyrazów?",
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=8$ wyraz to $0$. Zero też pasuje.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "14",
+        "18",
+        "…",
+        "8",
+        "0",
+        "−10"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(n+5)(13-n)$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich dodatnich wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Nawias $(n+5)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "work": "$13-n>0$"
+    },
+    {
+     "explain": "Rozwiązujemy nierówność.",
+     "work": "$n<13$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=13$ wyraz to $0$, a zero nie jest dodatnie.",
+     "work": "$n=1,2,\\dots,12$. To $12$ wyrazów"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n<13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który nawias decyduje o znaku?",
+     "explain": "Nawias $(n+5)$ jest zawsze dodatni, bo $n$ jest dodatnie. O znaku decyduje drugi nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(13-n)$"
+      },
+      {
+       "text": "$(n+5)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka liczba stoi po prawej stronie w $n<\\ ?$",
+     "explain": "Rozwiązujemy nierówność.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile jest dodatnich wyrazów?",
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=13$ wyraz to $0$, a zero nie jest dodatnie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "72",
+        "77",
+        "…",
+        "17",
+        "0",
+        "−19"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-12n$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich niedodatnich wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Wyciągamy $n$ przed nawias.",
+     "work": "$n^2-12n=n(n-12)$"
+    },
+    {
+     "explain": "$n$ jest zawsze dodatnie. O znaku decyduje nawias.",
+     "work": "$n-12\\le 0$, więc $n\\le 12$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=12$ wyraz to $0$. Słowo „niedodatni” znaczy ujemny albo zero.",
+     "work": "$n=1,2,\\dots,12$. To $12$ wyrazów"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n-12\\le 0$, więc $n\\le 12$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co zostaje w nawiasie?",
+     "explain": "Wyciągamy $n$ przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n+12$"
+      },
+      {
+       "text": "$12-n$"
+      },
+      {
+       "text": "$n-12$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Z jaką liczbą porównujesz $n$?",
+     "explain": "$n$ jest zawsze dodatnie. O znaku decyduje nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile jest niedodatnich wyrazów?",
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=12$ wyraz to $0$. Słowo „niedodatni” znaczy ujemny albo zero.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−11",
+        "−20",
+        "…",
+        "−11",
+        "0"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₁",
+        "a₁₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-7n$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich ujemnych wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Wyciągamy $n$ przed nawias.",
+     "work": "$n^2-7n=n(n-7)$"
+    },
+    {
+     "explain": "$n$ jest zawsze dodatnie. O znaku decyduje nawias.",
+     "work": "$n-7<0$, więc $n<7$"
+    },
+    {
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=7$ wyraz to $0$, a zero nie jest ujemne.",
+     "work": "$n=1,2,\\dots,6$. To $6$ wyrazów"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n-7<0$, więc $n<7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co zostaje w nawiasie?",
+     "explain": "Wyciągamy $n$ przed nawias.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n+7$"
+      },
+      {
+       "text": "$7-n$"
+      },
+      {
+       "text": "$n-7$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Z jaką liczbą porównujesz $n$?",
+     "explain": "$n$ jest zawsze dodatnie. O znaku decyduje nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile jest ujemnych wyrazów?",
+     "explain": "Liczymy pasujące numery od $1$. Dla $n=7$ wyraz to $0$, a zero nie jest ujemne.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−6",
+        "−10",
+        "…",
+        "−6",
+        "0"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₆",
+        "a₇"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-6n+50$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich dodatnich wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Wyraz ma być większy od zera. Układamy nierówność.",
+     "work": "$-6n+50>0$"
+    },
+    {
+     "explain": "Rozwiązujemy ją. Dzielimy przez liczbę ujemną, więc znak się odwraca.",
+     "work": "$n<\\frac{25}{3}$"
+    },
+    {
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "work": "$n=1,2,\\dots,8$. To $8$ wyrazów"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n<\\frac{25}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Wyraz ma być większy od zera. Układamy nierówność.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-6n+50<0$"
+      },
+      {
+       "text": "$n>0$"
+      },
+      {
+       "text": "$-6n+50>0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Od jakiej liczby $n$ ma być mniejsze?",
+     "explain": "Rozwiązujemy ją. Dzielimy przez liczbę ujemną, więc znak się odwraca.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8.333333333333334,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile jest dodatnich wyrazów?",
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "44",
+        "38",
+        "…",
+        "2",
+        "−4"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "?",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba dodatnich lub ujemnych wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=2n-31$ dla każdej liczby naturalnej $n\\ge1$. Ile jest wszystkich ujemnych wyrazów tego ciągu?",
+   "solution": [
+    {
+     "explain": "Wyraz ma być mniejszy od zera. Układamy nierówność.",
+     "work": "$2n-31<0$"
+    },
+    {
+     "explain": "Rozwiązujemy ją.",
+     "work": "$n<\\frac{31}{2}$, czyli $n<15{,}5$"
+    },
+    {
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "work": "$n=1,2,\\dots,15$. To $15$ wyrazów"
+    }
+   ],
+   "answer": "$15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $n<\\frac{31}{2}$, czyli $n<15{,}5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Która nierówność jest dobra?",
+     "explain": "Wyraz ma być mniejszy od zera. Układamy nierówność.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2n-31>0$"
+      },
+      {
+       "text": "$n<0$"
+      },
+      {
+       "text": "$2n-31<0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Od jakiej liczby $n$ ma być mniejsze?",
+     "explain": "Rozwiązujemy ją.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15.5
+    },
+    {
+     "question": "Ile jest ujemnych wyrazów?",
+     "explain": "Liczymy, ile numerów pasuje. Numery zaczynają się od $1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Gdzie wyrazy zmieniają znak",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−29",
+        "−27",
+        "…",
+        "−1",
+        "1"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "?",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba dodatnich lub ujemnych wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n-7)$ dla każdej liczby naturalnej $n\\ge1$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Drugi wyraz tego ciągu jest ujemny.\n\n**Zdanie 2.** Siódmy wyraz tego ciągu jest równy $0$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Wstawiamy $2$.",
+     "work": "$a_2=1\\cdot(2-7)=-5$"
+    },
+    {
+     "explain": "Zdanie 2. Wstawiamy $7$. Nawias to zero.",
+     "work": "$a_7=-1\\cdot(7-7)=0$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: prawda",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: prawda."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Wstawiamy $2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Wstawiamy $7$. Nawias to zero.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Policz kolejne wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(n-2)$ dla każdej liczby naturalnej $n\\ge1$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Trzeci wyraz tego ciągu jest dodatni.\n\n**Zdanie 2.** Suma pierwszego i drugiego wyrazu jest równa $1$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Wstawiamy $3$. Potęga nieparzysta, więc minus.",
+     "work": "$a_3=-1\\cdot(3-2)=-1$"
+    },
+    {
+     "explain": "Zdanie 2. Liczymy oba wyrazy i dodajemy.",
+     "work": "$a_1=-1\\cdot(-1)=1$, $a_2=1\\cdot0=0$, $1+0=1$"
+    }
+   ],
+   "answer": "zdanie 1: fałsz; zdanie 2: prawda",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: fałsz; zdanie 2: prawda."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Wstawiamy $3$. Potęga nieparzysta, więc minus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Liczymy oba wyrazy i dodajemy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Policz kolejne wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-4n$ dla każdej liczby naturalnej $n\\ge1$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Czwarty wyraz tego ciągu jest równy $0$.\n\n**Zdanie 2.** Wszystkie wyrazy tego ciągu są nieujemne.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Wstawiamy $4$.",
+     "work": "$a_4=16-16=0$"
+    },
+    {
+     "explain": "Zdanie 2. Wystarczy jeden wyraz ujemny. Sprawdzamy pierwszy.",
+     "work": "$a_1=1-4=-3$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Wstawiamy $4$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Wystarczy jeden wyraz ujemny. Sprawdzamy pierwszy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Policz kolejne wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "wzor-ogolny": {
+   "name": "Wzór ogólny ciągu",
+   "tex": "a_n=\\ldots\\quad(n=1,2,3,\\ldots)",
+   "note": "$n$ to numer miejsca, a $a_n$ to liczba na tym miejscu. Zamiast każdego $n$ wstaw numer. $a_n=2n+1$: $a_5=2\\cdot5+1=11$"
+  },
+  "delta": {
+   "name": "Delta i rozwiązania (karta CKE)",
+   "tex": "\\Delta=b^2-4ac,\\quad x_1=\\frac{-b-\\sqrt\\Delta}{2a},\\quad x_2=\\frac{-b+\\sqrt\\Delta}{2a}",
+   "note": "do równania kwadratowego $ax^2+bx+c=0$"
+  }
+ }
+}

@@ -47,6 +47,9 @@ const FUN_WYKL = ["funkcje-wykladnicza", "matura-funkcja-wykladnicza"];
 const UKL = ["uklady-co-to-jest", "uklady-podstawianie", "uklady-dodawanie", "matura-uklady-rownan"];
 const UKLPR = ["uklady-dwie-proste", "matura-uklady-rownan"];
 const UKLTX = ["uklady-zadania-tekstowe", "uklady-procenty-zmiany", "matura-uklady-rownan"];
+const CIAG_OGOLNY = ["ciagi-wzor-ogolny", "ciagi-rosnace-malejace", "matura-ciag-wzor-ogolny"];
+const CIAG_ARYTM = ["ciagi-arytmetyczny", "ciagi-arytmetyczny-suma", "ciagi-trzy-wyrazy", "matura-ciag-arytmetyczny"];
+const CIAG_GEOM = ["ciagi-geometryczny", "ciagi-geometryczny-suma", "ciagi-trzy-wyrazy", "matura-ciag-geometryczny"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -350,7 +353,54 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "Wielkości $x$ i $y$ są odwrotnie proporcjonalne. Co jest stałe?", dobra: "iloczyn $x\\cdot y$", zle: ["iloraz $\\frac yx$", "suma $x+y$", "różnica $y-x$"],
     tyl: "Dwa razy więcej osób, dwa razy krótszy czas: iloczyn się nie zmienia." },
 
+  // ---------- ciągi ----------
+  { id: "ciag-numer", lekcje: CIAG_OGOLNY, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Co oznacza zapis $a_7=20$?", dobra: "siódmy wyraz ciągu to $20$", zle: ["dwudziesty wyraz to $7$", "ciąg ma $7$ wyrazów", "suma siedmiu wyrazów to $20$"],
+    tyl: "Mała liczba na dole to numer miejsca. Po znaku $=$ stoi wartość." },
+  { id: "ciag-ktory-wyraz", lekcje: CIAG_OGOLNY, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Pytają: „którym wyrazem ciągu $a_n=4n-1$ jest liczba $39$?”. Co robisz?", dobra: "rozwiązuję $4n-1=39$", zle: ["liczę $4\\cdot39-1$", "liczę $a_1+39$", "dzielę $39$ przez $4$"],
+    tyl: "Wartość znasz, a szukasz numeru $n$. Numer musi wyjść naturalny: $1,2,3,\\ldots$" },
+  { id: "ciag-numer-ulamek", lekcje: CIAG_OGOLNY, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Z równania na numer wyrazu wyszło $n=6{,}5$. Co to znaczy?", dobra: "tej liczby nie ma w ciągu", zle: ["to szósty wyraz", "to siódmy wyraz", "ciąg ma $6$ wyrazów"],
+    tyl: "Numery to $1,2,3,\\ldots$ Nie ma wyrazu „numer sześć i pół”." },
+  { id: "ciag-nastepny", lekcje: CIAG_OGOLNY, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Ciąg ma przepis $a_{n+1}=2a_n+1$ i $a_1=5$. Ile to $a_2$?", dobra: "$11$", zle: ["$3$", "$5$", "$10$"],
+    tyl: "Pod $a_n$ wstawiasz **poprzedni wyraz**, a nie numer: $2\\cdot5+1=11$." },
+  { id: "ciag-rosnacy", lekcje: CIAG_OGOLNY, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Dla każdego $n$ różnica $a_{n+1}-a_n$ jest ujemna. Jaki jest ciąg?", dobra: "malejący", zle: ["rosnący", "stały", "ma same ujemne wyrazy"],
+    tyl: "Każdy krok jest w dół. Same wyrazy mogą być dodatnie, np. $9,7,5$." },
+  { id: "ciag-arytm-kroki", lekcje: CIAG_ARYTM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Ile razy dodajesz różnicę $r$, żeby z $a_1$ dojść do $a_{20}$?", dobra: "$19$ razy", zle: ["$20$ razy", "$21$ razy", "$10$ razy"],
+    tyl: "Kroków jest o jeden mniej niż numer: $a_{20}=a_1+19r$." },
+  { id: "ciag-arytm-dwa", lekcje: CIAG_ARYTM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "W ciągu arytmetycznym $a_3=10$ i $a_7=22$. Ile wynosi $r$?", dobra: "$3$", zle: ["$4$", "$12$", "$2$"],
+    tyl: "Od $a_3$ do $a_7$ są $4$ kroki. $(22-10):4=3$." },
+  { id: "ciag-arytm-srodek", lekcje: CIAG_ARYTM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Trzy kolejne wyrazy ciągu arytmetycznego to $a,b,c$. Która równość jest prawdziwa?", dobra: "$2b=a+c$", zle: ["$b^2=a\\cdot c$", "$b=a+c$", "$2b=a\\cdot c$"],
+    tyl: "Środkowy to średnia sąsiadów. $b^2=ac$ jest dla ciągu geometrycznego." },
+  { id: "ciag-arytm-suma", lekcje: CIAG_ARYTM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Dodajesz $10$ wyrazów ciągu arytmetycznego. Pierwszy to $4$, ostatni $40$. Ile wynosi suma?", dobra: "$220$", zle: ["$440$", "$44$", "$400$"],
+    tyl: "$\\frac{4+40}{2}\\cdot10=22\\cdot10=220$. Nie zapomnij podzielić przez $2$." },
+  { id: "ciag-geom-iloraz", lekcje: CIAG_GEOM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Jak policzyć iloraz $q$ z dwóch sąsiednich wyrazów?", dobra: "następny podzielić przez poprzedni", zle: ["poprzedni podzielić przez następny", "odjąć poprzedni od następnego", "pomnożyć oba wyrazy"],
+    tyl: "Dla $12, 6, 3$ masz $q=6:12=\\frac12$." },
+  { id: "ciag-geom-potega", lekcje: CIAG_GEOM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Jaka potęga $q$ jest we wzorze na $a_8$ w ciągu geometrycznym?", dobra: "$q^7$", zle: ["$q^8$", "$q^9$", "$7q$"],
+    tyl: "Od $a_1$ do $a_8$ mnożysz $7$ razy: $a_8=a_1\\cdot q^7$." },
+  { id: "ciag-geom-srodek", lekcje: CIAG_GEOM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Ciąg $(2,x,18)$ jest geometryczny. Jakie jest $x$, gdy wyrazy są dodatnie?", dobra: "$6$", zle: ["$10$", "$-6$", "$36$"],
+    tyl: "$x^2=2\\cdot18=36$, więc $x=6$ albo $x=-6$. „Dodatnie” zostawia $6$." },
+  { id: "ciag-geom-kolejnosc", lekcje: CIAG_GEOM, temat: "Ciągi", rodzaj: "pytanie",
+    przod: "Ile to $3\\cdot2^4$?", dobra: "$48$", zle: ["$1296$", "$24$", "$81$"],
+    tyl: "Najpierw potęga: $2^4=16$. Potem $3\\cdot16=48$." },
+
   // ---------- gdzie na karcie wzorów ----------
+  { id: "karta-ciag-rosnacy", lekcje: CIAG_OGOLNY, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest napisane, kiedy ciąg jest rosnący?", dzial: null, opcje: [8, 7, null, 1],
+    tyl: "Nigdzie. Zapamiętaj: rosnący, gdy $a_{n+1}-a_n>0$ dla każdego $n$." },
+  { id: "karta-ciag-geom-suma", lekcje: CIAG_GEOM, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest suma ciągu geometrycznego $S_n=a_1\\cdot\\frac{1-q^n}{1-q}$?", dzial: 8, opcje: [2, 8, 13, null],
+    tyl: "Dział „Ciągi”. Ten wzór działa tylko dla $q\\ne1$." },
   { id: "karta-nierownosc-kwadratowa", lekcje: NKW, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest przepis na **nierówność kwadratową**?", dzial: null, opcje: [7, 1, null, 6],
     tyl: "Nigdzie. Na karcie są delta i miejsca zerowe, a szkic i odczyt przedziału musisz znać." },
@@ -402,7 +452,7 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-pole-prostokata", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest pole prostokąta?", dzial: null, opcje: [10, null, 11, 12],
     tyl: "Nigdzie. Pole prostokąta ($a\\cdot b$), kwadratu i obwody trzeba znać na pamięć." },
-  { id: "karta-ciag-arytm", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",
+  { id: "karta-ciag-arytm", lekcje: [...DIAG, ...CIAG_ARYTM], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest $n$-ty wyraz ciągu arytmetycznego?", dzial: 8, opcje: [8, 7, 15, 13],
     tyl: "Dział „Ciągi”: arytmetyczny, geometryczny i procent składany." },
   { id: "karta-silnia", lekcje: [...DIAG, KOMB[4], KOMB[5]], temat: "Karta wzorów", rodzaj: "karta",

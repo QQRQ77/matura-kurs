@@ -80,7 +80,7 @@ export type KrzywaWykresu = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste" | "waga" | "znaki" | "wykres";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste" | "waga" | "znaki" | "wykres" | "ciag";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -108,7 +108,9 @@ export type Panel = {
   wier?: string[];
   op?: "suma" | "iloczyn";
   wyr?: string[];
-  /** Panel „liczby”: numery (od 0) wyróżnionych karteczek; same liczby są w `lines`. */
+  /** Panel „ciag”: wyrazy w kratkach, skoki na łukach między sąsiadami (np. „+3”; pusty = bez łuku) i podpisy pod kratkami. */
+  ciag?: { wyrazy: string[]; skoki?: string[]; podpisy?: string[] };
+  /** Panele „liczby” i „ciag”: numery (od 0) wyróżnionych karteczek; w „liczby” same liczby są w `lines`. */
   wyroznione?: number[];
   /** Panel „waga” (równanie): co leży na szalkach, "x" = pudełko, liczba = odważnik. */
   waga?: { lewa: string[]; prawa: string[] };
