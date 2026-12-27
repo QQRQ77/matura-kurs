@@ -80,7 +80,7 @@ export type KrzywaWykresu = {
 
 /** Panel rysunku pomocniczego. r i h to liczby (ustalają proporcje), labels to podpisy, np. { r: "r = 3", h: "h = ?" }. */
 export type Panel = {
-  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste" | "waga" | "znaki" | "wykres" | "ciag";
+  type: "walec" | "stozek" | "kula" | "trojkat" | "przekroj-stozka" | "przekroj-walca" | "prostokat-os" | "trojkat-os" | "kolo-os" | "czynniki" | "kwadrat" | "szescian" | "schemat" | "os-liczbowa" | "przedzialy" | "bryla" | "miejsca" | "drzewko" | "pary" | "diagram" | "kule" | "tabelka" | "liczby" | "proste" | "waga" | "znaki" | "wykres" | "ciag" | "figura";
   /** Tylko dla typu "czynniki": kolejne wiersze rozpisania potęg na czynniki. */
   rows?: WierszCzynnikow[];
   r?: number;
@@ -110,6 +110,21 @@ export type Panel = {
   wyr?: string[];
   /** Panel „ciag”: wyrazy w kratkach, skoki na łukach między sąsiadami (np. „+3”; pusty = bez łuku) i podpisy pod kratkami. */
   ciag?: { wyrazy: string[]; skoki?: string[]; podpisy?: string[] };
+  /**
+   * Panel „figura” (płaska figura z punktów): `pkt` = współrzędne nazwanych punktów, `pole` = wierzchołki wypełnionego wielokąta,
+   * `boki` = kolorowe odcinki z podpisem na zewnątrz (`strona: -1` = po drugiej stronie), `katy` = kąt w punkcie `w` od ramienia `od` do `do`,
+   * `nazwy` = które punkty podpisać, `osie` = układ współrzędnych, `okrag` = górny półokrąg.
+   */
+  figura?: {
+    pkt: Record<string, number[]>;
+    pole?: string[];
+    boki?: { od: string; do: string; label?: string; color?: string; dash?: boolean; strona?: number }[];
+    katy?: { w: string; od: string; do: string; label?: string; prosty?: boolean; color?: string }[];
+    nazwy?: string[];
+    punkty?: { p: string; label?: string; color?: string }[];
+    osie?: { x: number[]; y: number[]; bezLiczb?: boolean };
+    okrag?: { s: string; r: number };
+  };
   /** Panele „liczby” i „ciag”: numery (od 0) wyróżnionych karteczek; w „liczby” same liczby są w `lines`. */
   wyroznione?: number[];
   /** Panel „waga” (równanie): co leży na szalkach, "x" = pudełko, liczba = odważnik. */

@@ -1,0 +1,7562 @@
+{
+ "schemaVersion": 1,
+ "id": "trygonometria-sinus-cosinus-tangens",
+ "title": "Sinus, cosinus, tangens: trzy ułamki z trójkąta",
+ "module": {
+  "number": 7,
+  "title": "Trygonometria"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VII.1) wykorzystuje definicje funkcji sinus, cosinus i tangens dla kątów od $0^\\circ$ do $180^\\circ$, w tym wyznacza ich wartości dla kątów $30^\\circ$, $45^\\circ$, $60^\\circ$",
+  "VII.4) oblicza kąty i długości boków trójkąta prostokątnego (rozwiązuje trójkąty prostokątne), także z użyciem funkcji trygonometrycznych"
+ ],
+ "examContext": "Prawie w każdym arkuszu jest zadanie za 1 punkt: masz trójkąt z bokami i podajesz sinus, cosinus albo tangens. W maju 2025 tangens z trójkąta policzyło 81 na 100 uczniów. Te same ułamki wracają w bryłach i w polach figur.",
+ "goals": [
+  "Nazwiesz boki trójkąta prostokątnego.",
+  "Policzysz sinus, cosinus i tangens.",
+  "Znajdziesz brakujący bok z twierdzenia Pitagorasa.",
+  "Nie pomylisz kąta $\\alpha$ z kątem $\\beta$."
+ ],
+ "sections": [
+  {
+   "id": "boki",
+   "title": "Trzy boki i jeden kąt",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-boki.svg",
+     "alt": "Trójkąt prostokątny z kątem alfa i nazwanymi trzema bokami.",
+     "caption": "Czerwony: naprzeciw kąta. Niebieski: przy kącie. Zielony: najdłuższy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Weź kartkę i zegnij ją na ukos. Masz **trójkąt prostokątny**. Jeden róg ma w nim $90^\\circ$, jak róg zeszytu.\n\nNajdłuższy bok leży naprzeciw kąta prostego. Nazywa się **przeciwprostokątna**.\n\n![Trójkąt prostokątny z zielonym najdłuższym bokiem naprzeciw kąta prostego.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-naj-1.svg \"Najdłuższy bok leży zawsze naprzeciw kąta prostego.\")\n\nDwa krótsze boki to **przyprostokątne**. Żeby je rozróżnić, wybierz jeden ostry kąt. Oznaczamy go literą $\\alpha$ (alfa).\n\nWyobraź sobie, że stoisz w rogu $\\alpha$. Jeden krótszy bok zaczyna się u twoich stóp. To bok **przy kącie**. Drugi jest daleko, po drugiej stronie. To bok **naprzeciw** kąta.\n\n![Trójkąt z kątem alfa. Czerwony bok jest naprzeciw, niebieski przy kącie.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-stoj-1.svg \"Stoisz w rogu α. Czerwony bok jest daleko, niebieski masz pod nogami.\")\n\nPrzejdź teraz do drugiego rogu, $\\beta$ (beta). Boki są te same, ale nazwy się zamieniły.\n\n![Trójkąt oglądany z rogu alfa i z rogu beta. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-zm-1.svg \"Ten sam trójkąt, dwa różne rogi. Nazwy boków się zamieniają.\")![Trójkąt oglądany z rogu alfa i z rogu beta. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-zm-2.svg)",
+   "table": {
+    "headers": [
+     "Bok",
+     "Jak go znaleźć",
+     "Nazwa w arkuszu"
+    ],
+    "rows": [
+     [
+      "najdłuższy",
+      "naprzeciw kąta prostego",
+      "przeciwprostokątna"
+     ],
+     [
+      "naprzeciw $\\alpha$",
+      "nie dotyka kąta $\\alpha$",
+      "przyprostokątna naprzeciw $\\alpha$"
+     ],
+     [
+      "przy $\\alpha$",
+      "dotyka $\\alpha$ i kąta prostego",
+      "przyprostokątna przy $\\alpha$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Który to bok?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi słowami trójkąt prostokątny ABC z kątem prostym w podanym rogu. Pytaj po kolei: który bok jest najdłuższy, który leży naprzeciw kąta A, a który przy nim."
+    },
+    {
+     "label": "Dwa rogi",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na jednym trójkącie, dlaczego bok naprzeciw jednego kąta ostrego jest bokiem przy drugim."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Kąta $\\alpha$ dotykają **dwa** boki: krótszy i najdłuższy. „Przy kącie” znaczy zawsze ten **krótszy**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Który bok leży naprzeciw kąta $\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.4167
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "5",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "12",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "13",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "bok $12$",
+      "bok $13$",
+      "bok $5$",
+      "żaden"
+     ],
+     "answer": 2,
+     "explanation": "Bok $5$ jako jedyny nie dotyka kąta $\\alpha$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Który bok to krótszy bok przy kącie $\\beta$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.75
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "6",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "8",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "10",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "B",
+           "od": "C",
+           "do": "A",
+           "label": "β"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "bok $8$",
+      "bok $6$",
+      "bok $10$",
+      "żaden"
+     ],
+     "answer": 1,
+     "explanation": "Kąta $\\beta$ dotykają boki $6$ i $10$. Najdłuższego nie liczymy, więc zostaje $6$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Gdzie leży najdłuższy bok trójkąta prostokątnego?",
+     "options": [
+      "naprzeciw kąta prostego",
+      "naprzeciw najmniejszego kąta",
+      "zawsze na dole",
+      "przy kącie prostym"
+     ],
+     "answer": 0,
+     "explanation": "Największy kąt to $90^\\circ$. Naprzeciw niego jest najdłuższy bok. Rysunek może być obrócony."
+    }
+   ]
+  },
+  {
+   "id": "trzy-ulamki",
+   "title": "Sinus, cosinus i tangens",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-trzy-ulamki.svg",
+     "alt": "Sinus: naprzeciw przez najdłuższy. Cosinus: przy kącie przez najdłuższy. Tangens: naprzeciw przez przy kącie.",
+     "caption": "Trzy nazwy, trzy ułamki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Sinus, cosinus i tangens brzmią groźnie. A to tylko **trzy ułamki**. Każdy dzieli jeden bok przez drugi.\n\n**Sinus** ($\\sin$): bok naprzeciw kąta przez najdłuższy.\n\n![Sinus kąta alfa to 3 przez 5. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-si-1.svg \"Sinus: naprzeciw przez najdłuższy.\")![Sinus kąta alfa to 3 przez 5. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-si-2.svg)\n\n**Cosinus** ($\\cos$): bok przy kącie przez najdłuższy.\n\n![Cosinus kąta alfa to 4 przez 5. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-co-1.svg \"Cosinus: przy kącie przez najdłuższy.\")![Cosinus kąta alfa to 4 przez 5. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-co-2.svg)\n\n**Tangens** ($\\operatorname{tg}$): bok naprzeciw przez bok przy kącie. Najdłuższy odpoczywa.\n\n![Tangens kąta alfa to 3 przez 4. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ta-1.svg \"Tangens: naprzeciw przez przy.\")![Tangens kąta alfa to 3 przez 4. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ta-2.svg)\n\nZapis $\\sin\\alpha$ czytamy „sinus alfa”. To jedna liczba, a nie mnożenie $\\sin$ razy $\\alpha$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "sinus",
+      "$\\sin\\alpha=\\frac ac$",
+      "bok **naprzeciw** przez **najdłuższy**"
+     ],
+     [
+      "cosinus",
+      "$\\cos\\alpha=\\frac bc$",
+      "bok **przy** kącie przez **najdłuższy**"
+     ],
+     [
+      "tangens",
+      "$\\operatorname{tg}\\alpha=\\frac ab$",
+      "bok **naprzeciw** przez bok **przy** kącie"
+     ]
+    ]
+   },
+   "widget": "tryg-trojkat",
+   "aiPrompts": [
+    {
+     "label": "Trzy ułamki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi boki trójkąta prostokątnego i mów, który leży naprzeciw kąta α. Pytaj o sinus, cosinus i tangens, po jednym."
+    },
+    {
+     "label": "Wierszyk na pamięć",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl mi 3 śmieszne sposoby na zapamiętanie, co przez co dzielimy w sinusie, cosinusie i tangensie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Wzory są na karcie. Ale litery $a$, $b$, $c$ w zadaniu mogą stać inaczej. Pamiętaj **słowa**: naprzeciw, przy, najdłuższy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.4167
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "5",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "12",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "13",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{12}{13}$",
+      "$\\frac{5}{12}$",
+      "$\\frac{13}{5}$",
+      "$\\frac{5}{13}$"
+     ],
+     "answer": 3,
+     "explanation": "Naprzeciw jest $5$, najdłuższy ma $13$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           1.875
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "15",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "8",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "17",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{8}{15}$",
+      "$\\frac{15}{8}$",
+      "$\\frac{15}{17}$",
+      "$\\frac{8}{17}$"
+     ],
+     "answer": 1,
+     "explanation": "Naprzeciw jest $15$, przy kącie $8$. Tangens może być większy od $1$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Która funkcja nie używa najdłuższego boku?",
+     "options": [
+      "sinus",
+      "tangens",
+      "cosinus",
+      "każda używa"
+     ],
+     "answer": 1,
+     "explanation": "Tangens to dwa krótsze boki: naprzeciw przez przy kącie."
+    },
+    {
+     "id": "q2-4",
+     "question": "Ktoś policzył $\\sin\\alpha=\\frac75$. Skąd wiesz, że to błąd?",
+     "options": [
+      "sinus nie może być ułamkiem",
+      "sinus musi być ujemny",
+      "to nie jest błąd",
+      "sinus nie może być większy od $1$"
+     ],
+     "answer": 3,
+     "explanation": "Dzielisz krótszy bok przez najdłuższy. Zawsze wychodzi mniej niż $1$."
+    }
+   ]
+  },
+  {
+   "id": "brakuje-boku",
+   "title": "Brakuje jednego boku? Pitagoras",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-brakuje-boku.svg",
+     "alt": "Kwadrat o boku 4 i kwadrat o boku 3 przy trójkącie. 16 plus 9 równa się 25.",
+     "caption": "Kwadraty na krótszych bokach razem dają kwadrat najdłuższego."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W trójkącie prostokątnym wystarczą dwa boki. Trzeci policzysz z **twierdzenia Pitagorasa**: kwadraty dwóch krótszych boków dodane do siebie dają kwadrat najdłuższego.\n\n$$\na^2+b^2=c^2\n$$\n\n![Z boków 6 i 8 wychodzi najdłuższy bok 10.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-pc-1.svg \"Szukasz najdłuższego? Dodaj.\")\n\nZnasz najdłuższy bok? Wtedy **odejmujesz**.\n\n![Z boków 13 i 5 wychodzi trzeci bok 12.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-pa-1.svg \"Szukasz krótszego? Odejmij.\")\n\nCzasem wychodzi pierwiastek, na przykład $\\sqrt7$. Nie szkodzi. W odpowiedziach na maturze nie ma jednak pierwiastka na dole ułamka. Trzeba go stamtąd zabrać.\n\n![Dwa przez pierwiastek z 7 to dwa pierwiastki z 7 przez 7.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-pie-1.svg \"Pierwiastek znika z dołu.\")",
+   "table": {
+    "headers": [
+     "Szukasz",
+     "Co robisz",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "najdłuższego",
+      "dodajesz kwadraty",
+      "$\\sqrt{6^2+8^2}=10$"
+     ],
+     [
+      "krótszego",
+      "odejmujesz kwadraty",
+      "$\\sqrt{13^2-5^2}=12$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dodać czy odjąć?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa boki trójkąta prostokątnego i mów, który to bok. Ja mówię, czy dodaję, czy odejmuję kwadraty, i podaję trzeci bok."
+    },
+    {
+     "label": "Pierwiastek na dole",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 ułamków z pierwiastkiem na dole, np. 3 przez √5. Sprawdzaj, czy dobrze go usuwam."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Warto znać na pamięć trójki: $3,4,5$ oraz $5,12,13$ oraz $8,15,17$. Działają też powiększone: $6,8,10$."
+    },
+    {
+     "kind": "rozumienie",
+     "text": "We wzorze z karty $c$ to **najdłuższy** bok. Gdy szukasz krótszego, odejmij kwadraty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Jak długi jest najdłuższy bok?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.5333
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "8",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "15",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "?",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$23$",
+      "$\\sqrt{161}$",
+      "$17$",
+      "$13$"
+     ],
+     "answer": 2,
+     "explanation": "$8^2+15^2=64+225=289=17^2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Jak długi jest brakujący bok?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           2.29
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "?",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "2",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "5",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$\\sqrt{21}$",
+      "$\\sqrt{29}$",
+      "$7$"
+     ],
+     "answer": 1,
+     "explanation": "$5^2-2^2=25-4=21$. Szukasz krótszego, więc odejmujesz."
+    },
+    {
+     "id": "q3-3",
+     "question": "Ile to $\\frac{3}{\\sqrt5}$?",
+     "options": [
+      "$\\frac{3\\sqrt5}{5}$",
+      "$\\frac{3}{5}$",
+      "$3\\sqrt5$",
+      "$\\frac{\\sqrt5}{3}$"
+     ],
+     "answer": 0,
+     "explanation": "Mnożysz górę i dół przez $\\sqrt5$. Na dole robi się $5$."
+    }
+   ]
+  },
+  {
+   "id": "dwa-katy",
+   "title": "Dwa kąty ostre i obrócony trójkąt",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-dwa-katy.svg",
+     "alt": "Trójkąt 3, 4, 5 z kątami alfa i beta.",
+     "caption": "α i β mają razem 90°."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W trójkącie wszystkie kąty mają razem $180^\\circ$. Kąt prosty zabiera $90^\\circ$. Dla $\\alpha$ i $\\beta$ zostaje razem $90^\\circ$.\n\n$$\n\\alpha+\\beta=90^\\circ\n$$\n\nBok, który leży naprzeciw $\\alpha$, dotyka $\\beta$. Dlatego sinus jednego kąta to cosinus drugiego.\n\n![Sinus alfa i cosinus beta to ten sam ułamek 3 przez 5. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ab-1.svg \"Ten sam ułamek! Bok 3 jest naprzeciw α i przy β.\")![Sinus alfa i cosinus beta to ten sam ułamek 3 przez 5. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ab-2.svg)\n\nNa przykład $\\sin50^\\circ=\\cos40^\\circ$, bo $50^\\circ+40^\\circ=90^\\circ$.\n\nTrójkąt na rysunku może stać na boku albo na głowie. Zawsze zacznij od kąta prostego. Naprzeciw niego jest najdłuższy bok.\n\n![Ten sam trójkąt 3, 4, 5 w dwóch innych położeniach. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ob-1.svg \"Obrócony trójkąt to dalej ten sam trójkąt. Patrz na kąt, nie na kartkę.\")![Ten sam trójkąt 3, 4, 5 w dwóch innych położeniach. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-ob-2.svg)",
+   "table": {
+    "headers": [
+     "Kąt",
+     "sinus",
+     "cosinus",
+     "tangens"
+    ],
+    "rows": [
+     [
+      "$\\alpha$",
+      "$\\frac35$",
+      "$\\frac45$",
+      "$\\frac34$"
+     ],
+     [
+      "$\\beta$",
+      "$\\frac45$",
+      "$\\frac35$",
+      "$\\frac43$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Para do 90",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi liczby typu sin 20°, cos 75°. Ja zamieniam je na drugą funkcję drugiego kąta. 8 szybkich rund."
+    },
+    {
+     "label": "Obrócone trójkąty",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi trójkąty prostokątne w dziwnych położeniach. Ja mówię, który bok jest naprzeciw podanego kąta."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Na karcie jest $\\sin(90^\\circ-\\alpha)=\\cos\\alpha$. Po ludzku: gdy dwa kąty mają razem $90^\\circ$, sinus jednego to **cosinus** drugiego."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile wynosi $\\cos\\beta$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.5333
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "8",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "15",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "17",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "B",
+           "od": "C",
+           "do": "A",
+           "label": "β"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{15}{17}$",
+      "$\\frac{8}{15}$",
+      "$\\frac{8}{17}$",
+      "$\\frac{17}{8}$"
+     ],
+     "answer": 2,
+     "explanation": "Przy kącie $\\beta$ leży krótszy bok $8$. Najdłuższy ma $17$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Czemu jest równy $\\sin 25^\\circ$?",
+     "options": [
+      "$\\cos 25^\\circ$",
+      "$\\sin 65^\\circ$",
+      "$\\cos 65^\\circ$",
+      "$\\cos 155^\\circ$"
+     ],
+     "answer": 2,
+     "explanation": "$90^\\circ-25^\\circ=65^\\circ$ i zamieniasz sinus na cosinus."
+    },
+    {
+     "id": "q4-3",
+     "question": "Ile wynosi $\\sin\\alpha$? Uważaj na położenie trójkąta.",
+     "sketch": {
+      "alt": "Obrócony trójkąt prostokątny",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           1.0
+          ],
+          "C": [
+           0.0,
+           0.0
+          ],
+          "B": [
+           1.3333,
+           0.0
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "8",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "6",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "10",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac45$",
+      "$\\frac35$",
+      "$\\frac43$",
+      "$\\frac54$"
+     ],
+     "answer": 0,
+     "explanation": "Naprzeciw $\\alpha$ leży bok $8$, najdłuższy ma $10$. $\\frac{8}{10}=\\frac45$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: górka na znaku drogowym",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-ciekawostki.svg",
+     "alt": "Trójkąt: 100 metrów w poziomie i 12 metrów w górę.",
+     "caption": "Znak „12%”: na 100 metrach drogi wjeżdżasz 12 metrów w górę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Znak drogowy.** Widzisz żółty znak „$12\\%$”? To jest tangens! Na każde $100$ metrów w poziomie droga idzie $12$ metrów w górę: $\\operatorname{tg}\\alpha=\\frac{12}{100}=0{,}12$.\n\n![Cztery znaki drogowe ze stromością 6, 12, 18 i 25 procent.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-zn-1.svg \"Im większy procent, tym bardziej stromo.\")\n\n**Schody.** Wysokość stopnia przez jego głębokość to też tangens. Wygodne schody mają około $\\frac{17}{28}\\approx0{,}61$.\n\n![Trójkąt pod stopniem schodów: 17 centymetrów w górę i 28 do przodu.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-sch-1.svg \"Stopień schodów: 17 cm w górę, 28 cm do przodu.\")\n\n**Wózek.** Podjazd dla wózków ma być łagodny. Tangens jest wtedy mały, na przykład $0{,}08$.",
+   "aiPrompts": [
+    {
+     "label": "Stromo czy łagodnie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 rzeczy z życia, w których ktoś używa tangensa: dach, rampa, stok. Do każdej daj krótkie zadanie z liczbami."
+    },
+    {
+     "label": "Mój własny pomiar",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi zmierzyć stromość schodów w domu. Powiedz, co mam zmierzyć linijką i co podzielić."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Droga idzie w górę $5$ m na każde $100$ m w poziomie. Ile wynosi tangens kąta podjazdu?",
+     "options": [
+      "$0{,}5$",
+      "$20$",
+      "$5$",
+      "$0{,}05$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{5}{100}=0{,}05$, czyli znak „$5\\%$”."
+    },
+    {
+     "id": "q5-2",
+     "question": "Które schody są bardziej strome?",
+     "options": [
+      "wysokość $15$, głębokość $30$",
+      "wysokość $17$, głębokość $28$",
+      "wysokość $20$, głębokość $25$",
+      "wszystkie tak samo"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{20}{25}=0{,}8$ to największy tangens."
+    },
+    {
+     "id": "q5-3",
+     "question": "Dach ma tangens nachylenia równy $1$. Co to znaczy?",
+     "options": [
+      "jest płaski",
+      "idzie tyle samo w górę co w bok",
+      "jest pionowy",
+      "ma $1^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "Bok naprzeciw i bok przy kącie są równe."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-sinus-cosinus-tangens-pulapki.svg",
+     "alt": "Sinus i cosinus kąta ostrego są mniejsze od jeden, tangens może być duży.",
+     "caption": "Szybki test: czy wynik ma sens?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: cosinus 5 przez 13. Dobrze: 12 przez 13. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-z1-1.svg \"Trójkąt 5, 12, 13. Kąt α leży naprzeciw boku 5.\")![Źle: cosinus 5 przez 13. Dobrze: 12 przez 13. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-z1-2.svg)\n\n![Źle: 3 plus 4 to 7. Dobrze: pierwiastek z 25 to 5. Część 1 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-z2-1.svg \"Krótsze boki: 3 i 4.\")![Źle: 3 plus 4 to 7. Dobrze: pierwiastek z 25 to 5. Część 2 z 2.](/rysunki/trygonometria/s-tryg-sinus-cosinus-tangens-z2-2.svg)\n\n1. **Pomylony kąt.** Zadanie pyta o $\\beta$, a ty liczysz $\\alpha$. Zakreśl kąt na rysunku.\n2. **Najdłuższy bok jako „bok przy kącie”.** Przy kącie to zawsze krótszy bok.\n3. **Odwrócony ułamek.** $\\sin\\alpha=\\frac53$ nie istnieje, bo to więcej niż $1$.\n4. **Dodawanie zamiast odejmowania w Pitagorasie.** Najdłuższy bok musi wyjść najdłuższy.\n5. **Najdłuższy bok w tangensie.** Tangens używa tylko dwóch krótszych boków.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$\\operatorname{tg}\\alpha=\\frac{3}{5}$",
+      "$\\operatorname{tg}\\alpha=\\frac34$",
+      "$5$ to najdłuższy bok trójkąta $3,4,5$"
+     ],
+     [
+      "$b=\\sqrt{13^2+5^2}$",
+      "$b=\\sqrt{13^2-5^2}$",
+      "szukasz krótszego boku"
+     ],
+     [
+      "$\\sin\\alpha=\\frac{13}{5}$",
+      "$\\sin\\alpha=\\frac{5}{13}$",
+      "najdłuższy bok jest na dole"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania z sinusem, cosinusem i tangensem, w których jest jeden błąd: zły kąt, odwrócony ułamek albo zły Pitagoras. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: sinus, cosinus i tangens kąta ostrego w trójkącie prostokątnym, boki naprzeciw i przy kącie, twierdzenie Pitagorasa, dwa kąty ostre. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: nazwy boków, sinus, cosinus, tangens, brakujący bok, kąt β."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Która liczba może być sinusem kąta ostrego?",
+     "options": [
+      "$\\frac{9}{7}$",
+      "$-\\frac12$",
+      "$2$",
+      "$\\frac{7}{9}$"
+     ],
+     "answer": 3,
+     "explanation": "Sinus kąta ostrego leży między $0$ a $1$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.35
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "7",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "24",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "25",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{7}{25}$",
+      "$\\frac{7}{24}$",
+      "$\\frac{25}{24}$",
+      "$\\frac{24}{25}$"
+     ],
+     "answer": 3,
+     "explanation": "Przy kącie leży $24$, najdłuższy ma $25$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Najdłuższy bok ma $10$, a jeden z krótszych $6$. Jak długi jest trzeci?",
+     "options": [
+      "$4$",
+      "$8$",
+      "$16$",
+      "$\\sqrt{136}$"
+     ],
+     "answer": 1,
+     "explanation": "$100-36=64$, a $\\sqrt{64}=8$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Sinus, gdy znasz trzy boki",
+   "problem": "Trójkąt prostokątny ma boki długości $8$, $15$ i $17$. Kąt $\\alpha$ leży naprzeciw boku długości $8$. Oblicz $\\sin\\alpha$.",
+   "steps": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $8$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{8}{17}$"
+    }
+   ],
+   "answer": "$\\frac{8}{17}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "15",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "17",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Tangens z dwóch boków",
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $4$ i $7$. Kąt $\\alpha$ leży naprzeciw boku długości $4$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "steps": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $4$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{4}{7}$"
+    }
+   ],
+   "answer": "$\\frac47$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5714
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "7",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "√65",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Brakuje najdłuższego boku",
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $6$ i $8$. Kąt $\\alpha$ leży naprzeciw boku długości $6$. Oblicz $\\cos\\alpha$.",
+   "steps": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=6^2+8^2=100$, więc $c=10$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $8$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{8}{10}=\\frac45$"
+    }
+   ],
+   "answer": "$\\frac45$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Brakuje krótszego boku",
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $5$, a przeciwprostokątna $13$. Kąt $\\alpha$ leży naprzeciw boku długości $5$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "steps": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=13^2-5^2=144$, więc $b=12$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $5$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{5}{12}$"
+    }
+   ],
+   "answer": "$\\frac{5}{12}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Wynik z pierwiastkiem",
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $2$ i $4$. Kąt $\\alpha$ leży naprzeciw boku długości $2$. Oblicz $\\sin\\alpha$.",
+   "steps": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=2^2+4^2=20$, więc $c=2\\sqrt{5}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $2$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{2}{2\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{5}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "2√5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Kąt β zamiast α",
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ i drugim kącie ostrym $\\beta$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 9, bok przy kącie α: 12, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-ab601d67ea.svg)\n\nOblicz $\\sin\\beta$.",
+   "steps": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=9^2+12^2=225$, więc $c=15$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $12$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\beta=\\frac{12}{15}=\\frac45$"
+    }
+   ],
+   "answer": "$\\frac45$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "15",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Sinus zamieniony na cosinus",
+   "problem": "Zapisz liczbę $\\sin 62^\\circ$ za pomocą cosinusa innego kąta ostrego.",
+   "steps": [
+    {
+     "explain": "Dwa kąty ostre w trójkącie prostokątnym mają razem $90^\\circ$. Szukamy drugiego kąta.",
+     "work": "$90^\\circ-62^\\circ=28^\\circ$"
+    },
+    {
+     "explain": "Bok naprzeciw jednego kąta leży przy drugim. Dlatego sinus jednego kąta to cosinus drugiego.",
+     "work": "$\\sin 62^\\circ=\\cos 28^\\circ$"
+    }
+   ],
+   "answer": "$\\cos 28^\\circ$",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z kątem 62 stopni",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.8807
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "62°"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "?"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "dopelnienie"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Trójkąt prostokątny ma boki długości $20$, $21$ i $29$. Kąt $\\alpha$ leży naprzeciw boku długości $20$. Oblicz $\\sin\\alpha$.",
+   "options": {
+    "A": "$\\frac{20}{29}$",
+    "B": "$\\frac{21}{29}$",
+    "C": "$\\frac{20}{21}$",
+    "D": "$\\frac{29}{20}$"
+   },
+   "answer": "A",
+   "explanation": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta: bok naprzeciw: $20$. Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok: $\\sin\\alpha=\\frac{20}{29}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.9524
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "20",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "21",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "29",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 20, bok przy kącie α: 21, najdłuższy bok: 29.](/rysunki/trygonometria/w-882db8f6cc.svg)\n\nOblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$\\frac{20}{29}$",
+    "B": "$\\frac{20}{21}$",
+    "C": "$\\frac{29}{21}$",
+    "D": "$\\frac{21}{29}$"
+   },
+   "answer": "D",
+   "explanation": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $21$. Cosinus to bok przy kącie podzielony przez najdłuższy bok: $\\cos\\alpha=\\frac{21}{29}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.9524
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "20",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "21",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "29",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $9$ i $40$. Kąt $\\alpha$ leży naprzeciw boku długości $9$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "answer": 0.225,
+   "answerLatex": "$\\frac{9}{40}$",
+   "explanation": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta: bok naprzeciw: $9$. Tangens to bok naprzeciw kąta podzielony przez bok przy kącie: $\\operatorname{tg}\\alpha=\\frac{9}{40}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "40",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ i drugim kącie ostrym $\\beta$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 12, bok przy kącie α: 5, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-0a40205f56.svg)\n\nOblicz $\\operatorname{tg}\\beta$.",
+   "answer": 0.4166666666666667,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac{5}{12}$",
+   "explanation": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta: bok naprzeciw: $5$. Tangens to bok naprzeciw kąta podzielony przez bok przy kącie: $\\operatorname{tg}\\beta=\\frac{5}{12}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         2.4
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $12$ i $9$. Kąt $\\alpha$ leży naprzeciw boku długości $12$. Oblicz $\\cos\\alpha$.",
+   "answer": 0.6,
+   "answerLatex": "$\\frac35$",
+   "explanation": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=12^2+9^2=225$, więc $c=15$. Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $9$. Cosinus to bok przy kącie podzielony przez najdłuższy bok: $\\cos\\alpha=\\frac{9}{15}=\\frac35$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "9",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 1, bok przy kącie α: 2, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-dcda3ff8ad.svg)\n\nOblicz $\\sin\\alpha$.",
+   "options": {
+    "A": "$\\frac{2\\sqrt{5}}{5}$",
+    "B": "$\\frac12$",
+    "C": "$\\frac{\\sqrt{5}}{5}$",
+    "D": "$\\sqrt{5}$"
+   },
+   "answer": "C",
+   "explanation": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=1^2+2^2=5$, więc $c=\\sqrt{5}$. Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta: bok naprzeciw: $1$. Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek: $\\sin\\alpha=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         -1.0,
+         0.0
+        ],
+        "B": [
+         -1.0,
+         0.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $3$ i $1$. Kąt $\\alpha$ leży naprzeciw boku długości $3$. Oblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$\\frac{\\sqrt{10}}{10}$",
+    "B": "$\\frac{3\\sqrt{10}}{10}$",
+    "C": "$3$",
+    "D": "$\\sqrt{10}$"
+   },
+   "answer": "A",
+   "explanation": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=3^2+1^2=10$, więc $c=\\sqrt{10}$. Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $1$. Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek: $\\cos\\alpha=\\frac{1}{\\sqrt{10}}=\\frac{\\sqrt{10}}{10}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $16$, a przeciwprostokątna $20$. Kąt $\\alpha$ leży naprzeciw boku długości $16$. Oblicz $\\cos\\alpha$.",
+   "answer": 0.6,
+   "answerLatex": "$\\frac35$",
+   "explanation": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego: $b^2=20^2-16^2=144$, więc $b=12$. Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $12$. Cosinus to bok przy kącie podzielony przez najdłuższy bok: $\\cos\\alpha=\\frac{12}{20}=\\frac35$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "16",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "20",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $7$, a przeciwprostokątna $25$. Kąt ostry $\\alpha$ leży przy boku długości $7$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "answer": 3.4285714285714284,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac{24}{7}$",
+   "explanation": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego: $a^2=25^2-7^2=576$, więc $a=24$. Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta: bok naprzeciw: $24$. Tangens to bok naprzeciw kąta podzielony przez bok przy kącie: $\\operatorname{tg}\\alpha=\\frac{24}{7}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "7",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "25",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $2$, a przeciwprostokątna $3$. Kąt ostry $\\alpha$ leży przy boku długości $2$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "options": {
+    "A": "$\\frac{\\sqrt{5}}{2}$",
+    "B": "$\\frac23$",
+    "C": "$\\frac{\\sqrt{5}}{3}$",
+    "D": "$\\frac{2\\sqrt{5}}{5}$"
+   },
+   "answer": "A",
+   "explanation": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego: $a^2=3^2-2^2=5$, więc $a=\\sqrt{5}$. Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta: bok naprzeciw: $\\sqrt{5}$. Tangens to bok naprzeciw kąta podzielony przez bok przy kącie: $\\operatorname{tg}\\alpha=\\frac{\\sqrt{5}}{2}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.118
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 2, bok przy kącie α: nieznany, najdłuższy bok: 3.](/rysunki/trygonometria/w-a7dc0c5229.svg)\n\nOblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$\\frac23$",
+    "B": "$\\frac{2\\sqrt{5}}{5}$",
+    "C": "$\\frac{\\sqrt{5}}{3}$",
+    "D": "$\\frac{3\\sqrt{5}}{5}$"
+   },
+   "answer": "C",
+   "explanation": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego: $b^2=3^2-2^2=5$, więc $b=\\sqrt{5}$. Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $\\sqrt{5}$. Cosinus to bok przy kącie podzielony przez najdłuższy bok: $\\cos\\alpha=\\frac{\\sqrt{5}}{3}$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         1.0
+        ],
+        "C": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.8944,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $\\sin 37^\\circ$ jest równa",
+   "options": {
+    "A": "$\\sin 53^\\circ$",
+    "B": "$\\cos 53^\\circ$",
+    "C": "$\\cos 37^\\circ$",
+    "D": "$\\operatorname{tg} 37^\\circ$"
+   },
+   "answer": "B",
+   "explanation": "Dwa kąty ostre w trójkącie prostokątnym mają razem $90^\\circ$. Szukamy drugiego kąta: $90^\\circ-37^\\circ=53^\\circ$. Bok naprzeciw jednego kąta leży przy drugim. Dlatego sinus jednego kąta to cosinus drugiego: $\\sin 37^\\circ=\\cos 53^\\circ$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z kątem 37 stopni",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.7536
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "37°"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "?"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "dopelnienie"
+   ],
+   "note": "Wzorowane na: matura maj 2017 (formuła 2015), zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczba $\\cos 81^\\circ$ jest równa",
+   "options": {
+    "A": "$\\sin 9^\\circ$",
+    "B": "$\\cos 9^\\circ$",
+    "C": "$\\sin 81^\\circ$",
+    "D": "$\\operatorname{tg} 81^\\circ$"
+   },
+   "answer": "A",
+   "explanation": "Dwa kąty ostre w trójkącie prostokątnym mają razem $90^\\circ$. Szukamy drugiego kąta: $90^\\circ-81^\\circ=9^\\circ$. Bok naprzeciw jednego kąta leży przy drugim. Dlatego sinus jednego kąta to cosinus drugiego: $\\cos 81^\\circ=\\sin 9^\\circ$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z kątem 81 stopni",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "81°"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "?"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "dopelnienie"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $12$ i $16$. Kąt $\\alpha$ leży naprzeciw boku długości $12$. Drugi kąt ostry to $\\beta$. Oblicz $\\cos\\beta$.",
+   "answer": 0.6,
+   "answerLatex": "$\\frac35$",
+   "explanation": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=12^2+16^2=400$, więc $c=20$. Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy: bok przy kącie: $12$. Cosinus to bok przy kącie podzielony przez najdłuższy bok: $\\cos\\beta=\\frac{12}{20}=\\frac35$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "16",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $3$ i $6$. Kąt $\\alpha$ leży naprzeciw boku długości $3$. Drugi kąt ostry to $\\beta$. Oblicz $\\operatorname{tg}\\beta$.",
+   "options": {
+    "A": "$\\frac12$",
+    "B": "$3$",
+    "C": "$1$",
+    "D": "$2$"
+   },
+   "answer": "D",
+   "explanation": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta: bok naprzeciw: $6$. Tangens to bok naprzeciw kąta podzielony przez bok przy kącie: $\\operatorname{tg}\\beta=\\frac{6}{3}=2$.",
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $6$, a przeciwprostokątna $10$. Kąt ostry $\\alpha$ leży przy boku długości $6$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $6$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\beta=\\frac{6}{10}=\\frac35$"
+    }
+   ],
+   "answer": "$\\frac35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 18.2. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $3$, a przeciwprostokątna $4$. Kąt ostry $\\alpha$ leży przy boku długości $3$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$a^2=4^2-3^2=7$, więc $a=\\sqrt{7}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $\\sqrt{7}$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{7}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{7}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $\\sqrt{7}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{7}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$\\sqrt{7}$"
+      },
+      {
+       "text": "$7$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{7}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$4$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{7}}{3}$"
+      },
+      {
+       "text": "$\\frac34$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{7}}{4}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{7}}{7}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.8819
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ i drugim kącie ostrym $\\beta$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 4, bok przy kącie α: 6, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-2b5e4fc8ff.svg)\n\nOblicz $\\cos\\beta$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=4^2+6^2=52$, więc $c=2\\sqrt{13}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $4$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\beta=\\frac{4}{2\\sqrt{13}}=\\frac{2\\sqrt{13}}{13}$"
+    }
+   ],
+   "answer": "$\\frac{2\\sqrt{13}}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2\\sqrt{13}}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$10$"
+      },
+      {
+       "text": "$52$"
+      },
+      {
+       "text": "$2\\sqrt{13}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\beta$?",
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $\\cos\\beta$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{3\\sqrt{13}}{13}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{13}}{13}$"
+      },
+      {
+       "text": "$\\frac32$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{13}}{2}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.6667
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $3$ i $4$. Kąt $\\alpha$ leży naprzeciw boku długości $3$. Drugi kąt ostry to $\\beta$. Oblicz $\\operatorname{tg}\\beta$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $4$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{4}{3}$"
+    }
+   ],
+   "answer": "$\\frac43$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac43$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\beta$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.3333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 5, bok przy kącie α: 12, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-7e89211440.svg)\n\nOblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+12^2=169$, więc $c=13$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $5$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$\\frac{5}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.38461538461538464,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         1.0
+        ],
+        "C": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         0.4167,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $12$, a przeciwprostokątna $13$. Kąt $\\alpha$ leży naprzeciw boku długości $12$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=13^2-12^2=25$, więc $b=5$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $5$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$\\frac{5}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.38461538461538464,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         2.4
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $8$, a przeciwprostokątna $17$. Kąt ostry $\\alpha$ leży przy boku długości $8$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$a^2=17^2-8^2=225$, więc $a=15$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $15$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{15}{17}$"
+    }
+   ],
+   "answer": "$\\frac{15}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{15}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.8823529411764706,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.875
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "17",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 7, bok przy kącie α: 24, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-4ffc9015c9.svg)\n\nOblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=7^2+24^2=625$, więc $c=25$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $24$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{24}{25}$"
+    }
+   ],
+   "answer": "$\\frac{24}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{24}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.96
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         -1.0,
+         0.0
+        ],
+        "B": [
+         -1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "7",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "24",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $24$, a przeciwprostokątna $25$. Kąt $\\alpha$ leży naprzeciw boku długości $24$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=25^2-24^2=49$, więc $b=7$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $7$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\beta=\\frac{7}{25}$"
+    }
+   ],
+   "answer": "$\\frac{7}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{7}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.28
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "24",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "25",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $15$ i $20$. Kąt $\\alpha$ leży naprzeciw boku długości $15$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=15^2+20^2=625$, więc $c=25$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $15$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{15}{25}=\\frac35$"
+    }
+   ],
+   "answer": "$\\frac35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "15",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "20",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ i drugim kącie ostrym $\\beta$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 20, bok przy kącie α: nieznany, najdłuższy bok: 25.](/rysunki/trygonometria/w-3988a49b7a.svg)\n\nOblicz $\\cos\\beta$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $20$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\beta=\\frac{20}{25}=\\frac45$"
+    }
+   ],
+   "answer": "$\\frac45$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac45$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok przy kącie $\\beta$?",
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi $\\cos\\beta$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.8
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "20",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "25",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $10$, a przeciwprostokątna $26$. Kąt $\\alpha$ leży naprzeciw boku długości $10$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=26^2-10^2=576$, więc $b=24$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $10$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{10}{24}=\\frac{5}{12}$"
+    }
+   ],
+   "answer": "$\\frac{5}{12}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{12}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.4166666666666667,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "10",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "26",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $16$, a przeciwprostokątna $34$. Kąt ostry $\\alpha$ leży przy boku długości $16$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $16$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{16}{34}=\\frac{8}{17}$"
+    }
+   ],
+   "answer": "$\\frac{8}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $16$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{8}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.47058823529411764,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.875
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "16",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "34",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $1$ i $1$. Kąt $\\alpha$ leży naprzeciw boku długości $1$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+1^2=2$, więc $c=\\sqrt{2}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $1$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{1}{\\sqrt{2}}=\\frac{\\sqrt{2}}{2}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{2}}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{2}}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      },
+      {
+       "text": "$2\\sqrt{2}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{4}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{2}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 1, bok przy kącie α: 3, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-854690c68d.svg)\n\nOblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+3^2=10$, więc $c=\\sqrt{10}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $3$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{3}{\\sqrt{10}}=\\frac{3\\sqrt{10}}{10}$"
+    }
+   ],
+   "answer": "$\\frac{3\\sqrt{10}}{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3\\sqrt{10}}{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{10}$"
+      },
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$10$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{3\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac13$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{10}}{3}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $6$ i $1$. Kąt $\\alpha$ leży naprzeciw boku długości $6$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=6^2+1^2=37$, więc $c=\\sqrt{37}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $1$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\beta=\\frac{1}{\\sqrt{37}}=\\frac{\\sqrt{37}}{37}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{37}}{37}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{37}}{37}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{37}$"
+      },
+      {
+       "text": "$7$"
+      },
+      {
+       "text": "$37$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{6\\sqrt{37}}{37}$"
+      },
+      {
+       "text": "$\\frac16$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{37}}{37}$"
+      },
+      {
+       "text": "$\\sqrt{37}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 18.2. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ i drugim kącie ostrym $\\beta$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 5, bok przy kącie α: 5, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-2f2010c918.svg)\n\nOblicz $\\cos\\beta$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+5^2=50$, więc $c=5\\sqrt{2}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $5$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\beta=\\frac{5}{5\\sqrt{2}}=\\frac{\\sqrt{2}}{2}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{2}}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{2}}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5\\sqrt{2}$"
+      },
+      {
+       "text": "$10$"
+      },
+      {
+       "text": "$50$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\beta$?",
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\cos\\beta$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{4}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{2}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         1.0
+        ],
+        "C": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 2, bok przy kącie α: 6, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-689ee5f395.svg)\n\nOblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=2^2+6^2=40$, więc $c=2\\sqrt{10}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $2$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{2}{2\\sqrt{10}}=\\frac{\\sqrt{10}}{10}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{10}}{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{10}}{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$40$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac13$"
+      },
+      {
+       "text": "$\\sqrt{10}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         -1.0,
+         0.0
+        ],
+        "B": [
+         -1.0,
+         0.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Trójkąt prostokątny ma boki długości $4$, $2$ i $2\\sqrt{5}$. Kąt $\\alpha$ leży naprzeciw boku długości $4$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $2$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{2}{2\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{5}}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{2\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$\\sqrt{5}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{5}}{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         2.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "2√5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $1$ i $4$. Kąt $\\alpha$ leży naprzeciw boku długości $1$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+4^2=17$, więc $c=\\sqrt{17}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $4$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\beta=\\frac{4}{\\sqrt{17}}=\\frac{4\\sqrt{17}}{17}$"
+    }
+   ],
+   "answer": "$\\frac{4\\sqrt{17}}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{4\\sqrt{17}}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{17}$"
+      },
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$17$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$\\frac{4\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{17}}{4}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 5, bok przy kącie α: 3, najdłuższy bok: nieznany.](/rysunki/trygonometria/w-250e67ca6d.svg)\n\nOblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+3^2=34$, więc $c=\\sqrt{34}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $3$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{3}{\\sqrt{34}}=\\frac{3\\sqrt{34}}{34}$"
+    }
+   ],
+   "answer": "$\\frac{3\\sqrt{34}}{34}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3\\sqrt{34}}{34}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$34$"
+      },
+      {
+       "text": "$\\sqrt{34}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{5\\sqrt{34}}{34}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{34}}{34}$"
+      },
+      {
+       "text": "$\\frac53$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{34}}{3}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         1.0
+        ],
+        "C": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         1.6667,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Trójkąt prostokątny ma boki długości $6$, $4$ i $2\\sqrt{13}$. Kąt $\\alpha$ leży naprzeciw boku długości $6$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $4$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\beta=\\frac{4}{2\\sqrt{13}}=\\frac{2\\sqrt{13}}{13}$"
+    }
+   ],
+   "answer": "$\\frac{2\\sqrt{13}}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2\\sqrt{13}}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{2\\sqrt{13}}{13}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{13}}{13}$"
+      },
+      {
+       "text": "$\\frac23$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{13}}{2}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "2√13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $1$, a przeciwprostokątna $2$. Kąt ostry $\\alpha$ leży przy boku długości $1$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$a^2=2^2-1^2=3$, więc $a=\\sqrt{3}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $\\sqrt{3}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{\\sqrt{3}}{2}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{3}}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{3}}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{3}$"
+      },
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$2$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac12$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{3}}{2}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.7321
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "2",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $2$, a przeciwprostokątna $4$. Kąt $\\alpha$ leży naprzeciw boku długości $2$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=4^2-2^2=12$, więc $b=2\\sqrt{3}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $2$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{2}{2\\sqrt{3}}=\\frac{\\sqrt{3}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{3}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{3}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{3}$"
+      },
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$12$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{3}}{2}$"
+      },
+      {
+       "text": "$\\frac12$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5774
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $5$, a przeciwprostokątna $6$. Kąt ostry $\\alpha$ leży przy boku długości $5$. Drugi kąt ostry to $\\beta$. Oblicz $\\operatorname{tg}\\beta$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$a^2=6^2-5^2=11$, więc $a=\\sqrt{11}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $5$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\operatorname{tg}\\beta=\\frac{5}{\\sqrt{11}}=\\frac{5\\sqrt{11}}{11}$"
+    }
+   ],
+   "answer": "$\\frac{5\\sqrt{11}}{11}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5\\sqrt{11}}{11}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{11}$"
+      },
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$11$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\beta$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{11}}{6}$"
+      },
+      {
+       "text": "$\\frac{5\\sqrt{11}}{11}$"
+      },
+      {
+       "text": "$\\frac56$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{11}}{5}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.6633
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "?",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dany jest trójkąt prostokątny o kącie ostrym $\\alpha$ (zobacz rysunek).\n\n![Trójkąt prostokątny. Bok naprzeciw kąta α: 4, bok przy kącie α: nieznany, najdłuższy bok: 6.](/rysunki/trygonometria/w-e192e6be78.svg)\n\nOblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=6^2-4^2=20$, więc $b=2\\sqrt{5}$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $4$"
+    },
+    {
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{4}{2\\sqrt{5}}=\\frac{2\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{2\\sqrt{5}}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2\\sqrt{5}}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$20$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "explain": "Tangens to bok naprzeciw kąta podzielony przez bok przy kącie. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{5}}{3}$"
+      },
+      {
+       "text": "$\\frac23$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{5}}{2}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.8944
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $\\sqrt{5}$ i $2$. Kąt $\\alpha$ leży naprzeciw boku długości $\\sqrt{5}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=(\\sqrt{5})^2+2^2=9$, więc $c=3$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $\\sqrt{5}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{\\sqrt{5}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $\\sqrt{5}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{5}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2$"
+      },
+      {
+       "text": "$\\sqrt{5}$"
+      },
+      {
+       "text": "$3$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac23$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{5}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{5}}{2}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{5}}{5}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.118
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $\\sqrt{6}$, a przeciwprostokątna $3$. Kąt $\\alpha$ leży naprzeciw boku długości $\\sqrt{6}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=3^2-(\\sqrt{6})^2=3$, więc $b=\\sqrt{3}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $\\sqrt{3}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{\\sqrt{3}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{3}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{3}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3-\\sqrt{6}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{6}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{6}}{3}$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.4142
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√6",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $1$, a przeciwprostokątna $4$. Kąt $\\alpha$ leży naprzeciw boku długości $1$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "work": "$b^2=4^2-1^2=15$, więc $b=\\sqrt{15}$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $\\sqrt{15}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{\\sqrt{15}}{4}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{15}}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $\\sqrt{15}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{15}}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest brakujący bok?",
+     "explain": "Brakuje drugiego krótkiego boku. Od kwadratu najdłuższego odejmujemy kwadrat drugiego.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{15}$"
+      },
+      {
+       "text": "$15$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\alpha$?",
+     "explain": "Szukamy boku przy kącie $\\alpha$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{15}$"
+      },
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$4$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac14$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{15}}{15}$"
+      },
+      {
+       "text": "$\\frac{4\\sqrt{15}}{15}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{15}}{4}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $\\sqrt{2}$ i $\\sqrt{7}$. Kąt $\\alpha$ leży naprzeciw boku długości $\\sqrt{2}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=(\\sqrt{2})^2+(\\sqrt{7})^2=9$, więc $c=3$"
+    },
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $\\sqrt{2}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{\\sqrt{2}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{2}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $\\sqrt{2}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{2}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{7}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{7}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{14}}{7}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{2}}{2}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5345
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "√7",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $9$, a przeciwprostokątna $41$. Kąt ostry $\\alpha$ leży przy boku długości $9$. Drugi kąt ostry to $\\beta$. Oblicz $\\sin\\beta$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $9$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\beta=\\frac{9}{41}$"
+    }
+   ],
+   "answer": "$\\frac{9}{41}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $9$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{9}{41}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\beta$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\beta$. To ten bok, który nie dotyka kąta.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $\\sin\\beta$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.21951219512195122,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "9",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "41",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W trójkącie prostokątnym jedna przyprostokątna ma długość $28$, a przeciwprostokątna $35$. Kąt $\\alpha$ leży naprzeciw boku długości $28$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "work": "bok naprzeciw: $28$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{28}{35}=\\frac45$"
+    }
+   ],
+   "answer": "$\\frac45$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: bok naprzeciw: $28$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac45$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest bok naprzeciw kąta $\\alpha$?",
+     "explain": "Szukamy boku naprzeciw kąta $\\alpha$. To ten bok, który nie dotyka kąta.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 28
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.8
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "28",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "35",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-sin"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie prostokątnym krótsze boki (przyprostokątne) mają długości $18$ i $24$. Kąt $\\alpha$ leży naprzeciw boku długości $18$. Drugi kąt ostry to $\\beta$. Oblicz $\\cos\\beta$.",
+   "solution": [
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=18^2+24^2=900$, więc $c=30$"
+    },
+    {
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "work": "bok przy kącie: $18$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\beta=\\frac{18}{30}=\\frac35$"
+    }
+   ],
+   "answer": "$\\frac35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: bok przy kącie: $18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Jak długi jest bok przy kącie $\\beta$?",
+     "explain": "Szukamy boku przy kącie $\\beta$. Najdłuższy bok też dotyka kąta, ale się nie liczy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wynosi $\\cos\\beta$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt prostokątny z zaznaczonym kątem",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "18",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "24",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "B",
+         "od": "C",
+         "do": "A",
+         "label": "β"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: sinus, cosinus i tangens w trójkącie prostokątnym. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "f-sin": {
+   "name": "Sinus (karta CKE)",
+   "tex": "\\sin\\alpha=\\frac ac",
+   "note": "$a$: bok **naprzeciw** kąta $\\alpha$. $c$: najdłuższy bok. Wynik jest mniejszy od $1$"
+  },
+  "f-cos": {
+   "name": "Cosinus (karta CKE)",
+   "tex": "\\cos\\alpha=\\frac bc",
+   "note": "$b$: krótszy bok **przy** kącie $\\alpha$. $c$: najdłuższy bok. Wynik jest mniejszy od $1$"
+  },
+  "f-tg": {
+   "name": "Tangens (karta CKE)",
+   "tex": "\\operatorname{tg}\\alpha=\\frac ab",
+   "note": "$a$: bok **naprzeciw** kąta $\\alpha$. $b$: krótszy bok **przy** kącie. Najdłuższy bok nie bierze udziału"
+  },
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa (karta CKE)",
+   "tex": "a^2+b^2=c^2",
+   "note": "$a$ i $b$ to krótsze boki, $c$ to najdłuższy. Brakuje krótszego? Odejmij: $a^2=c^2-b^2$"
+  },
+  "dopelnienie": {
+   "name": "Kąty, które razem mają 90° (karta CKE)",
+   "tex": "\\sin(90^\\circ-\\alpha)=\\cos\\alpha,\\quad\\cos(90^\\circ-\\alpha)=\\sin\\alpha",
+   "note": "sinus jednego kąta to cosinus drugiego: $\\sin50^\\circ=\\cos40^\\circ$"
+  }
+ }
+}
