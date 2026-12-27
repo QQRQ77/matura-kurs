@@ -1,0 +1,5342 @@
+{
+ "schemaVersion": 1,
+ "id": "geometria-okrag",
+ "title": "Równanie okręgu",
+ "module": {
+  "number": 9,
+  "title": "Geometria analityczna"
+ },
+ "estimatedMinutes": 95,
+ "ckeRequirements": [
+  "IX.3) oblicza odległość dwóch punktów w układzie współrzędnych",
+  "IX.4) posługuje się równaniem okręgu $(x-a)^2+(y-b)^2=r^2$"
+ ],
+ "examContext": "Okrąg w układzie był w maju 2025 i dwa razy w maju 2026. Zwykle to 1 punkt. Równanie okręgu jest na karcie wzorów.",
+ "goals": [
+  "Odczytasz środek i promień z równania okręgu.",
+  "Napiszesz równanie okręgu, gdy znasz środek i promień.",
+  "Znajdziesz równanie okręgu, który przechodzi przez dany punkt.",
+  "Sprawdzisz, czy punkt leży na okręgu."
+ ],
+ "sections": [
+  {
+   "id": "co-to",
+   "title": "Skąd się bierze równanie okręgu?",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-co-to.svg",
+     "alt": "Okrąg o środku (2, 1) i promieniu 3.",
+     "caption": "Środek $S=(2,\\ 1)$, promień $3$. Równanie: $(x-2)^2+(y-1)^2=9$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Przywiąż psa do słupka na napiętej smyczy. Pies biega w kółko. Zawsze jest **tak samo daleko** od słupka. Jego ślad to okrąg.\n\n- Słupek to **środek** $S=(a,\\ b)$.\n- Długość smyczy to **promień** $r$.\n\n![Okrąg o środku w (0, 0) i promieniu 5 z punktami (3, 4) i (−5, 0).](/rysunki/geometria/s-geo-okrag-smycz-1.svg \"Każdy punkt okręgu jest 5 kroków od środka.\")\n\nOdległość punktu $(x,\\ y)$ od środka już znasz. To Pitagoras: różnice do kwadratu i dodać. Ma wyjść $r^2$.\n\n$$\n(x-a)^2+(y-b)^2=r^2\n$$\n\n![Równanie (x − 2)² + (y − 1)² = 9: środek (2, 1), promień 3.](/rysunki/geometria/s-geo-okrag-ety-1.svg \"Trzy liczby mówią wszystko o okręgu.\")\n\nGdy środek leży w $(0,\\ 0)$, równanie jest krótsze: $x^2+y^2=r^2$.",
+   "table": {
+    "headers": [
+     "Środek",
+     "Promień",
+     "Równanie"
+    ],
+    "rows": [
+     [
+      "$(2,\\ 1)$",
+      "$3$",
+      "$(x-2)^2+(y-1)^2=9$"
+     ],
+     [
+      "$(-4,\\ 5)$",
+      "$2$",
+      "$(x+4)^2+(y-5)^2=4$"
+     ],
+     [
+      "$(0,\\ 0)$",
+      "$5$",
+      "$x^2+y^2=25$"
+     ]
+    ]
+   },
+   "widget": "geo-okrag",
+   "aiPrompts": [
+    {
+     "label": "Piszę równanie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi środek i promień okręgu, a ja piszę równanie. Dawaj też środki z liczbami ujemnymi i z zerem."
+    },
+    {
+     "label": "Smycz psa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi jeszcze raz, prosto, dlaczego równanie okręgu to Pitagoras. Użyj przykładu z punktem (3, 4)."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Po prawej stronie stoi promień **do kwadratu**. Gdy $r=3$, piszesz $9$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Okrąg ma środek $(3,\\ -2)$ i promień $4$. Jakie ma równanie?",
+     "options": [
+      "$(x+3)^2+(y-2)^2=16$",
+      "$(x-3)^2+(y+2)^2=4$",
+      "$(x-3)^2+(y+2)^2=16$",
+      "$(x-3)^2+(y-2)^2=16$"
+     ],
+     "answer": 2,
+     "explanation": "Odejmujemy współrzędne środka: $y-(-2)=y+2$. Po prawej $4^2$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Które równanie pasuje do rysunku?",
+     "sketch": {
+      "alt": "Okrąg o środku w początku układu",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         4
+        ],
+        "y": [
+         -3,
+         3
+        ],
+        "kola": [
+         {
+          "x": 0,
+          "y": 0,
+          "r": 2.0,
+          "color": "h"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$x^2+y^2=2$",
+      "$x^2+y^2=4$",
+      "$(x-2)^2+y^2=4$",
+      "$x^2+y^2=16$"
+     ],
+     "answer": 1,
+     "explanation": "Środek $(0,\\ 0)$, promień $2$, a $2^2=4$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Co to jest promień?",
+     "options": [
+      "odległość od środka do okręgu",
+      "długość całego okręgu",
+      "odcinek przez cały okrąg",
+      "punkt w środku"
+     ],
+     "answer": 0,
+     "explanation": "Odcinek przez cały okrąg i środek to średnica, czyli dwa promienie."
+    }
+   ]
+  },
+  {
+   "id": "odczyt",
+   "title": "Czytanie z równania",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-odczyt.svg",
+     "alt": "Okrąg o środku (−1, 4) i promieniu 5.",
+     "caption": "$(x+1)^2+(y-4)^2=25$: środek $(-1,\\ 4)$, promień $5$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Teraz w drugą stronę. Masz równanie i chcesz wiedzieć, gdzie jest środek.\n\nW równaniu współrzędne środka są **odejmowane**. Dlatego znaki czytasz **na odwrót**.\n\n![Z równania (x + 1)² + (y − 4)² = 25 odczytujemy środek (−1, 4) i promień 5.](/rysunki/geometria/s-geo-okrag-odw-1.svg \"Środek (−1, 4), promień 5.\")\n\n![Źle: plus 1. Dobrze: minus 1. Część 1 z 2.](/rysunki/geometria/s-geo-okrag-lus-1.svg \"Znak w nawiasie zawsze odwróć.\")![Źle: plus 1. Dobrze: minus 1. Część 2 z 2.](/rysunki/geometria/s-geo-okrag-lus-2.svg)\n\nCzasem pierwiastek „nie wychodzi”. Dla $x^2+(y-3)^2=5$ promień to $\\sqrt5$. To dobra odpowiedź. A samo $x^2$ znaczy, że pierwsza liczba środka to $0$.",
+   "table": {
+    "headers": [
+     "Równanie",
+     "Środek",
+     "Promień"
+    ],
+    "rows": [
+     [
+      "$(x-6)^2+(y+3)^2=49$",
+      "$(6,\\ -3)$",
+      "$7$"
+     ],
+     [
+      "$x^2+(y-3)^2=5$",
+      "$(0,\\ 3)$",
+      "$\\sqrt5$"
+     ],
+     [
+      "$(x+2)^2+y^2=1$",
+      "$(-2,\\ 0)$",
+      "$1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Środek i promień",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi równania okręgów. Ja podaję środek i promień. Mieszaj znaki i czasem opuść jeden nawias, np. x² + (y − 3)² = 5."
+    },
+    {
+     "label": "Pole z równania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Przećwicz ze mną: z równania okręgu odczytuję r² i od razu liczę pole koła."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Znaki przy środku czytaj **na odwrót**: $(x-6)$ daje $6$, a $(y+3)$ daje $-3$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Jaki środek ma okrąg $(x-5)^2+(y+2)^2=9$?",
+     "options": [
+      "$(-5,\\ 2)$",
+      "$(5,\\ 2)$",
+      "$(-2,\\ 5)$",
+      "$(5,\\ -2)$"
+     ],
+     "answer": 3,
+     "explanation": "Znaki na odwrót."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jaki promień ma okrąg $x^2+y^2=36$?",
+     "options": [
+      "$36$",
+      "$6$",
+      "$18$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "$\\sqrt{36}=6$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Jakie pole ma koło ograniczone okręgiem $(x-1)^2+y^2=7$?",
+     "options": [
+      "$49\\pi$",
+      "$7\\pi$",
+      "$\\sqrt7\\pi$",
+      "$14\\pi$"
+     ],
+     "answer": 1,
+     "explanation": "Pole to $\\pi r^2$, a $r^2=7$."
+    }
+   ]
+  },
+  {
+   "id": "przez-punkt",
+   "title": "Okrąg przez dany punkt",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-przez-punkt.svg",
+     "alt": "Okrąg o środku S = (1, −2) przechodzący przez P = (4, 2).",
+     "caption": "Promień to odległość od $S$ do $P$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wbijasz cyrkiel w $S$. Rysik ustawiasz na $P$ i kręcisz. Promień to po prostu **odległość $SP$**.\n\n![Ze środka (1, −2) i punktu (4, 2) wychodzi równanie z 25 po prawej stronie.](/rysunki/geometria/s-geo-okrag-sp-1.svg \"Pierwiastek nie jest potrzebny.\")\n\nTak wyglądało zadanie z maja 2025. Zauważ: potrzebujesz $r^2$, więc **nie wyciągasz** pierwiastka.\n\n**Czy punkt leży na okręgu?** Wstaw go do równania i zobacz, co wyjdzie po lewej.\n\n![Okrąg o promieniu 5 i trzy punkty: na okręgu, w środku i poza nim.](/rysunki/geometria/s-geo-okrag-trz-1.svg \"Wyszło 25: na okręgu. Mniej: wewnątrz. Więcej: poza.\")\n\nDla $(3,\\ 4)$: $9+16=25$, zgadza się. Dla $(1,\\ -2)$: $1+4=5$, za mało, punkt jest wewnątrz.",
+   "table": {
+    "headers": [
+     "Lewa strona",
+     "Gdzie jest punkt"
+    ],
+    "rows": [
+     [
+      "równa $r^2$",
+      "na okręgu"
+     ],
+     [
+      "mniejsza niż $r^2$",
+      "wewnątrz"
+     ],
+     [
+      "większa niż $r^2$",
+      "na zewnątrz"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Cyrkiel",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi środek okręgu i punkt na nim. Ja piszę równanie. Sprawdzaj, czy nie wyciągam niepotrzebnie pierwiastka."
+    },
+    {
+     "label": "Gdzie jest punkt",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj równanie okręgu i po kolei punkty. Ja mówię, czy punkt jest na okręgu, w środku, czy poza nim."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Suma kwadratów różnic to od razu $r^2$. Wpisz ją do równania **bez** pierwiastka."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Okrąg o środku $(0,\\ 0)$ przechodzi przez $(1,\\ 3)$. Jakie ma równanie?",
+     "options": [
+      "$x^2+y^2=4$",
+      "$x^2+y^2=100$",
+      "$(x-1)^2+(y-3)^2=10$",
+      "$x^2+y^2=10$"
+     ],
+     "answer": 3,
+     "explanation": "$1+9=10$ i to jest $r^2$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Który punkt leży na okręgu $(x-2)^2+y^2=9$?",
+     "options": [
+      "$(3,\\ 0)$",
+      "$(2,\\ 9)$",
+      "$(5,\\ 0)$",
+      "$(0,\\ 3)$"
+     ],
+     "answer": 2,
+     "explanation": "$(5-2)^2+0^2=9$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Punkt $(2,\\ 2)$ i okrąg $x^2+y^2=9$. Gdzie leży punkt?",
+     "options": [
+      "na okręgu",
+      "wewnątrz okręgu",
+      "na zewnątrz",
+      "dokładnie w punkcie $(0,\\ 0)$"
+     ],
+     "answer": 1,
+     "explanation": "$4+4=8$, a $8<9$."
+    }
+   ]
+  },
+  {
+   "id": "srednica",
+   "title": "Średnica i trójkąt prostokątny",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-srednica.svg",
+     "alt": "Okrąg o średnicy AB i środku S = (2, 4).",
+     "caption": "Średnica $AB$ i środek $S$ w jej połowie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Średnica** to odcinek przez cały okrąg i jego środek. Jest jak dwie smycze: $d=2r$.\n\nZnasz oba końce średnicy? Środek okręgu leży dokładnie w połowie.\n\n![Ze średnicy AB wychodzi środek (2, 4) i r² = 25.](/rysunki/geometria/s-geo-okrag-sre-1.svg \"Najpierw środek, potem promień.\")\n\n**Okrąg na trójkącie prostokątnym.** Okrąg, który przechodzi przez wszystkie trzy wierzchołki, to **okrąg opisany**. W trójkącie prostokątnym jego średnicą jest najdłuższy bok. Tak było w maju 2026.\n\n![Trójkąt prostokątny wpisany w okrąg o środku (4, 3).](/rysunki/geometria/s-geo-okrag-pr-1.svg \"Środek okręgu leży w połowie najdłuższego boku.\")",
+   "table": {
+    "headers": [
+     "Znasz",
+     "Środek okręgu",
+     "r²"
+    ],
+    "rows": [
+     [
+      "końce średnicy $A$ i $B$",
+      "środek odcinka $AB$",
+      "od $S$ do $B$, bez pierwiastka"
+     ],
+     [
+      "trójkąt prostokątny",
+      "środek najdłuższego boku",
+      "od $S$ do dowolnego wierzchołka"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ze średnicy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi końce średnicy, a ja piszę równanie okręgu. Sprawdzaj, czy liczę promień od środka, a nie całą średnicę."
+    },
+    {
+     "label": "Trójkąt i okrąg",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi trójkąt prostokątny w układzie. Ja mówię, który bok jest najdłuższy, i podaję środek okręgu opisanego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Okrąg opisany na trójkącie **prostokątnym** ma środek w połowie **najdłuższego boku**. Nie ma tego na karcie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Średnica ma końce $(-3,\\ 0)$ i $(3,\\ 0)$. Jakie jest równanie okręgu?",
+     "options": [
+      "$x^2+y^2=9$",
+      "$x^2+y^2=36$",
+      "$x^2+y^2=3$",
+      "$(x-3)^2+y^2=9$"
+     ],
+     "answer": 0,
+     "explanation": "Środek $(0,\\ 0)$, promień $3$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Średnica ma długość $10$. Co stoi po prawej stronie równania?",
+     "options": [
+      "$100$",
+      "$10$",
+      "$25$",
+      "$5$"
+     ],
+     "answer": 2,
+     "explanation": "$r=5$, więc $r^2=25$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Gdzie jest środek okręgu opisanego na tym trójkącie?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny o wierzchołkach (0, 0), (4, 0) i (0, 2)",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -1,
+         5
+        ],
+        "y": [
+         -1,
+         3
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            0,
+            0
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            0,
+            2
+           ],
+           [
+            0,
+            0
+           ]
+          ],
+          "konce": "--",
+          "color": "h",
+          "wypelnij": true
+         }
+        ],
+        "punkty": [
+         {
+          "x": 0,
+          "y": 0,
+          "label": "O",
+          "poz": "l"
+         },
+         {
+          "x": 4,
+          "y": 0,
+          "label": "A",
+          "poz": "p"
+         },
+         {
+          "x": 0,
+          "y": 2,
+          "label": "B",
+          "poz": "g"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(0,\\ 0)$",
+      "$(4,\\ 2)$",
+      "$(2,\\ 1)$",
+      "$(1,\\ 2)$"
+     ],
+     "answer": 2,
+     "explanation": "Najdłuższy bok łączy $(4,\\ 0)$ i $(0,\\ 2)$. Jego środek to $(2,\\ 1)$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: zasięg, trzęsienie ziemi i GPS",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-ciekawostki.svg",
+     "alt": "Trzy okręgi przecinają się w jednym punkcie (3, 0).",
+     "caption": "Trzy stacje, trzy okręgi, jeden wspólny punkt."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Wi-Fi.** Router ma zasięg $5$ m. Stoisz w punkcie $(3,\\ 2)$? Liczysz $9+4=13$. To mniej niż $25$, więc internet działa.\n\n![Okrąg zasięgu o promieniu 5, telefon w środku, laptop poza okręgiem.](/rysunki/geometria/s-geo-okrag-wifi-1.svg \"Telefon ma zasięg, laptop nie.\")\n\n**Trzęsienie ziemi.** Stacja wie tylko, jak daleko było trzęsienie. Rysuje więc okrąg. Trzy stacje to trzy okręgi. Tam, gdzie się spotykają, było epicentrum.\n\n**GPS.** Telefon robi to samo z satelitami. Zna odległości i szuka wspólnego punktu.",
+   "aiPrompts": [
+    {
+     "label": "Mam zasięg?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Układaj mi zadania o zasięgu routera albo nadajnika. Ja sprawdzam równaniem, czy dany punkt ma zasięg."
+    },
+    {
+     "label": "Szukamy epicentrum",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi prosto, jak trzy stacje znajdują miejsce trzęsienia ziemi. Potem daj mi małe zadanie z dwoma okręgami."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Router stoi w $(0,\\ 0)$ i ma zasięg $10$. Czy w $(6,\\ 8)$ jest zasięg?",
+     "options": [
+      "tak, dokładnie na granicy",
+      "nie",
+      "tak, z dużym zapasem",
+      "nie da się sprawdzić"
+     ],
+     "answer": 0,
+     "explanation": "$36+64=100=10^2$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Zraszacz stoi w $(2,\\ 3)$ i leje na $4$ m. Jakie równanie ma brzeg mokrego koła?",
+     "options": [
+      "$(x+2)^2+(y+3)^2=16$",
+      "$(x-2)^2+(y-3)^2=4$",
+      "$(x-2)^2+(y-3)^2=8$",
+      "$(x-2)^2+(y-3)^2=16$"
+     ],
+     "answer": 3,
+     "explanation": "Promień $4$, więc po prawej $16$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Koza jest na lince $3$ m przy paliku. Ile trawy zje?",
+     "options": [
+      "$6\\pi$ m²",
+      "$3\\pi$ m²",
+      "$9\\pi$ m²",
+      "$9$ m²"
+     ],
+     "answer": 2,
+     "explanation": "Pole koła: $\\pi\\cdot3^2=9\\pi$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-okrag-pulapki.svg",
+     "alt": "Okrąg o środku (−2, 1) i promieniu 3.",
+     "caption": "Szkic pomaga złapać zły znak: środek jest po lewej stronie osi $Oy$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 6. Dobrze: 36. Część 1 z 2.](/rysunki/geometria/s-geo-okrag-z1-1.svg \"Po prawej zawsze r^2.\")![Źle: 6. Dobrze: 36. Część 2 z 2.](/rysunki/geometria/s-geo-okrag-z1-2.svg)\n\n![Źle: x minus 2 i y plus 5. Dobrze: x plus 2 i y minus 5. Część 1 z 2.](/rysunki/geometria/s-geo-okrag-z2-1.svg \"W nawiasach odejmujesz środek.\")![Źle: x minus 2 i y plus 5. Dobrze: x plus 2 i y minus 5. Część 2 z 2.](/rysunki/geometria/s-geo-okrag-z2-2.svg)\n\n1. **Promień zamiast $r^2$.** Równanie z $25$ po prawej to promień $5$, nie $25$.\n2. **Znaki środka.** Przy odczytywaniu i przy pisaniu odwracasz znak.\n3. **Średnica zamiast promienia.** Gdy znasz $AB$ jako średnicę, promień liczysz od środka $S$.\n4. **Niepotrzebny pierwiastek.** Do równania wpisujesz $r^2$. Masz już sumę kwadratów? Koniec liczenia.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$x^2+y^2=25$, więc $r=25$",
+      "$r=5$",
+      "pierwiastek z $25$"
+     ],
+     [
+      "$(x+4)^2$, więc $a=4$",
+      "$a=-4$",
+      "znak na odwrót"
+     ],
+     [
+      "$|AB|=10$ (średnica), $r^2=100$",
+      "$r^2=25$",
+      "promień to połowa"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania o okręgu z jednym błędem: znak, brak kwadratu albo średnica zamiast promienia. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: równanie okręgu, środek i promień, okrąg przez punkt, okrąg o danej średnicy. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: środek, promień, równanie, punkt na okręgu, średnica, pole koła."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Okrąg $(x+3)^2+(y-1)^2=4$ ma",
+     "options": [
+      "środek $(3,\\ -1)$ i promień $2$",
+      "środek $(-3,\\ 1)$ i promień $2$",
+      "środek $(-3,\\ 1)$ i promień $4$",
+      "środek $(3,\\ 1)$ i promień $4$"
+     ],
+     "answer": 1,
+     "explanation": "Znaki na odwrót, pierwiastek z $4$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Suma kwadratów różnic między $S$ i $P$ to $13$. Co wpiszesz po prawej stronie?",
+     "options": [
+      "$\\sqrt{13}$",
+      "$169$",
+      "$26$",
+      "$13$"
+     ],
+     "answer": 3,
+     "explanation": "To już jest $r^2$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Które równanie **nie** opisuje okręgu o promieniu $3$?",
+     "options": [
+      "$x^2+y^2=9$",
+      "$(x-1)^2+y^2=9$",
+      "$(x+5)^2+(y+5)^2=9$",
+      "$x^2+y^2=3$"
+     ],
+     "answer": 3,
+     "explanation": "$x^2+y^2=3$ ma promień $\\sqrt3$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Środek z równania",
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+3)^2+(y-6)^2=16$. Podaj środek $S$ tego okręgu.",
+   "steps": [
+    {
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "work": "$x_S=-3$"
+    },
+    {
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "work": "$y_S=6$"
+    }
+   ],
+   "answer": "$S=(-3,\\ 6)$",
+   "sketch": {
+    "alt": "Okrąg o środku (−3, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       2
+      ],
+      "y": [
+       -1,
+       11
+      ],
+      "kola": [
+       {
+        "x": -3,
+        "y": 6,
+        "r": 4.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 6,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Równanie ze środka i promienia",
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(4,\\ -1)$ i promieniu $r=5$. Podaj równanie tego okręgu.",
+   "steps": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$(x-4)^2+(y+1)^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=5^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-4)^2+(y+1)^2=25$"
+    }
+   ],
+   "answer": "$(x-4)^2+(y+1)^2=25$",
+   "sketch": {
+    "alt": "Okrąg o środku (4, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       10
+      ],
+      "y": [
+       -7,
+       5
+      ],
+      "kola": [
+       {
+        "x": 4,
+        "y": -1,
+        "r": 5.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Okrąg przez punkt",
+   "problem": "W układzie współrzędnych okrąg o środku $S=(-2,\\ 3)$ przechodzi przez punkt $P=(4,\\ -1)$. Podaj równanie tego okręgu.",
+   "steps": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$4-(-2)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-1-3=-4$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$6^2+(-4)^2=36+16=52$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x+2)^2+(y-3)^2=52$"
+    }
+   ],
+   "answer": "$(x+2)^2+(y-3)^2=52$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−2, 3), P = (4, −1). Okrąg.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -12,
+       8
+      ],
+      "y": [
+       -6,
+       12
+      ],
+      "kx": 2,
+      "ky": 2,
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          3
+         ],
+         [
+          4,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "r"
+       }
+      ],
+      "kola": [
+       {
+        "x": -2,
+        "y": 3,
+        "r": 7.211,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 3,
+        "label": "S",
+        "poz": "g"
+       },
+       {
+        "x": 4,
+        "y": -1,
+        "label": "P",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Okrąg o danej średnicy",
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(-1,\\ -2)$ i $B=(5,\\ 6)$. Podaj równanie tego okręgu.",
+   "steps": [
+    {
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "work": "$S=\\left(\\frac{-1+5}{2},\\ \\frac{-2+6}{2}\\right)=(2,\\ 2)$"
+    },
+    {
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "work": "$r^2=3^2+4^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-2)^2+(y-2)^2=25$"
+    }
+   ],
+   "answer": "$(x-2)^2+(y-2)^2=25$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, −2), B = (5, 6), S = (2, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       8
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -2
+         ],
+         [
+          5,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "kola": [
+       {
+        "x": 2,
+        "y": 2,
+        "r": 5.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 6,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": 2,
+        "label": "S",
+        "color": "wynik",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Trójkąt prostokątny i okrąg",
+   "problem": "W układzie współrzędnych punkty $A=(-3,\\ 1)$, $B=(5,\\ 1)$ i $C=(5,\\ 7)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "steps": [
+    {
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "work": "średnica: $AC$"
+    },
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-3+5}{2}=\\frac{2}{2}=1$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{1+7}{2}=\\frac{8}{2}=4$"
+    }
+   ],
+   "answer": "$S=(1,\\ 4)$",
+   "sketch": {
+    "alt": "Trójkąt i okrąg przechodzący przez jego wierzchołki.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -2,
+       10
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          1
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          5,
+          7
+         ],
+         [
+          -3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "kola": [
+       {
+        "x": 1,
+        "y": 4,
+        "r": 5.0,
+        "color": "l"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 5,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 7,
+        "label": "C",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": 4,
+        "label": "S",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Prawda czy fałsz",
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(3,\\ -2)$ i promieniu $5$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Punkt $A=(6,\\ 2)$ leży na tym okręgu.\n\n**Zdanie 2.** Okrąg ma równanie $(x+3)^2+(y-2)^2=25$.",
+   "steps": [
+    {
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "work": "$|SA|^2=9+16=25$, a $r^2=25$"
+    },
+    {
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "work": "$(x-3)^2+(y+2)^2=25$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (3, −2), A = (6, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -2,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "odl"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Pole koła",
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-2)^2+(y-5)^2=12$. Oblicz pole koła ograniczonego tym okręgiem.",
+   "steps": [
+    {
+     "explain": "Po prawej stronie stoi $r^2$.",
+     "work": "$r^2=12$"
+    },
+    {
+     "explain": "Pole koła to $\\pi r^2$. Nie trzeba liczyć promienia.",
+     "work": "$P=12\\pi$"
+    }
+   ],
+   "answer": "$12\\pi$",
+   "sketch": {
+    "alt": "Koło z zaznaczonym promieniem.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       7
+      ],
+      "y": [
+       -1,
+       10
+      ],
+      "kola": [
+       {
+        "x": 2,
+        "y": 5,
+        "r": 3.464,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 5,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "kolo"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-7)^2+(y+4)^2=9$. Podaj środek $S$ tego okręgu.",
+   "options": {
+    "A": "$(-7,\\ 4)$",
+    "B": "$(7,\\ -4)$",
+    "C": "$(-4,\\ 7)$",
+    "D": "$(-7,\\ -4)$"
+   },
+   "answer": "B",
+   "explanation": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót: $x_S=7$. Patrzymy na nawias z $y$. Znak też na odwrót: $y_S=-4$.",
+   "sketch": {
+    "alt": "Środek i promień schowane w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "środek: (a, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $x^2+(y+5)^2=3$. Podaj środek $S$ tego okręgu.",
+   "options": {
+    "A": "$(0,\\ -5)$",
+    "B": "$(0,\\ 5)$",
+    "C": "$(-5,\\ 0)$",
+    "D": "$(1,\\ -5)$"
+   },
+   "answer": "A",
+   "explanation": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót: $x_S=0$. Patrzymy na nawias z $y$. Znak też na odwrót: $y_S=-5$.",
+   "sketch": {
+    "alt": "Środek i promień schowane w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "środek: (a, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-1)^2+(y-2)^2=81$. Podaj promień tego okręgu.",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "Po prawej stronie stoi promień do kwadratu: $r^2=81$. Wyciągamy pierwiastek: $r=\\sqrt{81}=9$.",
+   "sketch": {
+    "alt": "Promień schowany w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "r = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+6)^2+y^2=20$. Podaj promień tego okręgu.",
+   "options": {
+    "A": "$20$",
+    "B": "$10$",
+    "C": "$4\\sqrt{5}$",
+    "D": "$2\\sqrt{5}$"
+   },
+   "answer": "D",
+   "explanation": "Po prawej stronie stoi promień do kwadratu: $r^2=20$. Wyciągamy pierwiastek: $r=\\sqrt{20}=2\\sqrt{5}$.",
+   "sketch": {
+    "alt": "Promień schowany w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "r = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(-2,\\ -3)$ i promieniu $r=6$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x-2)^2+(y-3)^2=36$",
+    "B": "$(x+2)^2+(y+3)^2=6$",
+    "C": "$(x+2)^2+(y+3)^2=36$",
+    "D": "$(x-2)^2+(y-3)^2=6$"
+   },
+   "answer": "C",
+   "explanation": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus: $(x+2)^2+(y+3)^2=r^2$. Po prawej wpisujemy promień do kwadratu: $r^2=6^2=36$. Składamy równanie: $(x+2)^2+(y+3)^2=36$.",
+   "sketch": {
+    "alt": "Punkt S = (−2, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -9,
+       5
+      ],
+      "y": [
+       -10,
+       4
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": -3,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(5,\\ 0)$ i promieniu $r=2$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x-5)^2+y^2=4$",
+    "B": "$(x+5)^2+y^2=4$",
+    "C": "$(x-5)^2+y^2=2$",
+    "D": "$(x+5)^2+y^2=2$"
+   },
+   "answer": "A",
+   "explanation": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus: $(x-5)^2+y^2=r^2$. Po prawej wpisujemy promień do kwadratu: $r^2=2^2=4$. Składamy równanie: $(x-5)^2+y^2=4$.",
+   "sketch": {
+    "alt": "Punkt S = (5, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 0,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(1,\\ 4)$ i promieniu $r=\\sqrt{7}$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x-1)^2+(y-4)^2=7$",
+    "B": "$(x+1)^2+(y+4)^2=7$",
+    "C": "$(x-4)^2+(y-1)^2=7$",
+    "D": "$(x-1)^2+(y-4)^2=14$"
+   },
+   "answer": "A",
+   "explanation": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus: $(x-1)^2+(y-4)^2=r^2$. Po prawej wpisujemy promień do kwadratu: $r^2=(\\sqrt{7})^2=7$. Składamy równanie: $(x-1)^2+(y-4)^2=7$.",
+   "sketch": {
+    "alt": "Punkt S = (1, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 4,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(3,\\ 1)$ przechodzi przez punkt $P=(-1,\\ 4)$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x+3)^2+(y+1)^2=25$",
+    "B": "$(x-3)^2+(y-1)^2=5$",
+    "C": "$(x-3)^2+(y-1)^2=25$",
+    "D": "$(x+3)^2+(y+1)^2=5$"
+   },
+   "answer": "C",
+   "explanation": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy: $-1-3=-4$. Ile jest w górę albo w dół? Odejmujemy igreki: $4-1=3$. Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu: $(-4)^2+3^2=16+9=25$. Wpisujemy środek i $r^2$ do równania: $(x-3)^2+(y-1)^2=25$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (3, 1), P = (−1, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 1,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": -1,
+        "y": 4,
+        "label": "P",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(0,\\ -2)$ przechodzi przez punkt $P=(2,\\ 3)$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$x^2+(y-2)^2=29$",
+    "B": "$x^2+(y+2)^2=29$",
+    "C": "$(x+2)^2+y^2=29$",
+    "D": "$x^2+(y+2)^2=58$"
+   },
+   "answer": "B",
+   "explanation": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy: $2-0=2$. Ile jest w górę albo w dół? Odejmujemy igreki: $3-(-2)=5$. Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu: $2^2+5^2=4+25=29$. Wpisujemy środek i $r^2$ do równania: $x^2+(y+2)^2=29$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (0, −2), P = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       3
+      ],
+      "y": [
+       -8,
+       4
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -2,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "P",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(2,\\ -5)$ i $B=(2,\\ 3)$. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x-2)^2+(y+1)^2=16$",
+    "B": "$(x-2)^2+(y+1)^2=64$",
+    "C": "$(x+2)^2+(y-1)^2=16$",
+    "D": "$(x+1)^2+(y-2)^2=16$"
+   },
+   "answer": "A",
+   "explanation": "Środek okręgu leży w połowie średnicy: $S=\\left(\\frac{2+2}{2},\\ \\frac{-5+3}{2}\\right)=(2,\\ -1)$. Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu: $r^2=0^2+4^2=16$. Składamy równanie: $(x-2)^2+(y+1)^2=16$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −5), B = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          -5
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -5,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-1)^2+(y+1)^2=10$. Który z punktów leży na tym okręgu?",
+   "options": {
+    "A": "$(1,\\ 2)$",
+    "B": "$(3,\\ 0)$",
+    "C": "$(-1,\\ -4)$",
+    "D": "$(4,\\ -2)$"
+   },
+   "answer": "D",
+   "explanation": "Wstawiamy współrzędne punktu za $x$ i $y$. Szukamy punktu, dla którego wyjdzie prawa strona: $(4,\\ -2)$: $9+1=10$; $(1,\\ 2)$: $0+9=9$; $(3,\\ 0)$: $4+1=5$; $(-1,\\ -4)$: $4+9=13$. Zgadza się tylko jeden punkt: $(4,\\ -2)$.",
+   "sketch": {
+    "alt": "Okrąg o środku (1, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "kola": [
+       {
+        "x": 1,
+        "y": -1,
+        "r": 3.162,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -1,
+        "label": "S",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(-4,\\ 1)$ i promieniu $3$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Punkt $A=(-1,\\ 1)$ leży na tym okręgu.\n\n**Zdanie 2.** Okrąg ma równanie $(x+4)^2+(y-1)^2=9$.",
+   "options": {
+    "A": "tylko zdanie 1. jest prawdziwe",
+    "B": "oba zdania są prawdziwe",
+    "C": "tylko zdanie 2. jest prawdziwe",
+    "D": "oba zdania są fałszywe"
+   },
+   "answer": "B",
+   "explanation": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$: $|SA|^2=9+0=9$, a $r^2=9$. Zdanie 2. Zapisujemy dobre równanie i porównujemy: $(x+4)^2+(y-1)^2=9$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−4, 1), A = (−1, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       1
+      ],
+      "y": [
+       -1,
+       2
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 1,
+        "label": "S",
+        "poz": "l"
+       },
+       {
+        "x": -1,
+        "y": 1,
+        "label": "A",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+1)^2+(y+1)^2=16$. Oblicz pole koła ograniczonego tym okręgiem.",
+   "options": {
+    "A": "$4\\pi$",
+    "B": "$16\\pi$",
+    "C": "$8\\pi$",
+    "D": "$256\\pi$"
+   },
+   "answer": "B",
+   "explanation": "Po prawej stronie stoi $r^2$: $r^2=16$. Pole koła to $\\pi r^2$. Nie trzeba liczyć promienia: $P=16\\pi$.",
+   "sketch": {
+    "alt": "Koło z zaznaczonym promieniem.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       4
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "kola": [
+       {
+        "x": -1,
+        "y": -1,
+        "r": 4.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "kolo"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-3)^2+y^2=49$. Oblicz długość tego okręgu.",
+   "options": {
+    "A": "$7\\pi$",
+    "B": "$49\\pi$",
+    "C": "$98\\pi$",
+    "D": "$14\\pi$"
+   },
+   "answer": "D",
+   "explanation": "Wyciągamy pierwiastek z prawej strony: $r=\\sqrt{49}=7$. Długość okręgu to $2\\pi r$: $L=2\\pi\\cdot 7=14\\pi$.",
+   "sketch": {
+    "alt": "Okrąg.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       12
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": 3,
+        "y": 0,
+        "r": 7.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 0,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "kolo"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(3,\\ -4)$ ma z osią $Ox$ dokładnie jeden punkt wspólny. Podaj równanie tego okręgu.",
+   "options": {
+    "A": "$(x-3)^2+(y+4)^2=9$",
+    "B": "$(x+3)^2+(y-4)^2=16$",
+    "C": "$(x-3)^2+(y+4)^2=16$",
+    "D": "$(x-3)^2+(y+4)^2=4$"
+   },
+   "answer": "C",
+   "explanation": "Okrąg tylko dotyka osi $Ox$. Promień to odległość środka od tej osi: $r=4$. Promień do kwadratu: $r^2=4^2=16$. Składamy równanie: $(x-3)^2+(y+4)^2=16$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (3, −4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -9,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -4,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych punkty $A=(0,\\ 6)$, $B=(0,\\ -2)$ i $C=(6,\\ -2)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "options": {
+    "A": "$(0,\\ 2)$",
+    "B": "$(3,\\ 2)$",
+    "C": "$(3,\\ -2)$",
+    "D": "$(6,\\ 4)$"
+   },
+   "answer": "B",
+   "explanation": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu: średnica: $AC$. Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$: $x_S=\\frac{0+6}{2}=\\frac{6}{2}=3$. Druga współrzędna: igreki dodajemy i dzielimy przez $2$: $y_S=\\frac{6-2}{2}=\\frac{4}{2}=2$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 6), B = (0, −2), C = (6, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -3,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          6
+         ],
+         [
+          0,
+          -2
+         ],
+         [
+          6,
+          -2
+         ],
+         [
+          0,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 0,
+        "y": -2,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": -2,
+        "label": "C",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(-5,\\ 2)$ przechodzi przez punkt $P=(1,\\ -6)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$1-(-5)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-6-2=-8$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$6^2+(-8)^2=36+64=100$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x+5)^2+(y-2)^2=100$"
+    }
+   ],
+   "answer": "$(x+5)^2+(y-2)^2=100$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-6-2=-8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+5)^2+(y-2)^2=100$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+5)^2+(y-2)^2=100$"
+      },
+      {
+       "text": "$(x-5)^2+(y+2)^2=100$"
+      },
+      {
+       "text": "$(x+5)^2+(y-2)^2=10$"
+      },
+      {
+       "text": "$(x-5)^2+(y+2)^2=10$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−5, 2), P = (1, −6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -12,
+       2
+      ],
+      "y": [
+       -8,
+       12
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -5,
+        "y": 2,
+        "label": "S",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": -6,
+        "label": "P",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(-4,\\ 5)$ i $B=(2,\\ -3)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "work": "$S=\\left(\\frac{-4+2}{2},\\ \\frac{5-3}{2}\\right)=(-1,\\ 1)$"
+    },
+    {
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "work": "$r^2=3^2+(-4)^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x+1)^2+(y-1)^2=25$"
+    }
+   ],
+   "answer": "$(x+1)^2+(y-1)^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=3^2+(-4)^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+1)^2+(y-1)^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma środek?",
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 2)$"
+      },
+      {
+       "text": "$(-1,\\ 1)$"
+      },
+      {
+       "text": "$(3,\\ -4)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+1)^2+(y-1)^2=25$"
+      },
+      {
+       "text": "$(x+1)^2+(y-1)^2=100$"
+      },
+      {
+       "text": "$(x-1)^2+(y+1)^2=25$"
+      },
+      {
+       "text": "$(x+1)^2+(y-1)^2=50$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 5), B = (2, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       3
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          5
+         ],
+         [
+          2,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": -3,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ]
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych punkty $A=(1,\\ 2)$, $B=(1,\\ 8)$ i $C=(9,\\ 8)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "solution": [
+    {
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "work": "średnica: $AC$"
+    },
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{1+9}{2}=\\frac{10}{2}=5$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{2+8}{2}=\\frac{10}{2}=5$"
+    }
+   ],
+   "answer": "$S=(5,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{1+9}{2}=\\frac{10}{2}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(5,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który bok jest średnicą okręgu?",
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$AB$"
+      },
+      {
+       "text": "$AC$"
+      },
+      {
+       "text": "$BC$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 2), B = (1, 8), C = (9, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       10
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          8
+         ],
+         [
+          9,
+          8
+         ],
+         [
+          1,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 8,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 9,
+        "y": 8,
+        "label": "C",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-2)^2+(y-9)^2=25$. Podaj środek $S$ tego okręgu.",
+   "solution": [
+    {
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "work": "$x_S=2$"
+    },
+    {
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "work": "$y_S=9$"
+    }
+   ],
+   "answer": "$S=(2,\\ 9)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(2,\\ 9)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna środka?",
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna środka?",
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Środek i promień schowane w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "środek: (a, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+8)^2+(y+1)^2=4$. Podaj środek $S$ tego okręgu.",
+   "solution": [
+    {
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "work": "$x_S=-8$"
+    },
+    {
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "work": "$y_S=-1$"
+    }
+   ],
+   "answer": "$S=(-8,\\ -1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=-8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(-8,\\ -1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna środka?",
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi druga współrzędna środka?",
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Środek i promień schowane w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "środek: (a, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-5)^2+y^2=11$. Podaj środek $S$ tego okręgu.",
+   "solution": [
+    {
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "work": "$x_S=5$"
+    },
+    {
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "work": "$y_S=0$"
+    }
+   ],
+   "answer": "$S=(5,\\ 0)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(5,\\ 0)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna środka?",
+     "explain": "Patrzymy na nawias z $x$. Znak bierzemy na odwrót.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna środka?",
+     "explain": "Patrzymy na nawias z $y$. Znak też na odwrót.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Środek i promień schowane w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "środek: (a, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-3)^2+(y+3)^2=64$. Podaj promień tego okręgu.",
+   "solution": [
+    {
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "work": "$r^2=64$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$r=\\sqrt{64}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r^2=64$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Promień schowany w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "r = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: promień okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $x^2+(y-7)^2=12$. Podaj promień tego okręgu.",
+   "solution": [
+    {
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "work": "$r^2=12$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$r=\\sqrt{12}=2\\sqrt{3}$"
+    }
+   ],
+   "answer": "$2\\sqrt{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r^2=12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\sqrt{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$12$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$4\\sqrt{3}$"
+      },
+      {
+       "text": "$2\\sqrt{3}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Promień schowany w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "r = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: promień okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+1)^2+(y-5)^2=144$. Podaj promień tego okręgu.",
+   "solution": [
+    {
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "work": "$r^2=144$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$r=\\sqrt{144}=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r^2=144$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej stronie stoi promień do kwadratu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 144
+    },
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Promień schowany w równaniu.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "(x − a)² + (y − b)² = r²",
+       "r = ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: promień okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(6,\\ -7)$ i promieniu $r=3$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$(x-6)^2+(y+7)^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=3^2=9$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-6)^2+(y+7)^2=9$"
+    }
+   ],
+   "answer": "$(x-6)^2+(y+7)^2=9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=3^2=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-6)^2+(y+7)^2=9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak wygląda lewa strona?",
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+6)^2+(y-7)^2=r^2$"
+      },
+      {
+       "text": "$(x-6)^2+(y+7)^2=r^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+6)^2+(y-7)^2=9$"
+      },
+      {
+       "text": "$(x-6)^2+(y+7)^2=3$"
+      },
+      {
+       "text": "$(x+6)^2+(y-7)^2=3$"
+      },
+      {
+       "text": "$(x-6)^2+(y+7)^2=9$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt S = (6, −7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       10
+      ],
+      "y": [
+       -11,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": -7,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu ze środka i promienia. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(-1,\\ 0)$ i promieniu $r=8$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$(x+1)^2+y^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=8^2=64$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x+1)^2+y^2=64$"
+    }
+   ],
+   "answer": "$(x+1)^2+y^2=64$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=8^2=64$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+1)^2+y^2=64$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak wygląda lewa strona?",
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)^2+y^2=r^2$"
+      },
+      {
+       "text": "$(x+1)^2+y^2=r^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)^2+y^2=64$"
+      },
+      {
+       "text": "$(x+1)^2+y^2=8$"
+      },
+      {
+       "text": "$(x+1)^2+y^2=64$"
+      },
+      {
+       "text": "$(x-1)^2+y^2=8$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt S = (−1, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       8
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -1,
+        "y": 0,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu ze środka i promienia. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(0,\\ -4)$ i promieniu $r=1$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$x^2+(y+4)^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=1^2=1$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$x^2+(y+4)^2=1$"
+    }
+   ],
+   "answer": "$x^2+(y+4)^2=1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=1^2=1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x^2+(y+4)^2=1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak wygląda lewa strona?",
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2+(y-4)^2=r^2$"
+      },
+      {
+       "text": "$x^2+(y+4)^2=r^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$x^2+(y-4)^2=1$"
+      },
+      {
+       "text": "$(x+4)^2+y^2=1$"
+      },
+      {
+       "text": "$x^2+(y+4)^2=1$"
+      },
+      {
+       "text": "$x^2+(y+4)^2=2$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt S = (0, −4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       2
+      ],
+      "y": [
+       -6,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -4,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu ze środka i promienia. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(-5,\\ 5)$ i promieniu $r=\\sqrt{6}$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$(x+5)^2+(y-5)^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=(\\sqrt{6})^2=6$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x+5)^2+(y-5)^2=6$"
+    }
+   ],
+   "answer": "$(x+5)^2+(y-5)^2=6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=(\\sqrt{6})^2=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+5)^2+(y-5)^2=6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak wygląda lewa strona?",
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-5)^2+(y+5)^2=r^2$"
+      },
+      {
+       "text": "$(x+5)^2+(y-5)^2=r^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-5)^2+(y+5)^2=6$"
+      },
+      {
+       "text": "$(x+5)^2+(y-5)^2=12$"
+      },
+      {
+       "text": "$(x+5)^2+(y-5)^2=6$"
+      },
+      {
+       "text": "$(x+5)^2+(y+5)^2=6$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt S = (−5, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -9,
+       1
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 5,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu ze środka i promienia. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(2,\\ 2)$ i promieniu $r=10$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "work": "$(x-2)^2+(y-2)^2=r^2$"
+    },
+    {
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "work": "$r^2=10^2=100$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-2)^2+(y-2)^2=100$"
+    }
+   ],
+   "answer": "$(x-2)^2+(y-2)^2=100$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=10^2=100$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-2)^2+(y-2)^2=100$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak wygląda lewa strona?",
+     "explain": "W nawiasach odejmujemy współrzędne środka. Minus i minus dają plus.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+2)^2+(y+2)^2=r^2$"
+      },
+      {
+       "text": "$(x-2)^2+(y-2)^2=r^2$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej wpisujemy promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+2)^2+(y+2)^2=100$"
+      },
+      {
+       "text": "$(x-2)^2+(y-2)^2=100$"
+      },
+      {
+       "text": "$(x-2)^2+(y-2)^2=10$"
+      },
+      {
+       "text": "$(x+2)^2+(y+2)^2=10$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt S = (2, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       14
+      ],
+      "y": [
+       -10,
+       14
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 2,
+        "y": 2,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu ze środka i promienia. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(2,\\ -1)$ przechodzi przez punkt $P=(5,\\ 3)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$5-2=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$3-(-1)=4$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$3^2+4^2=9+16=25$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x-2)^2+(y+1)^2=25$"
+    }
+   ],
+   "answer": "$(x-2)^2+(y+1)^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3-(-1)=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-2)^2+(y+1)^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-2)^2+(y+1)^2=25$"
+      },
+      {
+       "text": "$(x+2)^2+(y-1)^2=25$"
+      },
+      {
+       "text": "$(x-2)^2+(y+1)^2=5$"
+      },
+      {
+       "text": "$(x+2)^2+(y-1)^2=5$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (2, −1), P = (5, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -1,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 3,
+        "label": "P",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(-3,\\ -4)$ przechodzi przez punkt $P=(0,\\ 0)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$0-(-3)=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$0-(-4)=4$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$3^2+4^2=9+16=25$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x+3)^2+(y+4)^2=25$"
+    }
+   ],
+   "answer": "$(x+3)^2+(y+4)^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0-(-4)=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+3)^2+(y+4)^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-3)^2+(y-4)^2=25$"
+      },
+      {
+       "text": "$(x+3)^2+(y+4)^2=5$"
+      },
+      {
+       "text": "$(x-3)^2+(y-4)^2=5$"
+      },
+      {
+       "text": "$(x+3)^2+(y+4)^2=25$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−3, −4), P = (0, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       1
+      ],
+      "y": [
+       -9,
+       1
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": -4,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "label": "P",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(1,\\ 5)$ przechodzi przez punkt $P=(-2,\\ 4)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$-2-1=-3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$4-5=-1$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$(-3)^2+(-1)^2=9+1=10$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x-1)^2+(y-5)^2=10$"
+    }
+   ],
+   "answer": "$(x-1)^2+(y-5)^2=10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4-5=-1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-1)^2+(y-5)^2=10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+1)^2+(y+5)^2=10$"
+      },
+      {
+       "text": "$(x-5)^2+(y-1)^2=10$"
+      },
+      {
+       "text": "$(x-1)^2+(y-5)^2=20$"
+      },
+      {
+       "text": "$(x-1)^2+(y-5)^2=10$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (1, 5), P = (−2, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 5,
+        "label": "S",
+        "poz": "p"
+       },
+       {
+        "x": -2,
+        "y": 4,
+        "label": "P",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(4,\\ 0)$ przechodzi przez punkt $P=(-1,\\ 2)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "work": "$-1-4=-5$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-0=2$"
+    },
+    {
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "work": "$(-5)^2+2^2=25+4=29$"
+    },
+    {
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "work": "$(x-4)^2+y^2=29$"
+    }
+   ],
+   "answer": "$(x-4)^2+y^2=29$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2-0=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-4)^2+y^2=29$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $S$ do $P$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Dodajemy kwadraty. To jest od razu promień do kwadratu, bo promień łączy środek z punktem okręgu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 29
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wpisujemy środek i $r^2$ do równania.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+4)^2+y^2=29$"
+      },
+      {
+       "text": "$x^2+(y-4)^2=29$"
+      },
+      {
+       "text": "$(x-4)^2+y^2=58$"
+      },
+      {
+       "text": "$(x-4)^2+y^2=29$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (4, 0), P = (−1, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       10
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 0,
+        "label": "S",
+        "poz": "p"
+       },
+       {
+        "x": -1,
+        "y": 2,
+        "label": "P",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "okrag"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(-6,\\ 1)$ i $B=(4,\\ 1)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "work": "$S=\\left(\\frac{-6+4}{2},\\ \\frac{1+1}{2}\\right)=(-1,\\ 1)$"
+    },
+    {
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "work": "$r^2=5^2+0^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x+1)^2+(y-1)^2=25$"
+    }
+   ],
+   "answer": "$(x+1)^2+(y-1)^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=5^2+0^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+1)^2+(y-1)^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma środek?",
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 2)$"
+      },
+      {
+       "text": "$(5,\\ 0)$"
+      },
+      {
+       "text": "$(-1,\\ 1)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+1)^2+(y-1)^2=25$"
+      },
+      {
+       "text": "$(x+1)^2+(y-1)^2=100$"
+      },
+      {
+       "text": "$(x-1)^2+(y+1)^2=25$"
+      },
+      {
+       "text": "$(x+1)^2+(y-1)^2=50$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, 1), B = (4, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       5
+      ],
+      "y": [
+       -1,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          1
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu o danej średnicy. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(0,\\ -3)$ i $B=(8,\\ 3)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "work": "$S=\\left(\\frac{0+8}{2},\\ \\frac{-3+3}{2}\\right)=(4,\\ 0)$"
+    },
+    {
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "work": "$r^2=4^2+3^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-4)^2+y^2=25$"
+    }
+   ],
+   "answer": "$(x-4)^2+y^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=4^2+3^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-4)^2+y^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma środek?",
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(8,\\ 0)$"
+      },
+      {
+       "text": "$(4,\\ 0)$"
+      },
+      {
+       "text": "$(4,\\ 3)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-4)^2+y^2=25$"
+      },
+      {
+       "text": "$(x-4)^2+y^2=100$"
+      },
+      {
+       "text": "$(x+4)^2+y^2=25$"
+      },
+      {
+       "text": "$x^2+(y-4)^2=25$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, −3), B = (8, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       9
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          -3
+         ],
+         [
+          8,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 8,
+        "y": 3,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu o danej średnicy. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych odcinek $AB$ jest średnicą okręgu, gdzie $A=(3,\\ 7)$ i $B=(-1,\\ 1)$. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "work": "$S=\\left(\\frac{3-1}{2},\\ \\frac{7+1}{2}\\right)=(1,\\ 4)$"
+    },
+    {
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "work": "$r^2=(-2)^2+(-3)^2=13$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-1)^2+(y-4)^2=13$"
+    }
+   ],
+   "answer": "$(x-1)^2+(y-4)^2=13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=(-2)^2+(-3)^2=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-1)^2+(y-4)^2=13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma środek?",
+     "explain": "Środek okręgu leży w połowie średnicy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(2,\\ 8)$"
+      },
+      {
+       "text": "$(-2,\\ -3)$"
+      },
+      {
+       "text": "$(1,\\ 4)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień to odległość od $S$ do $B$. Liczymy ją od razu do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)^2+(y-4)^2=52$"
+      },
+      {
+       "text": "$(x-1)^2+(y-4)^2=13$"
+      },
+      {
+       "text": "$(x+1)^2+(y+4)^2=13$"
+      },
+      {
+       "text": "$(x-4)^2+(y-1)^2=13$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 7), B = (−1, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       4
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          7
+         ],
+         [
+          -1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 7,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": -1,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "srednica",
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: równanie okręgu o danej średnicy. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+2)^2+y^2=13$. Który z punktów leży na tym okręgu?",
+   "solution": [
+    {
+     "explain": "Wstawiamy współrzędne punktu za $x$ i $y$. Szukamy punktu, dla którego wyjdzie prawa strona.",
+     "work": "$(1,\\ 2)$: $9+4=13$; $(0,\\ 2)$: $4+4=8$; $(-5,\\ 1)$: $9+1=10$; $(2,\\ 2)$: $16+4=20$"
+    },
+    {
+     "explain": "Zgadza się tylko jeden punkt.",
+     "work": "$(1,\\ 2)$"
+    }
+   ],
+   "answer": "$(1,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $(1,\\ 2)$: $9+4=13$; $(0,\\ 2)$: $4+4=8$; $(-5,\\ 1)$: $9+1=10$; $(2,\\ 2)$: $16+4=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(1,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi po lewej stronie dla punktu $(1,\\ 2)$?",
+     "explain": "Wstawiamy współrzędne punktu za $x$ i $y$. Szukamy punktu, dla którego wyjdzie prawa strona.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Który punkt leży na okręgu?",
+     "explain": "Zgadza się tylko jeden punkt.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(0,\\ 2)$"
+      },
+      {
+       "text": "$(-5,\\ 1)$"
+      },
+      {
+       "text": "$(2,\\ 2)$"
+      },
+      {
+       "text": "$(1,\\ 2)$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (−2, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       3
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "kola": [
+       {
+        "x": -2,
+        "y": 0,
+        "r": 3.606,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 0,
+        "label": "S",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkt na okręgu. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $x^2+y^2=34$. Który z punktów leży na tym okręgu?",
+   "solution": [
+    {
+     "explain": "Wstawiamy współrzędne punktu za $x$ i $y$. Szukamy punktu, dla którego wyjdzie prawa strona.",
+     "work": "$(-3,\\ 5)$: $9+25=34$; $(4,\\ 4)$: $16+16=32$; $(6,\\ 0)$: $36+0=36$; $(5,\\ 2)$: $25+4=29$"
+    },
+    {
+     "explain": "Zgadza się tylko jeden punkt.",
+     "work": "$(-3,\\ 5)$"
+    }
+   ],
+   "answer": "$(-3,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $(-3,\\ 5)$: $9+25=34$; $(4,\\ 4)$: $16+16=32$; $(6,\\ 0)$: $36+0=36$; $(5,\\ 2)$: $25+4=29$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-3,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wychodzi po lewej stronie dla punktu $(-3,\\ 5)$?",
+     "explain": "Wstawiamy współrzędne punktu za $x$ i $y$. Szukamy punktu, dla którego wyjdzie prawa strona.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 34
+    },
+    {
+     "question": "Który punkt leży na okręgu?",
+     "explain": "Zgadza się tylko jeden punkt.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(4,\\ 4)$"
+      },
+      {
+       "text": "$(-3,\\ 5)$"
+      },
+      {
+       "text": "$(6,\\ 0)$"
+      },
+      {
+       "text": "$(5,\\ 2)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (0, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -7,
+       7
+      ],
+      "kola": [
+       {
+        "x": 0,
+        "y": 0,
+        "r": 5.831,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": "S",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkt na okręgu. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(1,\\ 2)$ i promieniu $5$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Punkt $A=(5,\\ 5)$ leży na tym okręgu.\n\n**Zdanie 2.** Okrąg ma równanie $(x-1)^2+(y-2)^2=5$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "work": "$|SA|^2=16+9=25$, a $r^2=25$"
+    },
+    {
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "work": "$(x-1)^2+(y-2)^2=25$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (1, 2), A = (5, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 2,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(-2,\\ -3)$ i promieniu $4$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Punkt $A=(1,\\ 0)$ leży na tym okręgu.\n\n**Zdanie 2.** Okrąg ma równanie $(x+2)^2+(y+3)^2=16$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "work": "$|SA|^2=9+9=18$, a $r^2=16$"
+    },
+    {
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "work": "$(x+2)^2+(y+3)^2=16$"
+    }
+   ],
+   "answer": "zdanie 1: fałsz; zdanie 2: prawda",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: fałsz; zdanie 2: prawda."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−2, −3), A = (1, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       2
+      ],
+      "y": [
+       -4,
+       1
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": -3,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest okrąg o środku $S=(0,\\ 4)$ i promieniu $2$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Punkt $A=(0,\\ 6)$ leży na tym okręgu.\n\n**Zdanie 2.** Okrąg ma równanie $x^2+(y+4)^2=4$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "work": "$|SA|^2=0+4=4$, a $r^2=4$"
+    },
+    {
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "work": "$x^2+(y-4)^2=4$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Liczymy odległość punktu od środka, od razu do kwadratu, i porównujemy z $r^2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Zapisujemy dobre równanie i porównujemy.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (0, 4), A = (0, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       1
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 4,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 0,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych punkty $A=(-2,\\ -2)$, $B=(-2,\\ 4)$ i $C=(6,\\ 4)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "solution": [
+    {
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "work": "średnica: $AC$"
+    },
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-2+6}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{-2+4}{2}=\\frac{2}{2}=1$"
+    }
+   ],
+   "answer": "$S=(2,\\ 1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{-2+6}{2}=\\frac{4}{2}=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(2,\\ 1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który bok jest średnicą okręgu?",
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$AB$"
+      },
+      {
+       "text": "$AC$"
+      },
+      {
+       "text": "$BC$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, −2), B = (−2, 4), C = (6, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       7
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          -2
+         ],
+         [
+          -2,
+          4
+         ],
+         [
+          6,
+          4
+         ],
+         [
+          -2,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": -2,
+        "y": 4,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 6,
+        "y": 4,
+        "label": "C",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych punkty $A=(3,\\ 0)$, $B=(7,\\ 0)$ i $C=(7,\\ -8)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "solution": [
+    {
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "work": "średnica: $AC$"
+    },
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{3+7}{2}=\\frac{10}{2}=5$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{0-8}{2}=\\frac{-8}{2}=-4$"
+    }
+   ],
+   "answer": "$S=(5,\\ -4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{3+7}{2}=\\frac{10}{2}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(5,\\ -4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który bok jest średnicą okręgu?",
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$AB$"
+      },
+      {
+       "text": "$AC$"
+      },
+      {
+       "text": "$BC$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 0), B = (7, 0), C = (7, −8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -9,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          0
+         ],
+         [
+          7,
+          0
+         ],
+         [
+          7,
+          -8
+         ],
+         [
+          3,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 0,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 7,
+        "y": 0,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 7,
+        "y": -8,
+        "label": "C",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych punkty $A=(-5,\\ 3)$, $B=(1,\\ 3)$ i $C=(1,\\ 1)$ są wierzchołkami trójkąta prostokątnego. Kąt prosty jest przy wierzchołku $B$. Wyznacz środek $S$ okręgu opisanego na tym trójkącie.",
+   "solution": [
+    {
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "work": "średnica: $AC$"
+    },
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-5+1}{2}=\\frac{-4}{2}=-2$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{3+1}{2}=\\frac{4}{2}=2$"
+    }
+   ],
+   "answer": "$S=(-2,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{-5+1}{2}=\\frac{-4}{2}=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(-2,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który bok jest średnicą okręgu?",
+     "explain": "Najdłuższy bok leży naprzeciw kąta prostego. To $AC$ i jest on średnicą okręgu.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$AB$"
+      },
+      {
+       "text": "$AC$"
+      },
+      {
+       "text": "$BC$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, 3), B = (1, 3), C = (1, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       2
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          3
+         ],
+         [
+          1,
+          3
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          -5,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 3,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 1,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "C",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "opisany",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2026, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-4)^2+(y+4)^2=21$. Oblicz pole koła ograniczonego tym okręgiem.",
+   "solution": [
+    {
+     "explain": "Po prawej stronie stoi $r^2$.",
+     "work": "$r^2=21$"
+    },
+    {
+     "explain": "Pole koła to $\\pi r^2$. Nie trzeba liczyć promienia.",
+     "work": "$P=21\\pi$"
+    }
+   ],
+   "answer": "$21\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r^2=21$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $21\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Po prawej stronie stoi $r^2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Które pole jest dobre?",
+     "explain": "Pole koła to $\\pi r^2$. Nie trzeba liczyć promienia.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$42\\pi$"
+      },
+      {
+       "text": "$441\\pi$"
+      },
+      {
+       "text": "$\\frac{21}{2}\\pi$"
+      },
+      {
+       "text": "$21\\pi$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Koło z zaznaczonym promieniem.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       10
+      ],
+      "y": [
+       -10,
+       2
+      ],
+      "kola": [
+       {
+        "x": 4,
+        "y": -4,
+        "r": 4.583,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -4,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "kolo"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pole koła z równania okręgu. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $x^2+(y-1)^2=25$. Oblicz długość tego okręgu.",
+   "solution": [
+    {
+     "explain": "Wyciągamy pierwiastek z prawej strony.",
+     "work": "$r=\\sqrt{25}=5$"
+    },
+    {
+     "explain": "Długość okręgu to $2\\pi r$.",
+     "work": "$L=2\\pi\\cdot 5=10\\pi$"
+    }
+   ],
+   "answer": "$10\\pi$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r=\\sqrt{25}=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10\\pi$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Wyciągamy pierwiastek z prawej strony.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Długość okręgu to $2\\pi r$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$10\\pi$"
+      },
+      {
+       "text": "$5\\pi$"
+      },
+      {
+       "text": "$25\\pi$"
+      },
+      {
+       "text": "$50\\pi$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -5,
+       7
+      ],
+      "kola": [
+       {
+        "x": 0,
+        "y": 1,
+        "r": 5.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "kolo"
+   ],
+   "note": "Wzorowane na typie zadania CKE: długość okręgu z równania. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(-5,\\ 2)$ ma z osią $Oy$ dokładnie jeden punkt wspólny. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Okrąg tylko dotyka osi $Oy$. Promień to odległość środka od tej osi.",
+     "work": "$r=5$"
+    },
+    {
+     "explain": "Promień do kwadratu.",
+     "work": "$r^2=5^2=25$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x+5)^2+(y-2)^2=25$"
+    }
+   ],
+   "answer": "$(x+5)^2+(y-2)^2=25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=5^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x+5)^2+(y-2)^2=25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Okrąg tylko dotyka osi $Oy$. Promień to odległość środka od tej osi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+5)^2+(y-2)^2=4$"
+      },
+      {
+       "text": "$(x+5)^2+(y-2)^2=25$"
+      },
+      {
+       "text": "$(x-5)^2+(y+2)^2=25$"
+      },
+      {
+       "text": "$(x+5)^2+(y-2)^2=5$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (−5, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -11,
+       1
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 2,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: okrąg dotykający osi. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg o środku $S=(2,\\ 6)$ ma z osią $Ox$ dokładnie jeden punkt wspólny. Podaj równanie tego okręgu.",
+   "solution": [
+    {
+     "explain": "Okrąg tylko dotyka osi $Ox$. Promień to odległość środka od tej osi.",
+     "work": "$r=6$"
+    },
+    {
+     "explain": "Promień do kwadratu.",
+     "work": "$r^2=6^2=36$"
+    },
+    {
+     "explain": "Składamy równanie.",
+     "work": "$(x-2)^2+(y-6)^2=36$"
+    }
+   ],
+   "answer": "$(x-2)^2+(y-6)^2=36$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r^2=6^2=36$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-2)^2+(y-6)^2=36$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi promień?",
+     "explain": "Okrąg tylko dotyka osi $Ox$. Promień to odległość środka od tej osi.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi $r^2$?",
+     "explain": "Promień do kwadratu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Składamy równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-2)^2+(y-6)^2=4$"
+      },
+      {
+       "text": "$(x+2)^2+(y+6)^2=36$"
+      },
+      {
+       "text": "$(x-2)^2+(y-6)^2=36$"
+      },
+      {
+       "text": "$(x-2)^2+(y-6)^2=6$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: S = (2, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       9
+      ],
+      "y": [
+       -1,
+       13
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 6,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag"
+   ],
+   "note": "Wzorowane na typie zadania CKE: okrąg dotykający osi. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "okrag": {
+   "name": "Równanie okręgu (karta CKE)",
+   "tex": "(x-a)^2+(y-b)^2=r^2",
+   "note": "środek $S=(a,b)$, promień $r$. W nawiasach znaki są **na odwrót**, a po prawej stoi promień **do kwadratu**"
+  },
+  "odl": {
+   "name": "Długość odcinka (karta CKE)",
+   "tex": "|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}",
+   "note": "różnica iksów do kwadratu plus różnica igreków do kwadratu, a na końcu pierwiastek z całości"
+  },
+  "srodek": {
+   "name": "Środek odcinka (karta CKE)",
+   "tex": "x_S=\\frac{x_A+x_B}{2},\\qquad y_S=\\frac{y_A+y_B}{2}",
+   "note": "środek to **średnia**: dodaj iksy i podziel przez $2$, potem to samo z igrekami"
+  },
+  "srednica": {
+   "name": "Okrąg o średnicy $AB$",
+   "tex": "S=\\text{środek }AB,\\qquad r=\\frac{|AB|}{2}",
+   "note": "środek średnicy to środek okręgu. Promień to połowa średnicy"
+  },
+  "kolo": {
+   "name": "Pole koła i długość okręgu (karta CKE)",
+   "tex": "P=\\pi r^2,\\qquad L=2\\pi r",
+   "note": "po prawej stronie równania okręgu od razu stoi $r^2$"
+  },
+  "opisany": {
+   "name": "Okrąg na trójkącie prostokątnym",
+   "tex": "S=\\text{środek przeciwprostokątnej}",
+   "note": "przeciwprostokątna (najdłuższy bok) to średnica tego okręgu"
+  }
+ }
+}

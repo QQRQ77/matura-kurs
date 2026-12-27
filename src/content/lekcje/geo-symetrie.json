@@ -1,0 +1,5404 @@
+{
+ "schemaVersion": 1,
+ "id": "geometria-symetrie",
+ "title": "Odbicia w lustrze: symetrie",
+ "module": {
+  "number": 9,
+  "title": "Geometria analityczna"
+ },
+ "estimatedMinutes": 85,
+ "ckeRequirements": [
+  "IX.5) wyznacza obrazy okręgów i wielokątów w symetrii względem osi układu współrzędnych i względem początku układu"
+ ],
+ "examContext": "Symetrie są w wymaganiach na poziom podstawowy. To szybki punkt: zwykle wystarczy zmienić znak. Wzory są na karcie.",
+ "goals": [
+  "Odbijesz punkt względem osi $Ox$, osi $Oy$ i początku układu.",
+  "Odbijesz trójkąt i okrąg.",
+  "Rozpoznasz, jaka to symetria.",
+  "Policzysz odległość punktu od jego odbicia."
+ ],
+ "sections": [
+  {
+   "id": "osie",
+   "title": "Dwa lustra: osie układu",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-osie.svg",
+     "alt": "Trójkąt i jego odbicie względem osi y.",
+     "caption": "Lustro stoi na osi $Oy$. Trójkąt po prawej, odbicie po lewej."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Stajesz przed lustrem. Twoje odbicie jest po drugiej stronie, **tak samo daleko** od szyby. W układzie współrzędnych lustrem może być oś.\n\n**Lustro poziome: oś $Ox$.** Wyobraź sobie drzewo nad jeziorem.\n\n![Punkt A = (3, 2) i jego odbicie B = (3, −2) w osi x.](/rysunki/geometria/s-geo-symetrie-jez-1.svg \"W bok nic się nie zmienia. Góra staje się dołem.\")\n\n**Lustro pionowe: oś $Oy$.** To zwykłe lustro na ścianie.\n\n![Punkt A = (3, 2) i jego odbicie B = (−3, 2) w osi y.](/rysunki/geometria/s-geo-symetrie-lu-1.svg \"Wysokość zostaje. Prawo staje się lewem.\")\n\nZawsze zmienia się tylko **jeden** znak. Liczby zostają te same.\n\nOdbicie nazywa się też **obrazem** punktu. „Symetria względem osi $Ox$” znaczy: odbij w osi $Ox$.",
+   "table": {
+    "headers": [
+     "Lustro",
+     "Co się zmienia",
+     "Punkt (3,\\ 2) przechodzi na"
+    ],
+    "rows": [
+     [
+      "oś $Ox$",
+      "znak $y$",
+      "$(3,\\ -2)$"
+     ],
+     [
+      "oś $Oy$",
+      "znak $x$",
+      "$(-3,\\ 2)$"
+     ]
+    ]
+   },
+   "widget": "geo-symetria",
+   "aiPrompts": [
+    {
+     "label": "Dwa lustra",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi punkt i lustro (oś Ox albo Oy). Ja podaję odbicie. Dawaj też punkty z liczbami ujemnymi."
+    },
+    {
+     "label": "Jezioro czy ściana",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi zapamiętać, które lustro jest poziome, a które pionowe. Zadawaj krótkie pytania z obrazkami z życia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Przy osi $O\\mathbf{x}$ **iks zostaje**, a zmienia się igrek. Przy osi $O\\mathbf{y}$ **igrek zostaje**. Zostaje litera z nazwy osi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Punkt $(-4,\\ 5)$ odbijasz względem osi $Ox$. Co dostajesz?",
+     "options": [
+      "$(4,\\ 5)$",
+      "$(4,\\ -5)$",
+      "$(-4,\\ -5)$",
+      "$(5,\\ -4)$"
+     ],
+     "answer": 2,
+     "explanation": "Iks zostaje, igrek zmienia znak."
+    },
+    {
+     "id": "q1-2",
+     "question": "Punkt $(-4,\\ 5)$ odbijasz względem osi $Oy$. Co dostajesz?",
+     "options": [
+      "$(-4,\\ -5)$",
+      "$(4,\\ 5)$",
+      "$(4,\\ -5)$",
+      "$(5,\\ 4)$"
+     ],
+     "answer": 1,
+     "explanation": "Igrek zostaje, iks zmienia znak."
+    },
+    {
+     "id": "q1-3",
+     "question": "Punkt $(6,\\ 0)$ odbijasz względem osi $Ox$. Co dostajesz?",
+     "options": [
+      "$(6,\\ 0)$",
+      "$(-6,\\ 0)$",
+      "$(0,\\ 6)$",
+      "$(0,\\ -6)$"
+     ],
+     "answer": 0,
+     "explanation": "Punkt leży na lustrze, więc zostaje na miejscu."
+    }
+   ]
+  },
+  {
+   "id": "poczatek",
+   "title": "Obrót o pół koła: początek układu",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-poczatek.svg",
+     "alt": "Trójkąt i jego obraz w symetrii względem początku układu.",
+     "caption": "Trójkąt obrócony o pół koła wokół $(0,\\ 0)$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Karta do gry wygląda tak samo, gdy obrócisz ją do góry nogami. To jest symetria względem punktu.\n\nW układzie tym punktem jest **początek układu**, czyli $(0,\\ 0)$. Zmieniają się **oba** znaki.\n\n![Punkt A = (4, 2) i jego obraz B = (−4, −2) po drugiej stronie początku układu.](/rysunki/geometria/s-geo-symetrie-sr-1.svg \"Przejdź przez (0,0) i idź dalej tyle samo.\")\n\nMożesz też myśleć o dwóch lustrach. Odbij w osi $Ox$, a potem w osi $Oy$. Wyjdzie to samo.\n\n![Punkt (4, 2) odbity w osi x, a potem w osi y daje (−4, −2).](/rysunki/geometria/s-geo-symetrie-dw-1.svg \"Dwa odbicia po kolei dają to samo.\")",
+   "table": {
+    "headers": [
+     "Punkt",
+     "Względem (0,\\ 0)"
+    ],
+    "rows": [
+     [
+      "$(4,\\ 2)$",
+      "$(-4,\\ -2)$"
+     ],
+     [
+      "$(-3,\\ 7)$",
+      "$(3,\\ -7)$"
+     ],
+     [
+      "$(0,\\ -5)$",
+      "$(0,\\ 5)$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trzy symetrie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi punkt i jedną z trzech symetrii: oś Ox, oś Oy, początek układu. Ja podaję obraz. Przyspieszaj."
+    },
+    {
+     "label": "Zgadnij symetrię",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa punkty, a ja mówię, jaka symetria zamienia jeden w drugi."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Względem **początku układu** zmieniają się **oba** znaki. Zero zostaje zerem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Obraz punktu $(-2,\\ -6)$ względem początku układu to",
+     "options": [
+      "$(-2,\\ 6)$",
+      "$(2,\\ -6)$",
+      "$(-6,\\ -2)$",
+      "$(2,\\ 6)$"
+     ],
+     "answer": 3,
+     "explanation": "Oba znaki się zmieniają."
+    },
+    {
+     "id": "q2-2",
+     "question": "Jaka symetria zamienia $A$ w $B$?",
+     "sketch": {
+      "alt": "Punkty A = (3, −1) i B = (−3, 1)",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         4
+        ],
+        "y": [
+         -2,
+         2
+        ],
+        "punkty": [
+         {
+          "x": 3,
+          "y": -1,
+          "label": "A",
+          "poz": "p"
+         },
+         {
+          "x": -3,
+          "y": 1,
+          "label": "B",
+          "color": "l",
+          "poz": "l"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "względem osi $Ox$",
+      "względem początku układu",
+      "względem osi $Oy$",
+      "żadna z tych trzech"
+     ],
+     "answer": 1,
+     "explanation": "$(3,\\ -1)$ i $(-3,\\ 1)$: zmieniły się oba znaki."
+    },
+    {
+     "id": "q2-3",
+     "question": "Punkty $A$ i $B$ są symetryczne względem $(0,\\ 0)$. Gdzie jest środek odcinka $AB$?",
+     "options": [
+      "w punkcie $A$",
+      "w $(0,\\ 0)$",
+      "na osi $Oy$, ale nie w $(0,\\ 0)$",
+      "nie da się powiedzieć"
+     ],
+     "answer": 1,
+     "explanation": "Początek układu leży dokładnie w połowie."
+    }
+   ]
+  },
+  {
+   "id": "figury",
+   "title": "Odbijamy trójkąt i okrąg",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-figury.svg",
+     "alt": "Trójkąt i jego odbicie względem osi x.",
+     "caption": "Odbicie ma ten sam kształt i tę samą wielkość."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Jak odbić całą figurę? Odbij **każdy wierzchołek osobno** i połącz punkty.\n\n![Trzy wierzchołki trójkąta odbite względem osi y.](/rysunki/geometria/s-geo-symetrie-fi-1.svg \"Odbij każdy wierzchołek osobno.\")\n\nKreska przy literze ($A'$, czytaj „a prim”) oznacza punkt po odbiciu.\n\n**Okrąg** jest jeszcze łatwiejszy. Odbijasz tylko **środek**. Promień się nie zmienia, bo lustro nie powiększa.\n\n![Okrąg o środku (3, 2) i jego odbicie o środku (3, −2).](/rysunki/geometria/s-geo-symetrie-ok-1.svg \"Środek się przenosi. Promień zostaje.\")\n\nPrzykład: $(x-3)^2+(y-2)^2=9$ względem osi $Ox$. Środek $(3,\\ 2)$ przechodzi na $(3,\\ -2)$. Nowe równanie: $(x-3)^2+(y+2)^2=9$.",
+   "table": {
+    "headers": [
+     "Figura",
+     "Co odbijasz",
+     "Co zostaje"
+    ],
+    "rows": [
+     [
+      "trójkąt, prostokąt",
+      "każdy wierzchołek",
+      "boki, kąty, pole, obwód"
+     ],
+     [
+      "okrąg",
+      "sam środek",
+      "promień"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Odbij trójkąt",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi trójkąty (trzy punkty) i symetrię. Ja podaję wierzchołki obrazu."
+    },
+    {
+     "label": "Odbij okrąg",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi równania okręgów i symetrię. Ja piszę równanie obrazu. Sprawdzaj znaki w nawiasach."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Odbicie nie zmienia długości, pól ani promienia. W równaniu okręgu **prawa strona zostaje bez zmian**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Trójkąt ma pole $12$. Jakie pole ma jego odbicie w osi $Oy$?",
+     "options": [
+      "$-12$",
+      "$24$",
+      "$6$",
+      "$12$"
+     ],
+     "answer": 3,
+     "explanation": "Lustro nie zmienia wielkości."
+    },
+    {
+     "id": "q3-2",
+     "question": "Okrąg $(x-5)^2+y^2=4$ odbijasz względem osi $Oy$. Co wychodzi?",
+     "options": [
+      "$(x-5)^2+y^2=4$",
+      "$(x+5)^2+y^2=-4$",
+      "$(x+5)^2+y^2=4$",
+      "$x^2+(y+5)^2=4$"
+     ],
+     "answer": 2,
+     "explanation": "Środek $(5,\\ 0)$ przechodzi na $(-5,\\ 0)$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Okrąg o środku $(0,\\ 0)$ odbijasz względem osi $Ox$. Co się stanie?",
+     "options": [
+      "promień zmieni znak",
+      "nic, okrąg zostaje taki sam",
+      "środek przejdzie na $(0,\\ -1)$",
+      "okrąg zniknie"
+     ],
+     "answer": 1,
+     "explanation": "Środek leży na osi, więc się nie rusza."
+    }
+   ]
+  },
+  {
+   "id": "odleglosc",
+   "title": "Jak daleko jest do odbicia?",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-odleglosc.svg",
+     "alt": "Punkt A = (3, 4) i B = (−3, −4) połączone odcinkiem.",
+     "caption": "Od $A$ do $B$ idziesz przez $(0,\\ 0)$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Stoisz $3$ kroki od lustra. Twoje odbicie jest $3$ kroki **za** lustrem. Razem to $6$ kroków.\n\n![Punkt (2, 3) i jego odbicie w odległości 6.](/rysunki/geometria/s-geo-symetrie-od-1.svg \"Dwa razy droga do lustra.\")\n\nPrzy osi $Ox$ liczy się $y$. Przy osi $Oy$ liczy się $x$. Bierzesz tę liczbę bez minusa i mnożysz przez $2$.\n\nPrzy początku układu policz odległość od $A$ do $(0,\\ 0)$ i też pomnóż przez $2$.\n\n![Odległość punktu (3, 4) od jego obrazu względem początku układu to 10.](/rysunki/geometria/s-geo-symetrie-ol-1.svg \"Przez środek i jeszcze raz tyle samo.\")\n\n**Litery we współrzędnych.** $A=(a,\\ 4)$ i $B=(3,\\ b)$ są symetryczne względem osi $Ox$. Iks zostaje, więc $a=3$. Igrek zmienia znak, więc $b=-4$.",
+   "table": {
+    "headers": [
+     "Symetria",
+     "Odległość A od odbicia",
+     "Dla A = (3,\\ 4)"
+    ],
+    "rows": [
+     [
+      "oś $Ox$",
+      "dwa razy $y$ (bez minusa)",
+      "$8$"
+     ],
+     [
+      "oś $Oy$",
+      "dwa razy $x$ (bez minusa)",
+      "$6$"
+     ],
+     [
+      "początek układu",
+      "dwa razy odległość od $(0,\\ 0)$",
+      "$10$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ile do odbicia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi punkt i symetrię. Ja liczę odległość od punktu do jego obrazu. Mieszaj wszystkie trzy symetrie."
+    },
+    {
+     "label": "Litery a i b",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi pary punktów z literami, symetryczne względem osi albo początku układu. Ja podaję a i b."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Do odbicia jest **dwa razy** dalej niż do lustra."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Jak daleko jest z $(-5,\\ 2)$ do jego odbicia w osi $Oy$?",
+     "options": [
+      "$10$",
+      "$4$",
+      "$5$",
+      "$2$"
+     ],
+     "answer": 0,
+     "explanation": "Do osi $Oy$ jest $5$ kroków, a potem jeszcze $5$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$A=(a,\\ 7)$ i $B=(2,\\ b)$ są symetryczne względem początku układu. Ile wynosi $a$?",
+     "options": [
+      "$2$",
+      "$-7$",
+      "$-2$",
+      "$7$"
+     ],
+     "answer": 2,
+     "explanation": "Oba znaki się zmieniają, więc $a=-2$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Punkt i jego odbicie w osi $Ox$ są od siebie o $14$. Jak daleko punkt leży od osi $Ox$?",
+     "options": [
+      "$14$",
+      "$28$",
+      "$7$",
+      "$3{,}5$"
+     ],
+     "answer": 2,
+     "explanation": "Połowa drogi."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: motyl, karetka i filtr w telefonie",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-ciekawostki.svg",
+     "alt": "Kontur motyla symetryczny względem osi y.",
+     "caption": "Programista rysuje połowę motyla. Drugą liczy komputer: zmienia znak $x$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Motyl w grze.** Grafik rysuje tylko prawe skrzydło. Komputer bierze każdy punkt, zmienia znak $x$ i ma lewe.\n\n![Motyl z pionową osią symetrii.](/rysunki/geometria/s-geo-symetrie-mo-1.svg \"Motyl: lewe skrzydło to odbicie prawego.\")\n\n**Napis na karetce.** Z przodu jest napisany „na odwrót”. Kierowca widzi go w lusterku, czyli po odbiciu. Wtedy czyta go normalnie.\n\n**Selfie.** Telefon odbija zdjęcie względem pionowej osi. Dlatego napis na koszulce bywa odwrócony.",
+   "aiPrompts": [
+    {
+     "label": "Rysuję połowę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 punktów prawej połowy prostego rysunku (serce, choinka). Ja podaję lewą połowę. Na końcu opisz, co wyszło."
+    },
+    {
+     "label": "Litery w lustrze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zagraj ze mną: które wielkie litery wyglądają tak samo w lustrze pionowym, a które w poziomym?"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Która litera wygląda tak samo w pionowym lustrze?",
+     "options": [
+      "A",
+      "R",
+      "F",
+      "K"
+     ],
+     "answer": 0,
+     "explanation": "Lewa połowa litery A to odbicie prawej."
+    },
+    {
+     "id": "q5-2",
+     "question": "Czubek prawego skrzydła to $(3,\\ 4)$. Gdzie jest czubek lewego? Oś motyla to oś $Oy$.",
+     "options": [
+      "$(3,\\ -4)$",
+      "$(-3,\\ -4)$",
+      "$(4,\\ 3)$",
+      "$(-3,\\ 4)$"
+     ],
+     "answer": 3,
+     "explanation": "Zmieniamy znak iksa."
+    },
+    {
+     "id": "q5-3",
+     "question": "Drzewo ma czubek w $(2,\\ 6)$. Tafla wody to oś $Ox$. Gdzie widać czubek w wodzie?",
+     "options": [
+      "$(-2,\\ 6)$",
+      "$(-2,\\ -6)$",
+      "$(2,\\ -6)$",
+      "$(6,\\ 2)$"
+     ],
+     "answer": 2,
+     "explanation": "Góra staje się dołem."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-symetrie-pulapki.svg",
+     "alt": "Punkt (4, 1) i jego trzy obrazy: w osi x, w osi y i względem początku układu.",
+     "caption": "Jeden punkt i jego trzy odbicia."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: zmieniony iks. Dobrze: zmieniony igrek. Część 1 z 2.](/rysunki/geometria/s-geo-symetrie-z1-1.svg \"Przy osi Ox iks zostaje.\")![Źle: zmieniony iks. Dobrze: zmieniony igrek. Część 2 z 2.](/rysunki/geometria/s-geo-symetrie-z1-2.svg)\n\n![Źle: (−4, −1). Dobrze: (4, 1). Część 1 z 2.](/rysunki/geometria/s-geo-symetrie-z2-1.svg \"Zmiana znaku liczby ujemnej daje dodatnią.\")![Źle: (−4, −1). Dobrze: (4, 1). Część 2 z 2.](/rysunki/geometria/s-geo-symetrie-z2-2.svg)\n\n1. **Pomylone osie.** Zostaje litera z nazwy osi.\n2. **Tylko jeden znak przy początku układu.** Tam zmieniasz oba.\n3. **Zamiana miejscami.** $(3,\\ 2)$ nie przechodzi na $(2,\\ 3)$. Kolejność liczb zostaje.\n4. **Zmiana promienia.** Przy okręgu prawa strona równania się nie zmienia.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "początek układu: $(3,2)\\to(-3,2)$",
+      "$(-3,\\ -2)$",
+      "zmieniasz oba znaki"
+     ],
+     [
+      "$(x-3)^2+y^2=9$ w osi $Oy$: $(x-3)^2+y^2=-9$",
+      "$(x+3)^2+y^2=9$",
+      "odbijasz środek"
+     ],
+     [
+      "$|AB|=4$ dla $A=(1,4)$ i osi $Ox$",
+      "$|AB|=8$",
+      "dwa razy droga do lustra"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi odbicia punktów i okręgów, czasem z błędem. Ja mówię, czy jest dobrze, i poprawiam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: symetria względem osi układu współrzędnych i względem początku układu. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: oś Ox, oś Oy, początek układu, okrąg, odległość od odbicia, litery a i b."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Która symetria zamienia $(2,\\ -3)$ na $(2,\\ 3)$?",
+     "options": [
+      "względem osi $Oy$",
+      "względem osi $Ox$",
+      "względem początku układu",
+      "żadna"
+     ],
+     "answer": 1,
+     "explanation": "Zmienił się tylko igrek."
+    },
+    {
+     "id": "q6-2",
+     "question": "Punkt $(0,\\ 4)$ odbijasz względem osi $Oy$. Co dostajesz?",
+     "options": [
+      "$(0,\\ -4)$",
+      "$(4,\\ 0)$",
+      "$(-4,\\ 0)$",
+      "$(0,\\ 4)$"
+     ],
+     "answer": 3,
+     "explanation": "Punkt leży na osi $Oy$, więc zostaje."
+    },
+    {
+     "id": "q6-3",
+     "question": "Obraz punktu $(-1,\\ -8)$ w osi $Ox$ to",
+     "options": [
+      "$(1,\\ -8)$",
+      "$(1,\\ 8)$",
+      "$(-8,\\ -1)$",
+      "$(-1,\\ 8)$"
+     ],
+     "answer": 3,
+     "explanation": "Iks zostaje, $-8$ zmienia się na $8$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Odbicie w osi Ox",
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-3,\\ 5)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Ox$. Podaj współrzędne punktu $B$.",
+   "steps": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=-3$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-5$"
+    }
+   ],
+   "answer": "$B=(-3,\\ -5)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 5), B = (−3, −5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          5
+         ],
+         [
+          -3,
+          -5
+         ]
+        ],
+        "konce": "--",
+        "color": "kat",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": -3,
+        "y": -5,
+        "label": "B",
+        "color": "l",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Odbicie w osi Oy",
+   "problem": "W układzie współrzędnych dany jest punkt $A=(4,\\ -2)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Oy$. Podaj współrzędne punktu $B$.",
+   "steps": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=-4$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-2$"
+    }
+   ],
+   "answer": "$B=(-4,\\ -2)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, −2), B = (−4, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          4,
+          -2
+         ],
+         [
+          -4,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "kat",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -2,
+        "label": "A",
+        "poz": "p"
+       },
+       {
+        "x": -4,
+        "y": -2,
+        "label": "B",
+        "color": "l",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Względem początku układu",
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-6,\\ 1)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem początku układu współrzędnych. Podaj współrzędne punktu $B$.",
+   "steps": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "zmieniamy: oba znaki"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=6$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-1$"
+    }
+   ],
+   "answer": "$B=(6,\\ -1)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, 1), B = (6, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -2,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          1
+         ],
+         [
+          6,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "kat",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": -1,
+        "label": "B",
+        "color": "l",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Odbicie trójkąta",
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(1,\\ 2)$, $B=(5,\\ 2)$ i $C=(4,\\ 6)$. Który punkt jest wierzchołkiem obrazu tego trójkąta w symetrii względem osi $Oy$? Do wyboru: $(-4,\\ 6)$, $(1,\\ -2)$, $(4,\\ -6)$, $(5,\\ -2)$.",
+   "steps": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "work": "$A'=(-1,\\ 2)$, $B'=(-5,\\ 2)$, $C'=(-4,\\ 6)$"
+    }
+   ],
+   "answer": "$(-4,\\ 6)$",
+   "sketch": {
+    "alt": "Figura i jej odbicie.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          2
+         ],
+         [
+          5,
+          2
+         ],
+         [
+          4,
+          6
+         ],
+         [
+          1,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       },
+       {
+        "pts": [
+         [
+          -1,
+          2
+         ],
+         [
+          -5,
+          2
+         ],
+         [
+          -4,
+          6
+         ],
+         [
+          -1,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 5,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 6,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Odbicie okręgu",
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-2)^2+(y+5)^2=16$. Podaj równanie obrazu tego okręgu w symetrii względem osi $Ox$.",
+   "steps": [
+    {
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "work": "$S=(2,\\ -5)$"
+    },
+    {
+     "explain": "Odbijamy sam środek. Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "$S'=(2,\\ 5)$"
+    },
+    {
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "work": "$(x-2)^2+(y-5)^2=16$"
+    }
+   ],
+   "answer": "$(x-2)^2+(y-5)^2=16$",
+   "sketch": {
+    "alt": "Okrąg i jego odbicie o środku (2, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       8
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": 2,
+        "y": -5,
+        "r": 4.0,
+        "color": "h"
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "r": 4.0,
+        "color": "l",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -5,
+        "label": "S",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "label": "S'",
+        "color": "l",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Punkty z literami",
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ -3)$ i $B=(4,\\ b)$ są symetryczne względem osi $Oy$. Oblicz $a$ i $b$.",
+   "steps": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "work": "$a=-4$"
+    },
+    {
+     "explain": "Porównujemy drugie współrzędne: są takie same.",
+     "work": "$b=-3$"
+    }
+   ],
+   "answer": "$a=-4$ i $b=-3$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, −3), B = (4, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -3
+         ],
+         [
+          4,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "kat",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": -3,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": -3,
+        "label": "B",
+        "color": "l",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Jak daleko do odbicia?",
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(6,\\ -8)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "$B=(-6,\\ 8)$"
+    },
+    {
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "work": "$(-12)^2+16^2=400$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{400}=20$"
+    }
+   ],
+   "answer": "$20$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (6, −8), B = (−6, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       8
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "krzywe": [
+       {
+        "pts": [
+         [
+          6,
+          -8
+         ],
+         [
+          -6,
+          8
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": -8,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": -6,
+        "y": 8,
+        "label": "B",
+        "color": "l",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(7,\\ 3)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Ox$. Podaj współrzędne punktu $B$.",
+   "options": {
+    "A": "$(-7,\\ 3)$",
+    "B": "$(7,\\ -3)$",
+    "C": "$(-7,\\ -3)$",
+    "D": "$(3,\\ 7)$"
+   },
+   "answer": "B",
+   "explanation": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$: zmieniamy: tylko $y$. Pierwsza współrzędna: $x_B=7$. Druga współrzędna: $y_B=-3$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (7, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       8
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 7,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-2,\\ -9)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Oy$. Podaj współrzędne punktu $B$.",
+   "options": {
+    "A": "$(2,\\ -9)$",
+    "B": "$(-2,\\ 9)$",
+    "C": "$(2,\\ 9)$",
+    "D": "$(-9,\\ -2)$"
+   },
+   "answer": "A",
+   "explanation": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$: zmieniamy: tylko $x$. Pierwsza współrzędna: $x_B=2$. Druga współrzędna: $y_B=-9$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, −9).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -2,
+        "y": -9,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(5,\\ -4)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem początku układu współrzędnych. Podaj współrzędne punktu $B$.",
+   "options": {
+    "A": "$(5,\\ 4)$",
+    "B": "$(-5,\\ -4)$",
+    "C": "$(-4,\\ 5)$",
+    "D": "$(-5,\\ 4)$"
+   },
+   "answer": "D",
+   "explanation": "Względem początku układu zmieniają się oba znaki: zmieniamy: oba znaki. Pierwsza współrzędna: $x_B=-5$. Druga współrzędna: $y_B=4$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, −4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -4,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ 8)$ i $B=(3,\\ 8)$. W jakiej symetrii punkt $B$ jest obrazem punktu $A$?",
+   "options": {
+    "A": "względem osi $Ox$",
+    "B": "względem początku układu współrzędnych",
+    "C": "względem osi $Oy$",
+    "D": "żadna z tych trzech"
+   },
+   "answer": "C",
+   "explanation": "Porównujemy znaki współrzędnych obu punktów: zmienił się tylko $x$. Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$: symetria względem osi $Oy$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 8), B = (3, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 8,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": 8,
+        "label": "B",
+        "color": "l",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(2,\\ 5)$ i $B=(-2,\\ -5)$. W jakiej symetrii punkt $B$ jest obrazem punktu $A$?",
+   "options": {
+    "A": "względem początku układu współrzędnych",
+    "B": "względem osi $Ox$",
+    "C": "względem osi $Oy$",
+    "D": "żadna z tych trzech"
+   },
+   "answer": "A",
+   "explanation": "Porównujemy znaki współrzędnych obu punktów: zmieniły się: oba znaki. Względem początku układu zmieniają się oba znaki: symetria względem początku układu współrzędnych.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 5), B = (−2, −5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       3
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": -2,
+        "y": -5,
+        "label": "B",
+        "color": "l",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ 6)$ i $B=(-1,\\ b)$ są symetryczne względem osi $Ox$. Oblicz $a$ i $b$.",
+   "options": {
+    "A": "$a=-1$ i $b=-6$",
+    "B": "$a=1$ i $b=-6$",
+    "C": "$a=-1$ i $b=6$",
+    "D": "$a=1$ i $b=6$"
+   },
+   "answer": "A",
+   "explanation": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$: zmieniamy: tylko $y$. Porównujemy pierwsze współrzędne: są takie same: $a=-1$. Porównujemy drugie współrzędne: mają różne znaki: $b=-6$.",
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, 6)",
+       "B = (−1, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ 2)$ i $B=(9,\\ b)$ są symetryczne względem początku układu współrzędnych. Oblicz $a$ i $b$.",
+   "options": {
+    "A": "$a=9$ i $b=-2$",
+    "B": "$a=-9$ i $b=2$",
+    "C": "$a=-9$ i $b=-2$",
+    "D": "$a=9$ i $b=2$"
+   },
+   "answer": "C",
+   "explanation": "Względem początku układu zmieniają się oba znaki: zmieniamy: oba znaki. Porównujemy pierwsze współrzędne: mają różne znaki: $a=-9$. Porównujemy drugie współrzędne: mają różne znaki: $b=-2$.",
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, 2)",
+       "B = (9, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(-4,\\ 7)$ w symetrii względem osi $Ox$. Oblicz długość odcinka $AB$.",
+   "answer": 14,
+   "answerLatex": "$14$",
+   "explanation": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$: $B=(-4,\\ -7)$. Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła: $|AB|=2\\cdot 7=14$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -4,
+        "y": 7,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(-11,\\ 3)$ w symetrii względem osi $Oy$. Oblicz długość odcinka $AB$.",
+   "answer": 22,
+   "answerLatex": "$22$",
+   "explanation": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$: $B=(11,\\ 3)$. Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła: $|AB|=2\\cdot 11=22$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−11, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -12,
+       12
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -11,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(3,\\ -4)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "answer": 10,
+   "answerLatex": "$10$",
+   "explanation": "Względem początku układu zmieniają się oba znaki: $B=(-3,\\ 4)$. Różnice współrzędnych, ich kwadraty i suma: $(-6)^2+8^2=100$. Wyciągamy pierwiastek: $|AB|=\\sqrt{100}=10$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, −4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -4,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(1,\\ 3)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$\\sqrt{10}$",
+    "B": "$2\\sqrt{10}$",
+    "C": "$40$",
+    "D": "$8$"
+   },
+   "answer": "B",
+   "explanation": "Względem początku układu zmieniają się oba znaki: $B=(-1,\\ -3)$. Różnice współrzędnych, ich kwadraty i suma: $(-2)^2+(-6)^2=40$. Wyciągamy pierwiastek: $|AB|=\\sqrt{40}=2\\sqrt{10}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       2
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-4,\\ 1)$, $B=(-1,\\ 1)$ i $C=(-2,\\ 5)$. Który punkt jest wierzchołkiem obrazu tego trójkąta w symetrii względem początku układu współrzędnych?",
+   "options": {
+    "A": "$(1,\\ -1)$",
+    "B": "$(-4,\\ -1)$",
+    "C": "$(-1,\\ -1)$",
+    "D": "$(-2,\\ -5)$"
+   },
+   "answer": "A",
+   "explanation": "Względem początku układu zmieniają się oba znaki: zmieniamy: oba znaki. Odbijamy każdy wierzchołek osobno: $A'=(4,\\ -1)$, $B'=(1,\\ -1)$, $C'=(2,\\ -5)$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 1), B = (−1, 1), C = (−2, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          1
+         ],
+         [
+          -1,
+          1
+         ],
+         [
+          -2,
+          5
+         ],
+         [
+          -4,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": -1,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": -2,
+        "y": 5,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+3)^2+(y-1)^2=25$. Podaj równanie obrazu tego okręgu w symetrii względem osi $Oy$.",
+   "options": {
+    "A": "$(x+3)^2+(y+1)^2=25$",
+    "B": "$(x-3)^2+(y+1)^2=25$",
+    "C": "$(x+3)^2+(y-1)^2=25$",
+    "D": "$(x-3)^2+(y-1)^2=25$"
+   },
+   "answer": "D",
+   "explanation": "Odczytujemy środek z równania. Znaki na odwrót: $S=(-3,\\ 1)$. Odbijamy sam środek. Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$: $S'=(3,\\ 1)$. Promień się nie zmienia. Zapisujemy nowe równanie: $(x-3)^2+(y-1)^2=25$.",
+   "sketch": {
+    "alt": "Okrąg o środku (−3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": -3,
+        "y": 1,
+        "r": 5.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-4)^2+(y-6)^2=9$. Podaj równanie obrazu tego okręgu w symetrii względem początku układu współrzędnych.",
+   "options": {
+    "A": "$(x-4)^2+(y+6)^2=9$",
+    "B": "$(x+4)^2+(y+6)^2=9$",
+    "C": "$(x+4)^2+(y-6)^2=9$",
+    "D": "$(x-4)^2+(y-6)^2=9$"
+   },
+   "answer": "B",
+   "explanation": "Odczytujemy środek z równania. Znaki na odwrót: $S=(4,\\ 6)$. Odbijamy sam środek. Względem początku układu zmieniają się oba znaki: $S'=(-4,\\ -6)$. Promień się nie zmienia. Zapisujemy nowe równanie: $(x+4)^2+(y+6)^2=9$.",
+   "sketch": {
+    "alt": "Okrąg o środku (4, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       8
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": 4,
+        "y": 6,
+        "r": 3.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 6,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(3,\\ 5)$. Punkty $B$, $C$ i $D$ to jego obrazy w symetrii względem osi $Oy$, początku układu i osi $Ox$. Oblicz pole prostokąta $ABCD$.",
+   "answer": 60,
+   "answerLatex": "$60$",
+   "explanation": "Odbijamy punkt trzy razy: $B=(-3,\\ 5)$, $C=(-3,\\ -5)$, $D=(3,\\ -5)$. Bok poziomy: od $A$ do $B$: $|AB|=2\\cdot 3=6$. Bok pionowy: od $B$ do $C$: $|BC|=2\\cdot 5=10$. Pole prostokąta to bok razy bok: $P=6\\cdot 10=60$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-5,\\ 2)$ i $B=(1,\\ 6)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem początku układu współrzędnych. Wyznacz współrzędne punktu $L$.",
+   "options": {
+    "A": "$(-2,\\ 4)$",
+    "B": "$(2,\\ -4)$",
+    "C": "$(-2,\\ -4)$",
+    "D": "$(2,\\ 4)$"
+   },
+   "answer": "B",
+   "explanation": "Najpierw środek: dwie średnie: $K=(-2,\\ 4)$. Względem początku układu zmieniają się oba znaki. Pierwsza współrzędna:: $x_L=2$. Druga współrzędna:: $y_L=-4$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, 2), B = (1, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       2
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          2
+         ],
+         [
+          1,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 6,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(4,\\ -7)$ i $B=(-2,\\ 1)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem osi $Ox$. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek: dwie średnie.",
+     "work": "$K=(1,\\ -3)$"
+    },
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$. Pierwsza współrzędna:",
+     "work": "$x_L=1$"
+    },
+    {
+     "explain": "Druga współrzędna:",
+     "work": "$y_L=3$"
+    }
+   ],
+   "answer": "$L=(1,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_L=1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(1,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $K$?",
+     "explain": "Najpierw środek: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(1,\\ -3)$"
+      },
+      {
+       "text": "$(2,\\ -6)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$. Pierwsza współrzędna:",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna:",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, −7), B = (−2, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -8,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          4,
+          -7
+         ],
+         [
+          -2,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -7,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": -2,
+        "y": 1,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-6,\\ 2)$. Punkty $B$, $C$ i $D$ to jego obrazy w symetrii względem osi $Oy$, początku układu i osi $Ox$. Oblicz pole prostokąta $ABCD$.",
+   "solution": [
+    {
+     "explain": "Odbijamy punkt trzy razy.",
+     "work": "$B=(6,\\ 2)$, $C=(6,\\ -2)$, $D=(-6,\\ -2)$"
+    },
+    {
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "work": "$|AB|=2\\cdot 6=12$"
+    },
+    {
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "work": "$|BC|=2\\cdot 2=4$"
+    },
+    {
+     "explain": "Pole prostokąta to bok razy bok.",
+     "work": "$P=12\\cdot 4=48$"
+    }
+   ],
+   "answer": "$48$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $|BC|=2\\cdot 2=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $48$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi długość $AB$?",
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi długość $BC$?",
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi pole prostokąta?",
+     "explain": "Pole prostokąta to bok razy bok.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 48
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(-5,\\ 12)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "$B=(5,\\ -12)$"
+    },
+    {
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "work": "$10^2+(-24)^2=676$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{676}=26$"
+    }
+   ],
+   "answer": "$26$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10^2+(-24)^2=676$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $26$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(5,\\ -12)$"
+      },
+      {
+       "text": "$(-5,\\ -12)$"
+      },
+      {
+       "text": "$(5,\\ 12)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $|AB|^2$?",
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 676
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 26
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, 12).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -14,
+       14
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -5,
+        "y": 12,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(9,\\ -1)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Ox$. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=9$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=1$"
+    }
+   ],
+   "answer": "$B=(9,\\ 1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(9,\\ 1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      },
+      {
+       "text": "tylko $y$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (9, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -2,
+       2
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 9,
+        "y": -1,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-7,\\ 4)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Ox$. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=-7$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-4$"
+    }
+   ],
+   "answer": "$B=(-7,\\ -4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=-7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(-7,\\ -4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      },
+      {
+       "text": "tylko $y$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−7, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       8
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -7,
+        "y": 4,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(2,\\ 8)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Oy$. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=-2$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=8$"
+    }
+   ],
+   "answer": "$B=(-2,\\ 8)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(-2,\\ 8)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 2,
+        "y": 8,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-5,\\ -6)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Oy$. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=5$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-6$"
+    }
+   ],
+   "answer": "$B=(5,\\ -6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(5,\\ -6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -6
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, −6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -7,
+       7
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": -6,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(3,\\ 7)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem początku układu współrzędnych. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "zmieniamy: oba znaki"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=-3$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-7$"
+    }
+   ],
+   "answer": "$B=(-3,\\ -7)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(-3,\\ -7)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -7
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 3,
+        "y": 7,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-8,\\ 5)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem początku układu współrzędnych. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "zmieniamy: oba znaki"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=8$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=-5$"
+    }
+   ],
+   "answer": "$B=(8,\\ -5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(8,\\ -5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−8, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -8,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(0,\\ -3)$. Punkt $B$ jest obrazem punktu $A$ w symetrii względem osi $Ox$. Podaj współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Pierwsza współrzędna.",
+     "work": "$x_B=0$"
+    },
+    {
+     "explain": "Druga współrzędna.",
+     "work": "$y_B=3$"
+    }
+   ],
+   "answer": "$B=(0,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_B=0$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(0,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      },
+      {
+       "text": "tylko $y$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       1
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -3,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz punktu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ 1)$ i $B=(-6,\\ b)$ są symetryczne względem osi $Ox$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Porównujemy pierwsze współrzędne: są takie same.",
+     "work": "$a=-6$"
+    },
+    {
+     "explain": "Porównujemy drugie współrzędne: mają różne znaki.",
+     "work": "$b=-1$"
+    }
+   ],
+   "answer": "$a=-6$ i $b=-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a=-6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-6$ i $b=-1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      },
+      {
+       "text": "tylko $y$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Porównujemy pierwsze współrzędne: są takie same.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Porównujemy drugie współrzędne: mają różne znaki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -1
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, 1)",
+       "B = (−6, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty symetryczne z literami. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ -5)$ i $B=(3,\\ b)$ są symetryczne względem osi $Oy$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "work": "$a=-3$"
+    },
+    {
+     "explain": "Porównujemy drugie współrzędne: są takie same.",
+     "work": "$b=-5$"
+    }
+   ],
+   "answer": "$a=-3$ i $b=-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-3$ i $b=-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Porównujemy drugie współrzędne: są takie same.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, −5)",
+       "B = (3, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty symetryczne z literami. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ -4)$ i $B=(-7,\\ b)$ są symetryczne względem początku układu współrzędnych. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "zmieniamy: oba znaki"
+    },
+    {
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "work": "$a=7$"
+    },
+    {
+     "explain": "Porównujemy drugie współrzędne: mają różne znaki.",
+     "work": "$b=4$"
+    }
+   ],
+   "answer": "$a=7$ i $b=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=7$ i $b=4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Porównujemy drugie współrzędne: mają różne znaki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, −4)",
+       "B = (−7, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty symetryczne z literami. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(a,\\ 8)$ i $B=(2,\\ b)$ są symetryczne względem osi $Oy$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "work": "$a=-2$"
+    },
+    {
+     "explain": "Porównujemy drugie współrzędne: są takie same.",
+     "work": "$b=8$"
+    }
+   ],
+   "answer": "$a=-2$ i $b=8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-2$ i $b=8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Porównujemy pierwsze współrzędne: mają różne znaki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Porównujemy drugie współrzędne: są takie same.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Jedna współrzędna każdego punktu jest znana.",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "A = (a, 8)",
+       "B = (2, b)"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: punkty symetryczne z literami. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(6,\\ 5)$ w symetrii względem osi $Ox$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "$B=(6,\\ -5)$"
+    },
+    {
+     "explain": "Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła.",
+     "work": "$|AB|=2\\cdot 5=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $B=(6,\\ -5)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(6,\\ -5)$"
+      },
+      {
+       "text": "$(-6,\\ 5)$"
+      },
+      {
+       "text": "$(-6,\\ -5)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi długość odcinka $AB$?",
+     "explain": "Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (6, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość punktu od jego odbicia. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(-9,\\ 2)$ w symetrii względem osi $Oy$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "$B=(9,\\ 2)$"
+    },
+    {
+     "explain": "Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła.",
+     "work": "$|AB|=2\\cdot 9=18$"
+    }
+   ],
+   "answer": "$18$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $B=(9,\\ 2)$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-9,\\ -2)$"
+      },
+      {
+       "text": "$(9,\\ 2)$"
+      },
+      {
+       "text": "$(9,\\ -2)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi długość odcinka $AB$?",
+     "explain": "Odcinek $AB$ jest prosty do policzenia: jedna współrzędna się nie zmieniła.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−9, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -9,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość punktu od jego odbicia. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(8,\\ 6)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "$B=(-8,\\ -6)$"
+    },
+    {
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "work": "$(-16)^2+(-12)^2=400$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{400}=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-16)^2+(-12)^2=400$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-8,\\ -6)$"
+      },
+      {
+       "text": "$(8,\\ -6)$"
+      },
+      {
+       "text": "$(-8,\\ 6)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $|AB|^2$?",
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 400
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (8, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 8,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(-2,\\ 4)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "$B=(2,\\ -4)$"
+    },
+    {
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "work": "$4^2+(-8)^2=80$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{80}=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4^2+(-8)^2=80$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ -4)$"
+      },
+      {
+       "text": "$(2,\\ -4)$"
+      },
+      {
+       "text": "$(2,\\ 4)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $|AB|^2$?",
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80$"
+      },
+      {
+       "text": "$12$"
+      },
+      {
+       "text": "$4\\sqrt{3}$"
+      },
+      {
+       "text": "$4\\sqrt{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       3
+      ],
+      "y": [
+       -5,
+       5
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 4,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkt $B$ jest obrazem punktu $A=(5,\\ -5)$ w symetrii względem początku układu współrzędnych. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "$B=(-5,\\ 5)$"
+    },
+    {
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "work": "$(-10)^2+10^2=200$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{200}=10\\sqrt{2}$"
+    }
+   ],
+   "answer": "$10\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-10)^2+10^2=200$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $B$?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-5,\\ 5)$"
+      },
+      {
+       "text": "$(5,\\ 5)$"
+      },
+      {
+       "text": "$(-5,\\ -5)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $|AB|^2$?",
+     "explain": "Różnice współrzędnych, ich kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 200
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$200$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$10\\sqrt{2}$"
+      },
+      {
+       "text": "$400$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, −5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -5,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2020 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(2,\\ 1)$, $B=(6,\\ 3)$ i $C=(3,\\ 5)$. Który punkt jest wierzchołkiem obrazu tego trójkąta w symetrii względem osi $Ox$?",
+   "solution": [
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "zmieniamy: tylko $y$"
+    },
+    {
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "work": "$A'=(2,\\ -1)$, $B'=(6,\\ -3)$, $C'=(3,\\ -5)$"
+    }
+   ],
+   "answer": "$(6,\\ -3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: zmieniamy: tylko $y$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(6,\\ -3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      },
+      {
+       "text": "tylko $y$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który punkt jest wierzchołkiem obrazu?",
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 1)$"
+      },
+      {
+       "text": "$(-6,\\ 3)$"
+      },
+      {
+       "text": "$(6,\\ -3)$"
+      },
+      {
+       "text": "$(-3,\\ 5)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 1), B = (6, 3), C = (3, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          1
+         ],
+         [
+          6,
+          3
+         ],
+         [
+          3,
+          5
+         ],
+         [
+          2,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 3,
+        "y": 5,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz wielokąta w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-5,\\ -2)$, $B=(-1,\\ -3)$ i $C=(-2,\\ 2)$. Który punkt jest wierzchołkiem obrazu tego trójkąta w symetrii względem osi $Oy$?",
+   "solution": [
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "zmieniamy: tylko $x$"
+    },
+    {
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "work": "$A'=(5,\\ -2)$, $B'=(1,\\ -3)$, $C'=(2,\\ 2)$"
+    }
+   ],
+   "answer": "$(5,\\ -2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: zmieniamy: tylko $x$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(5,\\ -2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który punkt jest wierzchołkiem obrazu?",
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-5,\\ 2)$"
+      },
+      {
+       "text": "$(5,\\ -2)$"
+      },
+      {
+       "text": "$(-1,\\ 3)$"
+      },
+      {
+       "text": "$(-2,\\ -2)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, −2), B = (−1, −3), C = (−2, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -2
+         ],
+         [
+          -1,
+          -3
+         ],
+         [
+          -2,
+          2
+         ],
+         [
+          -5,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": -2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": -1,
+        "y": -3,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": -2,
+        "y": 2,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz wielokąta w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest czworokąt o wierzchołkach $A=(1,\\ 1)$, $B=(5,\\ 2)$, $C=(6,\\ 5)$ i $D=(2,\\ 4)$. Który punkt jest wierzchołkiem obrazu tego czworokąta w symetrii względem początku układu współrzędnych?",
+   "solution": [
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "work": "zmieniamy: oba znaki"
+    },
+    {
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "work": "$A'=(-1,\\ -1)$, $B'=(-5,\\ -2)$, $C'=(-6,\\ -5)$, $D'=(-2,\\ -4)$"
+    }
+   ],
+   "answer": "$(-6,\\ -5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: zmieniamy: oba znaki."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $(-6,\\ -5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który znak się zmienia?",
+     "explain": "Względem początku układu zmieniają się oba znaki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "tylko $y$"
+      },
+      {
+       "text": "tylko $x$"
+      },
+      {
+       "text": "oba znaki"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który punkt jest wierzchołkiem obrazu?",
+     "explain": "Odbijamy każdy wierzchołek osobno.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-6,\\ -5)$"
+      },
+      {
+       "text": "$(1,\\ -1)$"
+      },
+      {
+       "text": "$(5,\\ -2)$"
+      },
+      {
+       "text": "$(6,\\ -5)$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 1), B = (5, 2), C = (6, 5), D = (2, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          5,
+          2
+         ],
+         [
+          6,
+          5
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 5,
+        "label": "C",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": 4,
+        "label": "D",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz wielokąta w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-5)^2+(y+2)^2=7$. Podaj równanie obrazu tego okręgu w symetrii względem osi $Ox$.",
+   "solution": [
+    {
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "work": "$S=(5,\\ -2)$"
+    },
+    {
+     "explain": "Odbijamy sam środek. Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "$S'=(5,\\ 2)$"
+    },
+    {
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "work": "$(x-5)^2+(y-2)^2=7$"
+    }
+   ],
+   "answer": "$(x-5)^2+(y-2)^2=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $S'=(5,\\ 2)$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-5)^2+(y-2)^2=7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki jest środek okręgu?",
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-5,\\ 2)$"
+      },
+      {
+       "text": "$(5,\\ -2)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki jest środek po odbiciu?",
+     "explain": "Odbijamy sam środek. Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-5,\\ -2)$"
+      },
+      {
+       "text": "$(5,\\ 2)$"
+      },
+      {
+       "text": "$(-5,\\ 2)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+5)^2+(y+2)^2=7$"
+      },
+      {
+       "text": "$(x+5)^2+(y-2)^2=7$"
+      },
+      {
+       "text": "$(x-5)^2+(y+2)^2=7$"
+      },
+      {
+       "text": "$(x-5)^2+(y-2)^2=7$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (5, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": 5,
+        "y": -2,
+        "r": 2.646,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -2,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz okręgu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+1)^2+(y+6)^2=36$. Podaj równanie obrazu tego okręgu w symetrii względem osi $Oy$.",
+   "solution": [
+    {
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "work": "$S=(-1,\\ -6)$"
+    },
+    {
+     "explain": "Odbijamy sam środek. Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "work": "$S'=(1,\\ -6)$"
+    },
+    {
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "work": "$(x-1)^2+(y+6)^2=36$"
+    }
+   ],
+   "answer": "$(x-1)^2+(y+6)^2=36$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $S'=(1,\\ -6)$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-1)^2+(y+6)^2=36$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki jest środek okręgu?",
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(1,\\ 6)$"
+      },
+      {
+       "text": "$(-1,\\ -6)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaki jest środek po odbiciu?",
+     "explain": "Odbijamy sam środek. Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(1,\\ -6)$"
+      },
+      {
+       "text": "$(-1,\\ 6)$"
+      },
+      {
+       "text": "$(1,\\ 6)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)^2+(y+6)^2=36$"
+      },
+      {
+       "text": "$(x+1)^2+(y-6)^2=36$"
+      },
+      {
+       "text": "$(x-1)^2+(y-6)^2=36$"
+      },
+      {
+       "text": "$(x+1)^2+(y+6)^2=36$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (−1, −6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       8
+      ],
+      "y": [
+       -14,
+       14
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": -1,
+        "y": -6,
+        "r": 6.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -6,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz okręgu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x+7)^2+(y-3)^2=4$. Podaj równanie obrazu tego okręgu w symetrii względem początku układu współrzędnych.",
+   "solution": [
+    {
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "work": "$S=(-7,\\ 3)$"
+    },
+    {
+     "explain": "Odbijamy sam środek. Względem początku układu zmieniają się oba znaki.",
+     "work": "$S'=(7,\\ -3)$"
+    },
+    {
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "work": "$(x-7)^2+(y+3)^2=4$"
+    }
+   ],
+   "answer": "$(x-7)^2+(y+3)^2=4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $S'=(7,\\ -3)$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-7)^2+(y+3)^2=4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki jest środek okręgu?",
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-7,\\ 3)$"
+      },
+      {
+       "text": "$(7,\\ -3)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki jest środek po odbiciu?",
+     "explain": "Odbijamy sam środek. Względem początku układu zmieniają się oba znaki.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(7,\\ -3)$"
+      },
+      {
+       "text": "$(-7,\\ -3)$"
+      },
+      {
+       "text": "$(7,\\ 3)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x+7)^2+(y+3)^2=4$"
+      },
+      {
+       "text": "$(x-7)^2+(y-3)^2=4$"
+      },
+      {
+       "text": "$(x+7)^2+(y-3)^2=4$"
+      },
+      {
+       "text": "$(x-7)^2+(y+3)^2=4$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (−7, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       10
+      ],
+      "y": [
+       -6,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": -7,
+        "y": 3,
+        "r": 2.0,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -7,
+        "y": 3,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz okręgu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych okrąg ma równanie $(x-1)^2+(y-4)^2=10$. Podaj równanie obrazu tego okręgu w symetrii względem osi $Ox$.",
+   "solution": [
+    {
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "work": "$S=(1,\\ 4)$"
+    },
+    {
+     "explain": "Odbijamy sam środek. Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "work": "$S'=(1,\\ -4)$"
+    },
+    {
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "work": "$(x-1)^2+(y+4)^2=10$"
+    }
+   ],
+   "answer": "$(x-1)^2+(y+4)^2=10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $S'=(1,\\ -4)$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $(x-1)^2+(y+4)^2=10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki jest środek okręgu?",
+     "explain": "Odczytujemy środek z równania. Znaki na odwrót.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(1,\\ 4)$"
+      },
+      {
+       "text": "$(-1,\\ -4)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki jest środek po odbiciu?",
+     "explain": "Odbijamy sam środek. Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-1,\\ 4)$"
+      },
+      {
+       "text": "$(-1,\\ -4)$"
+      },
+      {
+       "text": "$(1,\\ -4)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Promień się nie zmienia. Zapisujemy nowe równanie.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(x-1)^2+(y+4)^2=10$"
+      },
+      {
+       "text": "$(x+1)^2+(y-4)^2=10$"
+      },
+      {
+       "text": "$(x+1)^2+(y+4)^2=10$"
+      },
+      {
+       "text": "$(x-1)^2+(y-4)^2=10$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Okrąg o środku (1, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -10,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "kola": [
+       {
+        "x": 1,
+        "y": 4,
+        "r": 3.162,
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 4,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "okrag",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: obraz okręgu w symetrii. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(3,\\ 5)$ i $B=(7,\\ -1)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem początku układu współrzędnych. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek: dwie średnie.",
+     "work": "$K=(5,\\ 2)$"
+    },
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki. Pierwsza współrzędna:",
+     "work": "$x_L=-5$"
+    },
+    {
+     "explain": "Druga współrzędna:",
+     "work": "$y_L=-2$"
+    }
+   ],
+   "answer": "$L=(-5,\\ -2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_L=-5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(-5,\\ -2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $K$?",
+     "explain": "Najpierw środek: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(5,\\ 2)$"
+      },
+      {
+       "text": "$(10,\\ 4)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Względem początku układu zmieniają się oba znaki. Pierwsza współrzędna:",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna:",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 5), B = (7, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -2,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          5
+         ],
+         [
+          7,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 7,
+        "y": -1,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-6,\\ -3)$ i $B=(0,\\ 7)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem początku układu współrzędnych. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek: dwie średnie.",
+     "work": "$K=(-3,\\ 2)$"
+    },
+    {
+     "explain": "Względem początku układu zmieniają się oba znaki. Pierwsza współrzędna:",
+     "work": "$x_L=3$"
+    },
+    {
+     "explain": "Druga współrzędna:",
+     "work": "$y_L=-2$"
+    }
+   ],
+   "answer": "$L=(3,\\ -2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_L=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(3,\\ -2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $K$?",
+     "explain": "Najpierw środek: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-3,\\ 2)$"
+      },
+      {
+       "text": "$(-6,\\ 4)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Względem początku układu zmieniają się oba znaki. Pierwsza współrzędna:",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna:",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, −3), B = (0, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       1
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -3
+         ],
+         [
+          0,
+          7
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 0,
+        "y": 7,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ],
+   "note": "Wzorowane na: matura maj 2015 (formuła 2015), zad. 20. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ 8)$ i $B=(5,\\ 2)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem osi $Oy$. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek: dwie średnie.",
+     "work": "$K=(2,\\ 5)$"
+    },
+    {
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$. Pierwsza współrzędna:",
+     "work": "$x_L=-2$"
+    },
+    {
+     "explain": "Druga współrzędna:",
+     "work": "$y_L=5$"
+    }
+   ],
+   "answer": "$L=(-2,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_L=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(-2,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $K$?",
+     "explain": "Najpierw środek: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(4,\\ 10)$"
+      },
+      {
+       "text": "$(2,\\ 5)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Oś $Oy$ to lustro pionowe. Zmienia się tylko znak $x$. Pierwsza współrzędna:",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna:",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 8), B = (5, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          8
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 8,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 5,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka i symetria. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dane są punkty $A=(2,\\ -4)$ i $B=(6,\\ -2)$. Punkt $K$ jest środkiem odcinka $AB$, a punkt $L$ jest obrazem punktu $K$ w symetrii względem osi $Ox$. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek: dwie średnie.",
+     "work": "$K=(4,\\ -3)$"
+    },
+    {
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$. Pierwsza współrzędna:",
+     "work": "$x_L=4$"
+    },
+    {
+     "explain": "Druga współrzędna:",
+     "work": "$y_L=3$"
+    }
+   ],
+   "answer": "$L=(4,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x_L=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(4,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $K$?",
+     "explain": "Najpierw środek: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(4,\\ -3)$"
+      },
+      {
+       "text": "$(8,\\ -6)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Oś $Ox$ to lustro poziome. Zmienia się tylko znak $y$. Pierwsza współrzędna:",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna:",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −4), B = (6, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -5,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          -4
+         ],
+         [
+          6,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -4,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": -2,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "sym"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka i symetria. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(4,\\ 1)$. Punkty $B$, $C$ i $D$ to jego obrazy w symetrii względem osi $Oy$, początku układu i osi $Ox$. Oblicz pole prostokąta $ABCD$.",
+   "solution": [
+    {
+     "explain": "Odbijamy punkt trzy razy.",
+     "work": "$B=(-4,\\ 1)$, $C=(-4,\\ -1)$, $D=(4,\\ -1)$"
+    },
+    {
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "work": "$|AB|=2\\cdot 4=8$"
+    },
+    {
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "work": "$|BC|=2\\cdot 1=2$"
+    },
+    {
+     "explain": "Pole prostokąta to bok razy bok.",
+     "work": "$P=8\\cdot 2=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $|BC|=2\\cdot 1=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi długość $AB$?",
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi długość $BC$?",
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pole prostokąta?",
+     "explain": "Pole prostokąta to bok razy bok.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -2,
+       2
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 1,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prostokąt z odbić punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-2,\\ -7)$. Punkty $B$, $C$ i $D$ to jego obrazy w symetrii względem osi $Oy$, początku układu i osi $Ox$. Oblicz pole prostokąta $ABCD$.",
+   "solution": [
+    {
+     "explain": "Odbijamy punkt trzy razy.",
+     "work": "$B=(2,\\ -7)$, $C=(2,\\ 7)$, $D=(-2,\\ 7)$"
+    },
+    {
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "work": "$|AB|=2\\cdot 2=4$"
+    },
+    {
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "work": "$|BC|=2\\cdot 7=14$"
+    },
+    {
+     "explain": "Pole prostokąta to bok razy bok.",
+     "work": "$P=4\\cdot 14=56$"
+    }
+   ],
+   "answer": "$56$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $|BC|=2\\cdot 7=14$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $56$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi długość $AB$?",
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi długość $BC$?",
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile wynosi pole prostokąta?",
+     "explain": "Pole prostokąta to bok razy bok.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 56
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, −7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -8,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": -2,
+        "y": -7,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prostokąt z odbić punktu. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(5,\\ -3)$. Punkty $B$, $C$ i $D$ to jego obrazy w symetrii względem osi $Oy$, początku układu i osi $Ox$. Oblicz pole prostokąta $ABCD$.",
+   "solution": [
+    {
+     "explain": "Odbijamy punkt trzy razy.",
+     "work": "$B=(-5,\\ -3)$, $C=(-5,\\ 3)$, $D=(5,\\ 3)$"
+    },
+    {
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "work": "$|AB|=2\\cdot 5=10$"
+    },
+    {
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "work": "$|BC|=2\\cdot 3=6$"
+    },
+    {
+     "explain": "Pole prostokąta to bok razy bok.",
+     "work": "$P=10\\cdot 6=60$"
+    }
+   ],
+   "answer": "$60$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $|BC|=2\\cdot 3=6$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $60$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi długość $AB$?",
+     "explain": "Bok poziomy: od $A$ do $B$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi długość $BC$?",
+     "explain": "Bok pionowy: od $B$ do $C$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi pole prostokąta?",
+     "explain": "Pole prostokąta to bok razy bok.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 60
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       6
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -3,
+        "label": "A",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "sym",
+    "odl-os"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prostokąt z odbić punktu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "sym": {
+   "name": "Odbicia punktu (karta CKE)",
+   "tex": "Ox:(x,-y)\\qquad Oy:(-x,y)\\qquad (0,0):(-x,-y)",
+   "note": "względem osi $Ox$ zmieniasz znak $y$, względem osi $Oy$ znak $x$, względem początku układu oba znaki"
+  },
+  "odl": {
+   "name": "Długość odcinka (karta CKE)",
+   "tex": "|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}",
+   "note": "różnica iksów do kwadratu plus różnica igreków do kwadratu, a na końcu pierwiastek z całości"
+  },
+  "odl-os": {
+   "name": "Odcinek poziomy albo pionowy",
+   "tex": "|AB|=|x_B-x_A|\\quad\\text{albo}\\quad|y_B-y_A|",
+   "note": "gdy jedna współrzędna jest taka sama, odejmij drugie. Długość jest zawsze dodatnia"
+  },
+  "srodek": {
+   "name": "Środek odcinka (karta CKE)",
+   "tex": "x_S=\\frac{x_A+x_B}{2},\\qquad y_S=\\frac{y_A+y_B}{2}",
+   "note": "środek to **średnia**: dodaj iksy i podziel przez $2$, potem to samo z igrekami"
+  },
+  "okrag": {
+   "name": "Równanie okręgu (karta CKE)",
+   "tex": "(x-a)^2+(y-b)^2=r^2",
+   "note": "środek $S=(a,b)$, promień $r$. W nawiasach znaki są **na odwrót**, a po prawej stoi promień **do kwadratu**"
+  }
+ }
+}

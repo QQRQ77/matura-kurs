@@ -65,6 +65,8 @@ export type WierszMiejsc = {
 export type KrzywaWykresu = {
   pts?: number[][];
   gladka?: boolean;
+  /** Wielokąt: lekko pokolorowane wnętrze (ostatni punkt = pierwszy). */
+  wypelnij?: boolean;
   fn?: "kwadratowa" | "wykladnicza" | "odwrotna" | "log";
   a?: number;
   b?: number;
@@ -134,6 +136,8 @@ export type Panel = {
   sy?: number;
   krzywe?: KrzywaWykresu[];
   punkty?: { x: number; y: number; label?: string; color?: string; pusty?: boolean; poz?: "g" | "d" | "p" | "l" }[];
+  /** Panel „wykres”: okręgi (środek i promień w jednostkach osi; wymaga sy = 1). */
+  kola?: { x: number; y: number; r: number; color?: string; dash?: boolean }[];
   /** Panel „wykres”: proste pionowe (`x`) i poziome (`y`), domyślnie przerywane; od–do ogranicza ich długość. */
   linie?: { x?: number; y?: number; od?: number; do?: number; label?: string; color?: string; ciagla?: boolean }[];
   /** Panel „wykres”: zaznaczony kawałek osi x (albo osi y). */

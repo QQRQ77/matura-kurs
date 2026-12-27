@@ -107,11 +107,15 @@ export default function SzkicWykres({ p }: { p: Panel }) {
           </g>
         );
       })}
+      {p.kola?.map((q, i) => {
+        const kolor = KOL[q.color ?? "h"];
+        return <circle key={i} cx={X(q.x)} cy={Y(q.y)} r={q.r * j} fill={kolor} fillOpacity={0.08} stroke={kolor} strokeWidth={2.6} strokeDasharray={q.dash ? "7 5" : undefined} />;
+      })}
       {p.krzywe?.map((k, i) => {
         const kolor = KOL[k.color ?? "h"];
         return (
           <g key={i}>
-            <path d={sciezka(k)} fill="none" stroke={kolor} strokeWidth={2.8} strokeLinejoin="round" strokeDasharray={k.dash ? "7 5" : undefined} />
+            <path d={sciezka(k)} fill={k.wypelnij ? kolor : "none"} fillOpacity={0.12} stroke={kolor} strokeWidth={2.8} strokeLinejoin="round" strokeDasharray={k.dash ? "7 5" : undefined} />
             {konce(k).map((q, n) => <circle key={n} cx={X(q.x)} cy={Y(q.y)} r={4.2} fill={q.pelny ? kolor : "#fff"} stroke={kolor} strokeWidth={2.2} />)}
           </g>
         );

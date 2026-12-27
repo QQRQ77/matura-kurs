@@ -23,6 +23,7 @@ import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, Sred
 import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from "./Rownania";
 import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 import { CiagKroki, CiagLancuch, CiagMaszynka, CiagMnoznik, CiagSchody, CiagSuma, CiagTrzy } from "./Ciagi";
+import { GeoOdleglosc, GeoOkrag, GeoPole, GeoProstopadle, GeoRownolegle, GeoSrodek, GeoSymetria } from "./Geometria";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
@@ -112,6 +113,13 @@ export const WIDZETY: Record<string, ComponentType> = {
   "ciag-suma": CiagSuma,
   "ciag-mnoznik": CiagMnoznik,
   "ciag-trzy": CiagTrzy,
+  "geo-odleglosc": GeoOdleglosc,
+  "geo-srodek": GeoSrodek,
+  "geo-rownolegle": GeoRownolegle,
+  "geo-okrag": GeoOkrag,
+  "geo-symetria": GeoSymetria,
+  "geo-pole": GeoPole,
+  "geo-prostopadle": GeoProstopadle,
   "uklad-para": UkladPara,
   "uklad-podstawianie": UkladPodstawianie,
   "uklad-dodawanie": UkladDodawanie,
