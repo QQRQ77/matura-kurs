@@ -311,13 +311,13 @@ export function TrygPole() {
             ...(tepy ? [{ od: "D", do: "A", color: "m", dash: true }] : []),
             { od: "A", do: "B", label: `${a}`, color: "h" }, { od: "A", do: "C", label: `${b}`, color: "l", strona: tepy ? -1 : undefined },
             ...(dwa ? [{ od: "B", do: "C", color: "m", dash: true }] : []),
-            ...(prosty ? [] : [{ od: "C", do: "D", label: `h = ${pl(h, 1)}`, color: "wynik", dash: true, strona: tepy ? undefined : -1 }]),
+            ...(prosty ? [] : [{ od: "C", do: "D", label: "h", color: "wynik", dash: true, strona: tepy ? undefined : -1 }]),
           ],
           katy: [{ w: "A", od: "B", do: "C", label: kat > 135 ? undefined : `${kat}°` }],
         }}
       >
         <Wzor>P = {dwa ? "" : "½ · "}{a} · {b} · sin {kat}° ≈ {pl(dwa ? 2 * P : P, 1)}</Wzor>
-        <p>{dwa ? "Dwa trójkąty tworzą równoległobok, więc połowa znika ze wzoru." : prosty ? "Kąt prosty: sinus to 1, więc pole jest największe." : `Wysokość to ${b} · sin ${kat}° ≈ ${pl(h, 1)}.${tepy ? " Leży poza trójkątem, ale wzór działa." : ""}`}</p>
+        <p>{dwa ? "Dwa trójkąty tworzą równoległobok, więc połowa znika ze wzoru." : prosty ? "Kąt prosty: sinus to 1, więc pole jest największe." : `Wysokość h to ${b} · sin ${kat}° ≈ ${pl(h, 1)}.${tepy ? " Leży poza trójkątem, ale wzór działa." : ""}`}</p>
       </Rysunek>
     </Ramka>
   );
