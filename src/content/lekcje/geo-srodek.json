@@ -1,0 +1,5780 @@
+{
+ "schemaVersion": 1,
+ "id": "geometria-srodek",
+ "title": "Środek odcinka",
+ "module": {
+  "number": 9,
+  "title": "Geometria analityczna"
+ },
+ "estimatedMinutes": 80,
+ "ckeRequirements": [
+  "Szkoła podstawowa, X.4) znajduje środek odcinka, którego końce mają dane współrzędne",
+  "IX.3) oblicza odległość dwóch punktów w układzie współrzędnych"
+ ],
+ "examContext": "Środek odcinka przydaje się w kwadracie, równoległoboku i okręgu. Maj 2024: równoległobok za 2 punkty. Wzór na środek jest na karcie.",
+ "goals": [
+  "Znajdziesz środek odcinka.",
+  "Znajdziesz drugi koniec, gdy znasz środek.",
+  "Policzysz brakującą literę we współrzędnych.",
+  "Rozwiążesz zadanie o równoległoboku."
+ ],
+ "sections": [
+  {
+   "id": "wzor",
+   "title": "Środek to średnia",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-wzor.svg",
+     "alt": "Odcinek AB i punkt S w jego środku.",
+     "caption": "Do $A$ i do $B$ jest z $S$ tak samo daleko."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Dwie osoby stoją na ulicy, przy numerach $2$ i $8$. Chcą spotkać się w połowie drogi. Gdzie? Przy numerze $5$, bo $(2+8):2=5$.\n\n![Oś liczbowa: 2 i 8, środek 5, po 3 kroki w każdą stronę.](/rysunki/geometria/s-geo-srodek-os-1.svg \"Środek między 2 i 8 to 5.\")\n\nW układzie robisz to samo **dwa razy**. Raz z iksami, raz z igrekami.\n\n![Odcinek od (1, 1) do (7, 5) i jego środek (4, 3).](/rysunki/geometria/s-geo-srodek-uk-1.svg \"Osobno iksy, osobno igreki.\")\n\nTak wygląda to na karcie wzorów:\n\n$$\nx_S=\\frac{x_A+x_B}{2},\\qquad y_S=\\frac{y_A+y_B}{2}\n$$\n\n![Z punktów (−3, 5) i (7, −1) wychodzi środek (2, 2).](/rysunki/geometria/s-geo-srodek-kro-1.svg \"Dwie średnie i gotowe.\")",
+   "table": {
+    "headers": [
+     "Co liczysz",
+     "Jak",
+     "Przykład dla A = (1,1), B = (7,5)"
+    ],
+    "rows": [
+     [
+      "$x_S$",
+      "dodaj iksy, podziel przez $2$",
+      "$(1+7):2=4$"
+     ],
+     [
+      "$y_S$",
+      "dodaj igreki, podziel przez $2$",
+      "$(1+5):2=3$"
+     ]
+    ]
+   },
+   "widget": "geo-srodek",
+   "aiPrompts": [
+    {
+     "label": "Spotkanie w połowie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa punkty, a ja mówię, gdzie jest środek. Zacznij od liczb dodatnich, potem dodaj ujemne, na końcu takie, w których wychodzi połówka."
+    },
+    {
+     "label": "Dodaję czy odejmuję",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadawaj mi na zmianę pytania o środek i o długość odcinka. Sprawdzaj, czy nie mylę wzorów."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Przy środku liczby **dodajesz**. Przy długości odcinka **odejmujesz**. Wzory stoją na karcie obok siebie i łatwo je pomylić."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Jaki jest środek odcinka od $(2,\\ 4)$ do $(6,\\ 10)$?",
+     "options": [
+      "$(2,\\ 3)$",
+      "$(8,\\ 14)$",
+      "$(4,\\ 7)$",
+      "$(7,\\ 4)$"
+     ],
+     "answer": 2,
+     "explanation": "$(2+6):2=4$ oraz $(4+10):2=7$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Jaki jest środek odcinka od $(-5,\\ 1)$ do $(1,\\ 1)$?",
+     "options": [
+      "$(3,\\ 0)$",
+      "$(-2,\\ 1)$",
+      "$(-3,\\ 1)$",
+      "$(2,\\ 1)$"
+     ],
+     "answer": 1,
+     "explanation": "$(-5+1):2=-2$. Igreki są równe, więc środek ma ten sam."
+    },
+    {
+     "id": "q1-3",
+     "question": "Który punkt jest środkiem odcinka $AB$?",
+     "sketch": {
+      "alt": "Odcinek od A = (−1, 4) do B = (3, 0)",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -2,
+         4
+        ],
+        "y": [
+         -1,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -1,
+            4
+           ],
+           [
+            3,
+            0
+           ]
+          ],
+          "konce": "--",
+          "color": "h"
+         }
+        ],
+        "punkty": [
+         {
+          "x": -1,
+          "y": 4,
+          "label": "A",
+          "poz": "g"
+         },
+         {
+          "x": 3,
+          "y": 0,
+          "label": "B",
+          "poz": "d"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(1,\\ 2)$",
+      "$(2,\\ 1)$",
+      "$(3,\\ 1)$",
+      "$(2,\\ 4)$"
+     ],
+     "answer": 0,
+     "explanation": "$(-1+3):2=1$ oraz $(4+0):2=2$."
+    }
+   ]
+  },
+  {
+   "id": "drugi-koniec",
+   "title": "Znasz środek, szukasz końca",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-drugi-koniec.svg",
+     "alt": "Punkt A, środek S i szukany punkt B po drugiej stronie.",
+     "caption": "Droga od $S$ do $B$ jest taka sama jak od $A$ do $S$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Skaczesz z kamienia $A$ na kamień $S$. Potem robisz **drugi taki sam skok**. Lądujesz w $B$.\n\n![Punkty A = (−2, 1), S = (1, 3), B = (4, 5) i dwa jednakowe schodki.](/rysunki/geometria/s-geo-srodek-sko-1.svg \"Zrób drugi raz ten sam krok.\")\n\nPolicz, jak zmieniają się współrzędne od $A$ do $S$. Dodaj tę samą zmianę jeszcze raz.\n\n![Od A = (4, −1) przez S = (1, 3) do B = (−2, 7).](/rysunki/geometria/s-geo-srodek-kr2-1.svg \"Od A do S, potem jeszcze raz tyle samo.\")\n\n**Sprawdzenie.** Środek między $A=(4,\\ -1)$ i $B=(-2,\\ 7)$ to $\\left(\\frac{4-2}{2},\\ \\frac{-1+7}{2}\\right)=(1,\\ 3)$. Zgadza się.",
+   "table": {
+    "headers": [
+     "Współrzędna",
+     "Od A do S",
+     "Od S do B"
+    ],
+    "rows": [
+     [
+      "$x$",
+      "z $4$ na $1$, czyli $-3$",
+      "z $1$ na $-2$"
+     ],
+     [
+      "$y$",
+      "z $-1$ na $3$, czyli $+4$",
+      "z $3$ na $7$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Drugi skok",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi punkt A i środek S. Ja podaję B i sprawdzam wynik średnią. Mieszaj liczby dodatnie i ujemne."
+    },
+    {
+     "label": "Co mam, czego szukam",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi krótkie zadania o środku. Ja najpierw tylko mówię, czy szukam środka, czy końca. Dopiero potem liczę."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Gdy znasz **środek**, nie licz średniej. Od końca idź do środka i zrób **drugi taki sam krok**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$A=(1,\\ 2)$, środek $S=(4,\\ 3)$. Gdzie jest $B$?",
+     "options": [
+      "$(2{,}5,\\ 2{,}5)$",
+      "$(5,\\ 5)$",
+      "$(3,\\ 1)$",
+      "$(7,\\ 4)$"
+     ],
+     "answer": 3,
+     "explanation": "Krok to $+3$ i $+1$. Drugi raz: $4+3=7$ i $3+1=4$."
+    },
+    {
+     "id": "q2-2",
+     "question": "$A=(5,\\ 0)$, środek $S=(0,\\ 0)$. Gdzie jest $B$?",
+     "options": [
+      "$(5,\\ 0)$",
+      "$(-5,\\ 0)$",
+      "$(2{,}5,\\ 0)$",
+      "$(0,\\ -5)$"
+     ],
+     "answer": 1,
+     "explanation": "Krok to $-5$, więc drugi raz: $0-5=-5$."
+    },
+    {
+     "id": "q2-3",
+     "question": "$x_A=-2$, $x_S=3$. Ile wynosi $x_B$?",
+     "options": [
+      "$5$",
+      "$8$",
+      "$\\frac12$",
+      "$1$"
+     ],
+     "answer": 1,
+     "explanation": "Od $-2$ do $3$ jest $+5$. Dalej: $3+5=8$."
+    }
+   ]
+  },
+  {
+   "id": "litera",
+   "title": "Litera we współrzędnych",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-litera.svg",
+     "alt": "Przepis w czterech krokach: średnia, równanie, razy 2, sama litera.",
+     "caption": "Zwykłe równanie z jedną literą."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W arkuszu punkt bywa zakryty literą: $L=(b,\\ 2)$. To tylko puste miejsce na liczbę.\n\nZapisz średnią i przyrównaj ją do tego, co znasz.\n\n![Równanie: 4 plus b przez 2 równa się −3, więc b = −10.](/rysunki/geometria/s-geo-srodek-row-1.svg \"Zapisz średnią i rozwiąż równanie.\")\n\nDwie litery? Zrób to samo dwa razy. Iksy i igreki **nie mieszają się**.\n\n![Z punktu M = (3, 4) wychodzą dwa równania: jedno na a, drugie na b.](/rysunki/geometria/s-geo-srodek-dwa-1.svg \"Dwie litery to dwa osobne równania.\")\n\nTu $a=6-7=-1$ i $b=8-6=2$.",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Co z niego wynika"
+    ],
+    "rows": [
+     [
+      "$\\frac{4+b}{2}=-3$",
+      "$4+b=-6$, więc $b=-10$"
+     ],
+     [
+      "$\\frac{a+7}{2}=3$",
+      "$a+7=6$, więc $a=-1$"
+     ],
+     [
+      "$\\frac{6+b}{2}=4$",
+      "$6+b=8$, więc $b=2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zakryta liczba",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zakrywaj literą jedną współrzędną końca odcinka i podawaj środek. Ja zapisuję równanie i je rozwiązuję. Sprawdzaj każdy krok."
+    },
+    {
+     "label": "Skok zamiast równania",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi, że zadanie z literą da się też zrobić „drugim skokiem”, bez równania. Porównaj obie drogi na jednym przykładzie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Najpierw pomnóż **obie strony przez $2$**. Dopiero potem przenoś liczby."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Środek ma pierwszą liczbę $5$. Końce mają $2$ i $c$. Które równanie jest dobre?",
+     "options": [
+      "$2+c=5$",
+      "$\\frac{2-c}{2}=5$",
+      "$\\frac{5+c}{2}=2$",
+      "$\\frac{2+c}{2}=5$"
+     ],
+     "answer": 3,
+     "explanation": "Średnia liczb $2$ i $c$ ma być równa $5$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$\\frac{a-4}{2}=1$. Ile wynosi $a$?",
+     "options": [
+      "$5$",
+      "$-2$",
+      "$6$",
+      "$-3$"
+     ],
+     "answer": 2,
+     "explanation": "$a-4=2$, więc $a=6$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$A=(a,\\ 1)$, $B=(3,\\ 5)$, środek to $(0,\\ 3)$. Ile wynosi $a$?",
+     "options": [
+      "$3$",
+      "$-3$",
+      "$0$",
+      "$-6$"
+     ],
+     "answer": 1,
+     "explanation": "$a+3=0$, więc $a=-3$."
+    }
+   ]
+  },
+  {
+   "id": "rownoleglobok",
+   "title": "Równoległobok i jego przekątne",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-rownoleglobok.svg",
+     "alt": "Równoległobok ABCD i punkt P, w którym przecinają się przekątne.",
+     "caption": "$P$ jest w połowie obu przekątnych."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Równoległobok** to czworokąt, w którym boki naprzeciw siebie są równoległe. Wygląda jak przekrzywiony prostokąt.\n\nMa ważną cechę. Jego przekątne przecinają się **dokładnie w połowie**.\n\n![Równoległobok ABCD z przekątnymi przecinającymi się w punkcie P.](/rysunki/geometria/s-geo-srodek-rb-1.svg \"Przekątne przecinają się w połowie.\")\n\nDlatego z wierzchołka $A$ i punktu $P$ znajdziesz $C$. To znowu „drugi skok”.\n\n![Z A i P wychodzi C = (8, 6), a potem długość BC = 2 pierwiastki z 10.](/rysunki/geometria/s-geo-srodek-rk-1.svg \"Najpierw wierzchołek, potem długość.\")\n\nTakie zadanie było w maju 2024 za $2$ punkty. Punkt za $C$ dostajesz nawet wtedy, gdy nie policzysz długości.",
+   "table": {
+    "headers": [
+     "Szukasz",
+     "Idziesz"
+    ],
+    "rows": [
+     [
+      "$C$",
+      "z $A$ do $P$ i drugi raz to samo"
+     ],
+     [
+      "$D$",
+      "z $B$ do $P$ i drugi raz to samo"
+     ],
+     [
+      "długości boku",
+      "wzór na długość odcinka"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zadanie jak na maturze",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie o równoległoboku: dane A, B i punkt przecięcia przekątnych. Oceń moje rozwiązanie jak egzaminator, za 2 punkty."
+    },
+    {
+     "label": "Narysuj to",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi równoległoboki współrzędnymi. Ja szkicuję i podaję brakujący wierzchołek."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W równoległoboku (też w prostokącie, rombie i kwadracie) przekątne przecinają się **w połowie**. Nie ma tego na karcie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$A=(0,\\ 0)$, a przekątne przecinają się w $P=(3,\\ 2)$. Gdzie jest $C$?",
+     "options": [
+      "$(6,\\ 4)$",
+      "$(1{,}5,\\ 1)$",
+      "$(3,\\ 2)$",
+      "$(-3,\\ -2)$"
+     ],
+     "answer": 0,
+     "explanation": "Drugi taki sam krok: $3+3=6$, $2+2=4$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Znasz $B$ i $P$. Który wierzchołek od razu znajdziesz?",
+     "sketch": {
+      "alt": "Równoległobok ABCD",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         6
+        ],
+        "y": [
+         -2,
+         5
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -3,
+            -1
+           ],
+           [
+            3,
+            0
+           ],
+           [
+            5,
+            4
+           ],
+           [
+            -1,
+            3
+           ],
+           [
+            -3,
+            -1
+           ]
+          ],
+          "konce": "--",
+          "color": "h",
+          "wypelnij": true
+         },
+         {
+          "pts": [
+           [
+            3,
+            0
+           ],
+           [
+            -1,
+            3
+           ]
+          ],
+          "konce": "--",
+          "color": "kat",
+          "dash": true
+         }
+        ],
+        "punkty": [
+         {
+          "x": -3,
+          "y": -1,
+          "label": "A",
+          "poz": "d"
+         },
+         {
+          "x": 3,
+          "y": 0,
+          "label": "B",
+          "poz": "d"
+         },
+         {
+          "x": 5,
+          "y": 4,
+          "label": "C",
+          "poz": "g"
+         },
+         {
+          "x": -1,
+          "y": 3,
+          "label": "D",
+          "poz": "g"
+         },
+         {
+          "x": 1,
+          "y": 1.5,
+          "label": "P",
+          "color": "wynik",
+          "poz": "g"
+         }
+        ],
+        "bezLiczb": true
+       }
+      ]
+     },
+     "options": [
+      "$A$",
+      "$C$",
+      "$D$",
+      "żaden"
+     ],
+     "answer": 2,
+     "explanation": "$P$ jest środkiem przekątnej $BD$."
+    },
+    {
+     "id": "q4-3",
+     "question": "W jakim czworokącie przekątne **nie muszą** przecinać się w połowie?",
+     "options": [
+      "w kwadracie",
+      "w rombie",
+      "w trapezie",
+      "w prostokącie"
+     ],
+     "answer": 2,
+     "explanation": "Kwadrat, romb i prostokąt to też równoległoboki. Trapez zwykle nie."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: spotkania, huśtawka i okrąg",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-ciekawostki.svg",
+     "alt": "Ania w (−4, 1), Olek w (4, 5), lodziarnia w środku (0, 3).",
+     "caption": "Sprawiedliwe miejsce na lody: dokładnie w połowie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Spotkanie w połowie drogi.** Ania i Olek chcą iść tak samo daleko. Mapa podaje im współrzędne domów. Środek liczą średnią.\n\n![Deska huśtawki podparta w środku, na końcach dwie osoby.](/rysunki/geometria/s-geo-srodek-hus-1.svg \"Huśtawka: podpórka stoi w środku deski.\")\n\n**Obrót zdjęcia.** Gdy obracasz zdjęcie w telefonie, program najpierw szuka jego środka. Bierze dwa rogi i liczy średnie.\n\n**Okrąg.** Średnica to odcinek przez cały okrąg. Jej środek to środek okręgu. Wrócimy do tego w lekcji o okręgu.",
+   "aiPrompts": [
+    {
+     "label": "Lody w połowie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Układaj mi zadania o spotkaniach na mapie z kratkami. Ja podaję miejsce spotkania i drogę każdej osoby."
+    },
+    {
+     "label": "Trzy osoby",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zaciekaw mnie: jak znaleźć punkt „pośrodku” trzech osób? Wytłumacz prosto, że wystarczy średnia z trzech liczb."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Dom Ani: $(-2,\\ 3)$. Dom Olka: $(6,\\ 3)$. Gdzie jest połowa drogi?",
+     "options": [
+      "$(2,\\ 3)$",
+      "$(4,\\ 3)$",
+      "$(4,\\ 6)$",
+      "$(8,\\ 0)$"
+     ],
+     "answer": 0,
+     "explanation": "$(-2+6):2=2$, a igreki są równe."
+    },
+    {
+     "id": "q5-2",
+     "question": "Średnica okręgu ma końce $(1,\\ 0)$ i $(1,\\ 8)$. Gdzie jest środek okręgu?",
+     "options": [
+      "$(0,\\ 4)$",
+      "$(1,\\ 8)$",
+      "$(2,\\ 8)$",
+      "$(1,\\ 4)$"
+     ],
+     "answer": 3,
+     "explanation": "Środek średnicy to środek okręgu."
+    },
+    {
+     "id": "q5-3",
+     "question": "Lewy dolny róg zdjęcia to $(0,\\ 0)$, prawy górny to $(12,\\ 8)$. Gdzie jest środek zdjęcia?",
+     "options": [
+      "$(12,\\ 4)$",
+      "$(8,\\ 12)$",
+      "$(6,\\ 4)$",
+      "$(4,\\ 6)$"
+     ],
+     "answer": 2,
+     "explanation": "Połowa szerokości i połowa wysokości."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-srodek-pulapki.svg",
+     "alt": "Odcinek AB i środek S = (−1, 1).",
+     "caption": "Zerknij na szkic: czy $S$ naprawdę leży między $A$ i $B$?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 7 minus 1 przez 2. Dobrze: 7 plus 1 przez 2. Część 1 z 2.](/rysunki/geometria/s-geo-srodek-z1-1.svg \"Środek między 1 i 7.\")![Źle: 7 minus 1 przez 2. Dobrze: 7 plus 1 przez 2. Część 2 z 2.](/rysunki/geometria/s-geo-srodek-z1-2.svg)\n\n![Źle: wynik 4. Dobrze: wynik −2. Część 1 z 2.](/rysunki/geometria/s-geo-srodek-z2-1.svg \"Uważaj na liczby ujemne.\")![Źle: wynik 4. Dobrze: wynik −2. Część 2 z 2.](/rysunki/geometria/s-geo-srodek-z2-2.svg)\n\n1. **Odejmowanie zamiast dodawania.** Środek to suma przez $2$.\n2. **Średnia zamiast drugiego skoku.** Gdy $S$ jest środkiem, a szukasz $B$, średnia z $A$ i $S$ da zły punkt.\n3. **Pomieszane współrzędne.** Iksy tylko z iksami, igreki tylko z igrekami.\n4. **Brak dzielenia.** $(8,\\ 6)$ to jeszcze nie środek. Podziel obie liczby przez $2$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$S=(1+7,\\ 1+5)$",
+      "$S=(4,\\ 3)$",
+      "brakowało dzielenia przez $2$"
+     ],
+     [
+      "$A=(1,2),S=(4,3)$, więc $B=(2{,}5;\\ 2{,}5)$",
+      "$B=(7,\\ 4)$",
+      "$S$ jest już w środku"
+     ],
+     [
+      "$\\frac{4+b}{2}=-3$, więc $4+b=-3$",
+      "$4+b=-6$",
+      "mnożysz obie strony"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania o środku odcinka z jednym błędem. Ja mówię, co jest źle i poprawiam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: środek odcinka w układzie współrzędnych, drugi koniec odcinka, przekątne równoległoboku. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: środek, drugi koniec, litera w jednej współrzędnej, dwie litery, równoległobok, środek z ułamkiem."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Środek odcinka od $(-3,\\ 2)$ do $(3,\\ -2)$ to",
+     "options": [
+      "$(-3,\\ 2)$",
+      "$(0,\\ 0)$",
+      "$(3,\\ 2)$",
+      "$(6,\\ -4)$"
+     ],
+     "answer": 1,
+     "explanation": "$-3+3=0$ i $2-2=0$."
+    },
+    {
+     "id": "q6-2",
+     "question": "$S$ jest środkiem $AB$. Znasz $A$ i $S$. Co robisz?",
+     "options": [
+      "średnią z $A$ i $S$",
+      "odległość $AS$",
+      "dodaję $A$ i $S$",
+      "drugi taki sam krok"
+     ],
+     "answer": 3,
+     "explanation": "Średnia byłaby dobra, gdybyś szukał środka."
+    },
+    {
+     "id": "q6-3",
+     "question": "$(1+4):2$ to",
+     "options": [
+      "$2$",
+      "$3$",
+      "$1{,}5$",
+      "$2{,}5$"
+     ],
+     "answer": 3,
+     "explanation": "Środek może mieć połówkę. To nie jest błąd."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Środek odcinka",
+   "problem": "W układzie współrzędnych dane są punkty $A=(-2,\\ 5)$ i $B=(6,\\ 1)$. Wyznacz środek $S$ odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-2+6}{2}=\\frac{4}{2}=2$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{5+1}{2}=\\frac{6}{2}=3$"
+    }
+   ],
+   "answer": "$S=(2,\\ 3)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 5), B = (6, 1), S = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       7
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          5
+         ],
+         [
+          6,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 5,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "S",
+        "color": "wynik",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Środek z połówką",
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ -3)$ i $B=(4,\\ 7)$. Wyznacz środek $S$ odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{1+4}{2}=\\frac{5}{2}$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{-3+7}{2}=\\frac{4}{2}=2$"
+    }
+   ],
+   "answer": "$S=\\left(\\frac52,\\ 2\\right)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, −3), B = (4, 7), S = (2,5, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          -3
+         ],
+         [
+          4,
+          7
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 7,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 2.5,
+        "y": 2,
+        "label": "S",
+        "color": "wynik",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Drugi koniec",
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ -4)$ i $S=(3,\\ 2)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "steps": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "work": "$x_B=3+4=7$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $6$. Robimy drugi raz to samo.",
+     "work": "$y_B=2+6=8$"
+    }
+   ],
+   "answer": "$B=(7,\\ 8)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, −4), S = (3, 2), B = (7, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -5,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -4
+         ],
+         [
+          7,
+          8
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -4,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 2,
+        "label": "S",
+        "color": "wynik",
+        "poz": "p"
+       },
+       {
+        "x": 7,
+        "y": 8,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Litera w jednej współrzędnej",
+   "problem": "W układzie współrzędnych punkty $K=(6,\\ -3)$ i $L=(b,\\ 5)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $-2$. Oblicz $b$.",
+   "steps": [
+    {
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "work": "$\\frac{6+b}{2}=-2$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$.",
+     "work": "$6+b=-4$"
+    },
+    {
+     "explain": "Zostawiamy samą literę.",
+     "work": "$b=-4-6=-10$"
+    }
+   ],
+   "answer": "$-10$",
+   "sketch": {
+    "alt": "Punkt K = (6, −3). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -12,
+       8
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 6,
+        "y": -3,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": -2,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Dwie litery",
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ 5)$ oraz $B=(9,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(2,\\ 3)$. Oblicz $a$ i $b$.",
+   "steps": [
+    {
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "work": "$\\frac{a+9}{2}=2$, więc $a=4-9=-5$"
+    },
+    {
+     "explain": "To samo z igrekami.",
+     "work": "$\\frac{5+b}{2}=3$, więc $b=6-5=1$"
+    }
+   ],
+   "answer": "$a=-5$ i $b=1$",
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       10
+      ],
+      "y": [
+       -2,
+       6
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 2,
+        "y": 3,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Równoległobok",
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-3,\\ 1)$ i $B=(5,\\ -1)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(3,\\ 3)$. Oblicz długość boku $BC$.",
+   "steps": [
+    {
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "work": "$C=(3+6,\\ 3+2)=(9,\\ 5)$"
+    },
+    {
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "work": "$4^2+6^2=52$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|BC|=\\sqrt{52}=2\\sqrt{13}$"
+    }
+   ],
+   "answer": "$2\\sqrt{13}$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 1), B = (5, −1), C = (9, 5), D = (1, 7), P = (3, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       10
+      ],
+      "y": [
+       -2,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          1
+         ],
+         [
+          5,
+          -1
+         ],
+         [
+          9,
+          5
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          -3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       },
+       {
+        "pts": [
+         [
+          -3,
+          1
+         ],
+         [
+          9,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          5,
+          -1
+         ],
+         [
+          1,
+          7
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 5,
+        "y": -1,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 9,
+        "y": 5,
+        "label": "C",
+        "poz": "p"
+       },
+       {
+        "x": 1,
+        "y": 7,
+        "label": "D",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": 3,
+        "label": "P",
+        "color": "wynik",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Od wierzchołka do środka boku",
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-1,\\ 1)$, $B=(7,\\ 1)$ i $C=(3,\\ 6)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "steps": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{-1+7}{2},\\ \\frac{1+1}{2}\\right)=(3,\\ 1)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$0^2+(-5)^2=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{25}=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 1), B = (7, 1), C = (3, 6), M = (3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          1
+         ],
+         [
+          7,
+          1
+         ],
+         [
+          3,
+          6
+         ],
+         [
+          -1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       },
+       {
+        "pts": [
+         [
+          3,
+          6
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "wynik",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 7,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 3,
+        "y": 6,
+        "label": "C",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": 1,
+        "label": "M",
+        "color": "wynik",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(3,\\ 1)$ i $L=(c,\\ 7)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $4$. Oblicz $c$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie: $\\frac{3+c}{2}=4$. Mnożymy obie strony przez $2$: $3+c=8$. Zostawiamy samą literę: $c=8-3=5$.",
+   "sketch": {
+    "alt": "Punkt K = (3, 1). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 1,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 4,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(4,\\ 6)$ i $B=(10,\\ 2)$. Wyznacz środek $S$ odcinka $AB$.",
+   "options": {
+    "A": "$(14,\\ 8)$",
+    "B": "$(7,\\ 4)$",
+    "C": "$(3,\\ -2)$",
+    "D": "$(4,\\ 7)$"
+   },
+   "answer": "B",
+   "explanation": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$: $x_S=\\frac{4+10}{2}=\\frac{14}{2}=7$. Druga współrzędna: igreki dodajemy i dzielimy przez $2$: $y_S=\\frac{6+2}{2}=\\frac{8}{2}=4$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, 6), B = (10, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       11
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          4,
+          6
+         ],
+         [
+          10,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 10,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-7,\\ 3)$ i $B=(1,\\ -5)$. Wyznacz środek $S$ odcinka $AB$.",
+   "options": {
+    "A": "$(-3,\\ -1)$",
+    "B": "$(-6,\\ -2)$",
+    "C": "$(4,\\ -4)$",
+    "D": "$(-1,\\ -3)$"
+   },
+   "answer": "A",
+   "explanation": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$: $x_S=\\frac{-7+1}{2}=\\frac{-6}{2}=-3$. Druga współrzędna: igreki dodajemy i dzielimy przez $2$: $y_S=\\frac{3-5}{2}=\\frac{-2}{2}=-1$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−7, 3), B = (1, −5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       2
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -7,
+          3
+         ],
+         [
+          1,
+          -5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -7,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": -5,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(0,\\ 5)$ i $B=(3,\\ 2)$. Wyznacz środek $S$ odcinka $AB$.",
+   "options": {
+    "A": "$(3,\\ 7)$",
+    "B": "$\\left(\\frac32,\\ -\\frac32\\right)$",
+    "C": "$\\left(\\frac72,\\ \\frac32\\right)$",
+    "D": "$\\left(\\frac32,\\ \\frac72\\right)$"
+   },
+   "answer": "D",
+   "explanation": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$: $x_S=\\frac{0+3}{2}=\\frac{3}{2}$. Druga współrzędna: igreki dodajemy i dzielimy przez $2$: $y_S=\\frac{5+2}{2}=\\frac{7}{2}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 5), B = (3, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          5
+         ],
+         [
+          3,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ -5)$ i $S=(4,\\ 1)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "options": {
+    "A": "$\\left(\\frac12,\\ -2\\right)$",
+    "B": "$(7,\\ 6)$",
+    "C": "$(11,\\ 7)$",
+    "D": "$(1,\\ -4)$"
+   },
+   "answer": "C",
+   "explanation": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $7$. Robimy drugi raz to samo: $x_B=4+7=11$. Druga współrzędna. Od $A$ do $S$ zmienia się o $6$. Robimy drugi raz to samo: $y_B=1+6=7$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, −5), S = (4, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       5
+      ],
+      "y": [
+       -6,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          -5
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": -5,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2023 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(6,\\ 2)$ i $S=(2,\\ 3)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "options": {
+    "A": "$(-2,\\ 4)$",
+    "B": "$\\left(4,\\ \\frac52\\right)$",
+    "C": "$(-4,\\ 1)$",
+    "D": "$(8,\\ 5)$"
+   },
+   "answer": "A",
+   "explanation": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $-4$. Robimy drugi raz to samo: $x_B=2-4=-2$. Druga współrzędna. Od $A$ do $S$ zmienia się o $1$. Robimy drugi raz to samo: $y_B=3+1=4$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (6, 2), S = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          6,
+          2
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 2,
+        "label": "A",
+        "poz": "p"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "S",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $K=(0,\\ -4)$ i $M=(-3,\\ 0)$. Punkt $M$ jest środkiem odcinka $KL$. Wyznacz współrzędne punktu $L$.",
+   "options": {
+    "A": "$(-6,\\ 4)$",
+    "B": "$\\left(-\\frac32,\\ -2\\right)$",
+    "C": "$(-3,\\ 4)$",
+    "D": "$(-3,\\ -4)$"
+   },
+   "answer": "A",
+   "explanation": "Pierwsza współrzędna. Od $K$ do $M$ zmienia się o $-3$. Robimy drugi raz to samo: $x_L=-3-3=-6$. Druga współrzędna. Od $K$ do $M$ zmienia się o $4$. Robimy drugi raz to samo: $y_L=0+4=4$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: K = (0, −4), M = (−3, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       1
+      ],
+      "y": [
+       -5,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          -4
+         ],
+         [
+          -3,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": -4,
+        "label": "K",
+        "poz": "d"
+       },
+       {
+        "x": -3,
+        "y": 0,
+        "label": "M",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(-8,\\ 2)$ i $L=(b,\\ 6)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $-5$. Oblicz $b$.",
+   "answer": -2,
+   "answerLatex": "$-2$",
+   "explanation": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie: $\\frac{-8+b}{2}=-5$. Mnożymy obie strony przez $2$: $-8+b=-10$. Zostawiamy samą literę: $b=-10+8=-2$.",
+   "sketch": {
+    "alt": "Punkt K = (−8, 2). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -9,
+       1
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "punkty": [
+       {
+        "x": -8,
+        "y": 2,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": -5,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ 4)$ oraz $B=(-5,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(-1,\\ 6)$. Oblicz $a$ i $b$.",
+   "options": {
+    "A": "$a=4$ i $b=2$",
+    "B": "$a=8$ i $b=3$",
+    "C": "$a=3$ i $b=8$",
+    "D": "$a=-3$ i $b=5$"
+   },
+   "answer": "C",
+   "explanation": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy: $\\frac{a-5}{2}=-1$, więc $a=-2+5=3$. To samo z igrekami: $\\frac{4+b}{2}=6$, więc $b=12-4=8$.",
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       4
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 6,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ -2)$ oraz $B=(8,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(3,\\ 1)$. Oblicz $a$ i $b$.",
+   "options": {
+    "A": "$a=-5$ i $b=3$",
+    "B": "$a=-2$ i $b=4$",
+    "C": "$a=4$ i $b=-2$",
+    "D": "$a=\\frac{11}{2}$ i $b=-\\frac12$"
+   },
+   "answer": "B",
+   "explanation": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy: $\\frac{a+8}{2}=3$, więc $a=6-8=-2$. To samo z igrekami: $\\frac{-2+b}{2}=1$, więc $b=2+2=4$.",
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       9
+      ],
+      "y": [
+       -3,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 1,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(1,\\ 1)$ i $B=(6,\\ 2)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(5,\\ 4)$. Wyznacz współrzędne wierzchołka $C$.",
+   "options": {
+    "A": "$(9,\\ 7)$",
+    "B": "$\\left(3,\\ \\frac52\\right)$",
+    "C": "$(4,\\ 3)$",
+    "D": "$(6,\\ 5)$"
+   },
+   "answer": "A",
+   "explanation": "Pierwsza współrzędna. Od $A$ do $P$ zmienia się o $4$. Robimy drugi raz to samo: $x_C=5+4=9$. Druga współrzędna. Od $A$ do $P$ zmienia się o $3$. Robimy drugi raz to samo: $y_C=4+3=7$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 1), B = (6, 2), P = (5, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       10
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          6,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 2,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 5,
+        "y": 4,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-2,\\ 0)$ i $B=(4,\\ 1)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(2,\\ 3)$. Wyznacz współrzędne wierzchołka $D$.",
+   "options": {
+    "A": "$(3,\\ 2)$",
+    "B": "$(-2,\\ 2)$",
+    "C": "$(6,\\ 4)$",
+    "D": "$(0,\\ 5)$"
+   },
+   "answer": "D",
+   "explanation": "Pierwsza współrzędna. Od $B$ do $P$ zmienia się o $-2$. Robimy drugi raz to samo: $x_D=2-2=0$. Druga współrzędna. Od $B$ do $P$ zmienia się o $2$. Robimy drugi raz to samo: $y_D=3+2=5$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 0), B = (4, 1), P = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       7
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          0
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 0,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(0,\\ 0)$, $B=(8,\\ 0)$ i $C=(1,\\ 4)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Najpierw środek boku $AB$: dwie średnie: $M=\\left(\\frac{0+8}{2},\\ \\frac{0+0}{2}\\right)=(4,\\ 0)$. Różnice współrzędnych $C$ i $M$: kwadraty i suma: $3^2+(-4)^2=25$. Wyciągamy pierwiastek: $|CM|=\\sqrt{25}=5$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 0), B = (8, 0), C = (1, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       9
+      ],
+      "y": [
+       -1,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          8,
+          0
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          0,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 8,
+        "y": 0,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 1,
+        "y": 4,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-1,\\ 2)$ i $B=(6,\\ 3)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(4,\\ 5)$. Oblicz długość boku $BC$.",
+   "options": {
+    "A": "$34$",
+    "B": "$\\sqrt{34}$",
+    "C": "$8$",
+    "D": "$4$"
+   },
+   "answer": "B",
+   "explanation": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo: $C=(4+5,\\ 5+3)=(9,\\ 8)$. Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę: $3^2+5^2=34$. Wyciągamy pierwiastek: $|BC|=\\sqrt{34}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 2), B = (6, 3), P = (4, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       10
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          2
+         ],
+         [
+          6,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 4,
+        "y": 5,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-2,\\ 2)$, $B=(4,\\ 4)$ i $C=(3,\\ -1)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "options": {
+    "A": "$20$",
+    "B": "$2\\sqrt{5}$",
+    "C": "$6$",
+    "D": "$2\\sqrt{3}$"
+   },
+   "answer": "B",
+   "explanation": "Najpierw środek boku $AB$: dwie średnie: $M=\\left(\\frac{-2+4}{2},\\ \\frac{2+4}{2}\\right)=(1,\\ 3)$. Różnice współrzędnych $C$ i $M$: kwadraty i suma: $(-2)^2+4^2=20$. Wyciągamy pierwiastek: $|CM|=\\sqrt{20}=2\\sqrt{5}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 2), B = (4, 4), C = (3, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -2,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          2
+         ],
+         [
+          4,
+          4
+         ],
+         [
+          3,
+          -1
+         ],
+         [
+          -2,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": 4,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": -1,
+        "label": "C",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(5,\\ -2)$ i $S=(1,\\ 1)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $-4$. Robimy drugi raz to samo.",
+     "work": "$x_B=1-4=-3$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "work": "$y_B=1+3=4$"
+    }
+   ],
+   "answer": "$B=(-3,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=1-4=-3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(-3,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $-4$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, −2), S = (1, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -3,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          5,
+          -2
+         ],
+         [
+          1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(0,\\ 5)$ i $B=(9,\\ 1)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(6,\\ 6)$. Oblicz długość boku $BC$.",
+   "solution": [
+    {
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "work": "$C=(6+6,\\ 6+1)=(12,\\ 7)$"
+    },
+    {
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "work": "$3^2+6^2=45$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|BC|=\\sqrt{45}=3\\sqrt{5}$"
+    }
+   ],
+   "answer": "$3\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3^2+6^2=45$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $C$?",
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3,\\ 11)$"
+      },
+      {
+       "text": "$(12,\\ 7)$"
+      },
+      {
+       "text": "$(6,\\ 1)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $|BC|^2$?",
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$45$"
+      },
+      {
+       "text": "$3\\sqrt{5}$"
+      },
+      {
+       "text": "$9$"
+      },
+      {
+       "text": "$3\\sqrt{3}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 5), B = (9, 1), P = (6, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       13
+      ],
+      "y": [
+       -1,
+       12
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          5
+         ],
+         [
+          9,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 5,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 9,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 6,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(1,\\ -2)$, $B=(5,\\ 4)$ i $C=(-2,\\ 5)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{1+5}{2},\\ \\frac{-2+4}{2}\\right)=(3,\\ 1)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$5^2+(-4)^2=41$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{41}$"
+    }
+   ],
+   "answer": "$\\sqrt{41}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5^2+(-4)^2=41$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\sqrt{41}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $M$?",
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3,\\ 1)$"
+      },
+      {
+       "text": "$(6,\\ 2)$"
+      },
+      {
+       "text": "$(4,\\ 0)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $|CM|^2$?",
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 41
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{41}$"
+      },
+      {
+       "text": "$41$"
+      },
+      {
+       "text": "$9$"
+      },
+      {
+       "text": "$3$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, −2), B = (5, 4), C = (−2, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       6
+      ],
+      "y": [
+       -3,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          -2
+         ],
+         [
+          5,
+          4
+         ],
+         [
+          -2,
+          5
+         ],
+         [
+          1,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 4,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": -2,
+        "y": 5,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(3,\\ 8)$ i $B=(9,\\ -2)$. Wyznacz środek $S$ odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{3+9}{2}=\\frac{12}{2}=6$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{8-2}{2}=\\frac{6}{2}=3$"
+    }
+   ],
+   "answer": "$S=(6,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{3+9}{2}=\\frac{12}{2}=6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(6,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 8), B = (9, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       10
+      ],
+      "y": [
+       -3,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          8
+         ],
+         [
+          9,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 8,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 9,
+        "y": -2,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-6,\\ -1)$ i $B=(2,\\ 5)$. Wyznacz środek $S$ odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-6+2}{2}=\\frac{-4}{2}=-2$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{-1+5}{2}=\\frac{4}{2}=2$"
+    }
+   ],
+   "answer": "$S=(-2,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{-6+2}{2}=\\frac{-4}{2}=-2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(-2,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, −1), B = (2, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       3
+      ],
+      "y": [
+       -2,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          -1
+         ],
+         [
+          2,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": -1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(5,\\ 5)$ i $B=(0,\\ -3)$. Wyznacz środek $S$ odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{5+0}{2}=\\frac{5}{2}$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{5-3}{2}=\\frac{2}{2}=1$"
+    }
+   ],
+   "answer": "$S=\\left(\\frac52,\\ 1\\right)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{5+0}{2}=\\frac{5}{2}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=\\left(\\frac52,\\ 1\\right)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2.5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, 5), B = (0, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          5,
+          5
+         ],
+         [
+          0,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 0,
+        "y": -3,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $K=(-4,\\ 7)$ i $L=(-10,\\ 1)$. Wyznacz środek $S$ odcinka $KL$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-4-10}{2}=\\frac{-14}{2}=-7$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{7+1}{2}=\\frac{8}{2}=4$"
+    }
+   ],
+   "answer": "$S=(-7,\\ 4)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{-4-10}{2}=\\frac{-14}{2}=-7$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(-7,\\ 4)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -7
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: K = (−4, 7), L = (−10, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -11,
+       1
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          7
+         ],
+         [
+          -10,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 7,
+        "label": "K",
+        "poz": "g"
+       },
+       {
+        "x": -10,
+        "y": 1,
+        "label": "L",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(12,\\ -3)$ i $B=(4,\\ 9)$. Wyznacz środek $S$ odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{12+4}{2}=\\frac{16}{2}=8$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{-3+9}{2}=\\frac{6}{2}=3$"
+    }
+   ],
+   "answer": "$S=(8,\\ 3)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{12+4}{2}=\\frac{16}{2}=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=(8,\\ 3)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (12, −3), B = (4, 9).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       13
+      ],
+      "y": [
+       -4,
+       10
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          12,
+          -3
+         ],
+         [
+          4,
+          9
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 12,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 9,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ 2)$ i $B=(6,\\ 6)$. Wyznacz środek $S$ odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "work": "$x_S=\\frac{-1+6}{2}=\\frac{5}{2}$"
+    },
+    {
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "work": "$y_S=\\frac{2+6}{2}=\\frac{8}{2}=4$"
+    }
+   ],
+   "answer": "$S=\\left(\\frac52,\\ 4\\right)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_S=\\frac{-1+6}{2}=\\frac{5}{2}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $S=\\left(\\frac52,\\ 4\\right)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $S$?",
+     "explain": "Pierwsza współrzędna: iksy dodajemy i dzielimy przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2.5
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $S$?",
+     "explain": "Druga współrzędna: igreki dodajemy i dzielimy przez $2$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 2), B = (6, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       7
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          2
+         ],
+         [
+          6,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 6,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środek odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ 6)$ i $S=(4,\\ 4)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "work": "$x_B=4+3=7$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-2$. Robimy drugi raz to samo.",
+     "work": "$y_B=4-2=2$"
+    }
+   ],
+   "answer": "$B=(7,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=4+3=7$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(7,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-2$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 6), S = (4, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          6
+         ],
+         [
+          4,
+          4
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 4,
+        "y": 4,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drugi koniec odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-2,\\ 3)$ i $S=(1,\\ -1)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "work": "$x_B=1+3=4$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-4$. Robimy drugi raz to samo.",
+     "work": "$y_B=-1-4=-5$"
+    }
+   ],
+   "answer": "$B=(4,\\ -5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=1+3=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(4,\\ -5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-4$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 3), S = (1, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       2
+      ],
+      "y": [
+       -2,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          3
+         ],
+         [
+          1,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": -1,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drugi koniec odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(7,\\ 0)$ i $S=(2,\\ 5)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $-5$. Robimy drugi raz to samo.",
+     "work": "$x_B=2-5=-3$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $5$. Robimy drugi raz to samo.",
+     "work": "$y_B=5+5=10$"
+    }
+   ],
+   "answer": "$B=(-3,\\ 10)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=2-5=-3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(-3,\\ 10)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $-5$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $5$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (7, 0), S = (2, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          7,
+          0
+         ],
+         [
+          2,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 7,
+        "y": 0,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drugi koniec odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-5,\\ -5)$ i $S=(-1,\\ -2)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "work": "$x_B=-1+4=3$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "work": "$y_B=-2+3=1$"
+    }
+   ],
+   "answer": "$B=(3,\\ 1)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=-1+4=3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(3,\\ 1)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $3$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, −5), S = (−1, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       1
+      ],
+      "y": [
+       -6,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -5
+         ],
+         [
+          -1,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": -5,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": -1,
+        "y": -2,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drugi koniec odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $K=(3,\\ -4)$ i $M=(3,\\ 1)$. Punkt $M$ jest środkiem odcinka $KL$. Wyznacz współrzędne punktu $L$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $K$ do $M$ zmienia się o $0$. Robimy drugi raz to samo.",
+     "work": "$x_L=3+0=3$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $K$ do $M$ zmienia się o $5$. Robimy drugi raz to samo.",
+     "work": "$y_L=1+5=6$"
+    }
+   ],
+   "answer": "$L=(3,\\ 6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_L=3+0=3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(3,\\ 6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $L$?",
+     "explain": "Pierwsza współrzędna. Od $K$ do $M$ zmienia się o $0$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $L$?",
+     "explain": "Druga współrzędna. Od $K$ do $M$ zmienia się o $5$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: K = (3, −4), M = (3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -5,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          -4
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -4,
+        "label": "K",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 1,
+        "label": "M",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: drugi koniec odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-6,\\ 4)$ i $S=(2,\\ -3)$. Punkt $S$ jest środkiem odcinka $AB$. Wyznacz współrzędne punktu $B$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $8$. Robimy drugi raz to samo.",
+     "work": "$x_B=2+8=10$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-7$. Robimy drugi raz to samo.",
+     "work": "$y_B=-3-7=-10$"
+    }
+   ],
+   "answer": "$B=(10,\\ -10)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_B=2+8=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $B=(10,\\ -10)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $B$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $S$ zmienia się o $8$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $B$?",
+     "explain": "Druga współrzędna. Od $A$ do $S$ zmienia się o $-7$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -10
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−6, 4), S = (2, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       3
+      ],
+      "y": [
+       -4,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -6,
+          4
+         ],
+         [
+          2,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -6,
+        "y": 4,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": -3,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "koniec",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2023 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(5,\\ 2)$ i $L=(b,\\ -1)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $1$. Oblicz $b$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "work": "$\\frac{5+b}{2}=1$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$.",
+     "work": "$5+b=2$"
+    },
+    {
+     "explain": "Zostawiamy samą literę.",
+     "work": "$b=2-5=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{5+b}{2}=1$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{2-1}{2}=b$"
+      },
+      {
+       "text": "$5+b=1$"
+      },
+      {
+       "text": "$\\frac{5+b}{2}=1$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Zostawiamy samą literę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt K = (5, 2). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -2,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 2,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 1,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(-9,\\ 4)$ i $L=(c,\\ 3)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $-4$. Oblicz $c$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "work": "$\\frac{-9+c}{2}=-4$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$.",
+     "work": "$-9+c=-8$"
+    },
+    {
+     "explain": "Zostawiamy samą literę.",
+     "work": "$c=-8+9=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{-9+c}{2}=-4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{4+3}{2}=c$"
+      },
+      {
+       "text": "$\\frac{-9+c}{2}=-4$"
+      },
+      {
+       "text": "$-9+c=-4$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $c$?",
+     "explain": "Zostawiamy samą literę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt K = (−9, 4). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -10,
+       2
+      ],
+      "y": [
+       -1,
+       5
+      ],
+      "punkty": [
+       {
+        "x": -9,
+        "y": 4,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": -4,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(2,\\ -6)$ i $L=(b,\\ 8)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $7$. Oblicz $b$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "work": "$\\frac{2+b}{2}=7$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$.",
+     "work": "$2+b=14$"
+    },
+    {
+     "explain": "Zostawiamy samą literę.",
+     "work": "$b=14-2=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2+b}{2}=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{2+b}{2}=7$"
+      },
+      {
+       "text": "$\\frac{-6+8}{2}=b$"
+      },
+      {
+       "text": "$2+b=7$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Zostawiamy samą literę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt K = (2, −6). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       14
+      ],
+      "y": [
+       -8,
+       10
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 2,
+        "y": -6,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 7,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $K=(-1,\\ 0)$ i $L=(b,\\ 5)$ są końcami odcinka $KL$. Pierwsza współrzędna środka tego odcinka jest równa $\\frac32$. Oblicz $b$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "work": "$\\frac{-1+b}{2}=\\frac32$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$.",
+     "work": "$-1+b=3$"
+    },
+    {
+     "explain": "Zostawiamy samą literę.",
+     "work": "$b=3+1=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{-1+b}{2}=\\frac32$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Pierwsza współrzędna środka to średnia iksów. Zapisujemy równanie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{0+5}{2}=b$"
+      },
+      {
+       "text": "$\\frac{-1+b}{2}=\\frac32$"
+      },
+      {
+       "text": "$-1+b=\\frac32$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "Zostawiamy samą literę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt K = (−1, 0). Środek leży na przerywanej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 0,
+        "label": "K",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 1.5,
+        "label": "tu środek"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 23. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ 3)$ oraz $B=(6,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(1,\\ 5)$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "work": "$\\frac{a+6}{2}=1$, więc $a=2-6=-4$"
+    },
+    {
+     "explain": "To samo z igrekami.",
+     "work": "$\\frac{3+b}{2}=5$, więc $b=10-3=7$"
+    }
+   ],
+   "answer": "$a=-4$ i $b=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a+6}{2}=1$, więc $a=2-6=-4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-4$ i $b=7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "To samo z igrekami.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 5,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ -4)$ oraz $B=(-2,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(3,\\ -1)$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "work": "$\\frac{a-2}{2}=3$, więc $a=6+2=8$"
+    },
+    {
+     "explain": "To samo z igrekami.",
+     "work": "$\\frac{-4+b}{2}=-1$, więc $b=-2+4=2$"
+    }
+   ],
+   "answer": "$a=8$ i $b=2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a-2}{2}=3$, więc $a=6+2=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=8$ i $b=2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "To samo z igrekami.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       9
+      ],
+      "y": [
+       -5,
+       3
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": -1,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ 7)$ oraz $B=(0,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(-3,\\ 2)$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "work": "$\\frac{a+0}{2}=-3$, więc $a=-6+0=-6$"
+    },
+    {
+     "explain": "To samo z igrekami.",
+     "work": "$\\frac{7+b}{2}=2$, więc $b=4-7=-3$"
+    }
+   ],
+   "answer": "$a=-6$ i $b=-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a+0}{2}=-3$, więc $a=-6+0=-6$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-6$ i $b=-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "To samo z igrekami.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       1
+      ],
+      "y": [
+       -4,
+       8
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 2,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(a,\\ 1)$ oraz $B=(5,\\ b)$. Środkiem odcinka $AB$ jest punkt $M=(2,\\ -2)$. Oblicz $a$ i $b$.",
+   "solution": [
+    {
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "work": "$\\frac{a+5}{2}=2$, więc $a=4-5=-1$"
+    },
+    {
+     "explain": "To samo z igrekami.",
+     "work": "$\\frac{1+b}{2}=-2$, więc $b=-4-1=-5$"
+    }
+   ],
+   "answer": "$a=-1$ i $b=-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a+5}{2}=2$, więc $a=4-5=-1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a=-1$ i $b=-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a$?",
+     "explain": "Średnia iksów ma dać pierwszą liczbę środka. Mnożymy przez $2$ i odejmujemy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi $b$?",
+     "explain": "To samo z igrekami.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Punkt M to środek odcinka AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -6,
+       2
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -2,
+        "label": "M",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "koniec"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 21. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(2,\\ 3)$ i $B=(7,\\ 1)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(6,\\ 5)$. Wyznacz współrzędne wierzchołka $C$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $A$ do $P$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "work": "$x_C=6+4=10$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $A$ do $P$ zmienia się o $2$. Robimy drugi raz to samo.",
+     "work": "$y_C=5+2=7$"
+    }
+   ],
+   "answer": "$C=(10,\\ 7)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_C=6+4=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $C=(10,\\ 7)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $C$?",
+     "explain": "Pierwsza współrzędna. Od $A$ do $P$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $C$?",
+     "explain": "Druga współrzędna. Od $A$ do $P$ zmienia się o $2$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 3), B = (7, 1), P = (6, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       11
+      ],
+      "y": [
+       -1,
+       10
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          3
+         ],
+         [
+          7,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 3,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 7,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 5,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wierzchołek równoległoboku. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-4,\\ -1)$ i $B=(1,\\ -3)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(0,\\ 1)$. Wyznacz współrzędne wierzchołka $D$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $B$ do $P$ zmienia się o $-1$. Robimy drugi raz to samo.",
+     "work": "$x_D=0-1=-1$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $B$ do $P$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "work": "$y_D=1+4=5$"
+    }
+   ],
+   "answer": "$D=(-1,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_D=0-1=-1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=(-1,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $D$?",
+     "explain": "Pierwsza współrzędna. Od $B$ do $P$ zmienia się o $-1$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $D$?",
+     "explain": "Druga współrzędna. Od $B$ do $P$ zmienia się o $4$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, −1), B = (1, −3), P = (0, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       5
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          -1
+         ],
+         [
+          1,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": -1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 1,
+        "y": -3,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 0,
+        "y": 1,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wierzchołek równoległoboku. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(0,\\ 0)$ i $B=(6,\\ 1)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(5,\\ 3)$. Wyznacz współrzędne wierzchołka $D$.",
+   "solution": [
+    {
+     "explain": "Pierwsza współrzędna. Od $B$ do $P$ zmienia się o $-1$. Robimy drugi raz to samo.",
+     "work": "$x_D=5-1=4$"
+    },
+    {
+     "explain": "Druga współrzędna. Od $B$ do $P$ zmienia się o $2$. Robimy drugi raz to samo.",
+     "work": "$y_D=3+2=5$"
+    }
+   ],
+   "answer": "$D=(4,\\ 5)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_D=5-1=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $D=(4,\\ 5)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwsza współrzędna punktu $D$?",
+     "explain": "Pierwsza współrzędna. Od $B$ do $P$ zmienia się o $-1$. Robimy drugi raz to samo.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi druga współrzędna punktu $D$?",
+     "explain": "Druga współrzędna. Od $B$ do $P$ zmienia się o $2$. Robimy drugi raz to samo.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 0), B = (6, 1), P = (5, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       11
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          6,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 5,
+        "y": 3,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wierzchołek równoległoboku. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-1,\\ 4)$ i $B=(7,\\ 2)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(5,\\ 7)$. Oblicz długość boku $BC$.",
+   "solution": [
+    {
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "work": "$C=(5+6,\\ 7+3)=(11,\\ 10)$"
+    },
+    {
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "work": "$4^2+8^2=80$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|BC|=\\sqrt{80}=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4^2+8^2=80$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $C$?",
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(3,\\ 12)$"
+      },
+      {
+       "text": "$(11,\\ 10)$"
+      },
+      {
+       "text": "$(6,\\ 3)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $|BC|^2$?",
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80$"
+      },
+      {
+       "text": "$12$"
+      },
+      {
+       "text": "$4\\sqrt{3}$"
+      },
+      {
+       "text": "$4\\sqrt{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 4), B = (7, 2), P = (5, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       12
+      ],
+      "y": [
+       -1,
+       13
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          4
+         ],
+         [
+          7,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 4,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 7,
+        "y": 2,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 7,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(-5,\\ 0)$ i $B=(3,\\ -4)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(1,\\ 2)$. Oblicz długość boku $BC$.",
+   "solution": [
+    {
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "work": "$C=(1+6,\\ 2+2)=(7,\\ 4)$"
+    },
+    {
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "work": "$4^2+8^2=80$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|BC|=\\sqrt{80}=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4^2+8^2=80$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $C$?",
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-1,\\ 8)$"
+      },
+      {
+       "text": "$(6,\\ 2)$"
+      },
+      {
+       "text": "$(7,\\ 4)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $|BC|^2$?",
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80$"
+      },
+      {
+       "text": "$12$"
+      },
+      {
+       "text": "$4\\sqrt{3}$"
+      },
+      {
+       "text": "$4\\sqrt{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, 0), B = (3, −4), P = (1, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       8
+      ],
+      "y": [
+       -5,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          0
+         ],
+         [
+          3,
+          -4
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 0,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": -4,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 2,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W układzie współrzędnych dany jest równoległobok $ABCD$, w którym $A=(2,\\ -1)$ i $B=(8,\\ 3)$. Przekątne $AC$ i $BD$ przecinają się w punkcie $P=(4,\\ 5)$. Oblicz długość boku $BC$.",
+   "solution": [
+    {
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "work": "$C=(4+2,\\ 5+6)=(6,\\ 11)$"
+    },
+    {
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "work": "$(-2)^2+8^2=68$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|BC|=\\sqrt{68}=2\\sqrt{17}$"
+    }
+   ],
+   "answer": "$2\\sqrt{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-2)^2+8^2=68$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\sqrt{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma punkt $C$?",
+     "explain": "Przekątne przecinają się w połowie. $P$ to środek $AC$, więc idziemy z $A$ do $P$ i drugi raz tyle samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(0,\\ 7)$"
+      },
+      {
+       "text": "$(6,\\ 11)$"
+      },
+      {
+       "text": "$(2,\\ 6)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $|BC|^2$?",
+     "explain": "Liczymy różnice współrzędnych punktów $B$ i $C$, ich kwadraty i sumę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 68
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$68$"
+      },
+      {
+       "text": "$2\\sqrt{17}$"
+      },
+      {
+       "text": "$10$"
+      },
+      {
+       "text": "$2\\sqrt{15}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −1), B = (8, 3), P = (4, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       9
+      ],
+      "y": [
+       -2,
+       12
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          -1
+         ],
+         [
+          8,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 8,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 4,
+        "y": 5,
+        "label": "P",
+        "color": "wynik",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przekatne",
+    "koniec",
+    "odl"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-4,\\ 0)$, $B=(2,\\ 0)$ i $C=(3,\\ 3)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{-4+2}{2},\\ \\frac{0+0}{2}\\right)=(-1,\\ 0)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$(-4)^2+(-3)^2=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{25}=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-4)^2+(-3)^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $M$?",
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(-2,\\ 0)$"
+      },
+      {
+       "text": "$(0,\\ -1)$"
+      },
+      {
+       "text": "$(-1,\\ 0)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $|CM|^2$?",
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 0), B = (2, 0), C = (3, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       4
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          0
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          -4,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 0,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 2,
+        "y": 0,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 3,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek od wierzchołka do środka boku. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(0,\\ 6)$, $B=(0,\\ -2)$ i $C=(-3,\\ 6)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{0+0}{2},\\ \\frac{6-2}{2}\\right)=(0,\\ 2)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$3^2+(-4)^2=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{25}=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3^2+(-4)^2=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $M$?",
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(0,\\ 4)$"
+      },
+      {
+       "text": "$(1,\\ 1)$"
+      },
+      {
+       "text": "$(0,\\ 2)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $|CM|^2$?",
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 6), B = (0, −2), C = (−3, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       1
+      ],
+      "y": [
+       -3,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          6
+         ],
+         [
+          0,
+          -2
+         ],
+         [
+          -3,
+          6
+         ],
+         [
+          0,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 0,
+        "y": -2,
+        "label": "B",
+        "poz": "d"
+       },
+       {
+        "x": -3,
+        "y": 6,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek od wierzchołka do środka boku. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(1,\\ 1)$, $B=(7,\\ 3)$ i $C=(-1,\\ 8)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{1+7}{2},\\ \\frac{1+3}{2}\\right)=(4,\\ 2)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$5^2+(-6)^2=61$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{61}$"
+    }
+   ],
+   "answer": "$\\sqrt{61}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5^2+(-6)^2=61$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\sqrt{61}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $M$?",
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(8,\\ 4)$"
+      },
+      {
+       "text": "$(5,\\ 1)$"
+      },
+      {
+       "text": "$(4,\\ 2)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $|CM|^2$?",
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 61
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$61$"
+      },
+      {
+       "text": "$11$"
+      },
+      {
+       "text": "$\\sqrt{11}$"
+      },
+      {
+       "text": "$\\sqrt{61}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 1), B = (7, 3), C = (−1, 8).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -1,
+       9
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          7,
+          3
+         ],
+         [
+          -1,
+          8
+         ],
+         [
+          1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 7,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": -1,
+        "y": 8,
+        "label": "C",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek od wierzchołka do środka boku. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest trójkąt o wierzchołkach $A=(-3,\\ 5)$, $B=(5,\\ 1)$ i $C=(4,\\ 0)$. Punkt $M$ jest środkiem boku $AB$. Oblicz długość odcinka $CM$.",
+   "solution": [
+    {
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "work": "$M=\\left(\\frac{-3+5}{2},\\ \\frac{5+1}{2}\\right)=(1,\\ 3)$"
+    },
+    {
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "work": "$(-3)^2+3^2=18$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|CM|=\\sqrt{18}=3\\sqrt{2}$"
+    }
+   ],
+   "answer": "$3\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-3)^2+3^2=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jakie współrzędne ma $M$?",
+     "explain": "Najpierw środek boku $AB$: dwie średnie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(2,\\ 6)$"
+      },
+      {
+       "text": "$(1,\\ 3)$"
+      },
+      {
+       "text": "$(2,\\ 2)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $|CM|^2$?",
+     "explain": "Różnice współrzędnych $C$ i $M$: kwadraty i suma.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$18$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$36$"
+      },
+      {
+       "text": "$3\\sqrt{2}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 5), B = (5, 1), C = (4, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          5
+         ],
+         [
+          5,
+          1
+         ],
+         [
+          4,
+          0
+         ],
+         [
+          -3,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 5,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "label": "C",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek od wierzchołka do środka boku. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "srodek": {
+   "name": "Środek odcinka (karta CKE)",
+   "tex": "x_S=\\frac{x_A+x_B}{2},\\qquad y_S=\\frac{y_A+y_B}{2}",
+   "note": "środek to **średnia**: dodaj iksy i podziel przez $2$, potem to samo z igrekami"
+  },
+  "koniec": {
+   "name": "Drugi koniec odcinka",
+   "tex": "x_B=2x_S-x_A,\\qquad y_B=2y_S-y_A",
+   "note": "ile kroków z $A$ do środka, tyle samo kroków dalej do $B$"
+  },
+  "przekatne": {
+   "name": "Przekątne przecinają się w połowie",
+   "tex": "S=\\text{środek }AC=\\text{środek }BD",
+   "note": "działa w kwadracie, prostokącie, rombie i każdym równoległoboku"
+  },
+  "odl": {
+   "name": "Długość odcinka (karta CKE)",
+   "tex": "|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}",
+   "note": "różnica iksów do kwadratu plus różnica igreków do kwadratu, a na końcu pierwiastek z całości"
+  }
+ }
+}

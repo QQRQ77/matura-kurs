@@ -24,6 +24,7 @@ import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from ".
 import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 import { CiagKroki, CiagLancuch, CiagMaszynka, CiagMnoznik, CiagSchody, CiagSuma, CiagTrzy } from "./Ciagi";
 import { TrygCosinusy, TrygDrabina, TrygJedynka, TrygPole, TrygPolkole, TrygTablica, TrygTrojkat, TrygUpraszczanie } from "./Trygonometria";
+import { GeoOdleglosc, GeoOkrag, GeoPole, GeoProstopadle, GeoRownolegle, GeoSrodek, GeoSymetria } from "./Geometria";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
@@ -121,6 +122,13 @@ export const WIDZETY: Record<string, ComponentType> = {
   "tryg-upraszczanie": TrygUpraszczanie,
   "tryg-pole": TrygPole,
   "tryg-cosinusy": TrygCosinusy,
+  "geo-odleglosc": GeoOdleglosc,
+  "geo-srodek": GeoSrodek,
+  "geo-rownolegle": GeoRownolegle,
+  "geo-okrag": GeoOkrag,
+  "geo-symetria": GeoSymetria,
+  "geo-pole": GeoPole,
+  "geo-prostopadle": GeoProstopadle,
   "uklad-para": UkladPara,
   "uklad-podstawianie": UkladPodstawianie,
   "uklad-dodawanie": UkladDodawanie,

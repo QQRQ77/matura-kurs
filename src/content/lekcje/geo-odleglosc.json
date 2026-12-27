@@ -1,0 +1,6288 @@
+{
+ "schemaVersion": 1,
+ "id": "geometria-odleglosc",
+ "title": "Punkty w układzie. Jak daleko jest z A do B?",
+ "module": {
+  "number": 9,
+  "title": "Geometria analityczna"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "IX.3) oblicza odległość dwóch punktów w układzie współrzędnych"
+ ],
+ "examContext": "Odległość dwóch punktów jest w arkuszu prawie co roku. Maj 2025: przekątna kwadratu ze środka i wierzchołka. Wzór masz na karcie, więc to pewny punkt.",
+ "goals": [
+  "Zaznaczysz i odczytasz punkt.",
+  "Policzysz długość odcinka na kratkach i ze wzoru.",
+  "Skrócisz pierwiastek, na przykład $\\sqrt{20}$.",
+  "Policzysz pole i przekątną kwadratu z dwóch punktów."
+ ],
+ "sections": [
+  {
+   "id": "punkty",
+   "title": "Każdy punkt ma adres",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-punkty.svg",
+     "alt": "Punkty A = (3, 2), B = (−2, 3), C = (−3, −1), D = (2, −2) w układzie współrzędnych.",
+     "caption": "Cztery punkty, cztery adresy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "W kinie szukasz miejsca po dwóch liczbach: rząd i fotel. Punkt też ma dwie liczby. To jego **współrzędne**.\n\n- Pierwsza liczba, $x$: ile w **bok** od zera.\n- Druga liczba, $y$: ile w **górę** albo w **dół**.\n\n![Punkt A = (3, 2). Zielona droga: 3 w prawo. Czerwona: 2 w górę.](/rysunki/geometria/s-geo-odleglosc-adr-1.svg \"Adres punktu: A = (3, 2).\")\n\nMinus zmienia kierunek. $-3$ na początku to trzy w **lewo**. $-3$ na końcu to trzy w **dół**.\n\n![Cztery punkty: (2, 3), (−3, 1), (−2, −3) i (3, −2).](/rysunki/geometria/s-geo-odleglosc-cwi-1.svg \"Minus z przodu: w lewo. Minus na końcu: w dół.\")\n\n**Zero** oznacza: w tę stronę nie idziesz wcale. Taki punkt leży na osi.\n\n![Punkt (4, 0) na osi x i punkt (0, 3) na osi y.](/rysunki/geometria/s-geo-odleglosc-osi-1.svg \"Zero w adresie: punkt leży na osi.\")\n\nPunkt $(0,\\ 0)$ to **początek układu**. Oś pozioma to $Ox$, a pionowa to $Oy$.",
+   "table": {
+    "headers": [
+     "Punkt",
+     "Jak idziesz od zera"
+    ],
+    "rows": [
+     [
+      "$(4,\\ 1)$",
+      "$4$ w prawo, $1$ w górę"
+     ],
+     [
+      "$(-4,\\ 1)$",
+      "$4$ w lewo, $1$ w górę"
+     ],
+     [
+      "$(0,\\ -2)$",
+      "nie idziesz w bok, $2$ w dół"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Gra w statki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zagraj ze mną w statki. Podawaj punkty, np. (−3, 2), a ja mówię, jak do nich dojść od zera. Potem odwrotnie: ty opisujesz drogę, a ja podaję punkt."
+    },
+    {
+     "label": "Punkty na osiach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Przećwicz ze mną punkty, które mają zero w adresie. Pytaj, na której osi leżą."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Najpierw **w bok** ($x$), potem **w górę lub w dół** ($y$). Punkty $(2,\\ 5)$ i $(5,\\ 2)$ to dwa różne miejsca."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Jaki adres ma punkt $K$?",
+     "sketch": {
+      "alt": "Punkt K w układzie współrzędnych",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -4,
+         4
+        ],
+        "y": [
+         -3,
+         3
+        ],
+        "punkty": [
+         {
+          "x": -2,
+          "y": 1,
+          "label": "K",
+          "poz": "g"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$(1,\\ -2)$",
+      "$(2,\\ 1)$",
+      "$(-2,\\ 1)$",
+      "$(-2,\\ -1)$"
+     ],
+     "answer": 2,
+     "explanation": "Dwa w lewo i jeden w górę."
+    },
+    {
+     "id": "q1-2",
+     "question": "Punkt leży na osi $Oy$. Który to może być?",
+     "options": [
+      "$(-4,\\ 0)$",
+      "$(0,\\ -4)$",
+      "$(4,\\ 4)$",
+      "$(1,\\ 0)$"
+     ],
+     "answer": 1,
+     "explanation": "Na osi $Oy$ pierwsza liczba to zero."
+    },
+    {
+     "id": "q1-3",
+     "question": "Idziesz od zera $5$ w lewo i $3$ w dół. Gdzie jesteś?",
+     "options": [
+      "$(-5,\\ -3)$",
+      "$(-3,\\ -5)$",
+      "$(5,\\ -3)$",
+      "$(-5,\\ 3)$"
+     ],
+     "answer": 0,
+     "explanation": "W lewo i w dół to dwa minusy. Najpierw liczba „w bok”."
+    }
+   ]
+  },
+  {
+   "id": "na-kratkach",
+   "title": "Odcinek poziomy i pionowy",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-na-kratkach.svg",
+     "alt": "Oś liczbowa: od −2 do 0 są 2 kroki, od 0 do 3 są 3 kroki.",
+     "caption": "Do zera $2$ kroki, od zera $3$ kroki. Razem $5$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Jak daleko jest z domu do sklepu na tej samej ulicy? Liczysz kroki. Tu liczysz **kratki**.\n\n![Poziomy odcinek od (−2, 2) do (3, 2).](/rysunki/geometria/s-geo-odleglosc-poz-1.svg \"Odcinek poziomy: odejmij iksy.\")\n\nPunkty $A=(-2,\\ 2)$ i $B=(3,\\ 2)$ mają **tę samą drugą liczbę**. Odcinek jest poziomy. Odejmij iksy, od większego mniejszy:\n\n$$\n|AB|=3-(-2)=3+2=5\n$$\n\n![Pionowy odcinek od (2, −3) do (2, 1).](/rysunki/geometria/s-geo-odleglosc-pio-1.svg \"Odcinek pionowy: odejmij igreki.\")\n\nPunkty $C=(2,\\ -3)$ i $D=(2,\\ 1)$ mają **tę samą pierwszą liczbę**. Odcinek jest pionowy. Odejmij igreki: $1-(-3)=4$.\n\nKreski $|AB|$ czytamy: długość odcinka $AB$. Długość nigdy nie jest ujemna.",
+   "table": {
+    "headers": [
+     "Co się powtarza",
+     "Odcinek",
+     "Co odejmujesz"
+    ],
+    "rows": [
+     [
+      "druga liczba",
+      "poziomy",
+      "iksy"
+     ],
+     [
+      "pierwsza liczba",
+      "pionowy",
+      "igreki"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Kratki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa punkty z jedną taką samą współrzędną. Ja mówię: poziomy czy pionowy i jaka długość. Dawaj dużo liczb ujemnych."
+    },
+    {
+     "label": "Minus i minus",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na osi liczbowej, dlaczego 3 − (−2) = 5. Potem daj mi 6 szybkich działań."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Odejmowanie liczby ujemnej to **dodawanie**: $3-(-2)=3+2$. To najczęstsze miejsce, w którym ginie punkt."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$A=(1,\\ 4)$ i $B=(7,\\ 4)$. Jaka jest długość $AB$?",
+     "options": [
+      "$8$",
+      "$0$",
+      "$4$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "Odcinek jest poziomy: $7-1=6$."
+    },
+    {
+     "id": "q2-2",
+     "question": "$A=(-3,\\ -5)$ i $B=(-3,\\ 2)$. Jaka jest długość $AB$?",
+     "options": [
+      "$3$",
+      "$7$",
+      "$6$",
+      "$-7$"
+     ],
+     "answer": 1,
+     "explanation": "$2-(-5)=2+5=7$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Który odcinek jest pionowy?",
+     "options": [
+      "od $(1,\\ 2)$ do $(6,\\ 2)$",
+      "od $(2,\\ 1)$ do $(2,\\ 6)$",
+      "od $(1,\\ 1)$ do $(2,\\ 2)$",
+      "od $(0,\\ 3)$ do $(3,\\ 0)$"
+     ],
+     "answer": 1,
+     "explanation": "Pierwsza liczba jest taka sama, więc idziesz tylko w górę."
+    }
+   ]
+  },
+  {
+   "id": "wzor",
+   "title": "Odcinek na skos: Pitagoras",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-wzor.svg",
+     "alt": "Odcinek AB na skos i schodek z części zielonej i czerwonej.",
+     "caption": "Na skos jest krócej niż po schodku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Odcinek na skos nie idzie po kratkach. Ale możesz dojść z $A$ do $B$ **schodkiem**: trochę w bok, trochę w górę.\n\n![Punkty A = (1, 1) i B = (4, 5). Schodek: 3 w prawo i 4 w górę.](/rysunki/geometria/s-geo-odleglosc-sch-1.svg \"Odcinek i schodek tworzą trójkąt prostokątny.\")\n\nPowstaje trójkąt prostokątny. Z Pitagorasa: $3^2+4^2=9+16=25$, więc $|AB|=\\sqrt{25}=5$.\n\nTo samo mówi wzór z karty:\n\n$$\n|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\n$$\n\n![Wzór na długość odcinka: pierwiastek z sumy kwadratów różnic.](/rysunki/geometria/s-geo-odleglosc-wz-1.svg \"Wzór z karty to zwykły Pitagoras.\")\n\n![Rachunek krok po kroku: różnice 6 i −8, suma kwadratów 100, długość 10.](/rysunki/geometria/s-geo-odleglosc-kro-1.svg \"Cztery małe kroki.\")\n\nRóżnica wyszła ujemna? Nic nie szkodzi. Po podniesieniu do kwadratu minus znika: $(-8)^2=64$.",
+   "table": {
+    "headers": [
+     "Krok",
+     "Co robisz",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "1",
+      "różnica iksów",
+      "$5-(-1)=6$"
+     ],
+     [
+      "2",
+      "różnica igreków",
+      "$-5-3=-8$"
+     ],
+     [
+      "3",
+      "kwadraty i suma",
+      "$36+64=100$"
+     ],
+     [
+      "4",
+      "pierwiastek",
+      "$\\sqrt{100}=10$"
+     ]
+    ]
+   },
+   "widget": "geo-odleglosc",
+   "aiPrompts": [
+    {
+     "label": "Krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa punkty i prowadź mnie przez cztery kroki: różnica iksów, różnica igreków, suma kwadratów, pierwiastek. Po każdym kroku czekaj na odpowiedź."
+    },
+    {
+     "label": "Dlaczego to Pitagoras",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na przykładzie drabiny opartej o ścianę, skąd bierze się wzór na odległość punktów."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Wzór jest na karcie. $x_A$ i $y_A$ to liczby z punktu $A$. Kolejność punktów nie ma znaczenia, bo kwadrat i tak zgubi minus."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Od $A$ do $B$ jest $6$ w bok i $8$ w górę. Jak długi jest odcinek $AB$?",
+     "options": [
+      "$14$",
+      "$100$",
+      "$2$",
+      "$10$"
+     ],
+     "answer": 3,
+     "explanation": "$36+64=100$, a $\\sqrt{100}=10$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$A=(2,\\ -1)$ i $B=(-1,\\ 3)$. Ile wynosi $|AB|$?",
+     "options": [
+      "$7$",
+      "$25$",
+      "$5$",
+      "$\\sqrt5$"
+     ],
+     "answer": 2,
+     "explanation": "Różnice: $-3$ i $4$. Kwadraty: $9+16=25$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Ile kratek w bok i ile w górę jest od $A$ do $B$?",
+     "sketch": {
+      "alt": "Punkty A = (−1, 1) i B = (3, 3)",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -2,
+         4
+        ],
+        "y": [
+         -1,
+         4
+        ],
+        "krzywe": [
+         {
+          "pts": [
+           [
+            -1,
+            1
+           ],
+           [
+            3,
+            3
+           ]
+          ],
+          "konce": "--",
+          "color": "h"
+         }
+        ],
+        "punkty": [
+         {
+          "x": -1,
+          "y": 1,
+          "label": "A",
+          "poz": "l"
+         },
+         {
+          "x": 3,
+          "y": 3,
+          "label": "B",
+          "poz": "p"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$2$ i $4$",
+      "$4$ i $2$",
+      "$5$ i $3$",
+      "$3$ i $1$"
+     ],
+     "answer": 1,
+     "explanation": "$3-(-1)=4$ oraz $3-1=2$."
+    }
+   ]
+  },
+  {
+   "id": "pierwiastki-kwadraty",
+   "title": "Pierwiastek, którego nie widać, i kwadrat",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-pierwiastki-kwadraty.svg",
+     "alt": "Odcinek od (0, 0) do (4, 2) ze schodkiem 4 w prawo i 2 w górę.",
+     "caption": "$4^2+2^2=20$. Co zrobić z $\\sqrt{20}$?"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem pierwiastek nie jest równy. Na przykład $\\sqrt{20}$. W odpowiedziach zobaczysz wtedy zapis $2\\sqrt5$. Tak go zrobisz:\n\n![Pierwiastek z 20 to pierwiastek z 4 razy 5, czyli 2 pierwiastki z 5.](/rysunki/geometria/s-geo-odleglosc-sk-1.svg \"Szukaj liczb 4, 9, 16, 25.\")\n\n**Kwadrat z dwóch punktów.** Dwa sąsiednie rogi dają bok. Pole to bok do kwadratu, więc wystarczy suma pod pierwiastkiem.\n\n![Kwadrat na odcinku od (1, 0) do (4, 1).](/rysunki/geometria/s-geo-odleglosc-kwa-1.svg \"Pole masz jeszcze przed pierwiastkiem.\")\n\n**Kwadrat z rogu i środka.** Przekątne kwadratu przecinają się w połowie. Cała przekątna jest dwa razy dłuższa niż $AS$.\n\n![Kwadrat z wierzchołkiem A i środkiem S.](/rysunki/geometria/s-geo-odleglosc-prz-1.svg \"Od rogu do środka i drugi raz tyle.\")",
+   "table": {
+    "headers": [
+     "Masz",
+     "Liczysz",
+     "Wzór"
+    ],
+    "rows": [
+     [
+      "dwa sąsiednie rogi",
+      "pole",
+      "$P=|AB|^2$"
+     ],
+     [
+      "dwa sąsiednie rogi",
+      "przekątną",
+      "$d=|AB|\\cdot\\sqrt2$"
+     ],
+     [
+      "róg i środek",
+      "przekątną",
+      "$d=2\\cdot|AS|$"
+     ],
+     [
+      "przekątną",
+      "pole",
+      "$P=\\frac{d^2}{2}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Skracanie pierwiastków",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi pierwiastki: √8, √12, √18, √20, √45, √50, √52. Ja wyciągam liczbę przed znak. Pomagaj pytaniem: jaki kwadrat dzieli tę liczbę?"
+    },
+    {
+     "label": "Kwadrat w układzie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi zadanie: znam wierzchołek i środek kwadratu. Prowadź mnie po kolei do przekątnej, a potem do pola."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Przekątna kwadratu o boku $a$ to $a\\sqrt2$. Przekątne kwadratu są równe i przecinają się **w połowie**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$\\sqrt{45}$ to inaczej",
+     "options": [
+      "$3\\sqrt5$",
+      "$5\\sqrt3$",
+      "$9\\sqrt5$",
+      "$15$"
+     ],
+     "answer": 0,
+     "explanation": "$45=9\\cdot5$, a $\\sqrt9=3$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Od rogu do środka kwadratu jest $4$. Jaka jest przekątna?",
+     "options": [
+      "$4\\sqrt2$",
+      "$16$",
+      "$8$",
+      "$2$"
+     ],
+     "answer": 2,
+     "explanation": "Środek dzieli przekątną na dwie równe części."
+    },
+    {
+     "id": "q4-3",
+     "question": "$|AB|^2=13$, a $AB$ to bok kwadratu. Jakie jest pole kwadratu?",
+     "options": [
+      "$\\sqrt{13}$",
+      "$26$",
+      "$13$",
+      "$169$"
+     ],
+     "answer": 2,
+     "explanation": "Pole to bok do kwadratu, czyli od razu $13$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: GPS, gry i dron",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-ciekawostki.svg",
+     "alt": "Plansza gry: postać gracza i smok, między nimi przerywana linia.",
+     "caption": "Gra ciągle liczy odległość między postaciami."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Gry komputerowe.** Smok atakuje, gdy jesteś blisko. Skąd gra to wie? Kilkadziesiąt razy na sekundę liczy odległość dwóch punktów tym samym wzorem.\n\n![Dom i szkoła. Droga chodnikiem 7 km, lot ptaka 5 km.](/rysunki/geometria/s-geo-odleglosc-gps-1.svg \"Ptak leci prosto, ty idziesz schodkiem.\")\n\n**Lot ptaka.** Na mapie miasta idziesz ulicami, czyli schodkiem. Dron leci prosto. $3$ km i $4$ km ulicami to $7$ km, a dronem tylko $5$ km.\n\n**Telefon.** Zdjęcie to też układ współrzędnych. Każda kropka ekranu ma dwa numery: kolumnę i rząd.",
+   "aiPrompts": [
+    {
+     "label": "Zaprojektuj grę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl ze mną prostą grę na kratkach: gracz i potwór mają współrzędne. Pytaj mnie, czy potwór widzi gracza z odległości 5."
+    },
+    {
+     "label": "Mapa miasta",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Układaj mi zadania o drodze ulicami i o locie drona. Porównuję obie drogi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Dron leci prosto. Cel jest $5$ km na wschód i $12$ km na północ. Ile kilometrów przeleci?",
+     "options": [
+      "$13$",
+      "$17$",
+      "$7$",
+      "$169$"
+     ],
+     "answer": 0,
+     "explanation": "$25+144=169$, a $\\sqrt{169}=13$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Potwór stoi w $(2,\\ 2)$ i widzi na odległość $5$. Gracz jest w $(5,\\ 6)$. Co się dzieje?",
+     "options": [
+      "potwór go nie widzi",
+      "stoją w tym samym miejscu",
+      "nie da się policzyć",
+      "jest dokładnie na granicy"
+     ],
+     "answer": 3,
+     "explanation": "$3^2+4^2=25$, więc odległość to równo $5$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Ulicami idziesz $6$ km w bok i $8$ km w górę. O ile krótszy jest lot drona?",
+     "options": [
+      "o $10$ km",
+      "o $2$ km",
+      "o $4$ km",
+      "o $14$ km"
+     ],
+     "answer": 2,
+     "explanation": "Ulicami $14$ km, dronem $10$ km."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/geometria/geo-odleglosc-pulapki.svg",
+     "alt": "Punkty A = (−3, 1) i B = (1, 4) oraz schodek 4 w bok i 3 w górę.",
+     "caption": "Policz kratki na szkicu i porównaj z rachunkiem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 5 minus minus 3 równa się 2. Dobrze: 8. Część 1 z 2.](/rysunki/geometria/s-geo-odleglosc-z1-1.svg \"Różnica iksów dla −3 i 5.\")![Źle: 5 minus minus 3 równa się 2. Dobrze: 8. Część 2 z 2.](/rysunki/geometria/s-geo-odleglosc-z1-2.svg)\n\n![Źle: pierwiastek z 9 plus 16 jako 3 plus 4. Dobrze: pierwiastek z 25, czyli 5. Część 1 z 2.](/rysunki/geometria/s-geo-odleglosc-z2-1.svg \"Najpierw suma, potem pierwiastek.\")![Źle: pierwiastek z 9 plus 16 jako 3 plus 4. Dobrze: pierwiastek z 25, czyli 5. Część 2 z 2.](/rysunki/geometria/s-geo-odleglosc-z2-2.svg)\n\n1. **Pomylone liczby.** Odejmuj iks od iksa, a igrek od igreka. Nigdy na krzyż.\n2. **Zapomniany pierwiastek.** $25$ to jeszcze nie długość. Długość to $5$.\n3. **Kwadrat liczby ujemnej.** $(-4)^2=16$, a nie $-16$.\n4. **Połowa przekątnej zamiast całej.** $AS$ to tylko pół przekątnej kwadratu.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$(-4)^2=-16$",
+      "$(-4)^2=16$",
+      "minus razy minus to plus"
+     ],
+     [
+      "$|AB|=25$",
+      "$|AB|=\\sqrt{25}=5$",
+      "brakowało pierwiastka"
+     ],
+     [
+      "$\\sqrt{18}=9$",
+      "$\\sqrt{18}=3\\sqrt2$",
+      "pierwiastek to nie połowa"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi obliczenia odległości dwóch punktów z jednym błędem: zgubiony minus, brak pierwiastka, pomylone x i y. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: punkty w układzie współrzędnych i odległość dwóch punktów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: odczyt punktu, odcinek poziomy, odcinek na skos, skracanie pierwiastka, pole kwadratu, przekątna kwadratu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Suma kwadratów wyszła $36$. Ile wynosi długość odcinka?",
+     "options": [
+      "$36$",
+      "$6$",
+      "$18$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "Zostało jeszcze wyciągnąć pierwiastek."
+    },
+    {
+     "id": "q6-2",
+     "question": "$A=(-2,\\ 5)$, $B=(4,\\ -3)$. Która suma jest dobra?",
+     "options": [
+      "$2^2+2^2$",
+      "$7^2+(-7)^2$",
+      "$6^2-8^2$",
+      "$6^2+(-8)^2$"
+     ],
+     "answer": 3,
+     "explanation": "Iksy: $4-(-2)=6$. Igreki: $-3-5=-8$. Kwadraty zawsze dodajemy."
+    },
+    {
+     "id": "q6-3",
+     "question": "$\\sqrt{64+36}$ to",
+     "options": [
+      "$14$",
+      "$50$",
+      "$100$",
+      "$10$"
+     ],
+     "answer": 3,
+     "explanation": "Najpierw suma: $100$. Potem pierwiastek."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Odcinek poziomy",
+   "problem": "W układzie współrzędnych dane są punkty $A=(-4,\\ 3)$ i $B=(2,\\ 3)$. Oblicz długość odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Druga liczba jest taka sama ($3$). Odcinek jest poziomy.",
+     "work": "$y_A=y_B=3$"
+    },
+    {
+     "explain": "Wystarczy odjąć te liczby, które się różnią. Od większej odejmujemy mniejszą.",
+     "work": "$2-(-4)=6$"
+    }
+   ],
+   "answer": "$6$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 3), B = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       3
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          3
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 3,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl-os"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Odcinek na skos",
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ -2)$ i $B=(4,\\ 2)$. Oblicz długość odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-(-2)=4$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$3^2+4^2=9+16=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{25}=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, −2), B = (4, 2). Schodek pokazuje obie różnice.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -3,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          -2
+         ],
+         [
+          4,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          4,
+          -2
+         ],
+         [
+          4,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "r",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          1,
+          -2
+         ],
+         [
+          4,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 2,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Pierwiastek do skrócenia",
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ 4)$ i $B=(5,\\ 2)$. Oblicz długość odcinka $AB$.",
+   "steps": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$5-(-1)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-4=-2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+(-2)^2=36+4=40$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{40}=2\\sqrt{10}$"
+    }
+   ],
+   "answer": "$2\\sqrt{10}$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 4), B = (5, 2). Schodek pokazuje obie różnice.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       6
+      ],
+      "y": [
+       -1,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          4
+         ],
+         [
+          5,
+          4
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          5,
+          4
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "r",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          -1,
+          4
+         ],
+         [
+          5,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 4,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 5,
+        "y": 2,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Kwadrat: róg i środek",
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(6,\\ 1)$. Przekątne tego kwadratu przecinają się w punkcie $S=(3,\\ 5)$. Oblicz długość przekątnej tego kwadratu.",
+   "steps": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$3-6=-3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-3)^2+4^2=9+16=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{25}=5$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot5=10$"
+    }
+   ],
+   "answer": "$10$",
+   "sketch": {
+    "alt": "Kwadrat ABCD z przekątnymi przecinającymi się w S.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -1,
+       10
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          6,
+          1
+         ],
+         [
+          7,
+          8
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          -1,
+          2
+         ],
+         [
+          6,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       },
+       {
+        "pts": [
+         [
+          6,
+          1
+         ],
+         [
+          0,
+          9
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          7,
+          8
+         ],
+         [
+          -1,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "l",
+        "dash": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 7,
+        "y": 8,
+        "label": "B",
+        "poz": "g"
+       },
+       {
+        "x": 0,
+        "y": 9,
+        "label": "C",
+        "poz": "g"
+       },
+       {
+        "x": -1,
+        "y": 2,
+        "label": "D",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 5,
+        "label": "S",
+        "color": "wynik",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Pole kwadratu z boku",
+   "problem": "W układzie współrzędnych punkty $A=(1,\\ 1)$ i $B=(4,\\ 2)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "steps": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-1=1$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$3^2+1^2=9+1=10$"
+    },
+    {
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "work": "$P=|AB|^2=10$"
+    }
+   ],
+   "answer": "$10$",
+   "sketch": {
+    "alt": "Kwadrat zbudowany na odcinku AB.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          4,
+          2
+         ],
+         [
+          3,
+          5
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          1,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h",
+        "wypelnij": true
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 2,
+        "label": "B",
+        "poz": "p"
+       },
+       {
+        "x": 3,
+        "y": 5,
+        "label": "C",
+        "poz": "g"
+       },
+       {
+        "x": 0,
+        "y": 4,
+        "label": "D",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Który punkt jest najdalej?",
+   "problem": "W układzie współrzędnych dany jest punkt $A=(0,\\ 0)$. Który z punktów leży najdalej od punktu $A$? Do wyboru: $K=(-5,\\ 3)$, $L=(0,\\ 5)$, $M=(3,\\ -4)$, $N=(4,\\ 4)$.",
+   "steps": [
+    {
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "work": "$K: 25+9=34$, $L: 0+25=25$, $M: 9+16=25$, $N: 16+16=32$"
+    },
+    {
+     "explain": "Największa suma to największa odległość.",
+     "work": "największa to $34$"
+    }
+   ],
+   "answer": "$K=(-5,\\ 3)$",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 0), K = (−5, 3), L = (0, 5), M = (3, −4), N = (4, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       5
+      ],
+      "y": [
+       -5,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": "A",
+        "color": "h",
+        "poz": "d"
+       },
+       {
+        "x": -5,
+        "y": 3,
+        "label": "K",
+        "poz": "l"
+       },
+       {
+        "x": 0,
+        "y": 5,
+        "label": "L",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": -4,
+        "label": "M",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 4,
+        "label": "N",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Brakująca współrzędna",
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ 2)$ i $B=(7,\\ m)$. Odcinek $AB$ ma długość $10$, a liczba $m$ jest większa od $2$. Oblicz $m$.",
+   "steps": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$7-1=6$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$10^2-6^2=100-36=64$, a $\\sqrt{64}=8$"
+    },
+    {
+     "explain": "$m$ jest większa od $2$, więc idziemy $8$ w górę.",
+     "work": "$m=2+8=10$"
+    }
+   ],
+   "answer": "$10$",
+   "sketch": {
+    "alt": "Punkt A = (1, 2). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       11
+      ],
+      "y": [
+       -1,
+       11
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 7,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ -2)$ i $B=(5,\\ -2)$. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$2$",
+    "B": "$8$",
+    "C": "$64$",
+    "D": "$9$"
+   },
+   "answer": "B",
+   "explanation": "Druga liczba jest taka sama ($-2$). Odcinek jest poziomy: $y_A=y_B=-2$. Wystarczy odjąć te liczby, które się różnią. Od większej odejmujemy mniejszą: $5-(-3)=8$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, −2), B = (5, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          -2
+         ],
+         [
+          5,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": -2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 5,
+        "y": -2,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(4,\\ -6)$ i $B=(4,\\ 3)$. Oblicz długość odcinka $AB$.",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "Pierwsza liczba jest taka sama ($4$). Odcinek jest pionowy: $x_A=x_B=4$. Wystarczy odjąć te liczby, które się różnią. Od większej odejmujemy mniejszą: $3-(-6)=9$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, −6), B = (4, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -7,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          4,
+          -6
+         ],
+         [
+          4,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -6,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 3,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl-os"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(2,\\ 3)$ i $B=(5,\\ 7)$. Oblicz długość odcinka $AB$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $5-2=3$. Ile jest w górę albo w dół? Odejmujemy igreki: $7-3=4$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $3^2+4^2=9+16=25$. Wyciągamy pierwiastek: $|AB|=\\sqrt{25}=5$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 3), B = (5, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          3
+         ],
+         [
+          5,
+          7
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 7,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-2,\\ 1)$ i $B=(4,\\ -7)$. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$10$",
+    "B": "$100$",
+    "C": "$14$",
+    "D": "$11$"
+   },
+   "answer": "A",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $4-(-2)=6$. Ile jest w górę albo w dół? Odejmujemy igreki: $-7-1=-8$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $6^2+(-8)^2=36+64=100$. Wyciągamy pierwiastek: $|AB|=\\sqrt{100}=10$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 1), B = (4, −7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -8,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          1
+         ],
+         [
+          4,
+          -7
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 1,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 4,
+        "y": -7,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $O=(0,\\ 0)$ i $P=(-5,\\ 12)$. Oblicz długość odcinka $OP$.",
+   "answer": 13,
+   "answerLatex": "$13$",
+   "explanation": "Ile jest w bok od $O$ do $P$? Odejmujemy iksy: $-5-0=-5$. Ile jest w górę albo w dół? Odejmujemy igreki: $12-0=12$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $(-5)^2+12^2=25+144=169$. Wyciągamy pierwiastek: $|OP|=\\sqrt{169}=13$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: O = (0, 0), P = (−5, 12).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       1
+      ],
+      "y": [
+       -1,
+       13
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -5,
+          12
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "poz": "d"
+       },
+       {
+        "x": -5,
+        "y": 12,
+        "label": "P",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ 1)$ i $B=(3,\\ 5)$. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$20$",
+    "B": "$6$",
+    "C": "$2\\sqrt{3}$",
+    "D": "$2\\sqrt{5}$"
+   },
+   "answer": "D",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $3-1=2$. Ile jest w górę albo w dół? Odejmujemy igreki: $5-1=4$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $2^2+4^2=4+16=20$. Wyciągamy pierwiastek: $|AB|=\\sqrt{20}=2\\sqrt{5}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 1), B = (3, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          1
+         ],
+         [
+          3,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 5,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-2,\\ 3)$ i $B=(1,\\ -3)$. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$45$",
+    "B": "$9$",
+    "C": "$3\\sqrt{5}$",
+    "D": "$3\\sqrt{3}$"
+   },
+   "answer": "C",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $1-(-2)=3$. Ile jest w górę albo w dół? Odejmujemy igreki: $-3-3=-6$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $3^2+(-6)^2=9+36=45$. Wyciągamy pierwiastek: $|AB|=\\sqrt{45}=3\\sqrt{5}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, 3), B = (1, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       2
+      ],
+      "y": [
+       -4,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          3
+         ],
+         [
+          1,
+          -3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": -3,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ -1)$ i $B=(4,\\ 0)$. Oblicz długość odcinka $AB$.",
+   "options": {
+    "A": "$5\\sqrt{2}$",
+    "B": "$50$",
+    "C": "$8$",
+    "D": "$4\\sqrt{3}$"
+   },
+   "answer": "A",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $4-(-3)=7$. Ile jest w górę albo w dół? Odejmujemy igreki: $0-(-1)=1$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $7^2+1^2=49+1=50$. Wyciągamy pierwiastek: $|AB|=\\sqrt{50}=5\\sqrt{2}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, −1), B = (4, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       5
+      ],
+      "y": [
+       -2,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          -1
+         ],
+         [
+          4,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": -1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(1,\\ 1)$. Który z punktów leży najdalej od punktu $A$?",
+   "options": {
+    "A": "$N=(5,\\ -3)$",
+    "B": "$K=(-3,\\ 2)$",
+    "C": "$L=(1,\\ 6)$",
+    "D": "$M=(4,\\ 5)$"
+   },
+   "answer": "A",
+   "explanation": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć: $K: 16+1=17$, $L: 0+25=25$, $M: 9+16=25$, $N: 16+16=32$. Największa suma to największa odległość: największa to $32$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, 1), K = (−3, 2), L = (1, 6), M = (4, 5), N = (5, −3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       6
+      ],
+      "y": [
+       -4,
+       7
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": "A",
+        "color": "h",
+        "poz": "d"
+       },
+       {
+        "x": -3,
+        "y": 2,
+        "label": "K",
+        "poz": "l"
+       },
+       {
+        "x": 1,
+        "y": 6,
+        "label": "L",
+        "poz": "g"
+       },
+       {
+        "x": 4,
+        "y": 5,
+        "label": "M",
+        "poz": "g"
+       },
+       {
+        "x": 5,
+        "y": -3,
+        "label": "N",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(-1,\\ 2)$ i $B=(3,\\ 3)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "answer": 17,
+   "answerLatex": "$17$",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $3-(-1)=4$. Ile jest w górę albo w dół? Odejmujemy igreki: $3-2=1$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $4^2+1^2=16+1=17$. Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole: $P=|AB|^2=17$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 2), B = (3, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       4
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          2
+         ],
+         [
+          3,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": 3,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(-3,\\ 5)$ i $B=(3,\\ 1)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz długość przekątnej tego kwadratu.",
+   "options": {
+    "A": "$2\\sqrt{13}$",
+    "B": "$4\\sqrt{13}$",
+    "C": "$2\\sqrt{26}$",
+    "D": "$104$"
+   },
+   "answer": "C",
+   "explanation": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy: $3-(-3)=6$. Ile jest w górę albo w dół? Odejmujemy igreki: $1-5=-4$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $6^2+(-4)^2=36+16=52$. Wyciągamy pierwiastek: $|AB|=\\sqrt{52}=2\\sqrt{13}$. Przekątna kwadratu to bok razy $\\sqrt2$: $d=2\\sqrt{13}\\cdot\\sqrt2=2\\sqrt{26}$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 5), B = (3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          5
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 5,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(7,\\ -2)$. Przekątne tego kwadratu przecinają się w punkcie $S=(3,\\ 1)$. Oblicz długość przekątnej tego kwadratu.",
+   "options": {
+    "A": "$5$",
+    "B": "$10$",
+    "C": "$25$",
+    "D": "$20$"
+   },
+   "answer": "B",
+   "explanation": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy: $3-7=-4$. Ile jest w górę albo w dół? Odejmujemy igreki: $1-(-2)=3$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $(-4)^2+3^2=16+9=25$. Wyciągamy pierwiastek: $|AS|=\\sqrt{25}=5$. $S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$: $2\\cdot5=10$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (7, −2), S = (3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -3,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          7,
+          -2
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 7,
+        "y": -2,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 3,
+        "y": 1,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(2,\\ -4)$. Przekątne tego kwadratu przecinają się w punkcie $S=(1,\\ 3)$. Oblicz pole tego kwadratu.",
+   "answer": 100,
+   "answerLatex": "$100$",
+   "explanation": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy: $1-2=-1$. Ile jest w górę albo w dół? Odejmujemy igreki: $3-(-4)=7$. Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras: $(-1)^2+7^2=1+49=50$. Wyciągamy pierwiastek: $|AS|=\\sqrt{50}=5\\sqrt{2}$. Cała przekątna to dwa razy $AS$: $d=2\\cdot5\\sqrt{2}=10\\sqrt{2}$. Pole kwadratu to przekątna do kwadratu przez $2$: $P=\\frac{d^2}{2}=\\frac{200}{2}=100$.",
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −4), S = (1, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       3
+      ],
+      "y": [
+       -5,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          -4
+         ],
+         [
+          1,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -4,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 3,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-2,\\ 1)$ i $B=(1,\\ m)$. Odcinek $AB$ ma długość $5$, a liczba $m$ jest większa od $1$. Oblicz $m$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Liczymy, ile jest w bok: $1-(-2)=3$. Z Pitagorasa liczymy, ile jest w pionie: $5^2-3^2=25-9=16$, a $\\sqrt{16}=4$. $m$ jest większa od $1$, więc idziemy $4$ w górę: $m=1+4=5$.",
+   "sketch": {
+    "alt": "Punkt A = (−2, 1). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       5
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": 1,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 1,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(3,\\ 4)$ i $B=(-2,\\ m)$. Odcinek $AB$ ma długość $13$, a liczba $m$ jest mniejsza od $4$. Oblicz $m$.",
+   "answer": -8,
+   "answerLatex": "$-8$",
+   "explanation": "Liczymy, ile jest w bok: $-2-3=-5$. Z Pitagorasa liczymy, ile jest w pionie: $13^2-(-5)^2=169-25=144$, a $\\sqrt{144}=12$. $m$ jest mniejsza od $4$, więc idziemy $12$ w dół: $m=4-12=-8$.",
+   "sketch": {
+    "alt": "Punkt A = (3, 4). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       4
+      ],
+      "y": [
+       -9,
+       5
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 4,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": -2,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(-4,\\ 3)$. Przekątne tego kwadratu przecinają się w punkcie $S=(2,\\ -5)$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$2-(-4)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-5-3=-8$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+(-8)^2=36+64=100$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{100}=10$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot10=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-5-3=-8$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi cała przekątna?",
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 3), S = (2, −5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       3
+      ],
+      "y": [
+       -6,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          3
+         ],
+         [
+          2,
+          -5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 3,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": -5,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(2,\\ -1)$ i $B=(5,\\ 6)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$5-2=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$6-(-1)=7$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$3^2+7^2=9+49=58$"
+    },
+    {
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "work": "$P=|AB|^2=58$"
+    }
+   ],
+   "answer": "$58$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $6-(-1)=7$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $58$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 58
+    },
+    {
+     "question": "Ile wynosi pole kwadratu?",
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 58
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −1), B = (5, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -2,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          -1
+         ],
+         [
+          5,
+          6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 6,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ -3)$ i $B=(5,\\ m)$. Odcinek $AB$ ma długość $10$, a liczba $m$ jest większa od $-3$. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$5-(-1)=6$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$10^2-6^2=100-36=64$, a $\\sqrt{64}=8$"
+    },
+    {
+     "explain": "$m$ jest większa od $-3$, więc idziemy $8$ w górę.",
+     "work": "$m=-3+8=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10^2-6^2=100-36=64$, a $\\sqrt{64}=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Liczymy, ile jest w bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile kroków jest w pionie?",
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "$m$ jest większa od $-3$, więc idziemy $8$ w górę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A = (−1, −3). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       9
+      ],
+      "y": [
+       -4,
+       6
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -3,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 5,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(3,\\ 1)$ i $B=(7,\\ 4)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$7-3=4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$4^2+3^2=16+9=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{25}=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4-1=3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 1), B = (7, 4).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       8
+      ],
+      "y": [
+       -1,
+       5
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          1
+         ],
+         [
+          7,
+          4
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 7,
+        "y": 4,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-4,\\ 2)$ i $B=(2,\\ -6)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$2-(-4)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-6-2=-8$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+(-8)^2=36+64=100$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{100}=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-6-2=-8$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−4, 2), B = (2, −6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       3
+      ],
+      "y": [
+       -7,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -4,
+          2
+         ],
+         [
+          2,
+          -6
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -4,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": -6,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(5,\\ -3)$ i $B=(-7,\\ 2)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$-7-5=-12$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-(-3)=5$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-12)^2+5^2=144+25=169$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{169}=13$"
+    }
+   ],
+   "answer": "$13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2-(-3)=5$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -12
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 169
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 13
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, −3), B = (−7, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -8,
+       6
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          5,
+          -3
+         ],
+         [
+          -7,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": -3,
+        "label": "A",
+        "poz": "p"
+       },
+       {
+        "x": -7,
+        "y": 2,
+        "label": "B",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-1,\\ -1)$ i $B=(7,\\ 14)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$7-(-1)=8$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$14-(-1)=15$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$8^2+15^2=64+225=289$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{289}=17$"
+    }
+   ],
+   "answer": "$17$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $14-(-1)=15$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $17$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 289
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 17
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, −1), B = (7, 14).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       8
+      ],
+      "y": [
+       -2,
+       16
+      ],
+      "kx": 2,
+      "ky": 2,
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          -1
+         ],
+         [
+          7,
+          14
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": -1,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 7,
+        "y": 14,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "W układzie współrzędnych dane są punkty $A=(2,\\ 7)$ i $B=(-6,\\ 1)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$-6-2=-8$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$1-7=-6$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-8)^2+(-6)^2=64+36=100$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{100}=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1-7=-6$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 7), B = (−6, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       3
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          7
+         ],
+         [
+          -6,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 7,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": -6,
+        "y": 1,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(0,\\ 3)$ i $B=(4,\\ 5)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$4-0=4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$5-3=2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$4^2+2^2=16+4=20$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{20}=2\\sqrt{5}$"
+    }
+   ],
+   "answer": "$2\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-3=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$2\\sqrt{3}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 3), B = (4, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          3
+         ],
+         [
+          4,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 4,
+        "y": 5,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ 2)$ i $B=(3,\\ 5)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$3-(-3)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$5-2=3$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+3^2=36+9=45$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{45}=3\\sqrt{5}$"
+    }
+   ],
+   "answer": "$3\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-2=3$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$45$"
+      },
+      {
+       "text": "$3\\sqrt{5}$"
+      },
+      {
+       "text": "$9$"
+      },
+      {
+       "text": "$3\\sqrt{3}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 2), B = (3, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          2
+         ],
+         [
+          3,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": 5,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(1,\\ -4)$ i $B=(5,\\ 0)$. Oblicz długość odcinka $AB$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$0-(-4)=4$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$4^2+4^2=16+16=32$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{32}=4\\sqrt{2}$"
+    }
+   ],
+   "answer": "$4\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0-(-4)=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4\\sqrt{2}$"
+      },
+      {
+       "text": "$32$"
+      },
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$64$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, −4), B = (5, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -5,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          -4
+         ],
+         [
+          5,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -4,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 0,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $K=(6,\\ 1)$ i $L=(2,\\ 3)$. Oblicz długość odcinka $KL$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $K$ do $L$? Odejmujemy iksy.",
+     "work": "$2-6=-4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$3-1=2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-4)^2+2^2=16+4=20$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|KL|=\\sqrt{20}=2\\sqrt{5}$"
+    }
+   ],
+   "answer": "$2\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3-1=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $K$ do $L$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$2\\sqrt{3}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: K = (6, 1), L = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -1,
+       4
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          6,
+          1
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 1,
+        "label": "K",
+        "poz": "p"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "L",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $M=(-5,\\ -2)$ i $N=(1,\\ 0)$. Oblicz długość odcinka $MN$.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $M$ do $N$? Odejmujemy iksy.",
+     "work": "$1-(-5)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$0-(-2)=2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+2^2=36+4=40$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|MN|=\\sqrt{40}=2\\sqrt{10}$"
+    }
+   ],
+   "answer": "$2\\sqrt{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0-(-2)=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2\\sqrt{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $M$ do $N$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$4\\sqrt{2}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: M = (−5, −2), N = (1, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       2
+      ],
+      "y": [
+       -3,
+       1
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          -2
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": -2,
+        "label": "M",
+        "poz": "l"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "N",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odległość dwóch punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(5,\\ 2)$. Przekątne tego kwadratu przecinają się w punkcie $S=(1,\\ -1)$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$1-5=-4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-1-2=-3$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-4)^2+(-3)^2=16+9=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{25}=5$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot5=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-1-2=-3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi cała przekątna?",
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, 2), S = (1, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -2,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          5,
+          2
+         ],
+         [
+          1,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 1,
+        "y": -1,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(-3,\\ 0)$. Przekątne tego kwadratu przecinają się w punkcie $S=(2,\\ 12)$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$2-(-3)=5$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$12-0=12$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$5^2+12^2=25+144=169$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{169}=13$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot13=26$"
+    }
+   ],
+   "answer": "$26$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12-0=12$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $26$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 169
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi cała przekątna?",
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 26
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−3, 0), S = (2, 12).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       3
+      ],
+      "y": [
+       -1,
+       13
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -3,
+          0
+         ],
+         [
+          2,
+          12
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 0,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 12,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(0,\\ 7)$. Przekątne tego kwadratu przecinają się w punkcie $S=(6,\\ -1)$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$6-0=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-1-7=-8$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+(-8)^2=36+64=100$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{100}=10$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot10=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-1-7=-8$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 100
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi cała przekątna?",
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 7), S = (6, −1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -2,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          7
+         ],
+         [
+          6,
+          -1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 7,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 6,
+        "y": -1,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(3,\\ 3)$. Przekątne tego kwadratu przecinają się w punkcie $S=(1,\\ 7)$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$1-3=-2$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$7-3=4$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-2)^2+4^2=4+16=20$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{20}=2\\sqrt{5}$"
+    },
+    {
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "work": "$2\\cdot2\\sqrt{5}=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7-3=4$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$2\\sqrt{3}$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi cała przekątna?",
+     "explain": "$S$ leży w połowie przekątnej. Cała przekątna jest dwa razy dłuższa niż $AS$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$4\\sqrt{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (3, 3), S = (1, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       4
+      ],
+      "y": [
+       -1,
+       8
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          3,
+          3
+         ],
+         [
+          1,
+          7
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 1,
+        "y": 7,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(4,\\ -3)$. Przekątne tego kwadratu przecinają się w punkcie $S=(2,\\ 2)$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$2-4=-2$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-(-3)=5$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-2)^2+5^2=4+25=29$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{29}$"
+    },
+    {
+     "explain": "Cała przekątna to dwa razy $AS$.",
+     "work": "$d=2\\cdot\\sqrt{29}=2\\sqrt{29}$"
+    },
+    {
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "work": "$P=\\frac{d^2}{2}=\\frac{116}{2}=58$"
+    }
+   ],
+   "answer": "$58$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2-(-3)=5$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $58$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 29
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$29$"
+      },
+      {
+       "text": "$7$"
+      },
+      {
+       "text": "$\\sqrt{29}$"
+      },
+      {
+       "text": "$\\sqrt{21}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 58
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (4, −3), S = (2, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -4,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          4,
+          -3
+         ],
+         [
+          2,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 2,
+        "y": 2,
+        "label": "S",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(-1,\\ 6)$. Przekątne tego kwadratu przecinają się w punkcie $S=(2,\\ 3)$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$2-(-1)=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$3-6=-3$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$3^2+(-3)^2=9+9=18$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{18}=3\\sqrt{2}$"
+    },
+    {
+     "explain": "Cała przekątna to dwa razy $AS$.",
+     "work": "$d=2\\cdot3\\sqrt{2}=6\\sqrt{2}$"
+    },
+    {
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "work": "$P=\\frac{d^2}{2}=\\frac{72}{2}=36$"
+    }
+   ],
+   "answer": "$36$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3-6=-3$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $36$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$18$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$36$"
+      },
+      {
+       "text": "$3\\sqrt{2}$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 36
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 6), S = (2, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       3
+      ],
+      "y": [
+       -1,
+       7
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          6
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 6,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 2,
+        "y": 3,
+        "label": "S",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest kwadrat $ABCD$, w którym $A=(5,\\ 0)$. Przekątne tego kwadratu przecinają się w punkcie $S=(1,\\ 2)$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "work": "$1-5=-4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$2-0=2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$(-4)^2+2^2=16+4=20$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AS|=\\sqrt{20}=2\\sqrt{5}$"
+    },
+    {
+     "explain": "Cała przekątna to dwa razy $AS$.",
+     "work": "$d=2\\cdot2\\sqrt{5}=4\\sqrt{5}$"
+    },
+    {
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "work": "$P=\\frac{d^2}{2}=\\frac{80}{2}=40$"
+    }
+   ],
+   "answer": "$40$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2-0=2$."
+    },
+    {
+     "points": 2,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: $40$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $S$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{5}$"
+      },
+      {
+       "text": "$20$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$2\\sqrt{3}$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi pole?",
+     "explain": "Pole kwadratu to przekątna do kwadratu przez $2$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 40
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (5, 0), S = (1, 2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       6
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          5,
+          0
+         ],
+         [
+          1,
+          2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 0,
+        "label": "A",
+        "poz": "p"
+       },
+       {
+        "x": 1,
+        "y": 2,
+        "label": "S",
+        "poz": "l"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "przekatne",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2021 (formuła 2015), zad. 25. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(-2,\\ -1)$ i $B=(3,\\ 1)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$3-(-2)=5$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$1-(-1)=2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$5^2+2^2=25+4=29$"
+    },
+    {
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "work": "$P=|AB|^2=29$"
+    }
+   ],
+   "answer": "$29$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1-(-1)=2$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $29$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 29
+    },
+    {
+     "question": "Ile wynosi pole kwadratu?",
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 29
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−2, −1), B = (3, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -3,
+       4
+      ],
+      "y": [
+       -2,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -2,
+          -1
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -2,
+        "y": -1,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": 1,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kwadrat w układzie współrzędnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(0,\\ 4)$ i $B=(6,\\ 5)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$6-0=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$5-4=1$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+1^2=36+1=37$"
+    },
+    {
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "work": "$P=|AB|^2=37$"
+    }
+   ],
+   "answer": "$37$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-4=1$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $37$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 37
+    },
+    {
+     "question": "Ile wynosi pole kwadratu?",
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 37
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 4), B = (6, 5).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       7
+      ],
+      "y": [
+       -1,
+       6
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          0,
+          4
+         ],
+         [
+          6,
+          5
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 4,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 6,
+        "y": 5,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kwadrat w układzie współrzędnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(1,\\ -3)$ i $B=(4,\\ 1)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz pole tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$1-(-3)=4$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$3^2+4^2=9+16=25$"
+    },
+    {
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "work": "$P=|AB|^2=25$"
+    }
+   ],
+   "answer": "$25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1-(-3)=4$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi pole kwadratu?",
+     "explain": "Ta suma to $|AB|^2$, czyli bok do kwadratu. To jest właśnie pole.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 25
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (1, −3), B = (4, 1).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -4,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          1,
+          -3
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 1,
+        "y": -3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 1,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na typie zadania CKE: kwadrat w układzie współrzędnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(-5,\\ 2)$ i $B=(1,\\ 0)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$1-(-5)=6$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$0-2=-2$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$6^2+(-2)^2=36+4=40$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{40}=2\\sqrt{10}$"
+    },
+    {
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "work": "$d=2\\sqrt{10}\\cdot\\sqrt2=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0-2=-2$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$4\\sqrt{2}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi przekątna?",
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4\\sqrt{5}$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$4\\sqrt{10}$"
+      },
+      {
+       "text": "$80$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−5, 2), B = (1, 0).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -6,
+       2
+      ],
+      "y": [
+       -1,
+       3
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -5,
+          2
+         ],
+         [
+          1,
+          0
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -5,
+        "y": 2,
+        "label": "A",
+        "poz": "l"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": "B",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(2,\\ 3)$ i $B=(4,\\ 9)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$4-2=2$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$9-3=6$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$2^2+6^2=4+36=40$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{40}=2\\sqrt{10}$"
+    },
+    {
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "work": "$d=2\\sqrt{10}\\cdot\\sqrt2=4\\sqrt{5}$"
+    }
+   ],
+   "answer": "$4\\sqrt{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $9-3=6$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $4\\sqrt{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Która długość jest dobra?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$4\\sqrt{2}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi przekątna?",
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4\\sqrt{5}$"
+      },
+      {
+       "text": "$2\\sqrt{10}$"
+      },
+      {
+       "text": "$4\\sqrt{10}$"
+      },
+      {
+       "text": "$80$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, 3), B = (4, 9).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -1,
+       10
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          2,
+          3
+         ],
+         [
+          4,
+          9
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 3,
+        "label": "A",
+        "poz": "d"
+       },
+       {
+        "x": 4,
+        "y": 9,
+        "label": "B",
+        "poz": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych punkty $A=(-1,\\ 1)$ i $B=(3,\\ -2)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Oblicz długość przekątnej tego kwadratu.",
+   "solution": [
+    {
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "work": "$3-(-1)=4$"
+    },
+    {
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "work": "$-2-1=-3$"
+    },
+    {
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "work": "$4^2+(-3)^2=16+9=25$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$|AB|=\\sqrt{25}=5$"
+    },
+    {
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "work": "$d=5\\cdot\\sqrt2=5\\sqrt{2}$"
+    }
+   ],
+   "answer": "$5\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-2-1=-3$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Pełne, poprawne rozwiązanie: $5\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Ile jest w bok od $A$ do $B$? Odejmujemy iksy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi różnica igreków?",
+     "explain": "Ile jest w górę albo w dół? Odejmujemy igreki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi suma kwadratów?",
+     "explain": "Obie różnice podnosimy do kwadratu i dodajemy. To Pitagoras.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi ta długość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi przekątna?",
+     "explain": "Przekątna kwadratu to bok razy $\\sqrt2$.",
+     "step": 4,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5\\sqrt{2}$"
+      },
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$10$"
+      },
+      {
+       "text": "$50$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 1), B = (3, −2).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       4
+      ],
+      "y": [
+       -3,
+       2
+      ],
+      "krzywe": [
+       {
+        "pts": [
+         [
+          -1,
+          1
+         ],
+         [
+          3,
+          -2
+         ]
+        ],
+        "konce": "--",
+        "color": "h"
+       }
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 1,
+        "label": "A",
+        "poz": "g"
+       },
+       {
+        "x": 3,
+        "y": -2,
+        "label": "B",
+        "poz": "d"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "kwadrat"
+   ],
+   "note": "Wzorowane na: matura maj 2022 (formuła 2015), zad. 24. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(2,\\ -5)$ i $B=(5,\\ m)$. Odcinek $AB$ ma długość $5$, a liczba $m$ jest większa od $-5$. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$5-2=3$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$5^2-3^2=25-9=16$, a $\\sqrt{16}=4$"
+    },
+    {
+     "explain": "$m$ jest większa od $-5$, więc idziemy $4$ w górę.",
+     "work": "$m=-5+4=-1$"
+    }
+   ],
+   "answer": "$-1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5^2-3^2=25-9=16$, a $\\sqrt{16}=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Liczymy, ile jest w bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile kroków jest w pionie?",
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "$m$ jest większa od $-5$, więc idziemy $4$ w górę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -1
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A = (2, −5). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       9
+      ],
+      "y": [
+       -6,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -5,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 5,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: współrzędna punktu z długości odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(-3,\\ 2)$ i $B=(3,\\ m)$. Odcinek $AB$ ma długość $10$, a liczba $m$ jest mniejsza od $2$. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$3-(-3)=6$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$10^2-6^2=100-36=64$, a $\\sqrt{64}=8$"
+    },
+    {
+     "explain": "$m$ jest mniejsza od $2$, więc idziemy $8$ w dół.",
+     "work": "$m=2-8=-6$"
+    }
+   ],
+   "answer": "$-6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10^2-6^2=100-36=64$, a $\\sqrt{64}=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Liczymy, ile jest w bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile kroków jest w pionie?",
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "$m$ jest mniejsza od $2$, więc idziemy $8$ w dół.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -6
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A = (−3, 2). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       7
+      ],
+      "y": [
+       -7,
+       3
+      ],
+      "punkty": [
+       {
+        "x": -3,
+        "y": 2,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 3,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: współrzędna punktu z długości odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(0,\\ 1)$ i $B=(12,\\ m)$. Odcinek $AB$ ma długość $13$, a liczba $m$ jest większa od $1$. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$12-0=12$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$13^2-12^2=169-144=25$, a $\\sqrt{25}=5$"
+    },
+    {
+     "explain": "$m$ jest większa od $1$, więc idziemy $5$ w górę.",
+     "work": "$m=1+5=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $13^2-12^2=169-144=25$, a $\\sqrt{25}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Liczymy, ile jest w bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile kroków jest w pionie?",
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "$m$ jest większa od $1$, więc idziemy $5$ w górę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A = (0, 1). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -2,
+       18
+      ],
+      "y": [
+       -2,
+       8
+      ],
+      "kx": 2,
+      "ky": 2,
+      "punkty": [
+       {
+        "x": 0,
+        "y": 1,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 12,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: współrzędna punktu z długości odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dane są punkty $A=(4,\\ 0)$ i $B=(1,\\ m)$. Odcinek $AB$ ma długość $5$, a liczba $m$ jest mniejsza od $0$. Oblicz $m$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile jest w bok.",
+     "work": "$1-4=-3$"
+    },
+    {
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "work": "$5^2-(-3)^2=25-9=16$, a $\\sqrt{16}=4$"
+    },
+    {
+     "explain": "$m$ jest mniejsza od $0$, więc idziemy $4$ w dół.",
+     "work": "$m=0-4=-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5^2-(-3)^2=25-9=16$, a $\\sqrt{16}=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica iksów?",
+     "explain": "Liczymy, ile jest w bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile kroków jest w pionie?",
+     "explain": "Z Pitagorasa liczymy, ile jest w pionie.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $m$?",
+     "explain": "$m$ jest mniejsza od $0$, więc idziemy $4$ w dół.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "sketch": {
+    "alt": "Punkt A = (4, 0). Punkt B leży na przerywanej pionowej linii.",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -1,
+       5
+      ],
+      "y": [
+       -5,
+       1
+      ],
+      "punkty": [
+       {
+        "x": 4,
+        "y": 0,
+        "label": "A",
+        "poz": "g"
+       }
+      ],
+      "linie": [
+       {
+        "x": 1,
+        "label": "tu jest B"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: współrzędna punktu z długości odcinka. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(2,\\ -1)$. Który z punktów leży najdalej od punktu $A$?",
+   "solution": [
+    {
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "work": "$K: 25+9=34$, $L: 36+9=45$, $M: 0+36=36$, $N: 16+16=32$"
+    },
+    {
+     "explain": "Największa suma to największa odległość.",
+     "work": "największa to $45$"
+    }
+   ],
+   "answer": "$L=(-4,\\ 2)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $K: 25+9=34$, $L: 36+9=45$, $M: 0+36=36$, $N: 16+16=32$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $L=(-4,\\ 2)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma kwadratów dla punktu $L$?",
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Który punkt leży najdalej?",
+     "explain": "Największa suma to największa odległość.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$N=(6,\\ 3)$"
+      },
+      {
+       "text": "$K=(-3,\\ -4)$"
+      },
+      {
+       "text": "$L=(-4,\\ 2)$"
+      },
+      {
+       "text": "$M=(2,\\ 5)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (2, −1), K = (−3, −4), L = (−4, 2), M = (2, 5), N = (6, 3).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -5,
+       7
+      ],
+      "y": [
+       -5,
+       6
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": -1,
+        "label": "A",
+        "color": "h",
+        "poz": "d"
+       },
+       {
+        "x": -3,
+        "y": -4,
+        "label": "K",
+        "poz": "d"
+       },
+       {
+        "x": -4,
+        "y": 2,
+        "label": "L",
+        "poz": "l"
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "label": "M",
+        "poz": "g"
+       },
+       {
+        "x": 6,
+        "y": 3,
+        "label": "N",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: porównanie odległości punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(-1,\\ 3)$. Który z punktów leży najdalej od punktu $A$?",
+   "solution": [
+    {
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "work": "$K: 0+36=36$, $L: 25+4=29$, $M: 16+25=41$, $N: 36+9=45$"
+    },
+    {
+     "explain": "Największa suma to największa odległość.",
+     "work": "największa to $45$"
+    }
+   ],
+   "answer": "$N=(5,\\ 6)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $K: 0+36=36$, $L: 25+4=29$, $M: 16+25=41$, $N: 36+9=45$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $N=(5,\\ 6)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma kwadratów dla punktu $N$?",
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Który punkt leży najdalej?",
+     "explain": "Największa suma to największa odległość.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L=(-6,\\ 1)$"
+      },
+      {
+       "text": "$N=(5,\\ 6)$"
+      },
+      {
+       "text": "$M=(3,\\ -2)$"
+      },
+      {
+       "text": "$K=(-1,\\ 9)$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (−1, 3), K = (−1, 9), L = (−6, 1), M = (3, −2), N = (5, 6).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       6
+      ],
+      "y": [
+       -3,
+       10
+      ],
+      "punkty": [
+       {
+        "x": -1,
+        "y": 3,
+        "label": "A",
+        "color": "h",
+        "poz": "l"
+       },
+       {
+        "x": -1,
+        "y": 9,
+        "label": "K",
+        "poz": "g"
+       },
+       {
+        "x": -6,
+        "y": 1,
+        "label": "L",
+        "poz": "l"
+       },
+       {
+        "x": 3,
+        "y": -2,
+        "label": "M",
+        "poz": "d"
+       },
+       {
+        "x": 5,
+        "y": 6,
+        "label": "N",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: porównanie odległości punktów. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W układzie współrzędnych dany jest punkt $A=(0,\\ 4)$. Który z punktów leży najdalej od punktu $A$?",
+   "solution": [
+    {
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "work": "$K: 36+16=52$, $L: 4+36=40$, $M: 25+9=34$, $N: 36+9=45$"
+    },
+    {
+     "explain": "Największa suma to największa odległość.",
+     "work": "największa to $52$"
+    }
+   ],
+   "answer": "$K=(-6,\\ 0)$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $K: 36+16=52$, $L: 4+36=40$, $M: 25+9=34$, $N: 36+9=45$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $K=(-6,\\ 0)$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi suma kwadratów dla punktu $K$?",
+     "explain": "Wystarczy porównać sumy kwadratów. Pierwiastka nie trzeba liczyć.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 52
+    },
+    {
+     "question": "Który punkt leży najdalej?",
+     "explain": "Największa suma to największa odległość.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$M=(5,\\ 1)$"
+      },
+      {
+       "text": "$L=(2,\\ 10)$"
+      },
+      {
+       "text": "$K=(-6,\\ 0)$"
+      },
+      {
+       "text": "$N=(6,\\ 7)$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Układ współrzędnych. Punkty: A = (0, 4), K = (−6, 0), L = (2, 10), M = (5, 1), N = (6, 7).",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -7,
+       7
+      ],
+      "y": [
+       -1,
+       11
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 4,
+        "label": "A",
+        "color": "h",
+        "poz": "l"
+       },
+       {
+        "x": -6,
+        "y": 0,
+        "label": "K",
+        "poz": "l"
+       },
+       {
+        "x": 2,
+        "y": 10,
+        "label": "L",
+        "poz": "g"
+       },
+       {
+        "x": 5,
+        "y": 1,
+        "label": "M",
+        "poz": "d"
+       },
+       {
+        "x": 6,
+        "y": 7,
+        "label": "N",
+        "poz": "p"
+       }
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "odl"
+   ],
+   "note": "Wzorowane na typie zadania CKE: porównanie odległości punktów. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "odl-os": {
+   "name": "Odcinek poziomy albo pionowy",
+   "tex": "|AB|=|x_B-x_A|\\quad\\text{albo}\\quad|y_B-y_A|",
+   "note": "gdy jedna współrzędna jest taka sama, odejmij drugie. Długość jest zawsze dodatnia"
+  },
+  "odl": {
+   "name": "Długość odcinka (karta CKE)",
+   "tex": "|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}",
+   "note": "różnica iksów do kwadratu plus różnica igreków do kwadratu, a na końcu pierwiastek z całości"
+  },
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa",
+   "tex": "a^2+b^2=c^2",
+   "note": "kwadraty dwóch krótszych boków razem dają kwadrat najdłuższego. Jeśli tak jest, trójkąt jest prostokątny"
+  },
+  "kwadrat": {
+   "name": "Kwadrat o boku $a$",
+   "tex": "d=a\\sqrt2,\\qquad P=a^2=\\frac{d^2}{2}",
+   "note": "$d$ to przekątna. Pole policzysz z boku albo z przekątnej"
+  },
+  "przekatne": {
+   "name": "Przekątne przecinają się w połowie",
+   "tex": "S=\\text{środek }AC=\\text{środek }BD",
+   "note": "działa w kwadracie, prostokącie, rombie i każdym równoległoboku"
+  }
+ }
+}

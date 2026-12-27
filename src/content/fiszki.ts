@@ -54,6 +54,13 @@ const TRYG_TROJKAT = ["trygonometria-sinus-cosinus-tangens", "trygonometria-boki
 const TRYG_KATY = ["trygonometria-katy-30-45-60", "matura-trygonometria-trojkat"];
 const TRYG_WZORY = ["trygonometria-kat-rozwarty", "trygonometria-jedynka", "trygonometria-wyrazenia-i-rownania", "matura-trygonometria-wzory"];
 const TRYG_POLE = ["trygonometria-pole-i-twierdzenie-cosinusow", "matura-trygonometria-pole-cosinusy"];
+const GEO_ODCINKI = ["geometria-odleglosc", "geometria-srodek", "matura-punkty-odcinki-okrag"];
+const GEO_PROSTE = ["geometria-prosta", "matura-proste"];
+const GEO_ROWN = ["geometria-rownolegle", "matura-proste"];
+const GEO_OKRAG = ["geometria-okrag", "matura-punkty-odcinki-okrag"];
+const GEO_SYM = ["geometria-symetrie"];
+const GEO_FIGURY = ["geometria-figury", "matura-punkty-odcinki-okrag"];
+const GEO_PROSTOP = ["geometria-prostopadle"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -445,7 +452,60 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "W twierdzeniu cosinusów kąt jest rozwarty. Co dzieje się z poprawką $-2bc\\cos\\alpha$?", dobra: "staje się dodatnia", zle: ["znika", "zostaje ujemna", "zmienia się w sinus"],
     tyl: "Cosinus jest ujemny, a minus i minus daje plus. Bok wychodzi dłuższy." },
 
+  // ---------- geometria analityczna ----------
+  { id: "geo-odleglosc-pitagoras", lekcje: GEO_ODCINKI, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Od $A$ do $B$ jest $3$ w bok i $4$ w górę. Ile wynosi $|AB|$?", dobra: "$5$", zle: ["$7$", "$25$", "$1$"],
+    tyl: "$3^2+4^2=25$, a $\\sqrt{25}=5$. To Pitagoras." },
+  { id: "geo-srodek-wzor", lekcje: GEO_ODCINKI, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Jak policzyć środek odcinka $AB$?", dobra: "dodać współrzędne i podzielić przez $2$", zle: ["odjąć współrzędne i podzielić przez $2$", "dodać kwadraty współrzędnych", "odjąć współrzędne"],
+    tyl: "Osobno iksy, osobno igreki. Odejmujesz przy odległości, nie przy środku." },
+  { id: "geo-drugi-koniec", lekcje: GEO_ODCINKI, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "$A=(1,\\ 2)$, a środek odcinka $AB$ to $S=(4,\\ 3)$. Gdzie jest $B$?", dobra: "$(7,\\ 4)$", zle: ["$(2{,}5;\\ 2{,}5)$", "$(5,\\ 5)$", "$(3,\\ 1)$"],
+    tyl: "Od $A$ do $S$ jest $+3$ i $+1$. Zrób drugi taki sam krok." },
+  { id: "geo-prosta-a", lekcje: GEO_PROSTE, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Prosta przechodzi przez $(1,\\ 2)$ i $(3,\\ 8)$. Ile wynosi $a$?", dobra: "$3$", zle: ["$\\frac13$", "$6$", "$-3$"],
+    tyl: "Igreki na górze, iksy na dole: $(8-2):(3-1)=3$." },
+  { id: "geo-prosta-ogolna", lekcje: GEO_PROSTE, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Ile wynosi $a$ dla prostej $2x+y-5=0$?", dobra: "$-2$", zle: ["$2$", "$-5$", "$5$"],
+    tyl: "Najpierw zostaw samo $y$: $y=-2x+5$." },
+  { id: "geo-os-ox", lekcje: GEO_PROSTE, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Szukasz punktu, w którym prosta przecina oś $Ox$. Co wstawiasz?", dobra: "$y=0$", zle: ["$x=0$", "$a=0$", "$b=0$"],
+    tyl: "Na osi $Ox$ wysokość jest równa $0$." },
+  { id: "geo-rownolegle-m", lekcje: GEO_ROWN, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Proste $y=(m+1)x+2$ i $y=4x-3$ są równoległe. Ile wynosi $m$?", dobra: "$3$", zle: ["$5$", "$-4$", "$4$"],
+    tyl: "Przyrównaj to, co stoi przy $x$: $m+1=4$." },
+  { id: "geo-rownolegla-punkt", lekcje: GEO_ROWN, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Prosta $l$ jest równoległa do $y=2x+7$. Co przepisujesz z tego równania?", dobra: "tylko $2$, bo $b$ liczę z punktu", zle: ["tylko $7$", "$2$ i $7$", "nic"],
+    tyl: "Równoległe proste mają to samo $a$. Nowe $b$ policz z punktu." },
+  { id: "geo-okrag-srodek", lekcje: GEO_OKRAG, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Jaki środek ma okrąg $(x+3)^2+(y-1)^2=4$?", dobra: "$(-3,\\ 1)$", zle: ["$(3,\\ -1)$", "$(3,\\ 1)$", "$(-3,\\ -1)$"],
+    tyl: "Znaki w nawiasach czytasz na odwrót." },
+  { id: "geo-okrag-promien", lekcje: GEO_OKRAG, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Jaki promień ma okrąg $x^2+y^2=9$?", dobra: "$3$", zle: ["$9$", "$81$", "$4{,}5$"],
+    tyl: "Po prawej stronie stoi $r^2$. Wyciągnij pierwiastek." },
+  { id: "geo-symetria-ox", lekcje: GEO_SYM, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Punkt $(3,\\ 2)$ odbijasz względem osi $Ox$. Co dostajesz?", dobra: "$(3,\\ -2)$", zle: ["$(-3,\\ 2)$", "$(-3,\\ -2)$", "$(2,\\ 3)$"],
+    tyl: "Przy osi $Ox$ iks zostaje, a igrek zmienia znak." },
+  { id: "geo-symetria-poczatek", lekcje: GEO_SYM, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Punkt $(-4,\\ 1)$ odbijasz względem początku układu. Co dostajesz?", dobra: "$(4,\\ -1)$", zle: ["$(4,\\ 1)$", "$(-4,\\ -1)$", "$(1,\\ -4)$"],
+    tyl: "Zmieniają się oba znaki." },
+  { id: "geo-kwadrat-polowa", lekcje: GEO_FIGURY, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Od wierzchołka kwadratu do jego środka jest $3$. Jak długa jest przekątna?", dobra: "$6$", zle: ["$3$", "$3\\sqrt2$", "$9$"],
+    tyl: "Środek leży w połowie przekątnej." },
+  { id: "geo-okrag-opisany", lekcje: GEO_FIGURY, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Gdzie leży środek okręgu opisanego na trójkącie prostokątnym?", dobra: "w połowie najdłuższego boku", zle: ["przy kącie prostym", "w połowie najkrótszego boku", "zawsze poza trójkątem"],
+    tyl: "Najdłuższy bok jest średnicą tego okręgu." },
+  { id: "geo-prostopadle", lekcje: GEO_PROSTOP, temat: "Geometria analityczna", rodzaj: "pytanie",
+    przod: "Prosta ma $a=2$. Jakie $a$ ma prosta do niej prostopadła?", dobra: "$-\\frac12$", zle: ["$-2$", "$\\frac12$", "$2$"],
+    tyl: "Odwróć i zmień znak. To temat dodatkowy, od 2025 roku poza maturą podstawową." },
+
   // ---------- gdzie na karcie wzorów ----------
+  { id: "karta-geo-okrag", lekcje: GEO_OKRAG, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest równanie okręgu $(x-a)^2+(y-b)^2=r^2$?", dzial: 11, opcje: [9, 11, 12, null],
+    tyl: "Dział „Geometria analityczna”. Znajdziesz tam też odległość punktów, środek odcinka i proste równoległe." },
+  { id: "karta-geo-przekatne", lekcje: GEO_FIGURY, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest napisane, że przekątne równoległoboku przecinają się w połowie?", dzial: null, opcje: [9, 11, 6, null],
+    tyl: "Nigdzie. Zapamiętaj: $P$ jest środkiem obu przekątnych." },
   { id: "karta-tryg-jedynka", lekcje: TRYG_WZORY, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest $\\sin^2\\alpha+\\cos^2\\alpha=1$?", dzial: 9, opcje: [6, 9, 17, null],
     tyl: "Dział „Trygonometria”. Obok jest też wzór na tangens: sinus przez cosinus." },
