@@ -23,6 +23,7 @@ import { DiagramOcen, DwieKostki, KulePudelko, MedianaKolejka, RzutyKostka, Sred
 import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from "./Rownania";
 import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 import { CiagKroki, CiagLancuch, CiagMaszynka, CiagMnoznik, CiagSchody, CiagSuma, CiagTrzy } from "./Ciagi";
+import { TrygCosinusy, TrygDrabina, TrygJedynka, TrygPole, TrygPolkole, TrygTablica, TrygTrojkat, TrygUpraszczanie } from "./Trygonometria";
 import { GeoOdleglosc, GeoOkrag, GeoPole, GeoProstopadle, GeoRownolegle, GeoSrodek, GeoSymetria } from "./Geometria";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
@@ -113,6 +114,14 @@ export const WIDZETY: Record<string, ComponentType> = {
   "ciag-suma": CiagSuma,
   "ciag-mnoznik": CiagMnoznik,
   "ciag-trzy": CiagTrzy,
+  "tryg-trojkat": TrygTrojkat,
+  "tryg-tablica": TrygTablica,
+  "tryg-drabina": TrygDrabina,
+  "tryg-polkole": TrygPolkole,
+  "tryg-jedynka": TrygJedynka,
+  "tryg-upraszczanie": TrygUpraszczanie,
+  "tryg-pole": TrygPole,
+  "tryg-cosinusy": TrygCosinusy,
   "geo-odleglosc": GeoOdleglosc,
   "geo-srodek": GeoSrodek,
   "geo-rownolegle": GeoRownolegle,

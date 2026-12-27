@@ -50,6 +50,10 @@ const UKLTX = ["uklady-zadania-tekstowe", "uklady-procenty-zmiany", "matura-ukla
 const CIAG_OGOLNY = ["ciagi-wzor-ogolny", "ciagi-rosnace-malejace", "matura-ciag-wzor-ogolny"];
 const CIAG_ARYTM = ["ciagi-arytmetyczny", "ciagi-arytmetyczny-suma", "ciagi-trzy-wyrazy", "matura-ciag-arytmetyczny"];
 const CIAG_GEOM = ["ciagi-geometryczny", "ciagi-geometryczny-suma", "ciagi-trzy-wyrazy", "matura-ciag-geometryczny"];
+const TRYG_TROJKAT = ["trygonometria-sinus-cosinus-tangens", "trygonometria-boki-i-katy", "matura-trygonometria-trojkat"];
+const TRYG_KATY = ["trygonometria-katy-30-45-60", "matura-trygonometria-trojkat"];
+const TRYG_WZORY = ["trygonometria-kat-rozwarty", "trygonometria-jedynka", "trygonometria-wyrazenia-i-rownania", "matura-trygonometria-wzory"];
+const TRYG_POLE = ["trygonometria-pole-i-twierdzenie-cosinusow", "matura-trygonometria-pole-cosinusy"];
 const GEO_ODCINKI = ["geometria-odleglosc", "geometria-srodek", "matura-punkty-odcinki-okrag"];
 const GEO_PROSTE = ["geometria-prosta", "matura-proste"];
 const GEO_ROWN = ["geometria-rownolegle", "matura-proste"];
@@ -401,6 +405,53 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "Ile to $3\\cdot2^4$?", dobra: "$48$", zle: ["$1296$", "$24$", "$81$"],
     tyl: "Najpierw potęga: $2^4=16$. Potem $3\\cdot16=48$." },
 
+  // ---------- trygonometria ----------
+  { id: "tryg-sinus-co", lekcje: TRYG_TROJKAT, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Który ułamek to $\\sin\\alpha$ w trójkącie prostokątnym?", dobra: "bok naprzeciw kąta przez najdłuższy bok", zle: ["bok przy kącie przez najdłuższy bok", "bok naprzeciw przez bok przy kącie", "najdłuższy bok przez bok naprzeciw"],
+    tyl: "Sinus: naprzeciw przez najdłuższy. Cosinus: przy kącie przez najdłuższy. Tangens: naprzeciw przez bok przy kącie." },
+  { id: "tryg-tangens-co", lekcje: TRYG_TROJKAT, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Bok naprzeciw kąta $\\alpha$ to $5$, a drugi krótszy bok to $7$. Ile to $\\operatorname{tg}\\alpha$?", dobra: "$\\frac57$", zle: ["$\\frac75$", "$\\frac5{12}$", "$\\frac7{12}$"],
+    tyl: "Tangens to bok naprzeciw przez bok przy kącie. Najdłuższy bok nie jest potrzebny." },
+  { id: "tryg-powiekszenie", lekcje: TRYG_TROJKAT, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Trójkąt powiększono trzy razy, a kąty zostały takie same. Co się stało z $\\sin\\alpha$?", dobra: "nic, jest taki sam", zle: ["wzrósł trzy razy", "zmalał trzy razy", "wzrósł dziewięć razy"],
+    tyl: "Oba boki w ułamku urosły tyle samo razy. Sinus zależy tylko od kąta." },
+  { id: "tryg-wybor-funkcji", lekcje: TRYG_TROJKAT, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Znasz najdłuższy bok i kąt $\\alpha$. Szukasz boku **przy** tym kącie. Czego użyjesz?", dobra: "cosinusa", zle: ["sinusa", "tangensa", "samego Pitagorasa"],
+    tyl: "Bok przy kącie i najdłuższy bok są razem w cosinusie." },
+  { id: "tryg-za-duzo", lekcje: TRYG_TROJKAT, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Wyszło ci, że $\\sin\\alpha=1{,}3$ dla kąta ostrego. Co to znaczy?", dobra: "jest błąd w rachunku", zle: ["kąt jest większy niż $90^\\circ$", "kąt jest bardzo mały", "wszystko w porządku"],
+    tyl: "Sinus i cosinus kąta ostrego są między $0$ a $1$, bo dzielisz przez najdłuższy bok. Tylko tangens może być większy niż $1$." },
+  { id: "tryg-sin30", lekcje: TRYG_KATY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Ile to $\\sin30^\\circ$?", dobra: "$\\frac12$", zle: ["$\\frac{\\sqrt3}{2}$", "$\\frac{\\sqrt2}{2}$", "$1$"],
+    tyl: "Pół jest też dla $\\cos60^\\circ$. Tabelka z tymi wartościami jest na karcie wzorów." },
+  { id: "tryg-cos-maleje", lekcje: TRYG_KATY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Kąt ostry rośnie. Co dzieje się z cosinusem?", dobra: "maleje", zle: ["rośnie", "nie zmienia się", "najpierw rośnie, potem maleje"],
+    tyl: "Sinus i tangens rosną, a cosinus maleje: od $1$ dla $0^\\circ$ do $0$ dla $90^\\circ$." },
+  { id: "tryg-90-minus", lekcje: TRYG_KATY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Ile to $\\sin50^\\circ$ zapisane cosinusem?", dobra: "$\\cos40^\\circ$", zle: ["$\\cos50^\\circ$", "$\\cos130^\\circ$", "$1-\\cos50^\\circ$"],
+    tyl: "Kąty razem mają $90^\\circ$, więc sinus jednego to cosinus drugiego." },
+  { id: "tryg-rozwarty-znak", lekcje: TRYG_WZORY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Kąt $\\alpha$ jest rozwarty. Co jest dodatnie?", dobra: "tylko $\\sin\\alpha$", zle: ["tylko $\\cos\\alpha$", "tylko $\\operatorname{tg}\\alpha$", "wszystkie trzy"],
+    tyl: "Ramię idzie w lewo i do góry: „w bok” ujemne, „w górę” dodatnie. Cosinus i tangens są ujemne." },
+  { id: "tryg-cos120", lekcje: TRYG_WZORY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Ile to $\\cos120^\\circ$?", dobra: "$-\\frac12$", zle: ["$\\frac12$", "$-\\frac{\\sqrt3}{2}$", "$\\frac{\\sqrt3}{2}$"],
+    tyl: "$\\cos(180^\\circ-60^\\circ)=-\\cos60^\\circ=-\\frac12$." },
+  { id: "tryg-jedynka-wzor", lekcje: TRYG_WZORY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Ile to $\\sin^2 25^\\circ+\\cos^2 25^\\circ$?", dobra: "$1$", zle: ["$25$", "$50$", "$\\sin^2 50^\\circ$"],
+    tyl: "Jedynka trygonometryczna działa dla każdego kąta, gdy oba kąty są takie same." },
+  { id: "tryg-jedynka-zamiana", lekcje: TRYG_WZORY, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Na co zamienisz $1-\\sin^2\\alpha$?", dobra: "$\\cos^2\\alpha$", zle: ["$\\cos\\alpha$", "$-\\cos^2\\alpha$", "$(1-\\sin\\alpha)^2$"],
+    tyl: "Z jedynki: $\\cos^2\\alpha=1-\\sin^2\\alpha$. Kwadrat zostaje." },
+  { id: "tryg-pole-ktory-kat", lekcje: TRYG_POLE, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Znasz dwa boki trójkąta. Jaki kąt jest potrzebny we wzorze $P=\\frac12ab\\sin\\gamma$?", dobra: "kąt między tymi bokami", zle: ["dowolny kąt trójkąta", "największy kąt", "kąt naprzeciw boku $a$"],
+    tyl: "$\\gamma$ leży między bokami $a$ i $b$. Kąt z innego miejsca da złe pole." },
+  { id: "tryg-cosinusy-kiedy", lekcje: TRYG_POLE, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "Znasz dwa boki i kąt $70^\\circ$ między nimi. Czym policzysz trzeci bok?", dobra: "twierdzeniem cosinusów", zle: ["twierdzeniem Pitagorasa", "jedynką trygonometryczną", "wzorem na pole z sinusem"],
+    tyl: "Pitagoras działa tylko przy kącie prostym. Tu trzeba odjąć poprawkę $2bc\\cos\\alpha$." },
+  { id: "tryg-cosinusy-rozwarty", lekcje: TRYG_POLE, temat: "Trygonometria", rodzaj: "pytanie",
+    przod: "W twierdzeniu cosinusów kąt jest rozwarty. Co dzieje się z poprawką $-2bc\\cos\\alpha$?", dobra: "staje się dodatnia", zle: ["znika", "zostaje ujemna", "zmienia się w sinus"],
+    tyl: "Cosinus jest ujemny, a minus i minus daje plus. Bok wychodzi dłuższy." },
+
   // ---------- geometria analityczna ----------
   { id: "geo-odleglosc-pitagoras", lekcje: GEO_ODCINKI, temat: "Geometria analityczna", rodzaj: "pytanie",
     przod: "Od $A$ do $B$ jest $3$ w bok i $4$ w górę. Ile wynosi $|AB|$?", dobra: "$5$", zle: ["$7$", "$25$", "$1$"],
@@ -455,6 +506,15 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-geo-przekatne", lekcje: GEO_FIGURY, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest napisane, że przekątne równoległoboku przecinają się w połowie?", dzial: null, opcje: [9, 11, 6, null],
     tyl: "Nigdzie. Zapamiętaj: $P$ jest środkiem obu przekątnych." },
+  { id: "karta-tryg-jedynka", lekcje: TRYG_WZORY, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest $\\sin^2\\alpha+\\cos^2\\alpha=1$?", dzial: 9, opcje: [6, 9, 17, null],
+    tyl: "Dział „Trygonometria”. Obok jest też wzór na tangens: sinus przez cosinus." },
+  { id: "karta-tryg-cosinusy", lekcje: TRYG_POLE, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest twierdzenie cosinusów?", dzial: 10, opcje: [9, 10, 11, null],
+    tyl: "Dział „Planimetria”, a nie „Trygonometria”. Tam jest też pole trójkąta z sinusem." },
+  { id: "karta-tryg-znaki", lekcje: TRYG_WZORY, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów jest napisane, że cosinus kąta rozwartego jest ujemny?", dzial: null, opcje: [9, null, 17, 10],
+    tyl: "Nigdzie wprost. Zapamiętaj: rozwarty znaczy cosinus i tangens z minusem, sinus z plusem." },
   { id: "karta-ciag-rosnacy", lekcje: CIAG_OGOLNY, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest napisane, kiedy ciąg jest rosnący?", dzial: null, opcje: [8, 7, null, 1],
     tyl: "Nigdzie. Zapamiętaj: rosnący, gdy $a_{n+1}-a_n>0$ dla każdego $n$." },
@@ -506,7 +566,7 @@ export const fiszkiReczne: FiszkaReczna[] = [
   { id: "karta-kwadrat-roznicy", lekcje: [...DIAG, ...DOW, ...POTEGI], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest $(a-b)^2=a^2-2ab+b^2$?", dzial: 6, opcje: [2, 6, 7, 5],
     tyl: "Dział „Wzory skróconego mnożenia”." },
-  { id: "karta-tablica", lekcje: [...DIAG, ...BRYLY], temat: "Karta wzorów", rodzaj: "karta",
+  { id: "karta-tablica", lekcje: [...DIAG, ...BRYLY, ...TRYG_KATY], temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie odczytasz wartość $\\sin 35^\\circ$?", dzial: 17, opcje: [9, 17, 10, 12],
     tyl: "Ostatnia strona karty: tablica wartości sin, cos i tg dla kątów od $0^\\circ$ do $90^\\circ$." },
   { id: "karta-pole-prostokata", lekcje: [...DIAG], temat: "Karta wzorów", rodzaj: "karta",

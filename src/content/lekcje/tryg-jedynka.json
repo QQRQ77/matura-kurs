@@ -1,0 +1,6822 @@
+{
+ "schemaVersion": 1,
+ "id": "trygonometria-jedynka",
+ "title": "Jedynka trygonometryczna: znasz jedno, policz resztę",
+ "module": {
+  "number": 7,
+  "title": "Trygonometria"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VII.2) korzysta z wzorów $\\sin^2\\alpha+\\cos^2\\alpha=1$ i $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$",
+  "VII.1) wykorzystuje definicje funkcji sinus, cosinus i tangens dla kątów od $0^\\circ$ do $180^\\circ$, w tym wyznacza ich wartości dla kątów $30^\\circ$, $45^\\circ$, $60^\\circ$"
+ ],
+ "examContext": "To jeden z najczęstszych typów zadań z tego działu: znasz jedną funkcję, liczysz drugą. Tak było w maju 2016, 2019, 2022 i 2024. Potrzebne wzory są na karcie.",
+ "goals": [
+  "Policzysz cosinus, gdy znasz sinus, i odwrotnie.",
+  "Policzysz tangens z sinusa i cosinusa.",
+  "Zamienisz tangens na trójkąt i policzysz sinus oraz cosinus.",
+  "Dobrze wybierzesz znak dla kąta rozwartego."
+ ],
+ "sections": [
+  {
+   "id": "skad-jedynka",
+   "title": "Skąd jest jedynka?",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-skad-jedynka.svg",
+     "alt": "Pasek podzielony na sinus kwadrat i cosinus kwadrat, razem 1.",
+     "caption": "Gdy jedna część rośnie, druga maleje."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Dwoje dzieci dzieli się jedną czekoladą. Gdy wiesz, ile zjadło pierwsze, wiesz też, ile zostało drugiemu. Tak samo dzielą się sinus i cosinus.\n\nNarysuj trójkąt z najdłuższym bokiem $1$. Wtedy bok naprzeciw to $\\sin\\alpha$, a bok przy kącie to $\\cos\\alpha$.\n\n![Trójkąt prostokątny: boki sinus alfa, cosinus alfa i najdłuższy 1.](/rysunki/trygonometria/s-tryg-jedynka-tr-1.svg \"Trójkąt z najdłuższym bokiem 1. Krótsze boki to sinus i cosinus.\")\n\nPitagoras mówi: kwadraty krótszych boków dają kwadrat najdłuższego. A $1^2=1$.\n\n$$\n\\sin^2\\alpha+\\cos^2\\alpha=1\n$$\n\nTo **jedynka trygonometryczna**. Działa dla każdego kąta.\n\n![Trzy piąte i cztery piąte: kwadraty dają razem 1.](/rysunki/trygonometria/s-tryg-jedynka-sp-1.svg \"Sprawdzenie na trójkącie 3, 4, 5.\")",
+   "table": {
+    "headers": [
+     "Zapis",
+     "Jak czytać"
+    ],
+    "rows": [
+     [
+      "$\\sin^2\\alpha$",
+      "sinus alfa razy sinus alfa"
+     ],
+     [
+      "$\\sin^2\\alpha+\\cos^2\\alpha=1$",
+      "kwadraty sinusa i cosinusa dają razem $1$"
+     ]
+    ]
+   },
+   "widget": "tryg-jedynka",
+   "aiPrompts": [
+    {
+     "label": "Czekolada na dwoje",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi jedynkę trygonometryczną na przykładzie dzielenia jednej czekolady. Potem daj 3 krótkie pytania."
+    },
+    {
+     "label": "Czy to możliwe?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi pary sinus i cosinus, np. 3/5 i 4/5 albo 1/2 i 1/2. Ja sprawdzam, czy mogą należeć do jednego kąta."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Do jedynki wchodzą **kwadraty**. Samo $\\sin\\alpha+\\cos\\alpha$ to nie jest $1$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Wiesz, że $\\sin^2\\alpha=0{,}3$. Ile wynosi $\\cos^2\\alpha$?",
+     "options": [
+      "$0{,}3$",
+      "$1{,}3$",
+      "$0{,}7$",
+      "$0{,}09$"
+     ],
+     "answer": 2,
+     "explanation": "Razem mają dać $1$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile to $\\sin^2 25^\\circ+\\cos^2 25^\\circ$?",
+     "options": [
+      "$25$",
+      "$1$",
+      "$\\sin^2 50^\\circ$",
+      "trzeba tablicy"
+     ],
+     "answer": 1,
+     "explanation": "Ten sam kąt, więc zawsze $1$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Czy istnieje kąt, dla którego $\\sin\\alpha=\\frac12$ i $\\cos\\alpha=\\frac12$?",
+     "options": [
+      "nie, bo $\\frac14+\\frac14\\ne1$",
+      "tak, $45^\\circ$",
+      "tak, $30^\\circ$",
+      "tak, $60^\\circ$"
+     ],
+     "answer": 0,
+     "explanation": "Kwadraty dają razem $\\frac12$, a powinny $1$."
+    }
+   ]
+  },
+  {
+   "id": "z-sinusa",
+   "title": "Znasz sinus, liczysz cosinus",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-z-sinusa.svg",
+     "alt": "Odejmij kwadrat sinusa od 1, wyciągnij pierwiastek, wybierz znak.",
+     "caption": "Cztery ruchy. W drugą stronę tak samo."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Znasz jeden kawałek czekolady, więc liczysz drugi: od $1$ odejmujesz to, co znasz.\n\n![Sinus trzy piąte, cosinus cztery piąte.](/rysunki/trygonometria/s-tryg-jedynka-sc-1.svg \"Dla kąta ostrego bierzesz plus.\")\n\nNajtrudniejsze jest odejmowanie od $1$. Zamień jedynkę na ułamek z tym samym dołem.\n\n![Jeden minus dziewięć dwudziestych piątych to szesnaście dwudziestych piątych.](/rysunki/trygonometria/s-tryg-jedynka-jm-1.svg \"Jedynka to 25 z 25 części.\")\n\nNa końcu **pierwiastek**. Policzyłeś przecież dopiero $\\cos^2\\alpha$. Pierwiastek bierzesz z góry i z dołu osobno: $\\sqrt{\\frac{16}{25}}=\\frac45$.",
+   "table": {
+    "headers": [
+     "Znasz",
+     "Liczysz",
+     "Rachunek"
+    ],
+    "rows": [
+     [
+      "$\\sin\\alpha=\\frac35$",
+      "$\\cos\\alpha$",
+      "$\\sqrt{1-\\frac{9}{25}}=\\frac45$"
+     ],
+     [
+      "$\\cos\\alpha=\\frac{5}{13}$",
+      "$\\sin\\alpha$",
+      "$\\sqrt{1-\\frac{25}{169}}=\\frac{12}{13}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Od 1 odejmij",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ćwicz ze mną odejmowanie ułamków od 1, np. 1 − 9/25, i wyciąganie pierwiastka z wyniku."
+    },
+    {
+     "label": "Krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi sinus kąta ostrego. Prowadź mnie pytaniami do cosinusa. Nie podawaj wyniku za wcześnie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Po odjęciu od $1$ masz **kwadrat** funkcji. Zawsze zrób jeszcze jeden krok: wyciągnij pierwiastek."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{3}{5}$. Ile wynosi $\\sin\\alpha$?",
+     "options": [
+      "$\\frac25$",
+      "$\\frac{16}{25}$",
+      "$\\frac53$",
+      "$\\frac45$"
+     ],
+     "answer": 3,
+     "explanation": "$1-\\frac{9}{25}=\\frac{16}{25}$, a pierwiastek to $\\frac45$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac13$. Ile wynosi $\\cos\\alpha$?",
+     "options": [
+      "$\\frac23$",
+      "$\\frac{2\\sqrt2}{3}$",
+      "$\\frac89$",
+      "$\\frac{\\sqrt2}{3}$"
+     ],
+     "answer": 1,
+     "explanation": "$1-\\frac19=\\frac89$, a $\\sqrt{\\frac89}=\\frac{2\\sqrt2}{3}$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ktoś z $\\sin\\alpha=\\frac35$ dostał $\\cos\\alpha=1-\\frac35=\\frac25$. Co zrobił źle?",
+     "options": [
+      "zapomniał o minusie",
+      "zapomniał o kwadratach",
+      "pomylił sinus z tangensem",
+      "nic, to dobrze"
+     ],
+     "answer": 1,
+     "explanation": "W jedynce są kwadraty: $\\frac{9}{25}$, a nie $\\frac35$."
+    }
+   ]
+  },
+  {
+   "id": "tangens",
+   "title": "Tangens z sinusa i cosinusa",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-tangens.svg",
+     "alt": "Sinus alfa podzielony przez cosinus alfa.",
+     "caption": "Dzielenie w tej kolejności daje tangens."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Sinus i cosinus razem dają też tangens. Dzielisz jeden przez drugi.\n\n$$\n\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}\n$$\n\n![Tangens to sinus przez cosinus.](/rysunki/trygonometria/s-tryg-jedynka-sk-1.svg \"Sinus na górze, cosinus na dole.\")\n\nSkąd to się bierze? Sinus to „naprzeciw przez najdłuższy”, cosinus to „przy przez najdłuższy”. Najdłuższy bok się skraca. Zostaje „naprzeciw przez przy”.\n\n![Trzy piąte przez cztery piąte to trzy czwarte.](/rysunki/trygonometria/s-tryg-jedynka-dz-1.svg \"Dolne liczby są takie same, więc znikają.\")\n\nZnasz tylko sinus? Policz cosinus z jedynki, a potem podziel.",
+   "table": {
+    "headers": [
+     "\\sin\\alpha",
+     "\\cos\\alpha",
+     "\\operatorname{tg}\\alpha"
+    ],
+    "rows": [
+     [
+      "$\\frac35$",
+      "$\\frac45$",
+      "$\\frac34$"
+     ],
+     [
+      "$\\frac{12}{13}$",
+      "$\\frac{5}{13}$",
+      "$\\frac{12}{5}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dzielenie ułamków",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ćwicz ze mną dzielenie ułamków, np. 12/13 przez 5/13. Pokaż, kiedy doły się skracają."
+    },
+    {
+     "label": "Trzy funkcje naraz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi sinus kąta ostrego. Ja liczę cosinus i tangens. Sprawdzaj oba."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Dzielenie ułamków z takim samym dołem: dzielisz tylko **góry**. $\\frac35:\\frac45=\\frac34$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$\\sin\\alpha=\\frac{8}{17}$ i $\\cos\\alpha=\\frac{15}{17}$. Ile wynosi $\\operatorname{tg}\\alpha$?",
+     "options": [
+      "$\\frac{15}{8}$",
+      "$\\frac{23}{17}$",
+      "$\\frac{120}{289}$",
+      "$\\frac{8}{15}$"
+     ],
+     "answer": 3,
+     "explanation": "Siedemnastki się skracają: $\\frac{8}{15}$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$\\operatorname{tg}\\alpha=2$. Co to mówi o sinusie i cosinusie?",
+     "options": [
+      "sinus jest równy $2$",
+      "cosinus jest $2$ razy większy od sinusa",
+      "sinus jest $2$ razy większy od cosinusa",
+      "cosinus jest równy $\\frac12$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{\\sin\\alpha}{\\cos\\alpha}=2$, więc $\\sin\\alpha=2\\cos\\alpha$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Kiedy $\\sin\\alpha=\\cos\\alpha$ dla kąta ostrego?",
+     "options": [
+      "gdy $\\alpha=30^\\circ$",
+      "gdy $\\alpha=45^\\circ$",
+      "nigdy",
+      "gdy $\\alpha=60^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "Wtedy tangens jest równy $1$, a $\\operatorname{tg}45^\\circ=1$."
+    }
+   ]
+  },
+  {
+   "id": "z-tangensa",
+   "title": "Znasz tangens: narysuj trójkąt",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-z-tangensa.svg",
+     "alt": "Tangens jako ułamek, dwa boki trójkąta, Pitagoras, odczyt sinusa i cosinusa.",
+     "caption": "Trójkąt pomocniczy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Znasz $\\operatorname{tg}\\alpha=2$ i chcesz sinus. Najprościej narysować trójkąt.\n\nDwójka to $\\frac21$. Rysujesz więc bok naprzeciw $2$ i bok przy kącie $1$.\n\n![Tangens 2: trójkąt o bokach 2, 1 i pierwiastek z 5. Część 1 z 2.](/rysunki/trygonometria/s-tryg-jedynka-tt-1.svg \"Z tangensa robisz trójkąt.\")![Tangens 2: trójkąt o bokach 2, 1 i pierwiastek z 5. Część 2 z 2.](/rysunki/trygonometria/s-tryg-jedynka-tt-2.svg)\n\nPrawdziwy trójkąt może być większy. To nie szkodzi. Stosunek boków jest ten sam, więc sinus też jest ten sam.",
+   "table": {
+    "headers": [
+     "Tangens",
+     "Naprzeciw",
+     "Przy kącie",
+     "Najdłuższy"
+    ],
+    "rows": [
+     [
+      "$3=\\frac31$",
+      "$3$",
+      "$1$",
+      "$\\sqrt{10}$"
+     ],
+     [
+      "$\\frac34$",
+      "$3$",
+      "$4$",
+      "$5$"
+     ],
+     [
+      "$\\frac12$",
+      "$1$",
+      "$2$",
+      "$\\sqrt5$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Trójkąt z tangensa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi tangens. Ja podaję trzy boki trójkąta pomocniczego, a potem sinus i cosinus."
+    },
+    {
+     "label": "Dlaczego wolno?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij prosto, dlaczego mogę wziąć trójkąt o bokach 2 i 1, choć nie znam prawdziwych boków."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Liczba całkowita to też ułamek: $\\operatorname{tg}\\alpha=2$ znaczy $\\frac21$. Boki to $2$ i $1$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$\\operatorname{tg}\\alpha=\\frac{5}{12}$. Jaki najdłuższy bok ma trójkąt pomocniczy?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           0.4167
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "5",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "12",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "?",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$13$",
+      "$17$",
+      "$7$",
+      "$\\sqrt{119}$"
+     ],
+     "answer": 0,
+     "explanation": "$25+144=169=13^2$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$\\operatorname{tg}\\alpha=3$ i kąt jest ostry. Ile wynosi $\\cos\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           3.0
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "3",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "1",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "?",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac{3\\sqrt{10}}{10}$",
+      "$\\frac13$",
+      "$\\frac{\\sqrt{10}}{10}$",
+      "$\\frac{1}{10}$"
+     ],
+     "answer": 2,
+     "explanation": "Boki $3$, $1$, $\\sqrt{10}$. Cosinus to $\\frac{1}{\\sqrt{10}}=\\frac{\\sqrt{10}}{10}$."
+    },
+    {
+     "id": "q4-3",
+     "question": "$\\operatorname{tg}\\alpha=4$. Które boki narysujesz?",
+     "options": [
+      "naprzeciw $1$, przy kącie $4$",
+      "naprzeciw $4$, przy kącie $4$",
+      "naprzeciw $4$, przy kącie $1$",
+      "naprzeciw $4$, najdłuższy $1$"
+     ],
+     "answer": 2,
+     "explanation": "$4=\\frac41$: naprzeciw na górze, przy kącie na dole."
+    }
+   ]
+  },
+  {
+   "id": "rozwarty",
+   "title": "A gdy kąt jest rozwarty?",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-rozwarty.svg",
+     "alt": "Dwa ramiona na półokręgu z sinusem 0,6: cosinus 0,8 i minus 0,8.",
+     "caption": "Ten sam sinus 0,6, dwa różne cosinusy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pierwiastek daje dwie możliwości: z plusem i z minusem. Bo $\\left(\\frac45\\right)^2$ i $\\left(-\\frac45\\right)^2$ to ta sama liczba.\n\nKtórą wybrać? Podpowiada zadanie. Szukaj słów „kąt ostry” albo „kąt rozwarty”. Czasem jest zapis $90^\\circ<\\alpha<180^\\circ$. To też znaczy: rozwarty.\n\n![Kąt rozwarty: sinus trzy piąte, cosinus minus cztery piąte.](/rysunki/trygonometria/s-tryg-jedynka-rz-1.svg \"Ten sam rachunek, inny znak.\")\n\nSinus zawsze zostaje dodatni. Cosinus i tangens kąta rozwartego mają minus.",
+   "table": {
+    "headers": [
+     "W zadaniu",
+     "Cosinus",
+     "Tangens",
+     "Sinus"
+    ],
+    "rows": [
+     [
+      "kąt ostry albo $0^\\circ<\\alpha<90^\\circ$",
+      "$+$",
+      "$+$",
+      "$+$"
+     ],
+     [
+      "kąt rozwarty albo $90^\\circ<\\alpha<180^\\circ$",
+      "$-$",
+      "$-$",
+      "$+$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ostry czy rozwarty?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi zadania „sin α = …, kąt ostry” i „sin α = …, kąt rozwarty” na zmianę. Sprawdzaj znak wyniku."
+    },
+    {
+     "label": "Dwa wyniki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego pierwiastek z 16/25 może znaczyć dwie liczby i jak zadanie mówi, którą wybrać."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Zapis $90^\\circ<\\alpha<180^\\circ$ to po prostu **kąt rozwarty**. Cosinus i tangens biorą wtedy minus."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac{12}{13}$. Ile wynosi $\\cos\\alpha$?",
+     "options": [
+      "$-\\frac{5}{13}$",
+      "$\\frac{5}{13}$",
+      "$-\\frac{1}{13}$",
+      "$-\\frac{25}{169}$"
+     ],
+     "answer": 0,
+     "explanation": "$1-\\frac{144}{169}=\\frac{25}{169}$. Kąt rozwarty, więc minus."
+    },
+    {
+     "id": "q5-2",
+     "question": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac35$. Ile wynosi $\\sin\\alpha$?",
+     "options": [
+      "$-\\frac45$",
+      "$\\frac25$",
+      "$\\frac{16}{25}$",
+      "$\\frac45$"
+     ],
+     "answer": 3,
+     "explanation": "Sinus jest dodatni także dla kąta rozwartego."
+    },
+    {
+     "id": "q5-3",
+     "question": "Co znaczy $90^\\circ<\\alpha<180^\\circ$?",
+     "options": [
+      "kąt jest ostry",
+      "kąt jest prosty",
+      "kąt jest rozwarty",
+      "są dwa kąty"
+     ],
+     "answer": 2,
+     "explanation": "Kąt ma więcej niż $90^\\circ$ i mniej niż $180^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: gry i koło młyńskie",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-ciekawostki.svg",
+     "alt": "Ruch postaci w grze: krok 1, w bok 0,8 i w górę 0,6.",
+     "caption": "Postać w grze idzie na skos: 0,8 w bok i 0,6 w górę."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Gry komputerowe.** Postać idzie na skos. Program liczy, ile ma się przesunąć w bok (cosinus), a ile w górę (sinus). Dzięki jedynce krok na skos jest tak samo długi jak krok prosto. Bez niej bohater biegałby na skos szybciej.\n\n**Koło młyńskie.** Wagonik kręci się po okręgu. Sinus mówi, jak wysoko jest nad środkiem koła. Cosinus mówi, jak daleko jest w bok.\n\n![Półokrąg z ramieniem obrotu.](/rysunki/trygonometria/s-tryg-jedynka-ko-1.svg \"Koło młyńskie: ile w górę, ile w bok.\")",
+   "aiPrompts": [
+    {
+     "label": "Moja gra",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij prosto, jak gra komputerowa używa sinusa i cosinusa do ruchu postaci. Zadaj mi 2 pytania z liczbami."
+    },
+    {
+     "label": "Koło młyńskie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż zagadkę o kole młyńskim o promieniu 10 m, w której używam sinusa."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Postać idzie krokiem długości $1$. W bok przesuwa się o $0{,}6$. Ile w górę?",
+     "options": [
+      "$0{,}4$",
+      "$0{,}8$",
+      "$0{,}64$",
+      "$1$"
+     ],
+     "answer": 1,
+     "explanation": "$1-0{,}36=0{,}64$, a pierwiastek to $0{,}8$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Wagonik jest najwyżej. Ile wynosi sinus jego kąta?",
+     "options": [
+      "$0$",
+      "$-1$",
+      "$90$",
+      "$1$"
+     ],
+     "answer": 3,
+     "explanation": "Kąt ma $90^\\circ$, a $\\sin90^\\circ=1$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Gdy sinus rośnie od $0$ do $1$ dla kąta ostrego, cosinus",
+     "options": [
+      "też rośnie",
+      "stoi w miejscu",
+      "robi się ujemny",
+      "maleje od $1$ do $0$"
+     ],
+     "answer": 3,
+     "explanation": "Razem ich kwadraty muszą dać $1$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/trygonometria/tryg-jedynka-pulapki.svg",
+     "alt": "Sprawdź kwadraty, pierwiastek i znak.",
+     "caption": "Trzy pytania kontrolne."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: dwie piąte. Dobrze: cztery piąte. Część 1 z 2.](/rysunki/trygonometria/s-tryg-jedynka-z1-1.svg \"sin α = 3/5, kąt ostry.\")![Źle: dwie piąte. Dobrze: cztery piąte. Część 2 z 2.](/rysunki/trygonometria/s-tryg-jedynka-z1-2.svg)\n\n![Źle: szesnaście dwudziestych piątych. Dobrze: cztery piąte. Część 1 z 2.](/rysunki/trygonometria/s-tryg-jedynka-z2-1.svg \"Koniec o krok za wcześnie.\")![Źle: szesnaście dwudziestych piątych. Dobrze: cztery piąte. Część 2 z 2.](/rysunki/trygonometria/s-tryg-jedynka-z2-2.svg)\n\n1. **Brak kwadratu.** W jedynce są $\\sin^2\\alpha$ i $\\cos^2\\alpha$.\n2. **Brak pierwiastka.** Po odjęciu od $1$ masz dopiero kwadrat.\n3. **Zły znak.** Rozwarty: cosinus z minusem.\n4. **Odwrócony tangens.** Sinus na górze.\n5. **Pierwiastek z całego działania.** $\\sqrt{1-\\frac{9}{25}}$ to nie $1-\\frac35$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$\\operatorname{tg}\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}$",
+      "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$",
+      "sinus na górze"
+     ],
+     [
+      "$\\operatorname{tg}\\alpha=2$, więc $\\sin\\alpha=2$",
+      "boki $2$, $1$, $\\sqrt5$",
+      "sinus nie może być większy od $1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania z jedynką trygonometryczną. W każdym drugim brakuje kwadratu, pierwiastka albo minusa. Ja szukam błędu."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: jedynka trygonometryczna, tangens jako sinus przez cosinus, obliczanie pozostałych funkcji gdy znana jest jedna, kąt ostry i rozwarty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test: 2 razy sinus na cosinus, 2 razy tangens na sinus, 2 razy kąt rozwarty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "$\\cos^2\\alpha=\\frac{9}{16}$ i kąt jest ostry. Ile wynosi $\\cos\\alpha$?",
+     "options": [
+      "$\\frac{9}{16}$",
+      "$\\frac34$",
+      "$\\frac38$",
+      "$\\frac{81}{256}$"
+     ],
+     "answer": 1,
+     "explanation": "Pierwiastek z góry i z dołu."
+    },
+    {
+     "id": "q7-2",
+     "question": "$\\operatorname{tg}\\alpha=\\frac43$ i kąt jest ostry. Ile wynosi $\\sin\\alpha$?",
+     "sketch": {
+      "alt": "Trójkąt prostokątny z pytania",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           1.0,
+           0.0
+          ],
+          "B": [
+           1.0,
+           1.3333
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "C",
+           "do": "B",
+           "label": "4",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "3",
+           "color": "h"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "?",
+           "color": "l"
+          }
+         ],
+         "katy": [
+          {
+           "w": "C",
+           "od": "A",
+           "do": "B",
+           "prosty": true
+          },
+          {
+           "w": "A",
+           "od": "C",
+           "do": "B",
+           "label": "α"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$\\frac45$",
+      "$\\frac35$",
+      "$4$",
+      "$\\frac34$"
+     ],
+     "answer": 0,
+     "explanation": "Boki $4$, $3$, $5$. Sinus to $\\frac45$."
+    },
+    {
+     "id": "q7-3",
+     "question": "Kąt jest rozwarty, a komuś wyszło $\\operatorname{tg}\\alpha=\\frac34$. Co poprawić?",
+     "options": [
+      "odwrócić ułamek",
+      "nic",
+      "wyciągnąć pierwiastek",
+      "dopisać minus"
+     ],
+     "answer": 3,
+     "explanation": "Tangens kąta rozwartego jest ujemny."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Z sinusa cosinus",
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{5}{13}$. Oblicz $\\cos\\alpha$.",
+   "steps": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{5}{13}\\right)^2=\\frac{144}{169}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac{144}{169}}=\\frac{12}{13}$"
+    }
+   ],
+   "answer": "$\\frac{12}{13}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Z cosinusa sinus, wynik z pierwiastkiem",
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac23$. Oblicz $\\sin\\alpha$.",
+   "steps": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac23\\right)^2=\\frac59$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac59}=\\frac{\\sqrt{5}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{3}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.118
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Z sinusa tangens",
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{8}{17}$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "steps": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{8}{17}\\right)^2=\\frac{225}{289}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac{225}{289}}=\\frac{15}{17}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{8}{17}:\\frac{15}{17}=\\frac{8}{15}$"
+    }
+   ],
+   "answer": "$\\frac{8}{15}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "15",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "17",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Z tangensa sinus",
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac12$. Oblicz $\\sin\\alpha$.",
+   "steps": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $2$.",
+     "work": "$\\frac{1}{2}=\\frac12$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+2^2=5$, więc $c=\\sqrt{5}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{5}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "√5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Z tangensa cosinus",
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac{12}{5}$. Oblicz $\\cos\\alpha$.",
+   "steps": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $12$ i $5$.",
+     "work": "$\\frac{12}{5}=\\frac{12}{5}$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=12^2+5^2=169$, więc $c=13$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$\\frac{5}{13}$",
+   "sketch": {
+    "alt": "Trójkąt z policzonymi bokami",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         2.4
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Kąt rozwarty: z sinusa cosinus",
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac45$. Oblicz $\\cos\\alpha$.",
+   "steps": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac45\\right)^2=\\frac{9}{25}$"
+    },
+    {
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "work": "$\\cos\\alpha=-\\sqrt{\\frac{9}{25}}=-\\frac35$"
+    }
+   ],
+   "answer": "$-\\frac35$",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.6018,
+         0.7986
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.6018,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Kąt rozwarty: z tangensa cosinus",
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-2$. Oblicz $\\cos\\alpha$.",
+   "steps": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $2$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{2}{1}=2$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=2^2+1^2=5$, więc $c=\\sqrt{5}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=-\\frac{1}{\\sqrt{5}}=-\\frac{\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$-\\frac{\\sqrt{5}}{5}$",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.454,
+         0.891
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.454,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras",
+    "kat-180"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac35$. Oblicz $\\cos\\alpha$.",
+   "answer": 0.8,
+   "answerLatex": "$\\frac45$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac35\\right)^2=\\frac{16}{25}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\cos\\alpha=\\sqrt{\\frac{16}{25}}=\\frac45$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{12}{13}$. Oblicz $\\sin\\alpha$.",
+   "answer": 0.38461538461538464,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac{5}{13}$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat sinusa: $\\sin^2\\alpha=1-\\left(\\frac{12}{13}\\right)^2=\\frac{25}{169}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\sin\\alpha=\\sqrt{\\frac{25}{169}}=\\frac{5}{13}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{24}{25}$. Oblicz $\\cos\\alpha$.",
+   "answer": 0.28,
+   "answerLatex": "$\\frac{7}{25}$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac{24}{25}\\right)^2=\\frac{49}{625}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\cos\\alpha=\\sqrt{\\frac{49}{625}}=\\frac{7}{25}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "24",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "25",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac14$. Oblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$-\\frac{\\sqrt{15}}{4}$",
+    "B": "$\\frac{15}{16}$",
+    "C": "$\\frac{\\sqrt{15}}{4}$",
+    "D": "$\\frac34$"
+   },
+   "answer": "C",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac14\\right)^2=\\frac{15}{16}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\cos\\alpha=\\sqrt{\\frac{15}{16}}=\\frac{\\sqrt{15}}{4}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac13$. Oblicz $\\sin\\alpha$.",
+   "options": {
+    "A": "$\\frac{2\\sqrt{2}}{3}$",
+    "B": "$-\\frac{2\\sqrt{2}}{3}$",
+    "C": "$\\frac89$",
+    "D": "$\\frac23$"
+   },
+   "answer": "A",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat sinusa: $\\sin^2\\alpha=1-\\left(\\frac13\\right)^2=\\frac89$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\sin\\alpha=\\sqrt{\\frac89}=\\frac{2\\sqrt{2}}{3}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         2.8284
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac35$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "answer": 1.3333333333333333,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac43$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat sinusa: $\\sin^2\\alpha=1-\\left(\\frac35\\right)^2=\\frac{16}{25}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\sin\\alpha=\\sqrt{\\frac{16}{25}}=\\frac45$. Tangens to sinus podzielony przez cosinus: $\\operatorname{tg}\\alpha=\\frac45:\\frac35=\\frac43$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{5}{13}$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "answer": 0.4166666666666667,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac{5}{12}$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac{5}{13}\\right)^2=\\frac{144}{169}$. Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek: $\\cos\\alpha=\\sqrt{\\frac{144}{169}}=\\frac{12}{13}$. Tangens to sinus podzielony przez cosinus: $\\operatorname{tg}\\alpha=\\frac{5}{13}:\\frac{12}{13}=\\frac{5}{12}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac{15}{8}$. Oblicz $\\sin\\alpha$.",
+   "answer": 0.8823529411764706,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac{15}{17}$",
+   "explanation": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $15$ i $8$: $\\frac{15}{8}=\\frac{15}{8}$. Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=15^2+8^2=289$, więc $c=17$. Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok: $\\sin\\alpha=\\frac{15}{17}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.875
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "15",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na: matura maj 2016 (formuła 2015), zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=3$. Oblicz $\\sin\\alpha$.",
+   "options": {
+    "A": "$\\frac{3\\sqrt{10}}{10}$",
+    "B": "$-\\frac{3\\sqrt{10}}{10}$",
+    "C": "$\\frac{\\sqrt{10}}{10}$",
+    "D": "$\\frac{\\sqrt{10}}{3}$"
+   },
+   "answer": "A",
+   "explanation": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $1$: $\\frac{3}{1}=3$. Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=3^2+1^2=10$, więc $c=\\sqrt{10}$. Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek: $\\sin\\alpha=\\frac{3}{\\sqrt{10}}=\\frac{3\\sqrt{10}}{10}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.0
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac14$. Oblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$-\\frac{4\\sqrt{17}}{17}$",
+    "B": "$\\frac{\\sqrt{17}}{17}$",
+    "C": "$\\frac{4\\sqrt{17}}{17}$",
+    "D": "$\\frac{\\sqrt{17}}{4}$"
+   },
+   "answer": "C",
+   "explanation": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $4$: $\\frac{1}{4}=\\frac14$. Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=1^2+4^2=17$, więc $c=\\sqrt{17}$. Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek: $\\cos\\alpha=\\frac{4}{\\sqrt{17}}=\\frac{4\\sqrt{17}}{17}$.",
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac{5}{13}$. Oblicz $\\cos\\alpha$.",
+   "answer": -0.9230769230769231,
+   "tolerance": 0.006,
+   "answerLatex": "$-\\frac{12}{13}$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac{5}{13}\\right)^2=\\frac{144}{169}$. Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem: $\\cos\\alpha=-\\sqrt{\\frac{144}{169}}=-\\frac{12}{13}$.",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.9205,
+         0.3907
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.9205,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac45$. Oblicz $\\sin\\alpha$.",
+   "answer": 0.6,
+   "answerLatex": "$\\frac35$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat sinusa: $\\sin^2\\alpha=1-\\left(-\\frac45\\right)^2=\\frac{9}{25}$. Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem: $\\sin\\alpha=\\sqrt{\\frac{9}{25}}=\\frac35$.",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.7986,
+         0.6018
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.7986,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac35$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "answer": -0.75,
+   "answerLatex": "$-\\frac34$",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac35\\right)^2=\\frac{16}{25}$. Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem: $\\cos\\alpha=-\\sqrt{\\frac{16}{25}}=-\\frac45$. Tangens to sinus podzielony przez cosinus: $\\operatorname{tg}\\alpha=\\frac35:\\left(-\\frac45\\right)=-\\frac34$.",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.7986,
+         0.6018
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.7986,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens",
+    "kat-180"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac23$. Oblicz $\\cos\\alpha$.",
+   "options": {
+    "A": "$\\frac{\\sqrt{5}}{3}$",
+    "B": "$-\\frac{\\sqrt{5}}{3}$",
+    "C": "$\\frac59$",
+    "D": "$\\frac13$"
+   },
+   "answer": "B",
+   "explanation": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa: $\\cos^2\\alpha=1-\\left(\\frac23\\right)^2=\\frac59$. Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem: $\\cos\\alpha=-\\sqrt{\\frac59}=-\\frac{\\sqrt{5}}{3}$.",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.7431,
+         0.6691
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.7431,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-7$. Oblicz $\\sin\\alpha$.",
+   "options": {
+    "A": "$\\frac{7\\sqrt{2}}{10}$",
+    "B": "$-\\frac{7\\sqrt{2}}{10}$",
+    "C": "$\\frac{\\sqrt{2}}{10}$",
+    "D": "$\\frac{5\\sqrt{2}}{7}$"
+   },
+   "answer": "A",
+   "explanation": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $7$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy: $\\frac{7}{1}=7$. Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego: $c^2=7^2+1^2=50$, więc $c=5\\sqrt{2}$. Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Sinus kąta rozwartego zostaje dodatni. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek: $\\sin\\alpha=\\frac{7}{5\\sqrt{2}}=\\frac{7\\sqrt{2}}{10}$.",
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.1392,
+         0.9903
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.1392,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac13$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac13\\right)^2=\\frac89$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac89}=\\frac{2\\sqrt{2}}{3}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac13:\\frac{2\\sqrt{2}}{3}=\\frac{\\sqrt{2}}{4}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{2}}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\cos\\alpha=\\sqrt{\\frac89}=\\frac{2\\sqrt{2}}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{2}}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.8888888888888888,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{2\\sqrt{2}}{3}$"
+      },
+      {
+       "text": "$-\\frac{2\\sqrt{2}}{3}$"
+      },
+      {
+       "text": "$\\frac89$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\sqrt{2}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{2}}{4}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{2}}{9}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{2}}{4}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3536
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-5$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{5}{1}=5$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+1^2=26$, więc $c=\\sqrt{26}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=-\\frac{1}{\\sqrt{26}}=-\\frac{\\sqrt{26}}{26}$"
+    }
+   ],
+   "answer": "$-\\frac{\\sqrt{26}}{26}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=5^2+1^2=26$, więc $c=\\sqrt{26}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{\\sqrt{26}}{26}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{26}$"
+      },
+      {
+       "text": "$6$"
+      },
+      {
+       "text": "$26$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{26}}{26}$"
+      },
+      {
+       "text": "$\\frac{5\\sqrt{26}}{26}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{26}}{26}$"
+      },
+      {
+       "text": "$\\sqrt{26}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.1908,
+         0.9816
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.1908,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{\\sqrt{5}}{3}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac{\\sqrt{5}}{3}\\right)^2=\\frac49$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac49}=\\frac23$"
+    }
+   ],
+   "answer": "$\\frac23$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(\\frac{\\sqrt{5}}{3}\\right)^2=\\frac49$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac23$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.4444444444444444,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.6666666666666666,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.8944
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "√5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{7}{25}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{7}{25}\\right)^2=\\frac{576}{625}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac{576}{625}}=\\frac{24}{25}$"
+    }
+   ],
+   "answer": "$\\frac{24}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac{7}{25}\\right)^2=\\frac{576}{625}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{24}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.9216
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.96
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "7",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "25",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{8}{17}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac{8}{17}\\right)^2=\\frac{225}{289}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{225}{289}}=\\frac{15}{17}$"
+    }
+   ],
+   "answer": "$\\frac{15}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(\\frac{8}{17}\\right)^2=\\frac{225}{289}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{15}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.7785467128027682,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.8823529411764706,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.875
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "17",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac25$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac25\\right)^2=\\frac{21}{25}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac{21}{25}}=\\frac{\\sqrt{21}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{21}}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac25\\right)^2=\\frac{21}{25}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{21}}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.84
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{21}}{5}$"
+      },
+      {
+       "text": "$\\frac{21}{25}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{21}}{5}$"
+      },
+      {
+       "text": "$\\frac35$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4364
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac34$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac34\\right)^2=\\frac{7}{16}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{7}{16}}=\\frac{\\sqrt{7}}{4}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{7}}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(\\frac34\\right)^2=\\frac{7}{16}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{7}}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.4375
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{7}}{4}$"
+      },
+      {
+       "text": "$\\frac{7}{16}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{7}}{4}$"
+      },
+      {
+       "text": "$\\frac14$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.8819
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac56$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac56\\right)^2=\\frac{11}{36}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{11}{36}}=\\frac{\\sqrt{11}}{6}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{11}}{6}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(\\frac56\\right)^2=\\frac{11}{36}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{11}}{6}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.3055555555555556,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{11}}{6}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{11}}{6}$"
+      },
+      {
+       "text": "$\\frac{11}{36}$"
+      },
+      {
+       "text": "$\\frac16$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.6633
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac{\\sqrt{3}}{3}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{\\sqrt{3}}{3}\\right)^2=\\frac23$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac23}=\\frac{\\sqrt{6}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{6}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac{\\sqrt{3}}{3}\\right)^2=\\frac23$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{6}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.6666666666666666,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{6}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{6}}{3}$"
+      },
+      {
+       "text": "$\\frac23$"
+      },
+      {
+       "text": "$\\frac{3-\\sqrt{3}}{3}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.7071
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{\\sqrt{2}}{3}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac{\\sqrt{2}}{3}\\right)^2=\\frac79$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac79}=\\frac{\\sqrt{7}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{7}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(\\frac{\\sqrt{2}}{3}\\right)^2=\\frac79$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{7}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.7777777777777778,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{7}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{7}}{3}$"
+      },
+      {
+       "text": "$\\frac79$"
+      },
+      {
+       "text": "$\\frac{3-\\sqrt{2}}{3}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.8708
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "√2",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac45$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac45\\right)^2=\\frac{9}{25}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac{9}{25}}=\\frac35$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac45:\\frac35=\\frac43$"
+    }
+   ],
+   "answer": "$\\frac43$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\cos\\alpha=\\sqrt{\\frac{9}{25}}=\\frac35$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac43$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.36
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.6
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.3333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "5",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac{15}{17}$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac{15}{17}\\right)^2=\\frac{64}{289}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{64}{289}}=\\frac{8}{17}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{8}{17}:\\frac{15}{17}=\\frac{8}{15}$"
+    }
+   ],
+   "answer": "$\\frac{8}{15}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\sin\\alpha=\\sqrt{\\frac{64}{289}}=\\frac{8}{17}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{8}{15}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.22145328719723184,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.47058823529411764,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.5333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.5333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "15",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "17",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\sin\\alpha=\\frac23$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac23\\right)^2=\\frac59$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\cos\\alpha=\\sqrt{\\frac59}=\\frac{\\sqrt{5}}{3}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac23:\\frac{\\sqrt{5}}{3}=\\frac{2\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{2\\sqrt{5}}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\cos\\alpha=\\sqrt{\\frac59}=\\frac{\\sqrt{5}}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{2\\sqrt{5}}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5555555555555556,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{5}}{3}$"
+      },
+      {
+       "text": "$\\frac59$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{5}}{3}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{5}}{2}$"
+      },
+      {
+       "text": "$-\\frac{2\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{5}}{9}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{5}}{5}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.8944
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\cos\\alpha=\\frac14$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(\\frac14\\right)^2=\\frac{15}{16}$"
+    },
+    {
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{15}{16}}=\\frac{\\sqrt{15}}{4}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{\\sqrt{15}}{4}:\\frac14=\\sqrt{15}$"
+    }
+   ],
+   "answer": "$\\sqrt{15}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\sin\\alpha=\\sqrt{\\frac{15}{16}}=\\frac{\\sqrt{15}}{4}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\sqrt{15}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.9375
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Kąt jest ostry, więc wynik jest dodatni. Wyciągamy pierwiastek.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{15}}{4}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{15}}{4}$"
+      },
+      {
+       "text": "$\\frac{15}{16}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{15}}{15}$"
+      },
+      {
+       "text": "$\\sqrt{15}$"
+      },
+      {
+       "text": "$-\\sqrt{15}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{15}}{16}$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac34$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $4$.",
+     "work": "$\\frac{3}{4}=\\frac34$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=3^2+4^2=25$, więc $c=5$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{3}{5}$"
+    }
+   ],
+   "answer": "$\\frac35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=3^2+4^2=25$, więc $c=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $4$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.75
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac{5}{12}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $12$.",
+     "work": "$\\frac{5}{12}=\\frac{5}{12}$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+12^2=169$, więc $c=13$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "work": "$\\cos\\alpha=\\frac{12}{13}$"
+    }
+   ],
+   "answer": "$\\frac{12}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=5^2+12^2=169$, więc $c=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{12}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $12$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.9230769230769231,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.4167
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac{7}{24}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $7$ i $24$.",
+     "work": "$\\frac{7}{24}=\\frac{7}{24}$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=7^2+24^2=625$, więc $c=25$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "work": "$\\sin\\alpha=\\frac{7}{25}$"
+    }
+   ],
+   "answer": "$\\frac{7}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=7^2+24^2=625$, więc $c=25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{7}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $7$ i $24$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.28
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "7",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "24",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac13$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $3$.",
+     "work": "$\\frac{1}{3}=\\frac13$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+3^2=10$, więc $c=\\sqrt{10}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{3}{\\sqrt{10}}=\\frac{3\\sqrt{10}}{10}$"
+    }
+   ],
+   "answer": "$\\frac{3\\sqrt{10}}{10}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=1^2+3^2=10$, więc $c=\\sqrt{10}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3\\sqrt{10}}{10}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $3$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{10}$"
+      },
+      {
+       "text": "$4$"
+      },
+      {
+       "text": "$10$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{3\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{10}}{10}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{10}}{3}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.3333
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "1",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=4$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $4$ i $1$.",
+     "work": "$\\frac{4}{1}=4$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=4^2+1^2=17$, więc $c=\\sqrt{17}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{1}{\\sqrt{17}}=\\frac{\\sqrt{17}}{17}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{17}}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=4^2+1^2=17$, więc $c=\\sqrt{17}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{17}}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $4$ i $1$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{17}$"
+      },
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$17$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$\\frac{4\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$\\sqrt{17}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         3.2
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\frac35$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $5$.",
+     "work": "$\\frac{3}{5}=\\frac35$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=3^2+5^2=34$, więc $c=\\sqrt{34}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{3}{\\sqrt{34}}=\\frac{3\\sqrt{34}}{34}$"
+    }
+   ],
+   "answer": "$\\frac{3\\sqrt{34}}{34}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=3^2+5^2=34$, więc $c=\\sqrt{34}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{3\\sqrt{34}}{34}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $5$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8$"
+      },
+      {
+       "text": "$34$"
+      },
+      {
+       "text": "$\\sqrt{34}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{3\\sqrt{34}}{34}$"
+      },
+      {
+       "text": "$\\frac{5\\sqrt{34}}{34}$"
+      },
+      {
+       "text": "$\\frac{3\\sqrt{34}}{34}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{34}}{3}$"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         0.6
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=\\sqrt{2}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $\\sqrt{2}$ i $1$.",
+     "work": "$\\frac{\\sqrt{2}}{1}=\\sqrt{2}$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=(\\sqrt{2})^2+1^2=3$, więc $c=\\sqrt{3}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=\\frac{1}{\\sqrt{3}}=\\frac{\\sqrt{3}}{3}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{3}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=(\\sqrt{2})^2+1^2=3$, więc $c=\\sqrt{3}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{3}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $\\sqrt{2}$ i $1$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1$"
+      },
+      {
+       "text": "$\\sqrt{2}$"
+      },
+      {
+       "text": "$2\\sqrt{2}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1+\\sqrt{2}$"
+      },
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{\\sqrt{3}}{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{6}}{3}$"
+      },
+      {
+       "text": "$\\sqrt{3}$"
+      },
+      {
+       "text": "$\\frac{\\sqrt{3}}{3}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt pomocniczy z kątem α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         1.0,
+         0.0
+        ],
+        "B": [
+         1.0,
+         1.4142
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "B",
+         "label": "√2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "1",
+         "color": "h"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "A",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac{12}{13}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{12}{13}\\right)^2=\\frac{25}{169}$"
+    },
+    {
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "work": "$\\cos\\alpha=-\\sqrt{\\frac{25}{169}}=-\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$-\\frac{5}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac{12}{13}\\right)^2=\\frac{25}{169}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{5}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.14792899408284024,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -0.38461538461538464,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.3907,
+         0.9205
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.3907,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac{8}{17}$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{8}{17}\\right)^2=\\frac{225}{289}$"
+    },
+    {
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "work": "$\\cos\\alpha=-\\sqrt{\\frac{225}{289}}=-\\frac{15}{17}$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac{8}{17}:\\left(-\\frac{15}{17}\\right)=-\\frac{8}{15}$"
+    }
+   ],
+   "answer": "$-\\frac{8}{15}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\cos\\alpha=-\\sqrt{\\frac{225}{289}}=-\\frac{15}{17}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{8}{15}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.7785467128027682,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -0.8823529411764706,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -0.5333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.8829,
+         0.4695
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.8829,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac{12}{13}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(-\\frac{12}{13}\\right)^2=\\frac{25}{169}$"
+    },
+    {
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{25}{169}}=\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$\\frac{5}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(-\\frac{12}{13}\\right)^2=\\frac{25}{169}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.14792899408284024,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.38461538461538464,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.9205,
+         0.3907
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.9205,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac35$. Oblicz $\\operatorname{tg}\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(-\\frac35\\right)^2=\\frac{16}{25}$"
+    },
+    {
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{16}{25}}=\\frac45$"
+    },
+    {
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "work": "$\\operatorname{tg}\\alpha=\\frac45:\\left(-\\frac35\\right)=-\\frac43$"
+    }
+   ],
+   "answer": "$-\\frac43$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\sin\\alpha=\\sqrt{\\frac{16}{25}}=\\frac45$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac43$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.64
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.8
+    },
+    {
+     "question": "Ile wynosi tangens?",
+     "explain": "Tangens to sinus podzielony przez cosinus.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -1.3333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.6018,
+         0.7986
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.6018,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "tangens",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac13$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac13\\right)^2=\\frac89$"
+    },
+    {
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "work": "$\\cos\\alpha=-\\sqrt{\\frac89}=-\\frac{2\\sqrt{2}}{3}$"
+    }
+   ],
+   "answer": "$-\\frac{2\\sqrt{2}}{3}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac13\\right)^2=\\frac89$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{2\\sqrt{2}}{3}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.8888888888888888,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\frac{2\\sqrt{2}}{3}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{2}}{3}$"
+      },
+      {
+       "text": "$\\frac89$"
+      },
+      {
+       "text": "$\\frac23$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.9455,
+         0.3256
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.9455,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac14$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(-\\frac14\\right)^2=\\frac{15}{16}$"
+    },
+    {
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{15}{16}}=\\frac{\\sqrt{15}}{4}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{15}}{4}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(-\\frac14\\right)^2=\\frac{15}{16}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{15}}{4}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.9375
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{15}}{4}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{15}}{4}$"
+      },
+      {
+       "text": "$\\frac{15}{16}$"
+      },
+      {
+       "text": "$\\frac34$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.2419,
+         0.9703
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.2419,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-4$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $4$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{4}{1}=4$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=4^2+1^2=17$, więc $c=\\sqrt{17}$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\cos\\alpha=-\\frac{1}{\\sqrt{17}}=-\\frac{\\sqrt{17}}{17}$"
+    }
+   ],
+   "answer": "$-\\frac{\\sqrt{17}}{17}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=4^2+1^2=17$, więc $c=\\sqrt{17}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac{\\sqrt{17}}{17}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $4$ i $1$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sqrt{17}$"
+      },
+      {
+       "text": "$5$"
+      },
+      {
+       "text": "$17$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$\\frac{4\\sqrt{17}}{17}$"
+      },
+      {
+       "text": "$\\sqrt{17}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{17}}{17}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.2419,
+         0.9703
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.2419,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 18. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-\\frac34$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $4$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{3}{4}=\\frac34$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=3^2+4^2=25$, więc $c=5$"
+    },
+    {
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus.",
+     "work": "$\\cos\\alpha=-\\frac{4}{5}$"
+    }
+   ],
+   "answer": "$-\\frac45$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=3^2+4^2=25$, więc $c=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac45$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $3$ i $4$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Cosinus to bok przy kącie podzielony przez najdłuższy bok. Kąt jest rozwarty, więc cosinus dostaje minus.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -0.8
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.7986,
+         0.6018
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.7986,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-cos",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-\\frac{5}{12}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $12$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{5}{12}=\\frac{5}{12}$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=5^2+12^2=169$, więc $c=13$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Sinus kąta rozwartego zostaje dodatni.",
+     "work": "$\\sin\\alpha=\\frac{5}{13}$"
+    }
+   ],
+   "answer": "$\\frac{5}{13}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=5^2+12^2=169$, więc $c=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{5}{13}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $5$ i $12$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Sinus kąta rozwartego zostaje dodatni.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.38461538461538464,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.9205,
+         0.3907
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.9205,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\operatorname{tg}\\alpha=-\\frac12$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $2$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "work": "$\\frac{1}{2}=\\frac12$"
+    },
+    {
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "work": "$c^2=1^2+2^2=5$, więc $c=\\sqrt{5}$"
+    },
+    {
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Sinus kąta rozwartego zostaje dodatni. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "work": "$\\sin\\alpha=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$"
+    }
+   ],
+   "answer": "$\\frac{\\sqrt{5}}{5}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $c^2=1^2+2^2=5$, więc $c=\\sqrt{5}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{\\sqrt{5}}{5}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaki bok leży naprzeciw kąta?",
+     "explain": "Rysujemy trójkąt prostokątny. Tangens to bok naprzeciw przez bok przy kącie, więc bierzemy boki $1$ i $2$. Minus pokazuje tylko, że kąt jest rozwarty. Na razie go pomijamy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Jak długi jest najdłuższy bok?",
+     "explain": "Twierdzenie Pitagorasa: kwadraty krótszych boków dodane do siebie dają kwadrat najdłuższego.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3$"
+      },
+      {
+       "text": "$\\sqrt{5}$"
+      },
+      {
+       "text": "$5$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus to bok naprzeciw kąta podzielony przez najdłuższy bok. Sinus kąta rozwartego zostaje dodatni. Usuwamy pierwiastek z dołu: mnożymy górę i dół przez ten pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$-\\frac{\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$\\frac{2\\sqrt{5}}{5}$"
+      },
+      {
+       "text": "$\\sqrt{5}$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.891,
+         0.454
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.891,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "f-tg",
+    "f-sin",
+    "pitagoras",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\cos\\alpha=-\\frac{7}{25}$. Oblicz $\\sin\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "work": "$\\sin^2\\alpha=1-\\left(-\\frac{7}{25}\\right)^2=\\frac{576}{625}$"
+    },
+    {
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "work": "$\\sin\\alpha=\\sqrt{\\frac{576}{625}}=\\frac{24}{25}$"
+    }
+   ],
+   "answer": "$\\frac{24}{25}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\sin^2\\alpha=1-\\left(-\\frac{7}{25}\\right)^2=\\frac{576}{625}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{24}{25}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\sin^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat sinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.9216
+    },
+    {
+     "question": "Ile wynosi $\\sin\\alpha$?",
+     "explain": "Sinus kąta rozwartego jest dodatni. Bierzemy pierwiastek z plusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.96
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.2756,
+         0.9613
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.2756,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kąt $\\alpha$ jest rozwarty i $\\sin\\alpha=\\frac{\\sqrt{7}}{4}$. Oblicz $\\cos\\alpha$.",
+   "solution": [
+    {
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "work": "$\\cos^2\\alpha=1-\\left(\\frac{\\sqrt{7}}{4}\\right)^2=\\frac{9}{16}$"
+    },
+    {
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "work": "$\\cos\\alpha=-\\sqrt{\\frac{9}{16}}=-\\frac34$"
+    }
+   ],
+   "answer": "$-\\frac34$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\cos^2\\alpha=1-\\left(\\frac{\\sqrt{7}}{4}\\right)^2=\\frac{9}{16}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-\\frac34$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\cos^2\\alpha$?",
+     "explain": "Z jedynki trygonometrycznej liczymy kwadrat cosinusa.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5625
+    },
+    {
+     "question": "Ile wynosi $\\cos\\alpha$?",
+     "explain": "Kąt jest rozwarty, więc cosinus jest ujemny. Bierzemy pierwiastek z minusem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -0.75
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt α",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         -0.7547,
+         0.6561
+        ],
+        "I": [
+         1.0,
+         0.0
+        ],
+        "J": [
+         -1.0,
+         0.0
+        ],
+        "F": [
+         -0.7547,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "J",
+         "do": "I",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "l"
+        }
+       ],
+       "katy": [
+        {
+         "w": "O",
+         "od": "I",
+         "do": "P",
+         "label": "α"
+        }
+       ],
+       "okrag": {
+        "s": "O",
+        "r": 1
+       }
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "jedynka",
+    "kat-180"
+   ],
+   "note": "Wzorowane na typie zadania CKE: jedna funkcja znana, druga do policzenia. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "jedynka": {
+   "name": "Jedynka trygonometryczna (karta CKE)",
+   "tex": "\\sin^2\\alpha+\\cos^2\\alpha=1",
+   "note": "$\\sin^2\\alpha$ to $\\sin\\alpha$ razy $\\sin\\alpha$. Działa dla każdego kąta. Inaczej: $\\cos^2\\alpha=1-\\sin^2\\alpha$"
+  },
+  "tangens": {
+   "name": "Tangens z sinusa i cosinusa (karta CKE)",
+   "tex": "\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}",
+   "note": "sinus na górze, cosinus na dole"
+  },
+  "f-sin": {
+   "name": "Sinus (karta CKE)",
+   "tex": "\\sin\\alpha=\\frac ac",
+   "note": "$a$: bok **naprzeciw** kąta $\\alpha$. $c$: najdłuższy bok. Wynik jest mniejszy od $1$"
+  },
+  "f-cos": {
+   "name": "Cosinus (karta CKE)",
+   "tex": "\\cos\\alpha=\\frac bc",
+   "note": "$b$: krótszy bok **przy** kącie $\\alpha$. $c$: najdłuższy bok. Wynik jest mniejszy od $1$"
+  },
+  "f-tg": {
+   "name": "Tangens (karta CKE)",
+   "tex": "\\operatorname{tg}\\alpha=\\frac ab",
+   "note": "$a$: bok **naprzeciw** kąta $\\alpha$. $b$: krótszy bok **przy** kącie. Najdłuższy bok nie bierze udziału"
+  },
+  "pitagoras": {
+   "name": "Twierdzenie Pitagorasa (karta CKE)",
+   "tex": "a^2+b^2=c^2",
+   "note": "$a$ i $b$ to krótsze boki, $c$ to najdłuższy. Brakuje krótszego? Odejmij: $a^2=c^2-b^2$"
+  },
+  "kat-180": {
+   "name": "Kąt rozwarty (karta CKE)",
+   "tex": "\\sin(180^\\circ-\\alpha)=\\sin\\alpha,\\quad\\cos(180^\\circ-\\alpha)=-\\cos\\alpha,\\quad\\operatorname{tg}(180^\\circ-\\alpha)=-\\operatorname{tg}\\alpha",
+   "note": "sinus zostaje taki sam, a cosinus i tangens dostają minus: $\\cos120^\\circ=-\\cos60^\\circ=-\\frac12$"
+  }
+ }
+}

@@ -5,6 +5,7 @@
  */
 import SzkicBryla from "./SzkicBryla";
 import SzkicCiag, { wymiaryCiagu } from "./SzkicCiag";
+import SzkicFigura, { wymiaryFigury } from "./SzkicFigura";
 import SzkicKomb, { wymiaryKomb } from "./SzkicKomb";
 import SzkicRown, { jestRown, wymiaryRown } from "./SzkicRown";
 import SzkicProste, { wymiaryProste } from "./SzkicProste";
@@ -376,6 +377,7 @@ function wymiary(p: Panel) {
   if (jestRown(p)) return wymiaryRown(p);
   if (p.type === "wykres") return wymiaryWykresu(p);
   if (p.type === "ciag") return wymiaryCiagu(p);
+  if (p.type === "figura") return wymiaryFigury(p);
   if (p.type === "proste") return wymiaryProste(p);
   if (p.type === "przedzialy") return { w: PW, h: wysPrzedzialow(p) };
   if (p.type === "os-liczbowa") return { w: W, h: 150 };
@@ -462,7 +464,7 @@ export default function Szkic({ szkic }: { szkic: SzkicDane }) {
       <title>{szkic.alt}</title>
       {szkic.panels.map((p, i) => (
         <g key={i} transform={`translate(${x[i]},0)`}>
-          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : jestKomb(p) ? <SzkicKomb p={p} /> : jestStat(p) ? <SzkicStat p={p} /> : jestRown(p) ? <SzkicRown p={p} /> : p.type === "wykres" ? <SzkicWykres p={p} /> : p.type === "ciag" ? <SzkicCiag p={p} /> : p.type === "proste" ? <SzkicProste p={p} /> : <PanelSvg p={p} />}
+          {p.type === "czynniki" ? <PanelCzynniki p={p} szer={wym[i].w} /> : p.type === "przedzialy" ? <PanelPrzedzialy p={p} /> : p.type === "bryla" ? <SzkicBryla p={p} wys={H} /> : jestKomb(p) ? <SzkicKomb p={p} /> : jestStat(p) ? <SzkicStat p={p} /> : jestRown(p) ? <SzkicRown p={p} /> : p.type === "wykres" ? <SzkicWykres p={p} /> : p.type === "ciag" ? <SzkicCiag p={p} /> : p.type === "figura" ? <SzkicFigura p={p} /> : p.type === "proste" ? <SzkicProste p={p} /> : <PanelSvg p={p} />}
           {p.caption && (
             <text x={wym[i].w / 2} y={wym[i].h - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="#475569" fontFamily="system-ui, sans-serif">
               {p.caption}
