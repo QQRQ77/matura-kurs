@@ -1,0 +1,4466 @@
+{
+ "schemaVersion": 1,
+ "id": "ciagi-geometryczny",
+ "title": "Ciąg geometryczny: zawsze ten sam mnożnik",
+ "module": {
+  "number": 6,
+  "title": "Ciągi"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VI.4) sprawdza, czy dany ciąg jest arytmetyczny lub geometryczny",
+  "VI.6) stosuje wzór na $n$-ty wyraz i na sumę $n$ początkowych wyrazów ciągu geometrycznego",
+  "VI.7) wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Ciąg geometryczny pojawia się prawie w każdym arkuszu, zwykle w zadaniu za 1 punkt: masz dwa wyrazy, znajdź iloraz albo kolejny wyraz. Tak było w maju 2023 i w maju 2025.",
+ "goals": [
+  "Rozpoznasz ciąg geometryczny.",
+  "Znajdziesz iloraz $q$.",
+  "Policzysz dowolny wyraz.",
+  "Odróżnisz ciąg geometryczny od arytmetycznego."
+ ],
+ "sections": [
+  {
+   "id": "ten-sam-mnoznik",
+   "title": "Zawsze mnożysz przez to samo",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-ten-sam-mnoznik.svg",
+     "alt": "Drzewko: 1 kropka, potem 2, 4 i 8 kropek.",
+     "caption": "Jedna osoba mówi dwóm, każda z nich znowu dwóm: $1,2,4,8$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Mówisz sekret dwóm osobom. Każda mówi go dwóm następnym. Liczba osób się **podwaja**.\n\n**Ciąg geometryczny**: zawsze **mnożysz przez tę samą liczbę**.\n\n![Wyrazy 2, 6, 18, 54 i strzałki razy 3.](/rysunki/ciagi/s-ciag-geometryczny-raz-1.svg \"Za każdym razem razy 3. To ciąg geometryczny.\")\n\nTa liczba to **iloraz**. Oznaczamy ją literą $q$. Liczysz ją tak: **następny podzielony przez poprzedni**.\n\n$$\nq=\\frac{a_2}{a_1}=\\frac{6}{2}=3\n$$\n\nGdy wyrazy maleją do zera, $q$ jest ułamkiem.\n\n![Wyrazy 40, 20, 10, 5 i strzałki razy jedna druga.](/rysunki/ciagi/s-ciag-geometryczny-pol-1.svg \"Dzielenie przez 2 to mnożenie przez ½.\")\n\n![Wyrazy 3, minus 6, 12, minus 24 i strzałki razy minus 2.](/rysunki/ciagi/s-ciag-geometryczny-min-1.svg \"Ujemny iloraz: znaki skaczą plus, minus, plus, minus.\")\n\nPorównaj dwa rodzaje ciągów:\n\n![Ciąg arytmetyczny 2, 5, 8, 11 oraz geometryczny 2, 6, 18, 54.](/rysunki/ciagi/s-ciag-geometryczny-por-1.svg \"Niebieski: dodajesz. Zielony: mnożysz.\")",
+   "table": {
+    "headers": [
+     "",
+     "Arytmetyczny",
+     "Geometryczny"
+    ],
+    "rows": [
+     [
+      "co robisz",
+      "dodajesz $r$",
+      "mnożysz przez $q$"
+     ],
+     [
+      "jak to znaleźć",
+      "$a_2-a_1$",
+      "$a_2:a_1$"
+     ],
+     [
+      "przykład",
+      "$3,5,7,9$",
+      "$3,6,12,24$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dodajesz czy mnożysz?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po cztery liczby. Ja mówię: arytmetyczny, geometryczny czy żaden, i podaję r albo q."
+    },
+    {
+     "label": "Ułamkowy iloraz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego dzielenie przez 3 to iloraz q = 1/3. Podaj 4 krótkie ciągi malejące do zera i pytaj o q."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Ciąg geometryczny: zawsze **mnożysz** przez tę samą liczbę $q$. $q$ to **następny podzielony przez poprzedni**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynosi $q$ w ciągu $(5,\\ 10,\\ 20,\\ 40)$?",
+     "options": [
+      "$5$",
+      "$\\frac12$",
+      "$2$",
+      "$10$"
+     ],
+     "answer": 2,
+     "explanation": "$10:5=2$. Następny przez poprzedni."
+    },
+    {
+     "id": "q1-2",
+     "question": "Ile wynosi $q$ w ciągu $(27,\\ 9,\\ 3,\\ 1)$?",
+     "options": [
+      "$3$",
+      "$\\frac13$",
+      "$-18$",
+      "$9$"
+     ],
+     "answer": 1,
+     "explanation": "$9:27=\\frac13$. Wyrazy maleją, więc $q$ jest mniejsze od $1$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Który ciąg jest geometryczny?",
+     "options": [
+      "$(1,\\ -3,\\ 9,\\ -27)$",
+      "$(1,\\ 3,\\ 5,\\ 7)$",
+      "$(1,\\ 4,\\ 9,\\ 16)$",
+      "$(2,\\ 4,\\ 6,\\ 8)$"
+     ],
+     "answer": 0,
+     "explanation": "Za każdym razem mnożysz przez $-3$."
+    }
+   ]
+  },
+  {
+   "id": "n-ty-wyraz",
+   "title": "Dowolny wyraz od razu",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-n-ty-wyraz.svg",
+     "alt": "Słupki 1, 2, 4, 8, 16.",
+     "caption": "Każdy słupek jest dwa razy wyższy od poprzedniego."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Szukasz piątego wyrazu. Ile razy mnożysz? **Cztery**, bo pierwszy już masz.\n\n![Pięć karteczek od a1 do a5 i cztery strzałki razy q.](/rysunki/ciagi/s-ciag-geometryczny-sk-1.svg \"Do piątego wyrazu mnożysz tylko 4 razy.\")\n\nMnożenie kilka razy przez to samo to **potęga**. Dlatego na karcie jest:\n\n$$\na_n=a_1\\cdot q^{n-1}\n$$\n\n![Wzór: a n równa się a 1 razy q do potęgi n minus 1.](/rysunki/ciagi/s-ciag-geometryczny-wz-1.svg \"Start razy iloraz do potęgi.\")\n\n![Start 5, iloraz 2, szósty wyraz to 160.](/rysunki/ciagi/s-ciag-geometryczny-prz-1.svg \"Najpierw potęga, potem mnożenie.\")\n\nUważaj na kolejność: **najpierw potęga**, potem mnożenie przez $a_1$.",
+   "table": {
+    "headers": [
+     "Szukasz",
+     "Ile razy mnożysz",
+     "Wzór"
+    ],
+    "rows": [
+     [
+      "$a_2$",
+      "$1$",
+      "$a_1\\cdot q$"
+     ],
+     [
+      "$a_4$",
+      "$3$",
+      "$a_1\\cdot q^3$"
+     ],
+     [
+      "$a_7$",
+      "$6$",
+      "$a_1\\cdot q^6$"
+     ]
+    ]
+   },
+   "widget": "ciag-mnoznik",
+   "aiPrompts": [
+    {
+     "label": "Policz wyraz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi a₁, q i numer wyrazu. Pytaj najpierw o wykładnik, potem o potęgę, na końcu o wynik. Zacznij od q = 2 i q = 3."
+    },
+    {
+     "label": "Potęgi pod ręką",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Przepytaj mnie z potęg liczb 2, 3, 5 i 1/2, bo są potrzebne w ciągach. Po 5 pytaniach powiedz, co powtórzyć."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "W wykładniku stoi $n-1$, czyli **o jeden mniej** niż numer wyrazu. Do $a_5$ mnożysz $4$ razy."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$a_1=3$ i $q=2$. Ile wynosi $a_4$?",
+     "options": [
+      "$48$",
+      "$18$",
+      "$216$",
+      "$24$"
+     ],
+     "answer": 3,
+     "explanation": "$3\\cdot2^3=3\\cdot8=24$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Do której potęgi podnosisz $q$, gdy liczysz $a_9$?",
+     "options": [
+      "$9$",
+      "$8$",
+      "$10$",
+      "$7$"
+     ],
+     "answer": 1,
+     "explanation": "O jeden mniej niż numer."
+    },
+    {
+     "id": "q2-3",
+     "question": "$a_1=16$ i $q=\\frac12$. Ile wynosi $a_5$?",
+     "options": [
+      "$\\frac12$",
+      "$1$",
+      "$2$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$16$, $8$, $4$, $2$, $1$."
+    }
+   ]
+  },
+  {
+   "id": "dwa-wyrazy",
+   "title": "Znasz dwa wyrazy, szukasz ilorazu",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-dwa-wyrazy.svg",
+     "alt": "Wyrazy 6 i 162, między nimi trzy strzałki razy q.",
+     "caption": "Od $6$ do $162$ mnożysz trzy razy przez $q$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Wyrazy obok siebie.** Podziel następny przez poprzedni. Masz $q$. Potem mnożysz dalej.\n\n![Wyrazy 12, 4 i znak zapytania, strzałki razy q.](/rysunki/ciagi/s-ciag-geometryczny-jed-1.svg \"Iloraz to 4 : 12, czyli ⅓. Trzeci wyraz to 4 · ⅓, czyli 4/3.\")\n\n**Wyrazy dalej od siebie.** Dzielisz i dostajesz potęgę $q$. Wykładnik to liczba mnożeń, czyli różnica numerów.\n\n![Z wyrazów 6 i 162 wychodzi iloraz 3 i pierwszy wyraz 2.](/rysunki/ciagi/s-ciag-geometryczny-dal-1.svg \"Podziel wyrazy, policz mnożenia, znajdź q.\")\n\n**Uwaga na parzystą potęgę.** Gdy $q^2=9$, to $q=3$ **albo** $q=-3$. Jeśli w zadaniu pisze, że wyrazy są dodatnie, zostaje tylko $q=3$.",
+   "table": {
+    "headers": [
+     "Dane",
+     "Co wychodzi",
+     "q"
+    ],
+    "rows": [
+     [
+      "$a_1=5,\\ a_2=20$",
+      "$q=20:5$",
+      "$4$"
+     ],
+     [
+      "$a_1=2,\\ a_4=16$",
+      "$q^3=8$",
+      "$2$"
+     ],
+     [
+      "$a_3=1,\\ a_5=25$, dodatnie",
+      "$q^2=25$",
+      "$5$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Szukamy q",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa sąsiednie wyrazy ciągu geometrycznego. Ja liczę q i następny wyraz. Potem dawaj wyrazy oddalone o 2 lub 3 miejsca."
+    },
+    {
+     "label": "Plus czy minus?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego z q² = 16 wychodzą dwie odpowiedzi, a z q³ = 8 tylko jedna."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W ciągu geometrycznym wyrazy się **dzieli**, nie odejmuje. $\\frac{a_5}{a_2}=q^3$, bo $5-2=3$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$a_1=20$ i $a_2=5$. Ile wynosi $q$?",
+     "options": [
+      "$4$",
+      "$-15$",
+      "$15$",
+      "$\\frac14$"
+     ],
+     "answer": 3,
+     "explanation": "$5:20=\\frac14$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$a_3=2$ i $a_6=54$. Ile wynosi $q$?",
+     "options": [
+      "$27$",
+      "$9$",
+      "$3$",
+      "$52$"
+     ],
+     "answer": 2,
+     "explanation": "$q^3=54:2=27$, więc $q=3$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Wyrazy są dodatnie, $a_2=3$ i $a_4=48$. Ile wynosi $q$?",
+     "options": [
+      "$16$",
+      "$4$",
+      "$-4$",
+      "$8$"
+     ],
+     "answer": 1,
+     "explanation": "$q^2=48:3=16$ i $q$ jest dodatnie."
+    }
+   ]
+  },
+  {
+   "id": "srodkowy-i-wzor",
+   "title": "Środkowy wyraz i wzór ogólny",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-srodkowy-i-wzor.svg",
+     "alt": "Prostokąt 4 razy 9 i kwadrat 6 razy 6 mają pole 36.",
+     "caption": "Ciąg $4,6,9$: prostokąt $4$ na $9$ ma takie pole jak kwadrat o boku $6$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Trzy wyrazy obok siebie.** Środkowy do kwadratu to lewy razy prawy.\n\n![Trzy wyrazy 4, 12, 36. Dwanaście do kwadratu to 4 razy 36.](/rysunki/ciagi/s-ciag-geometryczny-sro-1.svg \"Środkowy razy środkowy to lewy razy prawy.\")\n\nTak jest na karcie:\n\n$$\na_n^2=a_{n-1}\\cdot a_{n+1}\n$$\n\nSzukasz środkowego między $4$ i $9$? $x^2=4\\cdot9=36$, więc $x=6$ albo $x=-6$.\n\n**Wzór ogólny** ciągu geometrycznego ma $n$ w wykładniku.\n\n![Wzór 5 razy 2 do potęgi n. Wyrazy 10 i 20, iloraz 2.](/rysunki/ciagi/s-ciag-geometryczny-wog-1.svg \"Z wzoru policz dwa wyrazy i podziel.\")\n\nNie zgaduj, że $a_1=5$. Zawsze wstaw $n=1$.",
+   "table": {
+    "headers": [
+     "Wzór",
+     "a_1",
+     "q"
+    ],
+    "rows": [
+     [
+      "$a_n=3^n$",
+      "$3$",
+      "$3$"
+     ],
+     [
+      "$a_n=2^{n-1}$",
+      "$1$",
+      "$2$"
+     ],
+     [
+      "$a_n=5\\cdot2^n$",
+      "$10$",
+      "$2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Środkowy wyraz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi lewy i prawy wyraz ciągu geometrycznego o wyrazach dodatnich. Ja liczę środkowy. Wybieraj ładne liczby."
+    },
+    {
+     "label": "Wzór z potęgą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi wzory typu aₙ = 3 · 2ⁿ. Ja liczę a₁, a₂ i q. Sprawdzaj, czy najpierw liczę potęgę."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Arytmetyczny: środkowy to **średnia** sąsiadów. Geometryczny: środkowy **do kwadratu** to **iloczyn** sąsiadów."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Wyrazy są dodatnie: $(2,\\ x,\\ 18)$ to ciąg geometryczny. Ile wynosi $x$?",
+     "options": [
+      "$6$",
+      "$10$",
+      "$36$",
+      "$9$"
+     ],
+     "answer": 0,
+     "explanation": "$x^2=2\\cdot18=36$, więc $x=6$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$a_n=4\\cdot3^n$. Ile wynosi $a_1$?",
+     "options": [
+      "$4$",
+      "$3$",
+      "$12$",
+      "$1$"
+     ],
+     "answer": 2,
+     "explanation": "$4\\cdot3^1=12$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Które równanie pasuje do ciągu geometrycznego $(a,\\ b,\\ c)$?",
+     "options": [
+      "$2b=a+c$",
+      "$b=ac$",
+      "$b^2=ac$",
+      "$b^2=a+c$"
+     ],
+     "answer": 2,
+     "explanation": "Środkowy do kwadratu to lewy razy prawy."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: ryż na szachownicy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-ciekawostki.svg",
+     "alt": "Ziarna na polach: 1, 2, 4, 8 i tak dalej.",
+     "caption": "Jedno ziarno, dwa, cztery, osiem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Stara legenda: mędrzec poprosił króla o ryż. Jedno ziarno na pierwszym polu szachownicy, a na każdym następnym **dwa razy więcej**. Król się zaśmiał. Potem zbladł.\n\n![Kawałek szachownicy z liczbami 1, 2, 4, 8 i tak dalej do 32768.](/rysunki/ciagi/s-ciag-geometryczny-sza-1.svg \"Początek szachownicy. Na 64. polu byłoby ziaren więcej, niż zbiera cały świat.\")\n\nNa ostatnim polu byłoby $2^{63}$ ziaren. To ponad $9$ trylionów.\n\n**Składanie kartki.** Każde zgięcie podwaja liczbę warstw. Po $7$ zgięciach masz ich już $128$. Dlatego tak trudno zgiąć kartkę ósmy raz.\n\n![Liczba warstw 1, 2, 4, 8, 16 po kolejnych zgięciach.](/rysunki/ciagi/s-ciag-geometryczny-pap-1.svg \"Warstwy papieru po każdym zgięciu.\")",
+   "aiPrompts": [
+    {
+     "label": "Podwajanie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zadaj mi zagadkę: co wolę, 1000 zł od razu czy grosz podwajany codziennie przez 20 dni? Pomóż mi to policzyć."
+    },
+    {
+     "label": "Ciągi geometryczne w życiu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 4 przykłady z życia, w których coś mnoży się przez to samo. Pytaj, ile wynosi q."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Bakterie podwajają się co godzinę. Teraz jest ich $100$. Ile będzie za $3$ godziny?",
+     "options": [
+      "$800$",
+      "$600$",
+      "$400$",
+      "$300$"
+     ],
+     "answer": 0,
+     "explanation": "$100\\cdot2^3=800$. Tu są trzy mnożenia, bo liczysz od „teraz”."
+    },
+    {
+     "id": "q5-2",
+     "question": "Ile warstw ma kartka po $5$ zgięciach?",
+     "options": [
+      "$10$",
+      "$16$",
+      "$25$",
+      "$32$"
+     ],
+     "answer": 3,
+     "explanation": "$2^5=32$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Piłka po każdym odbiciu wznosi się na połowę wysokości. Ile wynosi $q$?",
+     "options": [
+      "$2$",
+      "$-\\frac12$",
+      "$\\frac12$",
+      "$50$"
+     ],
+     "answer": 2,
+     "explanation": "Każda wysokość to połowa poprzedniej."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-pulapki.svg",
+     "alt": "Wyrazy 2, 6, 18, 54 i sprawdzenie dzieleniem.",
+     "caption": "Podziel każdą parę sąsiadów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 5 razy 2 do trzeciej to 10 do trzeciej. Dobrze: 5 razy 8. Część 1 z 2.](/rysunki/ciagi/s-ciag-geometryczny-z1-1.svg \"Potęga dotyczy tylko q.\")![Źle: 5 razy 2 do trzeciej to 10 do trzeciej. Dobrze: 5 razy 8. Część 2 z 2.](/rysunki/ciagi/s-ciag-geometryczny-z1-2.svg)\n\n![Źle: minus 2 do kwadratu bez nawiasu. Dobrze: z nawiasem wychodzi 4. Część 1 z 2.](/rysunki/ciagi/s-ciag-geometryczny-z2-1.svg \"Ujemne q zawsze w nawiasie.\")![Źle: minus 2 do kwadratu bez nawiasu. Dobrze: z nawiasem wychodzi 4. Część 2 z 2.](/rysunki/ciagi/s-ciag-geometryczny-z2-2.svg)\n\n1. **Odejmowanie zamiast dzielenia.** $6-2=4$ to nie jest iloraz.\n2. **Dzielenie na odwrót.** Dla $27,9,3$ iloraz to $\\frac13$, a nie $3$.\n3. **Wykładnik $n$ zamiast $n-1$.**\n4. **Mnożenie zamiast potęgi.** $2^4$ to $16$, a nie $8$.\n5. **Zapomniane drugie rozwiązanie** przy $q^2$, gdy zadanie nie mówi o wyrazach dodatnich.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$a_5=a_1\\cdot q^5$",
+      "$a_5=a_1\\cdot q^4$",
+      "jedno mnożenie mniej"
+     ],
+     [
+      "$8,4,2$: $q=2$",
+      "$q=\\frac12$",
+      "następny przez poprzedni"
+     ],
+     [
+      "$q=a_2-a_1$",
+      "$q=a_2:a_1$",
+      "odejmujesz tylko w arytmetycznym"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania o ciągu geometrycznym z jednym błędem: dzielenie na odwrót, zły wykładnik, brak nawiasu przy −2. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg geometryczny, iloraz q, wzór na n-ty wyraz, iloraz z dwóch wyrazów, środkowy wyraz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: rozpoznaj ciąg, policz q, policz wyraz, q z dwóch wyrazów, środkowy wyraz, wzór ogólny."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Który zapis jest dobry?",
+     "options": [
+      "$a_6=a_1\\cdot q^6$",
+      "$a_6=a_1\\cdot q^5$",
+      "$a_6=a_1+5q$",
+      "$a_6=(a_1\\cdot q)^5$"
+     ],
+     "answer": 1,
+     "explanation": "Pięć mnożeń i potęga tylko przy $q$."
+    },
+    {
+     "id": "q6-2",
+     "question": "$a_1=2$ i $q=-3$. Ile wynosi $a_3$?",
+     "options": [
+      "$-18$",
+      "$-12$",
+      "$36$",
+      "$18$"
+     ],
+     "answer": 3,
+     "explanation": "$2\\cdot(-3)^2=2\\cdot9=18$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Jaki jest ciąg $(12,\\ 6,\\ 0,\\ -6)$?",
+     "options": [
+      "geometryczny, $q=\\frac12$",
+      "geometryczny, $q=2$",
+      "arytmetyczny, $r=6$",
+      "arytmetyczny, $r=-6$"
+     ],
+     "answer": 3,
+     "explanation": "Pierwszy krok wygląda jak połowa. Ale $0$ to nie połowa $6$. Tu za każdym razem odejmujesz $6$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Który ciąg jest geometryczny?",
+   "problem": "Który z ciągów jest geometryczny?",
+   "steps": [
+    {
+     "explain": "W ciągu geometrycznym zawsze mnożysz przez tę samą liczbę. Sprawdzamy dzieleniem.",
+     "work": "$10:2=5$, $50:10=5$, $250:50=5$"
+    },
+    {
+     "explain": "Wszędzie wychodzi $5$. W pozostałych ciągach wychodzą różne liczby.",
+     "work": "$(2,\\ 10,\\ 50,\\ 250)$"
+    }
+   ],
+   "answer": "$(2,\\ 10,\\ 50,\\ 250)$",
+   "sketch": {
+    "alt": "Sprawdź kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "skoki": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Piąty wyraz",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=3$, a iloraz to $q=2$. Oblicz $a_{5}$.",
+   "steps": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$2^{4}=16$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{5}=3\\cdot 16=48$"
+    }
+   ],
+   "answer": "$48$",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Iloraz i następny wyraz",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=32$ i $a_{2}=8$. Oblicz $a_{4}$.",
+   "steps": [
+    {
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "work": "$q=8:32=\\frac14$"
+    },
+    {
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "work": "$a_{4}=8\\cdot \\left(\\frac14\\right)^{2}=\\frac12$"
+    }
+   ],
+   "answer": "$\\frac12$",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "32",
+        "8"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Wyrazy dalej od siebie",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=10$ i $a_{5}=80$. Oblicz iloraz $q$ tego ciągu.",
+   "steps": [
+    {
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=80:10=8$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $8$.",
+     "work": "$q=2$"
+    }
+   ],
+   "answer": "$2$",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "10",
+        "",
+        "",
+        "80"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Iloraz z warunku",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $4a_{5}=9a_{3}$. Oblicz iloraz $q$ tego ciągu.",
+   "steps": [
+    {
+     "explain": "Od $a_{3}$ do $a_{5}$ mnożymy $2$ razy przez $q$.",
+     "work": "$a_{5}=a_{3}\\cdot q^{2}$"
+    },
+    {
+     "explain": "Wstawiamy to do warunku. $a_{3}$ się skraca, bo nie jest zerem.",
+     "work": "$4q^{2}=9$, więc $q^{2}=\\frac94$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$q=\\frac32$"
+    }
+   ],
+   "answer": "$\\frac32$",
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Wzór ogólny",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=4$ i $a_{2}=12$. Wzór ogólny tego ciągu to",
+   "steps": [
+    {
+     "explain": "Liczymy iloraz: drugi wyraz przez pierwszy.",
+     "work": "$q=12:4=3$"
+    },
+    {
+     "explain": "Wstawiamy $a_1$ i $q$ do wzoru z karty.",
+     "work": "$a_n=4\\cdot 3^{n-1}$"
+    }
+   ],
+   "answer": "$a_n=4\\cdot 3^{n-1}$",
+   "sketch": {
+    "alt": "Pierwsze wyrazy ciągu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "12",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Brakująca liczba",
+   "problem": "Liczby $5$, $x$, $45$ to w tej kolejności trzy wyrazy ciągu geometrycznego o wyrazach dodatnich. Oblicz $x$.",
+   "steps": [
+    {
+     "explain": "Środkowy do kwadratu to lewy razy prawy.",
+     "work": "$x^2=5\\cdot 45=225$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$x=15$"
+    }
+   ],
+   "answer": "$15$",
+   "sketch": {
+    "alt": "Brakuje środkowej liczby",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "x",
+        "45"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-srodek"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W którym ciągu za każdym razem mnożysz przez tę samą liczbę? Wskaż ciąg geometryczny.",
+   "options": {
+    "A": "$(16,\\ 12,\\ 8,\\ 4)$",
+    "B": "$(16,\\ -8,\\ 4,\\ -2)$",
+    "C": "$(1,\\ 2,\\ 6,\\ 24)$",
+    "D": "$(2,\\ 6,\\ 12,\\ 36)$"
+   },
+   "answer": "B",
+   "explanation": "W ciągu geometrycznym zawsze mnożysz przez tę samą liczbę. Sprawdzamy dzieleniem: $-8:16=-\\frac12$, $4:(-8)=-\\frac12$, $-2:4=-\\frac12$. Wszędzie wychodzi $-\\frac12$. W pozostałych ciągach wychodzą różne liczby: $(16,\\ -8,\\ 4,\\ -2)$.",
+   "sketch": {
+    "alt": "Sprawdź kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "skoki": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=7$, a iloraz to $q=2$. Oblicz $a_{5}$.",
+   "answer": 112,
+   "answerLatex": "$112$",
+   "explanation": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu: $5-1=4$. Liczymy potęgę ilorazu: $2^{4}=16$. Mnożymy pierwszy wyraz przez tę potęgę: $a_{5}=7\\cdot 16=112$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=2$, a iloraz to $q=-3$. Oblicz $a_{4}$.",
+   "options": {
+    "A": "$-54$",
+    "B": "$162$",
+    "C": "$-18$",
+    "D": "$-7$"
+   },
+   "answer": "A",
+   "explanation": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu: $4-1=3$. Liczymy potęgę ilorazu: $(-3)^{3}=-27$. Mnożymy pierwszy wyraz przez tę potęgę: $a_{4}=2\\cdot (-27)=-54$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−3)",
+        "·(−3)",
+        "·(−3)"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=64$, a iloraz to $q=\\frac14$. Oblicz $a_{4}$.",
+   "answer": 1,
+   "answerLatex": "$1$",
+   "explanation": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu: $4-1=3$. Liczymy potęgę ilorazu: $\\left(\\frac14\\right)^{3}=\\frac{1}{64}$. Mnożymy pierwszy wyraz przez tę potęgę: $a_{4}=64\\cdot \\frac{1}{64}=1$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "64",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,25",
+        "·0,25",
+        "·0,25"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=15$ i $a_{2}=3$. Oblicz iloraz $q$ tego ciągu.",
+   "options": {
+    "A": "$5$",
+    "B": "$-\\frac15$",
+    "C": "$\\frac65$",
+    "D": "$\\frac15$"
+   },
+   "answer": "D",
+   "explanation": "Iloraz mówi, przez ile mnożymy. Dzielimy następny wyraz przez poprzedni: $q=a_{2}:a_{1}$. Liczymy: $q=3:15=\\frac15$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "15",
+        "3"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=18$ i $a_{2}=6$. Oblicz $a_{4}$.",
+   "answer": 0.6666666666666666,
+   "tolerance": 0.006,
+   "answerLatex": "$\\frac23$",
+   "explanation": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy: $q=6:18=\\frac13$. Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy: $a_{4}=6\\cdot \\left(\\frac13\\right)^{2}=\\frac23$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "18",
+        "6"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 16. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=25$ i $a_{2}=10$. Oblicz $a_{3}$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy: $q=10:25=\\frac25$. Od $a_{2}$ mnożymy dalej przez $q$, jeszcze raz: $a_{3}=10\\cdot \\frac25=4$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "25",
+        "10"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 16. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=5$ i $a_{6}=40$. Oblicz iloraz $q$ tego ciągu.",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Od $a_{3}$ do $a_{6}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy: $q^{3}=40:5=8$. Szukamy liczby, która podniesiona do potęgi $3$ daje $8$: $q=2$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "",
+        "",
+        "40"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie. Dane są wyrazy $a_{2}=4$ i $a_{4}=100$. Oblicz iloraz $q$ tego ciągu.",
+   "options": {
+    "A": "$\\frac15$",
+    "B": "$\\frac{25}{2}$",
+    "C": "$5$",
+    "D": "$25$"
+   },
+   "answer": "C",
+   "explanation": "Od $a_{2}$ do $a_{4}$ mnożymy $2$ razy przez $q$. Dzielimy wyrazy: $q^{2}=100:4=25$. Szukamy liczby, która podniesiona do potęgi $2$ daje $25$. Wyrazy są dodatnie, więc $q$ też: $q=5$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "",
+        "100"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=18$ i $a_{6}=486$. Oblicz pierwszy wyraz tego ciągu.",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Od $a_{3}$ do $a_{6}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy: $q^{3}=486:18=27$. Szukamy liczby, która podniesiona do potęgi $3$ daje $27$: $q=3$. Cofamy się od $a_{3}$ do $a_1$. Dzielimy $2$ razy przez $q$: $a_1=18:9=2$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "18",
+        "",
+        "",
+        "486"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "ge-def"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $25a_{6}=4a_{4}$. Oblicz iloraz $q$ tego ciągu.",
+   "options": {
+    "A": "$\\frac25$",
+    "B": "$\\frac{4}{25}$",
+    "C": "$\\frac52$",
+    "D": "$\\frac{25}{4}$"
+   },
+   "answer": "A",
+   "explanation": "Od $a_{4}$ do $a_{6}$ mnożymy $2$ razy przez $q$: $a_{6}=a_{4}\\cdot q^{2}$. Wstawiamy to do warunku. $a_{4}$ się skraca, bo nie jest zerem: $25q^{2}=4$, więc $q^{2}=\\frac{4}{25}$. Szukamy liczby dodatniej: $q=\\frac25$.",
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=5$ i $a_{2}=10$. Wzór ogólny tego ciągu to",
+   "options": {
+    "A": "$a_n=5\\cdot 2^{n-1}$",
+    "B": "$a_n=5\\cdot 2^{n}$",
+    "C": "$a_n=2\\cdot 5^{n-1}$",
+    "D": "$a_n=5+(n-1)\\cdot 2$"
+   },
+   "answer": "A",
+   "explanation": "Liczymy iloraz: drugi wyraz przez pierwszy: $q=10:5=2$. Wstawiamy $a_1$ i $q$ do wzoru z karty: $a_n=5\\cdot 2^{n-1}$.",
+   "sketch": {
+    "alt": "Pierwsze wyrazy ciągu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "10",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=3\\cdot 2^n$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest geometryczny. Oblicz jego iloraz $q$.",
+   "options": {
+    "A": "$\\frac12$",
+    "B": "$6$",
+    "C": "$2$",
+    "D": "$-2$"
+   },
+   "answer": "C",
+   "explanation": "Liczymy pierwszy wyraz: $a_1=6$. Liczymy drugi wyraz: $a_2=12$. Dzielimy drugi wyraz przez pierwszy: $q=12:6=2$.",
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "q = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a iloraz to $q=2$. Którym wyrazem tego ciągu jest liczba $320$? Podaj numer $n$.",
+   "answer": 7,
+   "answerLatex": "$7$",
+   "explanation": "Dzielimy tę liczbę przez pierwszy wyraz: $q^{n-1}=320:5=64$. Do której potęgi podnieść $2$, żeby to wyszło? $2^{6}=64$, więc $n-1=6$. Numer wyrazu jest o $1$ większy: $n=7$.",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "10",
+        "…",
+        "320"
+       ],
+       "skoki": [
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Liczby $3$, $x$, $48$ to w tej kolejności trzy wyrazy ciągu geometrycznego o wyrazach dodatnich. Oblicz $x$.",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "Środkowy do kwadratu to lewy razy prawy: $x^2=3\\cdot 48=144$. Szukamy liczby dodatniej: $x=12$.",
+   "sketch": {
+    "alt": "Brakuje środkowej liczby",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "x",
+        "48"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-srodek"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pierwszym dniu film obejrzały $3$ osoby. Każdego następnego dnia oglądało go trzy razy więcej osób niż dzień wcześniej. Ile osób obejrzało film szóstego dnia?",
+   "answer": 729,
+   "answerLatex": "$729$",
+   "explanation": "Każda liczba jest trzy razy większa od poprzedniej. To ciąg geometryczny: $a_1=3$, $q=3$. Liczymy, ile razy mnożymy: o jeden raz mniej niż numer: $6-1=5$. Mnożymy pierwszy wyraz przez potęgę ilorazu: $a_{6}=3\\cdot 3^{5}=729$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=6$ i $a_{5}=-48$. Oblicz $a_{7}$.",
+   "solution": [
+    {
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=-48:6=-8$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $-8$.",
+     "work": "$q=-2$"
+    },
+    {
+     "explain": "Od $a_{5}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "work": "$a_{7}=-48\\cdot (-2)^{2}=-192$"
+    }
+   ],
+   "answer": "$-192$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $q=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-192$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{5}:a_{2}$?",
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $-8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $a_{7}$?",
+     "explain": "Od $a_{5}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -192
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "",
+        "",
+        "−48"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $16a_{7}=9a_{5}$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{5}$ do $a_{7}$ mnożymy $2$ razy przez $q$.",
+     "work": "$a_{7}=a_{5}\\cdot q^{2}$"
+    },
+    {
+     "explain": "Wstawiamy to do warunku. $a_{5}$ się skraca, bo nie jest zerem.",
+     "work": "$16q^{2}=9$, więc $q^{2}=\\frac{9}{16}$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$q=\\frac34$"
+    }
+   ],
+   "answer": "$\\frac34$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $16q^{2}=9$, więc $q^{2}=\\frac{9}{16}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac34$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Od $a_{5}$ do $a_{7}$ mnożymy $2$ razy przez $q$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $q^{2}$?",
+     "explain": "Wstawiamy to do warunku. $a_{5}$ się skraca, bo nie jest zerem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.5625
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby dodatniej.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.75
+    }
+   ],
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Piłka spadła i po pierwszym odbiciu wzniosła się na $160$ cm. Po każdym następnym odbiciu wznosi się na połowę poprzedniej wysokości. Na jaką wysokość wzniesie się po piątym odbiciu?",
+   "solution": [
+    {
+     "explain": "Każda wysokość to połowa poprzedniej. To ciąg geometryczny.",
+     "work": "$a_1=160$, $q=\\frac12$"
+    },
+    {
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "work": "$a_{5}=160\\cdot \\left(\\frac12\\right)^{4}=10$"
+    }
+   ],
+   "answer": "$10$ cm",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-1=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ cm."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Każda wysokość to połowa poprzedniej. To ciąg geometryczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile razy mnożymy?",
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10,
+     "suffix": "cm"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "160",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=9$, a iloraz to $q=2$. Oblicz $a_{6}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$6-1=5$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$2^{5}=32$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{6}=9\\cdot 32=288$"
+    }
+   ],
+   "answer": "$288$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2^{5}=32$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $288$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $2^{5}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 288
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-4$, a iloraz to $q=3$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$3^{3}=27$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{4}=-4\\cdot 27=-108$"
+    }
+   ],
+   "answer": "$-108$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3^{3}=27$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-108$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $3^{3}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 27
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -108
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−4",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a iloraz to $q=-2$. Oblicz $a_{5}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$(-2)^{4}=16$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{5}=5\\cdot 16=80$"
+    }
+   ],
+   "answer": "$80$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $(-2)^{4}=16$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $80$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $(-2)^{4}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 80
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·(−2)",
+        "·(−2)",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=243$, a iloraz to $q=\\frac13$. Oblicz $a_{6}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$6-1=5$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$\\left(\\frac13\\right)^{5}=\\frac{1}{243}$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{6}=243\\cdot \\frac{1}{243}=1$"
+    }
+   ],
+   "answer": "$1$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\left(\\frac13\\right)^{5}=\\frac{1}{243}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $\\left(\\frac13\\right)^{5}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.00411522633744856,
+     "tolerance": 0.0002058
+    },
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "243",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·1/3",
+        "·1/3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=8$, a iloraz to $q=\\frac32$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$4-1=3$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$\\left(\\frac32\\right)^{3}=\\frac{27}{8}$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{4}=8\\cdot \\frac{27}{8}=27$"
+    }
+   ],
+   "answer": "$27$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\left(\\frac32\\right)^{3}=\\frac{27}{8}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $27$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $\\left(\\frac32\\right)^{3}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3.375
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 27
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,5",
+        "·1,5",
+        "·1,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=\\frac14$, a iloraz to $q=2$. Oblicz $a_{8}$.",
+   "solution": [
+    {
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu.",
+     "work": "$2^{7}=128$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "work": "$a_{8}=\\frac14\\cdot 128=32$"
+    }
+   ],
+   "answer": "$32$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $2^{7}=128$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $32$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Liczymy, ile razy trzeba pomnożyć. O jeden raz mniej niż numer wyrazu.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $2^{7}$?",
+     "explain": "Liczymy potęgę ilorazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 128
+    },
+    {
+     "question": "Ile wynosi $a_{8}$?",
+     "explain": "Mnożymy pierwszy wyraz przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 32
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "0,25",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=48$ i $a_{2}=12$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "work": "$q=12:48=\\frac14$"
+    },
+    {
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "work": "$a_{4}=12\\cdot \\left(\\frac14\\right)^{2}=\\frac34$"
+    }
+   ],
+   "answer": "$\\frac34$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=12:48=\\frac14$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac34$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{2}:a_{1}$?",
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.25
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.75
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "48",
+        "12"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=45$ i $a_{2}=15$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "work": "$q=15:45=\\frac13$"
+    },
+    {
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "work": "$a_{4}=15\\cdot \\left(\\frac13\\right)^{2}=\\frac53$"
+    }
+   ],
+   "answer": "$\\frac53$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=15:45=\\frac13$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac53$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{2}:a_{1}$?",
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.3333333333333333,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.6666666666666667,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "45",
+        "15"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2025, zad. 16. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=8$ i $a_{2}=-12$. Oblicz $a_{4}$.",
+   "solution": [
+    {
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "work": "$q=-12:8=-\\frac32$"
+    },
+    {
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "work": "$a_{4}=-12\\cdot \\left(-\\frac32\\right)^{2}=-27$"
+    }
+   ],
+   "answer": "$-27$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=-12:8=-\\frac32$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-27$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{2}:a_{1}$?",
+     "explain": "Od $a_{1}$ do $a_{2}$ mnożymy raz przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -1.5
+    },
+    {
+     "question": "Ile wynosi $a_{4}$?",
+     "explain": "Od $a_{2}$ mnożymy dalej przez $q$, jeszcze $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -27
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "−12"
+       ],
+       "skoki": [
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=3$ i $a_{5}=192$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=192:3=64$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $64$.",
+     "work": "$q=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q^{3}=192:3=64$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{5}:a_{2}$?",
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $64$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "",
+        "",
+        "192"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=81$ i $a_{4}=3$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{1}$ do $a_{4}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=3:81=\\frac{1}{27}$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $\\frac{1}{27}$.",
+     "work": "$q=\\frac13$"
+    }
+   ],
+   "answer": "$\\frac13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q^{3}=3:81=\\frac{1}{27}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{4}:a_{1}$?",
+     "explain": "Od $a_{1}$ do $a_{4}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.037037037037037035,
+     "tolerance": 0.0018519
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $\\frac{1}{27}$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.3333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "81",
+        "",
+        "",
+        "3"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=7$ i $a_{7}=-56$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{4}$ do $a_{7}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=-56:7=-8$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $-8$.",
+     "work": "$q=-2$"
+    }
+   ],
+   "answer": "$-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q^{3}=-56:7=-8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{7}:a_{4}$?",
+     "explain": "Od $a_{4}$ do $a_{7}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -8
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $-8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "",
+        "",
+        "−56"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie. Dane są wyrazy $a_{3}=2$ i $a_{5}=72$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{3}$ do $a_{5}$ mnożymy $2$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{2}=72:2=36$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $2$ daje $36$. Wyrazy są dodatnie, więc $q$ też.",
+     "work": "$q=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q^{2}=72:2=36$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{5}:a_{3}$?",
+     "explain": "Od $a_{3}$ do $a_{5}$ mnożymy $2$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $2$ daje $36$. Wyrazy są dodatnie, więc $q$ też.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "",
+        "72"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie. Dane są wyrazy $a_{2}=45$ i $a_{4}=5$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{2}$ do $a_{4}$ mnożymy $2$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{2}=5:45=\\frac19$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $2$ daje $\\frac19$. Wyrazy są dodatnie, więc $q$ też.",
+     "work": "$q=\\frac13$"
+    }
+   ],
+   "answer": "$\\frac13$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q^{2}=5:45=\\frac19$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac13$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{4}:a_{2}$?",
+     "explain": "Od $a_{2}$ do $a_{4}$ mnożymy $2$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.1111111111111111,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $2$ daje $\\frac19$. Wyrazy są dodatnie, więc $q$ też.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.3333333333333333,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "45",
+        "",
+        "5"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=24$ i $a_{7}=192$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{4}$ do $a_{7}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=192:24=8$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $8$.",
+     "work": "$q=2$"
+    },
+    {
+     "explain": "Cofamy się od $a_{4}$ do $a_1$. Dzielimy $3$ razy przez $q$.",
+     "work": "$a_1=24:8=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $q=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{7}:a_{4}$?",
+     "explain": "Od $a_{4}$ do $a_{7}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się od $a_{4}$ do $a_1$. Dzielimy $3$ razy przez $q$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "24",
+        "",
+        "",
+        "192"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=20$ i $a_{6}=160$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{3}$ do $a_{6}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=160:20=8$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $8$.",
+     "work": "$q=2$"
+    },
+    {
+     "explain": "Cofamy się od $a_{3}$ do $a_1$. Dzielimy $2$ razy przez $q$.",
+     "work": "$a_1=20:4=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $q=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{6}:a_{3}$?",
+     "explain": "Od $a_{3}$ do $a_{6}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się od $a_{3}$ do $a_1$. Dzielimy $2$ razy przez $q$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "",
+        "",
+        "160"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=5$ i $a_{5}=135$. Oblicz $a_{6}$.",
+   "solution": [
+    {
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "work": "$q^{3}=135:5=27$"
+    },
+    {
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $27$.",
+     "work": "$q=3$"
+    },
+    {
+     "explain": "Od $a_{5}$ mnożymy dalej przez $q$, jeszcze raz.",
+     "work": "$a_{6}=135\\cdot 3=405$"
+    }
+   ],
+   "answer": "$405$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $q=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $405$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{5}:a_{2}$?",
+     "explain": "Od $a_{2}$ do $a_{5}$ mnożymy $3$ razy przez $q$. Dzielimy wyrazy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 27
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby, która podniesiona do potęgi $3$ daje $27$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Od $a_{5}$ mnożymy dalej przez $q$, jeszcze raz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 405
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "",
+        "",
+        "135"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu geometrycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $4a_{6}=25a_{4}$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{4}$ do $a_{6}$ mnożymy $2$ razy przez $q$.",
+     "work": "$a_{6}=a_{4}\\cdot q^{2}$"
+    },
+    {
+     "explain": "Wstawiamy to do warunku. $a_{4}$ się skraca, bo nie jest zerem.",
+     "work": "$4q^{2}=25$, więc $q^{2}=\\frac{25}{4}$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$q=\\frac52$"
+    }
+   ],
+   "answer": "$\\frac52$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $4q^{2}=25$, więc $q^{2}=\\frac{25}{4}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac52$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Od $a_{4}$ do $a_{6}$ mnożymy $2$ razy przez $q$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $q^{2}$?",
+     "explain": "Wstawiamy to do warunku. $a_{4}$ się skraca, bo nie jest zerem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6.25
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby dodatniej.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2.5
+    }
+   ],
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $49a_{5}=9a_{3}$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{3}$ do $a_{5}$ mnożymy $2$ razy przez $q$.",
+     "work": "$a_{5}=a_{3}\\cdot q^{2}$"
+    },
+    {
+     "explain": "Wstawiamy to do warunku. $a_{3}$ się skraca, bo nie jest zerem.",
+     "work": "$49q^{2}=9$, więc $q^{2}=\\frac{9}{49}$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$q=\\frac37$"
+    }
+   ],
+   "answer": "$\\frac37$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $49q^{2}=9$, więc $q^{2}=\\frac{9}{49}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac37$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Od $a_{3}$ do $a_{5}$ mnożymy $2$ razy przez $q$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $q^{2}$?",
+     "explain": "Wstawiamy to do warunku. $a_{3}$ się skraca, bo nie jest zerem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.1836734693877551,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby dodatniej.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0.42857142857142855,
+     "tolerance": 0.006
+    }
+   ],
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $a_{8}=36a_{6}$. Oblicz iloraz $q$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od $a_{6}$ do $a_{8}$ mnożymy $2$ razy przez $q$.",
+     "work": "$a_{8}=a_{6}\\cdot q^{2}$"
+    },
+    {
+     "explain": "Wstawiamy to do warunku. $a_{6}$ się skraca, bo nie jest zerem.",
+     "work": "$q^{2}=36$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$q=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $q^{2}=36$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy mnożymy przez $q$?",
+     "explain": "Od $a_{6}$ do $a_{8}$ mnożymy $2$ razy przez $q$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $q^{2}$?",
+     "explain": "Wstawiamy to do warunku. $a_{6}$ się skraca, bo nie jest zerem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Szukamy liczby dodatniej.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "",
+        "b"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₆",
+        "a₇",
+        "a₈"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=7$, a iloraz to $q=3$. Którym wyrazem tego ciągu jest liczba $567$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Dzielimy tę liczbę przez pierwszy wyraz.",
+     "work": "$q^{n-1}=567:7=81$"
+    },
+    {
+     "explain": "Do której potęgi podnieść $3$, żeby to wyszło?",
+     "work": "$3^{4}=81$, więc $n-1=4$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy.",
+     "work": "$n=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $3^{4}=81$, więc $n-1=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $567:7$?",
+     "explain": "Dzielimy tę liczbę przez pierwszy wyraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wynosi wykładnik?",
+     "explain": "Do której potęgi podnieść $3$, żeby to wyszło?",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Numer wyrazu jest o $1$ większy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "21",
+        "…",
+        "567"
+       ],
+       "skoki": [
+        "·3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=96$, a iloraz to $q=\\frac12$. Którym wyrazem tego ciągu jest liczba $3$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Dzielimy tę liczbę przez pierwszy wyraz.",
+     "work": "$q^{n-1}=3:96=\\frac{1}{32}$"
+    },
+    {
+     "explain": "Do której potęgi podnieść $\\frac12$, żeby to wyszło?",
+     "work": "$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$, więc $n-1=5$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy.",
+     "work": "$n=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\left(\\frac12\\right)^{5}=\\frac{1}{32}$, więc $n-1=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $3:96$?",
+     "explain": "Dzielimy tę liczbę przez pierwszy wyraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.03125,
+     "tolerance": 0.0015625
+    },
+    {
+     "question": "Ile wynosi wykładnik?",
+     "explain": "Do której potęgi podnieść $\\frac12$, żeby to wyszło?",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Numer wyrazu jest o $1$ większy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "96",
+        "48",
+        "…",
+        "3"
+       ],
+       "skoki": [
+        "·0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=6$ i $a_{2}=3$. Wzór ogólny tego ciągu to",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi wyraz przez pierwszy.",
+     "work": "$q=3:6=\\frac12$"
+    },
+    {
+     "explain": "Wstawiamy $a_1$ i $q$ do wzoru z karty.",
+     "work": "$a_n=6\\cdot \\left(\\frac12\\right)^{n-1}$"
+    }
+   ],
+   "answer": "$a_n=6\\cdot \\left(\\frac12\\right)^{n-1}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=3:6=\\frac12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a_n=6\\cdot \\left(\\frac12\\right)^{n-1}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi wyraz przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Wstawiamy $a_1$ i $q$ do wzoru z karty.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_n=6\\cdot \\left(\\frac12\\right)^{n-1}$"
+      },
+      {
+       "text": "$a_n=6\\cdot \\left(\\frac12\\right)^{n}$"
+      },
+      {
+       "text": "$a_n=\\frac12\\cdot 6^{n-1}$"
+      },
+      {
+       "text": "$a_n=6+(n-1)\\cdot \\frac12$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy ciągu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "3",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór ogólny ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=7$ i $a_{2}=28$. Wzór ogólny tego ciągu to",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi wyraz przez pierwszy.",
+     "work": "$q=28:7=4$"
+    },
+    {
+     "explain": "Wstawiamy $a_1$ i $q$ do wzoru z karty.",
+     "work": "$a_n=7\\cdot 4^{n-1}$"
+    }
+   ],
+   "answer": "$a_n=7\\cdot 4^{n-1}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=28:7=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $a_n=7\\cdot 4^{n-1}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi wyraz przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Wstawiamy $a_1$ i $q$ do wzoru z karty.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_n=7\\cdot 4^{n-1}$"
+      },
+      {
+       "text": "$a_n=7\\cdot 4^{n}$"
+      },
+      {
+       "text": "$a_n=4\\cdot 7^{n-1}$"
+      },
+      {
+       "text": "$a_n=7+(n-1)\\cdot 4$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy ciągu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "28",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·q",
+        "·q",
+        "·q"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór ogólny ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=5\\cdot 3^{n-1}$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest geometryczny. Oblicz jego iloraz $q$.",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszy wyraz.",
+     "work": "$a_1=5$"
+    },
+    {
+     "explain": "Liczymy drugi wyraz.",
+     "work": "$a_2=15$"
+    },
+    {
+     "explain": "Dzielimy drugi wyraz przez pierwszy.",
+     "work": "$q=15:5=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_2=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Liczymy pierwszy wyraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $a_2$?",
+     "explain": "Liczymy drugi wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Dzielimy drugi wyraz przez pierwszy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "q = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\frac{4^n}{2}$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest geometryczny. Oblicz jego iloraz $q$.",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszy wyraz.",
+     "work": "$a_1=2$"
+    },
+    {
+     "explain": "Liczymy drugi wyraz.",
+     "work": "$a_2=8$"
+    },
+    {
+     "explain": "Dzielimy drugi wyraz przez pierwszy.",
+     "work": "$q=8:2=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_2=8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Liczymy pierwszy wyraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_2$?",
+     "explain": "Liczymy drugi wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Dzielimy drugi wyraz przez pierwszy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "q = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-def",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: iloraz ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Bakterie w probówce podwajają swoją liczbę co godzinę. W pierwszym pomiarze było ich $50$, a kolejne pomiary robiono co godzinę. Ile bakterii było w siódmym pomiarze?",
+   "solution": [
+    {
+     "explain": "Każda liczba jest dwa razy większa od poprzedniej. To ciąg geometryczny.",
+     "work": "$a_1=50$, $q=2$"
+    },
+    {
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "work": "$7-1=6$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "work": "$a_{7}=50\\cdot 2^{6}=3200$"
+    }
+   ],
+   "answer": "$3200$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $7-1=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3200$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Każda liczba jest dwa razy większa od poprzedniej. To ciąg geometryczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile razy mnożymy?",
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3200
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "50",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ciąg geometryczny w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pierwszego dnia pracy wycięto z arkusza koło o polu $1024$ cm². Każde następne koło miało pole cztery razy mniejsze od poprzedniego. Jakie pole miało piąte koło?",
+   "solution": [
+    {
+     "explain": "Cztery razy mniejsze to razy $\\frac14$. To ciąg geometryczny.",
+     "work": "$a_1=1024$, $q=\\frac14$"
+    },
+    {
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "work": "$5-1=4$"
+    },
+    {
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "work": "$a_{5}=1024\\cdot \\left(\\frac14\\right)^{4}=4$"
+    }
+   ],
+   "answer": "$4$ cm²",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $5-1=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ cm²."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Cztery razy mniejsze to razy $\\frac14$. To ciąg geometryczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.25
+    },
+    {
+     "question": "Ile razy mnożymy?",
+     "explain": "Liczymy, ile razy mnożymy: o jeden raz mniej niż numer.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Mnożymy pierwszy wyraz przez potęgę ilorazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4,
+     "suffix": "cm²"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1024",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "·0,25",
+        "·0,25",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ciąg geometryczny w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Liczby $8$, $x$, $50$ to w tej kolejności trzy wyrazy ciągu geometrycznego o wyrazach dodatnich. Oblicz $x$.",
+   "solution": [
+    {
+     "explain": "Środkowy do kwadratu to lewy razy prawy.",
+     "work": "$x^2=8\\cdot 50=400$"
+    },
+    {
+     "explain": "Szukamy liczby dodatniej.",
+     "work": "$x=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x^2=8\\cdot 50=400$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $x^2$?",
+     "explain": "Środkowy do kwadratu to lewy razy prawy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 400
+    },
+    {
+     "question": "Ile wynosi $x$?",
+     "explain": "Szukamy liczby dodatniej.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Brakuje środkowej liczby",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "x",
+        "50"
+       ],
+       "skoki": [
+        "·q",
+        "·q"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ge-srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: środkowy wyraz ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a iloraz to $q=-2$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Czwarty wyraz tego ciągu jest równy $-40$.\n\n**Zdanie 2.** Ten ciąg jest malejący.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Mnożymy trzy razy przez $-2$.",
+     "work": "$a_4=5\\cdot(-2)^3=-40$"
+    },
+    {
+     "explain": "Zdanie 2. Wypisujemy wyrazy. Znaki skaczą.",
+     "work": "$5,\\ -10,\\ 20,\\ -40$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Mnożymy trzy razy przez $-2$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Wypisujemy wyrazy. Znaki skaczą.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−2)",
+        "·(−2)",
+        "·(−2)"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-n",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "ge-def": {
+   "name": "Ciąg geometryczny: iloraz",
+   "tex": "q=\\frac{a_{n+1}}{a_n}",
+   "note": "zawsze mnożysz przez tę samą liczbę $q$. Iloraz to następny podzielony przez poprzedni"
+  },
+  "ge-n": {
+   "name": "Wyraz ciągu geometrycznego (karta CKE)",
+   "tex": "a_n=a_1\\cdot q^{n-1}",
+   "note": "startujesz od $a_1$ i mnożysz przez $q$ dokładnie $n-1$ razy"
+  },
+  "ge-srodek": {
+   "name": "Środkowy wyraz, geometryczny (karta CKE)",
+   "tex": "a_n^2=a_{n-1}\\cdot a_{n+1}",
+   "note": "środkowy do kwadratu to lewy razy prawy. Dla trzech liczb $(a,b,c)$: $b^2=a\\cdot c$"
+  },
+  "wzor-ogolny": {
+   "name": "Wzór ogólny ciągu",
+   "tex": "a_n=\\ldots\\quad(n=1,2,3,\\ldots)",
+   "note": "$n$ to numer miejsca, a $a_n$ to liczba na tym miejscu. Zamiast każdego $n$ wstaw numer. $a_n=2n+1$: $a_5=2\\cdot5+1=11$"
+  }
+ }
+}

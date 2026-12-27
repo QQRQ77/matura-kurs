@@ -1,0 +1,4783 @@
+{
+ "schemaVersion": 1,
+ "id": "ciagi-arytmetyczny-suma",
+ "title": "Suma ciągu arytmetycznego",
+ "module": {
+  "number": 6,
+  "title": "Ciągi"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VI.5) stosuje wzór na $n$-ty wyraz i na sumę $n$ początkowych wyrazów ciągu arytmetycznego",
+  "VI.7) wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Suma ciągu arytmetycznego daje często 2 lub 3 punkty. W maju 2023 było zadanie o ratach, w maju 2024 zadanie o sumie 15 wyrazów. Oba wzory na sumę są na karcie.",
+ "goals": [
+  "Dodasz szybko nawet sto liczb.",
+  "Użyjesz obu wzorów na sumę z karty.",
+  "Znajdziesz $a_1$ albo $r$, gdy znasz sumę.",
+  "Rozwiążesz zadanie o ratach."
+ ],
+ "sections": [
+  {
+   "id": "pary",
+   "title": "Dodawanie parami",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-pary.svg",
+     "alt": "Liczby od 1 do 6 połączone w pary: 1 z 6, 2 z 5, 3 z 4.",
+     "caption": "Każda para daje tyle samo."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz dodać $1+2+3+\\ldots+8$. Nie musisz dodawać po kolei. Łącz w **pary**: pierwszą z ostatnią, drugą z przedostatnią.\n\n![Liczby od 1 do 8 połączone w pary. Każda para daje 9.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-par-1.svg \"Pierwsza z ostatnią, druga z przedostatnią. Zawsze to samo.\")\n\nKażda para daje $9$. Par jest $4$, więc razem $4\\cdot9=36$.\n\nDlaczego pary są równe? Z lewej strony idziesz o krok w górę, z prawej o krok w dół. Suma się nie zmienia.\n\nA gdy liczb jest nieparzyście? Policz **średnią** pierwszej i ostatniej i pomnóż przez liczbę wyrazów. To zawsze działa.\n\n![Niebieskie schody 1 do 5 i pomarańczowe odwrócone schody tworzą prostokąt.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-pro-1.svg \"Prostokąt ma pole 5 · 6 = 30. Suma to połowa: 15.\")",
+   "table": {
+    "headers": [
+     "Dodajesz",
+     "Pierwsza + ostatnia",
+     "Ile liczb",
+     "Suma"
+    ],
+    "rows": [
+     [
+      "$1+2+\\ldots+8$",
+      "$9$",
+      "$8$",
+      "$9:2\\cdot8=36$"
+     ],
+     [
+      "$1+2+\\ldots+5$",
+      "$6$",
+      "$5$",
+      "$6:2\\cdot5=15$"
+     ],
+     [
+      "$2+4+\\ldots+20$",
+      "$22$",
+      "$10$",
+      "$22:2\\cdot10=110$"
+     ]
+    ]
+   },
+   "widget": "ciag-suma",
+   "aiPrompts": [
+    {
+     "label": "Dodawanie parami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi krótkie sumy, np. 3 + 6 + 9 + 12 + 15 + 18. Ja łączę liczby w pary i liczę wynik. Pytaj, ile jest par."
+    },
+    {
+     "label": "Dlaczego to działa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na schodach z klocków, dlaczego suma ciągu arytmetycznego to połowa prostokąta."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Suma to **średnia pierwszego i ostatniego** razy **liczba wyrazów**. Działa tylko w ciągu arytmetycznym."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynosi $1+2+3+\\ldots+10$?",
+     "options": [
+      "$110$",
+      "$50$",
+      "$55$",
+      "$45$"
+     ],
+     "answer": 2,
+     "explanation": "$5$ par po $11$, czyli $55$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Pierwszy wyraz to $4$, ostatni $16$, a wyrazów jest $7$. Ile wynosi suma?",
+     "options": [
+      "$140$",
+      "$70$",
+      "$20$",
+      "$112$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{4+16}{2}\\cdot7=10\\cdot7=70$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ile wynosi suma w każdej parze?",
+     "sketch": {
+      "alt": "Kolejne wyrazy ciągu",
+      "panels": [
+       {
+        "type": "ciag",
+        "ciag": {
+         "wyrazy": [
+          "3",
+          "7",
+          "13",
+          "17"
+         ],
+         "podpisy": [
+          "1. para",
+          "2. para",
+          "2. para",
+          "1. para"
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$20$",
+      "$40$",
+      "$17$",
+      "$10$"
+     ],
+     "answer": 0,
+     "explanation": "$3+17=20$ i $7+13=20$."
+    }
+   ]
+  },
+  {
+   "id": "wzor-na-sume",
+   "title": "Wzór na sumę",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-wzor-na-sume.svg",
+     "alt": "Przepis: ostatni wyraz, pierwszy plus ostatni, podziel przez 2 i pomnóż przez n.",
+     "caption": "Trzy kroki do sumy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "$S_n$ to suma od pierwszego wyrazu do wyrazu numer $n$. Na przykład $S_4=a_1+a_2+a_3+a_4$.\n\nNa karcie są **dwa** wzory. Oba dają to samo:\n\n$$\nS_n=\\frac{a_1+a_n}{2}\\cdot n\\qquad S_n=\\frac{2a_1+(n-1)r}{2}\\cdot n\n$$\n\n![Wzór na sumę i opis każdej litery.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-wz-1.svg \"Pierwszy plus ostatni, na pół, razy ile ich jest.\")\n\n![Obliczanie sumy 20 wyrazów: ostatni to 79, suma 820.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-prz-1.svg \"Suma dwudziestu wyrazów.\")\n\nKtóry wybrać? Znasz ostatni wyraz: bierz pierwszy wzór. Nie znasz ostatniego, ale znasz $r$: bierz drugi.",
+   "table": {
+    "headers": [
+     "Co znasz",
+     "Który wzór"
+    ],
+    "rows": [
+     [
+      "$a_1$ i $a_n$",
+      "$\\frac{a_1+a_n}{2}\\cdot n$"
+     ],
+     [
+      "$a_1$ i $r$",
+      "$\\frac{2a_1+(n-1)r}{2}\\cdot n$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Suma krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi a₁, r i n. Pytaj najpierw o ostatni wyraz, potem o sumę pierwszego i ostatniego, a na końcu o Sₙ."
+    },
+    {
+     "label": "Który wzór?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dane do zadania o sumie. Ja mówię, którego z dwóch wzorów z karty użyć. Potem wspólnie liczymy."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "We wzorze na sumę stoi $a_n$, czyli **ostatni dodawany** wyraz. Liczysz $S_{20}$? Najpierw policz $a_{20}$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$a_1=2$ i $a_{10}=20$. Ile wynosi $S_{10}$?",
+     "options": [
+      "$220$",
+      "$22$",
+      "$200$",
+      "$110$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{2+20}{2}\\cdot10=110$."
+    },
+    {
+     "id": "q2-2",
+     "question": "$a_1=5$ i $r=3$. Jaki wyraz jest potrzebny do $S_{8}$?",
+     "options": [
+      "$a_8=29$",
+      "$a_8=26$",
+      "$a_7=23$",
+      "$a_8=24$"
+     ],
+     "answer": 1,
+     "explanation": "$5+7\\cdot3=26$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Co znaczy $S_3$?",
+     "options": [
+      "$3a_1$",
+      "$a_1+a_2+a_3$",
+      "trzeci wyraz",
+      "$a_3+3$"
+     ],
+     "answer": 1,
+     "explanation": "To suma trzech początkowych wyrazów."
+    }
+   ]
+  },
+  {
+   "id": "od-tylu",
+   "title": "Znasz sumę, szukasz reszty",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-od-tylu.svg",
+     "alt": "Karteczki: znak zapytania, kropki i 30. Podpis: razem 162.",
+     "caption": "Suma jest dana, pierwszy wyraz jest zagadką."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem sumę dostajesz w zadaniu. Wtedy wstawiasz dane do wzoru i rozwiązujesz proste równanie.\n\n![Z sumy 162 i ostatniego wyrazu 30 wychodzi pierwszy wyraz minus 3.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-ods-1.svg \"Cofasz działania po kolei.\")\n\n**Sprytny skrót.** Gdy wyrazów jest nieparzyście, suma to liczba wyrazów razy **środkowy**.\n\n![Pięć karteczek, środkowa z liczbą 6. Suma to 30.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-sro-1.svg \"Przy nieparzystej liczbie wyrazów wystarczy środkowy.\")\n\nNa przykład $S_{15}=15\\cdot a_8$. Ósmy stoi w środku, bo ma $7$ wyrazów z lewej i $7$ z prawej.\n\n**Raty.** Każda rata jest o tyle samo mniejsza. To ciąg arytmetyczny z ujemną różnicą. Cały dług to **suma** rat.\n\n![Sześć coraz niższych słupków: 100, 90, 80, 70, 60, 50 złotych.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-rat-1.svg \"Sześć rat, razem 450 zł.\")",
+   "table": {
+    "headers": [
+     "W zadaniu o ratach",
+     "W ciągu"
+    ],
+    "rows": [
+     [
+      "pierwsza rata",
+      "$a_1$"
+     ],
+     [
+      "liczba rat",
+      "$n$"
+     ],
+     [
+      "każda o $10$ zł mniejsza",
+      "$r=-10$"
+     ],
+     [
+      "razem do spłaty",
+      "$S_n$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Równanie z sumą",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi sumę, liczbę wyrazów i ostatni wyraz. Poprowadź mnie do pierwszego wyrazu, pytając o każdy krok."
+    },
+    {
+     "label": "Zadanie o ratach",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi łatwe zadanie o ratach, które maleją o tyle samo. Najpierw zapytaj, co to jest a₁, r, n i Sₙ."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Gdy raty **maleją**, to $r$ jest **ujemne**. Kwota do spłaty to suma $S_n$, a nie wyraz ciągu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$S_7=42$. Ile wynosi środkowy wyraz $a_4$?",
+     "options": [
+      "$21$",
+      "$7$",
+      "$42$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "$42:7=6$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Pożyczka $3000$ zł ma $10$ rat, a każda rata jest o $20$ zł mniejsza od poprzedniej. Co jest **prawdą**?",
+     "options": [
+      "$a_{10}=3000$ i $r=-20$",
+      "$S_{10}=3000$ i $r=20$",
+      "$S_{10}=3000$ i $r=-20$",
+      "$a_1=3000$ i $r=-20$"
+     ],
+     "answer": 2,
+     "explanation": "Pożyczka to suma wszystkich rat. Raty maleją, więc $r=-20$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$S_{10}=80$ i $a_{10}=11$. Ile wynosi $a_1$?",
+     "options": [
+      "$8$",
+      "$5$",
+      "$-3$",
+      "$16$"
+     ],
+     "answer": 1,
+     "explanation": "$a_1+11=80\\cdot2:10=16$, więc $a_1=5$."
+    }
+   ]
+  },
+  {
+   "id": "ile-wyrazow",
+   "title": "Ile wyrazów trzeba dodać?",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-ile-wyrazow.svg",
+     "alt": "Karteczki 3, 5, 7, kropki, znak zapytania.",
+     "caption": "Szukasz $n$, czyli liczby wyrazów."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Suma „od do”.** Zanim użyjesz wzoru, policz, ile jest liczb. Tak jak słupków w płocie: kroki i jeszcze jeden.\n\n![Suma liczb od 12 do 99 co 3: jest ich 30, suma 1665.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-il-1.svg \"Najpierw policz, ile jest liczb.\")\n\n**Suma jest dana, $n$ nieznane.** Wstawiasz do drugiego wzoru. Wychodzi równanie kwadratowe z $n$.\n\n![Równanie n kwadrat plus 2n minus 120. Rozwiązanie n równa się 10.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-nn-1.svg \"Wychodzi równanie kwadratowe.\")\n\nZ dwóch rozwiązań bierzesz **dodatnie**. Nie da się dodać minus dwunastu liczb.",
+   "table": {
+    "headers": [
+     "Liczby",
+     "Ile ich jest"
+    ],
+    "rows": [
+     [
+      "od $1$ do $50$",
+      "$50$"
+     ],
+     [
+      "od $10$ do $50$",
+      "$50-10+1=41$"
+     ],
+     [
+      "co $5$ od $10$ do $50$",
+      "$(50-10):5+1=9$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ile jest liczb?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi zakresy, np. „od 20 do 80 co 4”. Ja mówię, ile jest liczb. Sprawdzaj, czy nie zapominam dodać 1."
+    },
+    {
+     "label": "Równanie z n",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Poprowadź mnie przez zadanie: ile wyrazów ciągu 2, 4, 6, … trzeba dodać, żeby suma była 110? Krok po kroku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Ile jest liczb od pierwszej do ostatniej: **droga podzielona przez krok i jeszcze** $1$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile jest liczb parzystych od $2$ do $40$?",
+     "options": [
+      "$20$",
+      "$19$",
+      "$38$",
+      "$40$"
+     ],
+     "answer": 0,
+     "explanation": "$(40-2):2+1=20$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Z równania wyszło $n=8$ albo $n=-11$. Ile jest wyrazów?",
+     "options": [
+      "$-11$",
+      "$8$ lub $-11$",
+      "$8$",
+      "$19$"
+     ],
+     "answer": 2,
+     "explanation": "Liczba wyrazów jest dodatnia."
+    },
+    {
+     "id": "q4-3",
+     "question": "Ile jest liczb od $15$ do $30$?",
+     "options": [
+      "$15$",
+      "$14$",
+      "$16$",
+      "$30$"
+     ],
+     "answer": 2,
+     "explanation": "$30-15+1=16$. Liczysz też $15$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: chłopiec, który zaskoczył nauczyciela",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-ciekawostki.svg",
+     "alt": "Liczby 1, 2, 3, kropki, 98, 99, 100 połączone w pary.",
+     "caption": "$50$ par po $101$ daje $5050$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Podobno mały **Karol Gauss** miał w szkole dodać liczby od $1$ do $100$. Zrobił to w chwilę. Zobaczył $50$ par po $101$:\n\n$$\n50\\cdot101=5050\n$$\n\n**Zegar na wieży** bije raz o pierwszej, dwa razy o drugiej i tak dalej. Ile uderzeń zrobi od $1$ do $12$?\n\n![Karteczki 1, 2, 3, kropki, 12. Razem 78 uderzeń.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-zeg-1.svg \"Zegar bije godziny od 1 do 12.\")\n\n**Rury na budowie** układa się w stos. Nikt ich nie liczy po jednej.\n\n![Piramida z rur: 5, 4, 3, 2 i 1 sztuka w kolejnych rzędach.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-pil-1.svg \"Rury na budowie: 5+4+3+2+1 = 15.\")",
+   "aiPrompts": [
+    {
+     "label": "Zagadka Gaussa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opowiedz mi historię o Gaussie i daj 3 podobne sumy do policzenia parami, np. od 1 do 60."
+    },
+    {
+     "label": "Suma w życiu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Układaj mi zadania, w których coś rośnie o tyle samo i trzeba policzyć wszystko razem: rzędy krzeseł, oszczędzanie, trening."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Ile wynosi $1+2+\\ldots+20$?",
+     "options": [
+      "$210$",
+      "$200$",
+      "$420$",
+      "$190$"
+     ],
+     "answer": 0,
+     "explanation": "$10$ par po $21$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Stos rur ma rzędy: $8,7,6,\\ldots,1$. Ile jest rur?",
+     "options": [
+      "$28$",
+      "$72$",
+      "$45$",
+      "$36$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{8+1}{2}\\cdot8=36$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Uczysz się pierwszego dnia $5$ słówek, a każdego następnego o $5$ więcej. Ile słówek razem po $4$ dniach?",
+     "options": [
+      "$20$",
+      "$40$",
+      "$50$",
+      "$25$"
+     ],
+     "answer": 2,
+     "explanation": "$5+10+15+20=50$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-suma-pulapki.svg",
+     "alt": "a z indeksem 10 to jedna liczba, S z indeksem 10 to dziesięć liczb razem.",
+     "caption": "Wyraz i suma to dwie różne rzeczy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: suma równa dziesiątemu wyrazowi. Dobrze: suma dziesięciu wyrazów. Część 1 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-z1-1.svg \"Suma to nie wyraz.\")![Źle: suma równa dziesiątemu wyrazowi. Dobrze: suma dziesięciu wyrazów. Część 2 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-z1-2.svg)\n\n![Źle: bez dzielenia przez 2. Dobrze: z dzieleniem przez 2. Część 1 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-z2-1.svg \"Nie zapomnij o dzieleniu przez 2.\")![Źle: bez dzielenia przez 2. Dobrze: z dzieleniem przez 2. Część 2 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-suma-z2-2.svg)\n\n1. **Suma pomylona z wyrazem.** „Trzecia rata” to $a_3$. „Trzy raty razem” to $S_3$.\n2. **Brak dzielenia przez $2$.**\n3. **Zły ostatni wyraz.** Do $a_{20}$ jest $19$ kroków, nie $20$.\n4. **Dodatnie $r$ przy malejących ratach.**\n5. **Za mało liczb.** Od $10$ do $20$ jest $11$ liczb, a nie $10$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "od $10$ do $20$: $10$ liczb",
+      "$11$ liczb",
+      "liczysz też pierwszą"
+     ],
+     [
+      "$n=-12$",
+      "tylko $n=10$",
+      "liczba wyrazów jest dodatnia"
+     ],
+     [
+      "$S_5=5\\cdot a_5$",
+      "$S_5=5\\cdot a_3$",
+      "środkowy z pięciu to trzeci"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań o sumie z jednym błędem: brak dzielenia przez 2, zły ostatni wyraz, zły znak r. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu arytmetycznego, obliczanie pierwszego wyrazu i różnicy z sumy, raty. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań: suma z a₁ i r, suma „od do”, a₁ z sumy, środkowy wyraz, raty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "$a_1=10$ i $r=-2$. Ile wynosi $S_5$?",
+     "options": [
+      "$2$",
+      "$30$",
+      "$60$",
+      "$25$"
+     ],
+     "answer": 1,
+     "explanation": "$a_5=2$, więc $\\frac{10+2}{2}\\cdot5=30$."
+    },
+    {
+     "id": "q6-2",
+     "question": "$S_4=20$ i $S_5=31$. Ile wynosi $a_5$?",
+     "options": [
+      "$51$",
+      "$5$",
+      "$31$",
+      "$11$"
+     ],
+     "answer": 3,
+     "explanation": "Piąty wyraz to to, co doszło: $31-20=11$."
+    },
+    {
+     "id": "q6-3",
+     "question": "$S_9=90$. Który wyraz jest równy $10$?",
+     "options": [
+      "$a_9$",
+      "$a_1$",
+      "$a_4$",
+      "$a_5$"
+     ],
+     "answer": 3,
+     "explanation": "$90:9=10$ to środkowy, a z dziewięciu środkowy jest piąty."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Suma dwudziestu wyrazów",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a różnica to $r=3$. Oblicz sumę $20$ początkowych wyrazów tego ciągu.",
+   "steps": [
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{20}=5+19\\cdot 3=62$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{20}=\\frac{5+62}{2}\\cdot 20=670$"
+    }
+   ],
+   "answer": "$670$",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₂₀"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Znasz dwa wyrazy",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=2$ i $a_{4}=14$. Oblicz sumę $30$ początkowych wyrazów tego ciągu.",
+   "steps": [
+    {
+     "explain": "Od numeru $1$ do numeru $4$ są $3$ kroki. Zmianę dzielimy na kroki.",
+     "work": "$r=\\frac{14-2}{3}=4$"
+    },
+    {
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "work": "$a_{30}=2+29\\cdot 4=118$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{30}=\\frac{2+118}{2}\\cdot 30=1800$"
+    }
+   ],
+   "answer": "$1800$",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "",
+        "",
+        "14"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Suma liczb od do",
+   "problem": "Oblicz sumę wszystkich liczb podzielnych przez $5$ od $15$ do $90$.",
+   "steps": [
+    {
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "work": "$15,\\ 20,\\ 25,\\ \\dots,\\ 90$, $r=5$"
+    },
+    {
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "work": "$n=\\frac{90-15}{5}+1=16$"
+    },
+    {
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "work": "$\\frac{15+90}{2}\\cdot 16=840$"
+    }
+   ],
+   "answer": "$840$",
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "15",
+        "20",
+        "25",
+        "…",
+        "90"
+       ],
+       "skoki": [
+        "+5",
+        "+5",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Pierwszy wyraz z sumy",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{10}$ jest równy $28$, a suma $10$ początkowych wyrazów jest równa $145$. Oblicz pierwszy wyraz tego ciągu.",
+   "steps": [
+    {
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "work": "$\\frac{a_1+28}{2}\\cdot 10=145$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $10$.",
+     "work": "$a_1+28=290:10=29$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$a_1=29-28=1$"
+    }
+   ],
+   "answer": "$1$",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "28"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₁₀"
+       ]
+      },
+      "caption": "suma 10 wyrazów: 145"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Różnica z wyrazu i sumy",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{2}$ jest równy $3$, a suma $13$ początkowych wyrazów jest równa $169$. Oblicz różnicę $r$ tego ciągu.",
+   "steps": [
+    {
+     "explain": "Wyrazów jest $13$, czyli nieparzyście. W środku stoi $a_{7}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$13\\cdot a_{7}=169$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{7}=169:13=13$"
+    },
+    {
+     "explain": "Od $a_{2}$ do $a_{7}$ jest $5$ kroków. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{13-3}{5}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₂",
+        "",
+        "a₇",
+        ""
+       ]
+      },
+      "caption": "suma 13 wyrazów: 169"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Raty",
+   "problem": "Pan Marek spłaca pożyczkę $5520$ zł w $16$ ratach. Każda następna rata jest o $10$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "steps": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-10$, $n=16$, $S_{16}=5520$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+15\\cdot (-10)}{2}\\cdot 16=5520$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $16$.",
+     "work": "$2a_1-150=690$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=840$, więc $a_1=420$"
+    }
+   ],
+   "answer": "$420$ zł",
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−10",
+        "−10",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₆"
+       ]
+      },
+      "caption": "razem: 5520"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Ile wyrazów dodać?",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a różnica to $r=2$. Ile początkowych wyrazów trzeba dodać, żeby suma była równa $140$?",
+   "steps": [
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "work": "$\\frac{2\\cdot 5+(n-1)\\cdot 2}{2}\\cdot n=140$"
+    },
+    {
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "work": "$n^2+4n-140=0$"
+    },
+    {
+     "explain": "Liczymy deltę i rozwiązania.",
+     "work": "$\\Delta=576$, $\\sqrt{\\Delta}=24$, $n_1=-14$, $n_2=10$"
+    },
+    {
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "work": "$n=10$"
+    }
+   ],
+   "answer": "$10$",
+   "sketch": {
+    "alt": "Ile wyrazów dodać",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "7",
+        "9",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ]
+      },
+      "caption": "razem: 140"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "delta"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=4$, a różnica to $r=6$. Oblicz sumę $12$ początkowych wyrazów tego ciągu.",
+   "answer": 444,
+   "answerLatex": "$444$",
+   "explanation": "Najpierw ostatni wyraz sumy: $a_{12}=4+11\\cdot 6=70$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{12}=\\frac{4+70}{2}\\cdot 12=444$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+6",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=20$, a różnica to $r=-3$. Oblicz sumę $9$ początkowych wyrazów tego ciągu.",
+   "options": {
+    "A": "$144$",
+    "B": "$72$",
+    "C": "$76$",
+    "D": "$\\frac{117}{2}$"
+   },
+   "answer": "B",
+   "explanation": "Najpierw ostatni wyraz sumy: $a_{9}=20+8\\cdot (-3)=-4$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{9}=\\frac{20-4}{2}\\cdot 9=72$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-10$, a różnica to $r=2$. Oblicz sumę $25$ początkowych wyrazów tego ciągu.",
+   "answer": 350,
+   "answerLatex": "$350$",
+   "explanation": "Najpierw ostatni wyraz sumy: $a_{25}=-10+24\\cdot 2=38$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{25}=\\frac{-10+38}{2}\\cdot 25=350$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−10",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₂₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=\\frac12$, a różnica to $r=\\frac12$. Oblicz sumę $40$ początkowych wyrazów tego ciągu.",
+   "answer": 410,
+   "answerLatex": "$410$",
+   "explanation": "Najpierw ostatni wyraz sumy: $a_{40}=\\frac12+39\\cdot \\frac12=20$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{40}=\\frac{\\frac12+20}{2}\\cdot 40=410$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "0,5",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₄₀"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=9$ i $a_{15}=51$. Oblicz sumę $15$ początkowych wyrazów tego ciągu.",
+   "answer": 450,
+   "answerLatex": "$450$",
+   "explanation": "Mamy pierwszy i ostatni wyraz sumy. Dodajemy je: $9+51=60$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{15}=\\frac{9+51}{2}\\cdot 15=450$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9",
+        "…",
+        "51"
+       ],
+       "podpisy": [
+        "a₁",
+        "14 kroków",
+        "a₁₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=40$ i $a_{6}=25$. Oblicz sumę $11$ początkowych wyrazów tego ciągu.",
+   "answer": 275,
+   "answerLatex": "$275$",
+   "explanation": "Od numeru $1$ do numeru $6$ jest $5$ kroków. Zmianę dzielimy na kroki: $r=\\frac{25-40}{5}=-3$. Liczymy ostatni wyraz sumy: $a_{11}=40+10\\cdot (-3)=10$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{11}=\\frac{40+10}{2}\\cdot 11=275$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "40",
+        "",
+        "",
+        "",
+        "",
+        "25"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=8$ i $a_{7}=20$. Oblicz sumę $10$ początkowych wyrazów tego ciągu.",
+   "options": {
+    "A": "$155$",
+    "B": "$310$",
+    "C": "$126$",
+    "D": "$187$"
+   },
+   "answer": "A",
+   "explanation": "Od numeru $3$ do numeru $7$ są $4$ kroki. Zmianę dzielimy na kroki: $r=\\frac{20-8}{4}=3$. Cofamy się do pierwszego wyrazu: $a_1=8-2\\cdot 3=2$. Liczymy ostatni wyraz sumy: $a_{10}=2+9\\cdot 3=29$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{10}=\\frac{2+29}{2}\\cdot 10=155$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "",
+        "",
+        "",
+        "20"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oblicz sumę wszystkich liczb naturalnych dwucyfrowych.",
+   "answer": 4905,
+   "answerLatex": "$4905$",
+   "explanation": "Wypisujemy początek i koniec. To ciąg arytmetyczny: $10,\\ 11,\\ 12,\\ \\dots,\\ 99$, $r=1$. Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$: $n=99-10+1=90$. Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest: $\\frac{10+99}{2}\\cdot 90=4905$.",
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "10",
+        "11",
+        "12",
+        "…",
+        "99"
+       ],
+       "skoki": [
+        "+1",
+        "+1",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Oblicz sumę wszystkich liczb podzielnych przez $3$ od $21$ do $60$.",
+   "answer": 567,
+   "answerLatex": "$567$",
+   "explanation": "Wypisujemy początek i koniec. To ciąg arytmetyczny: $21,\\ 24,\\ 27,\\ \\dots,\\ 60$, $r=3$. Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$: $n=\\frac{60-21}{3}+1=14$. Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest: $\\frac{21+60}{2}\\cdot 14=567$.",
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "21",
+        "24",
+        "27",
+        "…",
+        "60"
+       ],
+       "skoki": [
+        "+3",
+        "+3",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{14}$ jest równy $28$, a suma $14$ początkowych wyrazów jest równa $210$. Oblicz pierwszy wyraz tego ciągu.",
+   "answer": 2,
+   "answerLatex": "$2$",
+   "explanation": "Wstawiamy dane do wzoru na sumę: $\\frac{a_1+28}{2}\\cdot 14=210$. Mnożymy obie strony przez $2$ i dzielimy przez $14$: $a_1+28=420:14=30$. Zostawiamy samo $a_1$: $a_1=30-28=2$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "28"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₁₄"
+       ]
+      },
+      "caption": "suma 14 wyrazów: 210"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{20}$ jest równy $12$, a suma $20$ początkowych wyrazów jest równa $50$. Oblicz pierwszy wyraz tego ciągu.",
+   "options": {
+    "A": "$-\\frac{19}{2}$",
+    "B": "$17$",
+    "C": "$5$",
+    "D": "$-7$"
+   },
+   "answer": "D",
+   "explanation": "Wstawiamy dane do wzoru na sumę: $\\frac{a_1+12}{2}\\cdot 20=50$. Mnożymy obie strony przez $2$ i dzielimy przez $20$: $a_1+12=100:20=5$. Zostawiamy samo $a_1$: $a_1=5-12=-7$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "12"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₂₀"
+       ]
+      },
+      "caption": "suma 20 wyrazów: 50"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ]
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W auli jest $15$ rzędów krzeseł. W pierwszym rzędzie jest $12$ krzeseł, a w każdym następnym o $2$ więcej niż w poprzednim. Ile krzeseł jest w auli?",
+   "answer": 390,
+   "answerLatex": "$390$",
+   "explanation": "W każdym rzędzie dochodzą $2$ krzesła. To ciąg arytmetyczny, a pytanie jest o sumę: $a_1=12$, $r=2$, $n=15$. Najpierw ostatni wyraz sumy: $a_{15}=12+14\\cdot 2=40$. Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów: $S_{15}=\\frac{12+40}{2}\\cdot 15=390$.",
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "12",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Pani Ola spłaca laptop za $3900$ zł w $12$ ratach. Każda następna rata jest o $20$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "answer": 435,
+   "answerLatex": "$435$ zł",
+   "explanation": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny: $r=-20$, $n=12$, $S_{12}=3900$. Wstawiamy dane do drugiego wzoru na sumę z karty: $\\frac{2a_1+11\\cdot (-20)}{2}\\cdot 12=3900$. Mnożymy przez $2$ i dzielimy przez $12$: $2a_1-220=650$. Zostawiamy samo $a_1$: $2a_1=870$, więc $a_1=435$.",
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−20",
+        "−20",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₂"
+       ]
+      },
+      "caption": "razem: 3900"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{4}$ jest równy $-1$, a suma $11$ początkowych wyrazów jest równa $55$. Oblicz różnicę $r$ tego ciągu.",
+   "answer": 3,
+   "answerLatex": "$3$",
+   "explanation": "Wyrazów jest $11$, czyli nieparzyście. W środku stoi $a_{6}$. Suma to liczba wyrazów razy środkowy: $11\\cdot a_{6}=55$. Liczymy środkowy wyraz: $a_{6}=55:11=5$. Od $a_{4}$ do $a_{6}$ są $2$ kroki. Dzielimy zmianę na kroki: $r=\\frac{5+1}{2}=3$.",
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−1",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₄",
+        "",
+        "a₆",
+        ""
+       ]
+      },
+      "caption": "suma 11 wyrazów: 55"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Różnica tego ciągu to $r=6$, a średnia arytmetyczna $8$ początkowych wyrazów jest równa $25$. Oblicz $a_1$.",
+   "answer": 4,
+   "answerLatex": "$4$",
+   "explanation": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$: $\\frac{a_1+a_{8}}{2}=25$, więc $a_1+a_{8}=50$. $a_{8}$ to $a_1$ i jeszcze $7$ kroków: $a_{8}=a_1+7\\cdot 6=a_1+42$. Wstawiamy i rozwiązujemy: $2a_1+42=50$, więc $a_1=4$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+6",
+        "+6",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2019, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pani Beata spłaca kredyt $9240$ zł w $20$ ratach. Każda następna rata jest o $18$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "solution": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-18$, $n=20$, $S_{20}=9240$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+19\\cdot (-18)}{2}\\cdot 20=9240$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $20$.",
+     "work": "$2a_1-342=924$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=1266$, więc $a_1=633$"
+    }
+   ],
+   "answer": "$633$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2a_1+19\\cdot (-18)}{2}\\cdot 20=9240$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $633$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$? Pamiętaj o znaku.",
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -18
+    },
+    {
+     "question": "Ile wynosi $19\\cdot (-18)$?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -342
+    },
+    {
+     "question": "Ile stoi teraz po prawej stronie?",
+     "explain": "Mnożymy przez $2$ i dzielimy przez $20$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 924
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 633,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−18",
+        "−18",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₂₀"
+       ]
+      },
+      "caption": "razem: 9240"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{3}$ jest równy $5$, a suma $15$ początkowych wyrazów jest równa $225$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wyrazów jest $15$, czyli nieparzyście. W środku stoi $a_{8}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$15\\cdot a_{8}=225$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{8}=225:15=15$"
+    },
+    {
+     "explain": "Od $a_{3}$ do $a_{8}$ jest $5$ kroków. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{15-5}{5}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{8}=225:15=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wyraz stoi w środku? Podaj jego numer.",
+     "explain": "Wyrazów jest $15$, czyli nieparzyście. W środku stoi $a_{8}$. Suma to liczba wyrazów razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi $a_{8}$?",
+     "explain": "Liczymy środkowy wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Od $a_{3}$ do $a_{8}$ jest $5$ kroków. Dzielimy zmianę na kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₃",
+        "",
+        "a₈",
+        ""
+       ]
+      },
+      "caption": "suma 15 wyrazów: 225"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=4$, a różnica to $r=3$. Ile początkowych wyrazów trzeba dodać, żeby suma była równa $209$?",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "work": "$\\frac{2\\cdot 4+(n-1)\\cdot 3}{2}\\cdot n=209$"
+    },
+    {
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "work": "$3n^2+5n-418=0$"
+    },
+    {
+     "explain": "Liczymy deltę i rozwiązania.",
+     "work": "$\\Delta=5041$, $\\sqrt{\\Delta}=71$, $n_1=-\\frac{38}{3}$, $n_2=11$"
+    },
+    {
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "work": "$n=11$"
+    }
+   ],
+   "answer": "$11$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2\\cdot 4+(n-1)\\cdot 3}{2}\\cdot n=209$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\Delta=5041$, $\\sqrt{\\Delta}=71$, $n_1=-\\frac{38}{3}$, $n_2=11$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $11$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Czego nie znamy we wzorze?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1$"
+      },
+      {
+       "text": "$n$"
+      },
+      {
+       "text": "$r$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Które równanie wychodzi?",
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3n^2+5n-418=0$"
+      },
+      {
+       "text": "$3n^2+5n+418=0$"
+      },
+      {
+       "text": "$3n^2-5n-418=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę i rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5041
+    },
+    {
+     "question": "Ile wyrazów trzeba dodać?",
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 11
+    }
+   ],
+   "sketch": {
+    "alt": "Ile wyrazów dodać",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "7",
+        "10",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ]
+      },
+      "caption": "razem: 209"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "delta"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=7$, a różnica to $r=5$. Oblicz sumę $16$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{16}=7+15\\cdot 5=82$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{16}=\\frac{7+82}{2}\\cdot 16=712$"
+    }
+   ],
+   "answer": "$712$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{16}=7+15\\cdot 5=82$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $712$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{16}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 82
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 712
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-30$, a różnica to $r=4$. Oblicz sumę $18$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{18}=-30+17\\cdot 4=38$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{18}=\\frac{-30+38}{2}\\cdot 18=72$"
+    }
+   ],
+   "answer": "$72$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{18}=-30+17\\cdot 4=38$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $72$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{18}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 38
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 72
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−30",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+4",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₈"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=100$, a różnica to $r=-9$. Oblicz sumę $12$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{12}=100+11\\cdot (-9)=1$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{12}=\\frac{100+1}{2}\\cdot 12=606$"
+    }
+   ],
+   "answer": "$606$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{12}=100+11\\cdot (-9)=1$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $606$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{12}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 606
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "100",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−9",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=\\frac52$, a różnica to $r=\\frac32$. Oblicz sumę $14$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{14}=\\frac52+13\\cdot \\frac32=22$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{14}=\\frac{\\frac52+22}{2}\\cdot 14=\\frac{343}{2}$"
+    }
+   ],
+   "answer": "$\\frac{343}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{14}=\\frac52+13\\cdot \\frac32=22$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{343}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{14}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 22
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 171.5
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2,5",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+1,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=6$ i $a_{5}=22$. Oblicz sumę $24$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od numeru $1$ do numeru $5$ są $4$ kroki. Zmianę dzielimy na kroki.",
+     "work": "$r=\\frac{22-6}{4}=4$"
+    },
+    {
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "work": "$a_{24}=6+23\\cdot 4=98$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{24}=\\frac{6+98}{2}\\cdot 24=1248$"
+    }
+   ],
+   "answer": "$1248$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{22-6}{4}=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $a_{24}=6+23\\cdot 4=98$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1248$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $1$ do numeru $5$ są $4$ kroki. Zmianę dzielimy na kroki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $a_{24}$?",
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 98
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1248
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "",
+        "",
+        "",
+        "22"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=-8$ i $a_{10}=28$. Oblicz sumę $10$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Mamy pierwszy i ostatni wyraz sumy. Dodajemy je.",
+     "work": "$-8+28=20$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{10}=\\frac{-8+28}{2}\\cdot 10=100$"
+    }
+   ],
+   "answer": "$100$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-8+28=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $100$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi pierwszy plus ostatni?",
+     "explain": "Mamy pierwszy i ostatni wyraz sumy. Dodajemy je.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 100
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−8",
+        "…",
+        "28"
+       ],
+       "podpisy": [
+        "a₁",
+        "9 kroków",
+        "a₁₀"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=5$ i $a_{9}=30$. Oblicz sumę $20$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od numeru $4$ do numeru $9$ jest $5$ kroków. Zmianę dzielimy na kroki.",
+     "work": "$r=\\frac{30-5}{5}=5$"
+    },
+    {
+     "explain": "Cofamy się do pierwszego wyrazu.",
+     "work": "$a_1=5-3\\cdot 5=-10$"
+    },
+    {
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "work": "$a_{20}=-10+19\\cdot 5=85$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{20}=\\frac{-10+85}{2}\\cdot 20=750$"
+    }
+   ],
+   "answer": "$750$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{30-5}{5}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $a_{20}=-10+19\\cdot 5=85$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $750$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $4$ do numeru $9$ jest $5$ kroków. Zmianę dzielimy na kroki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się do pierwszego wyrazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -10
+    },
+    {
+     "question": "Ile wynosi $a_{20}$?",
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 85
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 750
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "",
+        "",
+        "",
+        "",
+        "30"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=31$ i $a_{8}=13$. Oblicz sumę $12$ początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Od numeru $2$ do numeru $8$ jest $6$ kroków. Zmianę dzielimy na kroki.",
+     "work": "$r=\\frac{13-31}{6}=-3$"
+    },
+    {
+     "explain": "Cofamy się do pierwszego wyrazu.",
+     "work": "$a_1=31-1\\cdot (-3)=34$"
+    },
+    {
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "work": "$a_{12}=34+11\\cdot (-3)=1$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{12}=\\frac{34+1}{2}\\cdot 12=210$"
+    }
+   ],
+   "answer": "$210$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{13-31}{6}=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $a_{12}=34+11\\cdot (-3)=1$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $210$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $2$ do numeru $8$ jest $6$ kroków. Zmianę dzielimy na kroki.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się do pierwszego wyrazu.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 34
+    },
+    {
+     "question": "Ile wynosi $a_{12}$?",
+     "explain": "Liczymy ostatni wyraz sumy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 210
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "31",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "13"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Oblicz sumę wszystkich liczb podzielnych przez $4$ od $12$ do $96$.",
+   "solution": [
+    {
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "work": "$12,\\ 16,\\ 20,\\ \\dots,\\ 96$, $r=4$"
+    },
+    {
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "work": "$n=\\frac{96-12}{4}+1=22$"
+    },
+    {
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "work": "$\\frac{12+96}{2}\\cdot 22=1188$"
+    }
+   ],
+   "answer": "$1188$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $12,\\ 16,\\ 20,\\ \\dots,\\ 96$, $r=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $n=\\frac{96-12}{4}+1=22$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1188$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile jest tych liczb?",
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 22
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1188
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "12",
+        "16",
+        "20",
+        "…",
+        "96"
+       ],
+       "skoki": [
+        "+4",
+        "+4",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma kolejnych liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Oblicz sumę wszystkich liczb nieparzystych od $1$ do $79$.",
+   "solution": [
+    {
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "work": "$1,\\ 3,\\ 5,\\ \\dots,\\ 79$, $r=2$"
+    },
+    {
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "work": "$n=\\frac{79-1}{2}+1=40$"
+    },
+    {
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "work": "$\\frac{1+79}{2}\\cdot 40=1600$"
+    }
+   ],
+   "answer": "$1600$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $1,\\ 3,\\ 5,\\ \\dots,\\ 79$, $r=2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $n=\\frac{79-1}{2}+1=40$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1600$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile jest tych liczb?",
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1600
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "3",
+        "5",
+        "…",
+        "79"
+       ],
+       "skoki": [
+        "+2",
+        "+2",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma kolejnych liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Oblicz sumę liczb $105$, $115$, $125$ i tak dalej, aż do $195$.",
+   "solution": [
+    {
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "work": "$105,\\ 115,\\ 125,\\ \\dots,\\ 195$, $r=10$"
+    },
+    {
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "work": "$n=\\frac{195-105}{10}+1=10$"
+    },
+    {
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "work": "$\\frac{105+195}{2}\\cdot 10=1500$"
+    }
+   ],
+   "answer": "$1500$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $105,\\ 115,\\ 125,\\ \\dots,\\ 195$, $r=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $n=\\frac{195-105}{10}+1=10$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $1500$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Wypisujemy początek i koniec. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile jest tych liczb?",
+     "explain": "Liczymy, ile jest liczb: droga podzielona na kroki i jeszcze $1$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwsza plus ostatnia, podzielić przez $2$, razy ile ich jest.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1500
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "105",
+        "115",
+        "125",
+        "…",
+        "195"
+       ],
+       "skoki": [
+        "+10",
+        "+10",
+        "",
+        ""
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma kolejnych liczb. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{12}$ jest równy $40$, a suma $12$ początkowych wyrazów jest równa $216$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "work": "$\\frac{a_1+40}{2}\\cdot 12=216$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $12$.",
+     "work": "$a_1+40=432:12=36$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$a_1=36-40=-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1+40=432:12=36$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(a_1+40)\\cdot 12=216$"
+      },
+      {
+       "text": "$\\frac{a_1+40}{2}=216$"
+      },
+      {
+       "text": "$\\frac{a_1+40}{2}\\cdot 12=216$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1+40$?",
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $12$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -4
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "40"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₁₂"
+       ]
+      },
+      "caption": "suma 12 wyrazów: 216"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{16}$ jest równy $-27$, a suma $16$ początkowych wyrazów jest równa $-72$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "work": "$\\frac{a_1-27}{2}\\cdot 16=-72$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $16$.",
+     "work": "$a_1-27=-144:16=-9$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$a_1=-9+27=18$"
+    }
+   ],
+   "answer": "$18$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1-27=-144:16=-9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $18$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(a_1-27)\\cdot 16=-72$"
+      },
+      {
+       "text": "$\\frac{a_1-27}{2}=-72$"
+      },
+      {
+       "text": "$\\frac{a_1-27}{2}\\cdot 16=-72$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1-27$?",
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $16$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -9
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 18
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "−27"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₁₆"
+       ]
+      },
+      "caption": "suma 16 wyrazów: −72"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{25}$ jest równy $40$, a suma $25$ początkowych wyrazów jest równa $400$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "work": "$\\frac{a_1+40}{2}\\cdot 25=400$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $25$.",
+     "work": "$a_1+40=800:25=32$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$a_1=32-40=-8$"
+    }
+   ],
+   "answer": "$-8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1+40=800:25=32$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy dane do wzoru na sumę.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$(a_1+40)\\cdot 25=400$"
+      },
+      {
+       "text": "$\\frac{a_1+40}{2}\\cdot 25=400$"
+      },
+      {
+       "text": "$\\frac{a_1+40}{2}=400$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a_1+40$?",
+     "explain": "Mnożymy obie strony przez $2$ i dzielimy przez $25$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -8
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "40"
+       ],
+       "podpisy": [
+        "a₁",
+        "",
+        "a₂₅"
+       ]
+      },
+      "caption": "suma 25 wyrazów: 400"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{2}$ jest równy $20$, a suma $9$ początkowych wyrazów jest równa $126$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wyrazów jest $9$, czyli nieparzyście. W środku stoi $a_{5}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$9\\cdot a_{5}=126$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{5}=126:9=14$"
+    },
+    {
+     "explain": "Od $a_{2}$ do $a_{5}$ są $3$ kroki. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{14-20}{3}=-2$"
+    }
+   ],
+   "answer": "$-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{5}=126:9=14$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wyraz stoi w środku? Podaj jego numer.",
+     "explain": "Wyrazów jest $9$, czyli nieparzyście. W środku stoi $a_{5}$. Suma to liczba wyrazów razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $a_{5}$?",
+     "explain": "Liczymy środkowy wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Od $a_{2}$ do $a_{5}$ są $3$ kroki. Dzielimy zmianę na kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₂",
+        "",
+        "a₅",
+        ""
+       ]
+      },
+      "caption": "suma 9 wyrazów: 126"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{5}$ jest równy $-2$, a suma $17$ początkowych wyrazów jest równa $102$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wyrazów jest $17$, czyli nieparzyście. W środku stoi $a_{9}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$17\\cdot a_{9}=102$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{9}=102:17=6$"
+    },
+    {
+     "explain": "Od $a_{5}$ do $a_{9}$ są $4$ kroki. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{6+2}{4}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{9}=102:17=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wyraz stoi w środku? Podaj jego numer.",
+     "explain": "Wyrazów jest $17$, czyli nieparzyście. W środku stoi $a_{9}$. Suma to liczba wyrazów razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $a_{9}$?",
+     "explain": "Liczymy środkowy wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Od $a_{5}$ do $a_{9}$ są $4$ kroki. Dzielimy zmianę na kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−2",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₅",
+        "",
+        "a₉",
+        ""
+       ]
+      },
+      "caption": "suma 17 wyrazów: 102"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{6}$ jest równy $14$, a suma $21$ początkowych wyrazów jest równa $504$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wyrazów jest $21$, czyli nieparzyście. W środku stoi $a_{11}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$21\\cdot a_{11}=504$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{11}=504:21=24$"
+    },
+    {
+     "explain": "Od $a_{6}$ do $a_{11}$ jest $5$ kroków. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{24-14}{5}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{11}=504:21=24$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wyraz stoi w środku? Podaj jego numer.",
+     "explain": "Wyrazów jest $21$, czyli nieparzyście. W środku stoi $a_{11}$. Suma to liczba wyrazów razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile wynosi $a_{11}$?",
+     "explain": "Liczymy środkowy wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Od $a_{6}$ do $a_{11}$ jest $5$ kroków. Dzielimy zmianę na kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "14",
+        "…",
+        "?",
+        "…"
+       ],
+       "podpisy": [
+        "a₆",
+        "",
+        "a₁₁",
+        ""
+       ]
+      },
+      "caption": "suma 21 wyrazów: 504"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Wyraz $a_{10}$ jest równy $3$, a suma $13$ początkowych wyrazów jest równa $117$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "Wyrazów jest $13$, czyli nieparzyście. W środku stoi $a_{7}$. Suma to liczba wyrazów razy środkowy.",
+     "work": "$13\\cdot a_{7}=117$"
+    },
+    {
+     "explain": "Liczymy środkowy wyraz.",
+     "work": "$a_{7}=117:13=9$"
+    },
+    {
+     "explain": "Od $a_{7}$ do $a_{10}$ są $3$ kroki. Dzielimy zmianę na kroki.",
+     "work": "$r=\\frac{3-9}{3}=-2$"
+    }
+   ],
+   "answer": "$-2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{7}=117:13=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wyraz stoi w środku? Podaj jego numer.",
+     "explain": "Wyrazów jest $13$, czyli nieparzyście. W środku stoi $a_{7}$. Suma to liczba wyrazów razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $a_{7}$?",
+     "explain": "Liczymy środkowy wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Od $a_{7}$ do $a_{10}$ są $3$ kroki. Dzielimy zmianę na kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -2
+    }
+   ],
+   "sketch": {
+    "alt": "Znany wyraz i środkowy wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "…",
+        "3",
+        "…"
+       ],
+       "podpisy": [
+        "a₇",
+        "",
+        "a₁₀",
+        ""
+       ]
+      },
+      "caption": "suma 13 wyrazów: 117"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-srodek",
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2024, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pan Adam spłaca pożyczkę $6300$ zł w $14$ ratach. Każda następna rata jest o $20$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "solution": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-20$, $n=14$, $S_{14}=6300$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+13\\cdot (-20)}{2}\\cdot 14=6300$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $14$.",
+     "work": "$2a_1-260=900$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=1160$, więc $a_1=580$"
+    }
+   ],
+   "answer": "$580$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2a_1+13\\cdot (-20)}{2}\\cdot 14=6300$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $580$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$? Pamiętaj o znaku.",
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -20
+    },
+    {
+     "question": "Ile wynosi $13\\cdot (-20)$?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -260
+    },
+    {
+     "question": "Ile stoi teraz po prawej stronie?",
+     "explain": "Mnożymy przez $2$ i dzielimy przez $14$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 900
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 580,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−20",
+        "−20",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₄"
+       ]
+      },
+      "caption": "razem: 6300"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Kuba spłaca motorower za $7830$ zł w $18$ ratach. Każda następna rata jest o $30$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "solution": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-30$, $n=18$, $S_{18}=7830$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+17\\cdot (-30)}{2}\\cdot 18=7830$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $18$.",
+     "work": "$2a_1-510=870$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=1380$, więc $a_1=690$"
+    }
+   ],
+   "answer": "$690$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2a_1+17\\cdot (-30)}{2}\\cdot 18=7830$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $690$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$? Pamiętaj o znaku.",
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -30
+    },
+    {
+     "question": "Ile wynosi $17\\cdot (-30)$?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -510
+    },
+    {
+     "question": "Ile stoi teraz po prawej stronie?",
+     "explain": "Mnożymy przez $2$ i dzielimy przez $18$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 870
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 690,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−30",
+        "−30",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₈"
+       ]
+      },
+      "caption": "razem: 7830"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pani Ewa spłaca pralkę i lodówkę za $4180$ zł w $11$ ratach. Każda następna rata jest o $16$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "solution": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-16$, $n=11$, $S_{11}=4180$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+10\\cdot (-16)}{2}\\cdot 11=4180$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $11$.",
+     "work": "$2a_1-160=760$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=920$, więc $a_1=460$"
+    }
+   ],
+   "answer": "$460$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2a_1+10\\cdot (-16)}{2}\\cdot 11=4180$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $460$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$? Pamiętaj o znaku.",
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -16
+    },
+    {
+     "question": "Ile wynosi $10\\cdot (-16)$?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -160
+    },
+    {
+     "question": "Ile stoi teraz po prawej stronie?",
+     "explain": "Mnożymy przez $2$ i dzielimy przez $11$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 760
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 460,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−16",
+        "−16",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₁"
+       ]
+      },
+      "caption": "razem: 4180"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Pan Jan spłaca kredyt $12\\,600$ zł w $24$ ratach. Każda następna rata jest o $10$ zł mniejsza od poprzedniej. Oblicz pierwszą ratę.",
+   "solution": [
+    {
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "work": "$r=-10$, $n=24$, $S_{24}=12\\,600$"
+    },
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "work": "$\\frac{2a_1+23\\cdot (-10)}{2}\\cdot 24=12\\,600$"
+    },
+    {
+     "explain": "Mnożymy przez $2$ i dzielimy przez $24$.",
+     "work": "$2a_1-230=1050$"
+    },
+    {
+     "explain": "Zostawiamy samo $a_1$.",
+     "work": "$2a_1=1280$, więc $a_1=640$"
+    }
+   ],
+   "answer": "$640$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2a_1+23\\cdot (-10)}{2}\\cdot 24=12\\,600$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $640$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$? Pamiętaj o znaku.",
+     "explain": "Każda następna liczba maleje o tyle samo. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -10
+    },
+    {
+     "question": "Ile wynosi $23\\cdot (-10)$?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę z karty.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -230
+    },
+    {
+     "question": "Ile stoi teraz po prawej stronie?",
+     "explain": "Mnożymy przez $2$ i dzielimy przez $24$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1050
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Zostawiamy samo $a_1$.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 640,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Liczby zmieniają się o tyle samo",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−10",
+        "−10",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₂₄"
+       ]
+      },
+      "caption": "razem: 12 600"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 17. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Różnica tego ciągu to $r=4$, a średnia arytmetyczna $6$ początkowych wyrazów jest równa $21$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "work": "$\\frac{a_1+a_{6}}{2}=21$, więc $a_1+a_{6}=42$"
+    },
+    {
+     "explain": "$a_{6}$ to $a_1$ i jeszcze $5$ kroków.",
+     "work": "$a_{6}=a_1+5\\cdot 4=a_1+20$"
+    },
+    {
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "work": "$2a_1+20=42$, więc $a_1=11$"
+    }
+   ],
+   "answer": "$11$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a_1+a_{6}}{2}=21$, więc $a_1+a_{6}=42$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $a_{6}=a_1+5\\cdot 4=a_1+20$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $11$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1+a_{6}$?",
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 42
+    },
+    {
+     "question": "O ile $a_{6}$ różni się od $a_1$?",
+     "explain": "$a_{6}$ to $a_1$ i jeszcze $5$ kroków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 11
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+4",
+        "+4",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2019, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Różnica tego ciągu to $r=-5$, a średnia arytmetyczna $9$ początkowych wyrazów jest równa $2$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "work": "$\\frac{a_1+a_{9}}{2}=2$, więc $a_1+a_{9}=4$"
+    },
+    {
+     "explain": "$a_{9}$ to $a_1$ i jeszcze $8$ kroków.",
+     "work": "$a_{9}=a_1+8\\cdot (-5)=a_1-40$"
+    },
+    {
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "work": "$2a_1-40=4$, więc $a_1=22$"
+    }
+   ],
+   "answer": "$22$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a_1+a_{9}}{2}=2$, więc $a_1+a_{9}=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $a_{9}=a_1+8\\cdot (-5)=a_1-40$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $22$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1+a_{9}$?",
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "O ile $a_{9}$ różni się od $a_1$?",
+     "explain": "$a_{9}$ to $a_1$ i jeszcze $8$ kroków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -40
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 22
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−5",
+        "−5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2019, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Różnica tego ciągu to $r=2$, a średnia arytmetyczna $10$ początkowych wyrazów jest równa $0$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "work": "$\\frac{a_1+a_{10}}{2}=0$, więc $a_1+a_{10}=0$"
+    },
+    {
+     "explain": "$a_{10}$ to $a_1$ i jeszcze $9$ kroków.",
+     "work": "$a_{10}=a_1+9\\cdot 2=a_1+18$"
+    },
+    {
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "work": "$2a_1+18=0$, więc $a_1=-9$"
+    }
+   ],
+   "answer": "$-9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{a_1+a_{10}}{2}=0$, więc $a_1+a_{10}=0$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $a_{10}=a_1+9\\cdot 2=a_1+18$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1+a_{10}$?",
+     "explain": "Średnia to suma podzielona przez liczbę wyrazów, a to pierwszy plus ostatni podzielone przez $2$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0
+    },
+    {
+     "question": "O ile $a_{10}$ różni się od $a_1$?",
+     "explain": "$a_{10}$ to $a_1$ i jeszcze $9$ kroków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Wstawiamy i rozwiązujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -9
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+2",
+        "+2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2019, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=2$, a różnica to $r=4$. Ile początkowych wyrazów trzeba dodać, żeby suma była równa $162$?",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "work": "$\\frac{2\\cdot 2+(n-1)\\cdot 4}{2}\\cdot n=162$"
+    },
+    {
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "work": "$n^2-81=0$"
+    },
+    {
+     "explain": "Liczymy deltę i rozwiązania.",
+     "work": "$\\Delta=324$, $\\sqrt{\\Delta}=18$, $n_1=-9$, $n_2=9$"
+    },
+    {
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "work": "$n=9$"
+    }
+   ],
+   "answer": "$9$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2\\cdot 2+(n-1)\\cdot 4}{2}\\cdot n=162$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\Delta=324$, $\\sqrt{\\Delta}=18$, $n_1=-9$, $n_2=9$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Czego nie znamy we wzorze?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1$"
+      },
+      {
+       "text": "$n$"
+      },
+      {
+       "text": "$r$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Które równanie wychodzi?",
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n^2+81=0$"
+      },
+      {
+       "text": "$n^2+n-81=0$"
+      },
+      {
+       "text": "$n^2-81=0$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę i rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 324
+    },
+    {
+     "question": "Ile wyrazów trzeba dodać?",
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 9
+    }
+   ],
+   "sketch": {
+    "alt": "Ile wyrazów dodać",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "6",
+        "10",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ]
+      },
+      "caption": "razem: 162"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "delta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba wyrazów z sumy. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=7$, a różnica to $r=2$. Ile początkowych wyrazów trzeba dodać, żeby suma była równa $160$?",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "work": "$\\frac{2\\cdot 7+(n-1)\\cdot 2}{2}\\cdot n=160$"
+    },
+    {
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "work": "$n^2+6n-160=0$"
+    },
+    {
+     "explain": "Liczymy deltę i rozwiązania.",
+     "work": "$\\Delta=676$, $\\sqrt{\\Delta}=26$, $n_1=-16$, $n_2=10$"
+    },
+    {
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "work": "$n=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2\\cdot 7+(n-1)\\cdot 2}{2}\\cdot n=160$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\Delta=676$, $\\sqrt{\\Delta}=26$, $n_1=-16$, $n_2=10$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Czego nie znamy we wzorze?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1$"
+      },
+      {
+       "text": "$n$"
+      },
+      {
+       "text": "$r$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Które równanie wychodzi?",
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$n^2+6n-160=0$"
+      },
+      {
+       "text": "$n^2+6n+160=0$"
+      },
+      {
+       "text": "$n^2-6n-160=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę i rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 676
+    },
+    {
+     "question": "Ile wyrazów trzeba dodać?",
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Ile wyrazów dodać",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "9",
+        "11",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ]
+      },
+      "caption": "razem: 160"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "delta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba wyrazów z sumy. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=1$, a różnica to $r=3$. Ile początkowych wyrazów trzeba dodać, żeby suma była równa $145$?",
+   "solution": [
+    {
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "work": "$\\frac{2\\cdot 1+(n-1)\\cdot 3}{2}\\cdot n=145$"
+    },
+    {
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "work": "$3n^2-n-290=0$"
+    },
+    {
+     "explain": "Liczymy deltę i rozwiązania.",
+     "work": "$\\Delta=3481$, $\\sqrt{\\Delta}=59$, $n_1=-\\frac{29}{3}$, $n_2=10$"
+    },
+    {
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "work": "$n=10$"
+    }
+   ],
+   "answer": "$10$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{2\\cdot 1+(n-1)\\cdot 3}{2}\\cdot n=145$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\Delta=3481$, $\\sqrt{\\Delta}=59$, $n_1=-\\frac{29}{3}$, $n_2=10$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Czego nie znamy we wzorze?",
+     "explain": "Wstawiamy dane do drugiego wzoru na sumę. Nie znamy tylko $n$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1$"
+      },
+      {
+       "text": "$n$"
+      },
+      {
+       "text": "$r$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Które równanie wychodzi?",
+     "explain": "Porządkujemy równanie: otwieramy nawias, wszystko na lewą stronę i dzielimy, żeby liczby były małe.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$3n^2-n-290=0$"
+      },
+      {
+       "text": "$3n^2-n+290=0$"
+      },
+      {
+       "text": "$3n^2+n-290=0$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi delta?",
+     "explain": "Liczymy deltę i rozwiązania.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3481
+    },
+    {
+     "question": "Ile wyrazów trzeba dodać?",
+     "explain": "Liczba wyrazów musi być dodatnia.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 10
+    }
+   ],
+   "sketch": {
+    "alt": "Ile wyrazów dodać",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "4",
+        "7",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+",
+        "+",
+        "+",
+        "+"
+       ]
+      },
+      "caption": "razem: 145"
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "delta"
+   ],
+   "note": "Wzorowane na typie zadania CKE: liczba wyrazów z sumy. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Maja odkłada pieniądze przez rok. W styczniu odłożyła $300$ zł, a w każdym następnym miesiącu o $50$ zł więcej niż w poprzednim. Ile złotych odłożyła przez $12$ miesięcy?",
+   "solution": [
+    {
+     "explain": "Co miesiąc dochodzi $50$ zł. Pytanie „ile razem” to suma.",
+     "work": "$a_1=300$, $r=50$, $n=12$"
+    },
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{12}=300+11\\cdot 50=850$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{12}=\\frac{300+850}{2}\\cdot 12=6900$"
+    }
+   ],
+   "answer": "$6900$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{12}=300+11\\cdot 50=850$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6900$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Co miesiąc dochodzi $50$ zł. Pytanie „ile razem” to suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile wynosi $a_{12}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 850
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6900,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "300",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+50",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₁₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Bartek trenuje codziennie przez $21$ dni. Pierwszego dnia przebiegł $3$ km, a każdego następnego dnia o pół kilometra więcej niż poprzedniego. Ile kilometrów przebiegł razem?",
+   "solution": [
+    {
+     "explain": "Codziennie dochodzi pół kilometra. Pytanie „ile razem” to suma.",
+     "work": "$a_1=3$, $r=\\frac12$, $n=21$"
+    },
+    {
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "work": "$a_{21}=3+20\\cdot \\frac12=13$"
+    },
+    {
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "work": "$S_{21}=\\frac{3+13}{2}\\cdot 21=168$"
+    }
+   ],
+   "answer": "$168$ km",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_{21}=3+20\\cdot \\frac12=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $168$ km."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Codziennie dochodzi pół kilometra. Pytanie „ile razem” to suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile wynosi $a_{21}$?",
+     "explain": "Najpierw ostatni wyraz sumy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 168,
+     "suffix": "km"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy i ostatni wyraz sumy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "a₂₁"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-suma",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "ar-suma": {
+   "name": "Suma ciągu arytmetycznego (karta CKE)",
+   "tex": "S_n=\\frac{a_1+a_n}{2}\\cdot n=\\frac{2a_1+(n-1)r}{2}\\cdot n",
+   "note": "pierwszy plus ostatni, podzielić przez $2$, razy liczba wyrazów"
+  },
+  "ar-n": {
+   "name": "Wyraz ciągu arytmetycznego (karta CKE)",
+   "tex": "a_n=a_1+(n-1)r",
+   "note": "startujesz od $a_1$ i robisz $n-1$ kroków po $r$"
+  },
+  "ar-dwa": {
+   "name": "Kroki między dwoma wyrazami",
+   "tex": "a_m-a_k=(m-k)\\cdot r",
+   "note": "od wyrazu nr $k$ do wyrazu nr $m$ jest $m-k$ kroków po $r$"
+  },
+  "ar-srodek": {
+   "name": "Środkowy wyraz, arytmetyczny (karta CKE)",
+   "tex": "a_n=\\frac{a_{n-1}+a_{n+1}}{2}",
+   "note": "środkowy to średnia sąsiadów. Dla trzech liczb $(a,b,c)$: $2b=a+c$"
+  },
+  "delta": {
+   "name": "Delta i rozwiązania (karta CKE)",
+   "tex": "\\Delta=b^2-4ac,\\quad x_1=\\frac{-b-\\sqrt\\Delta}{2a},\\quad x_2=\\frac{-b+\\sqrt\\Delta}{2a}",
+   "note": "do równania kwadratowego $ax^2+bx+c=0$"
+  }
+ }
+}

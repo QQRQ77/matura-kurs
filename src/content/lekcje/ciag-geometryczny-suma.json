@@ -1,0 +1,4558 @@
+{
+ "schemaVersion": 1,
+ "id": "ciagi-geometryczny-suma",
+ "title": "Suma ciągu geometrycznego i procent składany",
+ "module": {
+  "number": 6,
+  "title": "Ciągi"
+ },
+ "estimatedMinutes": 85,
+ "ckeRequirements": [
+  "VI.6) stosuje wzór na $n$-ty wyraz i na sumę $n$ początkowych wyrazów ciągu geometrycznego",
+  "VI.7) wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Wzór na sumę ciągu geometrycznego jest w wymaganiach i na karcie. Procent składany był na maturze wiele razy, zwykle za 1 punkt. To też ciąg geometryczny.",
+ "goals": [
+  "Policzysz sumę kilku wyrazów ze wzoru.",
+  "Znajdziesz $a_1$, gdy znasz sumę.",
+  "Zobaczysz, że lokata w banku to ciąg geometryczny.",
+  "Policzysz kwotę na lokacie i odsetki."
+ ],
+ "sections": [
+  {
+   "id": "wzor-na-sume",
+   "title": "Suma, gdy mnożysz",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-suma-wzor-na-sume.svg",
+     "alt": "Słupki 1, 2, 4, 8 i podpis: suma 15.",
+     "caption": "Suma słupków jest prawie taka jak następny słupek."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Masz ciąg geometryczny i chcesz dodać jego wyrazy. Gdy jest ich mało, dodaj je po prostu.\n\n![Wyrazy 2, 6, 18, 54 z plusami, razem 80.](/rysunki/ciagi/s-ciag-geometryczny-suma-dod-1.svg \"Cztery wyrazy możesz dodać zwyczajnie.\")\n\nGdy jest ich więcej, użyj wzoru z karty:\n\n$$\nS_n=a_1\\cdot\\frac{1-q^n}{1-q}\n$$\n\n![Wzór na sumę ciągu geometrycznego i opis liter.](/rysunki/ciagi/s-ciag-geometryczny-suma-wz-1.svg \"W wykładniku stoi n, czyli liczba wyrazów.\")\n\n![Suma czterech wyrazów ze wzoru: 80.](/rysunki/ciagi/s-ciag-geometryczny-suma-prz-1.svg \"To samo, co przy zwykłym dodawaniu: 80.\")\n\nGdy $q$ jest większe od $1$, na górze i na dole wychodzi minus. To normalne. **Minus przez minus daje plus.**",
+   "table": {
+    "headers": [
+     "Wzór",
+     "Co stoi w wykładniku"
+    ],
+    "rows": [
+     [
+      "wyraz $a_n=a_1\\cdot q^{n-1}$",
+      "jeden mniej niż numer"
+     ],
+     [
+      "suma $S_n=a_1\\cdot\\frac{1-q^n}{1-q}$",
+      "liczba wyrazów, bez odejmowania"
+     ]
+    ]
+   },
+   "widget": "ciag-mnoznik",
+   "aiPrompts": [
+    {
+     "label": "Suma ze wzoru",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi a₁, q i n. Pytaj po kolei: ile to qⁿ, ile jest na górze, ile na dole, ile wynosi suma. Na końcu sprawdź zwykłym dodawaniem."
+    },
+    {
+     "label": "Skąd ten wzór",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi bardzo prosto na sumie 1 + 3 + 9 + 27, skąd się bierze wzór na sumę ciągu geometrycznego."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "We wzorze na **wyraz** jest $q^{n-1}$, a we wzorze na **sumę** jest $q^n$. Nie pomyl ich."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynosi $1+2+4+8+16$?",
+     "options": [
+      "$32$",
+      "$30$",
+      "$31$",
+      "$16$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{1-2^5}{1-2}=\\frac{-31}{-1}=31$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Liczysz $S_6$. Jaki jest wykładnik przy $q$?",
+     "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$12$"
+     ],
+     "answer": 1,
+     "explanation": "W sumie wykładnik to liczba wyrazów."
+    },
+    {
+     "id": "q1-3",
+     "question": "Ile wynosi $\\frac{1-27}{1-3}$?",
+     "options": [
+      "$13$",
+      "$-13$",
+      "$14$",
+      "$26$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{-26}{-2}=13$."
+    }
+   ]
+  },
+  {
+   "id": "ulamki-i-od-tylu",
+   "title": "Ułamkowy iloraz i zadania od tyłu",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-suma-ulamki-i-od-tylu.svg",
+     "alt": "Pasek z kawałków 8, 4, 2 i 1. Razem 15.",
+     "caption": "Każdy kawałek to połowa poprzedniego."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Iloraz jest ułamkiem.** Liczysz tak samo, tylko ostrożnie.\n\n![Suma dla ilorazu jedna druga: 15.](/rysunki/ciagi/s-ciag-geometryczny-suma-ula-1.svg \"Sprawdzenie: 8 + 4 + 2 + 1 = 15.\")\n\n**Znasz sumę, szukasz $a_1$.** Policz ułamek ze wzoru. To zwykła liczba. Potem podziel sumę przez tę liczbę.\n\n![Z sumy 93 i ilorazu 2 wychodzi pierwszy wyraz 3.](/rysunki/ciagi/s-ciag-geometryczny-suma-odt-1.svg \"Najpierw ułamek, potem dzielenie.\")\n\n**Iloraz równy $1$.** Wtedy wszystkie wyrazy są takie same. Suma to $n\\cdot a_1$. Na przykład $5+5+5=15$. Wzór z ułamkiem tu nie działa, bo na dole byłoby zero.",
+   "table": {
+    "headers": [
+     "Iloraz",
+     "Co robisz"
+    ],
+    "rows": [
+     [
+      "$q\\ne1$",
+      "wzór z ułamkiem"
+     ],
+     [
+      "$q=1$",
+      "$S_n=n\\cdot a_1$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Ułamki w sumie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi policzyć sumę 27 + 9 + 3 + 1 ze wzoru z q = 1/3. Idź małymi krokami i pytaj o każdy wynik."
+    },
+    {
+     "label": "Od tyłu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi q, liczbę wyrazów i sumę. Ja szukam a₁. Zacznij od q = 2 i trzech wyrazów."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Dzielenie przez $\\frac12$ to mnożenie przez $2$. Dzielenie przez $\\frac23$ to mnożenie przez $\\frac32$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "$q=2$ i $S_3=35$. Ile wynosi $a_1$?",
+     "options": [
+      "$7$",
+      "$35$",
+      "$10$",
+      "$5$"
+     ],
+     "answer": 3,
+     "explanation": "$\\frac{1-8}{1-2}=7$, więc $a_1=35:7=5$."
+    },
+    {
+     "id": "q2-2",
+     "question": "$a_1=4$ i $q=1$. Ile wynosi $S_{10}$?",
+     "options": [
+      "$4$",
+      "$40$",
+      "$0$",
+      "$14$"
+     ],
+     "answer": 1,
+     "explanation": "Dziesięć razy ta sama liczba $4$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Ile wynosi $1:\\frac13$?",
+     "options": [
+      "$\\frac13$",
+      "$3$",
+      "$1$",
+      "$\\frac23$"
+     ],
+     "answer": 1,
+     "explanation": "Dzielenie przez $\\frac13$ to mnożenie przez $3$."
+    }
+   ]
+  },
+  {
+   "id": "procent-skladany",
+   "title": "Lokata w banku to ciąg geometryczny",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-suma-procent-skladany.svg",
+     "alt": "Słupki 1000, 1100, 1210, 1331.",
+     "caption": "Odsetki też zarabiają odsetki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wpłacasz $1000$ zł. Bank co roku dopisuje $10\\%$. Dopisać $10\\%$ to pomnożyć przez $1{,}1$.\n\n![Kwoty 1000, 1100, 1210, 1331 i strzałki razy 1,1.](/rysunki/ciagi/s-ciag-geometryczny-suma-lok-1.svg \"Co roku razy 1,1. To ciąg geometryczny.\")\n\nZa każdym razem mnożysz przez to samo, więc to ciąg geometryczny. Wzór jest na karcie:\n\n$$\nK_n=K_0\\cdot\\left(1+\\frac{p}{100}\\right)^n\n$$\n\n![Wzór na procent składany i opis liter.](/rysunki/ciagi/s-ciag-geometryczny-suma-wzp-1.svg \"Procent składany, wzór z karty.\")\n\nTu w wykładniku stoi $n$, bo $K_0$ to kwota na **starcie**, przed pierwszym rokiem. Po $3$ latach mnożysz $3$ razy.\n\n**Kwota czy odsetki?** Czytaj uważnie, o co pytają.\n\n![Pasek: wpłata 1000 złotych i odsetki 331 złotych, razem 1331.](/rysunki/ciagi/s-ciag-geometryczny-suma-ods-1.svg \"Odsetki to tylko to, co bank dołożył.\")",
+   "table": {
+    "headers": [
+     "Zmiana w roku",
+     "Mnożysz przez"
+    ],
+    "rows": [
+     [
+      "$+5\\%$",
+      "$1{,}05$"
+     ],
+     [
+      "$+3\\%$",
+      "$1{,}03$"
+     ],
+     [
+      "$+20\\%$",
+      "$1{,}2$"
+     ],
+     [
+      "$-10\\%$",
+      "$0{,}9$"
+     ]
+    ]
+   },
+   "widget": "lokata",
+   "aiPrompts": [
+    {
+     "label": "Przez ile mnożę?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi zmiany procentowe, np. „rośnie o 4%” albo „spada o 15%”. Ja mówię, przez jaką liczbę mnożę."
+    },
+    {
+     "label": "Lokata krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi zadanie o lokacie na 2 lata z łatwymi liczbami. Pytaj najpierw o mnożnik, potem o kwotę, na końcu o odsetki."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "**Odsetki** to kwota na końcu minus wpłata. $5\\%$ to mnożenie przez $1{,}05$, a nie przez $1{,}5$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Lokata rośnie o $4\\%$ rocznie. Przez co mnożysz co roku?",
+     "options": [
+      "$1{,}4$",
+      "$0{,}04$",
+      "$4$",
+      "$1{,}04$"
+     ],
+     "answer": 3,
+     "explanation": "$100\\%+4\\%=104\\%=1{,}04$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$2000$ zł na $5\\%$ rocznie. Który zapis daje kwotę po $2$ latach?",
+     "options": [
+      "$2000\\cdot1{,}05\\cdot2$",
+      "$2000\\cdot1{,}1$",
+      "$2000\\cdot1{,}05^2$",
+      "$2000+2\\cdot5$"
+     ],
+     "answer": 2,
+     "explanation": "Dwa lata to dwa mnożenia przez $1{,}05$."
+    },
+    {
+     "id": "q3-3",
+     "question": "Wpłacono $500$ zł, po dwóch latach jest $605$ zł. Ile wynoszą odsetki?",
+     "options": [
+      "$605$ zł",
+      "$105$ zł",
+      "$500$ zł",
+      "$1105$ zł"
+     ],
+     "answer": 1,
+     "explanation": "$605-500=105$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: czekolada, która się nie kończy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-suma-ciekawostki.svg",
+     "alt": "Kawałki jedna druga, jedna czwarta, jedna ósma, jedna szesnasta. Razem piętnaście szesnastych.",
+     "caption": "Coraz mniejsze kawałki."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Codziennie zjadasz **połowę** tego, co zostało z czekolady. Najpierw połowę, potem ćwiartkę, potem ósemkę. Czy kiedyś zjesz całą? Nie. Zawsze zostaje malutki kawałek.\n\n![Kwadrat podzielony na kawałki: jedna druga, jedna czwarta, jedna ósma, jedna szesnasta.](/rysunki/ciagi/s-ciag-geometryczny-suma-zol-1.svg \"Połowa, ćwiartka, ósemka... Cały czas mieścisz się w kwadracie.\")\n\n**Łańcuszek wiadomości.** Wysyłasz wiadomość do $3$ osób. Każda z nich do $3$ następnych. Po $4$ takich turach dostało ją $3+9+27+81=120$ osób. To suma ciągu geometrycznego.",
+   "aiPrompts": [
+    {
+     "label": "Czekolada",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na czekoladzie, dlaczego 1/2 + 1/4 + 1/8 + … nigdy nie przekroczy 1. Zapytaj, ile zostaje po 5 dniach."
+    },
+    {
+     "label": "Łańcuszek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Ułóż mi zadanie o łańcuszku wiadomości, w którym każdy wysyła do 2 osób. Pytaj, ile osób razem dostało wiadomość."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Zjadasz połowę czekolady, potem połowę reszty, potem znowu połowę reszty. Ile zostało?",
+     "options": [
+      "$\\frac18$",
+      "$\\frac14$",
+      "$\\frac78$",
+      "$0$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac12$, $\\frac14$, $\\frac18$. Tyle samo zostaje, ile właśnie zjadasz."
+    },
+    {
+     "id": "q4-2",
+     "question": "Łańcuszek: każdy wysyła do $2$ osób. Ile osób razem dostało wiadomość po $3$ turach?",
+     "options": [
+      "$8$",
+      "$6$",
+      "$14$",
+      "$12$"
+     ],
+     "answer": 2,
+     "explanation": "$2+4+8=14$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Ile wynosi $1+3+9+27$?",
+     "options": [
+      "$39$",
+      "$27$",
+      "$40$",
+      "$81$"
+     ],
+     "answer": 2,
+     "explanation": "$\\frac{1-81}{1-3}=40$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-geometryczny-suma-pulapki.svg",
+     "alt": "Minus 80 podzielone przez minus 2 to 40.",
+     "caption": "Dwa minusy się skracają."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: w sumie pięciu wyrazów potęga 4. Dobrze: potęga 5. Część 1 z 2.](/rysunki/ciagi/s-ciag-geometryczny-suma-z1-1.svg \"W sumie wykładnik to liczba wyrazów.\")![Źle: w sumie pięciu wyrazów potęga 4. Dobrze: potęga 5. Część 2 z 2.](/rysunki/ciagi/s-ciag-geometryczny-suma-z1-2.svg)\n\n![Źle: 3 procent to razy 1,3. Dobrze: razy 1,03. Część 1 z 2.](/rysunki/ciagi/s-ciag-geometryczny-suma-z2-1.svg \"3% to trzy setne.\")![Źle: 3 procent to razy 1,3. Dobrze: razy 1,03. Część 2 z 2.](/rysunki/ciagi/s-ciag-geometryczny-suma-z2-2.svg)\n\n1. **Zły wykładnik** w sumie.\n2. **Zgubione minusy** w ułamku.\n3. **Zwykły procent zamiast składanego.** $10\\%$ przez $2$ lata to nie $20\\%$, tylko $1{,}1^2=1{,}21$, czyli $21\\%$.\n4. **Kwota zamiast odsetek.**\n5. **Mnożenie przez liczbę lat** zamiast potęgi.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$1{,}05\\cdot2$",
+      "$1{,}05^2$",
+      "dwa razy mnożysz przez to samo"
+     ],
+     [
+      "$\\frac{1-16}{1-2}=-15$",
+      "$\\frac{-15}{-1}=15$",
+      "minus przez minus"
+     ],
+     [
+      "$-20\\%$: razy $1{,}2$",
+      "razy $0{,}8$",
+      "zostaje $80\\%$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania z sumą i z lokatą, każde z jednym błędem: zły wykładnik, zgubiony minus, 1,3 zamiast 1,03. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: suma n początkowych wyrazów ciągu geometrycznego, procent składany jako ciąg geometryczny. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 5 pytań: suma ze wzoru, a₁ z sumy, mnożnik dla procentu, kwota na lokacie, odsetki."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "$a_1=5$ i $q=3$. Ile wynosi $S_3$?",
+     "options": [
+      "$65$",
+      "$45$",
+      "$135$",
+      "$20$"
+     ],
+     "answer": 0,
+     "explanation": "$5+15+45=65$."
+    },
+    {
+     "id": "q5-2",
+     "question": "Cena rośnie dwa razy o $10\\%$. O ile procent razem?",
+     "options": [
+      "o $20\\%$",
+      "o $100\\%$",
+      "o $11\\%$",
+      "o $21\\%$"
+     ],
+     "answer": 3,
+     "explanation": "$1{,}1\\cdot1{,}1=1{,}21$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Który wzór daje sumę $7$ wyrazów?",
+     "options": [
+      "$a_1\\cdot q^6$",
+      "$a_1\\cdot\\frac{1-q^6}{1-q}$",
+      "$a_1\\cdot\\frac{1-q^7}{1-q}$",
+      "$7a_1\\cdot q$"
+     ],
+     "answer": 2,
+     "explanation": "Siedem wyrazów, więc siódma potęga."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Suma pięciu wyrazów",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=4$, a iloraz to $q=2$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "steps": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{5}=32$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-32}{1-2}=31$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=4\\cdot 31=124$"
+    }
+   ],
+   "answer": "$124$",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Najpierw iloraz",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=2$ i $a_{2}=6$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "steps": [
+    {
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "work": "$q=6:2=3$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$3^{5}=243$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-243}{1-3}=121$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=2\\cdot 121=242$"
+    }
+   ],
+   "answer": "$242$",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3",
+        "·3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Iloraz jest ułamkiem",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=16$, a iloraz to $q=\\frac12$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "steps": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac12\\right)^{5}=\\frac{1}{32}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{1}{32}}{1-\\frac12}=\\frac{31}{16}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=16\\cdot \\frac{31}{16}=31$"
+    }
+   ],
+   "answer": "$31$",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "16",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "·0,5",
+        "·0,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Pierwszy wyraz z sumy",
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=3$, a suma czterech początkowych wyrazów jest równa $200$. Oblicz $a_1$.",
+   "steps": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-3^{4}}{1-3}=40$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot 40=200$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=200:40=5$"
+    }
+   ],
+   "answer": "$5$",
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3"
+       ]
+      },
+      "caption": "suma 4 wyrazów: 200"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Kwota na lokacie",
+   "problem": "Pan Karol wpłacił $3000$ zł na lokatę na $3$ lata. Bank co roku dopisuje $10\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $3$ latach? Podatku nie liczymy.",
+   "steps": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "work": "$q=1+0{,}1=1{,}1$"
+    },
+    {
+     "explain": "Mnożymy $3$ razy.",
+     "work": "$1{,}1^{3}=1{,}331$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$3000\\cdot 1{,}331=3993$"
+    }
+   ],
+   "answer": "$3993$ zł",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3000",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok",
+        "3. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Same odsetki",
+   "problem": "Pani Ewa wpłaciła $5000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $4\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $2$ latach? Podatku nie liczymy.",
+   "steps": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $4\\%$.",
+     "work": "$q=1+0{,}04=1{,}04$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}04^{2}=1{,}0816$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$5000\\cdot 1{,}0816=5408$"
+    },
+    {
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "work": "$5408-5000=408$"
+    }
+   ],
+   "answer": "$408$ zł",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,04",
+        "·1,04"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Wartość spada",
+   "problem": "Skuter kosztował $20\\,000$ zł. Co roku traci $10\\%$ swojej wartości. Ile będzie wart po $2$ latach?",
+   "steps": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Maleje o $10\\%$.",
+     "work": "$q=1-0{,}1=0{,}9$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$0{,}9^{2}=0{,}81$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$20\\,000\\cdot 0{,}81=16\\,200$"
+    }
+   ],
+   "answer": "$16\\,200$ zł",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,9",
+        "·0,9"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=3$, a iloraz to $q=2$. Oblicz sumę sześciu początkowych wyrazów tego ciągu.",
+   "answer": 189,
+   "answerLatex": "$189$",
+   "explanation": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $2^{6}=64$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-64}{1-2}=63$. Mnożymy przez pierwszy wyraz: $S_{6}=3\\cdot 63=189$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "…",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=1$, a iloraz to $q=5$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "answer": 156,
+   "answerLatex": "$156$",
+   "explanation": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $5^{4}=625$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-625}{1-5}=156$. Mnożymy przez pierwszy wyraz: $S_{4}=1\\cdot 156=156$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·5",
+        "·5",
+        "·5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a iloraz to $q=-2$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "options": {
+    "A": "$-40$",
+    "B": "$-25$",
+    "C": "$55$",
+    "D": "$-30$"
+   },
+   "answer": "B",
+   "explanation": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $(-2)^{4}=16$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-16}{1-(-2)}=-5$. Mnożymy przez pierwszy wyraz: $S_{4}=5\\cdot (-5)=-25$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−2)",
+        "·(−2)",
+        "·(−2)"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=27$, a iloraz to $q=\\frac13$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "answer": 40,
+   "answerLatex": "$40$",
+   "explanation": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $\\left(\\frac13\\right)^{4}=\\frac{1}{81}$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-\\frac{1}{81}}{1-\\frac13}=\\frac{40}{27}$. Mnożymy przez pierwszy wyraz: $S_{4}=27\\cdot \\frac{40}{27}=40$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "27",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1/3",
+        "·1/3",
+        "·1/3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=7$ i $a_{2}=14$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "options": {
+    "A": "$112$",
+    "B": "$441$",
+    "C": "$210$",
+    "D": "$217$"
+   },
+   "answer": "D",
+   "explanation": "Liczymy iloraz: drugi przez pierwszy: $q=14:7=2$. Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $2^{5}=32$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-32}{1-2}=31$. Mnożymy przez pierwszy wyraz: $S_{5}=7\\cdot 31=217$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=48$ i $a_{2}=24$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "answer": 93,
+   "answerLatex": "$93$",
+   "explanation": "Liczymy iloraz: drugi przez pierwszy: $q=24:48=\\frac12$. Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $\\left(\\frac12\\right)^{5}=\\frac{1}{32}$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-\\frac{1}{32}}{1-\\frac12}=\\frac{31}{16}$. Mnożymy przez pierwszy wyraz: $S_{5}=48\\cdot \\frac{31}{16}=93$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "48",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "·0,5",
+        "·0,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=2$, a suma czterech początkowych wyrazów jest równa $75$. Oblicz $a_1$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Liczymy ułamek ze wzoru na sumę: $\\frac{1-2^{4}}{1-2}=15$. Wstawiamy sumę. Zostaje proste równanie: $a_1\\cdot 15=75$. Dzielimy: $a_1=75:15=5$.",
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2"
+       ]
+      },
+      "caption": "suma 4 wyrazów: 75"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=4$, a suma trzech początkowych wyrazów jest równa $63$. Oblicz $a_1$.",
+   "options": {
+    "A": "$21$",
+    "B": "$1323$",
+    "C": "$12$",
+    "D": "$3$"
+   },
+   "answer": "D",
+   "explanation": "Liczymy ułamek ze wzoru na sumę: $\\frac{1-4^{3}}{1-4}=21$. Wstawiamy sumę. Zostaje proste równanie: $a_1\\cdot 21=63$. Dzielimy: $a_1=63:21=3$.",
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·4",
+        "·4"
+       ]
+      },
+      "caption": "suma 3 wyrazów: 63"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=\\frac12$, a suma czterech początkowych wyrazów jest równa $30$. Oblicz $a_1$.",
+   "answer": 16,
+   "answerLatex": "$16$",
+   "explanation": "Liczymy ułamek ze wzoru na sumę: $\\frac{1-\\left(\\frac12\\right)^{4}}{1-\\frac12}=\\frac{15}{8}$. Wstawiamy sumę. Zostaje proste równanie: $a_1\\cdot \\frac{15}{8}=30$. Dzielimy: $a_1=30:\\frac{15}{8}=16$.",
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "·0,5"
+       ]
+      },
+      "caption": "suma 4 wyrazów: 30"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zosia wpłaciła $1000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $20\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $2$ latach? Podatku nie liczymy.",
+   "answer": 1440,
+   "answerLatex": "$1440$ zł",
+   "explanation": "Co roku mnożymy przez tę samą liczbę. Rośnie o $20\\%$: $q=1+0{,}2=1{,}2$. Mnożymy $2$ razy: $1{,}2^{2}=1{,}44$. Mnożymy kwotę z początku przez tę potęgę: $1000\\cdot 1{,}44=1440$.",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,2",
+        "·1,2"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pan Tadeusz wpłacił $4000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $5\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $2$ latach? Podatku nie liczymy.",
+   "options": {
+    "A": "$4400$ zł",
+    "B": "$4410$ zł",
+    "C": "$4630{,}5$ zł",
+    "D": "$4200$ zł"
+   },
+   "answer": "B",
+   "explanation": "Co roku mnożymy przez tę samą liczbę. Rośnie o $5\\%$: $q=1+0{,}05=1{,}05$. Mnożymy $2$ razy: $1{,}05^{2}=1{,}1025$. Mnożymy kwotę z początku przez tę potęgę: $4000\\cdot 1{,}1025=4410$.",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,05",
+        "·1,05"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pan Karol wpłacił $8000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $5\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $2$ latach? Podatku nie liczymy.",
+   "answer": 820,
+   "answerLatex": "$820$ zł",
+   "explanation": "Co roku mnożymy przez tę samą liczbę. Rośnie o $5\\%$: $q=1+0{,}05=1{,}05$. Mnożymy $2$ razy: $1{,}05^{2}=1{,}1025$. Mnożymy kwotę z początku przez tę potęgę: $8000\\cdot 1{,}1025=8820$. Odsetki to sam zysk. Odejmujemy to, co wpłacono: $8820-8000=820$.",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,05",
+        "·1,05"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pani Iza wpłaciła $2000$ zł na lokatę na $3$ lata. Bank co roku dopisuje $10\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $3$ latach? Podatku nie liczymy.",
+   "options": {
+    "A": "$662$ zł",
+    "B": "$2662$ zł",
+    "C": "$600$ zł",
+    "D": "$200$ zł"
+   },
+   "answer": "A",
+   "explanation": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$: $q=1+0{,}1=1{,}1$. Mnożymy $3$ razy: $1{,}1^{3}=1{,}331$. Mnożymy kwotę z początku przez tę potęgę: $2000\\cdot 1{,}331=2662$. Odsetki to sam zysk. Odejmujemy to, co wpłacono: $2662-2000=662$.",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2000",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok",
+        "3. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Komputer kosztował $5000$ zł. Co roku traci $20\\%$ swojej wartości. Ile będzie wart po $3$ latach?",
+   "answer": 2560,
+   "answerLatex": "$2560$ zł",
+   "explanation": "Co roku mnożymy przez tę samą liczbę. Maleje o $20\\%$: $q=1-0{,}2=0{,}8$. Mnożymy $3$ razy: $0{,}8^{3}=0{,}512$. Mnożymy kwotę z początku przez tę potęgę: $5000\\cdot 0{,}512=2560$.",
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5000",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,8",
+        "·0,8",
+        "·0,8"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok",
+        "3. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Każda osoba, która dostała wiadomość, wysyła ją do trzech nowych osób. W pierwszej turze dostały ją $3$ osoby, w drugiej $9$ i tak dalej. Ile osób razem dostało wiadomość w pięciu turach?",
+   "answer": 363,
+   "answerLatex": "$363$",
+   "explanation": "W każdej turze jest trzy razy więcej osób. Pytanie „ile razem” to suma: $a_1=3$, $q=3$, $n=5$. Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów: $3^{5}=243$. Wstawiamy do wzoru na sumę z karty. Liczymy ułamek: $\\frac{1-243}{1-3}=121$. Mnożymy przez pierwszy wyraz: $S_{5}=3\\cdot 121=363$.",
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3",
+        "·3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Kasia odkłada pieniądze. W pierwszym tygodniu odłożyła $10$ zł, a w każdym następnym dwa razy więcej niż w poprzednim. Ile złotych odłożyła razem przez $6$ tygodni?",
+   "solution": [
+    {
+     "explain": "Każda kwota jest dwa razy większa. Pytanie „ile razem” to suma.",
+     "work": "$a_1=10$, $q=2$, $n=6$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{6}=64$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-64}{1-2}=63$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{6}=10\\cdot 63=630$"
+    }
+   ],
+   "answer": "$630$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_1=10$, $q=2$, $n=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-64}{1-2}=63$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $630$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Każda kwota jest dwa razy większa. Pytanie „ile razem” to suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $2^{6}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 63
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 630,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "10",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "…",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=-2$, a suma pięciu początkowych wyrazów jest równa $55$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-(-2)^{5}}{1-(-2)}=11$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot 11=55$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=55:11=5$"
+    }
+   ],
+   "answer": "$5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot 11=55$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1+11=55$"
+      },
+      {
+       "text": "$a_1\\cdot 55=11$"
+      },
+      {
+       "text": "$a_1\\cdot 11=55$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−2)",
+        "·(−2)",
+        "·(−2)",
+        "·(−2)"
+       ]
+      },
+      "caption": "suma 5 wyrazów: 55"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zosia wpłaciła $6000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $10\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "work": "$q=1+0{,}1=1{,}1$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}1^{2}=1{,}21$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$6000\\cdot 1{,}21=7260$"
+    },
+    {
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "work": "$7260-6000=1260$"
+    }
+   ],
+   "answer": "$1260$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}1^{2}=1{,}21$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $1260$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.1
+    },
+    {
+     "question": "Ile wynosi $1{,}1^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.21
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7260
+    },
+    {
+     "question": "Ile wynoszą odsetki?",
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1260,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=2$, a iloraz to $q=4$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$4^{4}=256$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-256}{1-4}=85$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=2\\cdot 85=170$"
+    }
+   ],
+   "answer": "$170$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-256}{1-4}=85$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $170$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $4^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 256
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 85
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 170
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·4",
+        "·4",
+        "·4"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=6$, a iloraz to $q=3$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$3^{4}=81$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-81}{1-3}=40$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=6\\cdot 40=240$"
+    }
+   ],
+   "answer": "$240$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-81}{1-3}=40$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $240$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $3^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 240
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=1$, a iloraz to $q=2$. Oblicz sumę ośmiu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{8}=256$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-256}{1-2}=255$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{8}=1\\cdot 255=255$"
+    }
+   ],
+   "answer": "$255$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-256}{1-2}=255$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $255$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $2^{8}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 256
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 255
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 255
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "…",
+        "a₈"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-3$, a iloraz to $q=2$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{5}=32$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-32}{1-2}=31$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=-3\\cdot 31=-93$"
+    }
+   ],
+   "answer": "$-93$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-32}{1-2}=31$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-93$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $2^{5}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 31
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -93
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−3",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=2$, a iloraz to $q=-3$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$(-3)^{4}=81$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-81}{1-(-3)}=-20$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=2\\cdot (-20)=-40$"
+    }
+   ],
+   "answer": "$-40$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-81}{1-(-3)}=-20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-40$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $(-3)^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -20
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -40
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−3)",
+        "·(−3)",
+        "·(−3)"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=81$, a iloraz to $q=\\frac13$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac13\\right)^{5}=\\frac{1}{243}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{1}{243}}{1-\\frac13}=\\frac{121}{81}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=81\\cdot \\frac{121}{81}=121$"
+    }
+   ],
+   "answer": "$121$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-\\frac{1}{243}}{1-\\frac13}=\\frac{121}{81}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $121$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\left(\\frac13\\right)^{5}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.00411522633744856,
+     "tolerance": 0.0002058
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.4938271604938271,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 121
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "81",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1/3",
+        "·1/3",
+        "·1/3",
+        "·1/3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=32$, a iloraz to $q=\\frac12$. Oblicz sumę sześciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac12\\right)^{6}=\\frac{1}{64}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{1}{64}}{1-\\frac12}=\\frac{63}{32}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{6}=32\\cdot \\frac{63}{32}=63$"
+    }
+   ],
+   "answer": "$63$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-\\frac{1}{64}}{1-\\frac12}=\\frac{63}{32}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $63$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\left(\\frac12\\right)^{6}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.015625,
+     "tolerance": 0.0007813
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.96875,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 63
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "32",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "·0,5",
+        "·0,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "…",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=16$, a iloraz to $q=\\frac32$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac32\\right)^{4}=\\frac{81}{16}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{81}{16}}{1-\\frac32}=\\frac{65}{8}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=16\\cdot \\frac{65}{8}=130$"
+    }
+   ],
+   "answer": "$130$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $\\frac{1-\\frac{81}{16}}{1-\\frac32}=\\frac{65}{8}$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $130$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $\\left(\\frac32\\right)^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5.0625
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8.125
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 130
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "16",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,5",
+        "·1,5",
+        "·1,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=5$ i $a_{2}=15$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "work": "$q=15:5=3$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$3^{4}=81$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-81}{1-3}=40$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=5\\cdot 40=200$"
+    }
+   ],
+   "answer": "$200$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=15:5=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-81}{1-3}=40$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $200$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $3^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 200
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=9$ i $a_{2}=18$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "work": "$q=18:9=2$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{5}=32$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-32}{1-2}=31$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=9\\cdot 31=279$"
+    }
+   ],
+   "answer": "$279$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=18:9=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-32}{1-2}=31$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $279$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $2^{5}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 31
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 279
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=64$ i $a_{2}=16$. Oblicz sumę czterech początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "work": "$q=16:64=\\frac14$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac14\\right)^{4}=\\frac{1}{256}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{1}{256}}{1-\\frac14}=\\frac{85}{64}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=64\\cdot \\frac{85}{64}=85$"
+    }
+   ],
+   "answer": "$85$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=16:64=\\frac14$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-\\frac{1}{256}}{1-\\frac14}=\\frac{85}{64}$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $85$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.25
+    },
+    {
+     "question": "Ile wynosi $\\left(\\frac14\\right)^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.00390625,
+     "tolerance": 0.0001953
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.328125,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 85
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "64",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,25",
+        "·0,25",
+        "·0,25"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=4$ i $a_{2}=-8$. Oblicz sumę pięciu początkowych wyrazów tego ciągu.",
+   "solution": [
+    {
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "work": "$q=-8:4=-2$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$(-2)^{5}=-32$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-(-32)}{1-(-2)}=11$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{5}=4\\cdot 11=44$"
+    }
+   ],
+   "answer": "$44$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $q=-8:4=-2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-(-32)}{1-(-2)}=11$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $44$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $q$?",
+     "explain": "Liczymy iloraz: drugi przez pierwszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -2
+    },
+    {
+     "question": "Ile wynosi $(-2)^{5}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -32
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 11
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 44
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−2)",
+        "·(−2)",
+        "·(−2)",
+        "·(−2)"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=2$, a suma sześciu początkowych wyrazów jest równa $189$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-2^{6}}{1-2}=63$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot 63=189$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=189:63=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot 63=189$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 63
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1+63=189$"
+      },
+      {
+       "text": "$a_1\\cdot 63=189$"
+      },
+      {
+       "text": "$a_1\\cdot 189=63$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ]
+      },
+      "caption": "suma 6 wyrazów: 189"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=3$, a suma pięciu początkowych wyrazów jest równa $484$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-3^{5}}{1-3}=121$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot 121=484$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=484:121=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot 121=484$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 121
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1+121=484$"
+      },
+      {
+       "text": "$a_1\\cdot 484=121$"
+      },
+      {
+       "text": "$a_1\\cdot 121=484$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·3",
+        "·3",
+        "·3",
+        "·3"
+       ]
+      },
+      "caption": "suma 5 wyrazów: 484"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=5$, a suma trzech początkowych wyrazów jest równa $124$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-5^{3}}{1-5}=31$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot 31=124$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=124:31=4$"
+    }
+   ],
+   "answer": "$4$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot 31=124$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 31
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1\\cdot 31=124$"
+      },
+      {
+       "text": "$a_1+31=124$"
+      },
+      {
+       "text": "$a_1\\cdot 124=31$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·5",
+        "·5"
+       ]
+      },
+      "caption": "suma 3 wyrazów: 124"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=\\frac13$, a suma trzech początkowych wyrazów jest równa $52$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-\\left(\\frac13\\right)^{3}}{1-\\frac13}=\\frac{13}{9}$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot \\frac{13}{9}=52$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=52:\\frac{13}{9}=36$"
+    }
+   ],
+   "answer": "$36$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot \\frac{13}{9}=52$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $36$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.4444444444444444,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1+\\frac{13}{9}=52$"
+      },
+      {
+       "text": "$a_1\\cdot \\frac{13}{9}=52$"
+      },
+      {
+       "text": "$a_1\\cdot 52=\\frac{13}{9}$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 36
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1/3",
+        "·1/3"
+       ]
+      },
+      "caption": "suma 3 wyrazów: 52"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz to $q=-3$, a suma czterech początkowych wyrazów jest równa $60$. Oblicz $a_1$.",
+   "solution": [
+    {
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "work": "$\\frac{1-(-3)^{4}}{1-(-3)}=-20$"
+    },
+    {
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "work": "$a_1\\cdot (-20)=60$"
+    },
+    {
+     "explain": "Dzielimy.",
+     "work": "$a_1=60:(-20)=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_1\\cdot (-20)=60$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi ułamek ze wzoru?",
+     "explain": "Liczymy ułamek ze wzoru na sumę.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -20
+    },
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Wstawiamy sumę. Zostaje proste równanie.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_1+-20=60$"
+      },
+      {
+       "text": "$a_1\\cdot (-20)=60$"
+      },
+      {
+       "text": "$a_1\\cdot 60=-20$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Dzielimy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "sketch": {
+    "alt": "Suma wyrazów jest znana",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·(−3)",
+        "·(−3)",
+        "·(−3)"
+       ]
+      },
+      "caption": "suma 4 wyrazów: 60"
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz z sumy ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Iza wpłaciła $7000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $10\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "work": "$q=1+0{,}1=1{,}1$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}1^{2}=1{,}21$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$7000\\cdot 1{,}21=8470$"
+    }
+   ],
+   "answer": "$8470$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}1^{2}=1{,}21$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8470$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.1
+    },
+    {
+     "question": "Ile wynosi $1{,}1^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.21
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8470,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Iza wpłaciła $12\\,000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $5\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $5\\%$.",
+     "work": "$q=1+0{,}05=1{,}05$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}05^{2}=1{,}1025$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$12\\,000\\cdot 1{,}1025=13\\,230$"
+    }
+   ],
+   "answer": "$13\\,230$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}05^{2}=1{,}1025$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $13\\,230$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $5\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.05
+    },
+    {
+     "question": "Ile wynosi $1{,}05^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.1025
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 13230,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "12 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,05",
+        "·1,05"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Ewa wpłaciła $2500$ zł na lokatę na $3$ lata. Bank co roku dopisuje $20\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $3$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $20\\%$.",
+     "work": "$q=1+0{,}2=1{,}2$"
+    },
+    {
+     "explain": "Mnożymy $3$ razy.",
+     "work": "$1{,}2^{3}=1{,}728$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$2500\\cdot 1{,}728=4320$"
+    }
+   ],
+   "answer": "$4320$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}2^{3}=1{,}728$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4320$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $20\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.2
+    },
+    {
+     "question": "Ile wynosi $1{,}2^{3}$?",
+     "explain": "Mnożymy $3$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.728
+    },
+    {
+     "question": "Ile jest na lokacie po $3$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4320,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2500",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,2",
+        "·1,2",
+        "·1,2"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok",
+        "3. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Ewa wpłaciła $10\\,000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $3\\%$ odsetek i dolicza je do kwoty na lokacie. Ile pieniędzy będzie na lokacie po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $3\\%$.",
+     "work": "$q=1+0{,}03=1{,}03$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}03^{2}=1{,}0609$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$10\\,000\\cdot 1{,}0609=10\\,609$"
+    }
+   ],
+   "answer": "$10\\,609$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}03^{2}=1{,}0609$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $10\\,609$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $3\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.03
+    },
+    {
+     "question": "Ile wynosi $1{,}03^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.0609
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 10609,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "10 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,03",
+        "·1,03"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pan Tadeusz wpłacił $9000$ zł na lokatę na $3$ lata. Bank co roku dopisuje $10\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $3$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "work": "$q=1+0{,}1=1{,}1$"
+    },
+    {
+     "explain": "Mnożymy $3$ razy.",
+     "work": "$1{,}1^{3}=1{,}331$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$9000\\cdot 1{,}331=11\\,979$"
+    },
+    {
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "work": "$11\\,979-9000=2979$"
+    }
+   ],
+   "answer": "$2979$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}1^{3}=1{,}331$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $2979$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $10\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.1
+    },
+    {
+     "question": "Ile wynosi $1{,}1^{3}$?",
+     "explain": "Mnożymy $3$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.331
+    },
+    {
+     "question": "Ile jest na lokacie po $3$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 11979
+    },
+    {
+     "question": "Ile wynoszą odsetki?",
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2979,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9000",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok",
+        "3. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pani Ewa wpłaciła $20\\,000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $2\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $2\\%$.",
+     "work": "$q=1+0{,}02=1{,}02$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}02^{2}=1{,}0404$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$20\\,000\\cdot 1{,}0404=20\\,808$"
+    },
+    {
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "work": "$20\\,808-20\\,000=808$"
+    }
+   ],
+   "answer": "$808$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}02^{2}=1{,}0404$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $808$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $2\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.02
+    },
+    {
+     "question": "Ile wynosi $1{,}02^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.0404
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20808
+    },
+    {
+     "question": "Ile wynoszą odsetki?",
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 808,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,02",
+        "·1,02"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pan Tadeusz wpłacił $4000$ zł na lokatę na $2$ lata. Bank co roku dopisuje $15\\%$ odsetek i dolicza je do kwoty na lokacie. Ile wyniosą odsetki po $2$ latach? Podatku nie liczymy.",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $15\\%$.",
+     "work": "$q=1+0{,}15=1{,}15$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$1{,}15^{2}=1{,}3225$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$4000\\cdot 1{,}3225=5290$"
+    },
+    {
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "work": "$5290-4000=1290$"
+    }
+   ],
+   "answer": "$1290$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $1{,}15^{2}=1{,}3225$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $1290$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Rośnie o $15\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.15
+    },
+    {
+     "question": "Ile wynosi $1{,}15^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.3225
+    },
+    {
+     "question": "Ile jest na lokacie po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5290
+    },
+    {
+     "question": "Ile wynoszą odsetki?",
+     "explain": "Odsetki to sam zysk. Odejmujemy to, co wpłacono.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1290,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,15",
+        "·1,15"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Samochód kosztował $60\\,000$ zł. Co roku traci $20\\%$ swojej wartości. Ile będzie wart po $2$ latach?",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Maleje o $20\\%$.",
+     "work": "$q=1-0{,}2=0{,}8$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$0{,}8^{2}=0{,}64$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$60\\,000\\cdot 0{,}64=38\\,400$"
+    }
+   ],
+   "answer": "$38\\,400$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0{,}8^{2}=0{,}64$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $38\\,400$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Maleje o $20\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.8
+    },
+    {
+     "question": "Ile wynosi $0{,}8^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.64
+    },
+    {
+     "question": "Ile wychodzi po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 38400,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "60 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,8",
+        "·0,8"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Maszyna kosztowała $10\\,000$ zł. Co roku traci $30\\%$ swojej wartości. Ile będzie warta po $2$ latach?",
+   "solution": [
+    {
+     "explain": "Co roku mnożymy przez tę samą liczbę. Maleje o $30\\%$.",
+     "work": "$q=1-0{,}3=0{,}7$"
+    },
+    {
+     "explain": "Mnożymy $2$ razy.",
+     "work": "$0{,}7^{2}=0{,}49$"
+    },
+    {
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "work": "$10\\,000\\cdot 0{,}49=4900$"
+    }
+   ],
+   "answer": "$4900$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $0{,}7^{2}=0{,}49$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $4900$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Przez jaką liczbę mnożysz co roku?",
+     "explain": "Co roku mnożymy przez tę samą liczbę. Maleje o $30\\%$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.7
+    },
+    {
+     "question": "Ile wynosi $0{,}7^{2}$?",
+     "explain": "Mnożymy $2$ razy.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.49
+    },
+    {
+     "question": "Ile wychodzi po $2$ latach?",
+     "explain": "Mnożymy kwotę z początku przez tę potęgę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4900,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "10 000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,7",
+        "·0,7"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany"
+   ],
+   "note": "Wzorowane na typie zadania CKE: procent składany. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Pierwszego dnia wycieczki grupa przejechała rowerami $80$ km, a każdego następnego dnia połowę tego, co dzień wcześniej. Ile kilometrów przejechała razem przez $4$ dni?",
+   "solution": [
+    {
+     "explain": "Każdy odcinek to połowa poprzedniego. Pytanie „ile razem” to suma.",
+     "work": "$a_1=80$, $q=\\frac12$, $n=4$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$\\left(\\frac12\\right)^{4}=\\frac{1}{16}$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-\\frac{1}{16}}{1-\\frac12}=\\frac{15}{8}$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{4}=80\\cdot \\frac{15}{8}=150$"
+    }
+   ],
+   "answer": "$150$ km",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_1=80$, $q=\\frac12$, $n=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-\\frac{1}{16}}{1-\\frac12}=\\frac{15}{8}$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $150$ km."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Każdy odcinek to połowa poprzedniego. Pytanie „ile razem” to suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile wynosi $\\left(\\frac12\\right)^{4}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.0625
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1.875
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 150,
+     "suffix": "km"
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "80",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·0,5",
+        "·0,5",
+        "·0,5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Gra ma $7$ poziomów. Za pierwszy dostajesz $5$ punktów, a za każdy następny dwa razy więcej niż za poprzedni. Ile punktów dostaniesz razem za wszystkie poziomy?",
+   "solution": [
+    {
+     "explain": "Każda nagroda jest dwa razy większa. Pytanie „ile razem” to suma.",
+     "work": "$a_1=5$, $q=2$, $n=7$"
+    },
+    {
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "work": "$2^{7}=128$"
+    },
+    {
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "work": "$\\frac{1-128}{1-2}=127$"
+    },
+    {
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "work": "$S_{7}=5\\cdot 127=635$"
+    }
+   ],
+   "answer": "$635$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_1=5$, $q=2$, $n=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $\\frac{1-128}{1-2}=127$."
+    },
+    {
+     "points": 3,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $635$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi iloraz $q$?",
+     "explain": "Każda nagroda jest dwa razy większa. Pytanie „ile razem” to suma.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $2^{7}$?",
+     "explain": "Liczymy potęgę ilorazu. Wykładnik to liczba wyrazów.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 128
+    },
+    {
+     "question": "Ile wynosi ten ułamek?",
+     "explain": "Wstawiamy do wzoru na sumę z karty. Liczymy ułamek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 127
+    },
+    {
+     "question": "Ile wynosi suma?",
+     "explain": "Mnożymy przez pierwszy wyraz.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 635
+    }
+   ],
+   "sketch": {
+    "alt": "Wyrazy do dodania",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "…",
+        "a₇"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma wyrazów ciągu geometrycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=6$, a iloraz to $q=2$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Suma trzech początkowych wyrazów tego ciągu jest równa $42$.\n\n**Zdanie 2.** Czwarty wyraz tego ciągu jest równy $96$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Dodajemy trzy wyrazy.",
+     "work": "$6+12+24=42$"
+    },
+    {
+     "explain": "Zdanie 2. Mnożymy trzy razy przez $2$.",
+     "work": "$a_4=6\\cdot2^3=48$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Dodajemy trzy wyrazy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Mnożymy trzy razy przez $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·2",
+        "·2",
+        "·2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ge-suma",
+    "ge-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pan Leszek wpłacił $5000$ zł na lokatę. Co roku bank dopisuje $10\\%$ do kwoty na lokacie. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Po dwóch latach na lokacie jest $6000$ zł.\n\n**Zdanie 2.** Kwoty na koniec kolejnych lat tworzą ciąg geometryczny.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Mnożymy dwa razy przez $1{,}1$.",
+     "work": "$5000\\cdot1{,}1^2=6050$"
+    },
+    {
+     "explain": "Zdanie 2. Co roku mnożymy przez tę samą liczbę.",
+     "work": "$q=1{,}1$"
+    }
+   ],
+   "answer": "zdanie 1: fałsz; zdanie 2: prawda",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: fałsz; zdanie 2: prawda."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Mnożymy dwa razy przez $1{,}1$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Co roku mnożymy przez tę samą liczbę.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kwota rok po roku",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5000",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "·1,1",
+        "·1,1"
+       ],
+       "podpisy": [
+        "start",
+        "1. rok",
+        "2. rok"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skladany",
+    "ge-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "ge-suma": {
+   "name": "Suma ciągu geometrycznego (karta CKE)",
+   "tex": "S_n=a_1\\cdot\\frac{1-q^n}{1-q}\\quad(q\\ne1)",
+   "note": "w wykładniku stoi $n$, czyli liczba wyrazów. Gdy $q=1$, wszystkie wyrazy są równe i $S_n=n\\cdot a_1$"
+  },
+  "ge-n": {
+   "name": "Wyraz ciągu geometrycznego (karta CKE)",
+   "tex": "a_n=a_1\\cdot q^{n-1}",
+   "note": "startujesz od $a_1$ i mnożysz przez $q$ dokładnie $n-1$ razy"
+  },
+  "ge-def": {
+   "name": "Ciąg geometryczny: iloraz",
+   "tex": "q=\\frac{a_{n+1}}{a_n}",
+   "note": "zawsze mnożysz przez tę samą liczbę $q$. Iloraz to następny podzielony przez poprzedni"
+  },
+  "skladany": {
+   "name": "Procent składany (karta CKE)",
+   "tex": "K_n=K_0\\cdot\\left(1+\\frac{p}{100}\\right)^n",
+   "note": "$K_0$ to kwota na starcie, $p$ to procent na rok, $n$ to liczba lat"
+  }
+ }
+}

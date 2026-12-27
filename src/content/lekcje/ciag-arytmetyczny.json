@@ -1,0 +1,4723 @@
+{
+ "schemaVersion": 1,
+ "id": "ciagi-arytmetyczny",
+ "title": "Ciąg arytmetyczny: zawsze ten sam krok",
+ "module": {
+  "number": 6,
+  "title": "Ciągi"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VI.4) sprawdza, czy dany ciąg jest arytmetyczny lub geometryczny",
+  "VI.5) stosuje wzór na $n$-ty wyraz i na sumę $n$ początkowych wyrazów ciągu arytmetycznego",
+  "VI.7) wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Ciąg arytmetyczny jest prawie w każdym arkuszu. Często to 1 punkt: znajdź różnicę albo wyraz. W zadaniach za 2 i 3 punkty też zaczynasz od różnicy.",
+ "goals": [
+  "Rozpoznasz ciąg arytmetyczny.",
+  "Znajdziesz różnicę $r$.",
+  "Policzysz dowolny wyraz, na przykład setny.",
+  "Policzysz $r$ i $a_1$, gdy znasz dwa wyrazy."
+ ],
+ "sections": [
+  {
+   "id": "ten-sam-krok",
+   "title": "Zawsze ten sam krok",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-ten-sam-krok.svg",
+     "alt": "Cztery słupki 2, 4, 6, 8. Każdy wyższy o 2.",
+     "caption": "Pomarańczowy kawałek to krok. Zawsze taki sam."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zwykłe schody mają stopnie tej samej wysokości. Tak działa **ciąg arytmetyczny**: zawsze **dodajesz tę samą liczbę**.\n\n![Wyrazy 3, 7, 11, 15, 19 i strzałki plus 4.](/rysunki/ciagi/s-ciag-arytmetyczny-ten-1.svg \"Za każdym razem +4. To ciąg arytmetyczny.\")\n\nTa liczba to **różnica**. Oznaczamy ją literą $r$. Liczysz ją tak: **następny minus poprzedni**.\n\n$$\nr=a_2-a_1=7-3=4\n$$\n\n![Wyrazy 10, 7, 4, 1, minus 2 i strzałki minus 3.](/rysunki/ciagi/s-ciag-arytmetyczny-dol-1.svg \"Krok może iść w dół. Wtedy różnica jest ujemna: r = −3.\")\n\nŻeby sprawdzić, czy ciąg jest arytmetyczny, policz **wszystkie** kroki.\n\n![Wyrazy 1, 2, 4, 7 i strzałki plus 1, plus 2, plus 3.](/rysunki/ciagi/s-ciag-arytmetyczny-nie-1.svg \"Wystarczy jeden inny krok.\")",
+   "table": {
+    "headers": [
+     "Różnica",
+     "Ciąg"
+    ],
+    "rows": [
+     [
+      "$r>0$",
+      "rosnący"
+     ],
+     [
+      "$r<0$",
+      "malejący"
+     ],
+     [
+      "$r=0$",
+      "stały"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Jaka jest różnica?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi po cztery liczby. Ja mówię, czy to ciąg arytmetyczny i ile wynosi r. Dawaj też ciągi malejące i ułamki."
+    },
+    {
+     "label": "Schody z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 4 sytuacje z życia, w których co krok dodaje się to samo. Zapytaj, ile wynosi a₁ i r."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Ciąg arytmetyczny: zawsze **dodajesz** tę samą liczbę $r$. $r$ to **następny minus poprzedni**. Kolejność jest ważna."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Ile wynosi $r$ w ciągu $(12,\\ 7,\\ 2,\\ -3)$?",
+     "options": [
+      "$5$",
+      "$12$",
+      "$-5$",
+      "$-3$"
+     ],
+     "answer": 2,
+     "explanation": "Następny minus poprzedni: $7-12=-5$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Który ciąg jest arytmetyczny?",
+     "options": [
+      "$(1,\\ 2,\\ 4,\\ 8)$",
+      "$(1,\\ 4,\\ 7,\\ 10)$",
+      "$(1,\\ 4,\\ 9,\\ 16)$",
+      "$(5,\\ 6,\\ 8,\\ 11)$"
+     ],
+     "answer": 1,
+     "explanation": "Tylko tu wszystkie kroki są równe: $+3$."
+    },
+    {
+     "id": "q1-3",
+     "question": "Jaką liczbę wpiszesz na końcu?",
+     "sketch": {
+      "alt": "Kolejne wyrazy ciągu",
+      "panels": [
+       {
+        "type": "ciag",
+        "ciag": {
+         "wyrazy": [
+          "7",
+          "5",
+          "3",
+          "?"
+         ],
+         "skoki": [
+          "−2",
+          "−2",
+          "?"
+         ],
+         "podpisy": [
+          "a₁",
+          "a₂",
+          "a₃",
+          "a₄"
+         ]
+        },
+        "wyroznione": [
+         3
+        ]
+       }
+      ]
+     },
+     "options": [
+      "$1$",
+      "$3$",
+      "$0$",
+      "$-1$"
+     ],
+     "answer": 0,
+     "explanation": "Krok to $-2$, więc $3-2=1$."
+    }
+   ]
+  },
+  {
+   "id": "n-ty-wyraz",
+   "title": "Setny wyraz bez wypisywania stu liczb",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-n-ty-wyraz.svg",
+     "alt": "Pięć kółek z numerami i cztery łuki plus r między nimi.",
+     "caption": "Pięć słupków płotu, cztery przerwy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Płot ma $5$ słupków. Ile jest przerw? **Cztery.** Zawsze o jedną mniej.\n\nTak samo jest z krokami w ciągu.\n\n![Wyrazy od 3 do 19, kroki ponumerowane od 1 do 4.](/rysunki/ciagi/s-ciag-arytmetyczny-sk-1.svg \"Przed pierwszym wyrazem nie ma kroku.\")\n\nDlatego we wzorze stoi $n-1$, a nie $n$. Ten wzór jest na karcie:\n\n$$\na_n=a_1+(n-1)r\n$$\n\n![Wzór: a n równa się a 1 plus n minus 1 razy r.](/rysunki/ciagi/s-ciag-arytmetyczny-wz-1.svg \"Start i wszystkie kroki.\")\n\n![Start 3, różnica 4, setny wyraz to 399.](/rysunki/ciagi/s-ciag-arytmetyczny-sto-1.svg \"Setny wyraz w dwóch krokach.\")",
+   "table": {
+    "headers": [
+     "Szukasz",
+     "Ile kroków",
+     "Wzór"
+    ],
+    "rows": [
+     [
+      "$a_2$",
+      "$1$",
+      "$a_1+r$"
+     ],
+     [
+      "$a_5$",
+      "$4$",
+      "$a_1+4r$"
+     ],
+     [
+      "$a_{10}$",
+      "$9$",
+      "$a_1+9r$"
+     ],
+     [
+      "$a_{100}$",
+      "$99$",
+      "$a_1+99r$"
+     ]
+    ]
+   },
+   "widget": "ciag-schody",
+   "aiPrompts": [
+    {
+     "label": "Ile kroków?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi numer wyrazu, a ja mówię, ile kroków jest od pierwszego. Potem dorzuć a₁ i r i niech policzę wyraz."
+    },
+    {
+     "label": "Dlaczego n − 1",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi na przykładzie płotu albo pięter w bloku, dlaczego we wzorze jest n − 1, a nie n."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Do wyrazu nr $n$ jest $n-1$ kroków, czyli **o jeden mniej** niż numer. Do $a_{20}$ jest $19$ kroków."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Ile kroków $r$ jest od $a_1$ do $a_{12}$?",
+     "options": [
+      "$12$",
+      "$13$",
+      "$10$",
+      "$11$"
+     ],
+     "answer": 3,
+     "explanation": "O jeden mniej niż numer."
+    },
+    {
+     "id": "q2-2",
+     "question": "$a_1=5$ i $r=2$. Ile wynosi $a_{11}$?",
+     "options": [
+      "$27$",
+      "$25$",
+      "$22$",
+      "$20$"
+     ],
+     "answer": 1,
+     "explanation": "$5+10\\cdot2=25$."
+    },
+    {
+     "id": "q2-3",
+     "question": "$a_1=30$ i $r=-3$. Ile wynosi $a_{6}$?",
+     "options": [
+      "$12$",
+      "$15$",
+      "$45$",
+      "$18$"
+     ],
+     "answer": 1,
+     "explanation": "$30+5\\cdot(-3)=30-15=15$."
+    }
+   ]
+  },
+  {
+   "id": "dwa-wyrazy",
+   "title": "Znasz dwa wyrazy, szukasz różnicy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-dwa-wyrazy.svg",
+     "alt": "Przepis: odejmij wyrazy, odejmij numery, podziel.",
+     "caption": "Trzy kroki do różnicy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Wchodzisz z $2$. piętra na $5$. Pokonałeś $3$ piętra, bo $5-2=3$. Z wyrazami liczysz tak samo.\n\n![Znane wyrazy 8 i 14, między nimi trzy kroki plus r.](/rysunki/ciagi/s-ciag-arytmetyczny-dwa-1.svg \"Droga podzielona na kroki: 6:3 = 2.\")\n\n![Z wyrazów 8 i 14 wychodzi różnica 2 i pierwszy wyraz 6.](/rysunki/ciagi/s-ciag-arytmetyczny-lic-1.svg \"Najpierw droga, potem kroki, na końcu dzielenie.\")\n\nMożesz iść też od wyrazu, który znasz. Nie musisz wracać do $a_1$. Szukasz $a_9$? Od $a_5$ są $4$ kroki: $a_9=14+4\\cdot2=22$.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Jak",
+     "Przykład"
+    ],
+    "rows": [
+     [
+      "droga",
+      "dalszy wyraz minus bliższy",
+      "$14-8=6$"
+     ],
+     [
+      "kroki",
+      "dalszy numer minus bliższy",
+      "$5-2=3$"
+     ],
+     [
+      "różnica $r$",
+      "droga przez kroki",
+      "$6:3=2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Dwa wyrazy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwa wyrazy ciągu arytmetycznego, np. a₃ = 5 i a₇ = 21. Pytaj po kolei o drogę, liczbę kroków i r."
+    },
+    {
+     "label": "Z minusami",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 zadania na różnicę z dwóch wyrazów, w których pojawiają się liczby ujemne. Sprawdzaj, czy nie gubię znaku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "$r$ z dwóch wyrazów: **różnica wyrazów** podzielona przez **różnicę numerów**. Na przykład $r=\\frac{a_7-a_3}{7-3}$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$a_3=10$ i $a_7=30$. Ile wynosi $r$?",
+     "options": [
+      "$20$",
+      "$4$",
+      "$10$",
+      "$5$"
+     ],
+     "answer": 3,
+     "explanation": "Droga $20$, kroki $7-3=4$, więc $20:4=5$."
+    },
+    {
+     "id": "q3-2",
+     "question": "$a_4=9$ i $a_6=1$. Ile wynosi $r$?",
+     "options": [
+      "$4$",
+      "$-8$",
+      "$-4$",
+      "$-2$"
+     ],
+     "answer": 2,
+     "explanation": "$(1-9):2=-8:2=-4$. Ciąg maleje."
+    },
+    {
+     "id": "q3-3",
+     "question": "$a_5=20$ i $r=3$. Ile wynosi $a_7$?",
+     "options": [
+      "$23$",
+      "$26$",
+      "$41$",
+      "$38$"
+     ],
+     "answer": 1,
+     "explanation": "Od $a_5$ do $a_7$ są $2$ kroki: $20+2\\cdot3$."
+    }
+   ]
+  },
+  {
+   "id": "srodkowy-i-wzor",
+   "title": "Środkowy wyraz i wzór ogólny",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-srodkowy-i-wzor.svg",
+     "alt": "Oś z punktami 5, 9, 13. Dziewięć leży w połowie.",
+     "caption": "Do lewego i do prawego jest tak samo daleko."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Trzy wyrazy obok siebie.** Środkowy jest **średnią** sąsiadów. Dodaj ich i podziel przez $2$.\n\n![Trzy wyrazy 5, 9, 13. Środkowy to średnia skrajnych.](/rysunki/ciagi/s-ciag-arytmetyczny-sr-1.svg \"Środkowy stoi równo w połowie drogi.\")\n\nNa karcie wygląda to tak:\n\n$$\na_n=\\frac{a_{n-1}+a_{n+1}}{2}\n$$\n\n$a_{n-1}$ to lewy sąsiad, a $a_{n+1}$ to prawy.\n\n**Wzór ogólny ciągu arytmetycznego** zawsze ma postać: liczba razy $n$, plus liczba.\n\n![Z a1 równego 7 i r równego 4 wychodzi wzór 4n plus 3.](/rysunki/ciagi/s-ciag-arytmetyczny-zw-1.svg \"Przy n stoi różnica r.\")\n\nZobacz: przy $n$ stoi $4$, czyli $r$. Dlatego z gotowego wzoru $a_n=-3n+8$ od razu widzisz $r=-3$.",
+   "table": {
+    "headers": [
+     "Wzór",
+     "r",
+     "a_1"
+    ],
+    "rows": [
+     [
+      "$a_n=5n-2$",
+      "$5$",
+      "$3$"
+     ],
+     [
+      "$a_n=10-n$",
+      "$-1$",
+      "$9$"
+     ],
+     [
+      "$a_n=\\frac12n+1$",
+      "$\\frac12$",
+      "$\\frac32$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Środek dwóch liczb",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi dwie liczby, a ja mówię, jaka liczba stoi w środku, żeby powstał ciąg arytmetyczny. Dawaj też liczby ujemne."
+    },
+    {
+     "label": "Wzór ogólny",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi krok po kroku, jak z a₁ = 2 i r = 5 zrobić wzór a_n = 5n − 3. Potem daj mi dwa podobne do zrobienia."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "We wzorze $a_n=3n+5$ liczba przy $n$ to **różnica** $r=3$. Ale $5$ to **nie** $a_1$. Pierwszy wyraz to $3+5=8$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$a_3=6$ i $a_5=20$. Ile wynosi $a_4$?",
+     "options": [
+      "$13$",
+      "$14$",
+      "$26$",
+      "$7$"
+     ],
+     "answer": 0,
+     "explanation": "$(6+20):2=13$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$a_n=6n-10$. Ile wynosi $r$?",
+     "options": [
+      "$-10$",
+      "$-4$",
+      "$6$",
+      "$10$"
+     ],
+     "answer": 2,
+     "explanation": "Różnica stoi przy $n$."
+    },
+    {
+     "id": "q4-3",
+     "question": "$a_1=4$ i $r=3$. Jaki to wzór?",
+     "options": [
+      "$a_n=3n+4$",
+      "$a_n=4n+3$",
+      "$a_n=3n+1$",
+      "$a_n=3n+7$"
+     ],
+     "answer": 2,
+     "explanation": "$4+(n-1)\\cdot3=3n+1$. Sprawdź: $n=1$ daje $4$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: taksówka, kino i świeczka",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-ciekawostki.svg",
+     "alt": "Ceny 8, 11, 14, 17 złotych za kolejne kilometry.",
+     "caption": "Taksówka: każdy kilometr kosztuje tyle samo."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Gdy co chwilę **dochodzi tyle samo**, masz ciąg arytmetyczny.\n\n![Liczby foteli 20, 22, 24, 26 w kolejnych rzędach.](/rysunki/ciagi/s-ciag-arytmetyczny-kin-1.svg \"Sala kinowa: w każdym rzędzie o 2 fotele więcej.\")\n\nRząd $15$? Od pierwszego jest $14$ kroków: $20+14\\cdot2=48$ foteli.\n\n![Cztery coraz krótsze świece: 12, 9, 6 i 3 centymetry.](/rysunki/ciagi/s-ciag-arytmetyczny-swi-1.svg \"Świeca: co godzinę krótsza o 3 cm.\")\n\n**Kalendarz.** Wszystkie piątki w miesiącu też tworzą ciąg arytmetyczny. Na przykład $3,10,17,24,31$. Różnica to $7$.",
+   "aiPrompts": [
+    {
+     "label": "Zadania z życia",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Układaj mi krótkie zadania o oszczędzaniu, taksówce i rzędach krzeseł. Najpierw pytaj, ile wynosi a₁ i r, a potem o wynik."
+    },
+    {
+     "label": "Kalendarz",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj datę pierwszego poniedziałku miesiąca. Ja wypiszę wszystkie poniedziałki i powiem, jaka to różnica."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Świeca ma $20$ cm po pierwszej godzinie i co godzinę jest krótsza o $4$ cm. Ile wynosi $r$?",
+     "options": [
+      "$-4$",
+      "$4$",
+      "$20$",
+      "$5$"
+     ],
+     "answer": 0,
+     "explanation": "Długość maleje, więc różnica jest ujemna."
+    },
+    {
+     "id": "q5-2",
+     "question": "Pierwsza środa jest $2$. dnia miesiąca. Którego dnia jest trzecia środa?",
+     "options": [
+      "$9$.",
+      "$23$.",
+      "$14$.",
+      "$16$."
+     ],
+     "answer": 3,
+     "explanation": "$2+2\\cdot7=16$."
+    },
+    {
+     "id": "q5-3",
+     "question": "W pierwszym rzędzie jest $10$ krzeseł, w każdym następnym o $3$ więcej. Ile jest w piątym?",
+     "options": [
+      "$25$",
+      "$15$",
+      "$22$",
+      "$19$"
+     ],
+     "answer": 2,
+     "explanation": "$10+4\\cdot3=22$."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/ciagi/ciag-arytmetyczny-pulapki.svg",
+     "alt": "Wyrazy 2, 6, 10, 14 z krokiem plus 4.",
+     "caption": "Kilka liczb wypisanych z boku ratuje wynik."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 10 kroków. Dobrze: 9 kroków. Część 1 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-z1-1.svg \"Płot: 10 słupków, 9 przerw.\")![Źle: 10 kroków. Dobrze: 9 kroków. Część 2 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-z1-2.svg)\n\n![Źle: poprzedni minus następny. Dobrze: następny minus poprzedni. Część 1 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-z2-1.svg \"Ciąg: 9, 4, −1. On maleje.\")![Źle: poprzedni minus następny. Dobrze: następny minus poprzedni. Część 2 z 2.](/rysunki/ciagi/s-ciag-arytmetyczny-z2-2.svg)\n\n1. **$n$ zamiast $n-1$ kroków.**\n2. **Odejmowanie na odwrót.** Różnica to następny minus poprzedni.\n3. **Zgubiony minus.** Gdy $r=-3$, to $a_1+4\\cdot(-3)=a_1-12$.\n4. **Droga bez dzielenia.** $a_6-a_2$ to nie $r$. To $4r$.\n5. **Mylenie $a_1$ z liczbą na końcu wzoru.** W $a_n=3n+5$ pierwszy wyraz to $8$.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$a_{20}=a_1+20r$",
+      "$a_{20}=a_1+19r$",
+      "kroków jest o jeden mniej"
+     ],
+     [
+      "$a_3=4,a_7=16$, więc $r=12$",
+      "$r=12:4=3$",
+      "między nimi są $4$ kroki"
+     ],
+     [
+      "$5-3\\cdot4=8$",
+      "$5-3\\cdot4=-7$",
+      "najpierw mnożenie"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania o ciągu arytmetycznym z jednym błędem: n zamiast n − 1, zły znak r, brak dzielenia. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: ciąg arytmetyczny, różnica r, wzór na n-ty wyraz, różnica z dwóch wyrazów, środkowy wyraz jako średnia. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test 6 pytań: rozpoznaj ciąg, policz r, policz wyraz, r z dwóch wyrazów, środkowy wyraz, wzór ogólny."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Który zapis jest dobry?",
+     "options": [
+      "$a_8=a_1+8r$",
+      "$a_8=a_1+7r$",
+      "$a_8=8a_1$",
+      "$a_8=a_1\\cdot7r$"
+     ],
+     "answer": 1,
+     "explanation": "Do ósmego wyrazu jest $7$ kroków."
+    },
+    {
+     "id": "q6-2",
+     "question": "$a_2=3$ i $a_6=19$. Ile wynosi $r$?",
+     "options": [
+      "$16$",
+      "$8$",
+      "$3$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "$16:4=4$."
+    },
+    {
+     "id": "q6-3",
+     "question": "$a_n=2n+7$. Ile wynosi $a_1$?",
+     "options": [
+      "$7$",
+      "$2$",
+      "$14$",
+      "$9$"
+     ],
+     "answer": 3,
+     "explanation": "$2\\cdot1+7=9$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Czy to ciąg arytmetyczny?",
+   "problem": "Który z ciągów jest arytmetyczny?",
+   "steps": [
+    {
+     "explain": "W ciągu arytmetycznym zawsze dodajesz tę samą liczbę. Sprawdzamy odejmowaniem.",
+     "work": "$4-7=-3$, $1-4=-3$, $-2-1=-3$"
+    },
+    {
+     "explain": "Wszędzie wychodzi $-3$. W pozostałych ciągach wychodzą różne liczby.",
+     "work": "$(7,\\ 4,\\ 1,\\ -2)$"
+    }
+   ],
+   "answer": "$(7,\\ 4,\\ 1,\\ -2)$",
+   "sketch": {
+    "alt": "Sprawdź kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "skoki": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Dziesiąty wyraz",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=6$, a różnica to $r=3$. Oblicz $a_{10}$.",
+   "steps": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $10$ jest o jeden krok mniej niż numer.",
+     "work": "$10-1=9$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$9\\cdot 3=27$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{10}=6+27=33$"
+    }
+   ],
+   "answer": "$33$",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+3",
+        "+3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Różnica z dwóch wyrazów",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=9$ i $a_{9}=24$. Oblicz różnicę $r$ tego ciągu.",
+   "steps": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{9}$?",
+     "work": "$24-9=15$"
+    },
+    {
+     "explain": "Od numeru $4$ do numeru $9$ jest $5$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{15}{5}=3$"
+    }
+   ],
+   "answer": "$3$",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9",
+        "",
+        "",
+        "",
+        "",
+        "24"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Pierwszy wyraz",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=2$ i $a_{7}=14$. Oblicz pierwszy wyraz tego ciągu.",
+   "steps": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{3}$ do $a_{7}$?",
+     "work": "$14-2=12$"
+    },
+    {
+     "explain": "Od numeru $3$ do numeru $7$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{12}{4}=3$"
+    },
+    {
+     "explain": "Cofamy się od $a_{3}$ do $a_1$. To $2$ kroki wstecz, więc odejmujemy.",
+     "work": "$a_1=2-2\\cdot 3=-4$"
+    }
+   ],
+   "answer": "$-4$",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "",
+        "",
+        "",
+        "14"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Który to wyraz?",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=4$, a różnica to $r=5$. Którym wyrazem tego ciągu jest liczba $59$? Podaj numer $n$.",
+   "steps": [
+    {
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "work": "$59-4=55$"
+    },
+    {
+     "explain": "Dzielimy drogę na kroki po $5$.",
+     "work": "$55:5=11$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "work": "$n=11+1=12$"
+    }
+   ],
+   "answer": "$12$",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "9",
+        "…",
+        "59"
+       ],
+       "skoki": [
+        "+5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Środkowy wyraz",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{4}+a_{6}=36$. Oblicz $a_{5}$.",
+   "steps": [
+    {
+     "explain": "$a_{5}$ stoi dokładnie w środku między $a_{4}$ i $a_{6}$. Jest więc ich średnią.",
+     "work": "$a_{5}=\\frac{a_{4}+a_{6}}{2}$"
+    },
+    {
+     "explain": "Wstawiamy sumę i dzielimy na pół.",
+     "work": "$a_{5}=\\frac{36}{2}=18$"
+    }
+   ],
+   "answer": "$18$",
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "?",
+        "b"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Wzór ogólny",
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=9$, a różnica to $r=-2$. Wzór ogólny tego ciągu to",
+   "steps": [
+    {
+     "explain": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$.",
+     "work": "$a_n=9+(n-1)\\cdot (-2)$"
+    },
+    {
+     "explain": "Otwieramy nawias.",
+     "work": "$a_n=9-2n+2$"
+    },
+    {
+     "explain": "Zbieramy liczby bez $n$.",
+     "work": "$a_n=-2n+11$"
+    }
+   ],
+   "answer": "$a_n=-2n+11$",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "9",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "−2",
+        "−2",
+        "−2"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n",
+    "wzor-ogolny"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "W którym ciągu za każdym razem dodajesz tę samą liczbę? Wskaż ciąg arytmetyczny.",
+   "options": {
+    "A": "$(1,\\ 2,\\ 4,\\ 8)$",
+    "B": "$(-6,\\ -1,\\ 4,\\ 9)$",
+    "C": "$(3,\\ 5,\\ 8,\\ 12)$",
+    "D": "$(16,\\ 9,\\ 4,\\ 1)$"
+   },
+   "answer": "B",
+   "explanation": "W ciągu arytmetycznym zawsze dodajesz tę samą liczbę. Sprawdzamy odejmowaniem: $-1-(-6)=5$, $4-(-1)=5$, $9-4=5$. Wszędzie wychodzi $5$. W pozostałych ciągach wychodzą różne liczby: $(-6,\\ -1,\\ 4,\\ 9)$.",
+   "sketch": {
+    "alt": "Sprawdź kroki między wyrazami",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "skoki": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=2$, a różnica to $r=7$. Oblicz $a_{8}$.",
+   "answer": 51,
+   "answerLatex": "$51$",
+   "explanation": "Od pierwszego do wyrazu nr $8$ jest o jeden krok mniej niż numer: $8-1=7$ kroków. Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem: $7\\cdot 7=49$. Dodajemy to do pierwszego wyrazu: $a_{8}=2+49=51$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "2",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+7",
+        "+7",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=15$, a różnica to $r=-4$. Oblicz $a_{7}$.",
+   "options": {
+    "A": "$-9$",
+    "B": "$-13$",
+    "C": "$-5$",
+    "D": "$-24$"
+   },
+   "answer": "A",
+   "explanation": "Od pierwszego do wyrazu nr $7$ jest o jeden krok mniej niż numer: $7-1=6$ kroków. Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem: $6\\cdot (-4)=-24$. Dodajemy to do pierwszego wyrazu: $a_{7}=15-24=-9$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "15",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−4",
+        "−4",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=\\frac12$, a różnica to $r=\\frac12$. Oblicz $a_{21}$.",
+   "answer": 10.5,
+   "answerLatex": "$\\frac{21}{2}$",
+   "explanation": "Od pierwszego do wyrazu nr $21$ jest o jeden krok mniej niż numer: $21-1=20$ kroków. Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem: $20\\cdot \\frac12=10$. Dodajemy to do pierwszego wyrazu: $a_{21}=\\frac12+10=\\frac{21}{2}$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "0,5",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+0,5",
+        "+0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₂₁"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-4n+9$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest arytmetyczny. Oblicz jego różnicę $r$.",
+   "options": {
+    "A": "$9$",
+    "B": "$4$",
+    "C": "$5$",
+    "D": "$-4$"
+   },
+   "answer": "D",
+   "explanation": "Liczymy pierwszy wyraz: $a_1=5$. Liczymy drugi wyraz: $a_2=1$. Różnica to drugi minus pierwszy. To ta sama liczba, która stoi przy $n$: $r=1-5=-4$.",
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "r = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def",
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=-\\frac12n+\\frac32$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest arytmetyczny. Oblicz jego różnicę $r$.",
+   "options": {
+    "A": "$\\frac32$",
+    "B": "$\\frac12$",
+    "C": "$-\\frac12$",
+    "D": "$1$"
+   },
+   "answer": "C",
+   "explanation": "Liczymy pierwszy wyraz: $a_1=1$. Liczymy drugi wyraz: $a_2=\\frac12$. Różnica to drugi minus pierwszy. To ta sama liczba, która stoi przy $n$: $r=\\frac12-1=-\\frac12$.",
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "r = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def",
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{5}=-8$ i $a_{10}=-33$. Oblicz różnicę $r$ tego ciągu.",
+   "options": {
+    "A": "$-5$",
+    "B": "$5$",
+    "C": "$-25$",
+    "D": "$-\\frac{25}{6}$"
+   },
+   "answer": "A",
+   "explanation": "O ile zmienił się wyraz od $a_{5}$ do $a_{10}$? $-33-(-8)=-25$. Od numeru $5$ do numeru $10$ jest $5$ kroków. Dzielimy zmianę na równe kroki: $r=\\frac{-25}{5}=-5$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−8",
+        "",
+        "",
+        "",
+        "",
+        "−33"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=11$ i $a_{6}=3$. Oblicz różnicę $r$ tego ciągu.",
+   "answer": -2,
+   "answerLatex": "$-2$",
+   "explanation": "O ile zmienił się wyraz od $a_{2}$ do $a_{6}$? $3-11=-8$. Od numeru $2$ do numeru $6$ są $4$ kroki. Dzielimy zmianę na równe kroki: $r=\\frac{-8}{4}=-2$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "11",
+        "",
+        "",
+        "",
+        "3"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=1$ i $a_{10}=19$. Oblicz pierwszy wyraz tego ciągu.",
+   "answer": -8,
+   "answerLatex": "$-8$",
+   "explanation": "O ile zmienił się wyraz od $a_{4}$ do $a_{10}$? $19-1=18$. Od numeru $4$ do numeru $10$ jest $6$ kroków. Dzielimy zmianę na równe kroki: $r=\\frac{18}{6}=3$. Cofamy się od $a_{4}$ do $a_1$. To $3$ kroki wstecz, więc odejmujemy: $a_1=1-3\\cdot 3=-8$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "19"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=6$ i $a_{8}=26$. Oblicz $a_{11}$.",
+   "answer": 38,
+   "answerLatex": "$38$",
+   "explanation": "O ile zmienił się wyraz od $a_{3}$ do $a_{8}$? $26-6=20$. Od numeru $3$ do numeru $8$ jest $5$ kroków. Dzielimy zmianę na równe kroki: $r=\\frac{20}{5}=4$. Od $a_{8}$ idziemy $3$ kroki dalej, więc dodajemy: $a_{11}=26+3\\cdot 4=38$.",
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "6",
+        "",
+        "",
+        "",
+        "",
+        "26"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=3$, a różnica to $r=4$. Którym wyrazem tego ciągu jest liczba $47$? Podaj numer $n$.",
+   "options": {
+    "A": "$12$",
+    "B": "$11$",
+    "C": "$13$",
+    "D": "$14$"
+   },
+   "answer": "A",
+   "explanation": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby: $47-3=44$. Dzielimy drogę na kroki po $4$: $44:4=11$. Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem: $n=11+1=12$.",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "3",
+        "7",
+        "…",
+        "47"
+       ],
+       "skoki": [
+        "+4",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2017, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=50$, a różnica to $r=-6$. Którym wyrazem tego ciągu jest liczba $2$? Podaj numer $n$.",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby: $2-50=-48$. Dzielimy drogę na kroki po $-6$: $-48:(-6)=8$. Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem: $n=8+1=9$.",
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "50",
+        "44",
+        "…",
+        "2"
+       ],
+       "skoki": [
+        "−6",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{5}+a_{7}=46$. Oblicz $a_{6}$.",
+   "options": {
+    "A": "$46$",
+    "B": "$24$",
+    "C": "$23$",
+    "D": "$22$"
+   },
+   "answer": "C",
+   "explanation": "$a_{6}$ stoi dokładnie w środku między $a_{5}$ i $a_{7}$. Jest więc ich średnią: $a_{6}=\\frac{a_{5}+a_{7}}{2}$. Wstawiamy sumę i dzielimy na pół: $a_{6}=\\frac{46}{2}=23$.",
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "?",
+        "b"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2021, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{4}+a_{5}+a_{6}=27$. Oblicz $a_{5}$.",
+   "answer": 9,
+   "answerLatex": "$9$",
+   "explanation": "Lewy sąsiad jest o $r$ mniejszy, a prawy o $r$ większy. Razem to trzy razy środkowy: $a_{4}+a_{5}+a_{6}=3\\cdot a_{5}$. Dzielimy sumę przez $3$: $a_{5}=27:3=9$.",
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "z15",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=5$, a różnica to $r=6$. Wzór ogólny tego ciągu to",
+   "options": {
+    "A": "$a_n=6n+5$",
+    "B": "$a_n=6n-1$",
+    "C": "$a_n=5n+6$",
+    "D": "$a_n=6n+11$"
+   },
+   "answer": "B",
+   "explanation": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$: $a_n=5+(n-1)\\cdot 6$. Otwieramy nawias: $a_n=5+6n-6$. Zbieramy liczby bez $n$: $a_n=6n-1$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+6",
+        "+6",
+        "+6"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n",
+    "wzor-ogolny"
+   ]
+  },
+  {
+   "id": "z16",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W pierwszym rzędzie widowni jest $14$ miejsc, a w każdym następnym o $2$ miejsca więcej niż w poprzednim. Ile miejsc jest w rzędzie $12$?",
+   "answer": 36,
+   "answerLatex": "$36$",
+   "explanation": "W każdym rzędzie dochodzą $2$ miejsca. To ciąg arytmetyczny: $a_1=14$, $r=2$. Liczymy kroki od pierwszego: $12-1=11$. Do pierwszego dodajemy wszystkie kroki: $a_{12}=14+11\\cdot 2=36$.",
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "14",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+2",
+        "+2",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₂"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{1}=5$ i $a_{4}=17$. Oblicz różnicę $a_{20}-a_{15}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{1}$ do $a_{4}$?",
+     "work": "$17-5=12$"
+    },
+    {
+     "explain": "Od numeru $1$ do numeru $4$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{12}{3}=4$"
+    },
+    {
+     "explain": "Od $a_{15}$ do $a_{20}$ jest $5$ kroków. Nie musisz znać samych wyrazów.",
+     "work": "$a_{20}-a_{15}=5\\cdot 4=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{12}{3}=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{4}-a_{1}$?",
+     "explain": "O ile zmienił się wyraz od $a_{1}$ do $a_{4}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $1$ do numeru $4$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi $a_{20}-a_{15}$?",
+     "explain": "Od $a_{15}$ do $a_{20}$ jest $5$ kroków. Nie musisz znać samych wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "5",
+        "",
+        "",
+        "17"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2017, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=13$ i $a_{9}=-2$. Oblicz $a_{20}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{9}$?",
+     "work": "$-2-13=-15$"
+    },
+    {
+     "explain": "Od numeru $4$ do numeru $9$ jest $5$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-15}{5}=-3$"
+    },
+    {
+     "explain": "Od $a_{9}$ idziemy $11$ kroków dalej, więc dodajemy.",
+     "work": "$a_{20}=-2+11\\cdot (-3)=-35$"
+    }
+   ],
+   "answer": "$-35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{-15}{5}=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{9}-a_{4}$?",
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{9}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -15
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $4$ do numeru $9$ jest $5$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi $a_{20}$?",
+     "explain": "Od $a_{9}$ idziemy $11$ kroków dalej, więc dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -35
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "13",
+        "",
+        "",
+        "",
+        "",
+        "−2"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ]
+  },
+  {
+   "id": "z19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ola biega codziennie. Pierwszego dnia przebiegła $800$ m, a każdego następnego dnia o $150$ m więcej niż poprzedniego. Ile metrów przebiegła dziesiątego dnia?",
+   "solution": [
+    {
+     "explain": "Każdego dnia dochodzi $150$ m. To ciąg arytmetyczny.",
+     "work": "$a_1=800$, $r=150$"
+    },
+    {
+     "explain": "Liczymy kroki od pierwszego.",
+     "work": "$10-1=9$"
+    },
+    {
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "work": "$a_{10}=800+9\\cdot 150=2150$"
+    }
+   ],
+   "answer": "$2150$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $10-1=9$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $2150$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Każdego dnia dochodzi $150$ m. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 150
+    },
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Liczymy kroki od pierwszego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2150,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "800",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+150",
+        "+150",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-7$, a różnica to $r=5$. Oblicz $a_{13}$.",
+   "solution": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $13$ jest o jeden krok mniej niż numer.",
+     "work": "$13-1=12$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$12\\cdot 5=60$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{13}=-7+60=53$"
+    }
+   ],
+   "answer": "$53$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $12\\cdot 5=60$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $53$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Od pierwszego do wyrazu nr $13$ jest o jeden krok mniej niż numer.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile dodajemy w sumie?",
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 60
+    },
+    {
+     "question": "Ile wynosi $a_{13}$?",
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 53
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−7",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+5",
+        "+5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₃"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=40$, a różnica to $r=-3$. Oblicz $a_{16}$.",
+   "solution": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $16$ jest o jeden krok mniej niż numer.",
+     "work": "$16-1=15$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$15\\cdot (-3)=-45$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{16}=40-45=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $15\\cdot (-3)=-45$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Od pierwszego do wyrazu nr $16$ jest o jeden krok mniej niż numer.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile dodajemy w sumie?",
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -45
+    },
+    {
+     "question": "Ile wynosi $a_{16}$?",
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "40",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−3",
+        "−3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₆"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=\\frac32$, a różnica to $r=\\frac12$. Oblicz $a_{15}$.",
+   "solution": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $15$ jest o jeden krok mniej niż numer.",
+     "work": "$15-1=14$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$14\\cdot \\frac12=7$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{15}=\\frac32+7=\\frac{17}{2}$"
+    }
+   ],
+   "answer": "$\\frac{17}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $14\\cdot \\frac12=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{17}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Od pierwszego do wyrazu nr $15$ jest o jeden krok mniej niż numer.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile dodajemy w sumie?",
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wynosi $a_{15}$?",
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8.5
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1,5",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+0,5",
+        "+0,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=100$, a różnica to $r=-7$. Oblicz $a_{20}$.",
+   "solution": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $20$ jest o jeden krok mniej niż numer.",
+     "work": "$20-1=19$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$19\\cdot (-7)=-133$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{20}=100-133=-33$"
+    }
+   ],
+   "answer": "$-33$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $19\\cdot (-7)=-133$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-33$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Od pierwszego do wyrazu nr $20$ jest o jeden krok mniej niż numer.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 19
+    },
+    {
+     "question": "Ile dodajemy w sumie?",
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -133
+    },
+    {
+     "question": "Ile wynosi $a_{20}$?",
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -33
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "100",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−7",
+        "−7",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₂₀"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-20$, a różnica to $r=\\frac52$. Oblicz $a_{9}$.",
+   "solution": [
+    {
+     "explain": "Od pierwszego do wyrazu nr $9$ jest o jeden krok mniej niż numer.",
+     "work": "$9-1=8$ kroków"
+    },
+    {
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "work": "$8\\cdot \\frac52=20$"
+    },
+    {
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "work": "$a_{9}=-20+20=0$"
+    }
+   ],
+   "answer": "$0$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8\\cdot \\frac52=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $0$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Od pierwszego do wyrazu nr $9$ jest o jeden krok mniej niż numer.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile dodajemy w sumie?",
+     "explain": "Każdy krok to dodanie $r$. Liczymy wszystkie kroki razem.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi $a_{9}$?",
+     "explain": "Dodajemy to do pierwszego wyrazu.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−20",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+2,5",
+        "+2,5",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=-3$ i $a_{9}=18$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{2}$ do $a_{9}$?",
+     "work": "$18-(-3)=21$"
+    },
+    {
+     "explain": "Od numeru $2$ do numeru $9$ jest $7$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{21}{7}=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $18-(-3)=21$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{9}-a_{2}$?",
+     "explain": "O ile zmienił się wyraz od $a_{2}$ do $a_{9}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $2$ do numeru $9$ jest $7$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−3",
+        "…",
+        "18"
+       ],
+       "podpisy": [
+        "a₂",
+        "7 kroków",
+        "a₉"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: różnica ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{6}=40$ i $a_{14}=0$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{6}$ do $a_{14}$?",
+     "work": "$0-40=-40$"
+    },
+    {
+     "explain": "Od numeru $6$ do numeru $14$ jest $8$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-40}{8}=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $0-40=-40$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{14}-a_{6}$?",
+     "explain": "O ile zmienił się wyraz od $a_{6}$ do $a_{14}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -40
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $6$ do numeru $14$ jest $8$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "40",
+        "…",
+        "0"
+       ],
+       "podpisy": [
+        "a₆",
+        "8 kroków",
+        "a₁₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: różnica ciągu arytmetycznego z dwóch wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=-10$ i $a_{12}=-34$. Oblicz różnicę $r$ tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{12}$?",
+     "work": "$-34-(-10)=-24$"
+    },
+    {
+     "explain": "Od numeru $4$ do numeru $12$ jest $8$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-24}{8}=-3$"
+    }
+   ],
+   "answer": "$-3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $-34-(-10)=-24$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{12}-a_{4}$?",
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{12}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -24
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $4$ do numeru $12$ jest $8$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−10",
+        "…",
+        "−34"
+       ],
+       "podpisy": [
+        "a₄",
+        "8 kroków",
+        "a₁₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2022, zad. 14. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{5}=7$ i $a_{11}=25$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{5}$ do $a_{11}$?",
+     "work": "$25-7=18$"
+    },
+    {
+     "explain": "Od numeru $5$ do numeru $11$ jest $6$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{18}{6}=3$"
+    },
+    {
+     "explain": "Cofamy się od $a_{5}$ do $a_1$. To $4$ kroki wstecz, więc odejmujemy.",
+     "work": "$a_1=7-4\\cdot 3=-5$"
+    }
+   ],
+   "answer": "$-5$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{18}{6}=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-5$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{11}-a_{5}$?",
+     "explain": "O ile zmienił się wyraz od $a_{5}$ do $a_{11}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $5$ do numeru $11$ jest $6$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się od $a_{5}$ do $a_1$. To $4$ kroki wstecz, więc odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -5
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "7",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "25"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉",
+        "a₁₀",
+        "a₁₁"
+       ]
+      },
+      "wyroznione": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{4}=20$ i $a_{8}=8$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{8}$?",
+     "work": "$8-20=-12$"
+    },
+    {
+     "explain": "Od numeru $4$ do numeru $8$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-12}{4}=-3$"
+    },
+    {
+     "explain": "Cofamy się od $a_{4}$ do $a_1$. To $3$ kroki wstecz, więc odejmujemy.",
+     "work": "$a_1=20-3\\cdot (-3)=29$"
+    }
+   ],
+   "answer": "$29$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{-12}{4}=-3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $29$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{8}-a_{4}$?",
+     "explain": "O ile zmienił się wyraz od $a_{4}$ do $a_{8}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -12
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $4$ do numeru $8$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -3
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się od $a_{4}$ do $a_1$. To $3$ kroki wstecz, więc odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 29
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "",
+        "",
+        "",
+        "8"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{7}=-5$ i $a_{10}=4$. Oblicz pierwszy wyraz tego ciągu.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{7}$ do $a_{10}$?",
+     "work": "$4-(-5)=9$"
+    },
+    {
+     "explain": "Od numeru $7$ do numeru $10$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{9}{3}=3$"
+    },
+    {
+     "explain": "Cofamy się od $a_{7}$ do $a_1$. To $6$ kroków wstecz, więc odejmujemy.",
+     "work": "$a_1=-5-6\\cdot 3=-23$"
+    }
+   ],
+   "answer": "$-23$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{9}{3}=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-23$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{10}-a_{7}$?",
+     "explain": "O ile zmienił się wyraz od $a_{7}$ do $a_{10}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $7$ do numeru $10$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Cofamy się od $a_{7}$ do $a_1$. To $6$ kroków wstecz, więc odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -23
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−5",
+        "",
+        "",
+        "4"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₇",
+        "a₈",
+        "a₉",
+        "a₁₀"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: pierwszy wyraz ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=8$ i $a_{6}=23$. Oblicz $a_{12}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{3}$ do $a_{6}$?",
+     "work": "$23-8=15$"
+    },
+    {
+     "explain": "Od numeru $3$ do numeru $6$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{15}{3}=5$"
+    },
+    {
+     "explain": "Od $a_{6}$ idziemy $6$ kroków dalej, więc dodajemy.",
+     "work": "$a_{12}=23+6\\cdot 5=53$"
+    }
+   ],
+   "answer": "$53$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{15}{3}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $53$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{6}-a_{3}$?",
+     "explain": "O ile zmienił się wyraz od $a_{3}$ do $a_{6}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $3$ do numeru $6$ są $3$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $a_{12}$?",
+     "explain": "Od $a_{6}$ idziemy $6$ kroków dalej, więc dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 53
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "",
+        "",
+        "23"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{5}=30$ i $a_{9}=14$. Oblicz $a_{2}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{5}$ do $a_{9}$?",
+     "work": "$14-30=-16$"
+    },
+    {
+     "explain": "Od numeru $5$ do numeru $9$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-16}{4}=-4$"
+    },
+    {
+     "explain": "Od $a_{5}$ idziemy $3$ kroki wstecz, więc odejmujemy.",
+     "work": "$a_{2}=30-3\\cdot (-4)=42$"
+    }
+   ],
+   "answer": "$42$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{-16}{4}=-4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $42$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{9}-a_{5}$?",
+     "explain": "O ile zmienił się wyraz od $a_{5}$ do $a_{9}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -16
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $5$ do numeru $9$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi $a_{2}$?",
+     "explain": "Od $a_{5}$ idziemy $3$ kroki wstecz, więc odejmujemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 42
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "30",
+        "",
+        "",
+        "",
+        "14"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{6}=1$ i $a_{12}=13$. Oblicz $a_{30}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{6}$ do $a_{12}$?",
+     "work": "$13-1=12$"
+    },
+    {
+     "explain": "Od numeru $6$ do numeru $12$ jest $6$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{12}{6}=2$"
+    },
+    {
+     "explain": "Od $a_{12}$ idziemy $18$ kroków dalej, więc dodajemy.",
+     "work": "$a_{30}=13+18\\cdot 2=49$"
+    }
+   ],
+   "answer": "$49$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{12}{6}=2$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $49$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{12}-a_{6}$?",
+     "explain": "O ile zmienił się wyraz od $a_{6}$ do $a_{12}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $6$ do numeru $12$ jest $6$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_{30}$?",
+     "explain": "Od $a_{12}$ idziemy $18$ kroków dalej, więc dodajemy.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 49
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "13"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₆",
+        "a₇",
+        "a₈",
+        "a₉",
+        "a₁₀",
+        "a₁₁",
+        "a₁₂"
+       ]
+      },
+      "wyroznione": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa",
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wyraz ciągu arytmetycznego z dwóch innych. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=8$, a różnica to $r=3$. Którym wyrazem tego ciągu jest liczba $95$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "work": "$95-8=87$"
+    },
+    {
+     "explain": "Dzielimy drogę na kroki po $3$.",
+     "work": "$87:3=29$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "work": "$n=29+1=30$"
+    }
+   ],
+   "answer": "$30$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $87:3=29$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi droga od $8$ do $95$?",
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 87
+    },
+    {
+     "question": "Ile to kroków?",
+     "explain": "Dzielimy drogę na kroki po $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 29
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 30
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "8",
+        "11",
+        "…",
+        "95"
+       ],
+       "skoki": [
+        "+3",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na: matura maj 2017, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-15$, a różnica to $r=4$. Którym wyrazem tego ciągu jest liczba $65$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "work": "$65-(-15)=80$"
+    },
+    {
+     "explain": "Dzielimy drogę na kroki po $4$.",
+     "work": "$80:4=20$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "work": "$n=20+1=21$"
+    }
+   ],
+   "answer": "$21$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $80:4=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $21$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi droga od $-15$ do $65$?",
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Ile to kroków?",
+     "explain": "Dzielimy drogę na kroki po $4$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 21
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−15",
+        "−11",
+        "…",
+        "65"
+       ],
+       "skoki": [
+        "+4",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=200$, a różnica to $r=-8$. Którym wyrazem tego ciągu jest liczba $48$? Podaj numer $n$.",
+   "solution": [
+    {
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "work": "$48-200=-152$"
+    },
+    {
+     "explain": "Dzielimy drogę na kroki po $-8$.",
+     "work": "$-152:(-8)=19$"
+    },
+    {
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "work": "$n=19+1=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $-152:(-8)=19$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi droga od $200$ do $48$?",
+     "explain": "Sprawdzamy, jaka droga jest od $a_1$ do tej liczby.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -152
+    },
+    {
+     "question": "Ile to kroków?",
+     "explain": "Dzielimy drogę na kroki po $-8$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 19
+    },
+    {
+     "question": "Ile wynosi $n$?",
+     "explain": "Numer wyrazu jest o $1$ większy niż liczba kroków, bo pierwszy wyraz stoi przed pierwszym krokiem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Szukamy numeru wyrazu",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "200",
+        "192",
+        "…",
+        "48"
+       ],
+       "skoki": [
+        "−8",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "",
+        "n = ?"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: numer wyrazu ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{2}=4$ i $a_{6}=24$. Oblicz różnicę $a_{18}-a_{11}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{2}$ do $a_{6}$?",
+     "work": "$24-4=20$"
+    },
+    {
+     "explain": "Od numeru $2$ do numeru $6$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{20}{4}=5$"
+    },
+    {
+     "explain": "Od $a_{11}$ do $a_{18}$ jest $7$ kroków. Nie musisz znać samych wyrazów.",
+     "work": "$a_{18}-a_{11}=7\\cdot 5=35$"
+    }
+   ],
+   "answer": "$35$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{20}{4}=5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $35$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{6}-a_{2}$?",
+     "explain": "O ile zmienił się wyraz od $a_{2}$ do $a_{6}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $2$ do numeru $6$ są $4$ kroki. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi $a_{18}-a_{11}$?",
+     "explain": "Od $a_{11}$ do $a_{18}$ jest $7$ kroków. Nie musisz znać samych wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 35
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "4",
+        "",
+        "",
+        "",
+        "24"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₂",
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆"
+       ]
+      },
+      "wyroznione": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na: matura maj 2017, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Dane są wyrazy $a_{3}=50$ i $a_{8}=20$. Oblicz różnicę $a_{25}-a_{21}$.",
+   "solution": [
+    {
+     "explain": "O ile zmienił się wyraz od $a_{3}$ do $a_{8}$?",
+     "work": "$20-50=-30$"
+    },
+    {
+     "explain": "Od numeru $3$ do numeru $8$ jest $5$ kroków. Dzielimy zmianę na równe kroki.",
+     "work": "$r=\\frac{-30}{5}=-6$"
+    },
+    {
+     "explain": "Od $a_{21}$ do $a_{25}$ są $4$ kroki. Nie musisz znać samych wyrazów.",
+     "work": "$a_{25}-a_{21}=4\\cdot (-6)=-24$"
+    }
+   ],
+   "answer": "$-24$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $r=\\frac{-30}{5}=-6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $-24$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_{8}-a_{3}$?",
+     "explain": "O ile zmienił się wyraz od $a_{3}$ do $a_{8}$?",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -30
+    },
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Od numeru $3$ do numeru $8$ jest $5$ kroków. Dzielimy zmianę na równe kroki.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -6
+    },
+    {
+     "question": "Ile wynosi $a_{25}-a_{21}$?",
+     "explain": "Od $a_{21}$ do $a_{25}$ są $4$ kroki. Nie musisz znać samych wyrazów.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": -24
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa znane wyrazy i kroki między nimi",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "50",
+        "",
+        "",
+        "",
+        "",
+        "20"
+       ],
+       "skoki": [
+        "+r",
+        "+r",
+        "+r",
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₃",
+        "a₄",
+        "a₅",
+        "a₆",
+        "a₇",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-dwa"
+   ],
+   "note": "Wzorowane na typie zadania CKE: różnica dwóch wyrazów ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{7}+a_{9}=-14$. Oblicz $a_{8}$.",
+   "solution": [
+    {
+     "explain": "$a_{8}$ stoi dokładnie w środku między $a_{7}$ i $a_{9}$. Jest więc ich średnią.",
+     "work": "$a_{8}=\\frac{a_{7}+a_{9}}{2}$"
+    },
+    {
+     "explain": "Wstawiamy sumę i dzielimy na pół.",
+     "work": "$a_{8}=\\frac{-14}{2}=-7$"
+    }
+   ],
+   "answer": "$-7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{8}=\\frac{a_{7}+a_{9}}{2}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór na $a_{8}$ jest dobry?",
+     "explain": "$a_{8}$ stoi dokładnie w środku między $a_{7}$ i $a_{9}$. Jest więc ich średnią.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_{7}+a_{9}$"
+      },
+      {
+       "text": "$a_{9}-a_{7}$"
+      },
+      {
+       "text": "$\\frac{a_{7}+a_{9}}{2}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $a_{8}$?",
+     "explain": "Wstawiamy sumę i dzielimy na pół.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    }
+   ],
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "a",
+        "?",
+        "b"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₇",
+        "a₈",
+        "a₉"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2021, zad. 15. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{5}+a_{6}+a_{7}=48$. Oblicz $a_{6}$.",
+   "solution": [
+    {
+     "explain": "Lewy sąsiad jest o $r$ mniejszy, a prawy o $r$ większy. Razem to trzy razy środkowy.",
+     "work": "$a_{5}+a_{6}+a_{7}=3\\cdot a_{6}$"
+    },
+    {
+     "explain": "Dzielimy sumę przez $3$.",
+     "work": "$a_{6}=48:3=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{5}+a_{6}+a_{7}=3\\cdot a_{6}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy $a_{6}$ mieści się w tej sumie?",
+     "explain": "Lewy sąsiad jest o $r$ mniejszy, a prawy o $r$ większy. Razem to trzy razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_{6}$?",
+     "explain": "Dzielimy sumę przez $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₅",
+        "a₆",
+        "a₇"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ],
+   "note": "Wzorowane na: matura maj 2018, zad. 12. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Spełniony jest warunek $a_{9}+a_{10}+a_{11}=-21$. Oblicz $a_{10}$.",
+   "solution": [
+    {
+     "explain": "Lewy sąsiad jest o $r$ mniejszy, a prawy o $r$ większy. Razem to trzy razy środkowy.",
+     "work": "$a_{9}+a_{10}+a_{11}=3\\cdot a_{10}$"
+    },
+    {
+     "explain": "Dzielimy sumę przez $3$.",
+     "work": "$a_{10}=-21:3=-7$"
+    }
+   ],
+   "answer": "$-7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $a_{9}+a_{10}+a_{11}=3\\cdot a_{10}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $-7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile razy $a_{10}$ mieści się w tej sumie?",
+     "explain": "Lewy sąsiad jest o $r$ mniejszy, a prawy o $r$ większy. Razem to trzy razy środkowy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $a_{10}$?",
+     "explain": "Dzielimy sumę przez $3$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -7
+    }
+   ],
+   "sketch": {
+    "alt": "Trzy sąsiednie wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+r",
+        "+r"
+       ],
+       "podpisy": [
+        "a₉",
+        "a₁₀",
+        "a₁₁"
+       ]
+      },
+      "wyroznione": [
+       1
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-srodek"
+   ],
+   "note": "Wzorowane na typie zadania CKE: suma trzech kolejnych wyrazów. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-3$, a różnica to $r=8$. Wzór ogólny tego ciągu to",
+   "solution": [
+    {
+     "explain": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$.",
+     "work": "$a_n=-3+(n-1)\\cdot 8$"
+    },
+    {
+     "explain": "Otwieramy nawias.",
+     "work": "$a_n=-3+8n-8$"
+    },
+    {
+     "explain": "Zbieramy liczby bez $n$.",
+     "work": "$a_n=8n-11$"
+    }
+   ],
+   "answer": "$a_n=8n-11$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_n=-3+8n-8$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a_n=8n-11$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wstawiasz do wzoru?",
+     "explain": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-3+(n-1)\\cdot 8$"
+      },
+      {
+       "text": "$8+(n-1)\\cdot (-3)$"
+      },
+      {
+       "text": "$-3+n\\cdot 8$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka liczba stoi przy $n$?",
+     "explain": "Otwieramy nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zbieramy liczby bez $n$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_n=8n-11$"
+      },
+      {
+       "text": "$a_n=8n-3$"
+      },
+      {
+       "text": "$a_n=-3n+8$"
+      },
+      {
+       "text": "$a_n=8n+5$"
+      }
+     ],
+     "answer": 0
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−3",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+8",
+        "+8",
+        "+8"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór ogólny ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=20$, a różnica to $r=-5$. Wzór ogólny tego ciągu to",
+   "solution": [
+    {
+     "explain": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$.",
+     "work": "$a_n=20+(n-1)\\cdot (-5)$"
+    },
+    {
+     "explain": "Otwieramy nawias.",
+     "work": "$a_n=20-5n+5$"
+    },
+    {
+     "explain": "Zbieramy liczby bez $n$.",
+     "work": "$a_n=-5n+25$"
+    }
+   ],
+   "answer": "$a_n=-5n+25$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_n=20-5n+5$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $a_n=-5n+25$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Co wstawiasz do wzoru?",
+     "explain": "Bierzemy wzór z karty i wstawiamy $a_1$ oraz $r$.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-5+(n-1)\\cdot 20$"
+      },
+      {
+       "text": "$20+n\\cdot (-5)$"
+      },
+      {
+       "text": "$20+(n-1)\\cdot (-5)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka liczba stoi przy $n$?",
+     "explain": "Otwieramy nawias.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": -5
+    },
+    {
+     "question": "Jaki to wzór?",
+     "explain": "Zbieramy liczby bez $n$.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a_n=-5n+20$"
+      },
+      {
+       "text": "$a_n=-5n+25$"
+      },
+      {
+       "text": "$a_n=20n-5$"
+      },
+      {
+       "text": "$a_n=-5n+15$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "−5",
+        "−5",
+        "−5"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      },
+      "wyroznione": [
+       3
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wzór ogólny ciągu arytmetycznego. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 1,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=7n-11$ dla każdej liczby naturalnej $n\\ge1$. Ten ciąg jest arytmetyczny. Oblicz jego różnicę $r$.",
+   "solution": [
+    {
+     "explain": "Liczymy pierwszy wyraz.",
+     "work": "$a_1=-4$"
+    },
+    {
+     "explain": "Liczymy drugi wyraz.",
+     "work": "$a_2=3$"
+    },
+    {
+     "explain": "Różnica to drugi minus pierwszy. To ta sama liczba, która stoi przy $n$.",
+     "work": "$r=3-(-4)=7$"
+    }
+   ],
+   "answer": "$7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $a_2=3$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $a_1$?",
+     "explain": "Liczymy pierwszy wyraz.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -4
+    },
+    {
+     "question": "Ile wynosi $a_2$?",
+     "explain": "Liczymy drugi wyraz.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $r$?",
+     "explain": "Różnica to drugi minus pierwszy. To ta sama liczba, która stoi przy $n$.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "r = ?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: różnica ciągu ze wzoru ogólnego. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Tomek ma w skarbonce $35$ zł na koniec pierwszego tygodnia. Co tydzień dokłada $12$ zł. Ile złotych będzie w skarbonce na koniec $15$. tygodnia?",
+   "solution": [
+    {
+     "explain": "Co tydzień dochodzi $12$ zł. To ciąg arytmetyczny.",
+     "work": "$a_1=35$, $r=12$"
+    },
+    {
+     "explain": "Liczymy kroki od pierwszego.",
+     "work": "$15-1=14$"
+    },
+    {
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "work": "$a_{15}=35+14\\cdot 12=203$"
+    }
+   ],
+   "answer": "$203$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $15-1=14$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $203$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Co tydzień dochodzi $12$ zł. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Liczymy kroki od pierwszego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 203,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "35",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+12",
+        "+12",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₅"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ciąg arytmetyczny w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zbiornik się opróżnia. Po pierwszej minucie jest w nim $480$ litrów wody, a z każdą następną minutą o $25$ litrów mniej. Ile litrów wody jest po $14$ minutach?",
+   "solution": [
+    {
+     "explain": "Co minutę ubywa $25$ litrów, więc różnica jest ujemna. To ciąg arytmetyczny.",
+     "work": "$a_1=480$, $r=-25$"
+    },
+    {
+     "explain": "Liczymy kroki od pierwszego.",
+     "work": "$14-1=13$"
+    },
+    {
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "work": "$a_{14}=480+13\\cdot (-25)=155$"
+    }
+   ],
+   "answer": "$155$ l",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $14-1=13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $155$ l."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Co minutę ubywa $25$ litrów, więc różnica jest ujemna. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": -25
+    },
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Liczymy kroki od pierwszego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 155,
+     "suffix": "l"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "480",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "−25",
+        "−25",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₁₄"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ciąg arytmetyczny w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Najniższa belka stosu leży $20$ cm nad ziemią, a każda następna o $18$ cm wyżej niż poprzednia. Na jakiej wysokości leży ósma belka?",
+   "solution": [
+    {
+     "explain": "Każda belka jest o $18$ cm wyżej. To ciąg arytmetyczny.",
+     "work": "$a_1=20$, $r=18$"
+    },
+    {
+     "explain": "Liczymy kroki od pierwszego.",
+     "work": "$8-1=7$"
+    },
+    {
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "work": "$a_{8}=20+7\\cdot 18=146$"
+    }
+   ],
+   "answer": "$146$ cm",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $8-1=7$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $146$ cm."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi różnica $r$?",
+     "explain": "Każda belka jest o $18$ cm wyżej. To ciąg arytmetyczny.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile kroków trzeba zrobić?",
+     "explain": "Liczymy kroki od pierwszego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile wychodzi?",
+     "explain": "Do pierwszego dodajemy wszystkie kroki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 146,
+     "suffix": "cm"
+    }
+   ],
+   "sketch": {
+    "alt": "Pierwszy wyraz i ten sam krok",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "20",
+        "?",
+        "?",
+        "…",
+        "?"
+       ],
+       "skoki": [
+        "+18",
+        "+18",
+        "",
+        ""
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "",
+        "a₈"
+       ]
+      },
+      "wyroznione": [
+       4
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n"
+   ],
+   "note": "Wzorowane na typie zadania CKE: ciąg arytmetyczny w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Pierwszy wyraz to $a_1=-9$, a różnica to $r=4$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Ten ciąg jest rosnący.\n\n**Zdanie 2.** Szósty wyraz tego ciągu jest równy $15$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Patrzymy na znak różnicy.",
+     "work": "$r=4>0$"
+    },
+    {
+     "explain": "Zdanie 2. Do szóstego wyrazu jest $5$ kroków.",
+     "work": "$a_6=-9+5\\cdot4=11$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Patrzymy na znak różnicy.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Do szóstego wyrazu jest $5$ kroków.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "−9",
+        "?",
+        "?",
+        "?"
+       ],
+       "skoki": [
+        "+4",
+        "+4",
+        "+4"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-n",
+    "ar-def"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Ciąg $(a_n)$ jest określony wzorem $a_n=8-3n$ dla każdej liczby naturalnej $n\\ge1$. Oceń, czy zdania są prawdziwe.\n\n**Zdanie 1.** Ten ciąg jest arytmetyczny.\n\n**Zdanie 2.** Pierwszy wyraz tego ciągu jest równy $8$.",
+   "solution": [
+    {
+     "explain": "Zdanie 1. Różnica sąsiadów to zawsze ta sama liczba.",
+     "work": "$a_{n+1}-a_n=-3$"
+    },
+    {
+     "explain": "Zdanie 2. Wstawiamy $n=1$.",
+     "work": "$a_1=8-3=5$"
+    }
+   ],
+   "answer": "zdanie 1: prawda; zdanie 2: fałsz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: zdanie 1: prawda; zdanie 2: fałsz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Zdanie 1: prawda czy fałsz?",
+     "explain": "Zdanie 1. Różnica sąsiadów to zawsze ta sama liczba.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Zdanie 2: prawda czy fałsz?",
+     "explain": "Zdanie 2. Wstawiamy $n=1$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Prawda"
+      },
+      {
+       "text": "Fałsz"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Pierwsze wyrazy",
+    "panels": [
+     {
+      "type": "ciag",
+      "ciag": {
+       "wyrazy": [
+        "?",
+        "?",
+        "?",
+        "?"
+       ],
+       "podpisy": [
+        "a₁",
+        "a₂",
+        "a₃",
+        "a₄"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "ar-def",
+    "wzor-ogolny"
+   ],
+   "note": "Wzorowane na typie zadania CKE: prawda czy fałsz o ciągu. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "ar-def": {
+   "name": "Ciąg arytmetyczny: różnica",
+   "tex": "r=a_{n+1}-a_n",
+   "note": "zawsze dodajesz tę samą liczbę $r$. Różnica to następny minus poprzedni"
+  },
+  "ar-n": {
+   "name": "Wyraz ciągu arytmetycznego (karta CKE)",
+   "tex": "a_n=a_1+(n-1)r",
+   "note": "startujesz od $a_1$ i robisz $n-1$ kroków po $r$"
+  },
+  "ar-dwa": {
+   "name": "Kroki między dwoma wyrazami",
+   "tex": "a_m-a_k=(m-k)\\cdot r",
+   "note": "od wyrazu nr $k$ do wyrazu nr $m$ jest $m-k$ kroków po $r$"
+  },
+  "ar-srodek": {
+   "name": "Środkowy wyraz, arytmetyczny (karta CKE)",
+   "tex": "a_n=\\frac{a_{n-1}+a_{n+1}}{2}",
+   "note": "środkowy to średnia sąsiadów. Dla trzech liczb $(a,b,c)$: $2b=a+c$"
+  },
+  "wzor-ogolny": {
+   "name": "Wzór ogólny ciągu",
+   "tex": "a_n=\\ldots\\quad(n=1,2,3,\\ldots)",
+   "note": "$n$ to numer miejsca, a $a_n$ to liczba na tym miejscu. Zamiast każdego $n$ wstaw numer. $a_n=2n+1$: $a_5=2\\cdot5+1=11$"
+  }
+ }
+}
