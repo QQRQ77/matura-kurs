@@ -25,6 +25,7 @@ import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcho
 import { CiagKroki, CiagLancuch, CiagMaszynka, CiagMnoznik, CiagSchody, CiagSuma, CiagTrzy } from "./Ciagi";
 import { TrygCosinusy, TrygDrabina, TrygJedynka, TrygPole, TrygPolkole, TrygTablica, TrygTrojkat, TrygUpraszczanie } from "./Trygonometria";
 import { GeoOdleglosc, GeoOkrag, GeoPole, GeoProstopadle, GeoRownolegle, GeoSrodek, GeoSymetria } from "./Geometria";
+import { PlanCzworokaty, PlanKaty, PlanKatyOkrag, PlanPitagoras, PlanPole, PlanSkala, PlanSrodki, PlanStyczna, PlanTales, PlanWielokat, PlanWycinek } from "./Planimetria";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
 
 /** Interaktywne elementy, które lekcja może wstawić polem sections[].widget. */
@@ -122,6 +123,17 @@ export const WIDZETY: Record<string, ComponentType> = {
   "tryg-upraszczanie": TrygUpraszczanie,
   "tryg-pole": TrygPole,
   "tryg-cosinusy": TrygCosinusy,
+  "plan-katy": PlanKaty,
+  "plan-pitagoras": PlanPitagoras,
+  "plan-pole": PlanPole,
+  "plan-czworokaty": PlanCzworokaty,
+  "plan-wielokat": PlanWielokat,
+  "plan-wycinek": PlanWycinek,
+  "plan-styczna": PlanStyczna,
+  "plan-katy-okrag": PlanKatyOkrag,
+  "plan-tales": PlanTales,
+  "plan-skala": PlanSkala,
+  "plan-srodki": PlanSrodki,
   "geo-odleglosc": GeoOdleglosc,
   "geo-srodek": GeoSrodek,
   "geo-rownolegle": GeoRownolegle,

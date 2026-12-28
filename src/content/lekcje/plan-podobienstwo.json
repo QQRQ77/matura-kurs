@@ -1,0 +1,7051 @@
+{
+ "schemaVersion": 1,
+ "id": "planimetria-podobienstwo",
+ "title": "Trójkąty podobne i twierdzenie Talesa",
+ "module": {
+  "number": 8,
+  "title": "Planimetria"
+ },
+ "estimatedMinutes": 90,
+ "ckeRequirements": [
+  "VIII.8) korzysta z cech podobieństwa trójkątów",
+  "VIII.7) stosuje twierdzenie Talesa i twierdzenie o dwusiecznej kąta",
+  "VIII.12) przeprowadza dowody geometryczne"
+ ],
+ "examContext": "Podobieństwo jest w prawie każdym arkuszu. W maju 2023 były trójkąty prostokątne podobne, a w maju 2025 mały trójkąt schowany w trójkącie równoramiennym.",
+ "goals": [
+  "Znajdziesz skalę podobieństwa.",
+  "Sprawdzisz, czy trójkąty są podobne.",
+  "Policzysz brakujący bok.",
+  "Użyjesz twierdzenia Talesa."
+ ],
+ "sections": [
+  {
+   "id": "skala",
+   "title": "Zdjęcie i jego powiększenie",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-skala.svg",
+     "alt": "Mały i duży trójkąt o takich samych kątach.",
+     "caption": "Ten sam kształt, inny rozmiar."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Powiększasz zdjęcie w telefonie. Twarz jest większa, ale **wygląda tak samo**. Kąty się nie zmieniły. Wszystkie długości urosły tyle samo razy.\n\nTakie figury nazywamy **podobnymi**. Liczba „ile razy” to **skala** $k$.\n\n![Dwa trójkąty podobne w skali 2. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-sk-1.svg \"Każdy bok urósł dwa razy.\")![Dwa trójkąty podobne w skali 2. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-sk-2.svg)\n\nSkala mówi, przez co mnożyć.\n\n![Skala 3: bok 7 zmienia się w 21.](/rysunki/planimetria/s-plan-podobienstwo-ob-1.svg \"Do dużego mnożysz, do małego dzielisz.\")\n\nSkala $\\frac12$ oznacza pomniejszenie. Skala $1$: figury są takie same.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "skala",
+      "$k=\\frac{\\text{nowy bok}}{\\text{stary bok}}$",
+      "ile razy urosło"
+     ],
+     [
+      "nowy bok",
+      "stary bok $\\cdot\\,k$",
+      "mnożysz każdy bok przez to samo"
+     ],
+     [
+      "kąty",
+      "bez zmian",
+      "kształt zostaje ten sam"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Powiększ zdjęcie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi podobieństwo na zdjęciu powiększanym w telefonie."
+    },
+    {
+     "label": "Znajdź skalę",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi boki dwóch figur podobnych. Ja szukam skali i brakujących boków."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "W figurach podobnych **kąty są równe**, a boki mnożysz przez tę samą liczbę. Nigdy nie dodajesz!"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Bok $4$ zmienił się w $10$. Ile wynosi skala?",
+     "options": [
+      "$6$",
+      "$0{,}4$",
+      "$2{,}5$",
+      "$40$"
+     ],
+     "answer": 2,
+     "explanation": "$10:4=2{,}5$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Trójkąt ma kąt $50^\\circ$. Powiększono go $3$ razy. Ile ma teraz ten kąt?",
+     "options": [
+      "$150^\\circ$",
+      "$50^\\circ$",
+      "$53^\\circ$",
+      "$100^\\circ$"
+     ],
+     "answer": 1,
+     "explanation": "Kąty się nie zmieniają."
+    },
+    {
+     "id": "q1-3",
+     "question": "Zdjęcie $10$ na $15$ powiększasz tak, że krótszy bok ma $20$. Ile ma dłuższy?",
+     "options": [
+      "$30$",
+      "$25$",
+      "$45$",
+      "$35$"
+     ],
+     "answer": 0,
+     "explanation": "Skala $2$, więc $15\\cdot2=30$."
+    }
+   ]
+  },
+  {
+   "id": "cechy",
+   "title": "Skąd wiem, że są podobne?",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-cechy.svg",
+     "alt": "Dwa trójkąty z zaznaczonymi równymi kątami alfa i beta.",
+     "caption": "Dwa takie same kąty wystarczą."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Nie musisz mierzyć wszystkiego. Są krótkie testy.\n\n**Test kątów.** Dwa kąty takie same? Trójkąty są podobne. Tego testu użyjesz najczęściej.\n\n![Dwa trójkąty z kątami 50 i 60 stopni. Część 1 z 3.](/rysunki/planimetria/s-plan-podobienstwo-kk-1.svg \"Trzeci kąt też musi być taki sam.\")![Dwa trójkąty z kątami 50 i 60 stopni. Część 2 z 3.](/rysunki/planimetria/s-plan-podobienstwo-kk-2.svg)![Dwa trójkąty z kątami 50 i 60 stopni. Część 3 z 3.](/rysunki/planimetria/s-plan-podobienstwo-kk-3.svg)\n\n**Test boków.** Ustaw boki od najkrótszego do najdłuższego. Podziel parami. Trzy razy ta sama liczba? Podobne.\n\n![Trójkąty o bokach 4, 5, 6 i 6, 7,5, 9. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-bb-1.svg \"Najkrótszy z najkrótszym, najdłuższy z najdłuższym.\")![Trójkąty o bokach 4, 5, 6 i 6, 7,5, 9. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-bb-2.svg)\n\n**Test bok, kąt, bok.** Dwa boki rosną tyle samo razy, a kąt między nimi jest ten sam.\n\nGdzie szukać równych kątów? Kąty proste, kąt wspólny, kąty naprzeciw siebie, kąty przy prostych równoległych.",
+   "table": {
+    "headers": [
+     "Test",
+     "Co sprawdzasz"
+    ],
+    "rows": [
+     [
+      "kąt, kąt",
+      "dwa kąty takie same"
+     ],
+     [
+      "bok, bok, bok",
+      "trzy dzielenia dają tę samą liczbę"
+     ],
+     [
+      "bok, kąt, bok",
+      "dwa dzielenia i kąt **między** tymi bokami"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Podobne czy nie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi boki albo kąty dwóch trójkątów. Ja mówię, czy są podobne i który test to pokazuje."
+    },
+    {
+     "label": "Szukaj kątów",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Naucz mnie znajdować równe kąty w dwóch trójkątach na jednym rysunku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Kolejność liter coś znaczy. $ABC\\sim DEF$: bok $AB$ pasuje do $DE$, a $BC$ do $EF$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Trójkąt ma kąty $40^\\circ$ i $80^\\circ$. Który jest do niego podobny?",
+     "options": [
+      "z kątami $40^\\circ$ i $70^\\circ$",
+      "z kątami $50^\\circ$ i $80^\\circ$",
+      "z kątami $20^\\circ$ i $40^\\circ$",
+      "z kątami $80^\\circ$ i $60^\\circ$"
+     ],
+     "answer": 3,
+     "explanation": "Trzeci kąt pierwszego to $60^\\circ$. Drugi ma $80^\\circ$, $60^\\circ$ i $40^\\circ$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Boki: $3$, $4$, $5$. Który trójkąt jest podobny?",
+     "options": [
+      "$4$, $5$, $6$",
+      "$6$, $8$, $10$",
+      "$6$, $7$, $8$",
+      "$9$, $16$, $25$"
+     ],
+     "answer": 1,
+     "explanation": "Wszystkie boki razy $2$."
+    },
+    {
+     "id": "q2-3",
+     "question": "Dwa trójkąty prostokątne mają po jednym kącie $35^\\circ$. Czy są podobne?",
+     "options": [
+      "nie wiadomo",
+      "tak, bo mają dwa równe kąty",
+      "nie",
+      "tylko gdy mają równe boki"
+     ],
+     "answer": 1,
+     "explanation": "Równe są kąty $35^\\circ$ i $90^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "brakujacy-bok",
+   "title": "Brakujący bok w trzech krokach",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-brakujacy-bok.svg",
+     "alt": "Dopasuj boki, policz skalę, pomnóż bok przez skalę.",
+     "caption": "Ten sam przepis za każdym razem."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Trójkąty podobne często się chowają. Są dwa ulubione miejsca.\n\n**Mały w dużym.** Odcinek równoległy do boku odcina mały trójkąt podobny do całego.\n\n![Trójkąt z odcinkiem równoległym do podstawy. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-de-1.svg \"Mały trójkąt siedzi w dużym.\")![Trójkąt z odcinkiem równoległym do podstawy. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-de-2.svg)\n\nUważaj: do skali bierzesz **cały** bok dużego trójkąta, a nie sam dolny kawałek.\n\n**Motyl.** Dwa odcinki się krzyżują, a końce łączą proste równoległe.\n\n![Dwa odcinki przecinają się w punkcie O. Trójkąty są podobne. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-mo-1.svg \"Skrzydła motyla: kąty naprzeciw siebie są równe.\")![Dwa odcinki przecinają się w punkcie O. Trójkąty są podobne. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-mo-2.svg)",
+   "table": {
+    "headers": [
+     "Rysunek",
+     "Co jest podobne",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "odcinek równoległy do boku",
+      "mały trójkąt i cały duży",
+      "wspólny kąt i kąty przy równoległych"
+     ],
+     [
+      "motyl",
+      "dwa skrzydła",
+      "kąty naprzeciw siebie i przy równoległych"
+     ],
+     [
+      "wysokość z kąta prostego",
+      "trzy trójkąty",
+      "wszystkie mają te same kąty"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Mały w dużym",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Dawaj mi zadania z odcinkiem równoległym do boku trójkąta. Pilnuj, żebym brał cały bok."
+    },
+    {
+     "label": "Motyl",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi, dlaczego skrzydła motyla to trójkąty podobne."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Mały trójkąt porównuj z **całym** dużym. Gdy $BD=4$ i $DC=6$, cały bok ma $10$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$DE$ jest równoległy do $AC$. Ile ma $DE$?",
+     "sketch": {
+      "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 3, DC ma 6, AC ma 18.",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "C": [
+           18.0,
+           0.0
+          ],
+          "B": [
+           6.3,
+           8.1
+          ],
+          "D": [
+           10.2,
+           5.4
+          ],
+          "E": [
+           4.2,
+           5.4
+          ]
+         },
+         "pole": [
+          "A",
+          "C",
+          "B"
+         ],
+         "boki": [
+          {
+           "od": "B",
+           "do": "D",
+           "label": "3",
+           "color": "r"
+          },
+          {
+           "od": "D",
+           "do": "C",
+           "label": "6",
+           "color": "h"
+          },
+          {
+           "od": "E",
+           "do": "D",
+           "label": "?",
+           "color": "wynik"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "label": "18",
+           "color": "l"
+          }
+         ],
+         "nazwy": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$9$",
+      "$18$",
+      "$4$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "$BC=9$, skala $\\frac39=\\frac13$, więc $18:3=6$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Ile ma $CD$?",
+     "sketch": {
+      "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 5, AO ma 3, OD ma 6. Odcinek CD na dole jest równoległy do AB.",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "A": [
+           0.0,
+           0.0
+          ],
+          "B": [
+           5.0,
+           0.0
+          ],
+          "O": [
+           3.0,
+           -2.25
+          ],
+          "D": [
+           9.0,
+           -6.75
+          ],
+          "C": [
+           -1.0,
+           -6.75
+          ]
+         },
+         "boki": [
+          {
+           "od": "A",
+           "do": "B",
+           "label": "5",
+           "color": "h"
+          },
+          {
+           "od": "B",
+           "do": "C",
+           "color": "k"
+          },
+          {
+           "od": "A",
+           "do": "O",
+           "label": "3",
+           "color": "r"
+          },
+          {
+           "od": "O",
+           "do": "D",
+           "label": "6",
+           "color": "l"
+          },
+          {
+           "od": "C",
+           "do": "D",
+           "label": "?",
+           "color": "h"
+          }
+         ],
+         "nazwy": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "O"
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$8$",
+      "$2{,}5$",
+      "$10$",
+      "$20$"
+     ],
+     "answer": 2,
+     "explanation": "$k=\\frac{6}{3}=2$, więc $5\\cdot2=10$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$BD=5$, $DC=10$. Jaka jest skala małego trójkąta do dużego?",
+     "options": [
+      "$\\frac12$",
+      "$\\frac13$",
+      "$2$",
+      "$\\frac23$"
+     ],
+     "answer": 1,
+     "explanation": "Cały bok to $15$. $\\frac{5}{15}=\\frac13$."
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "title": "Twierdzenie Talesa",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-tales.svg",
+     "alt": "Kąt o wierzchołku O przecięty prostymi AC i BD.",
+     "caption": "Dwie proste równoległe tną ramiona kąta."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Dwie proste równoległe przecinają ramiona kąta. Jak szczeble drabiny, która się zwęża. Kawałki na jednym ramieniu mają się do siebie **tak samo** jak na drugim.\n\n![Kąt przecięty dwiema prostymi równoległymi. OA 4, AB 6, OC 6, CD 9. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-ta-1.svg \"Kawałek do kawałka, tak samo na obu ramionach.\")![Kąt przecięty dwiema prostymi równoległymi. OA 4, AB 6, OC 6, CD 9. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-ta-2.svg)\n\nPorównuj kawałki z tych samych miejsc: górny z górnym, dolny z dolnym.\n\n![Dwie listwy przecięte trzema równoległymi słupkami.](/rysunki/planimetria/s-plan-podobienstwo-drb-1.svg \"Płot na krzywej ziemi: 2 do 4 na górze, więc tak samo na dole.\")\n\nNajbezpieczniejszy zapis: szukaną liczbę $x$ wpisz **na górze** ułamka. Potem wystarczy jedno mnożenie.\n\nDługości samych prostych równoległych, czyli $AC$ i $BD$, licz z trójkątów podobnych. Tam bierzesz cały odcinek od $O$.",
+   "table": {
+    "headers": [
+     "Porównujesz",
+     "Równanie"
+    ],
+    "rows": [
+     [
+      "kawałki na ramionach",
+      "$\\frac{|CD|}{|OC|}=\\frac{|AB|}{|OA|}$"
+     ],
+     [
+      "odcinki równoległe",
+      "$\\frac{|BD|}{|AC|}=\\frac{|OB|}{|OA|}$"
+     ]
+    ]
+   },
+   "widget": "plan-tales",
+   "aiPrompts": [
+    {
+     "label": "Drabina",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wyjaśnij mi twierdzenie Talesa na zwężającej się drabinie."
+    },
+    {
+     "label": "Ułóż równanie",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi trzy odcinki do twierdzenia Talesa. Ja układam równanie i liczę czwarty."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Przy odcinkach **równoległych** licz od samego wierzchołka $O$: $OB$, a nie $AB$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Ile ma odcinek $CD$?",
+     "sketch": {
+      "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 3, AB ma 6. Na drugim OC ma 4.",
+      "panels": [
+       {
+        "type": "figura",
+        "figura": {
+         "pkt": {
+          "O": [
+           0.0,
+           0.0
+          ],
+          "A": [
+           2.4871,
+           1.6776
+          ],
+          "B": [
+           7.4613,
+           5.0327
+          ],
+          "C": [
+           4.0,
+           0.0
+          ],
+          "D": [
+           12.0,
+           0.0
+          ]
+         },
+         "boki": [
+          {
+           "od": "O",
+           "do": "B",
+           "color": "k"
+          },
+          {
+           "od": "O",
+           "do": "D",
+           "color": "k"
+          },
+          {
+           "od": "A",
+           "do": "C",
+           "color": "h"
+          },
+          {
+           "od": "B",
+           "do": "D",
+           "color": "h"
+          },
+          {
+           "od": "O",
+           "do": "A",
+           "label": "3",
+           "color": "r"
+          },
+          {
+           "od": "A",
+           "do": "B",
+           "label": "6",
+           "color": "r"
+          },
+          {
+           "od": "O",
+           "do": "C",
+           "label": "4",
+           "color": "l"
+          },
+          {
+           "od": "C",
+           "do": "D",
+           "label": "?",
+           "color": "l"
+          }
+         ],
+         "nazwy": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        }
+       }
+      ]
+     },
+     "options": [
+      "$8$",
+      "$2$",
+      "$7$",
+      "$12$"
+     ],
+     "answer": 0,
+     "explanation": "$\\frac{x}{4}=\\frac{6}{3}$, więc $x=8$."
+    },
+    {
+     "id": "q4-2",
+     "question": "$OA=2$, $AB=3$, $AC=4$. Ile ma $BD$?",
+     "options": [
+      "$6$",
+      "$5$",
+      "$10$",
+      "$12$"
+     ],
+     "answer": 2,
+     "explanation": "Od $O$: $OB=5$. $\\frac{BD}{4}=\\frac52$, więc $BD=10$."
+    },
+    {
+     "id": "q4-3",
+     "question": "Kiedy wolno użyć twierdzenia Talesa?",
+     "options": [
+      "zawsze",
+      "gdy kąt jest prosty",
+      "gdy proste są równoległe",
+      "gdy odcinki są równe"
+     ],
+     "answer": 2,
+     "explanation": "Równoległość to warunek konieczny."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Dodatek: jak zmierzyć drzewo?",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-ciekawostki.svg",
+     "alt": "Kij i drzewo z cieniami. Trójkąty są podobne.",
+     "caption": "Metrowy kij i drzewo rzucają podobne cienie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Tales** żył w Grecji ponad $2500$ lat temu. Podobno zmierzył piramidę kijem. Poczekał na słońce i porównał cienie.\n\nZrób to samo z drzewem. Kij ma $1$ m i cień $0{,}8$ m. Cień drzewa ma $4$ m. To $5$ razy więcej, więc drzewo ma $5$ m.\n\n**Mapa** to też podobieństwo. W skali $1:25\\,000$ jeden centymetr to $250$ m.\n\n![Skala mapy.](/rysunki/planimetria/s-plan-podobienstwo-mapa-1.svg \"Mapa 1 : 25 000: jeden centymetr to 250 metrów.\")\n\n**Palec i oko.** Zasłoń palcem Księżyc. Palec i Księżyc tworzą podobne trójkąty z twoim okiem.",
+   "aiPrompts": [
+    {
+     "label": "Zmierz drzewo",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pomóż mi zaplanować pomiar wysokości drzewa cieniem. Zapytaj mnie o wyniki i policz ze mną."
+    },
+    {
+     "label": "Mapa",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi skale map i odległości w centymetrach. Ja liczę kilometry."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Mapa ma skalę $1:50\\,000$. Ile metrów to $2$ cm?",
+     "options": [
+      "$1000$",
+      "$100$",
+      "$500$",
+      "$10\\,000$"
+     ],
+     "answer": 0,
+     "explanation": "$1$ cm to $500$ m, więc $2$ cm to $1000$ m."
+    },
+    {
+     "id": "q5-2",
+     "question": "Kij $2$ m ma cień $3$ m. Drzewo ma cień $12$ m. Jak wysokie jest drzewo?",
+     "options": [
+      "$18$ m",
+      "$11$ m",
+      "$6$ m",
+      "$8$ m"
+     ],
+     "answer": 3,
+     "explanation": "Cień jest $4$ razy dłuższy, więc $2\\cdot4=8$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Dlaczego cienie tworzą trójkąty podobne?",
+     "options": [
+      "przedmioty są równe",
+      "cienie są równe",
+      "słońce świeci pod tym samym kątem",
+      "ziemia jest zielona"
+     ],
+     "answer": 2,
+     "explanation": "Kąt słońca i kąt prosty są takie same."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/planimetria/plan-podobienstwo-pulapki.svg",
+     "alt": "Trójkąt z odcinkiem równoległym do podstawy.",
+     "caption": "Dwa trójkąty w jednym rysunku. Narysuj je osobno!"
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: 11. Dobrze: 12. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-z1-1.svg \"Boki 6 i 8. Pierwszy urósł do 9.\")![Źle: 11. Dobrze: 12. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-z1-2.svg)\n\n![Źle: 4 przez 6. Dobrze: 4 przez 10. Część 1 z 2.](/rysunki/planimetria/s-plan-podobienstwo-z2-1.svg \"BD = 4, DC = 6. Skala małego do dużego.\")![Źle: 4 przez 6. Dobrze: 4 przez 10. Część 2 z 2.](/rysunki/planimetria/s-plan-podobienstwo-z2-2.svg)\n\n1. **Dodawanie zamiast mnożenia.** Podobieństwo to „ile razy”.\n2. **Kawałek zamiast całego boku.** Narysuj oba trójkąty osobno.\n3. **Złe pary boków.** Dopasuj: naprzeciw równych kątów leżą odpowiadające boki.\n4. **Odwrócona skala.** Do większego mnożysz przez liczbę większą od $1$.\n5. **Tales bez równoległości.** Sprawdź, czy proste są równoległe.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$\\frac{x}{6}=\\frac{4}{8}$, więc $x=2$",
+      "$x=3$",
+      "$6\\cdot\\frac12=3$"
+     ],
+     [
+      "najkrótszy bok z najdłuższym",
+      "najkrótszy z najkrótszym",
+      "pary muszą pasować"
+     ],
+     [
+      "kąty rosną $k$ razy",
+      "kąty bez zmian",
+      "kształt jest ten sam"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań o trójkątach podobnych z jednym błędem. Ja go szukam."
+    },
+    {
+     "label": "Test końcowy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: figury podobne, skala, cechy podobieństwa trójkątów, twierdzenie Talesa. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi test: skala, cechy podobieństwa, mały trójkąt w dużym, motyl, Tales."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Boki $5$ i $7$. Pierwszy urósł do $15$. Do ilu urósł drugi?",
+     "options": [
+      "$17$",
+      "$21$",
+      "$35$",
+      "$14$"
+     ],
+     "answer": 1,
+     "explanation": "Skala $3$, więc $7\\cdot3=21$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Rozwiąż: $\\frac{x}{8}=\\frac{3}{4}$.",
+     "options": [
+      "$7$",
+      "$\\frac{32}{3}$",
+      "$24$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "$x=8\\cdot\\frac34=6$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Trójkąt ma skalę $\\frac12$ względem drugiego. Jaki jest?",
+     "options": [
+      "dwa razy większy",
+      "taki sam",
+      "o $2$ mniejszy",
+      "dwa razy mniejszy"
+     ],
+     "answer": 3,
+     "explanation": "Skala mniejsza od $1$ to pomniejszenie."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Brakujący bok",
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=4$ odpowiada bokowi $DE=6$. Bok $CA$ ma długość $8$ i odpowiada bokowi $FD$. Oblicz długość boku $FD$.",
+   "steps": [
+    {
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "work": "$k=\\frac{6}{4}=\\frac32$"
+    },
+    {
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "work": "$FD=8\\cdot \\frac32=12$"
+    }
+   ],
+   "answer": "$12$",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         4.0,
+         0.0
+        ],
+        "C": [
+         5.5,
+         5.8095
+        ],
+        "D": [
+         7.7,
+         0.0
+        ],
+        "E": [
+         13.7,
+         0.0
+        ],
+        "F": [
+         15.95,
+         8.7142
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "8",
+         "color": "l"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "label": "?",
+         "color": "l",
+         "strona": -1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Który trójkąt jest podobny?",
+   "problem": "Boki trójkąta mają długości $4$, $5$, $6$. Który trójkąt jest do niego podobny? Podano długości boków.",
+   "steps": [
+    {
+     "explain": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy.",
+     "work": "$6:4=\\frac32$"
+    },
+    {
+     "explain": "To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba.",
+     "work": "$\\frac{15}{2}:5=\\frac32$, $9:6=\\frac32$"
+    }
+   ],
+   "answer": "$6$, $\\frac{15}{2}$, $9$",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         3.75,
+         3.3072
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "5",
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Mały trójkąt w dużym",
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=6$, $DC=3$, $AC=12$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 6, DC ma 3, AC ma 12.](/rysunki/planimetria/w-dce9f03038.svg)\n\nOblicz długość odcinka $DE$.",
+   "steps": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=6+3=9$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "work": "$k=\\frac{6}{9}=\\frac23$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$12\\cdot \\frac23=8$"
+    }
+   ],
+   "answer": "$8$",
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 6, DC ma 3, AC ma 12.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         12.0,
+         0.0
+        ],
+        "B": [
+         4.2,
+         8.1
+        ],
+        "D": [
+         9.4,
+         2.7
+        ],
+        "E": [
+         1.4,
+         2.7
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "12",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Twierdzenie Talesa",
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=5$, $AB=10$, $OC=4$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 5, AB ma 10. Na drugim OC ma 4.](/rysunki/planimetria/w-6200ca08f3.svg)\n\nOblicz długość odcinka $CD$.",
+   "steps": [
+    {
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "work": "$\\frac{x}{4}=\\frac{10}{5}$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $4$.",
+     "work": "$x=4\\cdot \\frac{10}{5}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 5, AB ma 10. Na drugim OC ma 4.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         4.1452,
+         2.796
+        ],
+        "B": [
+         12.4356,
+         8.3879
+        ],
+        "C": [
+         4.0,
+         0.0
+        ],
+        "D": [
+         12.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "4",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Motyl",
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=5$, $OD=10$, $AB=4$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 4, AO ma 5, OD ma 10. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-076df042bc.svg)\n\nOblicz długość odcinka $CD$.",
+   "steps": [
+    {
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "work": "$k=\\frac{10}{5}=2$"
+    },
+    {
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "work": "$CD=4\\cdot 2=8$"
+    }
+   ],
+   "answer": "$8$",
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 4, AO ma 5, OD ma 10. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         4.0,
+         0.0
+        ],
+        "O": [
+         2.4,
+         -3.75
+        ],
+        "D": [
+         7.2,
+         -11.25
+        ],
+        "C": [
+         -0.8,
+         -11.25
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "10",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Cień drzewa",
+   "problem": "Kij o wysokości $1{,}5$ m rzuca cień długości $2$ m. W tym samym czasie drzewo rzuca cień długości $12$ m. Jak wysokie jest drzewo?",
+   "steps": [
+    {
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "work": "$k=12:2=6$"
+    },
+    {
+     "explain": "Mnożymy wysokość przez skalę.",
+     "work": "$1{,}5\\cdot 6=9$"
+    }
+   ],
+   "answer": "$9$ m",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "mały: wysokość 1,5, cień 2",
+       "duży: wysokość ?, cień 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Trójkąt schowany w trójkącie",
+   "problem": "W trójkącie równoramiennym $ABC$ boki $AC$ i $BC$ mają długość $9$, a bok $AB$ ma długość $6$. Na boku $BC$ leży taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\n![Trójkąt równoramienny ABC. Boki AC i BC mają po 9, bok AB ma 6. Punkt D leży na boku BC, narysowany jest odcinek AD.](/rysunki/planimetria/w-5c93b83aa3.svg)\n\nOblicz długość odcinka $BD$.",
+   "steps": [
+    {
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $6$.",
+     "work": "$k=\\frac{6}{9}$"
+    },
+    {
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "work": "$BD=6\\cdot \\frac{6}{9}=4$"
+    }
+   ],
+   "answer": "$4$",
+   "sketch": {
+    "alt": "Trójkąt równoramienny ABC. Boki AC i BC mają po 9, bok AB ma 6. Punkt D leży na boku BC, narysowany jest odcinek AD.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         3.0,
+         8.4853
+        ],
+        "D": [
+         4.6667,
+         3.7712
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "9",
+         "color": "l"
+        },
+        {
+         "od": "A",
+         "do": "D",
+         "label": "6",
+         "color": "wynik"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "label": "?",
+         "color": "r"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=3$ odpowiada bokowi $DE=12$. Bok $BC$ ma długość $7$ i odpowiada bokowi $EF$. Oblicz długość boku $EF$.",
+   "answer": 28,
+   "answerLatex": "$28$",
+   "explanation": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok: $k=\\frac{12}{3}=4$. Każdy bok mnożymy przez tę samą skalę: $EF=7\\cdot 4=28$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         3.0,
+         0.0
+        ],
+        "C": [
+         4.0,
+         6.9282
+        ],
+        "D": [
+         7.2,
+         0.0
+        ],
+        "E": [
+         19.2,
+         0.0
+        ],
+        "F": [
+         23.2,
+         27.7128
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "7",
+         "color": "r",
+         "strona": -1
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "label": "?",
+         "color": "r"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $BC=8$ odpowiada bokowi $EF=4$. Bok $CA$ ma długość $10$ i odpowiada bokowi $FD$. Oblicz długość boku $FD$.",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok: $k=\\frac{4}{8}=\\frac12$. Każdy bok mnożymy przez tę samą skalę: $FD=10\\cdot \\frac12=5$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         6.0,
+         8.0
+        ],
+        "D": [
+         7.44,
+         0.0
+        ],
+        "E": [
+         10.44,
+         0.0
+        ],
+        "F": [
+         10.44,
+         4.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "10",
+         "color": "l"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "label": "?",
+         "color": "l",
+         "strona": -1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ]
+  },
+  {
+   "id": "z3",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=10$ odpowiada bokowi $DE=12$. Bok $CA$ ma długość $15$ i odpowiada bokowi $FD$. Oblicz długość boku $FD$.",
+   "answer": 18,
+   "answerLatex": "$18$",
+   "explanation": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok: $k=\\frac{12}{10}=\\frac65$. Każdy bok mnożymy przez tę samą skalę: $FD=15\\cdot \\frac65=18$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         10.0,
+         0.0
+        ],
+        "C": [
+         9.05,
+         11.9623
+        ],
+        "D": [
+         13.52,
+         0.0
+        ],
+        "E": [
+         25.52,
+         0.0
+        ],
+        "F": [
+         24.38,
+         14.3548
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "15",
+         "color": "l"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "label": "?",
+         "color": "l",
+         "strona": -1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ]
+  },
+  {
+   "id": "z4",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Boki trójkąta mają długości $3$, $5$, $7$. Który trójkąt jest do niego podobny? Podano długości boków.",
+   "options": {
+    "A": "$5$, $7$, $9$",
+    "B": "$9$, $15$, $21$",
+    "C": "$6$, $8$, $10$",
+    "D": "$9$, $25$, $49$"
+   },
+   "answer": "B",
+   "explanation": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy: $9:3=3$. To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba: $15:5=3$, $21:7=3$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         7.0,
+         0.0
+        ],
+        "C": [
+         4.6429,
+         1.8558
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "7",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "5",
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Boki trójkąta mają długości $6$, $8$, $10$. Który trójkąt jest do niego podobny? Podano długości boków.",
+   "options": {
+    "A": "$9$, $12$, $15$",
+    "B": "$7$, $9$, $11$",
+    "C": "$8$, $10$, $12$",
+    "D": "$12$, $14$, $16$"
+   },
+   "answer": "A",
+   "explanation": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy: $9:6=\\frac32$. To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba: $12:8=\\frac32$, $15:10=\\frac32$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         10.0,
+         0.0
+        ],
+        "C": [
+         6.4,
+         4.8
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "8",
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=6$, $AB=9$, $OC=4$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 6, AB ma 9. Na drugim OC ma 4.](/rysunki/planimetria/w-0baaaeb696.svg)\n\nOblicz długość odcinka $CD$.",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo: $\\frac{x}{4}=\\frac{9}{6}$. Mnożymy obie strony przez $4$: $x=4\\cdot \\frac{9}{6}=6$.",
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 6, AB ma 9. Na drugim OC ma 4.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         4.9742,
+         3.3552
+        ],
+        "B": [
+         12.4356,
+         8.3879
+        ],
+        "C": [
+         4.0,
+         0.0
+        ],
+        "D": [
+         10.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "4",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ],
+   "note": "Wzorowane na: matura maj 2017 (formuła 2015), zad. 16. Dane i treść zmienione."
+  },
+  {
+   "id": "z7",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=8$, $AB=4$, $OC=10$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 8, AB ma 4. Na drugim OC ma 10.](/rysunki/planimetria/w-063085ee8a.svg)\n\nOblicz długość odcinka $OD$.",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo: $\\frac{x}{10}=\\frac{4}{8}$. Mnożymy obie strony przez $10$: $x=10\\cdot \\frac{4}{8}=5$. Cały odcinek $OD$ to $OC$ i $CD$ razem: $10+5=15$.",
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 8, AB ma 4. Na drugim OC ma 10.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         6.6323,
+         4.4735
+        ],
+        "B": [
+         9.9485,
+         6.7103
+        ],
+        "C": [
+         10.0,
+         0.0
+        ],
+        "D": [
+         15.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "10",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ]
+  },
+  {
+   "id": "z8",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=2$, $AB=7$, $OC=4$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 2, AB ma 7. Na drugim OC ma 4.](/rysunki/planimetria/w-f700a07f02.svg)\n\nOblicz długość odcinka $CD$.",
+   "options": {
+    "A": "$\\frac87$",
+    "B": "$9$",
+    "C": "$18$",
+    "D": "$14$"
+   },
+   "answer": "D",
+   "explanation": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo: $\\frac{x}{4}=\\frac{7}{2}$. Mnożymy obie strony przez $4$: $x=4\\cdot \\frac{7}{2}=14$.",
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 2, AB ma 7. Na drugim OC ma 4.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         1.6581,
+         1.1184
+        ],
+        "B": [
+         7.4613,
+         5.0327
+        ],
+        "C": [
+         4.0,
+         0.0
+        ],
+        "D": [
+         18.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "7",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "4",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ]
+  },
+  {
+   "id": "z9",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=8$, $DC=4$, $AC=21$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 8, DC ma 4, AC ma 21.](/rysunki/planimetria/w-b07345bf7c.svg)\n\nOblicz długość odcinka $DE$.",
+   "answer": 14,
+   "answerLatex": "$14$",
+   "explanation": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$: $BC=8+4=12$. Szukamy skali. Dzielimy bok małego przez ten sam bok dużego: $k=\\frac{8}{12}=\\frac23$. Mnożymy przez skalę: $21\\cdot \\frac23=14$.",
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 8, DC ma 4, AC ma 21.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         21.0,
+         0.0
+        ],
+        "B": [
+         7.35,
+         10.8
+        ],
+        "D": [
+         16.45,
+         3.6
+        ],
+        "E": [
+         2.45,
+         3.6
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "21",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ]
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=5$, $DC=15$, $DE=7$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 5, DC ma 15, DE ma 7.](/rysunki/planimetria/w-fd0858589b.svg)\n\nOblicz długość boku $AC$.",
+   "answer": 28,
+   "answerLatex": "$28$",
+   "explanation": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$: $BC=5+15=20$. Szukamy skali. Dzielimy bok dużego przez ten sam bok małego: $k=\\frac{20}{5}=4$. Mnożymy przez skalę: $7\\cdot 4=28$.",
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 5, DC ma 15, DE ma 7.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         28.0,
+         0.0
+        ],
+        "B": [
+         9.8,
+         18.0
+        ],
+        "D": [
+         14.35,
+         13.5
+        ],
+        "E": [
+         7.35,
+         13.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "15",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "7",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ]
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=3$, $DC=9$, $AC=24$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 3, DC ma 9, AC ma 24.](/rysunki/planimetria/w-b2bf9d69a0.svg)\n\nOblicz długość odcinka $DE$.",
+   "answer": 6,
+   "answerLatex": "$6$",
+   "explanation": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$: $BC=3+9=12$. Szukamy skali. Dzielimy bok małego przez ten sam bok dużego: $k=\\frac{3}{12}=\\frac14$. Mnożymy przez skalę: $24\\cdot \\frac14=6$.",
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 3, DC ma 9, AC ma 24.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         24.0,
+         0.0
+        ],
+        "B": [
+         8.4,
+         10.8
+        ],
+        "D": [
+         12.3,
+         8.1
+        ],
+        "E": [
+         6.3,
+         8.1
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "9",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "24",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na: matura maj 2024 (formuła 2015), zad. 22. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=6$, $OD=9$, $AB=10$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 10, AO ma 6, OD ma 9. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-f5a63eadd3.svg)\n\nOblicz długość odcinka $CD$.",
+   "answer": 15,
+   "answerLatex": "$15$",
+   "explanation": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$: $k=\\frac{9}{6}=\\frac32$. Mnożymy bok $AB$ przez skalę: $CD=10\\cdot \\frac32=15$.",
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 10, AO ma 6, OD ma 9. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         10.0,
+         0.0
+        ],
+        "O": [
+         6.0,
+         -4.5
+        ],
+        "D": [
+         15.0,
+         -11.25
+        ],
+        "C": [
+         0.0,
+         -11.25
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "9",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=8$, $OD=4$, $AB=10$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 10, AO ma 8, OD ma 4. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-858916db9a.svg)\n\nOblicz długość odcinka $CD$.",
+   "options": {
+    "A": "$20$",
+    "B": "$6$",
+    "C": "$5$",
+    "D": "$10$"
+   },
+   "answer": "C",
+   "explanation": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$: $k=\\frac{4}{8}=\\frac12$. Mnożymy bok $AB$ przez skalę: $CD=10\\cdot \\frac12=5$.",
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 10, AO ma 8, OD ma 4. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         10.0,
+         0.0
+        ],
+        "O": [
+         6.0,
+         -6.0
+        ],
+        "D": [
+         9.0,
+         -9.0
+        ],
+        "C": [
+         4.0,
+         -9.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "4",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 3,
+   "problem": "W trójkącie prostokątnym $ABC$ wysokość $CD$ poprowadzona z kąta prostego dzieli bok $AB$ na odcinki $AD=9$ i $DB=16$. Oblicz długość wysokości $CD$.",
+   "answer": 12,
+   "answerLatex": "$12$",
+   "explanation": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki: $\\frac{h}{9}=\\frac{16}{h}$. Mnożymy na krzyż: $h^2=9\\cdot 16=144$. Wyciągamy pierwiastek: $h=\\sqrt{144}=12$.",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         25.0,
+         0.0
+        ],
+        "C": [
+         9.0,
+         12.0
+        ],
+        "D": [
+         9.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "D",
+         "label": "9",
+         "color": "h"
+        },
+        {
+         "od": "D",
+         "do": "B",
+         "label": "16",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "wynik",
+         "dash": true
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "B",
+         "do": "A",
+         "prosty": true
+        },
+        {
+         "w": "D",
+         "od": "C",
+         "do": "B",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Człowiek o wzroście $1{,}8$ m rzuca cień długości $1{,}2$ m. Latarnia rzuca w tym samym czasie cień długości $6$ m. Jak wysoka jest latarnia?",
+   "answer": 9,
+   "answerLatex": "$9$ m",
+   "explanation": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień: $k=6:1{,}2=5$. Mnożymy wysokość przez skalę: $1{,}8\\cdot 5=9$.",
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "suffix": "m",
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "mały: wysokość 1,8, cień 1,2",
+       "duży: wysokość ?, cień 6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie równoramiennym $ABC$ boki $AC$ i $BC$ mają długość $10$, a bok $AB$ ma długość $4$. Na boku $BC$ leży taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\n![Trójkąt równoramienny ABC. Boki AC i BC mają po 10, bok AB ma 4. Punkt D leży na boku BC, narysowany jest odcinek AD.](/rysunki/planimetria/w-6004206055.svg)\n\nOblicz długość odcinka $BD$.",
+   "solution": [
+    {
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $4$.",
+     "work": "$k=\\frac{4}{10}$"
+    },
+    {
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "work": "$BD=4\\cdot \\frac{4}{10}=\\frac85$"
+    }
+   ],
+   "answer": "$\\frac85$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{4}{10}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac85$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala: ramię małego przez ramię dużego?",
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $4$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.4
+    },
+    {
+     "question": "Ile ma odcinek $BD$?",
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt równoramienny ABC. Boki AC i BC mają po 10, bok AB ma 4. Punkt D leży na boku BC, narysowany jest odcinek AD.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         4.0,
+         0.0
+        ],
+        "C": [
+         2.0,
+         9.798
+        ],
+        "D": [
+         3.68,
+         1.5677
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "10",
+         "color": "l"
+        },
+        {
+         "od": "A",
+         "do": "D",
+         "label": "4",
+         "color": "wynik"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "label": "?",
+         "color": "r"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Okrąg o środku $O$ ma promień $3$, a okrąg o środku $P$ ma promień $2$. Odcinek $OP$ ma długość $10$. Prosta $AB$ jest styczna do obu okręgów i przecina odcinek $OP$ w punkcie $C$ (zobacz rysunek).\n\n![Dwa okręgi o środkach O i P i promieniach 3 i 2. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.](/rysunki/planimetria/w-15208a90e2.svg)\n\nOblicz długość odcinka $OC$.",
+   "solution": [
+    {
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "work": "$\\frac{OC}{PC}=\\frac{3}{2}$"
+    },
+    {
+     "explain": "Odcinek $OP$ dzielimy na $3+2=5$ równych kawałków.",
+     "work": "$10:5=2$"
+    },
+    {
+     "explain": "$OC$ to $3$ kawałki.",
+     "work": "$3\\cdot 2=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{OC}{PC}=\\frac{3}{2}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $10:5=2$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak mają się do siebie $OC$ i $PC$?",
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jak $3$ do $2$"
+      },
+      {
+       "text": "jak $2$ do $3$"
+      },
+      {
+       "text": "są równe"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile ma jeden kawałek?",
+     "explain": "Odcinek $OP$ dzielimy na $3+2=5$ równych kawałków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Ile ma odcinek $OC$?",
+     "explain": "$OC$ to $3$ kawałki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa okręgi o środkach O i P i promieniach 3 i 2. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         10.0,
+         0.0
+        ],
+        "C": [
+         6.0,
+         0.0
+        ],
+        "A": [
+         1.5,
+         2.5981
+        ],
+        "B": [
+         9.0,
+         -1.7321
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "P",
+         "do": "B",
+         "label": "2",
+         "color": "l"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "k"
+        }
+       ],
+       "katy": [
+        {
+         "w": "A",
+         "od": "O",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "B",
+         "od": "P",
+         "do": "A",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C"
+       ],
+       "kola": [
+        {
+         "s": "O",
+         "r": 3,
+         "color": "r"
+        },
+        {
+         "s": "P",
+         "r": 2,
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "styczna"
+   ]
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie prostokątnym $ABC$ kąt prosty jest przy wierzchołku $C$. Z punktu $C$ poprowadzono wysokość $CD$ na bok $AB$. Wykaż, że trójkąty $ADC$ i $ACB$ są podobne.",
+   "solution": [
+    {
+     "explain": "Szukamy dwóch par równych kątów. Najpierw kąty proste.",
+     "work": "$|\\angle ADC|=90^\\circ=|\\angle ACB|$"
+    },
+    {
+     "explain": "Teraz kąt wspólny dla obu trójkątów.",
+     "work": "$|\\angle DAC|=|\\angle CAB|$"
+    },
+    {
+     "explain": "Dwie pary równych kątów wystarczą.",
+     "work": "cecha kąt, kąt"
+    }
+   ],
+   "answer": "Kąt przy $A$ jest wspólny, a kąty przy $D$ i $C$ są proste, więc trójkąty są podobne (kąt, kąt).",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $|\\angle ADC|=90^\\circ=|\\angle ACB|$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: Kąt przy $A$ jest wspólny, a kąty przy $D$ i $C$ są proste, więc trójkąty są podobne (kąt, kąt).."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Gdzie jest kąt prosty w trójkącie $ADC$?",
+     "explain": "Szukamy dwóch par równych kątów. Najpierw kąty proste.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "przy $A$"
+      },
+      {
+       "text": "przy $D$"
+      },
+      {
+       "text": "przy $C$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który kąt należy do obu trójkątów?",
+     "explain": "Teraz kąt wspólny dla obu trójkątów.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kąt przy $A$"
+      },
+      {
+       "text": "kąt przy $B$"
+      },
+      {
+       "text": "kąt przy $D$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaki jest wniosek?",
+     "explain": "Dwie pary równych kątów wystarczą.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Trójkąty mają równe boki, więc są przystające"
+      },
+      {
+       "text": "Trójkąty mają równe pola, więc są podobne"
+      },
+      {
+       "text": "Trójkąty mają po dwa równe kąty, więc są podobne"
+      }
+     ],
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Rysunek do dowodu",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         13.0,
+         0.0
+        ],
+        "C": [
+         4.0,
+         6.0
+        ],
+        "D": [
+         4.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "C",
+         "do": "D",
+         "color": "wynik",
+         "dash": true
+        }
+       ],
+       "katy": [
+        {
+         "w": "A",
+         "od": "C",
+         "do": "B",
+         "label": "α"
+        },
+        {
+         "w": "C",
+         "od": "B",
+         "do": "A",
+         "prosty": true
+        },
+        {
+         "w": "D",
+         "od": "C",
+         "do": "B",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy"
+   ],
+   "final": []
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=6$ odpowiada bokowi $DE=10$. Bok $BC$ ma długość $9$ i odpowiada bokowi $EF$. Oblicz długość boku $EF$.",
+   "solution": [
+    {
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "work": "$k=\\frac{10}{6}=\\frac53$"
+    },
+    {
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "work": "$EF=9\\cdot \\frac53=15$"
+    }
+   ],
+   "answer": "$15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{10}{6}=\\frac53$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.6666666666666667,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile ma szukany bok?",
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         8.25,
+         8.7142
+        ],
+        "D": [
+         11.77,
+         0.0
+        ],
+        "E": [
+         21.77,
+         0.0
+        ],
+        "F": [
+         25.52,
+         14.5237
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "9",
+         "color": "r",
+         "strona": -1
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "label": "?",
+         "color": "r"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: brakujący bok w trójkątach podobnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=8$ odpowiada bokowi $DE=6$. Bok $CA$ ma długość $14$ i odpowiada bokowi $FD$. Oblicz długość boku $FD$.",
+   "solution": [
+    {
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "work": "$k=\\frac{6}{8}=\\frac34$"
+    },
+    {
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "work": "$FD=14\\cdot \\frac34=\\frac{21}{2}$"
+    }
+   ],
+   "answer": "$\\frac{21}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{6}{8}=\\frac34$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{21}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.75
+    },
+    {
+     "question": "Ile ma szukany bok?",
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10.5
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         8.0,
+         0.0
+        ],
+        "C": [
+         10.0,
+         9.798
+        ],
+        "D": [
+         12.8,
+         0.0
+        ],
+        "E": [
+         18.8,
+         0.0
+        ],
+        "F": [
+         20.3,
+         7.3485
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "14",
+         "color": "l"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "label": "?",
+         "color": "l",
+         "strona": -1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: brakujący bok w trójkątach podobnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $AB=4$ odpowiada bokowi $DE=10$. Bok $BC$ ma długość $7$ i odpowiada bokowi $EF$. Oblicz długość boku $EF$.",
+   "solution": [
+    {
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "work": "$k=\\frac{10}{4}=\\frac52$"
+    },
+    {
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "work": "$EF=7\\cdot \\frac52=\\frac{35}{2}$"
+    }
+   ],
+   "answer": "$\\frac{35}{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{10}{4}=\\frac52$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac{35}{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2.5
+    },
+    {
+     "question": "Ile ma szukany bok?",
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 17.5
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         4.0,
+         0.0
+        ],
+        "C": [
+         6.0,
+         6.7082
+        ],
+        "D": [
+         9.36,
+         0.0
+        ],
+        "E": [
+         19.36,
+         0.0
+        ],
+        "F": [
+         24.36,
+         16.7705
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "7",
+         "color": "r",
+         "strona": -1
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "10",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "label": "?",
+         "color": "r"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: brakujący bok w trójkątach podobnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Trójkąty $ABC$ i $DEF$ są podobne. Bok $CA=15$ odpowiada bokowi $FD=10$. Bok $AB$ ma długość $9$ i odpowiada bokowi $DE$. Oblicz długość boku $DE$.",
+   "solution": [
+    {
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "work": "$k=\\frac{10}{15}=\\frac23$"
+    },
+    {
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "work": "$DE=9\\cdot \\frac23=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{10}{15}=\\frac23$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali: ile razy większy jest drugi trójkąt? Dzielimy bok przez ten sam bok.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.6666666666666666,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile ma szukany bok?",
+     "explain": "Każdy bok mnożymy przez tę samą skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         9.0,
+         0.0
+        ],
+        "C": [
+         9.0,
+         12.0
+        ],
+        "D": [
+         11.4,
+         0.0
+        ],
+        "E": [
+         17.4,
+         0.0
+        ],
+        "F": [
+         17.4,
+         8.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "color": "k"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "color": "k"
+        },
+        {
+         "od": "E",
+         "do": "F",
+         "color": "k"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "9",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "15",
+         "color": "l"
+        },
+        {
+         "od": "D",
+         "do": "E",
+         "label": "?",
+         "color": "h"
+        },
+        {
+         "od": "F",
+         "do": "D",
+         "label": "10",
+         "color": "l",
+         "strona": -1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "skala",
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: brakujący bok w trójkątach podobnych. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Boki trójkąta mają długości $2$, $5$, $6$. Który trójkąt jest do niego podobny? Podano długości boków.",
+   "solution": [
+    {
+     "explain": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy.",
+     "work": "$8:2=4$"
+    },
+    {
+     "explain": "To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba.",
+     "work": "$20:5=4$, $24:6=4$"
+    }
+   ],
+   "answer": "$8$, $20$, $24$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $8:2=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$, $20$, $24$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala dla najkrótszych boków w dobrej odpowiedzi?",
+     "explain": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Który trójkąt jest podobny?",
+     "explain": "To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$4$, $7$, $8$"
+      },
+      {
+       "text": "$4$, $25$, $26$"
+      },
+      {
+       "text": "$6$, $10$, $12$"
+      },
+      {
+       "text": "$8$, $20$, $24$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         4.75,
+         1.5612
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "5",
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąty podobne z długości boków. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Boki trójkąta mają długości $5$, $12$, $13$. Który trójkąt jest do niego podobny? Podano długości boków.",
+   "solution": [
+    {
+     "explain": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy.",
+     "work": "$10:5=2$"
+    },
+    {
+     "explain": "To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba.",
+     "work": "$24:12=2$, $26:13=2$"
+    }
+   ],
+   "answer": "$10$, $24$, $26$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $10:5=2$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$, $24$, $26$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala dla najkrótszych boków w dobrej odpowiedzi?",
+     "explain": "W trójkątach podobnych każdy bok rośnie tyle samo razy. Sprawdzamy dzieleniem najkrótszy bok przez najkrótszy.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Który trójkąt jest podobny?",
+     "explain": "To samo sprawdzamy dla dwóch pozostałych boków. Wszędzie ma wyjść ta sama liczba.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$6$, $13$, $14$"
+      },
+      {
+       "text": "$10$, $24$, $26$"
+      },
+      {
+       "text": "$7$, $24$, $25$"
+      },
+      {
+       "text": "$25$, $60$, $60$"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         13.0,
+         0.0
+        ],
+        "C": [
+         11.0769,
+         4.6154
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "13",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "12",
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąty podobne z długości boków. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=5$, $AB=8$, $OC=15$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 5, AB ma 8. Na drugim OC ma 15.](/rysunki/planimetria/w-6339bbf33c.svg)\n\nOblicz długość odcinka $CD$.",
+   "solution": [
+    {
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "work": "$\\frac{x}{15}=\\frac{8}{5}$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $15$.",
+     "work": "$x=15\\cdot \\frac{8}{5}=24$"
+    }
+   ],
+   "answer": "$24$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{x}{15}=\\frac{8}{5}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre dla $x=CD$?",
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{x}{15}=\\frac{5}{8}$"
+      },
+      {
+       "text": "$\\frac{x}{15}=\\frac{8}{5}$"
+      },
+      {
+       "text": "$x-15=8-5$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy obie strony przez $15$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 5, AB ma 8. Na drugim OC ma 15.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         4.1452,
+         2.796
+        ],
+        "B": [
+         10.7775,
+         7.2695
+        ],
+        "C": [
+         15.0,
+         0.0
+        ],
+        "D": [
+         39.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "5",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "15",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: twierdzenie Talesa. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=9$, $AB=6$, $OC=12$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 9, AB ma 6. Na drugim OC ma 12.](/rysunki/planimetria/w-8516ede844.svg)\n\nOblicz długość odcinka $CD$.",
+   "solution": [
+    {
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "work": "$\\frac{x}{12}=\\frac{6}{9}$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $12$.",
+     "work": "$x=12\\cdot \\frac{6}{9}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{x}{12}=\\frac{6}{9}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre dla $x=CD$?",
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{x}{12}=\\frac{9}{6}$"
+      },
+      {
+       "text": "$\\frac{x}{12}=\\frac{6}{9}$"
+      },
+      {
+       "text": "$x-12=6-9$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy obie strony przez $12$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 9, AB ma 6. Na drugim OC ma 12.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         7.4613,
+         5.0327
+        ],
+        "B": [
+         12.4356,
+         8.3879
+        ],
+        "C": [
+         12.0,
+         0.0
+        ],
+        "D": [
+         20.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "12",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: twierdzenie Talesa. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=12$, $AB=8$, $OC=9$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 12, AB ma 8. Na drugim OC ma 9.](/rysunki/planimetria/w-008576767e.svg)\n\nOblicz długość odcinka $OD$.",
+   "solution": [
+    {
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "work": "$\\frac{x}{9}=\\frac{8}{12}$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $9$.",
+     "work": "$x=9\\cdot \\frac{8}{12}=6$"
+    },
+    {
+     "explain": "Cały odcinek $OD$ to $OC$ i $CD$ razem.",
+     "work": "$9+6=15$"
+    }
+   ],
+   "answer": "$15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=9\\cdot \\frac{8}{12}=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre dla $x=CD$?",
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{x}{9}=\\frac{12}{8}$"
+      },
+      {
+       "text": "$\\frac{x}{9}=\\frac{8}{12}$"
+      },
+      {
+       "text": "$x-9=8-12$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy obie strony przez $9$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile ma odcinek $OD$?",
+     "explain": "Cały odcinek $OD$ to $OC$ i $CD$ razem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 12, AB ma 8. Na drugim OC ma 9.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         9.9485,
+         6.7103
+        ],
+        "B": [
+         16.5808,
+         11.1839
+        ],
+        "C": [
+         9.0,
+         0.0
+        ],
+        "D": [
+         15.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "12",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "8",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "9",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: twierdzenie Talesa. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Proste $AC$ i $BD$ są równoległe i przecinają ramiona kąta o wierzchołku $O$ (zobacz rysunek). Odcinki mają długości: $OA=4$, $AB=10$, $OC=6$.\n\n![Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 4, AB ma 10. Na drugim OC ma 6.](/rysunki/planimetria/w-0b024d59ed.svg)\n\nOblicz długość odcinka $OD$.",
+   "solution": [
+    {
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "work": "$\\frac{x}{6}=\\frac{10}{4}$"
+    },
+    {
+     "explain": "Mnożymy obie strony przez $6$.",
+     "work": "$x=6\\cdot \\frac{10}{4}=15$"
+    },
+    {
+     "explain": "Cały odcinek $OD$ to $OC$ i $CD$ razem.",
+     "work": "$6+15=21$"
+    }
+   ],
+   "answer": "$21$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $x=6\\cdot \\frac{10}{4}=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $21$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre dla $x=CD$?",
+     "explain": "Proste są równoległe, więc kawałki na obu ramionach mają się do siebie tak samo.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{x}{6}=\\frac{4}{10}$"
+      },
+      {
+       "text": "$x-6=10-4$"
+      },
+      {
+       "text": "$\\frac{x}{6}=\\frac{10}{4}$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy obie strony przez $6$.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile ma odcinek $OD$?",
+     "explain": "Cały odcinek $OD$ to $OC$ i $CD$ razem.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 21
+    }
+   ],
+   "sketch": {
+    "alt": "Kąt o wierzchołku O przecięty dwiema prostymi równoległymi AC i BD. Na jednym ramieniu OA ma 4, AB ma 10. Na drugim OC ma 6.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "A": [
+         3.3162,
+         2.2368
+        ],
+        "B": [
+         11.6065,
+         7.8287
+        ],
+        "C": [
+         6.0,
+         0.0
+        ],
+        "D": [
+         21.0,
+         0.0
+        ]
+       },
+       "boki": [
+        {
+         "od": "O",
+         "do": "B",
+         "color": "k"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "A",
+         "do": "B",
+         "label": "10",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "C",
+         "label": "6",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: twierdzenie Talesa. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=7$, $DC=14$, $AC=18$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 7, DC ma 14, AC ma 18.](/rysunki/planimetria/w-9dca15c826.svg)\n\nOblicz długość odcinka $DE$.",
+   "solution": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=7+14=21$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "work": "$k=\\frac{7}{21}=\\frac13$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$18\\cdot \\frac13=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{7}{21}=\\frac13$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ma cały bok $BC$?",
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 21
+    },
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.3333333333333333,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile ma szukany odcinek?",
+     "explain": "Mnożymy przez skalę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 7, DC ma 14, AC ma 18.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         18.0,
+         0.0
+        ],
+        "B": [
+         6.3,
+         18.9
+        ],
+        "D": [
+         10.2,
+         12.6
+        ],
+        "E": [
+         4.2,
+         12.6
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "7",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "14",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "18",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek równoległy do boku trójkąta. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=10$, $DC=15$, $AC=15$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 10, DC ma 15, AC ma 15.](/rysunki/planimetria/w-afc1ee363b.svg)\n\nOblicz długość odcinka $DE$.",
+   "solution": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=10+15=25$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "work": "$k=\\frac{10}{25}=\\frac25$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$15\\cdot \\frac25=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{10}{25}=\\frac25$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ma cały bok $BC$?",
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.4
+    },
+    {
+     "question": "Ile ma szukany odcinek?",
+     "explain": "Mnożymy przez skalę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 10, DC ma 15, AC ma 15.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         15.0,
+         0.0
+        ],
+        "B": [
+         5.25,
+         22.5
+        ],
+        "D": [
+         9.15,
+         13.5
+        ],
+        "E": [
+         3.15,
+         13.5
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "10",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "15",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "15",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek równoległy do boku trójkąta. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=6$, $DC=2$, $AC=20$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 6, DC ma 2, AC ma 20.](/rysunki/planimetria/w-6a32b3d821.svg)\n\nOblicz długość odcinka $DE$.",
+   "solution": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=6+2=8$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "work": "$k=\\frac{6}{8}=\\frac34$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$20\\cdot \\frac34=15$"
+    }
+   ],
+   "answer": "$15$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{6}{8}=\\frac34$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ma cały bok $BC$?",
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali. Dzielimy bok małego przez ten sam bok dużego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 0.75
+    },
+    {
+     "question": "Ile ma szukany odcinek?",
+     "explain": "Mnożymy przez skalę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 15
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 6, DC ma 2, AC ma 20.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         20.0,
+         0.0
+        ],
+        "B": [
+         7.0,
+         7.2
+        ],
+        "D": [
+         16.75,
+         1.8
+        ],
+        "E": [
+         1.75,
+         1.8
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "6",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "?",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "20",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek równoległy do boku trójkąta. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=4$, $DC=2$, $DE=18$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 4, DC ma 2, DE ma 18.](/rysunki/planimetria/w-6d7f2ad071.svg)\n\nOblicz długość boku $AC$.",
+   "solution": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=4+2=6$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok dużego przez ten sam bok małego.",
+     "work": "$k=\\frac{6}{4}=\\frac32$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$18\\cdot \\frac32=27$"
+    }
+   ],
+   "answer": "$27$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{6}{4}=\\frac32$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $27$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ma cały bok $BC$?",
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali. Dzielimy bok dużego przez ten sam bok małego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.5
+    },
+    {
+     "question": "Ile ma szukany odcinek?",
+     "explain": "Mnożymy przez skalę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 27
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 4, DC ma 2, DE ma 18.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         27.0,
+         0.0
+        ],
+        "B": [
+         9.45,
+         5.4
+        ],
+        "D": [
+         21.15,
+         1.8
+        ],
+        "E": [
+         3.15,
+         1.8
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "18",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek równoległy do boku trójkąta. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "W trójkącie $ABC$ punkt $D$ leży na boku $BC$, a punkt $E$ na boku $AB$. Odcinek $DE$ jest równoległy do boku $AC$ (zobacz rysunek). Odcinki mają długości: $BD=9$, $DC=3$, $DE=12$.\n\n![Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 9, DC ma 3, DE ma 12.](/rysunki/planimetria/w-5dd196aba0.svg)\n\nOblicz długość boku $AC$.",
+   "solution": [
+    {
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "work": "$BC=9+3=12$"
+    },
+    {
+     "explain": "Szukamy skali. Dzielimy bok dużego przez ten sam bok małego.",
+     "work": "$k=\\frac{12}{9}=\\frac43$"
+    },
+    {
+     "explain": "Mnożymy przez skalę.",
+     "work": "$12\\cdot \\frac43=16$"
+    }
+   ],
+   "answer": "$16$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{12}{9}=\\frac43$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $16$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ma cały bok $BC$?",
+     "explain": "Mały trójkąt $EBD$ jest podobny do dużego $ABC$. Liczymy **cały** bok $BC$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Szukamy skali. Dzielimy bok dużego przez ten sam bok małego.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.3333333333333333,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile ma szukany odcinek?",
+     "explain": "Mnożymy przez skalę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 16
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt ABC. Odcinek DE jest równoległy do AC. BD ma 9, DC ma 3, DE ma 12.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "C": [
+         16.0,
+         0.0
+        ],
+        "B": [
+         5.6,
+         10.8
+        ],
+        "D": [
+         13.4,
+         2.7
+        ],
+        "E": [
+         1.4,
+         2.7
+        ]
+       },
+       "pole": [
+        "A",
+        "C",
+        "B"
+       ],
+       "boki": [
+        {
+         "od": "B",
+         "do": "D",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "D",
+         "do": "C",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "E",
+         "do": "D",
+         "label": "12",
+         "color": "wynik"
+        },
+        {
+         "od": "A",
+         "do": "C",
+         "label": "?",
+         "color": "l"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala",
+    "tales"
+   ],
+   "note": "Wzorowane na typie zadania CKE: odcinek równoległy do boku trójkąta. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=3$, $OD=12$, $AB=5$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 5, AO ma 3, OD ma 12. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-fa23cdc772.svg)\n\nOblicz długość odcinka $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "work": "$k=\\frac{12}{3}=4$"
+    },
+    {
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "work": "$CD=5\\cdot 4=20$"
+    }
+   ],
+   "answer": "$20$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{12}{3}=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    }
+   ],
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 5, AO ma 3, OD ma 12. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         5.0,
+         0.0
+        ],
+        "O": [
+         3.0,
+         -2.25
+        ],
+        "D": [
+         15.0,
+         -11.25
+        ],
+        "C": [
+         -5.0,
+         -11.25
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "5",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "3",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "12",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąty podobne przy przecinających się odcinkach. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=10$, $OD=15$, $AB=8$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 8, AO ma 10, OD ma 15. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-20ff6f8713.svg)\n\nOblicz długość odcinka $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "work": "$k=\\frac{15}{10}=\\frac32$"
+    },
+    {
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "work": "$CD=8\\cdot \\frac32=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{15}{10}=\\frac32$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.5
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 8, AO ma 10, OD ma 15. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         8.0,
+         0.0
+        ],
+        "O": [
+         4.8,
+         -7.5
+        ],
+        "D": [
+         12.0,
+         -18.75
+        ],
+        "C": [
+         -0.0,
+         -18.75
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "8",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "10",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "15",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąty podobne przy przecinających się odcinkach. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$, a odcinki $AB$ i $CD$ są równoległe (zobacz rysunek). Odcinki mają długości: $AO=9$, $OD=6$, $AB=12$.\n\n![Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 12, AO ma 9, OD ma 6. Odcinek CD na dole jest równoległy do AB.](/rysunki/planimetria/w-c854f35442.svg)\n\nOblicz długość odcinka $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "work": "$k=\\frac{6}{9}=\\frac23$"
+    },
+    {
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "work": "$CD=12\\cdot \\frac23=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{6}{9}=\\frac23$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Trójkąty $ABO$ i $DCO$ mają takie same kąty. Są podobne, jak dwa skrzydła motyla. Bokowi $AO$ odpowiada bok $OD$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.6666666666666666,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile ma odcinek $CD$?",
+     "explain": "Mnożymy bok $AB$ przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Odcinki AD i BC przecinają się w punkcie O. Odcinek AB u góry ma 12, AO ma 9, OD ma 6. Odcinek CD na dole jest równoległy do AB.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         12.0,
+         0.0
+        ],
+        "O": [
+         7.2,
+         -6.75
+        ],
+        "D": [
+         12.0,
+         -11.25
+        ],
+        "C": [
+         4.0,
+         -11.25
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "12",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "label": "9",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "label": "6",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: trójkąty podobne przy przecinających się odcinkach. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie prostokątnym $ABC$ wysokość $CD$ poprowadzona z kąta prostego dzieli bok $AB$ na odcinki $AD=4$ i $DB=16$. Oblicz długość wysokości $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "work": "$\\frac{h}{4}=\\frac{16}{h}$"
+    },
+    {
+     "explain": "Mnożymy na krzyż.",
+     "work": "$h^2=4\\cdot 16=64$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$h=\\sqrt{64}=8$"
+    }
+   ],
+   "answer": "$8$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $h^2=4\\cdot 16=64$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{h}{4}=\\frac{h}{16}$"
+      },
+      {
+       "text": "$\\frac{h}{4}=\\frac{16}{h}$"
+      },
+      {
+       "text": "$h=4+16$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $h^2$?",
+     "explain": "Mnożymy na krzyż.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 64
+    },
+    {
+     "question": "Ile wynosi wysokość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         20.0,
+         0.0
+        ],
+        "C": [
+         4.0,
+         8.0
+        ],
+        "D": [
+         4.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "D",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "D",
+         "do": "B",
+         "label": "16",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "wynik",
+         "dash": true
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "B",
+         "do": "A",
+         "prosty": true
+        },
+        {
+         "w": "D",
+         "od": "C",
+         "do": "B",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wysokość z kąta prostego. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie prostokątnym $ABC$ wysokość $CD$ poprowadzona z kąta prostego dzieli bok $AB$ na odcinki $AD=2$ i $DB=18$. Oblicz długość wysokości $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "work": "$\\frac{h}{2}=\\frac{18}{h}$"
+    },
+    {
+     "explain": "Mnożymy na krzyż.",
+     "work": "$h^2=2\\cdot 18=36$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$h=\\sqrt{36}=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $h^2=2\\cdot 18=36$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{h}{2}=\\frac{h}{18}$"
+      },
+      {
+       "text": "$\\frac{h}{2}=\\frac{18}{h}$"
+      },
+      {
+       "text": "$h=2+18$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $h^2$?",
+     "explain": "Mnożymy na krzyż.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Ile wynosi wysokość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         20.0,
+         0.0
+        ],
+        "C": [
+         2.0,
+         6.0
+        ],
+        "D": [
+         2.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "D",
+         "label": "2",
+         "color": "h"
+        },
+        {
+         "od": "D",
+         "do": "B",
+         "label": "18",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "wynik",
+         "dash": true
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "B",
+         "do": "A",
+         "prosty": true
+        },
+        {
+         "w": "D",
+         "od": "C",
+         "do": "B",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wysokość z kąta prostego. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie prostokątnym $ABC$ wysokość $CD$ poprowadzona z kąta prostego dzieli bok $AB$ na odcinki $AD=3$ i $DB=6$. Oblicz długość wysokości $CD$.",
+   "solution": [
+    {
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "work": "$\\frac{h}{3}=\\frac{6}{h}$"
+    },
+    {
+     "explain": "Mnożymy na krzyż.",
+     "work": "$h^2=3\\cdot 6=18$"
+    },
+    {
+     "explain": "Wyciągamy pierwiastek.",
+     "work": "$h=\\sqrt{18}=3\\sqrt{2}$"
+    }
+   ],
+   "answer": "$3\\sqrt{2}$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $h^2=3\\cdot 6=18$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $3\\sqrt{2}$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Które równanie jest dobre?",
+     "explain": "Trójkąty $ADC$ i $CDB$ mają takie same kąty, więc są podobne. Układamy równe ułamki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{h}{3}=\\frac{6}{h}$"
+      },
+      {
+       "text": "$\\frac{h}{3}=\\frac{h}{6}$"
+      },
+      {
+       "text": "$h=3+6$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $h^2$?",
+     "explain": "Mnożymy na krzyż.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Ile wynosi wysokość?",
+     "explain": "Wyciągamy pierwiastek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac92$"
+      },
+      {
+       "text": "$18$"
+      },
+      {
+       "text": "$6\\sqrt{2}$"
+      },
+      {
+       "text": "$3\\sqrt{2}$"
+      }
+     ],
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         9.0,
+         0.0
+        ],
+        "C": [
+         3.0,
+         4.2426
+        ],
+        "D": [
+         3.0,
+         0.0
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "D",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "D",
+         "do": "B",
+         "label": "6",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "label": "?",
+         "color": "wynik",
+         "dash": true
+        }
+       ],
+       "katy": [
+        {
+         "w": "C",
+         "od": "B",
+         "do": "A",
+         "prosty": true
+        },
+        {
+         "w": "D",
+         "od": "C",
+         "do": "B",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wysokość z kąta prostego. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie równoramiennym $ABC$ boki $AC$ i $BC$ mają długość $8$, a bok $AB$ ma długość $4$. Na boku $BC$ leży taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\n![Trójkąt równoramienny ABC. Boki AC i BC mają po 8, bok AB ma 4. Punkt D leży na boku BC, narysowany jest odcinek AD.](/rysunki/planimetria/w-8955bc996b.svg)\n\nOblicz długość odcinka $BD$.",
+   "solution": [
+    {
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $4$.",
+     "work": "$k=\\frac{4}{8}$"
+    },
+    {
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "work": "$BD=4\\cdot \\frac{4}{8}=2$"
+    }
+   ],
+   "answer": "$2$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{4}{8}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $2$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala: ramię małego przez ramię dużego?",
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $4$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile ma odcinek $BD$?",
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 2
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt równoramienny ABC. Boki AC i BC mają po 8, bok AB ma 4. Punkt D leży na boku BC, narysowany jest odcinek AD.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         4.0,
+         0.0
+        ],
+        "C": [
+         2.0,
+         7.746
+        ],
+        "D": [
+         3.5,
+         1.9365
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "4",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "8",
+         "color": "l"
+        },
+        {
+         "od": "A",
+         "do": "D",
+         "label": "4",
+         "color": "wynik"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "label": "?",
+         "color": "r"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: mały trójkąt podobny do dużego. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie równoramiennym $ABC$ boki $AC$ i $BC$ mają długość $12$, a bok $AB$ ma długość $6$. Na boku $BC$ leży taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\n![Trójkąt równoramienny ABC. Boki AC i BC mają po 12, bok AB ma 6. Punkt D leży na boku BC, narysowany jest odcinek AD.](/rysunki/planimetria/w-b784a41434.svg)\n\nOblicz długość odcinka $BD$.",
+   "solution": [
+    {
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $6$.",
+     "work": "$k=\\frac{6}{12}$"
+    },
+    {
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "work": "$BD=6\\cdot \\frac{6}{12}=3$"
+    }
+   ],
+   "answer": "$3$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{6}{12}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala: ramię małego przez ramię dużego?",
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $6$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.5
+    },
+    {
+     "question": "Ile ma odcinek $BD$?",
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt równoramienny ABC. Boki AC i BC mają po 12, bok AB ma 6. Punkt D leży na boku BC, narysowany jest odcinek AD.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "C": [
+         3.0,
+         11.619
+        ],
+        "D": [
+         5.25,
+         2.9047
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "6",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "12",
+         "color": "l"
+        },
+        {
+         "od": "A",
+         "do": "D",
+         "label": "6",
+         "color": "wynik"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "label": "?",
+         "color": "r"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: mały trójkąt podobny do dużego. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "W trójkącie równoramiennym $ABC$ boki $AC$ i $BC$ mają długość $5$, a bok $AB$ ma długość $3$. Na boku $BC$ leży taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\n![Trójkąt równoramienny ABC. Boki AC i BC mają po 5, bok AB ma 3. Punkt D leży na boku BC, narysowany jest odcinek AD.](/rysunki/planimetria/w-bb7fa821ed.svg)\n\nOblicz długość odcinka $BD$.",
+   "solution": [
+    {
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $3$.",
+     "work": "$k=\\frac{3}{5}$"
+    },
+    {
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "work": "$BD=3\\cdot \\frac{3}{5}=\\frac95$"
+    }
+   ],
+   "answer": "$\\frac95$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=\\frac{3}{5}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $\\frac95$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala: ramię małego przez ramię dużego?",
+     "explain": "Czytamy litery po kolei: $ABC$ i $BDA$. Bok $AB$ odpowiada bokowi $BD$, a bok $BC$ bokowi $DA$. W małym trójkącie ramiona to $AB$ i $AD$, więc mają po $3$.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 0.6
+    },
+    {
+     "question": "Ile ma odcinek $BD$?",
+     "explain": "Podstawa małego trójkąta to podstawa dużego razy skala.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1.8
+    }
+   ],
+   "sketch": {
+    "alt": "Trójkąt równoramienny ABC. Boki AC i BC mają po 5, bok AB ma 3. Punkt D leży na boku BC, narysowany jest odcinek AD.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         3.0,
+         0.0
+        ],
+        "C": [
+         1.5,
+         4.7697
+        ],
+        "D": [
+         2.46,
+         1.7171
+        ]
+       },
+       "pole": [
+        "A",
+        "B",
+        "C"
+       ],
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "label": "3",
+         "color": "h"
+        },
+        {
+         "od": "C",
+         "do": "A",
+         "label": "5",
+         "color": "l"
+        },
+        {
+         "od": "A",
+         "do": "D",
+         "label": "3",
+         "color": "wynik"
+        },
+        {
+         "od": "B",
+         "do": "D",
+         "label": "?",
+         "color": "r"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: mały trójkąt podobny do dużego. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Okrąg o środku $O$ ma promień $4$, a okrąg o środku $P$ ma promień $3$. Odcinek $OP$ ma długość $21$. Prosta $AB$ jest styczna do obu okręgów i przecina odcinek $OP$ w punkcie $C$ (zobacz rysunek).\n\n![Dwa okręgi o środkach O i P i promieniach 4 i 3. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.](/rysunki/planimetria/w-512dd22d98.svg)\n\nOblicz długość odcinka $OC$.",
+   "solution": [
+    {
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "work": "$\\frac{OC}{PC}=\\frac{4}{3}$"
+    },
+    {
+     "explain": "Odcinek $OP$ dzielimy na $4+3=7$ równych kawałków.",
+     "work": "$21:7=3$"
+    },
+    {
+     "explain": "$OC$ to $4$ kawałki.",
+     "work": "$4\\cdot 3=12$"
+    }
+   ],
+   "answer": "$12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{OC}{PC}=\\frac{4}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $21:7=3$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak mają się do siebie $OC$ i $PC$?",
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jak $4$ do $3$"
+      },
+      {
+       "text": "jak $3$ do $4$"
+      },
+      {
+       "text": "są równe"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile ma jeden kawałek?",
+     "explain": "Odcinek $OP$ dzielimy na $4+3=7$ równych kawałków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile ma odcinek $OC$?",
+     "explain": "$OC$ to $4$ kawałki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa okręgi o środkach O i P i promieniach 4 i 3. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         21.0,
+         0.0
+        ],
+        "C": [
+         12.0,
+         0.0
+        ],
+        "A": [
+         1.3333,
+         3.7712
+        ],
+        "B": [
+         20.0,
+         -2.8284
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "4",
+         "color": "r"
+        },
+        {
+         "od": "P",
+         "do": "B",
+         "label": "3",
+         "color": "l"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "k"
+        }
+       ],
+       "katy": [
+        {
+         "w": "A",
+         "od": "O",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "B",
+         "od": "P",
+         "do": "A",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C"
+       ],
+       "kola": [
+        {
+         "s": "O",
+         "r": 4,
+         "color": "r"
+        },
+        {
+         "s": "P",
+         "r": 3,
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "styczna"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wspólna styczna dwóch okręgów. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Okrąg o środku $O$ ma promień $2$, a okrąg o środku $P$ ma promień $1$. Odcinek $OP$ ma długość $9$. Prosta $AB$ jest styczna do obu okręgów i przecina odcinek $OP$ w punkcie $C$ (zobacz rysunek).\n\n![Dwa okręgi o środkach O i P i promieniach 2 i 1. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.](/rysunki/planimetria/w-740de64bb7.svg)\n\nOblicz długość odcinka $OC$.",
+   "solution": [
+    {
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "work": "$\\frac{OC}{PC}=\\frac{2}{1}$"
+    },
+    {
+     "explain": "Odcinek $OP$ dzielimy na $2+1=3$ równych kawałków.",
+     "work": "$9:3=3$"
+    },
+    {
+     "explain": "$OC$ to $2$ kawałki.",
+     "work": "$2\\cdot 3=6$"
+    }
+   ],
+   "answer": "$6$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $\\frac{OC}{PC}=\\frac{2}{1}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $9:3=3$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $6$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jak mają się do siebie $OC$ i $PC$?",
+     "explain": "Promień i styczna tworzą kąt prosty. Trójkąty $OAC$ i $PBC$ mają takie same kąty, więc są podobne.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "jak $1$ do $2$"
+      },
+      {
+       "text": "jak $2$ do $1$"
+      },
+      {
+       "text": "są równe"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile ma jeden kawałek?",
+     "explain": "Odcinek $OP$ dzielimy na $2+1=3$ równych kawałków.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile ma odcinek $OC$?",
+     "explain": "$OC$ to $2$ kawałki.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 6
+    }
+   ],
+   "sketch": {
+    "alt": "Dwa okręgi o środkach O i P i promieniach 2 i 1. Prosta styczna do obu przechodzi między nimi i przecina odcinek OP w punkcie C.",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "O": [
+         0.0,
+         0.0
+        ],
+        "P": [
+         9.0,
+         0.0
+        ],
+        "C": [
+         6.0,
+         0.0
+        ],
+        "A": [
+         0.6667,
+         1.8856
+        ],
+        "B": [
+         8.6667,
+         -0.9428
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "h"
+        },
+        {
+         "od": "O",
+         "do": "A",
+         "label": "2",
+         "color": "r"
+        },
+        {
+         "od": "P",
+         "do": "B",
+         "label": "1",
+         "color": "l"
+        },
+        {
+         "od": "O",
+         "do": "P",
+         "color": "k"
+        }
+       ],
+       "katy": [
+        {
+         "w": "A",
+         "od": "O",
+         "do": "B",
+         "prosty": true
+        },
+        {
+         "w": "B",
+         "od": "P",
+         "do": "A",
+         "prosty": true
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C"
+       ],
+       "kola": [
+        {
+         "s": "O",
+         "r": 2,
+         "color": "r"
+        },
+        {
+         "s": "P",
+         "r": 1,
+         "color": "l"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "styczna"
+   ],
+   "note": "Wzorowane na typie zadania CKE: wspólna styczna dwóch okręgów. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Pionowy słupek o wysokości $2$ m rzuca cień długości $5$ m. Wieża rzuca w tym samym czasie cień długości $60$ m. Jak wysoka jest wieża?",
+   "solution": [
+    {
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "work": "$k=60:5=12$"
+    },
+    {
+     "explain": "Mnożymy wysokość przez skalę.",
+     "work": "$2\\cdot 12=24$"
+    }
+   ],
+   "answer": "$24$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=60:5=12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $24$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile wynosi szukana wysokość?",
+     "explain": "Mnożymy wysokość przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 24,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "mały: wysokość 2, cień 5",
+       "duży: wysokość ?, cień 60"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: cień i trójkąty podobne. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dziecko o wzroście $1{,}2$ m rzuca cień długości $1{,}5$ m. Dom rzuca w tym samym czasie cień długości $12$ m. Jak wysoki jest dom?",
+   "solution": [
+    {
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "work": "$k=12:1{,}5=8$"
+    },
+    {
+     "explain": "Mnożymy wysokość przez skalę.",
+     "work": "$1{,}2\\cdot 8=9{,}6$"
+    }
+   ],
+   "answer": "$9{,}6$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=12:1{,}5=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $9{,}6$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi szukana wysokość?",
+     "explain": "Mnożymy wysokość przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9.6,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "mały: wysokość 1,2, cień 1,5",
+       "duży: wysokość ?, cień 12"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: cień i trójkąty podobne. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kijek o wysokości $0{,}5$ m rzuca cień długości $0{,}4$ m. Maszt rzuca w tym samym czasie cień długości $8$ m. Jak wysoki jest maszt?",
+   "solution": [
+    {
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "work": "$k=8:0{,}4=20$"
+    },
+    {
+     "explain": "Mnożymy wysokość przez skalę.",
+     "work": "$0{,}5\\cdot 20=10$"
+    }
+   ],
+   "answer": "$10$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $k=8:0{,}4=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi skala?",
+     "explain": "Słońce świeci na oba przedmioty pod tym samym kątem. Trójkąty są podobne. Dzielimy cień przez cień.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi szukana wysokość?",
+     "explain": "Mnożymy wysokość przez skalę.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Figura z danymi z zadania",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "mały: wysokość 0,5, cień 0,4",
+       "duży: wysokość ?, cień 8"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "note": "Wzorowane na typie zadania CKE: cień i trójkąty podobne. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$. Odcinki $AB$ i $CD$ są równoległe. Wykaż, że $|AO|\\cdot|CD|=|OD|\\cdot|AB|$.",
+   "solution": [
+    {
+     "explain": "Kąty przy $O$ leżą naprzeciw siebie.",
+     "work": "$|\\angle AOB|=|\\angle DOC|$"
+    },
+    {
+     "explain": "Proste $AB$ i $CD$ są równoległe, a $AD$ je przecina.",
+     "work": "$|\\angle OAB|=|\\angle ODC|$"
+    },
+    {
+     "explain": "Trójkąty $ABO$ i $DCO$ mają dwa równe kąty. Są podobne, więc boki rosną tyle samo razy.",
+     "work": "$\\frac{|AO|}{|OD|}=\\frac{|AB|}{|CD|}$"
+    },
+    {
+     "explain": "Mnożymy na krzyż.",
+     "work": "$|AO|\\cdot|CD|=|OD|\\cdot|AB|$"
+    }
+   ],
+   "answer": "Z podobieństwa $\\frac{|AO|}{|OD|}=\\frac{|AB|}{|CD|}$, więc $|AO|\\cdot|CD|=|OD|\\cdot|AB|$.",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $|\\angle AOB|=|\\angle DOC|$."
+    },
+    {
+     "points": 2,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: Z podobieństwa $\\frac{|AO|}{|OD|}=\\frac{|AB|}{|CD|}$, więc $|AO|\\cdot|CD|=|OD|\\cdot|AB|$.."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Dlaczego kąty $AOB$ i $DOC$ są równe?",
+     "explain": "Kąty przy $O$ leżą naprzeciw siebie.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "leżą naprzeciw siebie"
+      },
+      {
+       "text": "są proste"
+      },
+      {
+       "text": "leżą obok siebie"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który kąt jest równy kątowi $OAB$?",
+     "explain": "Proste $AB$ i $CD$ są równoległe, a $AD$ je przecina.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$ODC$"
+      },
+      {
+       "text": "$OCD$"
+      },
+      {
+       "text": "$DOC$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Które równanie wynika z podobieństwa?",
+     "explain": "Trójkąty $ABO$ i $DCO$ mają dwa równe kąty. Są podobne, więc boki rosną tyle samo razy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{|AO|}{|OD|}=\\frac{|CD|}{|AB|}$"
+      },
+      {
+       "text": "$\\frac{|AO|}{|OD|}=\\frac{|AB|}{|CD|}$"
+      },
+      {
+       "text": "$|AO|=|OD|$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Co kończy dowód?",
+     "explain": "Mnożymy na krzyż.",
+     "step": 3,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Po dodaniu: $|AO|+|CD|=|OD|+|AB|$"
+      },
+      {
+       "text": "Po pomnożeniu na krzyż: $|AO|\\cdot|CD|=|OD|\\cdot|AB|$"
+      },
+      {
+       "text": "Boki są równe, więc iloczyny też"
+      }
+     ],
+     "answer": 1
+    }
+   ],
+   "sketch": {
+    "alt": "Rysunek do dowodu",
+    "panels": [
+     {
+      "type": "figura",
+      "figura": {
+       "pkt": {
+        "A": [
+         0.0,
+         0.0
+        ],
+        "B": [
+         6.0,
+         0.0
+        ],
+        "O": [
+         3.6,
+         -3.0
+        ],
+        "D": [
+         9.0,
+         -7.5
+        ],
+        "C": [
+         -0.0,
+         -7.5
+        ]
+       },
+       "boki": [
+        {
+         "od": "A",
+         "do": "B",
+         "color": "h"
+        },
+        {
+         "od": "B",
+         "do": "C",
+         "color": "k"
+        },
+        {
+         "od": "A",
+         "do": "O",
+         "color": "r"
+        },
+        {
+         "od": "O",
+         "do": "D",
+         "color": "l"
+        },
+        {
+         "od": "C",
+         "do": "D",
+         "color": "h"
+        }
+       ],
+       "nazwy": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "O"
+       ]
+      }
+     }
+    ]
+   },
+   "formulas": [
+    "cechy",
+    "skala"
+   ],
+   "final": [],
+   "note": "Wzorowane na typie zadania CKE: dowód: iloczyn odcinków z podobieństwa. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "skala": {
+   "name": "Skala podobieństwa",
+   "tex": "k=\\frac{\\text{bok w drugiej figurze}}{\\text{ten sam bok w pierwszej}}",
+   "note": "każdy bok pierwszej figury mnożysz przez tę samą liczbę $k$"
+  },
+  "cechy": {
+   "name": "Kiedy trójkąty są podobne (karta CKE)",
+   "tex": "\\frac{a_1}{a_2}=\\frac{b_1}{b_2}=\\frac{c_1}{c_2}",
+   "note": "wystarczy, że **dwa kąty** są takie same. Albo że wszystkie boki rosną tyle samo razy"
+  },
+  "tales": {
+   "name": "Twierdzenie Talesa (karta CKE)",
+   "tex": "\\frac{|OA|}{|OC|}=\\frac{|OB|}{|OD|}",
+   "note": "ramiona kąta przecięte dwiema prostymi równoległymi. Kawałki na jednym ramieniu mają się do siebie tak jak na drugim"
+  },
+  "styczna": {
+   "name": "Styczna i promień",
+   "tex": "\\text{styczna}\\perp\\text{promień}",
+   "note": "promień dochodzi do stycznej pod kątem $90^\\circ$, więc masz trójkąt prostokątny"
+  }
+ }
+}
