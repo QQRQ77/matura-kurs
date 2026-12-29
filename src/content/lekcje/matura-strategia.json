@@ -1,0 +1,1495 @@
+{
+  "schemaVersion": 1,
+  "id": "matura-strategia",
+  "sciezka": true,
+  "module": {
+    "number": 1,
+    "title": "Liczby rzeczywiste"
+  },
+  "title": "Strategia: jak rozwiązać cały arkusz",
+  "estimatedMinutes": 120,
+  "examContext": "Znasz już typy zadań. Teraz nauczysz się składać z nich cały egzamin: od czego zacząć, skąd wziąć brakujące punkty i jak uczyć się na błędach. Potem czekają trzy pełne arkusze na czas.",
+  "goals": [
+    "Zrobisz w domu próbę taką jak prawdziwa matura.",
+    "Wybierzesz kolejność zadań, która daje najwięcej punktów.",
+    "Zdobędziesz pierwszy punkt w zadaniu otwartym, którego nie umiesz skończyć.",
+    "Sprawdzisz wynik w pół minuty.",
+    "Znajdziesz przyczynę każdego straconego punktu.",
+    "Ułożysz plan na czas do matury."
+  ],
+  "formulas": {
+    "jedna-litera": {
+      "name": "Jedna litera zamiast dwóch",
+      "tex": "x+y=S\\ \\Rightarrow\\ y=S-x",
+      "note": "z warunku w zadaniu wyznacz drugą wielkość, a potem wstaw ją do wzoru"
+    },
+    "pole-prostokata": {
+      "name": "Pole prostokąta",
+      "tex": "P=x\\cdot y",
+      "note": "bok razy drugi bok"
+    },
+    "odczyt": {
+      "name": "Odczyt z rysunku",
+      "tex": ">0:\\ \\text{nad osią}\\qquad <0:\\ \\text{pod osią}",
+      "note": "znak $\\ge$ lub $\\le$: miejsca zerowe należą, nawias kwadratowy"
+    },
+    "ramiona": {
+      "name": "Ramiona paraboli",
+      "tex": "a>0:\\ \\cup\\qquad a<0:\\ \\cap",
+      "note": "$a$ to liczba przy $x^2$. Plus: uśmiech, ramiona w górę. Minus: smutna mina, ramiona w dół"
+    },
+    "rozwiazanie": {
+      "name": "Co to jest rozwiązanie układu",
+      "tex": "\\begin{cases}x=\\ldots\\\\y=\\ldots\\end{cases}",
+      "note": "jedna **para liczb**, która pasuje do **obu** równań naraz. Zawsze możesz ją wstawić i sprawdzić"
+    },
+    "delta": {
+      "name": "Delta (karta CKE)",
+      "tex": "\\Delta=b^2-4ac",
+      "note": "liczba przy $x$ do kwadratu minus cztery razy $a$ razy $c$. Pilnuj znaków"
+    },
+    "pierwiastki": {
+      "name": "Rozwiązania równania kwadratowego (karta CKE)",
+      "tex": "x_1=\\frac{-b-\\sqrt{\\Delta}}{2a},\\quad x_2=\\frac{-b+\\sqrt{\\Delta}}{2a}",
+      "note": "$\\Delta>0$: dwa rozwiązania. $\\Delta=0$: jedno, $x_0=\\frac{-b}{2a}$. $\\Delta<0$: brak"
+    },
+    "srodek": {
+      "name": "Wierzchołek z miejsc zerowych",
+      "tex": "p=\\frac{x_1+x_2}{2}",
+      "note": "gdy wzór to dwa nawiasy razy siebie: znajdź oba miejsca zerowe i weź środek między nimi"
+    }
+  },
+  "sections": [
+    {
+      "id": "proba",
+      "title": "Próbny arkusz w domu",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/proba.svg",
+          "alt": "Koło nauki: arkusz, sprawdzenie, analiza błędów, powtórka lekcji, następny arkusz.",
+          "caption": "Sam arkusz to połowa pracy. Druga połowa to błędy."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Umiesz już pojedyncze zadania. Teraz ćwiczysz **cały mecz**, a nie same podania.\n\nDlaczego to ważne? Na maturze zadania są pomieszane. Musisz sam zgadnąć, z którego działu jest każde z nich. I przez trzy godziny trzymać uwagę.\n\n![Na biurku: kartki, długopis, linijka, kalkulator i karta wzorów. Bez telefonu i notatek.](/rysunki/strategia/biurko.svg \"Biurko jak na maturze.\")\n\n**Jak zrobić dobrą próbę:**\n\n1. Wybierz dzień, w którym masz trzy wolne godziny. Najlepiej rano, o $9$.\n2. Telefon zostaw w innym pokoju. Ten arkusz otwórz na komputerze, a licz na kartce.\n3. Włącz zegar i nie zatrzymuj go.\n4. Nie zaglądaj do lekcji. Zadanie, którego nie umiesz, zostaw na później.\n5. Zrób przerwę. Dopiero potem sprawdzaj.\n\nNie masz trzech godzin? Włącz tryb **bez zegara** i zrób arkusz w dwóch kawałkach. To gorsza próba, ale dużo lepsza niż żadna.",
+      "aiPrompts": [
+        {
+          "label": "Ułóż mi plan próbnej matury w domu",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pomóż mi zaplanować próbną maturę w domu. Zapytaj, kiedy mam 3 wolne godziny i co mnie zwykle rozprasza. Potem ułóż prosty plan godzina po godzinie: przygotowanie, 180 minut pracy, przerwa, sprawdzanie i analiza błędów. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Zadania pomieszane: zgadnij dział",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Podawaj mi po jednym krótkim zadaniu w stylu matury podstawowej, z różnych działów, w losowej kolejności. Ja mam tylko powiedzieć, z jakiego działu jest zadanie i jaki będzie pierwszy krok. Nie rozwiązuję do końca. Czekaj na moją odpowiedź i mów, czy dobrze. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q1",
+          "question": "Po co rozwiązywać cały arkusz, skoro umiesz pojedyncze zadania?",
+          "options": [
+            "Bo na maturze zadania są pomieszane i trzeba rozłożyć siły na 180 minut",
+            "Bo te same zadania będą na maturze",
+            "Bo za arkusze są dodatkowe punkty"
+          ],
+          "answer": 0,
+          "explanation": "Na egzaminie nikt nie mówi, z którego działu jest zadanie. To też trzeba ćwiczyć. Zadania na maturze będą inne niż w naszych arkuszach."
+        },
+        {
+          "id": "q2",
+          "question": "W połowie próbnego arkusza nie pamiętasz wzoru. Co robisz?",
+          "options": [
+            "Otwieram lekcję i czytam",
+            "Szukam na karcie wzorów, a jak go nie ma, idę do następnego zadania",
+            "Zatrzymuję zegar i pytam kolegę"
+          ],
+          "answer": 1,
+          "explanation": "Próba ma być taka jak egzamin. Karta wzorów jest dozwolona, lekcja nie. Brak wzoru zapiszesz potem w analizie błędów."
+        },
+        {
+          "id": "q3",
+          "question": "Masz wynik: 21 punktów. Co jest najlepszym następnym krokiem?",
+          "options": [
+            "Od razu następny arkusz",
+            "Sprawdzić, dlaczego uciekły punkty, i powtórzyć 2 lub 3 lekcje",
+            "Zacząć kurs od początku"
+          ],
+          "answer": 1,
+          "explanation": "Bez analizy zrobisz w następnym arkuszu te same błędy. A powtarzanie wszystkiego zabiera czas na to, co już umiesz."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Po każdym arkuszu zrób analizę błędów. Bez niej następny arkusz da podobny wynik."
+        }
+      ]
+    },
+    {
+      "id": "kolejnosc",
+      "title": "Od czego zacząć? Kolejność zadań",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/kolejnosc.svg",
+          "alt": "Słupki: logarytmy 81, średnia 74, trójkąty 66, ciąg arytmetyczny 47, optymalizacja 41 punktów na 100 możliwych.",
+          "caption": "Im wyższy słupek, tym łatwiejsze punkty. Tam zaczynaj."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Wyobraź sobie sad. Jabłka wiszą nisko i wysoko. Które zrywasz najpierw? **Te nisko.** Każde jabłko to ten sam jeden punkt.\n\n![Trzy rundy i sprawdzenie na końcu.](/rysunki/strategia/sad.svg \"Ten sam arkusz przechodzisz trzy razy.\")\n\n**Jak zdecydować w $20$ sekund:**\n\n![Pytanie: czy wiem, jaki jest pierwszy krok? Tak: robię teraz. Nie: kółko i dalej.](/rysunki/strategia/decyzja.svg \"Jedno pytanie przy każdym zadaniu.\")\n\nPopatrz na tabelę. To średnie wyniki maturzystów z maja $2023$, $2024$ i $2025$ (dane CKE). Liczba $81$ znaczy: na $100$ możliwych punktów uczniowie zdobyli $81$.\n\nTo średnia, nie wyrok. **Twoje łatwe zadania mogą być inne.** Po pierwszym arkuszu zobaczysz swoją własną listę.",
+      "table": {
+        "headers": [
+          "Typ zadania",
+          "Średni wynik na 100",
+          "Runda"
+        ],
+        "rows": [
+          [
+            "Ciąg ze wzoru ogólnego, logarytmy, ciąg geometryczny",
+            "80–81",
+            "1"
+          ],
+          [
+            "Zliczanie możliwości, równanie z iloczynem",
+            "77–79",
+            "1"
+          ],
+          [
+            "Potęgi, wartość bezwzględna, średnia i mediana",
+            "74–76",
+            "1"
+          ],
+          [
+            "Kąty w okręgu, proste, odczyt z wykresu",
+            "71–72",
+            "1"
+          ],
+          [
+            "Prawdopodobieństwo, nierówności, wzory skróconego mnożenia",
+            "68–69",
+            "2"
+          ],
+          [
+            "Trygonometria, trójkąty, funkcja liniowa i kwadratowa, układy równań",
+            "64–66",
+            "2"
+          ],
+          [
+            "Procenty, graniastosłupy i ostrosłupy",
+            "57–58",
+            "2"
+          ],
+          [
+            "Walec, stożek, kula, ciąg arytmetyczny",
+            "47–51",
+            "3"
+          ],
+          [
+            "Dowód, optymalizacja",
+            "41–45",
+            "3"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Ćwicz ze mną wybór: teraz czy później",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pokazuj mi po jednym krótkim zadaniu w stylu matury podstawowej (różne działy, różna trudność). Mam w 20 sekund powiedzieć: „robię teraz” albo „później”, i jaki jest pierwszy krok. Po 10 zadaniach powiedz mi, w jakiej kolejności warto było je robić i dlaczego. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Ułóż moją listę łatwych punktów",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Zapytaj mnie po kolei o działy: potęgi, logarytmy, procenty, statystyka, prawdopodobieństwo, wykresy, ciągi, proste, kąty, równania, funkcja kwadratowa, trygonometria, bryły, optymalizacja, dowód. Ja oceniam każdy od 1 do 5. Na koniec ułóż mi kolejność rozwiązywania arkusza w trzech rundach. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q4",
+          "question": "Otwierasz arkusz. Zadanie 1 wygląda strasznie. Co robisz?",
+          "options": [
+            "Siedzę nad nim, bo jest pierwsze",
+            "Rysuję kółko przy numerze i idę do zadania 2",
+            "Oddaję arkusz"
+          ],
+          "answer": 1,
+          "explanation": "Kolejność zadań jest dowolna. Straszne zadanie na początku psuje nastrój i zabiera czas. Wrócisz do niego później."
+        },
+        {
+          "id": "q5",
+          "question": "Masz przed sobą trzy zadania po 1 punkcie: logarytm, objętość stożka, średnia. Od czego zwykle warto zacząć?",
+          "options": [
+            "Od stożka",
+            "Od logarytmu i średniej",
+            "To bez znaczenia, zawsze po kolei"
+          ],
+          "answer": 1,
+          "explanation": "Logarytmy i średnia to zwykle najłatwiejsze punkty. Stożek też robisz, ale w drugiej rundzie."
+        },
+        {
+          "id": "q6",
+          "question": "Co robisz w rundzie 3?",
+          "options": [
+            "Zapisuję początki trudnych zadań otwartych",
+            "Zaczynam cały arkusz od nowa",
+            "Tylko sprawdzam pogodę za oknem"
+          ],
+          "answer": 0,
+          "explanation": "Dobry początek trudnego zadania to często 1 punkt. Pełne rozwiązanie nie jest potrzebne."
+        },
+        {
+          "id": "q7",
+          "question": "Zadanie za 4 punkty zabiera Ci już 15 minut i utknąłeś. Zostały nieruszone zadania ABCD. Co dalej?",
+          "options": [
+            "Zostaję, bo szkoda czasu, który już poszedł",
+            "Zostawiam to, co mam zapisane, i robię ABCD",
+            "Skreślam wszystko"
+          ],
+          "answer": 1,
+          "explanation": "Zapisane kroki mogą już dawać punkty, więc ich nie skreślaj. W tym samym czasie zrobisz kilka zadań ABCD."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Kolejność zadań wybierasz Ty. Najpierw zadania, w których od razu znasz pierwszy krok."
+        }
+      ]
+    },
+    {
+      "id": "skad-punkty",
+      "title": "Skąd wziąć 15 i 25 punktów",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/skad-punkty.svg",
+          "alt": "Pasek 50 punktów: 15 z kroków 1–5, 10 z kroków 6–11, reszta to premia.",
+          "caption": "Zielony kawałek to zdana matura. Zielony i niebieski to cel kursu."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Nie musisz umieć wszystkiego. Musisz **zebrać dość punktów**.\n\n![Dwa równe koszyki: 25 punktów za zadania zamknięte i 25 za otwarte.](/rysunki/strategia/dwa-koszyki.svg \"Dwa koszyki po tyle samo.\")\n\n**Droga do $15$ punktów (zdane):**\n\n- $12$ punktów z zadań zamkniętych, czyli mniej więcej połowa.\n- $3$ punkty z otwartych: na przykład średnia i mediana, prawdopodobieństwo, odczyt z wykresu.\n\n**Droga do $25$ punktów (nasz cel):**\n\n![Siedemnaście punktów z zamkniętych plus osiem z otwartych daje dwadzieścia pięć.](/rysunki/strategia/droga-25.svg \"To tylko przykład. Możesz mieć 19 i 6.\")\n\n- $17$ punktów z zamkniętych.\n- $8$ punktów z otwartych: dwa albo trzy zadania do końca i po $1$ punkcie za początek w kilku innych.\n\n**Zadania „prawda czy fałsz”** są za $1$ punkt. Muszą być dobre **oba** zdania. Tu nie wystarczy jedno.\n\n**Zadania „wybierz dwie odpowiedzi”** są za $2$ punkty. Za jedną dobrą dostajesz $1$. Zawsze zaznacz dwie.",
+      "table": {
+        "headers": [
+          "Droga",
+          "Zamknięte",
+          "Otwarte",
+          "Razem"
+        ],
+        "rows": [
+          [
+            "zdana matura",
+            "12",
+            "3",
+            "15"
+          ],
+          [
+            "cel kursu",
+            "17",
+            "8",
+            "25"
+          ],
+          [
+            "mocny wynik",
+            "21",
+            "14",
+            "35"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Ułóż ze mną moją drogę do 25 punktów",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pomóż mi ułożyć moją własną drogę do 25 punktów. W arkuszu jest 25 punktów za zadania zamknięte i 25 za otwarte. Pytaj mnie po kolei o typy zadań i o to, jak często mi wychodzą. Na końcu zrób tabelkę: typ zadania, ile punktów mogę realnie zdobyć, co powtórzyć. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Poćwicz ze mną „prawda czy fałsz”",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Daj mi po kolei 5 zadań typu „oceń dwa zdania: prawda czy fałsz” w stylu matury podstawowej. Punkt mam tylko wtedy, gdy oba zdania ocenię dobrze. Czekaj na odpowiedź i pokaż, jak sprawdzić każde zdanie osobno. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q8",
+          "question": "Masz 14 punktów z zamkniętych i 5 z otwartych. Czy matura jest zdana?",
+          "options": [
+            "Tak, 19 to więcej niż 15",
+            "Nie, trzeba mieć 25",
+            "Nie, otwarte się nie liczą"
+          ],
+          "answer": 0,
+          "explanation": "Punkty się dodają: 14 + 5 = 19. Próg to 15. Liczba 25 to cel kursu, nie próg."
+        },
+        {
+          "id": "q9",
+          "question": "W zadaniu „prawda czy fałsz” jedno zdanie masz dobrze, drugie źle. Ile dostajesz punktów?",
+          "options": [
+            "1",
+            "Pół punktu",
+            "0"
+          ],
+          "answer": 2,
+          "explanation": "Punkt jest tylko za dwie dobre odpowiedzi. Dlatego sprawdź oba zdania osobno."
+        },
+        {
+          "id": "q10",
+          "question": "Zadanie każe wybrać dwie odpowiedzi z sześciu. Jesteś pewien tylko jednej. Co robisz?",
+          "options": [
+            "Zaznaczam tylko jedną",
+            "Zaznaczam tę jedną i drugą, która wygląda najlepiej",
+            "Zostawiam puste"
+          ],
+          "answer": 1,
+          "explanation": "Za jedną dobrą masz 1 punkt. Druga to darmowa szansa na jeszcze jeden."
+        },
+        {
+          "id": "q11",
+          "question": "Brakuje Ci 4 punktów do celu. Skąd najłatwiej je wziąć?",
+          "options": [
+            "Z jednego trudnego zadania za 4 punkty",
+            "Z czterech łatwych miejsc po 1 punkcie"
+          ],
+          "answer": 1,
+          "explanation": "Cztery pojedyncze punkty, na przykład dwa zadania ABCD i dwa dobre początki, są zwykle dużo łatwiejsze niż całe trudne zadanie."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "„Prawda czy fałsz”: punkt jest tylko za dwie dobre odpowiedzi. „Wybierz dwie”: za jedną dobrą jest 1 punkt."
+        }
+      ]
+    },
+    {
+      "id": "pierwszy-punkt",
+      "title": "Pierwszy punkt w zadaniu otwartym",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/pierwszy-punkt.svg",
+          "alt": "Treść, potem dane, potem równanie i już pierwszy punkt.",
+          "caption": "Nie musisz skończyć zadania, żeby coś dostać."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Zadanie otwarte to schody, a nie ściana. **Na pierwszy schodek wejdzie prawie każdy.**\n\n![Trzy schodki: początek, rachunek, wynik. Każdy daje jeden punkt.](/rysunki/strategia/schodki.svg \"Zadanie za 3 punkty to trzy schodki.\")\n\nW tabeli masz **dobry początek** dla każdego typu. Naucz się tej tabeli. To jest kilka punktów na maturze.\n\nPomyliłeś się w liczeniu, ale droga jest dobra? Pisz dalej! Za jeden błąd rachunkowy zwykle tracisz tylko $1$ punkt, a nie całe zadanie.\n\n![Puste miejsce to zero punktów, zapisane równanie może dać jeden punkt. Część 1 z 2.](/rysunki/strategia/pusta-1.svg \"Zawsze coś napisz.\")![Puste miejsce to zero punktów, zapisane równanie może dać jeden punkt. Część 2 z 2.](/rysunki/strategia/pusta-2.svg)",
+      "table": {
+        "headers": [
+          "Typ zadania",
+          "Dobry początek"
+        ],
+        "rows": [
+          [
+            "nierówność kwadratowa",
+            "policz miejsca zerowe"
+          ],
+          [
+            "układ równań z treścią",
+            "nazwij niewiadome i ułóż równania"
+          ],
+          [
+            "prawdopodobieństwo",
+            "policz wszystkie możliwe wyniki"
+          ],
+          [
+            "średnia, mediana",
+            "ustaw liczby od najmniejszej"
+          ],
+          [
+            "ciąg",
+            "podstaw dane do wzoru z karty"
+          ],
+          [
+            "bryła",
+            "narysuj ją i zaznacz trójkąt prostokątny"
+          ],
+          [
+            "optymalizacja",
+            "zapisz drugi bok za pomocą x"
+          ],
+          [
+            "dowód",
+            "rozwiń nawiasy i uporządkuj"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Sprawdź moje początki zadań",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Dawaj mi po jednym zadaniu otwartym w stylu matury podstawowej za 2, 3 albo 4 punkty. Ja piszę tylko początek: niewiadomą i pierwsze równanie albo wzór. Powiedz, czy to by dało pierwszy punkt, i co dopisać, żeby zdobyć drugi. Nie podawaj całego rozwiązania, dopóki nie poproszę. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Wytłumacz mi, za co są punkty",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Weź jedno proste zadanie otwarte za 3 punkty w stylu matury podstawowej, pokaż jego rozwiązanie w krokach i powiedz przy każdym kroku, za co jest punkt. Potem pokaż rozwiązanie z błędem i zapytaj mnie, ile punktów bym za nie dał. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q12",
+          "question": "Zadanie: „Prostokąt ma obwód 28. Jakie boki dają największe pole?”. Który początek jest najlepszy?",
+          "options": [
+            "Na pewno 7, bo ładna liczba",
+            "$2x+2y=28$, więc $y=14-x$",
+            "$x+y=28$"
+          ],
+          "answer": 1,
+          "explanation": "Obwód to cztery boki: $2x+2y$. Z tego wyliczasz drugi bok. Sama zgadnięta liczba bez obliczeń zwykle nic nie daje."
+        },
+        {
+          "id": "q13",
+          "question": "Zadanie o nierówności $x^2-6x+5>0$. Co da pierwszy punkt?",
+          "options": [
+            "Obliczenie, że zera to 1 i 5",
+            "Przepisanie nierówności",
+            "Zapisanie „$x>5$”"
+          ],
+          "answer": 0,
+          "explanation": "Pierwszy punkt jest za miejsca zerowe. Samo przepisanie treści nie jest postępem, a odpowiedź „$x>5$” jest niepełna."
+        },
+        {
+          "id": "q14",
+          "question": "W drugim kroku masz błąd: $7\\cdot8=54$. Dalej liczysz dobrą metodą. Co zwykle się stanie?",
+          "options": [
+            "Stracisz wszystkie punkty",
+            "Stracisz 1 punkt",
+            "Nic, błędów nikt nie widzi"
+          ],
+          "answer": 1,
+          "explanation": "Za dobrą metodę z jednym błędem rachunkowym zwykle tracisz tylko jeden punkt. Dlatego warto pisać do końca."
+        },
+        {
+          "id": "q15",
+          "question": "Losujesz dwie kule i nie wiesz, co dalej. Co zapisujesz na początek?",
+          "options": [
+            "Ile jest wszystkich możliwych wyników",
+            "Wynik $\\frac12$, bo zawsze pasuje",
+            "Nic"
+          ],
+          "answer": 0,
+          "explanation": "Liczba wszystkich wyników to dobry pierwszy krok w prawdopodobieństwie."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Zadanie otwarte nigdy nie zostaje puste. Zapisz niewiadomą i pierwsze równanie albo wzór z podstawionymi liczbami."
+        }
+      ]
+    },
+    {
+      "id": "sprawdzanie",
+      "title": "Szybkie sprawdzanie wyniku",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/sprawdzanie.svg",
+          "alt": "Trzy pytania kontrolne: czy to odpowiedź na pytanie, czy liczba ma sens, czy pasuje po wstawieniu.",
+          "caption": "Trzy pytania. Razem pół minuty."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Wychodzisz z domu i klepiesz się po kieszeni: klucze, telefon, portfel. Tak samo robisz z wynikiem. **Pół minuty i masz spokój.**\n\n![Prawdopodobieństwo 1,4 jest niemożliwe, 0,4 jest w porządku. Część 1 z 2.](/rysunki/strategia/sens-1.svg \"Czy taka liczba w ogóle ma sens?\")![Prawdopodobieństwo 1,4 jest niemożliwe, 0,4 jest w porządku. Część 2 z 2.](/rysunki/strategia/sens-2.svg)\n\n**Wstaw i zobacz.** To najlepszy sposób przy równaniach i układach:\n\n![Układ x plus y równa się 9 i x minus y równa się 3. Wynik 6 i 3 pasuje do obu równań.](/rysunki/strategia/wstaw.svg \"Pasuje do obu równań, więc wynik jest dobry.\")\n\n**Kiedy sprawdzać?** Dwa razy. Zaraz po zadaniu, krótko. I na końcu egzaminu, gdy zostanie $15$ minut. Wtedy licz jeszcze raz na kalkulatorze, od nowa, bez patrzenia na stary rachunek.\n\nNie zmieniaj odpowiedzi tylko dlatego, że się boisz. Zmień ją, gdy **znajdziesz błąd**.",
+      "table": {
+        "headers": [
+          "Co wyszło",
+          "Szybki test"
+        ],
+        "rows": [
+          [
+            "rozwiązanie równania lub układu",
+            "wstaw do początku zadania"
+          ],
+          [
+            "przedział z nierówności",
+            "wstaw jedną liczbę z przedziału i jedną spoza"
+          ],
+          [
+            "prawdopodobieństwo",
+            "musi być od 0 do 1"
+          ],
+          [
+            "średnia",
+            "musi leżeć między najmniejszą a największą liczbą"
+          ],
+          [
+            "długość, pole, objętość",
+            "musi być dodatnia"
+          ],
+          [
+            "cena po obniżce",
+            "musi być niższa niż przed"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Znajdź błąd: wynik bez sensu",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pokaż mi po kolei 6 wyników zadań w stylu matury podstawowej (prawdopodobieństwo, procenty, długości, pierwiastki, średnia). Część z nich nie ma sensu. Mam powiedzieć, które i dlaczego, bez liczenia całego zadania. Czekaj na moją odpowiedź po każdym. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Naucz mnie sprawdzać równania i nierówności",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pokaż mi na 3 prostych przykładach, jak sprawdzić wynik równania, układu równań i nierówności kwadratowej przez wstawienie liczby. Potem daj mi 3 gotowe wyniki do sprawdzenia, po jednym, i czekaj na moją odpowiedź. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q16",
+          "question": "Wyszło Ci, że wysokość drzewa to $-6$ m. Co to znaczy?",
+          "options": [
+            "Drzewo rośnie w dół",
+            "Gdzieś jest błąd, najpewniej w znaku",
+            "Trzeba zaokrąglić do zera"
+          ],
+          "answer": 1,
+          "explanation": "Długość nie może być ujemna. Sprawdź znaki albo weź drugie rozwiązanie równania."
+        },
+        {
+          "id": "q17",
+          "question": "Rozwiązałeś układ $2x+y=11$ i $x-y=1$. Wyszło $x=4$, $y=3$. Czy to dobrze?",
+          "options": [
+            "Tak, pasuje do obu równań",
+            "Nie, pasuje tylko do pierwszego",
+            "Nie da się sprawdzić"
+          ],
+          "answer": 0,
+          "explanation": "$2\\cdot4+3=11$ i $4-3=1$. Oba równania się zgadzają."
+        },
+        {
+          "id": "q18",
+          "question": "Po obniżce o $20\\%$ cena wyszła Ci wyższa niż przed obniżką. Co robisz?",
+          "options": [
+            "Zostawiam",
+            "Szukam błędu, bo po obniżce cena musi być niższa"
+          ],
+          "answer": 1,
+          "explanation": "Takie pytanie „czy to ma sens” łapie bardzo dużo pomyłek w procentach."
+        },
+        {
+          "id": "q19",
+          "question": "Na koniec boisz się odpowiedzi B w zadaniu 7, ale nie widzisz błędu. Co robisz?",
+          "options": [
+            "Zmieniam na C, na wszelki wypadek",
+            "Liczę jeszcze raz i zmieniam tylko wtedy, gdy znajdę błąd"
+          ],
+          "answer": 1,
+          "explanation": "Sam strach to nie powód do zmiany. Powodem jest znaleziony błąd."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Równanie i układ sprawdzisz sam: wstaw wynik do treści. Nierówność sprawdzisz jedną liczbą ze środka przedziału."
+        }
+      ]
+    },
+    {
+      "id": "analiza-bledow",
+      "title": "Analiza błędów: skąd uciekły punkty?",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/analiza.svg",
+          "alt": "Cztery szuflady: nie umiem, pomyłka, źle przeczytane, brak czasu.",
+          "caption": "Cztery szuflady na stracone punkty."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Wiadro przecieka. Dolewasz wodę czy szukasz dziury? **Najpierw łatasz dziurę.** Punkty uciekają tylko czterema dziurami:\n\n1. **Jeszcze nie umiem.** Nie wiesz, jak zacząć.\n2. **Pomyłka w liczeniu.** Umiesz, ale zgubił się minus.\n3. **Źle przeczytana treść.** Pytali o średnicę, a masz promień.\n4. **Zabrakło czasu.** Umiesz, ale nie zdążyłeś.\n\n![Przykład: 9 punktów przez niewiedzę, 6 przez pomyłki, 3 przez treść, 2 przez brak czasu.](/rysunki/strategia/leki.svg \"Aż 11 z tych 20 punktów to nie brak wiedzy.\")\n\nPopatrz na rysunek. $6+3+2=11$ punktów uciekło w zadaniach, które ten uczeń **umiał**! Odzyska je bez uczenia się czegoś nowego.\n\n**Nasze arkusze robią to z Tobą.** Po oddaniu przy każdym straconym punkcie klikasz jedną szufladę. Strona policzy, gdzie uciekło najwięcej, i pokaże, które lekcje powtórzyć.\n\nWybierz potem **najwyżej trzy** lekcje. Zacznij od wcześniejszych kroków, bo tam punkty są najłatwiejsze.",
+      "table": {
+        "headers": [
+          "Szuflada",
+          "Co z tym zrobić"
+        ],
+        "rows": [
+          [
+            "jeszcze nie umiem",
+            "wróć do lekcji i zrób jej sprawdzian"
+          ],
+          [
+            "pomyłka w liczeniu",
+            "licz na kalkulatorze, sprawdź na końcu"
+          ],
+          [
+            "źle przeczytana treść",
+            "podkreślaj, o co pytają"
+          ],
+          [
+            "zabrakło czasu",
+            "zaczynaj od łatwych, trudne po 5 minutach zostaw"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Przeanalizuj ze mną mój arkusz",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Pomóż mi zrobić analizę błędów po próbnym arkuszu. Pytaj po kolei o każde zadanie, w którym brakuje mi punktów: ile punktów uciekło i co się stało. Przydziel każde do jednej z czterech przyczyn: jeszcze nie umiem, pomyłka w liczeniu, źle przeczytana treść, zabrakło czasu. Na końcu zrób tabelkę i powiedz, które 3 rzeczy poprawić najpierw. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Znajdź mój typowy błąd",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Dam Ci moje błędne rozwiązanie zadania. Nie poprawiaj go od razu. Zadaj mi pytania, po których sam znajdę, w której linijce jest błąd. Potem daj mi dwa podobne zadania, żebym sprawdził, czy już go nie robię. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q20",
+          "question": "Umiesz ciąg arytmetyczny, ale napisałeś $5+3\\cdot4=32$. Która to szuflada?",
+          "options": [
+            "Jeszcze nie umiem",
+            "Pomyłka w liczeniu",
+            "Zabrakło czasu"
+          ],
+          "answer": 1,
+          "explanation": "Najpierw mnożenie: $5+12=17$. Metoda była dobra, zawiódł rachunek."
+        },
+        {
+          "id": "q21",
+          "question": "Pytali o pole, a policzyłeś obwód. Która to szuflada?",
+          "options": [
+            "Źle przeczytana treść",
+            "Pomyłka w liczeniu",
+            "Jeszcze nie umiem"
+          ],
+          "answer": 0,
+          "explanation": "Rachunek mógł być bez błędu, ale to odpowiedź na inne pytanie. Pomaga podkreślanie, o co pytają."
+        },
+        {
+          "id": "q22",
+          "question": "Większość punktów uciekła przez pomyłki w liczeniu. Co pomoże najbardziej?",
+          "options": [
+            "Nauka nowych działów",
+            "Liczenie na kalkulatorze i zostawienie 15 minut na sprawdzenie",
+            "Szybsze pisanie"
+          ],
+          "answer": 1,
+          "explanation": "Umiesz te zadania. Potrzebujesz sprawdzania, nie nowych wzorów."
+        },
+        {
+          "id": "q23",
+          "question": "Masz błędy w ośmiu różnych działach. Co robisz przed następnym arkuszem?",
+          "options": [
+            "Powtarzam wszystkie osiem działów naraz",
+            "Wybieram najwyżej trzy, zaczynam od najłatwiejszych",
+            "Nic, następnym razem się uda"
+          ],
+          "answer": 1,
+          "explanation": "Trzy tematy zrobisz porządnie. Ośmiu naraz się nie da. Reszta poczeka na następny arkusz."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Stracony punkt to nie zawsze brak wiedzy. Zanim zaczniesz powtarzać dział, sprawdź, czy to nie była zwykła pomyłka."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Plan do matury i dzień egzaminu",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/plan.svg",
+          "alt": "Plan: arkusz 1, powtórka, arkusz 2, powtórka, arkusz 3, potem arkusze CKE.",
+          "caption": "Jeden arkusz na jeden lub dwa tygodnie. Nie codziennie."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Matura z matematyki jest **$5$ maja $2027$, w środę, o $9.00$**. Zostało trochę czasu. Rozłóż go spokojnie.\n\nMięśnie rosną między treningami. Z głową jest tak samo. Dlatego między arkuszami zrób przerwę na powtórki.\n\nGdy skończysz nasze trzy arkusze, weź **prawdziwe arkusze z poprzednich lat**. Są za darmo na stronie [cke.gov.pl](https://cke.gov.pl), razem z zasadami oceniania. Wybieraj te z formuły $2023$.\n\n**Ostatni tydzień:** nic nowego. Krótkie powtórki, karta wzorów i sen.\n\n![Plan dnia: wieczorem pakowanie i sen, o 7.30 śniadanie, o 8.30 pod szkołą, o 9.00 start.](/rysunki/strategia/dzien.svg \"Dzień matury bez pośpiechu.\")\n\n**Do plecaka:** dowód osobisty, czarny długopis (najlepiej dwa), linijka, cyrkiel, prosty kalkulator. Możesz mieć wodę w butelce bez etykiety. **Telefon i smartwatch zostają poza salą.** Za wniesienie telefonu unieważniają egzamin.\n\n![Gdy przyjdzie panika: odłóż długopis, weź trzy wolne oddechy, znajdź jedno łatwe zadanie.](/rysunki/strategia/panika.svg \"Pustka w głowie? Zrób te trzy rzeczy.\")",
+      "aiPrompts": [
+        {
+          "label": "Ułóż mi plan tygodni do matury",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Matura z matematyki jest 5 maja 2027. Zapytaj, jaki jest dziś dzień, ile godzin w tygodniu mogę się uczyć i ile punktów miałem w ostatnim arkuszu. Potem ułóż prosty plan tydzień po tygodniu: arkusz, analiza błędów, powtórki. Ostatni tydzień ma być lekki. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Pomóż mi na stres przed egzaminem",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Stresuję się maturą z matematyki. Podaj mi kilka prostych sposobów na spokój przed egzaminem i w czasie egzaminu, gdy mam pustkę w głowie. Zadaj mi jedno łatwe zadanie na rozgrzewkę, takie, od którego mogę zacząć arkusz. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q24",
+          "question": "Jak często robić pełne arkusze na początku?",
+          "options": [
+            "Codziennie jeden",
+            "Jeden na tydzień lub dwa, z analizą błędów",
+            "Wszystkie w ostatni weekend"
+          ],
+          "answer": 1,
+          "explanation": "Arkusz bez powtórki po nim mało uczy. Potrzebujesz czasu, żeby załatać dziury."
+        },
+        {
+          "id": "q25",
+          "question": "Jest wieczór przed maturą. Co robisz?",
+          "options": [
+            "Uczę się nowego działu do 3 w nocy",
+            "Pakuję rzeczy, przeglądam kartę wzorów i idę spać"
+          ],
+          "answer": 1,
+          "explanation": "Nowego działu w jedną noc nie opanujesz, a zmęczona głowa robi pomyłki w tym, co już umie."
+        },
+        {
+          "id": "q26",
+          "question": "Czego **nie wolno** mieć przy sobie na sali?",
+          "options": [
+            "Prostego kalkulatora",
+            "Telefonu, nawet wyłączonego",
+            "Linijki"
+          ],
+          "answer": 1,
+          "explanation": "Telefon, także wyłączony, oznacza unieważnienie egzaminu. Kalkulator prosty i linijka są dozwolone."
+        },
+        {
+          "id": "q27",
+          "question": "Czytasz arkusz i masz pustkę w głowie. Co robisz?",
+          "options": [
+            "Czekam, aż przejdzie",
+            "Kilka spokojnych oddechów i jedno łatwe zadanie na rozgrzewkę",
+            "Wychodzę z sali"
+          ],
+          "answer": 1,
+          "explanation": "Pierwszy zdobyty punkt uspokaja najlepiej. Potem pójdzie łatwiej."
+        }
+      ],
+      "remember": [
+        {
+          "kind": "brak-na-karcie",
+          "text": "Telefonu nie wolno mieć na sali, nawet wyłączonego."
+        }
+      ]
+    },
+    {
+      "id": "bledy",
+      "title": "Najczęstsze błędy w całym arkuszu",
+      "figures": [
+        {
+          "src": "/rysunki/strategia/bledy.svg",
+          "alt": "Źle: 30 minut nad jednym zadaniem. Dobrze: 5 minut i dalej.",
+          "caption": "Ten błąd kosztuje najwięcej."
+        }
+      ],
+      "figuresPlacement": "top",
+      "body": "Te błędy nie są z matematyki. Są z **pośpiechu**. Dlatego łatwo je naprawić.\n\n![Źle: promień 5, choć pytali o średnicę. Dobrze: średnica 10. Część 1 z 2.](/rysunki/strategia/pytanie-1.svg \"Przeczytaj pytanie drugi raz.\")![Źle: promień 5, choć pytali o średnicę. Dobrze: średnica 10. Część 2 z 2.](/rysunki/strategia/pytanie-2.svg)\n\n1. **Robienie po kolei.** Trudne zadanie na początku zjada czas na łatwe.\n2. **Odpowiedź na inne pytanie.** Policzony $x$, a pytali o $2x$.\n3. **Puste zadanie otwarte.** Zero punktów zamiast jednego.\n4. **Skreślone dobre rozwiązanie.** Skreślone się nie liczy.\n5. **Jedno zdanie w „prawda czy fałsz” na oko.** Trzeba sprawdzić oba.\n6. **Arkusz bez analizy.** Te same błędy wracają za tydzień.",
+      "table": {
+        "headers": [
+          "Źle",
+          "Dobrze"
+        ],
+        "rows": [
+          [
+            "zadania od 1 do ostatniego, po kolei",
+            "najpierw te, które umiesz"
+          ],
+          [
+            "puste miejsce w zadaniu otwartym",
+            "niewiadoma i pierwsze równanie"
+          ],
+          [
+            "pytali o średnicę, odpowiedź: 5",
+            "promień 5, więc średnica 10"
+          ],
+          [
+            "zaznaczona tylko jedna z dwóch odpowiedzi",
+            "zawsze dwie zaznaczone"
+          ],
+          [
+            "nowy arkusz od razu po starym",
+            "analiza błędów, powtórka, nowy arkusz"
+          ]
+        ]
+      },
+      "aiPrompts": [
+        {
+          "label": "Egzamin z pułapek",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Daj mi po kolei 5 krótkich zadań w stylu matury podstawowej, w których łatwo odpowiedzieć na inne pytanie niż zadane (na przykład promień zamiast średnicy, bok zamiast pola). Czekaj na odpowiedź. Jeśli wpadnę w pułapkę, pokaż mi, które słowo w treści trzeba było podkreślić. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        },
+        {
+          "label": "Zrób mi kartkę „przed oddaniem”",
+          "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023, egzamin 180 minut, 50 punktów, kalkulator prosty i karta „Wybrane wzory matematyczne” CKE). Umiem już podstawowe typy zadań i ćwiczę całe arkusze. Ułóż ze mną krótką listę 6 rzeczy, które sprawdzę przed oddaniem arkusza maturalnego z matematyki. Potem odpytaj mnie z niej, aż będę ją znać na pamięć. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q28",
+          "question": "Pytali: „Oblicz pole kwadratu”. Policzyłeś bok: 6. Co wpisujesz?",
+          "options": [
+            "6",
+            "36",
+            "24"
+          ],
+          "answer": 1,
+          "explanation": "Pole to $6\\cdot6=36$. Bok był tylko po drodze, a $24$ to obwód."
+        },
+        {
+          "id": "q29",
+          "question": "Zostały 3 minuty. Masz dwa puste zadania ABCD i niedokończony dowód. Co robisz najpierw?",
+          "options": [
+            "Kończę dowód",
+            "Zaznaczam coś w obu zadaniach ABCD"
+          ],
+          "answer": 1,
+          "explanation": "To zajmie 10 sekund i daje szansę na punkty. Potem możesz wrócić do dowodu."
+        },
+        {
+          "id": "q30",
+          "question": "Nie masz pewności, czy Twoje rozwiązanie jest dobre. Innego nie masz. Co robisz?",
+          "options": [
+            "Skreślam je",
+            "Zostawiam je"
+          ],
+          "answer": 1,
+          "explanation": "Skreślone rozwiązanie nie jest oceniane. Zostawione może dać część punktów."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "p1",
+      "title": "Przykład 1. W jakiej kolejności?",
+      "problem": "Kacper widzi w arkuszu pięć zadań. Umie logarytmy, średnią i nierówność kwadratową. Stożka się boi, a optymalizacji nie umie skończyć.\n\nA. optymalizacja, $4$ pkt; B. logarytm, $1$ pkt; C. stożek, $1$ pkt; D. nierówność kwadratowa, $2$ pkt; E. średnia, $2$ pkt.\n\nJaka kolejność da mu najwięcej punktów?",
+      "steps": [
+        {
+          "explain": "Runda 1. Wybieramy zadania, w których od razu zna pierwszy krok i liczenia jest mało.",
+          "work": "logarytm (B), średnia (E)"
+        },
+        {
+          "explain": "Runda 2. Teraz to, co umie, ale musi spokojnie policzyć.",
+          "work": "nierówność kwadratowa (D)"
+        },
+        {
+          "explain": "Runda 3. Trudne na koniec. W optymalizacji zapisze drugi bok za pomocą $x$, a przy stożku sprawdzi kartę wzorów.",
+          "work": "początek optymalizacji (A), stożek (C)"
+        },
+        {
+          "explain": "Liczymy punkty. Nawet jeśli stożek nie wyjdzie, punkty z rundy 1 i 2 są już bezpieczne.",
+          "work": "$1+2+2=5$ pkt, a za początek optymalizacji zwykle jeszcze $1$ pkt"
+        }
+      ],
+      "answer": "B, E, D, potem A (początek) i C.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "runda 1: B, E",
+              "runda 2: D",
+              "runda 3: A, C"
+            ]
+          }
+        ]
+      },
+      "formulas": []
+    },
+    {
+      "id": "p2",
+      "title": "Przykład 2. Pierwszy punkt w trudnym zadaniu",
+      "problem": "Zadanie za $4$ punkty: „Z $40$ m siatki robimy ogrodzenie prostokątnego ogródka. Jakie powinny być jego boki, żeby pole było największe?”. Zapisz początek, który może dać pierwszy punkt.",
+      "steps": [
+        {
+          "explain": "Najpierw nazywamy to, czego nie znamy. To zdanie warto napisać w arkuszu.",
+          "work": "$x$, $y$ – boki ogródka w metrach"
+        },
+        {
+          "explain": "Siatka idzie dookoła, więc to obwód.",
+          "work": "$2x+2y=40$"
+        },
+        {
+          "explain": "Wyliczamy drugi bok. Teraz jest tylko jedna litera i to jest zwykle pierwszy punkt.",
+          "work": "$y=20-x$"
+        },
+        {
+          "explain": "Dopisujemy pole. Jeśli dalej nie umiesz, tu możesz skończyć i zostawić to, co jest.",
+          "work": "$P(x)=x(20-x)$"
+        }
+      ],
+      "answer": "$y=20-x$ oraz $P(x)=x(20-x)$",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "2x + 2y = 40",
+              "y = 20 − x",
+              "P = x(20 − x)"
+            ]
+          }
+        ]
+      },
+      "formulas": [
+        "jedna-litera",
+        "pole-prostokata"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Przykład 3. Sprawdzamy nierówność jedną liczbą",
+      "problem": "Ola rozwiązała nierówność $x^2-5x+4<0$ i zapisała odpowiedź $(-\\infty,1)\\cup(4,+\\infty)$. Sprawdź w pół minuty, czy to dobrze.",
+      "steps": [
+        {
+          "explain": "Bierzemy łatwą liczbę z odpowiedzi Oli. Najłatwiejsze jest zero.",
+          "work": "$x=0$"
+        },
+        {
+          "explain": "Wstawiamy do nierówności z treści. Miało wyjść mniej niż zero.",
+          "work": "$0^2-5\\cdot0+4=4$, a $4<0$ to nieprawda"
+        },
+        {
+          "explain": "Zero nie pasuje, więc odpowiedź Oli jest zła. Sprawdzamy liczbę ze środka, między $1$ a $4$.",
+          "work": "$x=2:\\ \\ 4-10+4=-2$, a $-2<0$ to prawda"
+        },
+        {
+          "explain": "Zera $1$ i $4$ były dobre, zły był tylko wybór części. Poprawiamy.",
+          "work": "$x\\in(1,4)$"
+        }
+      ],
+      "answer": "Odpowiedź Oli jest zła. Dobrze: $x\\in(1,4)$.",
+      "sketch": {
+        "alt": "Parabola z zerami 1 i 4",
+        "panels": [
+          {
+            "type": "znaki",
+            "znaki": {
+              "ramiona": "gora",
+              "zera": [
+                "1",
+                "4"
+              ]
+            }
+          }
+        ]
+      },
+      "formulas": [
+        "odczyt",
+        "ramiona"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Przykład 4. Analiza błędów po arkuszu",
+      "problem": "Bartek ma $22$ punkty. Stracił $28$. Zapisał przyczyny: nie umiem $16$ pkt, pomyłki w liczeniu $6$ pkt, źle przeczytana treść $4$ pkt, zabrakło czasu $2$ pkt. Czy może dojść do $25$ punktów bez nauki nowych działów?",
+      "steps": [
+        {
+          "explain": "Zbieramy punkty z zadań, które Bartek umiał.",
+          "work": "$6+4+2=12$ pkt"
+        },
+        {
+          "explain": "Nie odzyska wszystkiego od razu. Załóżmy, że uda się połowa.",
+          "work": "$12:2=6$ pkt"
+        },
+        {
+          "explain": "Dodajemy do wyniku i porównujemy z celem.",
+          "work": "$22+6=28$, a $28>25$"
+        },
+        {
+          "explain": "Wniosek: najpierw sprawdzanie rachunków i podkreślanie pytania. Dopiero potem nowe działy.",
+          "work": "plan: $15$ minut na sprawdzenie na końcu"
+        }
+      ],
+      "answer": "Tak. Wystarczy, że odzyska połowę z $12$ punktów.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "pomyłki 6 + treść 4 + czas 2 = 12",
+              "połowa z 12 = 6",
+              "22 + 6 = 28"
+            ]
+          }
+        ]
+      },
+      "formulas": []
+    },
+    {
+      "id": "p5",
+      "title": "Przykład 5. Prawda czy fałsz: sprawdzamy oba zdania",
+      "problem": "Dany jest zestaw liczb: $2, 3, 3, 8$. Oceń zdania.\n\n1. Średnia tych liczb jest równa $4$.\n2. Mediana tych liczb jest równa $4$.",
+      "steps": [
+        {
+          "explain": "Zdanie pierwsze sprawdzamy osobno. Dodajemy i dzielimy przez $4$.",
+          "work": "$\\frac{2+3+3+8}{4}=\\frac{16}{4}=4$. Prawda."
+        },
+        {
+          "explain": "Zdanie drugie też liczymy, choć wygląda podobnie. Mediana to środek uporządkowanych liczb.",
+          "work": "$\\frac{3+3}{2}=3$. Fałsz."
+        },
+        {
+          "explain": "Punkt jest tylko za dwie dobre odpowiedzi. Kto drugą zgadywał „bo też $4$”, traci cały punkt.",
+          "work": "P, F"
+        }
+      ],
+      "answer": "Zdanie pierwsze: prawda. Zdanie drugie: fałsz.",
+      "sketch": {
+        "alt": "Liczby 2, 3, 3, 8",
+        "panels": [
+          {
+            "type": "liczby",
+            "lines": [
+              "2",
+              "3",
+              "3",
+              "8"
+            ],
+            "wyroznione": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "formulas": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "z1",
+      "type": "closed",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Masz przed sobą cztery zadania. Które robisz jako pierwsze, jeśli wszystkie działy umiesz podobnie?",
+      "options": {
+        "A": "Optymalizacja za $4$ punkty",
+        "B": "Dowód za $2$ punkty",
+        "C": "Logarytm za $1$ punkt",
+        "D": "Ostrosłup za $3$ punkty"
+      },
+      "answer": "C",
+      "explanation": "Logarytm to jeden szybki krok ze wzoru. Maturzyści zdobywają w takich zadaniach średnio $81$ punktów na $100$. Pozostałe zadania są dłuższe i zostają na później.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "krótkie i znane → runda 1",
+              "długie → runda 2 lub 3"
+            ]
+          }
+        ]
+      },
+      "formulas": [],
+      "note": "Sposób: łatwe najpierw."
+    },
+    {
+      "id": "z2",
+      "type": "numeric",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Zosia ma $13$ punktów z zadań zamkniętych i $5$ z otwartych. Ile punktów brakuje jej do celu $25$ punktów?",
+      "answer": 7,
+      "answerLatex": "$7$",
+      "explanation": "Razem ma $13+5=18$ punktów. Brakuje $25-18=7$.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "13 + 5 = ?",
+              "25 − ? = brakuje"
+            ]
+          }
+        ]
+      },
+      "formulas": [],
+      "note": "Sposób: licz punkty."
+    },
+    {
+      "id": "z3",
+      "type": "numeric",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Na $24$ zadania zamknięte przeznaczasz średnio po $2{,}5$ minuty. Ile minut zostanie Ci ze $180$ na zadania otwarte i sprawdzanie?",
+      "answer": 120,
+      "answerLatex": "$120$",
+      "explanation": "Zamknięte: $24\\cdot2{,}5=60$ minut. Zostaje $180-60=120$ minut, czyli dwie godziny.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "24 · 2,5 = ?",
+              "180 − ? = zostaje"
+            ]
+          }
+        ]
+      },
+      "formulas": [],
+      "note": "Sposób: podziel czas."
+    },
+    {
+      "id": "z4",
+      "type": "closed",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Zadanie: „Prostokąt ma obwód $30$. Znajdź boki, dla których pole jest największe”. Który zapis jest dobrym początkiem?",
+      "options": {
+        "A": "$y=30-x$",
+        "B": "$y=15-x$",
+        "C": "$y=30-2x$",
+        "D": "$xy=30$"
+      },
+      "answer": "B",
+      "explanation": "Obwód to $2x+2y=30$. Dzielimy przez $2$: $x+y=15$, więc $y=15-x$.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "2x + 2y = 30",
+              "x + y = 15"
+            ]
+          }
+        ]
+      },
+      "formulas": [
+        "jedna-litera"
+      ],
+      "note": "Sposób: pierwszy punkt."
+    },
+    {
+      "id": "z5",
+      "type": "closed",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Uczeń dostał wyniki czterech zadań. Który z nich **na pewno** jest błędny?",
+      "options": {
+        "A": "Średnia liczb $3$, $5$ i $10$ jest równa $6$",
+        "B": "Prawdopodobieństwo jest równe $\\frac{9}{8}$",
+        "C": "Pole trójkąta jest równe $\\frac{9}{8}$",
+        "D": "Rozwiązaniem równania jest liczba $-\\frac{9}{8}$"
+      },
+      "answer": "B",
+      "explanation": "Prawdopodobieństwo nie może być większe niż $1$, a $\\frac98$ jest większe. Średnia: $\\frac{3+5+10}{3}=6$, w porządku. Pole może być każdą liczbą dodatnią, a rozwiązanie równania może być ujemne.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "0 ≤ P(A) ≤ 1"
+            ]
+          }
+        ]
+      },
+      "formulas": [],
+      "note": "Sposób: czy wynik ma sens?"
+    },
+    {
+      "id": "z6",
+      "type": "closed",
+      "points": 1,
+      "difficulty": 2,
+      "problem": "Rozwiązaniem układu równań $\\begin{cases}3x+y=9\\\\ x-2y=10\\end{cases}$ jest para liczb",
+      "options": {
+        "A": "$x=3,\\ y=0$",
+        "B": "$x=2,\\ y=3$",
+        "C": "$x=4,\\ y=-3$",
+        "D": "$x=10,\\ y=0$"
+      },
+      "answer": "C",
+      "explanation": "Wstaw każdą parę do obu równań. $3\\cdot4+(-3)=9$ i $4-2\\cdot(-3)=10$. Para $(3,0)$ i para $(2,3)$ pasują tylko do pierwszego równania, a $(10,0)$ tylko do drugiego.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "3x + y = 9",
+              "x − 2y = 10",
+              "para musi pasować do obu"
+            ]
+          }
+        ]
+      },
+      "formulas": [
+        "rozwiazanie"
+      ],
+      "note": "Sposób: wstaw do obu równań."
+    },
+    {
+      "id": "z7",
+      "type": "closed",
+      "points": 1,
+      "difficulty": 1,
+      "problem": "Pytali o średnicę koła. Uczeń dobrze policzył promień $r=7$ i zaznaczył odpowiedź $7$. Do której szuflady trafia ten błąd?",
+      "options": {
+        "A": "Jeszcze nie umiem",
+        "B": "Pomyłka w liczeniu",
+        "C": "Źle przeczytana treść",
+        "D": "Zabrakło czasu"
+      },
+      "answer": "C",
+      "explanation": "Rachunek był dobry, ale to odpowiedź na inne pytanie. Średnica to $14$. Pomaga podkreślenie słowa „średnica”.",
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "liczyłem r",
+              "pytali o 2r"
+            ]
+          }
+        ]
+      },
+      "formulas": [],
+      "note": "Sposób: analiza błędów."
+    },
+    {
+      "id": "z8",
+      "type": "extended",
+      "points": 2,
+      "difficulty": 2,
+      "problem": "Rozwiąż nierówność $x^2-2x-8\\ge0$. Sprawdź wynik jedną liczbą.",
+      "solution": [
+        {
+          "explain": "Liczymy miejsca zerowe z delty. To już jest pierwszy punkt.",
+          "work": "$\\Delta=4+32=36,\\quad x_1=\\frac{2-6}{2}=-2,\\quad x_2=\\frac{2+6}{2}=4$"
+        },
+        {
+          "explain": "Ramiona idą do góry. Chcemy miejsca nad osią, razem z zerami, więc bierzemy części po bokach.",
+          "work": "$x\\in(-\\infty,-2]\\cup[4,+\\infty)$"
+        },
+        {
+          "explain": "Szybkie sprawdzenie. Liczba z odpowiedzi ma pasować, a liczba ze środka nie.",
+          "work": "$x=5:\\ 25-10-8=7\\ge0$ (tak), $\\quad x=0:\\ -8\\ge0$ (nie)"
+        }
+      ],
+      "answer": "$x\\in(-\\infty,-2]\\cup[4,+\\infty)$",
+      "scoring": [
+        {
+          "points": 1,
+          "step": 0,
+          "criterion": "Poprawne miejsca zerowe: $-2$ i $4$."
+        },
+        {
+          "points": 2,
+          "step": 1,
+          "criterion": "Poprawny zbiór rozwiązań $(-\\infty,-2]\\cup[4,+\\infty)$."
+        }
+      ],
+      "guided": [
+        {
+          "kind": "numeric",
+          "question": "Oblicz deltę.",
+          "prefix": "$\\Delta=$",
+          "answer": 36,
+          "explain": "$(-2)^2-4\\cdot1\\cdot(-8)=4+32=36$.",
+          "step": 0
+        },
+        {
+          "kind": "numeric",
+          "question": "Podaj mniejsze miejsce zerowe.",
+          "prefix": "$x_1=$",
+          "answer": -2,
+          "explain": "$\\frac{2-6}{2}=-2$.",
+          "step": 0
+        },
+        {
+          "kind": "numeric",
+          "question": "Podaj większe miejsce zerowe.",
+          "prefix": "$x_2=$",
+          "answer": 4,
+          "explain": "$\\frac{2+6}{2}=4$.",
+          "step": 0
+        },
+        {
+          "kind": "choice",
+          "question": "Który zbiór jest rozwiązaniem?",
+          "options": [
+            {
+              "text": "$[-2,4]$"
+            },
+            {
+              "text": "$(-\\infty,-2]\\cup[4,+\\infty)$"
+            },
+            {
+              "text": "$(-\\infty,-2)\\cup(4,+\\infty)$"
+            },
+            {
+              "text": "$[4,+\\infty)$"
+            }
+          ],
+          "answer": 1,
+          "explain": "Ramiona do góry i znak $\\ge$, więc boki razem z zerami. Test: $x=5$ pasuje, $x=0$ nie pasuje.",
+          "step": 1
+        }
+      ],
+      "final": [
+        {
+          "kind": "choice",
+          "question": "Który zbiór jest rozwiązaniem?",
+          "options": [
+            {
+              "text": "$[-2,4]$"
+            },
+            {
+              "text": "$(-\\infty,-2]\\cup[4,+\\infty)$"
+            },
+            {
+              "text": "$(-\\infty,-2)\\cup(4,+\\infty)$"
+            },
+            {
+              "text": "$[4,+\\infty)$"
+            }
+          ],
+          "answer": 1,
+          "explain": "Ramiona do góry i znak $\\ge$, więc boki razem z zerami.",
+          "step": 1
+        }
+      ],
+      "sketch": {
+        "alt": "Parabola z zerami -2 i 4",
+        "panels": [
+          {
+            "type": "znaki",
+            "znaki": {
+              "ramiona": "gora",
+              "zera": [
+                "−2",
+                "4"
+              ]
+            }
+          }
+        ]
+      },
+      "formulas": [
+        "delta",
+        "pierwiastki",
+        "odczyt"
+      ],
+      "note": "Zadanie własne. Typ zadania z matury: nierówność kwadratowa."
+    },
+    {
+      "id": "z9",
+      "type": "extended",
+      "points": 3,
+      "difficulty": 2,
+      "problem": "Prostokąt ma obwód $36$. Oblicz długość boku $x$, dla której pole prostokąta jest największe, i podaj to pole.",
+      "solution": [
+        {
+          "explain": "Początek, który daje pierwszy punkt: drugi bok zapisany za pomocą $x$.",
+          "work": "$2x+2y=36,\\quad y=18-x$"
+        },
+        {
+          "explain": "Zapisujemy pole jako funkcję jednej litery. Bok musi być dodatni, więc $x$ jest między $0$ a $18$.",
+          "work": "$P(x)=x(18-x),\\quad x\\in(0,18)$"
+        },
+        {
+          "explain": "Zera to $0$ i $18$. Wierzchołek jest dokładnie w środku między nimi.",
+          "work": "$x=\\frac{0+18}{2}=9$"
+        },
+        {
+          "explain": "Wstawiamy $9$ do wzoru na pole i odpowiadamy na **oba** pytania.",
+          "work": "$P(9)=9\\cdot9=81$"
+        }
+      ],
+      "answer": "$x=9$, największe pole to $81$",
+      "scoring": [
+        {
+          "points": 1,
+          "step": 0,
+          "criterion": "Zapisanie drugiego boku: $y=18-x$."
+        },
+        {
+          "points": 2,
+          "step": 1,
+          "criterion": "Zapisanie pola jako funkcji jednej zmiennej: $P(x)=x(18-x)$."
+        },
+        {
+          "points": 3,
+          "step": 3,
+          "criterion": "Obliczenie boku $x=9$ i pola $81$."
+        }
+      ],
+      "guided": [
+        {
+          "kind": "choice",
+          "question": "Jak zapisać drugi bok?",
+          "options": [
+            {
+              "text": "$y=36-x$"
+            },
+            {
+              "text": "$y=18-x$"
+            },
+            {
+              "text": "$y=36-2x$"
+            }
+          ],
+          "answer": 1,
+          "explain": "$2x+2y=36$, po podzieleniu przez $2$: $x+y=18$.",
+          "step": 0
+        },
+        {
+          "kind": "choice",
+          "question": "Który wzór opisuje pole?",
+          "options": [
+            {
+              "text": "$P(x)=x(18-x)$"
+            },
+            {
+              "text": "$P(x)=2x+2(18-x)$"
+            },
+            {
+              "text": "$P(x)=x+18-x$"
+            }
+          ],
+          "answer": 0,
+          "explain": "Pole to bok razy bok.",
+          "step": 1
+        },
+        {
+          "kind": "numeric",
+          "question": "Dla jakiego $x$ pole jest największe?",
+          "prefix": "$x=$",
+          "answer": 9,
+          "explain": "Środek między zerami $0$ i $18$.",
+          "step": 2
+        },
+        {
+          "kind": "numeric",
+          "question": "Ile wynosi największe pole?",
+          "prefix": "$P=$",
+          "answer": 81,
+          "explain": "$9\\cdot(18-9)=81$.",
+          "step": 3
+        }
+      ],
+      "final": [
+        {
+          "kind": "numeric",
+          "question": "Dla jakiego $x$ pole jest największe?",
+          "prefix": "$x=$",
+          "answer": 9,
+          "explain": "Środek między zerami $0$ i $18$.",
+          "step": 2
+        },
+        {
+          "kind": "numeric",
+          "question": "Ile wynosi największe pole?",
+          "prefix": "$P=$",
+          "answer": 81,
+          "explain": "$9\\cdot9=81$.",
+          "step": 3
+        }
+      ],
+      "sketch": {
+        "alt": "Schemat zadania",
+        "panels": [
+          {
+            "type": "schemat",
+            "lines": [
+              "2x + 2y = 36",
+              "y = 18 − x",
+              "P = x(18 − x)"
+            ]
+          }
+        ]
+      },
+      "formulas": [
+        "jedna-litera",
+        "pole-prostokata",
+        "srodek"
+      ],
+      "note": "Zadanie własne. Typ zadania z matury: optymalizacja."
+    }
+  ]
+}

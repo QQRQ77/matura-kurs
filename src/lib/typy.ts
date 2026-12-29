@@ -218,6 +218,28 @@ type ZadanieWspolne = {
   difficulty: 1 | 2 | 3 | number;
   problem: string;
   note?: string;
+  /** Rysunek należący do treści (np. „zobacz rysunek”): widoczny zawsze, w odróżnieniu od pomocniczego `sketch`. */
+  figure?: Szkic;
+  /** Wspólny wstęp do kilku zadań pod rząd (np. wykres do zadań 12.1–12.3). W arkuszu pokazujemy go raz. */
+  stem?: string;
+  stemFigure?: Szkic;
+  /** Tylko w arkuszach: id lekcji ścieżki, która uczy tego typu zadania (do analizy błędów). */
+  lesson?: string;
+};
+
+/** Prawda czy fałsz: punkt tylko za wszystkie poprawne odpowiedzi (jak w CKE). */
+export type ZadaniePrawdaFalsz = ZadanieWspolne & {
+  type: "truefalse";
+  statements: { text: string; answer: boolean }[];
+  explanation: string;
+};
+
+/** Wybór dwóch prawdziwych odpowiedzi z sześciu (A–F): 2 pkt za obie, 1 pkt za jedną. */
+export type ZadanieDwieOdpowiedzi = ZadanieWspolne & {
+  type: "multi";
+  options: Record<"A" | "B" | "C" | "D" | "E" | "F", string>;
+  answers: string[];
+  explanation: string;
 };
 
 export type ZadanieZamkniete = ZadanieWspolne & {
@@ -265,7 +287,7 @@ export type EtapProwadzony = {
   | { kind: "numeric"; answer: number; prefix?: string; suffix?: string; tolerance?: number }
 );
 
-export type Zadanie = ZadanieZamkniete | ZadanieLiczbowe | ZadanieOtwarte;
+export type Zadanie = ZadanieZamkniete | ZadanieLiczbowe | ZadanieOtwarte | ZadaniePrawdaFalsz | ZadanieDwieOdpowiedzi;
 
 /** Wzór w katalogu lekcji: nazwa, wzór w LaTeX-u i krótkie wyjaśnienie słowami. */
 export type Wzor = { name: string; tex: string; note?: string };
@@ -274,6 +296,8 @@ export type Lekcja = {
   schemaVersion: number;
   /** Lekcja ścieżki maturalnej (/matura/...): same typy zadań i przepisy, teoria w pełnych lekcjach działów. */
   sciezka?: boolean;
+  /** Pełny arkusz próbny (krok 12): same zadania w `exercises`, rozwiązywane na czas i ocenianie dopiero na końcu. */
+  arkusz?: { numer: number; minuty: number; punkty: number };
   /** Id pełnych lekcji z działów, w których jest teoria do tej lekcji ścieżki. */
   fullLessons?: string[];
   /** Baza zadań do sprawdzianu lekcji i działu (losowanych po bankDraw sztuk), w formacie zadań otwartych z guided. */

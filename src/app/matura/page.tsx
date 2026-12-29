@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ZnaczekArkusza from "@/components/arkusz/ZnaczekArkusza";
 import { BanerDiagnozy, ZnaczekKroku } from "@/components/diagnoza/WynikNaSciezce";
 import { KropkaOpanowania, LegendaOpanowania, PasekOpanowania } from "@/components/powtorki/Opanowanie";
 import { doOpanowania, etapy, lekcjaPoId, moduly, sciezka } from "@/lib/kurs";
@@ -50,11 +51,12 @@ export default function MaturaPage() {
                   {lekcje.length > 0 ? (
                     <ul className="mt-3 flex flex-col gap-2">
                       {lekcje.map((l) => (
-                        <li key={l.lekcja.id}>
+                        <li key={l.lekcja.id} className="flex flex-wrap items-center gap-2">
                           <Link href={l.href} className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-800">
                             <span className="rounded-full bg-white p-0.5 leading-none"><KropkaOpanowania lekcje={doOpanowania([l.lekcja])} /></span>
                             {l.lekcja.title} →
                           </Link>
+                          {l.lekcja.arkusz && <ZnaczekArkusza id={l.lekcja.id} />}
                         </li>
                       ))}
                     </ul>

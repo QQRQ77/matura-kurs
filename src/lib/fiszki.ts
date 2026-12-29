@@ -17,6 +17,7 @@ const klucz = (tex: string) => tex.replace(/\s+/g, "");
 export function wszystkieFiszki(): Fiszka[] {
   const wzory = new Map<string, FiszkaWzoru>();
   for (const l of lekcje) {
+    if (l.arkusz) continue; // wzory z arkuszy powtarzają się z lekcji, a ich dział jest przypadkowy
     for (const [k, w] of Object.entries(l.formulas ?? {})) {
       const kl = klucz(w.tex);
       const jest = wzory.get(kl);

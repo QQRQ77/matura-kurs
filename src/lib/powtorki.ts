@@ -135,14 +135,29 @@ export function useStanPowtorek(): StanPowtorek | null {
  * Wyjątek: `nadpisz` (np. samoocena wg kryteriów po krokach prowadzonych) zastępuje ocenę z tego widoku.
  */
 export function zapiszOcene(id: string, wynik: number, token: string, nadpisz = false) {
-  const teraz = new Date();
+  zapiszOceny([[id, wynik]], token, nadpisz);
+}
+
+/** Jak zapiszOcene, ale dla wielu elementów naraz (cały arkusz): jeden zapis w przeglądarce i na koncie. */
+export function zapiszOceny(wyniki: [id: string, wynik: number][], token: string, nadpisz = false) {
   const stan = migawka();
-  const stary = stan.karty[id];
+  const nowe = wyniki.flatMap(([id, wynik]): [string, Wpis][] => {
+    const wpis = nowyWpis(id, stan.karty[id], wynik, token, nadpisz);
+    return wpis ? [[id, wpis]] : [];
+  });
+  if (nowe.length === 0) return;
+  zapisz({ ...stan, karty: { ...stan.karty, ...Object.fromEntries(nowe) } });
+  void wyslij(nowe);
+}
+
+/** Karta po ocenie albo null, gdy ten widok już ocenił element i nie wolno nadpisać. */
+function nowyWpis(id: string, stary: Wpis | undefined, wynik: number, token: string, nadpisz: boolean): Wpis | null {
+  const teraz = new Date();
   let baza: Card;
   let historia = stary?.h ?? [];
   let poprzednia: KartaZapis | null;
   if (stary && stary.t === token) {
-    if (!nadpisz) return;
+    if (!nadpisz) return null;
     poprzednia = stary.p ?? null;
     baza = poprzednia ? zZapisu(poprzednia) : createEmptyCard(teraz);
     historia = historia.slice(0, -1);
@@ -153,7 +168,7 @@ export function zapiszOcene(id: string, wynik: number, token: string, nadpisz = 
   const w = Math.max(0, Math.min(1, wynik));
   const r = ocenaZWyniku(w);
   const karta = harmonogram.next(baza, teraz, r).card;
-  const wpis: Wpis = {
+  return {
     k: doZapisu(karta),
     z: teraz.toISOString(),
     p: poprzednia,
@@ -161,8 +176,6 @@ export function zapiszOcene(id: string, wynik: number, token: string, nadpisz = 
     h: zwinHistorie(id, [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100 }], HISTORIA),
     u: stary?.u ?? stary?.h[0]?.d ?? teraz.toISOString(),
   };
-  zapisz({ ...stan, karty: { ...stan.karty, [id]: wpis } });
-  void wyslij([[id, wpis]]);
 }
 
 /**

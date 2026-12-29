@@ -9,7 +9,7 @@ import Szkic, { SzkicPytania } from "./Szkic";
 import TabelaTryg from "./TabelaTryg";
 import TablicaTryg from "./TablicaTryg";
 import { WIDZETY } from "./widzety";
-import { Liczbowe, Otwarte, Zamkniete } from "./zadania";
+import { DwieOdpowiedzi, Liczbowe, Otwarte, PrawdaFalsz, Zamkniete } from "./zadania";
 import { idPowtorki } from "@/lib/idPowtorki";
 import { KropkaOpanowania, PasekOpanowania } from "./powtorki/Opanowanie";
 import { doOpanowania, lekcjaPoId } from "@/lib/kurs";
@@ -64,7 +64,7 @@ export function ListaWzorow({ klucze, katalog }: { klucze?: string[]; katalog?: 
 }
 
 /** Pole odpowiedzi (liczba albo wybór ABCD) z JSON-a zamienione na gotowe węzły (KaTeX, rysunki). */
-function poleOdpowiedzi(e: EtapProwadzony | PytanieKoncowe): PoleOdpowiedzi {
+export function poleOdpowiedzi(e: EtapProwadzony | PytanieKoncowe): PoleOdpowiedzi {
   if (e.kind === "numeric")
     return { rodzaj: "liczba", poprawna: e.answer, tolerancja: e.tolerance, przed: e.prefix && <Md inline>{e.prefix}</Md>, po: e.suffix && <Md inline>{e.suffix}</Md> };
   return {
@@ -85,13 +85,25 @@ function etapWidok(e: EtapProwadzony, rozwiazanie: Krok[]): EtapWidok {
   };
 }
 
+/** Treść zadania: wspólny wstęp (jeśli jest), polecenie i rysunek należący do treści. */
+export function TrescZadania({ z, bezWstepu = false }: { z: Zadanie; bezWstepu?: boolean }) {
+  return (
+    <>
+      {!bezWstepu && z.stem && <div data-pole="stem"><Md>{z.stem}</Md></div>}
+      {!bezWstepu && z.stemFigure && <div data-pole="stemFigure" className="my-3"><Szkic szkic={z.stemFigure} /></div>}
+      <Md>{z.problem}</Md>
+      {z.figure && <div data-pole="figure" className="my-3"><Szkic szkic={z.figure} /></div>}
+    </>
+  );
+}
+
 /** Treść zadania otwartego (z lekcji, sprawdzianu i powtórek) w postaci gotowej dla komponentu Otwarte. */
 export function trescOtwartego(z: ZadanieOtwarte) {
   const etapy = z.guided ?? [];
   const punktyKroku = z.solution.map(() => 0);
   z.scoring.forEach((s, i) => { punktyKroku[s.step] += s.points - (z.scoring[i - 1]?.points ?? 0); });
   return {
-    tresc: <Md>{z.problem}</Md>,
+    tresc: <TrescZadania z={z} />,
     // Bez pola final pytanie ostatniego etapu pomijamy: mogłoby podpowiadać sposób („Oblicz 65% z 120”).
     wynik: z.final
       ? z.final.map((f) => {
@@ -119,7 +131,7 @@ export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zad
     rysunek: z.sketch && <Szkic szkic={z.sketch} />,
     wzory: z.formulas?.length ? <ListaWzorow klucze={z.formulas} katalog={katalog} /> : undefined,
   };
-  const tresc = <Md>{z.problem}</Md>;
+  const tresc = <TrescZadania z={z} />;
   switch (z.type) {
     case "closed":
       return (
@@ -133,6 +145,16 @@ export function ZadanieWidok({ z, numer, katalog, lekcjaId, etykieta }: { z: Zad
       return (
         <Liczbowe {...meta} tresc={tresc} odpowiedz={z.answer} tolerancja={z.tolerance} wyjasnienie={<Md>{z.explanation}</Md>}
           odpowiedzTex={<Md inline>{z.answerLatex ?? String(z.answer)}</Md>} />
+      );
+    case "truefalse":
+      return (
+        <PrawdaFalsz {...meta} tresc={tresc} wyjasnienie={<Md>{z.explanation}</Md>}
+          zdania={z.statements.map((s, i) => ({ tresc: <Md inline key={i}>{s.text}</Md>, prawda: s.answer }))} />
+      );
+    case "multi":
+      return (
+        <DwieOdpowiedzi {...meta} tresc={tresc} poprawne={z.answers} wyjasnienie={<Md>{z.explanation}</Md>}
+          opcje={Object.fromEntries(Object.entries(z.options).map(([k, v]) => [k, <Md inline key={k}>{v}</Md>]))} />
       );
     case "extended":
       return (
