@@ -24,6 +24,7 @@ import { DeltaKalkulator, ParabolaNierownosc, UlamekZero, WagaRownanie } from ".
 import { DwaPunkty, Maszynka, ParabolaDelta, ParabolaPrzedzial, ParabolaWierzcholek, PodzialPizzy, PoziomaKreska, ProstaAB, PrzesuwanieWykresu, SpacerPoWykresie, Wykladnicza } from "./Funkcje";
 import { CiagKroki, CiagLancuch, CiagMaszynka, CiagMnoznik, CiagSchody, CiagSuma, CiagTrzy } from "./Ciagi";
 import { TrygCosinusy, TrygDrabina, TrygJedynka, TrygPole, TrygPolkole, TrygTablica, TrygTrojkat, TrygUpraszczanie } from "./Trygonometria";
+import { OptCena, OptFigury, OptOgrodek, OptPudelko, OptSzczyt } from "./Optymalizacja";
 import { GeoOdleglosc, GeoOkrag, GeoPole, GeoProstopadle, GeoRownolegle, GeoSrodek, GeoSymetria } from "./Geometria";
 import { PlanCzworokaty, PlanKaty, PlanKatyOkrag, PlanPitagoras, PlanPole, PlanSkala, PlanSrodki, PlanStyczna, PlanTales, PlanWielokat, PlanWycinek } from "./Planimetria";
 import { UkladDodawanie, UkladPara, UkladPodstawianie, UkladProcenty, UkladProste, UkladTlumacz } from "./Uklady";
@@ -141,6 +142,11 @@ export const WIDZETY: Record<string, ComponentType> = {
   "geo-symetria": GeoSymetria,
   "geo-pole": GeoPole,
   "geo-prostopadle": GeoProstopadle,
+  "opt-szczyt": OptSzczyt,
+  "opt-ogrodek": OptOgrodek,
+  "opt-cena": OptCena,
+  "opt-figury": OptFigury,
+  "opt-pudelko": OptPudelko,
   "uklad-para": UkladPara,
   "uklad-podstawianie": UkladPodstawianie,
   "uklad-dodawanie": UkladDodawanie,

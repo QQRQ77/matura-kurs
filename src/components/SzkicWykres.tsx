@@ -14,7 +14,7 @@ function uklad(p: Panel) {
   const [x0, x1] = p.x ?? [-5, 5];
   const [y0, y1] = p.y ?? [-5, 5];
   const lewy = x0 >= 0 && !p.bezLiczb ? 24 : 0; // miejsce na liczby na lewo od osi y
-  const j = Math.min((W - 24 - lewy) / (x1 - x0), 24);
+  const j = Math.min((W - 24 - lewy) / (x1 - x0), p.j ?? 24);
   const h = (y1 - y0) * j * (p.sy ?? 1);
   return { x0, x1, y0, y1, j, h, lx: (W + lewy - (x1 - x0) * j) / 2 };
 }

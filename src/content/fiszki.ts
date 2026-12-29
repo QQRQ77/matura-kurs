@@ -68,6 +68,10 @@ const PLAN_KOLO = ["planimetria-kolo", "matura-planimetria-czworokaty"];
 const PLAN_OKRAG = ["planimetria-cieciwy-styczne", "planimetria-katy-w-okregu", "matura-katy-w-okregu"];
 const PLAN_PODOBNE = ["planimetria-podobienstwo", "planimetria-pola-podobne-dwusieczna", "matura-planimetria-podobienstwo"];
 const PLAN_PUNKTY = ["planimetria-punkty-trojkata"];
+const OPT_SZCZYT = ["optymalizacja-szczyt", "matura-optymalizacja"];
+const OPT_OGRODZENIA = ["optymalizacja-ogrodzenia", "matura-optymalizacja"];
+const OPT_ZYSK = ["optymalizacja-zysk", "matura-optymalizacja"];
+const OPT_FIGURY = ["optymalizacja-figury-bryly", "matura-optymalizacja"];
 const DIAG = ["matura-diagnoza"];
 
 export const fiszkiReczne: FiszkaReczna[] = [
@@ -583,7 +587,48 @@ export const fiszkiReczne: FiszkaReczna[] = [
     przod: "Trójkąt prostokątny ma boki $6$, $8$, $10$. Ile ma promień okręgu opisanego?", dobra: "$5$", zle: ["$10$", "$2$", "$7$"],
     tyl: "Najdłuższy bok to średnica, więc promień to jego połowa." },
 
+  // ---------- optymalizacja ----------
+  { id: "opt-p-czy-q", lekcje: OPT_SZCZYT, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Zadanie pyta: „Którego dnia było najwięcej osób?”. Co podajesz?", dobra: "$p$, czyli pierwszą liczbę wierzchołka", zle: ["$q$, czyli drugą liczbę wierzchołka", "$c$ ze wzoru", "deltę"],
+    tyl: "„Kiedy” i „dla jakiego $x$” to $p$. „Ile najwięcej” to $q$." },
+  { id: "opt-srodek", lekcje: OPT_SZCZYT, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "$P(x)=(60-x)(20+x)$. Dla jakiego $x$ jest najwięcej?", dobra: "$20$", zle: ["$40$", "$60$", "$-20$"],
+    tyl: "Zera to $60$ i $-20$. Szczyt leży w połowie: $\\frac{60-20}{2}=20$." },
+  { id: "opt-limit", lekcje: OPT_SZCZYT, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Szczyt zysku jest dla $x=38$, ale można zrobić najwyżej $30$ sztuk. Ile sztuk wybierasz?", dobra: "$30$", zle: ["$38$", "$34$", "$8$"],
+    tyl: "Do szczytu cały czas idziesz pod górę. Bierzesz dozwoloną liczbę najbliżej szczytu." },
+  { id: "opt-dolek", lekcje: OPT_SZCZYT, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Przy $x^2$ stoi plus. Co ma parabola?", dobra: "dołek, czyli najmniejszą wartość", zle: ["szczyt, czyli największą wartość", "szczyt i dołek", "ani szczytu, ani dołka"],
+    tyl: "Plus: ramiona w górę, jest dołek. Minus: ramiona w dół, jest szczyt." },
+  { id: "opt-sciana", lekcje: OPT_OGRODZENIA, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Ogródek stoi przy ścianie domu. Masz $50$ m siatki. Jakie równanie zapiszesz?", dobra: "$2x+y=50$", zle: ["$2x+2y=50$", "$x+y=50$", "$xy=50$"],
+    tyl: "Przy ścianie siatki nie trzeba, więc są tylko trzy odcinki." },
+  { id: "opt-wybiegi", lekcje: OPT_OGRODZENIA, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Trzy jednakowe wybiegi stoją obok siebie i mają wspólne ściany. Ile siatki idzie na wszystko?", dobra: "$6x+4y$", zle: ["$6x+6y$", "$3x+4y$", "$2x+2y$"],
+    tyl: "W poziomie jest $6$ odcinków $x$. W pionie są $4$ ściany, bo wspólne liczysz raz." },
+  { id: "opt-kwadrat", lekcje: OPT_OGRODZENIA, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Siatka idzie dookoła prostokąta. Jaki prostokąt ma największe pole?", dobra: "kwadrat", zle: ["jak najdłuższy", "taki, w którym jeden bok jest dwa razy dłuższy", "wszystkie mają takie samo pole"],
+    tyl: "To działa tylko dookoła. Przy ścianie albo z przegrodami trzeba policzyć." },
+  { id: "opt-obnizka", lekcje: OPT_ZYSK, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Bilet kosztuje $40$ zł. Obniżasz cenę $x$ razy po $2$ zł. Ile kosztuje bilet?", dobra: "$40-2x$", zle: ["$40-x$", "$38x$", "$40+2x$"],
+    tyl: "Każda obniżka zabiera $2$ zł, więc $x$ obniżek zabiera $2x$." },
+  { id: "opt-koszt-nawias", lekcje: OPT_ZYSK, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Przychód to $90x$, a koszt to $x^2+10x+50$. Ile wynosi zysk?", dobra: "$-x^2+80x-50$", zle: ["$-x^2+100x+50$", "$x^2+80x-50$", "$-x^2+80x+50$"],
+    tyl: "Koszt wpisujesz w nawias. Minus zmienia każdy znak." },
+  { id: "opt-dziedzina", lekcje: OPT_FIGURY, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Wymiary bryły to $x$ i $12-2x$. Jaka jest dziedzina?", dobra: "$(0,\\ 6)$", zle: ["$(0,\\ 12)$", "$(0,\\ +\\infty)$", "$(6,\\ 12)$"],
+    tyl: "Każdy wymiar musi być większy od zera: $x>0$ i $12-2x>0$." },
+  { id: "opt-srednica", lekcje: OPT_FIGURY, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Średnica podstawy walca i wysokość mają razem $20$. Które równanie jest dobre?", dobra: "$2r+h=20$", zle: ["$r+h=20$", "$r+2h=20$", "$2r+2h=20$"],
+    tyl: "Średnica to dwa promienie." },
+  { id: "opt-rogi", lekcje: OPT_FIGURY, temat: "Optymalizacja", rodzaj: "pytanie",
+    przod: "Jak policzyć pole trójkąta, który stoi krzywo w kwadracie?", dobra: "od pola kwadratu odjąć pola trzech rogów", zle: ["pomnożyć dwa dowolne boki", "podzielić pole kwadratu przez $2$", "dodać pola rogów"],
+    tyl: "Każdy róg to trójkąt prostokątny, więc łatwo go policzyć." },
+
   // ---------- gdzie na karcie wzorów ----------
+  { id: "karta-opt-przychod", lekcje: OPT_ZYSK, temat: "Karta wzorów", rodzaj: "karta",
+    przod: "Gdzie na karcie wzorów są wzory na przychód i zysk?", dzial: null, opcje: [7, 1, null, 4],
+    tyl: "Nigdzie. Zapamiętaj: przychód to cena razy liczba sztuk, a zysk to przychód minus koszt." },
   { id: "karta-plan-rownoboczny", lekcje: PLAN_PITAGORAS, temat: "Karta wzorów", rodzaj: "karta",
     przod: "Gdzie na karcie wzorów jest wysokość i pole trójkąta równobocznego?", dzial: 10, opcje: [10, 9, 12, null],
     tyl: "Dział „Planimetria”. Obok są też promienie okręgu wpisanego i opisanego." },

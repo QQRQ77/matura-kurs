@@ -1,0 +1,5156 @@
+{
+ "schemaVersion": 1,
+ "id": "optymalizacja-szczyt",
+ "title": "Szczyt i dołek paraboli: kiedy jest najlepiej?",
+ "module": {
+  "number": 13,
+  "title": "Optymalizacja"
+ },
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "XIII. Optymalizacja: rozwiązuje zadania optymalizacyjne w sytuacjach dających się opisać funkcją kwadratową",
+  "V.10) wyznacza największą i najmniejszą wartość funkcji kwadratowej w przedziale domkniętym",
+  "V.11) wykorzystuje własności funkcji kwadratowej do interpretacji zagadnień geometrycznych, fizycznych itp., także osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Zadanie o największej albo najmniejszej wartości jest w prawie każdym arkuszu od 2023 roku. Daje od 1 do 4 punktów. Najłatwiejsza wersja ma gotowy wzór funkcji, tak jak zadanie o aptece z maja 2023. Trzeba tylko znaleźć wierzchołek.",
+ "goals": [
+  "Zrozumiesz, co to znaczy „optymalizacja”.",
+  "Znajdziesz szczyt albo dołek paraboli.",
+  "Odróżnisz pytanie „dla jakiego $x$” od pytania „ile najwięcej”.",
+  "Sprawdzisz, czy znalezioną liczbę wolno wziąć."
+ ],
+ "sections": [
+  {
+   "id": "najlepszy-wybor",
+   "title": "Optymalizacja, czyli szukanie najlepszego wyboru",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-najlepszy-wybor.svg",
+     "alt": "Parabola: pieniądze zależą od ceny, szczyt dla ceny 6.",
+     "caption": "Za tanio źle, za drogo też źle. Najlepiej jest pośrodku."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Sprzedajesz sok. Jaką cenę ustawić?\n\nZa niska cena? Zarobisz mało na każdym kubku. Za wysoka? Nikt nie kupi. Gdzieś pośrodku jest cena **najlepsza**.\n\nZałóżmy, że przy cenie $x$ zł sok kupi $12-x$ osób. Dostaniesz wtedy $x\\cdot(12-x)$ zł.\n\n![Tabelka: cena 1 zł daje 11 zł, 3 zł daje 27 zł, 5 zł daje 35 zł, 6 zł daje 36 zł, 7 zł daje 35 zł, 9 zł daje 27 zł, 11 zł daje 11 zł.](/rysunki/optymalizacja/s-opt-szczyt-tab-1.svg \"Sprawdzamy różne ceny po kolei.\")\n\n![Parabola z ramionami w dół i szczytem dla ceny 6.](/rysunki/optymalizacja/s-opt-szczyt-par-1.svg \"Te same liczby na wykresie. Punkty układają się w górkę.\")\n\nSzukanie najlepszego wyboru nazywa się **optymalizacja**. To trudne słowo na proste pytanie: „kiedy jest najlepiej?”.\n\nNa maturze podstawowej wykres w takim zadaniu to zawsze **parabola**. Najlepsze miejsce to jej **wierzchołek**.\n\n![Rozgałęzienie: ramiona w dół dają szczyt, ramiona w górę dają dołek.](/rysunki/optymalizacja/s-opt-szczyt-dwa-1.svg \"Ramiona w dół to górka. Ramiona w górę to dołek.\")\n\nSkąd wiesz, czy to górka, czy dołek? Patrzysz na liczbę przy $x^2$:\n\n- minus przy $x^2$: górka, szukasz **największej** wartości,\n- plus przy $x^2$: dołek, szukasz **najmniejszej** wartości.",
+   "table": {
+    "headers": [
+     "Słowa w zadaniu",
+     "Czego szukasz"
+    ],
+    "rows": [
+     [
+      "największy zysk, największe pole, najwyżej",
+      "szczytu górki"
+     ],
+     [
+      "najmniejszy koszt, najmniejsze pole, najniżej",
+      "dna dołka"
+     ]
+    ]
+   },
+   "widget": "opt-szczyt",
+   "aiPrompts": [
+    {
+     "label": "Co to optymalizacja?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, co to jest optymalizacja, na przykładzie ceny lodów. Zrób małą tabelkę i pokaż, gdzie jest najlepiej."
+    },
+    {
+     "label": "Górka czy dołek?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi krótkie historyjki i wzory funkcji kwadratowych. Ja mówię, czy to górka, czy dołek, i czy szukam największej, czy najmniejszej wartości. 8 rund."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Słowa „**największy**” i „**najmniejszy**” w zadaniu z parabolą znaczą jedno: szukaj **wierzchołka**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Wzór na zysk to $Z(x)=-3x^2+60x$. Co ma jego wykres?",
+     "options": [
+      "dołek, więc jest najmniejszy zysk",
+      "ani szczytu, ani dołka",
+      "szczyt, więc jest największy zysk",
+      "szczyt i dołek"
+     ],
+     "answer": 2,
+     "explanation": "Przy $x^2$ stoi minus. Ramiona idą w dół, więc parabola ma szczyt."
+    },
+    {
+     "id": "q1-2",
+     "question": "Szukasz najmniejszego kosztu. Który wzór ma dołek?",
+     "options": [
+      "$K(x)=-2x^2+8x+30$",
+      "$K(x)=2x^2-8x+30$",
+      "$K(x)=-x^2+30$",
+      "$K(x)=8x+30$"
+     ],
+     "answer": 1,
+     "explanation": "Dołek jest wtedy, gdy przy $x^2$ stoi plus. Ostatni wzór to prosta, ona nie ma dołka."
+    },
+    {
+     "id": "q1-3",
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "sketch": {
+      "alt": "Parabola z ramionami w dół",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         0,
+         8.8
+        ],
+        "y": [
+         0,
+         22.08
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": -1,
+          "b": 8,
+          "c": 0,
+          "od": 0.0,
+          "do": 8.0
+         }
+        ],
+        "punkty": [
+         {
+          "x": 4,
+          "y": 16
+         }
+        ],
+        "kx": 2,
+        "ky": 5,
+        "sy": 0.2405047,
+        "j": 26.364,
+        "osX": "x"
+       }
+      ]
+     },
+     "options": [
+      "$4$",
+      "$16$",
+      "$8$",
+      "$0$"
+     ],
+     "answer": 0,
+     "explanation": "Szczyt jest nad liczbą $4$. Liczba $16$ mówi, ile wtedy wychodzi."
+    }
+   ]
+  },
+  {
+   "id": "p-i-q",
+   "title": "Dwa pytania: „dla jakiego x” i „ile”",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-p-i-q.svg",
+     "alt": "Parabola liczby osób na basenie ze szczytem (10, 250).",
+     "caption": "Najwięcej osób było dnia $10$. Przyszło ich $250$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Na basen dnia numer $n$ przyszło tyle osób:\n\n$$\nB(n)=-n^2+20n+150\n$$\n\nMożna zapytać o dwie rzeczy:\n\n- **Którego dnia** było najwięcej osób? To pytanie o $p$.\n- **Ile** osób wtedy przyszło? To pytanie o $q$.\n\n![Wierzchołek W o liczbach p i q. p mówi, dla jakiego x jest najlepiej. q mówi, ile wtedy wychodzi.](/rysunki/optymalizacja/s-opt-szczyt-pq-1.svg \"Dwie liczby wierzchołka i dwa różne pytania.\")\n\nLiczbę $p$ liczysz ze wzoru. Jest na karcie wzorów:\n\n$$\np=\\frac{-b}{2a}\n$$\n\nTu $a=-1$ (stoi przy $n^2$), a $b=20$ (stoi przy $n$).\n\n![Kroki: p równa się 10, potem B(10) równa się 250.](/rysunki/optymalizacja/s-opt-szczyt-basen-1.svg \"Najpierw p, potem wstawiasz p do wzoru.\")\n\n**A gdy szukasz najmniejszej wartości?** Robisz to samo. Koszt $K(x)=x^2-12x+50$ ma dołek:\n\n![Kroki: p równa się 6, potem K(6) równa się 14.](/rysunki/optymalizacja/s-opt-szczyt-koszt-1.svg \"Dla dołka liczysz dokładnie tak samo.\")",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "dla jakiego $x$",
+      "$p=\\dfrac{-b}{2a}$",
+      "zmień znak liczby przy $x$ i podziel przez dwie liczby stojące przy $x^2$"
+     ],
+     [
+      "ile najwięcej lub najmniej",
+      "$q=f(p)$",
+      "wstaw $p$ do wzoru funkcji i policz"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "p czy q?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Czytaj mi pytania z zadań optymalizacyjnych, np. „po ilu sekundach”, „jaka największa wysokość”. Ja mówię, czy chodzi o p, czy o q. 10 szybkich rund."
+    },
+    {
+     "label": "Liczymy wierzchołek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 wzory funkcji kwadratowych z życia. Ja liczę p, a potem q. Sprawdzaj znak przy b."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Wzory na $p$ i $q$ są na karcie. Zapamiętaj ich sens: **$p$ to „kiedy”, $q$ to „ile”**."
+    },
+    {
+     "kind": "rozumienie",
+     "text": "Zamiast wzoru z deltą policz $q$ prościej: **wstaw $p$ do wzoru funkcji**."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Piłka jest na wysokości $h(t)=-5t^2+30t$. Po ilu sekundach jest najwyżej?",
+     "options": [
+      "po $6$",
+      "po $30$",
+      "po $45$",
+      "po $3$"
+     ],
+     "answer": 3,
+     "explanation": "$p=\\frac{-30}{-10}=3$. Liczba $45$ to wysokość, a $6$ to chwila upadku."
+    },
+    {
+     "id": "q2-2",
+     "question": "Ile metrów ma największa wysokość tej piłki?",
+     "sketch": {
+      "alt": "Lot piłki",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         0,
+         6.6
+        ],
+        "y": [
+         0,
+         62.1
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": -5,
+          "b": 30,
+          "c": 0,
+          "od": 0.0,
+          "do": 6.0
+         }
+        ],
+        "punkty": [
+         {
+          "x": 3,
+          "y": 45,
+          "label": "(3, ?)"
+         }
+        ],
+        "kx": 1,
+        "ky": 20,
+        "sy": 0.0641346,
+        "j": 35.152,
+        "osX": "s",
+        "osY": "m"
+       }
+      ]
+     },
+     "options": [
+      "$3$",
+      "$45$",
+      "$90$",
+      "$30$"
+     ],
+     "answer": 1,
+     "explanation": "$h(3)=-5\\cdot9+30\\cdot3=-45+90=45$."
+    },
+    {
+     "id": "q2-3",
+     "question": "W zadaniu pytają: „Jaka była najniższa temperatura?”. Którą liczbę podasz?",
+     "options": [
+      "$p$",
+      "$q$",
+      "$a$",
+      "$c$"
+     ],
+     "answer": 1,
+     "explanation": "Temperatura to wartość funkcji, czyli $q$. Liczba $p$ powie, o której godzinie tak było."
+    },
+    {
+     "id": "q2-4",
+     "question": "Ile wynosi $p$ dla $K(x)=2x^2-16x+5$?",
+     "options": [
+      "$-4$",
+      "$8$",
+      "$-8$",
+      "$4$"
+     ],
+     "answer": 3,
+     "explanation": "$b=-16$, więc $-b=16$. Dzielimy przez $2a=4$ i mamy $4$."
+    }
+   ]
+  },
+  {
+   "id": "dwa-nawiasy",
+   "title": "Gdy wzór to dwa nawiasy",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-dwa-nawiasy.svg",
+     "alt": "Parabola z miejscami zerowymi −20 i 60 oraz szczytem dla x równego 20.",
+     "caption": "Szczyt leży w połowie między miejscami zerowymi."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Często wzór wygląda tak:\n\n$$\nP(x)=(60-x)(20+x)\n$$\n\nNie musisz wymnażać nawiasów! Jest szybsza droga.\n\nParabola jest symetryczna, jak motyl. Lewe skrzydło jest takie samo jak prawe. Dlatego szczyt leży **dokładnie w połowie** między miejscami zerowymi.\n\nMiejsce zerowe to liczba, dla której wychodzi $0$. Dwa nawiasy razy siebie dają $0$, gdy **jeden z nich** jest zerem.\n\n![Kroki: miejsca zerowe 60 i minus 20, środek 20.](/rysunki/optymalizacja/s-opt-szczyt-zera-1.svg \"Dwa miejsca zerowe i środek między nimi.\")\n\n![Oś liczbowa: minus 20, środek 20, 60.](/rysunki/optymalizacja/s-opt-szczyt-srodek-1.svg \"Szczyt zawsze jest dokładnie w połowie.\")\n\nTeraz wstawiasz $20$ do wzoru: $P(20)=(60-20)\\cdot(20+20)=40\\cdot40=1600$.\n\n![Rozgałęzienie: nawiasy prowadzą do miejsc zerowych i środka, suma do wzoru na p.](/rysunki/optymalizacja/s-opt-szczyt-jak-1.svg \"Wybierz drogę, która pasuje do wzoru.\")",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "miejsca zerowe",
+      "każdy nawias $=0$",
+      "szukasz liczby, która „zeruje” nawias"
+     ],
+     [
+      "środek",
+      "$p=\\dfrac{x_1+x_2}{2}$",
+      "dodaj oba miejsca zerowe i podziel przez $2$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Zera i środek",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 5 wzorów w postaci dwóch nawiasów, np. (40 − x)(10 + 2x). Ja podaję miejsca zerowe i środek. Sprawdzaj znaki."
+    },
+    {
+     "label": "Dlaczego w połowie?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego szczyt paraboli jest dokładnie w połowie między miejscami zerowymi. Użyj symetrii."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Wierzchołek leży **w połowie** między miejscami zerowymi: $p=\\frac{x_1+x_2}{2}$. Tego wzoru nie ma na karcie."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "$P(x)=(30-x)(10+x)$. Jakie są miejsca zerowe?",
+     "options": [
+      "$-30$ i $10$",
+      "$30$ i $10$",
+      "$30$ i $-10$",
+      "$-30$ i $-10$"
+     ],
+     "answer": 2,
+     "explanation": "$30-x=0$ daje $30$. $10+x=0$ daje $-10$."
+    },
+    {
+     "id": "q3-2",
+     "question": "Dla jakiego $x$ ta funkcja ma największą wartość?",
+     "sketch": {
+      "alt": "Parabola z miejscami zerowymi",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         -11.0,
+         33.0
+        ],
+        "y": [
+         0,
+         552.0
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": -1,
+          "b": 20,
+          "c": 300,
+          "od": -10.0,
+          "do": 30.0
+         }
+        ],
+        "punkty": [
+         {
+          "x": -10,
+          "y": 0,
+          "label": "−10",
+          "color": "l"
+         },
+         {
+          "x": 30,
+          "y": 0,
+          "label": "30",
+          "color": "l"
+         },
+         {
+          "x": 10,
+          "y": 400,
+          "label": "?"
+         }
+        ],
+        "kx": 10,
+        "ky": 100,
+        "sy": 0.0481009,
+        "j": 5.273,
+        "osX": "x"
+       }
+      ]
+     },
+     "options": [
+      "$20$",
+      "$10$",
+      "$40$",
+      "$-10$"
+     ],
+     "answer": 1,
+     "explanation": "Środek między $-10$ i $30$ to $\\frac{-10+30}{2}=10$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$P(x)=x(24-2x)$. Dla jakiego $x$ jest najwięcej?",
+     "options": [
+      "$6$",
+      "$12$",
+      "$24$",
+      "$8$"
+     ],
+     "answer": 0,
+     "explanation": "Miejsca zerowe to $0$ i $12$, bo $24-2\\cdot12=0$. W połowie jest $6$."
+    },
+    {
+     "id": "q3-4",
+     "question": "$P(x)=(50+10x)(9-x)$. Jakie są miejsca zerowe?",
+     "options": [
+      "$-50$ i $9$",
+      "$5$ i $-9$",
+      "$-5$ i $9$",
+      "$-10$ i $9$"
+     ],
+     "answer": 2,
+     "explanation": "$50+10x=0$, więc $10x=-50$ i $x=-5$."
+    }
+   ]
+  },
+  {
+   "id": "granice",
+   "title": "Gdy szczytu nie wolno wziąć",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-granice.svg",
+     "alt": "Parabola ze szczytem w 10 i zaznaczonym przedziałem od 0 do 8.",
+     "caption": "Szczyt jest w $10$, ale wolno iść tylko do $8$."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Zysk z $x$ kompletów mebli to $Z(x)=-x^2+20x$ (w setkach złotych). Szczyt jest w $p=10$. Ale stolarz zdąży zrobić **najwyżej $8$** kompletów.\n\nDziesięć jest zabronione. Co teraz?\n\nWyobraź sobie, że wchodzisz na górę. Szczyt jest przed Tobą, ale na wysokości $8$ stoi płot. Najwyżej staniesz **przy samym płocie**.\n\n![Parabola ze szczytem w 10. Dozwolone liczby są od 0 do 8, więc najlepsza jest ósemka.](/rysunki/optymalizacja/s-opt-szczyt-gran-1.svg \"Pomarańczowy pasek to dozwolone liczby.\")\n\nBierzesz więc $x=8$. Zysk to $Z(8)=-64+160=96$.\n\n![Cztery kroki: policz p, sprawdź, weź najbliższą dozwoloną, wstaw do wzoru.](/rysunki/optymalizacja/s-opt-szczyt-plan-1.svg \"Zawsze sprawdź, czy wolno.\")\n\n**Druga pułapka: rzeczy nie da się kroić.** Liczba rowerów, dni albo osób musi być całkowita. Dla $Z(x)=-3x^2+20x$ wychodzi $p=\\frac{20}{6}=3{,}33\\ldots$ Wtedy bierzesz **najbliższą liczbę całkowitą**, czyli $3$.\n\n![Oś liczbowa: p między 3 i 4, bliżej trójki.](/rysunki/optymalizacja/s-opt-szczyt-cal-1.svg \"Nie da się sprzedać kawałka roweru.\")",
+   "table": {
+    "headers": [
+     "Gdzie jest p",
+     "Co bierzesz"
+    ],
+    "rows": [
+     [
+      "wśród dozwolonych liczb",
+      "samo $p$"
+     ],
+     [
+      "za duże",
+      "największą dozwoloną liczbę"
+     ],
+     [
+      "za małe",
+      "najmniejszą dozwoloną liczbę"
+     ],
+     [
+      "nie jest całkowite, a musi być",
+      "najbliższą liczbę całkowitą"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Płot przed szczytem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 4 funkcje kwadratowe z życia z ograniczeniem, np. „najwyżej 15 sztuk”. Ja liczę p, sprawdzam, czy wolno, i wybieram najlepszą liczbę."
+    },
+    {
+     "label": "Liczby całkowite",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi, dlaczego przy ułamkowym p biorę najbliższą liczbę całkowitą. Pokaż to na wykresie opisanym słowami."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "Po policzeniu $p$ zawsze zapytaj: **czy tę liczbę wolno wziąć?** Jeśli nie, weź dozwoloną liczbę najbliżej $p$."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "Szczyt jest w $p=25$. Wolno wziąć liczby od $0$ do $18$. Co bierzesz?",
+     "options": [
+      "$25$",
+      "$0$",
+      "$18$",
+      "$9$"
+     ],
+     "answer": 2,
+     "explanation": "Do szczytu idziesz cały czas pod górę. Najwyżej jest przy końcu, czyli dla $18$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Szczyt jest w $p=7$. Wolno wziąć liczby od $0$ do $20$. Co bierzesz?",
+     "options": [
+      "$7$",
+      "$20$",
+      "$0$",
+      "$10$"
+     ],
+     "answer": 0,
+     "explanation": "Siódemkę wolno wziąć, więc zostaje wierzchołek."
+    },
+    {
+     "id": "q4-3",
+     "question": "$p=5{,}8$, a $x$ to liczba osób. Co bierzesz?",
+     "options": [
+      "$5$",
+      "$5{,}8$",
+      "$5{,}5$",
+      "$6$"
+     ],
+     "answer": 3,
+     "explanation": "Osób musi być całkowita liczba. Najbliżej $5{,}8$ jest $6$."
+    },
+    {
+     "id": "q4-4",
+     "question": "Wolno brać $x$ od $0$ do $3$. Która wartość jest największa?",
+     "sketch": {
+      "alt": "Parabola z zaznaczonym przedziałem",
+      "panels": [
+       {
+        "type": "wykres",
+        "x": [
+         0,
+         8.8
+        ],
+        "y": [
+         0,
+         22.08
+        ],
+        "krzywe": [
+         {
+          "fn": "kwadratowa",
+          "a": -1,
+          "b": 8,
+          "c": 0,
+          "od": 0.0,
+          "do": 8.0
+         }
+        ],
+        "punkty": [
+         {
+          "x": 4,
+          "y": 16,
+          "label": "(4, 16)"
+         },
+         {
+          "x": 3,
+          "y": 15,
+          "label": "(3, 15)",
+          "color": "l",
+          "poz": "l"
+         }
+        ],
+        "pasma": [
+         {
+          "od": 0,
+          "do": 3
+         }
+        ],
+        "kx": 2,
+        "ky": 5,
+        "sy": 0.2405047,
+        "j": 26.364,
+        "osX": "x"
+       }
+      ]
+     },
+     "options": [
+      "$16$",
+      "$3$",
+      "$15$",
+      "$4$"
+     ],
+     "answer": 2,
+     "explanation": "Szczyt $16$ jest dla $x=4$, a czwórka jest zabroniona. Dla $x=3$ wychodzi $15$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: pszczoły, puszki i rzut piłką",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-ciekawostki.svg",
+     "alt": "Trzy tory lotu piłki. Najdalej leci ten środkowy, pod kątem 45 stopni.",
+     "caption": "Trzy rzuty z tą samą siłą: za płaski, za stromy i najlepszy."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Pszczoły oszczędzają wosk.** Komórki plastra miodu to sześciokąty. Matematycy udowodnili, że taki podział na równe pola zużywa najmniej ścianek. Kwadraty i trójkąty potrzebują ich więcej.\n\n![Trzy rzędy sześciokątnych komórek plastra miodu.](/rysunki/optymalizacja/s-opt-szczyt-miod-1.svg \"Plaster miodu: same sześciokąty.\")\n\n**Najtańsza puszka.** Puszki mogą mieć różny kształt, a mieścić tyle samo. Najmniej blachy zużywa ta, która jest **tak samo wysoka jak szeroka**.\n\n![Trzy puszki: wysoka i wąska, taka sama wysoka jak szeroka, niska i płaska.](/rysunki/optymalizacja/s-opt-szczyt-puszka-1.svg \"Każda puszka mieści tyle samo. Środkowa zużywa najmniej blachy.\")\n\n**Jak rzucić najdalej?** Gdy rzucasz za płasko, piłka szybko spada. Gdy za stromo, leci wysoko i blisko. Bez oporu powietrza najdalej poleci pod kątem $45^\\circ$, czyli dokładnie w połowie między poziomo i pionowo.\n\nWszędzie jest ten sam pomysł: ani za mało, ani za dużo. Najlepiej jest gdzieś pośrodku.",
+   "aiPrompts": [
+    {
+     "label": "Optymalizacja w domu",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj mi 5 przykładów optymalizacji z codziennego życia, np. droga do szkoły. Przy każdym powiedz, co chcemy mieć największe albo najmniejsze."
+    },
+    {
+     "label": "Dlaczego sześciokąt?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego pszczoły budują sześciokąty, a nie kółka albo kwadraty."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Która puszka o tej samej pojemności zużyje najmniej blachy?",
+     "options": [
+      "bardzo wysoka i wąska",
+      "tak samo wysoka jak szeroka",
+      "bardzo niska i szeroka",
+      "wszystkie tyle samo"
+     ],
+     "answer": 1,
+     "explanation": "Skrajne kształty mają dużo blachy na boku albo na denkach."
+    },
+    {
+     "id": "q5-2",
+     "question": "Pod jakim kątem piłka poleci najdalej (bez oporu powietrza)?",
+     "options": [
+      "$90^\\circ$",
+      "$10^\\circ$",
+      "$0^\\circ$",
+      "$45^\\circ$"
+     ],
+     "answer": 3,
+     "explanation": "Pod kątem $90^\\circ$ piłka wróci w to samo miejsce. Najlepiej jest pośrodku."
+    },
+    {
+     "id": "q5-3",
+     "question": "Co łączy wszystkie przykłady?",
+     "options": [
+      "zawsze trzeba brać jak najwięcej",
+      "zawsze trzeba brać jak najmniej",
+      "wynik jest przypadkowy",
+      "najlepszy wybór jest między dwiema skrajnościami"
+     ],
+     "answer": 3,
+     "explanation": "Tak samo działa parabola: szczyt leży między miejscami zerowymi."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-szczyt-pulapki.svg",
+     "alt": "Rozgałęzienie: pytanie kiedy to p, pytanie ile to q.",
+     "caption": "Na końcu przeczytaj pytanie jeszcze raz."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: podane p. Dobrze: podane q. Część 1 z 2.](/rysunki/optymalizacja/s-opt-szczyt-z1-1.svg \"Zamienione odpowiedzi to najczęstszy błąd.\")![Źle: podane p. Dobrze: podane q. Część 2 z 2.](/rysunki/optymalizacja/s-opt-szczyt-z1-2.svg)\n\n![Źle: p równe minus 10. Dobrze: p równe 10. Część 1 z 2.](/rysunki/optymalizacja/s-opt-szczyt-z2-1.svg \"Dla wzoru −n² + 20n + 150.\")![Źle: p równe minus 10. Dobrze: p równe 10. Część 2 z 2.](/rysunki/optymalizacja/s-opt-szczyt-z2-2.svg)\n\n1. **Zamiana $p$ i $q$.** Przeczytaj pytanie na końcu jeszcze raz.\n2. **Zgubiony minus.** We wzorze jest $-b$, a nie $b$.\n3. **Dzielenie tylko przez $a$.** Dzielisz przez $2a$, czyli przez dwa razy $a$.\n4. **Zły znak miejsca zerowego.** Z nawiasu $20+x$ wychodzi $-20$.\n5. **Zabroniona liczba.** Sprawdź, czy $p$ wolno wziąć.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$-3^2+6\\cdot3=27$",
+      "$-3^2+6\\cdot3=9$",
+      "$-3^2$ to $-9$: najpierw potęga, potem minus"
+     ],
+     [
+      "zera $(40-x)(10+x)$: $40$ i $10$",
+      "$40$ i $-10$",
+      "$10+x=0$ dla $x=-10$"
+     ],
+     [
+      "$p=30$, wolno do $20$: biorę $30$",
+      "biorę $20$",
+      "trzydziestki nie wolno wziąć"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań z wierzchołkiem paraboli, czasem z błędem: zły znak, zamiana p i q, zabroniona liczba. Ja szukam błędu."
+    },
+    {
+     "label": "Mini egzamin",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: szukanie największej i najmniejszej wartości, gdy wzór funkcji kwadratowej jest podany. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 3 zadania typu maturalnego, w których wzór funkcji kwadratowej jest podany. Oceń mnie po krokach."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "$h(t)=-5t^2+20t$. Uczeń policzył $p=\\frac{20}{-10}=-2$. Gdzie jest błąd?",
+     "options": [
+      "powinno być $2a=10$",
+      "powinno być $-b$, czyli $-20$",
+      "nie ma błędu",
+      "powinno być $h(20)$"
+     ],
+     "answer": 1,
+     "explanation": "$p=\\frac{-20}{-10}=2$. Czas nie może być ujemny, to też podpowiedź."
+    },
+    {
+     "id": "q6-2",
+     "question": "Ile to jest $-4^2+8\\cdot4$?",
+     "options": [
+      "$16$",
+      "$48$",
+      "$0$",
+      "$-48$"
+     ],
+     "answer": 0,
+     "explanation": "$-4^2=-16$. Potem $-16+32=16$."
+    },
+    {
+     "id": "q6-3",
+     "question": "Zadanie pyta: „Jaka cena daje największy przychód?”. Policzyłeś $p=6$ i $q=360$. Cena to właśnie $x$. Co odpowiesz?",
+     "options": [
+      "$360$ zł",
+      "$60$ zł",
+      "$366$ zł",
+      "$6$ zł"
+     ],
+     "answer": 3,
+     "explanation": "Pytają o cenę, czyli o $x$. To jest $p$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Którego dnia i ile osób?",
+   "problem": "Liczbę gości w muzeum dnia o numerze $n$ opisuje wzór $L(n)=-n^2+24n+180$, gdzie $n$ jest liczbą całkowitą od $1$ do $30$. Którego dnia było najwięcej gości i ilu ich było?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-24}{-2}=12$"
+    },
+    {
+     "explain": "Wstawiamy $n=12$ do wzoru.",
+     "work": "$L(12)=-12^2+24\\cdot 12+180=324$"
+    }
+   ],
+   "answer": "$n=12$; $324$ gości",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       33.0
+      ],
+      "y": [
+       0,
+       447.12
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 24,
+        "c": 180,
+        "od": 1.0,
+        "do": 30.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 12,
+        "y": 324,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 5,
+      "ky": 100,
+      "sy": 0.0445379,
+      "j": 7.03,
+      "osX": "n"
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Piłka: jak wysoko?",
+   "problem": "Piłka kopnięta z ziemi jest po $t$ sekundach na wysokości $h(t)=-5t^2+20t$ metrów. Jaka jest największa wysokość piłki?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-20}{-10}=2$"
+    },
+    {
+     "explain": "Wstawiamy $t=2$ do wzoru.",
+     "work": "$h(2)=-5\\cdot 2^2+20\\cdot 2=20$"
+    }
+   ],
+   "answer": "$20$ m",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       4.4
+      ],
+      "y": [
+       0,
+       27.6
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -5,
+        "b": 20,
+        "c": 0,
+        "od": 0.0,
+        "do": 4.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 2,
+        "y": 20,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 1,
+      "ky": 5,
+      "sy": 0.0962019,
+      "j": 52.727,
+      "osX": "t"
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Najmniejszy koszt",
+   "problem": "Koszt wyprodukowania jednej lampy (w złotych) przy $x$ tysiącach lamp miesięcznie opisuje wzór $K(x)=x^2-14x+80$. Dla ilu tysięcy lamp koszt jest najmniejszy i ile wynosi?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{14}{2}=7$"
+    },
+    {
+     "explain": "Wstawiamy $x=7$ do wzoru.",
+     "work": "$K(7)=7^2-14\\cdot 7+80=31$"
+    }
+   ],
+   "answer": "$7$ tys. lamp; $31$ zł",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       15.4
+      ],
+      "y": [
+       0,
+       110.4
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 1,
+        "b": -14,
+        "c": 80,
+        "od": 0.0,
+        "do": 14.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 7,
+        "y": 31,
+        "label": "tutaj",
+        "poz": "d"
+       }
+      ],
+      "kx": 2,
+      "ky": 20,
+      "sy": 0.0841767,
+      "j": 15.065,
+      "osX": "x"
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Dwa nawiasy",
+   "problem": "Sklep daje rabat $x$ zł na plecak. Dzienny przychód (w złotych) opisuje wzór $P(x)=(80-x)(10+x)$, gdzie $x$ jest liczbą całkowitą od $0$ do $80$. Jaki rabat daje największy przychód?",
+   "steps": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=80$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+80}{2}=35$"
+    }
+   ],
+   "answer": "$35$ zł",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       88.0
+      ],
+      "y": [
+       0,
+       2794.5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -1,
+        "b": 70,
+        "c": 800,
+        "od": 0.0,
+        "do": 80.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 35,
+        "y": 2025,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 20,
+      "ky": 500,
+      "sy": 0.0190028,
+      "j": 2.636,
+      "osX": "x"
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Liczba przed nawiasem",
+   "problem": "Zysk z jednego kursu gotowania (w złotych) opisuje wzór $Z(x)=(200+20x)(22-x)$, gdzie $x$ to liczba osób, które dopisały się w ostatniej chwili (od $0$ do $20$). Dla jakiego $x$ zysk jest największy i ile wynosi?",
+   "steps": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=22$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+22}{2}=6$"
+    },
+    {
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "work": "$Z(6)=(200+20\\cdot 6)\\cdot(22-6)=5120$"
+    }
+   ],
+   "answer": "$6$ osób; $5120$ zł",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       22.0
+      ],
+      "y": [
+       0,
+       7065.6
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -20,
+        "b": 240,
+        "c": 4400,
+        "od": 0.0,
+        "do": 20.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 5120,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 5,
+      "ky": 2000,
+      "sy": 0.0018789,
+      "j": 10.545,
+      "osX": "x"
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Szczytu nie wolno wziąć",
+   "problem": "Piekarnia piecze torty na zamówienie. Zysk (w złotych) z $x$ tortów dziennie opisuje wzór $Z(x)=-3x^2+96x-40$. Piekarnia może upiec najwyżej $12$ tortów dziennie. Ile tortów dziennie daje największy zysk i jaki to zysk?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-96}{-6}=16$"
+    },
+    {
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $12$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "work": "$x=12$"
+    },
+    {
+     "explain": "Wstawiamy $x=12$ do wzoru.",
+     "work": "$Z(12)=-3\\cdot 12^2+96\\cdot 12-40=680$"
+    }
+   ],
+   "answer": "$12$ tortów; $680$ zł",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       13.2
+      ],
+      "y": [
+       -46.0,
+       938.4
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -3,
+        "b": 96,
+        "c": -40,
+        "od": 0.0,
+        "do": 12.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 12,
+        "y": 680,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 2,
+      "ky": 200,
+      "sy": 0.0080917,
+      "j": 17.576,
+      "osX": "x"
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Tylko liczby całkowite",
+   "problem": "Zysk (w złotych) z wynajmu $x$ kajaków dziennie opisuje wzór $Z(x)=-9x^2+102x$, gdzie $x$ jest liczbą całkowitą od $0$ do $10$. Ile kajaków daje największy zysk?",
+   "steps": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-102}{-18}=\\frac{17}{3}$"
+    },
+    {
+     "explain": "$x$ musi być liczbą całkowitą. Bierzemy liczbę całkowitą najbliżej wierzchołka.",
+     "work": "$x=6$"
+    }
+   ],
+   "answer": "$6$ kajaków",
+   "sketch": {
+    "alt": "Wykres z zaznaczonym wierzchołkiem",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       11.0
+      ],
+      "y": [
+       0,
+       398.82
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -9,
+        "b": 102,
+        "c": 0,
+        "od": 0.0,
+        "do": 10.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 6,
+        "y": 288,
+        "label": "tutaj",
+        "poz": "g"
+       }
+      ],
+      "kx": 2,
+      "ky": 100,
+      "sy": 0.0166439,
+      "j": 21.091,
+      "osX": "x"
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Korek od szampana jest po $t$ sekundach na wysokości $h(t)=-5t^2+10t$ metrów. Po ilu sekundach jest najwyżej?",
+   "options": {
+    "A": "$2$ s",
+    "B": "$5$ s",
+    "C": "$1$ s",
+    "D": "$0$ s"
+   },
+   "answer": "C",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-10}{-10}=1$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Raca wystrzelona z ziemi jest po $t$ sekundach na wysokości $h(t)=-5t^2+60t$ metrów. Ile metrów ma jej największa wysokość?",
+   "answer": 180,
+   "answerLatex": "$180$ m",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-60}{-10}=6$. Wstawiamy $t=6$ do wzoru: $h(6)=-5\\cdot 6^2+60\\cdot 6=180$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "suffix": "m",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczbę wypożyczeń w bibliotece dnia $n$ opisuje wzór $L(n)=-n^2+26n+140$, gdzie $n$ jest liczbą całkowitą od $1$ do $30$. Najwięcej wypożyczeń było dnia o numerze",
+   "options": {
+    "A": "$13$",
+    "B": "$26$",
+    "C": "$309$",
+    "D": "$140$"
+   },
+   "answer": "A",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-26}{-2}=13$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Liczbę klientów kwiaciarni dnia $n$ opisuje wzór $L(n)=-n^2+16n+40$, gdzie $n$ jest liczbą całkowitą od $1$ do $18$. Ilu klientów było w dniu, w którym przyszło ich najwięcej?",
+   "answer": 104,
+   "answerLatex": "$104$ klientów",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-16}{-2}=8$. Wstawiamy $n=8$ do wzoru: $L(8)=-8^2+16\\cdot 8+40=104$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione.",
+   "suffix": "klientów",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Temperatura w chłodni po $x$ godzinach od północy to $T(x)=x^2-8x+13$ stopni, dla $x$ od $0$ do $10$. Najniższa temperatura była po",
+   "options": {
+    "A": "$4$ godz.",
+    "B": "$8$ godz.",
+    "C": "$2$ godz.",
+    "D": "$13$ godz."
+   },
+   "answer": "A",
+   "explanation": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{8}{2}=4$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Koszt ogrzewania domu (w złotych na dzień) przy ustawieniu pieca $x$ opisuje wzór $K(x)=2x^2-20x+75$. Jaki jest najmniejszy koszt?",
+   "answer": 25,
+   "answerLatex": "$25$ zł",
+   "explanation": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{20}{4}=5$. Wstawiamy $x=5$ do wzoru: $K(5)=2\\cdot 5^2-20\\cdot 5+75=25$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przychód ze sprzedaży biletów (w złotych) opisuje wzór $P(x)=(30-x)(14+x)$, gdzie $x$ to obniżka ceny w złotych (od $0$ do $30$). Przychód jest największy, gdy obniżka wynosi",
+   "options": {
+    "A": "$16$ zł",
+    "B": "$484$ zł",
+    "C": "$8$ zł",
+    "D": "$4$ zł"
+   },
+   "answer": "C",
+   "explanation": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-14$, $x_2=30$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-14+30}{2}=8$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Przychód małego kina (w złotych) opisuje wzór $P(x)=(50-x)(20+2x)$, gdzie $x$ to liczba podwyżek ceny biletu (od $0$ do $50$). Dla jakiego $x$ przychód jest największy?",
+   "answer": 20,
+   "answerLatex": "$20$",
+   "explanation": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-10$, $x_2=50$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-10+50}{2}=20$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zysk firmy z latarek (w złotych) opisuje wzór $Z(x)=(300+50x)(14-x)$, gdzie $x$ to liczba obniżek ceny (od $1$ do $12$). Zysk jest największy dla $x$ równego",
+   "options": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$5000$",
+    "D": "$2$"
+   },
+   "answer": "B",
+   "explanation": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-6$, $x_2=14$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-6+14}{2}=4$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole prostokątnej rabaty (w m²) opisuje wzór $P(x)=x(32-2x)$, gdzie $x$ to długość jednego boku w metrach (od $0$ do $16$). Jakie jest największe pole?",
+   "answer": 128,
+   "answerLatex": "$128$ m²",
+   "explanation": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=0$, $x_2=16$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{0+16}{2}=8$. Wstawiamy $x=8$ do wzoru: $P(8)=8(32-2\\cdot 8)=128$.",
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "suffix": "m²",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z11",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Warsztat naprawia rowery. Zysk (w złotych) z $x$ napraw dziennie opisuje wzór $Z(x)=-2x^2+60x-50$. Warsztat zdąży naprawić najwyżej $9$ rowerów dziennie. Ile napraw dziennie daje największy zysk?",
+   "answer": 9,
+   "answerLatex": "$9$ napraw",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-60}{-4}=15$. Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $9$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka: $x=9$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ],
+   "suffix": "napraw",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z12",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zysk (w złotych) ze sprzedaży $x$ obrazów opisuje wzór $Z(x)=-20x^2+280x$. Malarka namaluje najwyżej $5$ obrazów miesięcznie. Największy możliwy zysk to",
+   "options": {
+    "A": "$900$ zł",
+    "B": "$980$ zł",
+    "C": "$5$ zł",
+    "D": "$901$ zł"
+   },
+   "answer": "A",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-280}{-40}=7$. Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $5$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka: $x=5$. Wstawiamy $x=5$ do wzoru: $Z(5)=-20\\cdot 5^2+280\\cdot 5=900$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ]
+  },
+  {
+   "id": "z13",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zysk (w złotych) z $x$ lekcji tańca tygodniowo opisuje wzór $Z(x)=-12x^2+130x$, gdzie $x$ jest liczbą całkowitą od $0$ do $12$. Ile lekcji daje największy zysk?",
+   "answer": 5,
+   "answerLatex": "$5$ lekcji",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-130}{-24}=\\frac{65}{12}$. $x$ musi być liczbą całkowitą. Bierzemy liczbę całkowitą najbliżej wierzchołka: $x=5$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ],
+   "suffix": "lekcji",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z14",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kamień rzucony z klifu jest po $t$ sekundach na wysokości $h(t)=-5t^2+20t+25$ metrów nad wodą. Jaka jest jego największa wysokość nad wodą?",
+   "options": {
+    "A": "$2$ m",
+    "B": "$25$ m",
+    "C": "$90$ m",
+    "D": "$45$ m"
+   },
+   "answer": "D",
+   "explanation": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-20}{-10}=2$. Wstawiamy $t=2$ do wzoru: $h(2)=-5\\cdot 2^2+20\\cdot 2+25=45$.",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z15",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wysokość trasy rowerowej (w metrach) opisuje wzór $w(x)=\\frac14x^2-6x+30$, gdzie $x$ to odległość od startu w metrach. W jakiej odległości od startu trasa jest najniżej?",
+   "answer": 12,
+   "answerLatex": "$12$ m",
+   "explanation": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{6}{0{,}5}=12$.",
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "suffix": "m",
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Fajerwerk jest po $t$ sekundach na wysokości $h(t)=-5t^2+50t$ metrów. Po ilu sekundach jest najwyżej i jaka to wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-50}{-10}=5$"
+    },
+    {
+     "explain": "Wstawiamy $t=5$ do wzoru.",
+     "work": "$h(5)=-5\\cdot 5^2+50\\cdot 5=125$"
+    }
+   ],
+   "answer": "$5$ s; $125$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-50}{-10}=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ s; $125$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu sekundach jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $t=5$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 125,
+     "suffix": "m"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ]
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Właściciel parkingu podnosi cenę. Dzienny przychód (w złotych) opisuje wzór $P(x)=(60-x)(100+5x)$, gdzie $x$ to liczba podwyżek (od $0$ do $60$). Dla jakiego $x$ przychód jest największy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=60$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+60}{2}=20$"
+    },
+    {
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "work": "$P(20)=(60-20)\\cdot(100+5\\cdot 20)=8000$"
+    }
+   ],
+   "answer": "$x=20$; $8000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-20+60}{2}=20$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=20$; $8000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 60
+    },
+    {
+     "question": "Dla jakiego $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 8000,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Zysk (w złotych) z uszycia $x$ sukienek miesięcznie opisuje wzór $Z(x)=-5x^2+200x-300$. Krawcowa uszyje najwyżej $15$ sukienek miesięcznie. Ile sukienek daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-200}{-10}=20$"
+    },
+    {
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $15$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "work": "$x=15$"
+    },
+    {
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "work": "$Z(15)=-5\\cdot 15^2+200\\cdot 15-300=1575$"
+    }
+   ],
+   "answer": "$15$ sukienek; $1575$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-200}{-10}=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $x=15$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $15$ sukienek; $1575$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile sukienek daje największy zysk?",
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $15$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1575,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Rakieta z butelki jest po $t$ sekundach na wysokości $h(t)=-5t^2+40t$ metrów. Po ilu sekundach jest najwyżej i jaka to wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-40}{-10}=4$"
+    },
+    {
+     "explain": "Wstawiamy $t=4$ do wzoru.",
+     "work": "$h(4)=-5\\cdot 4^2+40\\cdot 4=80$"
+    }
+   ],
+   "answer": "$4$ s; $80$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-40}{-10}=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4$ s; $80$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu sekundach jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $t=4$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 80,
+     "suffix": "m"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Piłka tenisowa odbita w górę jest po $t$ sekundach na wysokości $h(t)=-5t^2+15t+1$ metrów. Po ilu sekundach jest najwyżej?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-15}{-10}=1{,}5$"
+    }
+   ],
+   "answer": "$1{,}5$ s",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Pełne, poprawne rozwiązanie: $1{,}5$ s."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu sekundach jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 1.5,
+     "suffix": "s"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kulka wyrzucona z procy z balkonu jest po $t$ sekundach na wysokości $h(t)=-5t^2+30t+10$ metrów. Jaka jest jej największa wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-30}{-10}=3$"
+    },
+    {
+     "explain": "Wstawiamy $t=3$ do wzoru.",
+     "work": "$h(3)=-5\\cdot 3^2+30\\cdot 3+10=55$"
+    }
+   ],
+   "answer": "$55$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-30}{-10}=3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $55$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu sekundach jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $t=3$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 55,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Strzała wystrzelona pionowo z murów zamku jest po $t$ sekundach na wysokości $h(t)=-5t^2+35t+20$ metrów. Po ilu sekundach jest najwyżej i jaka to wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-35}{-10}=3{,}5$"
+    },
+    {
+     "explain": "Wstawiamy $t=3{,}5$ do wzoru.",
+     "work": "$h(3{,}5)=-5\\cdot \\left(\\frac72\\right)^2+35\\cdot \\frac72+20=81{,}25$"
+    }
+   ],
+   "answer": "$3{,}5$ s; $81{,}25$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-35}{-10}=3{,}5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $3{,}5$ s; $81{,}25$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu sekundach jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $t^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3.5
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $t=3{,}5$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 81.25,
+     "suffix": "m"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-n^2+18n+380$ opisuje liczbę odwiedzin strony szkoły dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $30$. Którego dnia było najwięcej odwiedzin i ile ich było?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-18}{-2}=9$"
+    },
+    {
+     "explain": "Wstawiamy $n=9$ do wzoru.",
+     "work": "$L(9)=-9^2+18\\cdot 9+380=461$"
+    }
+   ],
+   "answer": "$n=9$; $461$ odwiedzin",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-18}{-2}=9$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=9$; $461$ odwiedzin."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile odwiedzin było tego dnia?",
+     "explain": "Wstawiamy $n=9$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 461,
+     "suffix": "odwiedzin"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-n^2+28n+204$ opisuje liczbę klientów piekarni dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $30$. Którego dnia było najwięcej klientów i ile ich było?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-28}{-2}=14$"
+    },
+    {
+     "explain": "Wstawiamy $n=14$ do wzoru.",
+     "work": "$L(14)=-14^2+28\\cdot 14+204=400$"
+    }
+   ],
+   "answer": "$n=14$; $400$ klientów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-28}{-2}=14$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=14$; $400$ klientów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile klientów było tego dnia?",
+     "explain": "Wstawiamy $n=14$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 400,
+     "suffix": "klientów"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-2n^2+48n+112$ opisuje liczbę rowerów wypożyczonych w mieście dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $25$. Którego dnia było najwięcej rowerów i ile ich było?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-48}{-4}=12$"
+    },
+    {
+     "explain": "Wstawiamy $n=12$ do wzoru.",
+     "work": "$L(12)=-2\\cdot 12^2+48\\cdot 12+112=400$"
+    }
+   ],
+   "answer": "$n=12$; $400$ rowerów",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-48}{-4}=12$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=12$; $400$ rowerów."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Ile rowerów było tego dnia?",
+     "explain": "Wstawiamy $n=12$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 400,
+     "suffix": "rowerów"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-n^2+14n+151$ opisuje liczbę pacjentów w przychodni dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $20$. Podaj numer dnia, w którym było najwięcej pacjentów.",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-14}{-2}=7$"
+    }
+   ],
+   "answer": "$n=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-3n^2+60n+100$ opisuje liczbę osób na lodowisku dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $21$. Ile osób było w najlepszym dniu?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-60}{-6}=10$"
+    },
+    {
+     "explain": "Wstawiamy $n=10$ do wzoru.",
+     "work": "$L(10)=-3\\cdot 10^2+60\\cdot 10+100=400$"
+    }
+   ],
+   "answer": "$400$ osób",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-60}{-6}=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $400$ osób."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile osób było tego dnia?",
+     "explain": "Wstawiamy $n=10$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 400,
+     "suffix": "osób"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wzór $L(n)=-2n^2+32n+72$ opisuje liczbę zamówionych pizz dnia o numerze $n$, gdzie $n$ jest liczbą całkowitą od $1$ do $15$. Którego dnia było najwięcej pizz i ile ich było?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-32}{-4}=8$"
+    },
+    {
+     "explain": "Wstawiamy $n=8$ do wzoru.",
+     "work": "$L(8)=-2\\cdot 8^2+32\\cdot 8+72=200$"
+    }
+   ],
+   "answer": "$n=8$; $200$ pizz",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-32}{-4}=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $n=8$; $200$ pizz."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Którego dnia było ich najwięcej? Podaj numer dnia.",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $n^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile pizz było tego dnia?",
+     "explain": "Wstawiamy $n=8$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 200,
+     "suffix": "pizz"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura maj 2023, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dzienny przychód sklepu z grami (w złotych) opisuje wzór $P(x)=(90-x)(30+x)$, gdzie $x$ to obniżka ceny w złotych (liczba całkowita od $0$ do $90$). Dla jakiego $x$ jest on największy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-30$, $x_2=90$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-30+90}{2}=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "work": "$P(30)=(90-30)\\cdot(30+30)=3600$"
+    }
+   ],
+   "answer": "$x=30$; $3600$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-30+90}{2}=30$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=30$; $3600$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 90
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi największa wartość (w złotych)?",
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3600,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dzienny przychód myjni (w złotych) opisuje wzór $P(x)=(40-x)(16+x)$, gdzie $x$ to obniżka ceny w złotych (liczba całkowita od $0$ do $40$). Dla jakiego $x$ jest on największy?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-16$, $x_2=40$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-16+40}{2}=12$"
+    }
+   ],
+   "answer": "$x=12$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_1=-16$, $x_2=40$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=12$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Przychód ze sprzedaży koszulek (w złotych) opisuje wzór $P(x)=(50-x)(40+2x)$, gdzie $x$ to obniżka ceny w złotych (liczba całkowita od $0$ do $50$). Dla jakiego $x$ jest on największy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=50$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+50}{2}=15$"
+    },
+    {
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "work": "$P(15)=(50-15)\\cdot(40+2\\cdot 15)=2450$"
+    }
+   ],
+   "answer": "$x=15$; $2450$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-20+50}{2}=15$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=15$; $2450$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Ile wynosi największa wartość (w złotych)?",
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 2450,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zysk z produkcji termosów (w złotych) opisuje wzór $P(x)=(400+40x)(18-x)$, gdzie $x$ to liczba obniżek ceny (liczba całkowita od $1$ do $16$). Dla jakiego $x$ jest on największy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=18$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+18}{2}=4$"
+    },
+    {
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "work": "$P(4)=(400+40\\cdot 4)\\cdot(18-4)=7840$"
+    }
+   ],
+   "answer": "$x=4$; $7840$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-10+18}{2}=4$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=4$; $7840$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi największa wartość (w złotych)?",
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 7840,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zysk z produkcji słuchawek (w złotych) opisuje wzór $P(x)=(600+100x)(20-x)$, gdzie $x$ to liczba obniżek ceny (liczba całkowita od $1$ do $18$). Dla jakiego $x$ jest on największy?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-6$, $x_2=20$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-6+20}{2}=7$"
+    }
+   ],
+   "answer": "$x=7$",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $x_1=-6$, $x_2=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=7$."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 7
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dzienny przychód pensjonatu (w złotych) opisuje wzór $P(x)=(40-x)(100+5x)$, gdzie $x$ to liczba podwyżek ceny pokoju (liczba całkowita od $0$ do $40$). Dla jakiego $x$ jest on największy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=40$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+40}{2}=10$"
+    },
+    {
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "work": "$P(10)=(40-10)\\cdot(100+5\\cdot 10)=4500$"
+    }
+   ],
+   "answer": "$x=10$; $4500$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-20+40}{2}=10$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=10$; $4500$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi największa wartość (w złotych)?",
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 4500,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Dzienny przychód wypożyczalni aut (w złotych) opisuje wzór $P(x)=(30-x)(180+10x)$, gdzie $x$ to liczba podwyżek ceny (liczba całkowita od $0$ do $30$). Oblicz jego największą wartość.",
+   "solution": [
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-18$, $x_2=30$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-18+30}{2}=6$"
+    },
+    {
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "work": "$P(6)=(30-6)\\cdot(180+10\\cdot 6)=5760$"
+    }
+   ],
+   "answer": "$5760$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 1,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-18+30}{2}=6$."
+    },
+    {
+     "points": 2,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $5760$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Dla jakiego $x$ jest najwięcej?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Ile wynosi największa wartość (w złotych)?",
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 5760,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       },
+       {
+        "x": -2.6458,
+        "y": 0,
+        "label": "x₁",
+        "color": "l",
+        "poz": "l"
+       },
+       {
+        "x": 2.6458,
+        "y": 0,
+        "label": "x₂",
+        "color": "l",
+        "poz": "p"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "srodek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Zysk (w złotych) z wykonania $x$ szafek miesięcznie opisuje wzór $Z(x)=-2x^2+120x-400$, gdzie $x$ jest liczbą całkowitą. Stolarz wykona najwyżej $20$ szafek. Ile szafek daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$"
+    },
+    {
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $20$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "work": "$x=20$"
+    },
+    {
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "work": "$Z(20)=-2\\cdot 20^2+120\\cdot 20-400=1200$"
+    }
+   ],
+   "answer": "$20$ szafek; $1200$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $x=20$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ szafek; $1200$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile szafek daje największy zysk?",
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $20$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1200,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Zysk (w złotych) z wykonania $x$ ławek tygodniowo opisuje wzór $Z(x)=-4x^2+160x-350$, gdzie $x$ jest liczbą całkowitą. Zakład wykona najwyżej $30$ ławek. Ile ławek daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-160}{-8}=20$"
+    },
+    {
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "work": "$Z(20)=-4\\cdot 20^2+160\\cdot 20-350=1250$"
+    }
+   ],
+   "answer": "$20$ ławek; $1250$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-160}{-8}=20$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ ławek; $1250$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile ławek daje największy zysk?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1250,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Zysk (w złotych) z pieczenia $x$ chlebów na godzinę opisuje wzór $Z(x)=-x^2+70x-200$, gdzie $x$ jest liczbą całkowitą. Piec mieści najwyżej $25$ chlebów. Ile chlebów daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-70}{-2}=35$"
+    },
+    {
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $25$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "work": "$x=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "work": "$Z(25)=-25^2+70\\cdot 25-200=925$"
+    }
+   ],
+   "answer": "$25$ chlebów; $925$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-70}{-2}=35$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $x=25$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$ chlebów; $925$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 35
+    },
+    {
+     "question": "Ile chlebów daje największy zysk?",
+     "explain": "Tej liczby nie wolno wziąć, bo $x$ jest od $0$ do $25$. Bierzemy dozwoloną liczbę, która leży najbliżej wierzchołka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 925,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 3,
+   "problem": "Zysk (w złotych) z przeprowadzenia $x$ wycieczek miesięcznie opisuje wzór $Z(x)=-10x^2+260x-500$, gdzie $x$ jest liczbą całkowitą. Przewodnik poprowadzi najwyżej $14$ wycieczek. Ile wycieczek daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-260}{-20}=13$"
+    },
+    {
+     "explain": "Wstawiamy $x=13$ do wzoru.",
+     "work": "$Z(13)=-10\\cdot 13^2+260\\cdot 13-500=1190$"
+    }
+   ],
+   "answer": "$13$ wycieczek; $1190$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-260}{-20}=13$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $13$ wycieczek; $1190$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wycieczek daje największy zysk?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=13$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 1190,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 3,
+   "problem": "Zysk (w złotych) z sprzedaży $x$ rzeźb rocznie opisuje wzór $Z(x)=-15x^2+280x$, gdzie $x$ jest liczbą całkowitą. Rzeźbiarz zrobi najwyżej $12$ rzeźb. Ile rzeźb daje największy zysk i jaki to zysk?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-280}{-30}=\\frac{28}{3}$"
+    },
+    {
+     "explain": "$x$ musi być liczbą całkowitą. Bierzemy liczbę całkowitą najbliżej wierzchołka.",
+     "work": "$x=9$"
+    },
+    {
+     "explain": "Wstawiamy $x=9$ do wzoru.",
+     "work": "$Z(9)=-15\\cdot 9^2+280\\cdot 9=1305$"
+    }
+   ],
+   "answer": "$9$ rzeźb; $1305$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-280}{-30}=\\frac{28}{3}$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $x=9$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $9$ rzeźb; $1305$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 9.333333333333334,
+     "tolerance": 0.006
+    },
+    {
+     "question": "Ile rzeźb daje największy zysk?",
+     "explain": "$x$ musi być liczbą całkowitą. Bierzemy liczbę całkowitą najbliżej wierzchołka.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 9
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=9$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1305,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc",
+    "przedzial"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Koszt przejazdu (w złotych) przy średniej prędkości $10x$ km/h opisuje wzór $K(x)=x^2-16x+100$. Dla jakiego $x$ koszt jest najmniejszy i ile wynosi?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{16}{2}=8$"
+    },
+    {
+     "explain": "Wstawiamy $x=8$ do wzoru.",
+     "work": "$K(8)=8^2-16\\cdot 8+100=36$"
+    }
+   ],
+   "answer": "$x=8$; $36$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{16}{2}=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $x=8$; $36$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ koszt jest najmniejszy?",
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile wynosi najmniejszy koszt (w złotych)?",
+     "explain": "Wstawiamy $x=8$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 36,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Temperatura na pustyni po $x$ godzinach od zachodu słońca to $T(x)=\\frac12x^2-8x+35$ stopni, dla $x$ od $0$ do $12$. Po ilu godzinach było najzimniej i ile było stopni?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{8}{1}=8$"
+    },
+    {
+     "explain": "Wstawiamy $x=8$ do wzoru.",
+     "work": "$T(8)=\\frac12\\cdot 8^2-8\\cdot 8+35=3$"
+    }
+   ],
+   "answer": "$8$ godz.; $3$ °C",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{8}{1}=8$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $8$ godz.; $3$ °C."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Po ilu godzinach było najzimniej?",
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 8
+    },
+    {
+     "question": "Ile stopni było wtedy?",
+     "explain": "Wstawiamy $x=8$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3,
+     "suffix": "°C"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Wysokość liny mostu nad jezdnią (w metrach) opisuje wzór $w(x)=\\frac{1}{50}x^2-2x+54$, gdzie $x$ to odległość od słupa w metrach. W jakiej odległości od słupa lina jest najniżej i na jakiej wysokości?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{2}{0{,}04}=50$"
+    },
+    {
+     "explain": "Wstawiamy $x=50$ do wzoru.",
+     "work": "$w(50)=\\frac{1}{50}\\cdot 50^2-2\\cdot 50+54=4$"
+    }
+   ],
+   "answer": "$50$ m; $4$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{2}{0{,}04}=50$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $50$ m; $4$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W jakiej odległości od słupa lina jest najniżej (w metrach)?",
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Na jakiej wysokości jest wtedy lina (w metrach)?",
+     "explain": "Wstawiamy $x=50$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4,
+     "suffix": "m"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Zużycie prądu przez pompę (w kilowatogodzinach) przy ustawieniu $x$ opisuje wzór $E(x)=3x^2-24x+60$. Jakie jest najmniejsze zużycie?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{24}{6}=4$"
+    },
+    {
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "work": "$E(4)=3\\cdot 4^2-24\\cdot 4+60=12$"
+    }
+   ],
+   "answer": "$12$ kWh",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{24}{6}=4$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $12$ kWh."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Dla jakiego ustawienia zużycie jest najmniejsze?",
+     "explain": "Wykres to parabola z ramionami w górę, bo liczba przy $x^2$ jest dodatnia. Dołek jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Ile wynosi najmniejsze zużycie (w kWh)?",
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12,
+     "suffix": "kWh"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": 0.5,
+        "b": 0,
+        "c": 0.8
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 0.8,
+        "label": "W = (p, q)",
+        "poz": "d"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Tunel ma przekrój w kształcie paraboli. Wysokość tunelu (w metrach) w odległości $x$ metrów od lewej ściany opisuje wzór $w(x)=-\\frac12x^2+5x$. W jakiej odległości od ściany tunel jest najwyższy i jaką ma tam wysokość?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-5}{-1}=5$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$w(5)=-\\frac12\\cdot 5^2+5\\cdot 5=12{,}5$"
+    }
+   ],
+   "answer": "$5$ m; $12{,}5$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-5}{-1}=5$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $5$ m; $12{,}5$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "W jakiej odległości od ściany tunel jest najwyższy (w metrach)?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 12.5,
+     "suffix": "m"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Delfin wyskakuje z wody. Po przebyciu $x$ metrów w poziomie jest na wysokości $w(x)=-\\frac12x^2+3x$ metrów. Jaka jest największa wysokość skoku?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-3}{-1}=3$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$w(3)=-\\frac12\\cdot 3^2+3\\cdot 3=4{,}5$"
+    }
+   ],
+   "answer": "$4{,}5$ m",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-3}{-1}=3$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $4{,}5$ m."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Dla jakiego $x$ delfin jest najwyżej?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi największa wysokość (w metrach)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 4.5,
+     "suffix": "m"
+    }
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Drzewa w sadzie rosną gęściej, gdy dosadzamy nowe. Po dosadzeniu $x$ drzew cały sad daje $J(x)=-2x^2+40x+3000$ kilogramów jabłek. Ile drzew najlepiej dosadzić i ile kilogramów jabłek będzie wtedy?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-40}{-4}=10$"
+    },
+    {
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "work": "$J(10)=-2\\cdot 10^2+40\\cdot 10+3000=3200$"
+    }
+   ],
+   "answer": "$10$ drzew; $3200$ kg",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-40}{-4}=10$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $10$ drzew; $3200$ kg."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile drzew najlepiej dosadzić?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile kilogramów jabłek będzie wtedy?",
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 3200,
+     "suffix": "kg"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 2,
+   "difficulty": 2,
+   "problem": "Kto uczy się za długo, ten jest zmęczony. Liczbę punktów z testu po $x$ godzinach nauki w tygodniu opisuje wzór $S(x)=-2x^2+28x$. Dla ilu godzin nauki wynik jest najlepszy i ile to punktów?",
+   "solution": [
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-28}{-4}=7$"
+    },
+    {
+     "explain": "Wstawiamy $x=7$ do wzoru.",
+     "work": "$S(7)=-2\\cdot 7^2+28\\cdot 7=98$"
+    }
+   ],
+   "answer": "$7$ godz.; $98$ pkt",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $p=\\frac{-b}{2a}=\\frac{-28}{-4}=7$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Pełne, poprawne rozwiązanie: $7$ godz.; $98$ pkt."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Dla ilu godzin nauki wynik jest najlepszy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 0,
+     "kind": "numeric",
+     "answer": 7
+    },
+    {
+     "question": "Ile punktów wynosi najlepszy wynik?",
+     "explain": "Wstawiamy $x=7$ do wzoru.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 98,
+     "suffix": "pkt"
+    }
+   ],
+   "final": [
+    0,
+    1
+   ],
+   "sketch": {
+    "alt": "Kształt wykresu i szukany wierzchołek",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       -4,
+       4
+      ],
+      "y": [
+       -1.2,
+       5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -0.5,
+        "b": 0,
+        "c": 3.5
+       }
+      ],
+      "punkty": [
+       {
+        "x": 0,
+        "y": 3.5,
+        "label": "W = (p, q)",
+        "poz": "g"
+       }
+      ],
+      "bezLiczb": true,
+      "bezSiatki": true
+     }
+    ]
+   },
+   "formulas": [
+    "wierzcholek",
+    "wartosc"
+   ],
+   "note": "Wzorowane na typie zadania CKE: funkcja kwadratowa w sytuacji z życia. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "wierzcholek": {
+   "name": "Pierwsza liczba wierzchołka (karta CKE)",
+   "tex": "p=\\frac{-b}{2a}",
+   "note": "mówi, **dla jakiego** $x$ jest najwięcej albo najmniej. $a$ stoi przy $x^2$, a $b$ przy $x$"
+  },
+  "wartosc": {
+   "name": "Druga liczba wierzchołka",
+   "tex": "q=f(p)",
+   "note": "mówi, **ile** jest najwięcej albo najmniej. Wstaw $p$ do wzoru funkcji"
+  },
+  "srodek": {
+   "name": "Wierzchołek z miejsc zerowych",
+   "tex": "p=\\frac{x_1+x_2}{2}",
+   "note": "gdy wzór to dwa nawiasy razy siebie: znajdź oba miejsca zerowe i weź środek między nimi"
+  },
+  "przedzial": {
+   "name": "Gdy wierzchołka nie wolno wziąć",
+   "tex": "p\\notin[m,n]\\ \\Rightarrow\\ \\text{bierz bliższy koniec}",
+   "note": "sprawdź, jakie $x$ są dozwolone. Najlepsza jest dozwolona liczba, która leży najbliżej $p$"
+  }
+ }
+}
