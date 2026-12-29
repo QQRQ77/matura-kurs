@@ -153,6 +153,8 @@ export type Panel = {
   kx?: number;
   ky?: number;
   sy?: number;
+  /** Panel „wykres”: największa szerokość jednej działki w pikselach (domyślnie 24); większa rozciąga krótką oś x na cały rysunek. */
+  j?: number;
   krzywe?: KrzywaWykresu[];
   punkty?: { x: number; y: number; label?: string; color?: string; pusty?: boolean; poz?: "g" | "d" | "p" | "l" }[];
   /** Panel „wykres”: okręgi (środek i promień w jednostkach osi; wymaga sy = 1). */

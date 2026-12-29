@@ -1,0 +1,6469 @@
+{
+ "schemaVersion": 1,
+ "id": "optymalizacja-zysk",
+ "title": "Cena, przychód i zysk: ile brać, żeby zarobić najwięcej?",
+ "module": {
+  "number": 13,
+  "title": "Optymalizacja"
+ },
+ "estimatedMinutes": 60,
+ "ckeRequirements": [
+  "XIII. Optymalizacja: rozwiązuje zadania optymalizacyjne w sytuacjach dających się opisać funkcją kwadratową",
+  "V.10) wyznacza największą i najmniejszą wartość funkcji kwadratowej w przedziale domkniętym",
+  "V.11) wykorzystuje własności funkcji kwadratowej do interpretacji zagadnień geometrycznych, fizycznych itp., także osadzonych w kontekście praktycznym"
+ ],
+ "examContext": "Zadania o cenie i zysku były na maturze kilka razy: krzesła (2023), sklep (2024), hotel (2025). Wzór jest zawsze taki sam: cena razy liczba sztuk. W czerwcu 2025 punkt był już za samo wskazanie wzoru.",
+ "goals": [
+  "Policzysz przychód i zysk.",
+  "Zapiszesz cenę i liczbę klientów po x zmianach.",
+  "Znajdziesz najlepszą cenę.",
+  "Odejmiesz koszt bez pomyłki w znakach."
+ ],
+ "sections": [
+  {
+   "id": "przychod-koszt-zysk",
+   "title": "Przychód, koszt i zysk",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-przychod-koszt-zysk.svg",
+     "alt": "Pasek przychodu podzielony na koszt i zysk.",
+     "caption": "Z tego, co w kasie, trzeba oddać koszt. Reszta to zysk."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Sprzedajesz lemoniadę. Do kasy wpada $10$ zł za kubek. Cytryny i cukier kosztują $4$ zł. Zostaje Ci $6$ zł.\n\n![Pasek przychodu 10 zł i pod nim pasek podzielony na koszt 4 zł i zysk 6 zł.](/rysunki/optymalizacja/s-opt-zysk-pz-1.svg \"Kubek lemoniady za 10 zł. Zrobienie kosztuje 4 zł.\")\n\n- **Przychód** to wszystko, co wpadło do kasy.\n- **Koszt** to pieniądze, które wydajesz.\n- **Zysk** to to, co zostaje: przychód minus koszt.\n\nJak policzyć przychód? Kino sprzedaje $100$ biletów po $20$ zł:\n\n![Działanie 20 razy 100 równa się 2000 z podpisami.](/rysunki/optymalizacja/s-opt-zysk-prz-1.svg \"Przychód: cena razy liczba.\")\n\nTe dwa wzory wystarczą do wszystkich zadań z tej lekcji.",
+   "table": {
+    "headers": [
+     "Co liczymy",
+     "Wzór",
+     "Jak to rozumieć"
+    ],
+    "rows": [
+     [
+      "przychód",
+      "cena $\\cdot$ liczba sztuk",
+      "ile wpadło do kasy"
+     ],
+     [
+      "zysk",
+      "przychód $-$ koszt",
+      "ile zostało w kieszeni"
+     ],
+     [
+      "zysk z jednej sztuki",
+      "cena $-$ koszt sztuki",
+      "ile zostaje z jednego kubka"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Przychód czy zysk?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Opisuj mi krótkie sytuacje ze sklepu, a ja mówię, czy pytają o przychód, koszt czy zysk. 6 rund."
+    },
+    {
+     "label": "Mój sklepik",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wymyśl sklepik szkolny z cenami i kosztami. Niech policzę przychód i zysk z jednego dnia. Sprawdź mnie."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "brak-na-karcie",
+     "text": "**Przychód** = cena razy liczba sztuk. **Zysk** = przychód minus koszt."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q1-1",
+     "question": "Bilet kosztuje $15$ zł. Przyszło $40$ osób. Ile wynosi przychód?",
+     "options": [
+      "$55$ zł",
+      "$25$ zł",
+      "$600$ zł",
+      "$400$ zł"
+     ],
+     "answer": 2,
+     "explanation": "Cena razy liczba osób: $15\\cdot40=600$."
+    },
+    {
+     "id": "q1-2",
+     "question": "Koszulka kosztuje w sklepie $50$ zł. Uszycie kosztuje $30$ zł. Ile wynosi zysk z $10$ koszulek?",
+     "options": [
+      "$500$ zł",
+      "$200$ zł",
+      "$20$ zł",
+      "$800$ zł"
+     ],
+     "answer": 1,
+     "explanation": "Z jednej zostaje $20$ zł, a z dziesięciu $200$ zł."
+    },
+    {
+     "id": "q1-3",
+     "question": "Przychód to $900$ zł, a koszt $350$ zł. Zysk to",
+     "options": [
+      "$550$ zł",
+      "$1250$ zł",
+      "$350$ zł",
+      "$900$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$900-350=550$."
+    }
+   ]
+  },
+  {
+   "id": "obnizka",
+   "title": "Obniżasz cenę: mniej z jednego, ale więcej osób",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-obnizka.svg",
+     "alt": "Strzałka w dół: cena spada. Strzałka w górę: klientów przybywa.",
+     "caption": "Gdy cena spada, przychodzi więcej osób."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Kino sprzedaje bilety po $20$ zł. Przychodzi $100$ osób. Każda obniżka o $1$ zł przyciąga $10$ nowych osób. Jaka cena jest najlepsza?\n\n**Krok 1.** Nazwij $x$. Niech $x$ to **liczba obniżek**. Sprawdź na liczbach, a potem wpisz literę:\n\n![Tabelka: po 0, 1 i 2 obniżkach cena 20, 19 i 18 zł, osób 100, 110 i 120, przychód 2000, 2090 i 2160. W ostatnim wierszu to samo z literą x.](/rysunki/optymalizacja/s-opt-zysk-t4-1.svg \"Najpierw liczby, potem litera x.\")\n\n**Krok 2.** Zapisz przychód, czyli cenę razy liczbę osób:\n\n$$\nP(x)=(20-x)(100+10x)\n$$\n\n**Krok 3.** Znajdź zera nawiasów: $20$ i $-10$. Szczyt jest w połowie: $p=\\frac{20+(-10)}{2}=5$.\n\n![Parabola z zerem w 20 i szczytem dla x równego 5.](/rysunki/optymalizacja/s-opt-zysk-p1-1.svg \"Najlepiej obniżyć cenę 5 razy.\")\n\n**Krok 4.** Odpowiedz na pytanie. Pytali o cenę, więc $20-5=15$ zł. Wtedy przyjdzie $100+50=150$ osób, a do kasy wpadnie $15\\cdot150=2250$ zł.",
+   "table": {
+    "headers": [
+     "W zadaniu",
+     "Zapis"
+    ],
+    "rows": [
+     [
+      "cena $20$ zł, $x$ obniżek po $1$ zł",
+      "$20-x$"
+     ],
+     [
+      "cena $20$ zł, $x$ obniżek po $2$ zł",
+      "$20-2x$"
+     ],
+     [
+      "$100$ osób, za każdą obniżkę $10$ więcej",
+      "$100+10x$"
+     ]
+    ]
+   },
+   "widget": "opt-cena",
+   "aiPrompts": [
+    {
+     "label": "Zapisz nawiasy",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi sytuacje: cena, liczba klientów, obniżka i ilu klientów przybywa. Ja zapisuję dwa nawiasy. 5 rund."
+    },
+    {
+     "label": "Skąd minus 10?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, skąd się bierze zero −10 w nawiasie 100 + 10x i dlaczego jest potrzebne, chociaż nie ma „minus dziesięciu obniżek”."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "$x$ to **liczba zmian**, a nie cena. Na końcu policz cenę: wstaw $x$ do nawiasu z ceną."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q2-1",
+     "question": "Bilet kosztuje $30$ zł. Po $x$ obniżkach po $2$ zł kosztuje",
+     "options": [
+      "$28x$",
+      "$30-x$",
+      "$2x-30$",
+      "$30-2x$"
+     ],
+     "answer": 3,
+     "explanation": "Każda obniżka zabiera $2$ zł, więc $x$ obniżek zabiera $2x$."
+    },
+    {
+     "id": "q2-2",
+     "question": "Do parku przychodzi $80$ osób. Po każdej obniżce przybywa $5$ osób. Po $x$ obniżkach będzie ich",
+     "options": [
+      "$85x$",
+      "$80+5x$",
+      "$80-5x$",
+      "$80+x$"
+     ],
+     "answer": 1,
+     "explanation": "Dodajemy $5$ osób $x$ razy."
+    },
+    {
+     "id": "q2-3",
+     "question": "$P(x)=(30-x)(100+5x)$. Zera to $30$ i $-20$. Szczyt jest dla $x$ równego",
+     "options": [
+      "$25$",
+      "$5$",
+      "$10$",
+      "$50$"
+     ],
+     "answer": 1,
+     "explanation": "$\\frac{30+(-20)}{2}=5$."
+    },
+    {
+     "id": "q2-4",
+     "question": "$P(x)=(30-x)(100+5x)$, szczyt dla $x=5$. Jaka cena jest najlepsza?",
+     "options": [
+      "$5$ zł",
+      "$30$ zł",
+      "$125$ zł",
+      "$25$ zł"
+     ],
+     "answer": 3,
+     "explanation": "Cena to pierwszy nawias: $30-5=25$."
+    }
+   ]
+  },
+  {
+   "id": "podwyzka",
+   "title": "Podnosisz cenę: więcej z jednego, ale mniej osób",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-podwyzka.svg",
+     "alt": "Strzałka w górę: cena rośnie. Strzałka w dół: gości ubywa.",
+     "caption": "Teraz odwrotnie: drożej, więc mniej gości."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Pensjonat ma $50$ pokoi po $100$ zł. Przy tej cenie wszystkie są zajęte. Każda podwyżka o $10$ zł sprawia, że jeden pokój stoi pusty.\n\n![Tabelka: po 0, 1 i 2 podwyżkach cena 100, 110, 120 zł, pokoi 50, 49, 48, przychód 5000, 5390 i 5760.](/rysunki/optymalizacja/s-opt-zysk-hot-1.svg \"Cena w górę, zajętych pokoi mniej.\")\n\nRobisz to samo, tylko znaki są zamienione: cena z **plusem**, pokoje z **minusem**.\n\n$$\nP(x)=(100+10x)(50-x)\n$$\n\nZera: $-10$ i $50$. W połowie jest $p=\\frac{-10+50}{2}=20$.\n\n![Parabola ze szczytem dla x równego 20.](/rysunki/optymalizacja/s-opt-zysk-p2-1.svg \"Szczyt dla 20 podwyżek.\")\n\nNajlepsza cena to $100+10\\cdot20=300$ zł. Zajętych będzie $50-20=30$ pokoi. Przychód: $300\\cdot30=9000$ zł. To prawie dwa razy więcej niż na początku!",
+   "table": {
+    "headers": [
+     "Co się dzieje",
+     "Cena",
+     "Liczba klientów"
+    ],
+    "rows": [
+     [
+      "obniżka",
+      "minus",
+      "plus"
+     ],
+     [
+      "podwyżka",
+      "plus",
+      "minus"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Hotel i podwyżki",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 3 zadania o hotelu albo wypożyczalni, gdzie cena rośnie, a klientów ubywa. Prowadź mnie krok po kroku."
+    },
+    {
+     "label": "Plus czy minus?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Czytaj mi krótkie sytuacje. Ja mówię, który nawias ma plus, a który minus. Sprawdzaj."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Znaki w nawiasach są zwykle **przeciwne**. Gdy cena rośnie, klientów ubywa. Gdy cena maleje, klientów przybywa."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q3-1",
+     "question": "Rower wypożyczasz za $20$ zł, dziennie $60$ razy. Każda podwyżka o $1$ zł to $2$ wypożyczenia mniej. Który wzór jest dobry?",
+     "options": [
+      "$(20-x)(60+2x)$",
+      "$(20+x)(60+2x)$",
+      "$(20+x)(60-2x)$",
+      "$(20+2x)(60-x)$"
+     ],
+     "answer": 2,
+     "explanation": "Cena rośnie, więc plus. Wypożyczeń ubywa, więc minus."
+    },
+    {
+     "id": "q3-2",
+     "question": "Zera nawiasu $(60-2x)$ szukamy z równania $60-2x=0$. Ile wynosi $x$?",
+     "options": [
+      "$58$",
+      "$30$",
+      "$-30$",
+      "$60$"
+     ],
+     "answer": 1,
+     "explanation": "$2x=60$, czyli $x=30$."
+    },
+    {
+     "id": "q3-3",
+     "question": "$P(x)=(20+x)(60-2x)$. Szczyt jest dla $x=5$. Ile wynosi największy przychód?",
+     "options": [
+      "$1250$ zł",
+      "$25$ zł",
+      "$1200$ zł",
+      "$50$ zł"
+     ],
+     "answer": 0,
+     "explanation": "$(20+5)(60-10)=25\\cdot50=1250$."
+    }
+   ]
+  },
+  {
+   "id": "koszt",
+   "title": "Odejmij koszt",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-koszt.svg",
+     "alt": "Pasek P(x) podzielony na K(x) i Z(x).",
+     "caption": "Zysk to P(x) bez K(x)."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Czasem zadanie podaje gotowy przychód i gotowy koszt. Stolarz sprzedaje $x$ stolików. Przychód to $P(x)=90x$, a koszt to $K(x)=2x^2+10x+100$ (w złotych).\n\nZysk to różnica: $Z(x)=P(x)-K(x)$. Koszt bierzesz **w nawias**:\n\n![Wyrażenie 90x minus nawias. Każdy składnik po otwarciu nawiasu ma minus.](/rysunki/optymalizacja/s-opt-zysk-zn-1.svg \"Minus przed nawiasem zmienia każdy znak w środku.\")\n\n![Kroki: od różnicy przychodu i kosztu do zysku 700 dla x równego 20.](/rysunki/optymalizacja/s-opt-zysk-krz-1.svg \"Od tekstu do największego zysku.\")\n\nNajlepiej zrobić $20$ stolików. Zysk wyniesie $700$ zł.\n\n**Gdy znasz koszt jednej sztuki**, jest jeszcze prościej. Bilet za $20$ zł, a przygotowanie miejsca kosztuje $4$ zł. Z jednego biletu zostaje $16$ zł. W pierwszym nawiasie piszesz więc $16-x$ zamiast $20-x$.",
+   "table": {
+    "headers": [
+     "Co wiesz",
+     "Co piszesz"
+    ],
+    "rows": [
+     [
+      "wzory $P(x)$ i $K(x)$",
+      "$Z(x)=P(x)-(\\dots)$, koszt w nawiasie"
+     ],
+     [
+      "koszt jednej sztuki $k$",
+      "$Z(x)=(\\text{cena}-k)\\cdot\\text{liczba}$"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Minus przed nawiasem",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Daj mi 6 wyrażeń typu 90x − (2x² + 10x + 100). Ja usuwam nawias. Sprawdzaj każdy znak."
+    },
+    {
+     "label": "Zysk krok po kroku",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podaj wzór na przychód i na koszt. Prowadź mnie do największego zysku po jednym kroku."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Koszt odejmujesz **cały**, więc wpisz go w nawias. Minus zmienia znak przy każdej liczbie w środku."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q4-1",
+     "question": "$P(x)=50x$, $K(x)=x^2+10x+30$. Ile wynosi $Z(x)$?",
+     "options": [
+      "$-x^2+60x+30$",
+      "$x^2+40x-30$",
+      "$-x^2+40x-30$",
+      "$-x^2+40x+30$"
+     ],
+     "answer": 2,
+     "explanation": "Każdy znak w koszcie się zmienia: $50x-x^2-10x-30$."
+    },
+    {
+     "id": "q4-2",
+     "question": "Lody kosztują $8$ zł, a zrobienie jednej porcji $3$ zł. Obniżamy cenę $x$ razy o $1$ zł. Ile zysku zostaje z jednej porcji?",
+     "options": [
+      "$8-x$",
+      "$11-x$",
+      "$5-x$",
+      "$5+x$"
+     ],
+     "answer": 2,
+     "explanation": "$8-x-3=5-x$."
+    },
+    {
+     "id": "q4-3",
+     "question": "$Z(x)=-2x^2+40x-50$. Ile sztuk daje największy zysk?",
+     "options": [
+      "$10$",
+      "$20$",
+      "$40$",
+      "$150$"
+     ],
+     "answer": 0,
+     "explanation": "$p=\\frac{-40}{2\\cdot(-2)}=10$."
+    }
+   ]
+  },
+  {
+   "id": "najwyzej-tyle",
+   "title": "Gdy jest limit: „najwyżej 15 sztuk”",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-najwyzej-tyle.svg",
+     "alt": "Oś liczbowa z limitem przed szczytem.",
+     "caption": "Szczyt jest za daleko? Zatrzymaj się na limicie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "Stolarz z poprzedniej części ma mało czasu. Zrobi **najwyżej $15$** stolików. Szczyt był dla $x=20$. Tego nie da się zrobić.\n\n![Oś liczbowa: dozwolone liczby od 0 do 15, szczyt w 20 jest poza nimi.](/rysunki/optymalizacja/s-opt-zysk-os-1.svg \"Bierzesz największą dozwoloną liczbę.\")\n\nPopatrz na wykres. Do szczytu cały czas idziesz **pod górę**. Im bliżej szczytu, tym lepiej. Najbliżej jest $15$.\n\n![Parabola ze szczytem dla x równego 20 i zaznaczony punkt dla x równego 15.](/rysunki/optymalizacja/s-opt-zysk-lim-1.svg \"Można zrobić najwyżej 15. Do szczytu nie dojdziesz.\")\n\nLiczysz więc zysk dla $15$ stolików:\n\n$$\nZ(15)=-2\\cdot225+80\\cdot15-100=650\n$$\n\nA gdyby mógł zrobić najwyżej $25$? Wtedy $20$ jest dozwolone i bierzesz zwykły szczyt.",
+   "table": {
+    "headers": [
+     "Limit i szczyt",
+     "Co wybierasz"
+    ],
+    "rows": [
+     [
+      "szczyt mieści się w limicie",
+      "szczyt"
+     ],
+     [
+      "szczyt jest za limitem",
+      "sam limit"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Czy tyle wolno?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Podawaj mi szczyt i limit. Ja mówię, jaką liczbę wybrać. 6 szybkich rund."
+    },
+    {
+     "label": "Dlaczego limit?",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokaż mi na liczbach, że przed szczytem każda następna sztuka zwiększa zysk, a za szczytem zmniejsza."
+    }
+   ],
+   "remember": [
+    {
+     "kind": "rozumienie",
+     "text": "Po policzeniu $p$ zapytaj: „**Czy tyle wolno?**”. Jeśli nie, weź dozwoloną liczbę najbliżej szczytu."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q5-1",
+     "question": "Szczyt zysku jest dla $x=24$. Zakład zrobi najwyżej $30$ sztuk. Ile sztuk wybierasz?",
+     "options": [
+      "$30$",
+      "$27$",
+      "$6$",
+      "$24$"
+     ],
+     "answer": 3,
+     "explanation": "$24$ mieści się w limicie, więc bierzemy szczyt."
+    },
+    {
+     "id": "q5-2",
+     "question": "Szczyt zysku jest dla $x=24$. Zakład zrobi najwyżej $18$ sztuk. Ile sztuk wybierasz?",
+     "options": [
+      "$24$",
+      "$21$",
+      "$18$",
+      "$6$"
+     ],
+     "answer": 2,
+     "explanation": "$24$ nie wolno. Najbliżej szczytu jest $18$."
+    },
+    {
+     "id": "q5-3",
+     "question": "Zysk to $Z(x)=-x^2+20x$. Można zrobić najwyżej $8$ sztuk. Ile wynosi największy zysk?",
+     "options": [
+      "$100$ zł",
+      "$96$ zł",
+      "$160$ zł",
+      "$84$ zł"
+     ],
+     "answer": 1,
+     "explanation": "Szczyt byłby dla $10$, ale wolno $8$: $-64+160=96$."
+    }
+   ]
+  },
+  {
+   "id": "ciekawostki",
+   "title": "Ciekawostki: ceny biletów i pizzy",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-ciekawostki.svg",
+     "alt": "Strzałka od małej liczby chętnych do dużej liczby chętnych, cena rośnie.",
+     "caption": "Linie lotnicze ciągle szukają szczytu paraboli."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "**Bilety lotnicze.** Widzisz różne ceny za ten sam lot? To komputer szuka najlepszej ceny. Gdy chętnych jest dużo, podnosi ją. Gdy mało, obniża.\n\n![Trzy bilety na ten sam lot: środa 199 zł, piątek 349 zł, święta 599 zł.](/rysunki/optymalizacja/s-opt-zysk-sam-1.svg \"Im więcej chętnych, tym drożej.\")\n\n**Pizzeria.** Właściciel zmienia cenę pizzy i liczy zysk. Za tanio, to mało zarabia na jednej. Za drogo, to prawie nikt nie kupuje.\n\n![Tabelka: pizza za 20 zł daje 1000 zł zysku, za 25 zł 1125 zł, za 30 zł 1000 zł, za 35 zł 625 zł.](/rysunki/optymalizacja/s-opt-zysk-piz-1.svg \"Najdroższa pizza wcale nie daje najwięcej.\")\n\n**Dlaczego $19{,}99$ zł?** Nasz mózg czyta najpierw pierwszą cyfrę. Cena $19{,}99$ zł wygląda na dużo niższą niż $20$ zł, chociaż to tylko jeden grosz różnicy.",
+   "aiPrompts": [
+    {
+     "label": "Ceny, które się zmieniają",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Wytłumacz mi prosto, dlaczego bilety na samolot albo przejazdy mają różne ceny o różnych porach."
+    },
+    {
+     "label": "Moja pizzeria",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zagrajmy: prowadzę pizzerię. Ja ustalam cenę, a Ty mówisz, ilu mam klientów i jaki jest zysk. Szukam najlepszej ceny."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q6-1",
+     "question": "Pizza kosztuje $25$ zł, a jej zrobienie $10$ zł. Kupiło ją $75$ osób. Ile wynosi zysk?",
+     "options": [
+      "$1875$ zł",
+      "$750$ zł",
+      "$15$ zł",
+      "$1125$ zł"
+     ],
+     "answer": 3,
+     "explanation": "Z jednej pizzy zostaje $15$ zł: $15\\cdot75=1125$."
+    },
+    {
+     "id": "q6-2",
+     "question": "Cena bardzo wysoka, klientów prawie brak. Jaki będzie przychód?",
+     "options": [
+      "największy",
+      "taki sam jak zawsze",
+      "równy cenie",
+      "mały"
+     ],
+     "answer": 3,
+     "explanation": "Duża liczba razy prawie zero to mało."
+    },
+    {
+     "id": "q6-3",
+     "question": "O ile różni się cena $19{,}99$ zł od $20$ zł?",
+     "options": [
+      "o $10$ groszy",
+      "o $1$ grosz",
+      "o $1$ zł",
+      "o $99$ groszy"
+     ],
+     "answer": 1,
+     "explanation": "$20-19{,}99=0{,}01$ zł, czyli jeden grosz."
+    }
+   ]
+  },
+  {
+   "id": "pulapki",
+   "title": "Najczęstsze błędy",
+   "figures": [
+    {
+     "src": "/rysunki/optymalizacja/opt-zysk-pulapki.svg",
+     "alt": "Przepis: znaczenie x, cena i liczba, wzór, środek, sprawdzenie pytania.",
+     "caption": "Pięć kroków do każdego zadania o cenie."
+    }
+   ],
+   "figuresPlacement": "top",
+   "body": "![Źle: cena 5 zł. Dobrze: cena 20 − 5 = 15 zł. Część 1 z 2.](/rysunki/optymalizacja/s-opt-zysk-z1-1.svg \"Przeczytaj, co oznacza x.\")![Źle: cena 5 zł. Dobrze: cena 20 − 5 = 15 zł. Część 2 z 2.](/rysunki/optymalizacja/s-opt-zysk-z1-2.svg)\n\n![Źle: zmieniony tylko pierwszy znak. Dobrze: zmienione wszystkie znaki. Część 1 z 2.](/rysunki/optymalizacja/s-opt-zysk-z2-1.svg \"Koszt zawsze w nawiasie.\")![Źle: zmieniony tylko pierwszy znak. Dobrze: zmienione wszystkie znaki. Część 2 z 2.](/rysunki/optymalizacja/s-opt-zysk-z2-2.svg)\n\n1. **$x$ pomylone z ceną.** Gdy $x$ to liczba obniżek, cenę liczysz na końcu.\n2. **Dwa plusy albo dwa minusy.** Jeden nawias rośnie, drugi maleje.\n3. **Zgubiony minus przy zerze.** Z nawiasu $100+10x$ wychodzi $x=-10$, nie $10$.\n4. **Koszt bez nawiasu.** Minus zmienia każdy znak.\n5. **Zapomniany limit.** Sprawdź słowa „najwyżej” i „nie więcej niż”.",
+   "table": {
+    "headers": [
+     "Źle",
+     "Dobrze",
+     "Dlaczego"
+    ],
+    "rows": [
+     [
+      "$(20-x)(100-10x)$",
+      "$(20-x)(100+10x)$",
+      "po obniżce klientów przybywa"
+     ],
+     [
+      "$\\frac{20+10}{2}=15$",
+      "$\\frac{20-10}{2}=5$",
+      "zero drugiego nawiasu to $-10$"
+     ],
+     [
+      "zysk $=$ cena razy liczba",
+      "zysk $=$ (cena $-$ koszt) razy liczba",
+      "cena razy liczba to przychód"
+     ]
+    ]
+   },
+   "aiPrompts": [
+    {
+     "label": "Znajdź mój błąd",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Pokazuj mi rozwiązania zadań o cenie z jednym błędem: zły znak, x zamiast ceny, koszt bez nawiasu. Ja szukam błędu."
+    },
+    {
+     "label": "Mini egzamin",
+     "prompt": "Jesteś cierpliwym korepetytorem matematyki. Przygotowuję się do matury z matematyki na poziomie podstawowym (Polska, formuła 2023) i uczę się tematu: zadania optymalizacyjne o cenie, przychodzie i zysku: układanie wzoru z tekstu i wierzchołek paraboli. Tłumacz mi bardzo prosto, jak dziecku: krótkie zdania, przykłady z życia, bez trudnych słów. Każdy krok to jedno zdanie „co robimy i dlaczego”, a zadania dawaj po jednym i czekaj na moją odpowiedź. Zrób mi 3 zadania o cenie i zysku na poziomie matury podstawowej. Oceniaj po krokach."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "q7-1",
+     "question": "Zera nawiasów $(40-x)$ i $(100+5x)$ to",
+     "options": [
+      "$40$ i $-20$",
+      "$40$ i $20$",
+      "$-40$ i $20$",
+      "$40$ i $100$"
+     ],
+     "answer": 0,
+     "explanation": "$100+5x=0$, więc $5x=-100$ i $x=-20$."
+    },
+    {
+     "id": "q7-2",
+     "question": "$x$ to liczba podwyżek po $5$ zł, a cena to $60+5x$. Wyszło $x=8$. Cena to",
+     "options": [
+      "$8$ zł",
+      "$68$ zł",
+      "$40$ zł",
+      "$100$ zł"
+     ],
+     "answer": 3,
+     "explanation": "$60+5\\cdot8=100$."
+    },
+    {
+     "id": "q7-3",
+     "question": "$50x-(x^2-4x)=$",
+     "options": [
+      "$-x^2+46x$",
+      "$x^2+46x$",
+      "$-x^2+54x$",
+      "$x^2+54x$"
+     ],
+     "answer": 2,
+     "explanation": "Minus zmienia też znak przy $4x$: $50x-x^2+4x$."
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "p1",
+   "title": "Obniżka ceny biletu",
+   "problem": "Do parku linowego przychodzi $100$ osób dziennie, a bilet kosztuje $30$ zł. Każda obniżka ceny o $1$ zł przyciąga $5$ nowych osób. Jaka cena biletu daje największy przychód i ile on wtedy wynosi?",
+   "steps": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "work": "$30-x$"
+    },
+    {
+     "explain": "Liczba osób zmienia się w drugą stronę: $x$ razy po $5$.",
+     "work": "$100+5x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba osób.",
+     "work": "$P(x)=(30-x)(100+5x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=30$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+30}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$30-5=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$P(5)=(30-5)\\cdot (100+5\\cdot 5)=3125$"
+    }
+   ],
+   "answer": "cena biletu: $25$ zł; największy przychód: $3125$ zł",
+   "sketch": {
+    "alt": "Wykres zależności od x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       33.0
+      ],
+      "y": [
+       0,
+       4312.5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -5,
+        "b": 50,
+        "c": 3000,
+        "od": 0.0,
+        "do": 30.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 3125,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 5,
+      "ky": 1000,
+      "sy": 0.0046177,
+      "j": 7.03,
+      "osX": "x",
+      "osY": "przychód"
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Podwyżka ceny pokoju",
+   "problem": "Hostel wynajmuje $40$ pokoi po $80$ zł za noc i wszystkie są zajęte. Każda podwyżka o $5$ zł sprawia, że zajętych jest o $1$ pokój mniej. Jaka cena pokoju daje największy przychód i ile on wtedy wynosi?",
+   "steps": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $5$ zł.",
+     "work": "$80+5x$"
+    },
+    {
+     "explain": "Liczba pokoi zmienia się w drugą stronę: $x$ razy po $1$.",
+     "work": "$40-x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba pokoi.",
+     "work": "$P(x)=(80+5x)(40-x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-16$, $x_2=40$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-16+40}{2}=12$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=12$.",
+     "work": "$80+5\\cdot 12=140$"
+    },
+    {
+     "explain": "Wstawiamy $x=12$ do wzoru.",
+     "work": "$P(12)=(80+5\\cdot 12)\\cdot (40-12)=3920$"
+    }
+   ],
+   "answer": "cena pokoju: $140$ zł; największy przychód: $3920$ zł",
+   "sketch": {
+    "alt": "Wykres zależności od x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       44.0
+      ],
+      "y": [
+       0,
+       5409.6
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -5,
+        "b": 120,
+        "c": 3200,
+        "od": 0.0,
+        "do": 40.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 12,
+        "y": 3920,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 10,
+      "ky": 1000,
+      "sy": 0.0049083,
+      "j": 5.273,
+      "osX": "x",
+      "osY": "przychód"
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Cena z kosztem jednej sztuki",
+   "problem": "Pracownia sprzedaje dziennie $50$ świec po $25$ zł. Zrobienie jednej świecy kosztuje $5$ zł. Każda obniżka ceny o $1$ zł zwiększa sprzedaż o $5$ świec. Jaka cena świecy daje największy dzienny zysk i ile on wtedy wynosi?",
+   "steps": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $5$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$25-x-5=20-x$"
+    },
+    {
+     "explain": "Liczba świec zmienia się w drugą stronę: $x$ razy po $5$.",
+     "work": "$50+5x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba świec.",
+     "work": "$Z(x)=(20-x)(50+5x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=20$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+20}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$25-5=20$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$Z(5)=(20-5)\\cdot (50+5\\cdot 5)=1125$"
+    }
+   ],
+   "answer": "cena świecy: $20$ zł; największy zysk: $1125$ zł",
+   "sketch": {
+    "alt": "Wykres zależności od x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       22.0
+      ],
+      "y": [
+       0,
+       1552.5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -5,
+        "b": 50,
+        "c": 1000,
+        "od": 0.0,
+        "do": 20.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 1125,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 5,
+      "ky": 500,
+      "sy": 0.0085513,
+      "j": 10.545,
+      "osX": "x",
+      "osY": "zysk"
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "Zysk z dwóch wzorów",
+   "problem": "Firma szyje plecaki. Przychód (w złotych) ze sprzedaży $x$ plecaków opisuje wzór $P(x)=156x$, a koszt wzór $K(x)=3x^2+6x+200$. Ile plecaków daje największy zysk i ile on wynosi?",
+   "steps": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=156x-(3x^2+6x+200)=-3x^2+150x-200$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-150}{-6}=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "work": "$Z(25)=-3\\cdot 25^2+150\\cdot 25-200=1675$"
+    }
+   ],
+   "answer": "$25$ plecaków; największy zysk: $1675$ zł",
+   "sketch": {
+    "alt": "Wykres zysku",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       55.0
+      ],
+      "y": [
+       -230.0,
+       2311.5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -3,
+        "b": 150,
+        "c": -200,
+        "od": 0.0,
+        "do": 50.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 25,
+        "y": 1675,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 10,
+      "ky": 500,
+      "sy": 0.0130591,
+      "j": 4.218,
+      "osX": "x",
+      "osY": "zysk"
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "Za mało rąk do pracy",
+   "problem": "Zakład robi drewniane ławki. Przychód (w złotych) ze sprzedaży $x$ ławek opisuje wzór $P(x)=160x$, a koszt wzór $K(x)=2x^2+8x+300$. Można zrobić najwyżej $30$ ławek. Ile ławek daje największy zysk i ile on wynosi?",
+   "steps": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=160x-(2x^2+8x+300)=-2x^2+152x-300$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-152}{-4}=38$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $30$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "work": "$Z(30)=-2\\cdot 30^2+152\\cdot 30-300=2460$"
+    }
+   ],
+   "answer": "$30$ ławek; największy zysk: $2460$ zł",
+   "sketch": {
+    "alt": "Wykres zysku",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       33.0
+      ],
+      "y": [
+       -345.0,
+       3394.8
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -2,
+        "b": 152,
+        "c": -300,
+        "od": 0.0,
+        "do": 30.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 30,
+        "y": 2460,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 5,
+      "ky": 1000,
+      "sy": 0.0053248,
+      "j": 7.03,
+      "osX": "x",
+      "osY": "zysk"
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "Ile obniżek?",
+   "problem": "Basen sprzedaje $40$ karnetów po $90$ zł. Po każdej obniżce o $5$ zł sprzedaje o $5$ karnetów więcej. Niech $x$ to liczba obniżek. Dla jakiego $x$ przychód jest największy?",
+   "steps": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł.",
+     "work": "$90-5x$"
+    },
+    {
+     "explain": "Liczba karnetów zmienia się w drugą stronę: $x$ razy po $5$.",
+     "work": "$40+5x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba karnetów.",
+     "work": "$P(x)=(90-5x)(40+5x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-8$, $x_2=18$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-8+18}{2}=5$"
+    }
+   ],
+   "answer": "$x=5$",
+   "sketch": {
+    "alt": "Wykres zależności od x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       19.8
+      ],
+      "y": [
+       0,
+       5830.5
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -25,
+        "b": 250,
+        "c": 3600,
+        "od": 0.0,
+        "do": 18.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 5,
+        "y": 4225,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 5,
+      "ky": 1000,
+      "sy": 0.0020493,
+      "j": 11.717,
+      "osX": "x",
+      "osY": "przychód"
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "Duża obniżka naraz",
+   "problem": "Szkoła tańca ma $20$ uczniów, a lekcja kosztuje $100$ zł. Każda obniżka o $10$ zł przyciąga $5$ nowych uczniów. Jaka cena lekcji daje największy przychód?",
+   "steps": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $10$ zł.",
+     "work": "$100-10x$"
+    },
+    {
+     "explain": "Liczba uczniów zmienia się w drugą stronę: $x$ razy po $5$.",
+     "work": "$20+5x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba uczniów.",
+     "work": "$P(x)=(100-10x)(20+5x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-4$, $x_2=10$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-4+10}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$100-10\\cdot 3=70$"
+    }
+   ],
+   "answer": "cena lekcji: $70$ zł",
+   "sketch": {
+    "alt": "Wykres zależności od x",
+    "panels": [
+     {
+      "type": "wykres",
+      "x": [
+       0,
+       11.0
+      ],
+      "y": [
+       0,
+       3381.0
+      ],
+      "krzywe": [
+       {
+        "fn": "kwadratowa",
+        "a": -50,
+        "b": 300,
+        "c": 2000,
+        "od": 0.0,
+        "do": 10.0
+       }
+      ],
+      "punkty": [
+       {
+        "x": 3,
+        "y": 2450,
+        "label": "tutaj"
+       }
+      ],
+      "kx": 2,
+      "ky": 1000,
+      "sy": 0.0019633,
+      "j": 21.091,
+      "osX": "x",
+      "osY": "przychód"
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "z1",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kino sprzedaje $40$ biletów po $24$ zł. Każda obniżka o $2$ zł to $10$ biletów więcej. Jaka cena biletu daje największy przychód?",
+   "options": {
+    "A": "$16$ zł",
+    "B": "$4$ zł",
+    "C": "$24$ zł",
+    "D": "$18$ zł"
+   },
+   "answer": "A",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $2$ zł: $24-2x$. Liczba biletów zmienia się w drugą stronę: $x$ razy po $10$: $40+10x$. Przychód to cena razy liczba biletów: $P(x)=(24-2x)(40+10x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-4$, $x_2=12$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-4+12}{2}=4$. Pytają o cenę. Wstawiamy $x=4$: $24-2\\cdot 4=16$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 24 − 2x",
+       "liczba: 40 + 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z2",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Food truck sprzedaje $40$ kanapek po $12$ zł. Każda obniżka o $1$ zł to $10$ kanapek więcej. Jaka cena kanapki daje największy przychód?",
+   "answer": 8,
+   "answerLatex": "$8$ zł",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł: $12-x$. Liczba kanapek zmienia się w drugą stronę: $x$ razy po $10$: $40+10x$. Przychód to cena razy liczba kanapek: $P(x)=(12-x)(40+10x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-4$, $x_2=12$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-4+12}{2}=4$. Pytają o cenę. Wstawiamy $x=4$: $12-4=8$.",
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione.",
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 12 − x",
+       "liczba: 40 + 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z3",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Wypożyczalnia rolek ma $60$ klientów, a godzina kosztuje $20$ zł. Każda podwyżka o $1$ zł to $2$ klientów mniej. Niech $x$ to liczba podwyżek. Dla jakiego $x$ przychód jest największy?",
+   "options": {
+    "A": "$5$",
+    "B": "$25$",
+    "C": "$30$",
+    "D": "$10$"
+   },
+   "answer": "A",
+   "explanation": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł: $20+x$. Liczba klientów zmienia się w drugą stronę: $x$ razy po $2$: $60-2x$. Przychód to cena razy liczba klientów: $P(x)=(20+x)(60-2x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-20$, $x_2=30$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-20+30}{2}=5$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 20 + x",
+       "liczba: 60 − 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z4",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pole namiotowe ma $50$ miejsc po $100$ zł za noc i wszystkie są zajęte. Każda podwyżka o $10$ zł to $1$ zajęte miejsce mniej. Ile wynosi największy możliwy przychód?",
+   "answer": 9000,
+   "answerLatex": "$9000$ zł",
+   "explanation": "Po $x$ zmianach cena wzrośnie $x$ razy po $10$ zł: $100+10x$. Liczba zajętych miejsc zmienia się w drugą stronę: $x$ razy po $1$: $50-x$. Przychód to cena razy liczba zajętych miejsc: $P(x)=(100+10x)(50-x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-10$, $x_2=50$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-10+50}{2}=20$. Pytają o cenę. Wstawiamy $x=20$: $100+10\\cdot 20=300$. Wstawiamy $x=20$ do wzoru: $P(20)=(100+10\\cdot 20)\\cdot (50-20)=9000$.",
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione.",
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 100 + 10x",
+       "liczba: 50 − x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z5",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Pracownia lepi kubki. Przychód (w złotych) ze sprzedaży $x$ kubków opisuje wzór $P(x)=60x$, a koszt wzór $K(x)=x^2+10x+100$. Ile kubków daje największy zysk?",
+   "options": {
+    "A": "$525$ kubków",
+    "B": "$50$ kubków",
+    "C": "$25$ kubków",
+    "D": "$26$ kubków"
+   },
+   "answer": "C",
+   "explanation": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak: $Z(x)=60x-(x^2+10x+100)=-x^2+50x-100$. Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-50}{-2}=25$.",
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z6",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zakład składa lampy. Przychód (w złotych) ze sprzedaży $x$ lamp opisuje wzór $P(x)=90x$, a koszt wzór $K(x)=x^2+6x+400$. Ile wynosi największy zysk?",
+   "answer": 1364,
+   "answerLatex": "$1364$ zł",
+   "explanation": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak: $Z(x)=90x-(x^2+6x+400)=-x^2+84x-400$. Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-84}{-2}=42$. Wstawiamy $x=42$ do wzoru: $Z(42)=-42^2+84\\cdot 42-400=1364$.",
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione.",
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z7",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Klub sprzedaje $60$ koszulek po $50$ zł. Każda obniżka o $1$ zł to $2$ koszulki więcej. Ile wynosi największy możliwy przychód?",
+   "options": {
+    "A": "$3000$ zł",
+    "B": "$3200$ zł",
+    "C": "$3240$ zł",
+    "D": "$10$ zł"
+   },
+   "answer": "B",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł: $50-x$. Liczba koszulek zmienia się w drugą stronę: $x$ razy po $2$: $60+2x$. Przychód to cena razy liczba koszulek: $P(x)=(50-x)(60+2x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-30$, $x_2=50$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-30+50}{2}=10$. Pytają o cenę. Wstawiamy $x=10$: $50-10=40$. Wstawiamy $x=10$ do wzoru: $P(10)=(50-10)\\cdot (60+2\\cdot 10)=3200$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 50 − x",
+       "liczba: 60 + 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z8",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Kuźnia robi podkowy ozdobne. Przychód (w złotych) ze sprzedaży $x$ podków opisuje wzór $P(x)=74x$, a koszt wzór $K(x)=x^2+4x+100$. Można zrobić najwyżej $25$ podków. Ile podków daje największy zysk?",
+   "answer": 25,
+   "answerLatex": "$25$ podków",
+   "explanation": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak: $Z(x)=74x-(x^2+4x+100)=-x^2+70x-100$. Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-70}{-2}=35$. Tyle nie da się zrobić, bo najwyżej wolno $25$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę: $x=25$.",
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione.",
+   "suffix": "podków",
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z9",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Stoisko sprzedaje dziennie $80$ bukietów po $30$ zł. Jeden bukiet kosztuje kwiaciarnię $12$ zł. Każda obniżka ceny o $1$ zł to $10$ bukietów więcej. Jaka cena bukietu daje największy dzienny zysk?",
+   "options": {
+    "A": "$25$ zł",
+    "B": "$5$ zł",
+    "C": "$30$ zł",
+    "D": "$26$ zł"
+   },
+   "answer": "A",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $12$ zł. Tyle zostaje z jednej sztuki: $30-x-12=18-x$. Liczba bukietów zmienia się w drugą stronę: $x$ razy po $10$: $80+10x$. Cały zysk to zysk z jednej sztuki razy liczba bukietów: $Z(x)=(18-x)(80+10x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-8$, $x_2=18$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-8+18}{2}=5$. Pytają o cenę. Wstawiamy $x=5$: $30-5=25$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 30 − x (koszt 12)",
+       "liczba: 80 + 10x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z10",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Muzeum odwiedza $300$ osób dziennie. Bilet kosztuje $10$ zł. Każda podwyżka o $1$ zł to $10$ osób mniej. Jaka cena biletu daje największy przychód?",
+   "answer": 20,
+   "answerLatex": "$20$ zł",
+   "explanation": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł: $10+x$. Liczba osób zmienia się w drugą stronę: $x$ razy po $10$: $300-10x$. Przychód to cena razy liczba osób: $P(x)=(10+x)(300-10x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-10$, $x_2=30$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-10+30}{2}=10$. Pytają o cenę. Wstawiamy $x=10$: $10+10=20$.",
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione.",
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 10 + x",
+       "liczba: 300 − 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z11",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Zakład robi latawce. Czasu jest mało. Przychód (w złotych) ze sprzedaży $x$ latawców opisuje wzór $P(x)=100x$, a koszt wzór $K(x)=2x^2+4x+50$. Można zrobić najwyżej $20$ latawców. Ile wynosi największy zysk?",
+   "options": {
+    "A": "$1102$ zł",
+    "B": "$1170$ zł",
+    "C": "$20$ zł",
+    "D": "$1070$ zł"
+   },
+   "answer": "D",
+   "explanation": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak: $Z(x)=100x-(2x^2+4x+50)=-2x^2+96x-50$. Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku: $p=\\frac{-b}{2a}=\\frac{-96}{-4}=24$. Tyle nie da się zrobić, bo najwyżej wolno $20$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę: $x=20$. Wstawiamy $x=20$ do wzoru: $Z(20)=-2\\cdot 20^2+96\\cdot 20-50=1070$.",
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z12",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Restauracja sprzedaje $150$ obiadów po $40$ zł. Każda obniżka o $1$ zł to $5$ obiadów więcej. Niech $x$ to liczba obniżek. Dla jakiego $x$ przychód jest największy?",
+   "answer": 5,
+   "answerLatex": "$5$",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł: $40-x$. Liczba obiadów zmienia się w drugą stronę: $x$ razy po $5$: $150+5x$. Przychód to cena razy liczba obiadów: $P(x)=(40-x)(150+5x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-30$, $x_2=40$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-30+40}{2}=5$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 40 − x",
+       "liczba: 150 + 5x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z13",
+   "type": "closed",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Fotograf ma $30$ zleceń miesięcznie po $200$ zł. Każda podwyżka o $20$ zł to $1$ zlecenie mniej. Jaka cena zlecenia daje największy przychód?",
+   "options": {
+    "A": "$10$ zł",
+    "B": "$400$ zł",
+    "C": "$200$ zł",
+    "D": "$420$ zł"
+   },
+   "answer": "B",
+   "explanation": "Po $x$ zmianach cena wzrośnie $x$ razy po $20$ zł: $200+20x$. Liczba zleceń zmienia się w drugą stronę: $x$ razy po $1$: $30-x$. Przychód to cena razy liczba zleceń: $P(x)=(200+20x)(30-x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-10$, $x_2=30$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-10+30}{2}=10$. Pytają o cenę. Wstawiamy $x=10$: $200+20\\cdot 10=400$.",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 200 + 20x",
+       "liczba: 30 − x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "z14",
+   "type": "numeric",
+   "points": 1,
+   "difficulty": 2,
+   "problem": "Sklep sprzedaje $40$ gier po $50$ zł. Jedna gra kosztuje sklep $10$ zł. Każda obniżka ceny o $1$ zł to $2$ gry więcej. Ile wynosi największy możliwy zysk?",
+   "answer": 1800,
+   "answerLatex": "$1800$ zł",
+   "explanation": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $10$ zł. Tyle zostaje z jednej sztuki: $50-x-10=40-x$. Liczba gier zmienia się w drugą stronę: $x$ razy po $2$: $40+2x$. Cały zysk to zysk z jednej sztuki razy liczba gier: $Z(x)=(40-x)(40+2x)$. Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem: $x_1=-20$, $x_2=40$. Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi: $p=\\frac{-20+40}{2}=10$. Pytają o cenę. Wstawiamy $x=10$: $50-10=40$. Wstawiamy $x=10$ do wzoru: $Z(10)=(40-10)\\cdot (40+2\\cdot 10)=1800$.",
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione.",
+   "suffix": "zł",
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 50 − x (koszt 10)",
+       "liczba: 40 + 2x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "z15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Aquapark ma $80$ gości dziennie, a bilet kosztuje $60$ zł. Każda obniżka o $2$ zł przyciąga $4$ nowych gości. Jaka cena biletu daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $2$ zł.",
+     "work": "$60-2x$"
+    },
+    {
+     "explain": "Liczba gości zmienia się w drugą stronę: $x$ razy po $4$.",
+     "work": "$80+4x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba gości.",
+     "work": "$P(x)=(60-2x)(80+4x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=30$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+30}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$60-2\\cdot 5=50$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$P(5)=(60-2\\cdot 5)\\cdot (80+4\\cdot 5)=5000$"
+    }
+   ],
+   "answer": "cena biletu: $50$ zł; największy przychód: $5000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(60-2x)(80+4x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-20+30}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena biletu: $50$ zł; największy przychód: $5000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $2$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$60+2x$"
+      },
+      {
+       "text": "$60-4x$"
+      },
+      {
+       "text": "$60-2x$"
+      },
+      {
+       "text": "$80-2x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile będzie wtedy gości?",
+     "explain": "Liczba gości zmienia się w drugą stronę: $x$ razy po $4$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80-4x$"
+      },
+      {
+       "text": "$80+4x$"
+      },
+      {
+       "text": "$60+4x$"
+      },
+      {
+       "text": "$84+4x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba gości.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(60+2x)(80+4x)$"
+      },
+      {
+       "text": "$P(x)=(60-2x)(80-4x)$"
+      },
+      {
+       "text": "$P(x)=(60-2x)(80+4x)$"
+      },
+      {
+       "text": "$P(x)=(60-2x)+(80+4x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena biletu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 5000,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 60 − 2x",
+       "liczba: 80 + 4x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "z16",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 2,
+   "problem": "Pracownia robi gitary. Przychód (w złotych) ze sprzedaży $x$ gitar opisuje wzór $P(x)=260x$, a koszt wzór $K(x)=5x^2+10x+700$. Można zrobić najwyżej $20$ gitar. Ile gitar daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=260x-(5x^2+10x+700)=-5x^2+250x-700$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-250}{-10}=25$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $20$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=20$"
+    },
+    {
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "work": "$Z(20)=-5\\cdot 20^2+250\\cdot 20-700=2300$"
+    }
+   ],
+   "answer": "$20$ gitar; największy zysk: $2300$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=260x-(5x^2+10x+700)=-5x^2+250x-700$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-250}{-10}=25$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $x=20$."
+    },
+    {
+     "points": 4,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $20$ gitar; największy zysk: $2300$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-5x^2+270x+700$"
+      },
+      {
+       "text": "$Z(x)=-5x^2+250x-700$"
+      },
+      {
+       "text": "$Z(x)=5x^2+270x+700$"
+      },
+      {
+       "text": "$Z(x)=5x^2-250x+700$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile gitar trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $20$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=20$ do wzoru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2300,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    2,
+    3
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "z17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Hotel ma $45$ pokoi po $150$ zł za noc i wszystkie są zajęte. Każda podwyżka o $10$ zł sprawia, że zajętych jest o $1$ pokój mniej. Jaka cena pokoju daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $10$ zł.",
+     "work": "$150+10x$"
+    },
+    {
+     "explain": "Liczba pokoi zmienia się w drugą stronę: $x$ razy po $1$.",
+     "work": "$45-x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba pokoi.",
+     "work": "$P(x)=(150+10x)(45-x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-15$, $x_2=45$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-15+45}{2}=15$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "work": "$150+10\\cdot 15=300$"
+    },
+    {
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "work": "$P(15)=(150+10\\cdot 15)\\cdot (45-15)=9000$"
+    }
+   ],
+   "answer": "cena pokoju: $300$ zł; największy przychód: $9000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(150+10x)(45-x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-15+45}{2}=15$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena pokoju: $300$ zł; największy przychód: $9000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $10$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$150-10x$"
+      },
+      {
+       "text": "$150+20x$"
+      },
+      {
+       "text": "$150+10x$"
+      },
+      {
+       "text": "$45+10x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile będzie wtedy pokoi?",
+     "explain": "Liczba pokoi zmienia się w drugą stronę: $x$ razy po $1$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$45-x$"
+      },
+      {
+       "text": "$45+x$"
+      },
+      {
+       "text": "$150-x$"
+      },
+      {
+       "text": "$44-x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba pokoi.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(150-10x)(45-x)$"
+      },
+      {
+       "text": "$P(x)=(150+10x)(45-x)$"
+      },
+      {
+       "text": "$P(x)=(150+10x)(45+x)$"
+      },
+      {
+       "text": "$P(x)=(150+10x)+(45-x)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka cena pokoju jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 300
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 9000,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 150 + 10x",
+       "liczba: 45 − x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b1",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Teatr szkolny ma $50$ widzów, a bilet kosztuje $15$ zł. Każda obniżka o $1$ zł to $10$ widzów więcej. Jaka cena biletu daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "work": "$15-x$"
+    },
+    {
+     "explain": "Liczba widzów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$50+10x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba widzów.",
+     "work": "$P(x)=(15-x)(50+10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-5$, $x_2=15$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-5+15}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$15-5=10$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$P(5)=(15-5)\\cdot (50+10\\cdot 5)=1000$"
+    }
+   ],
+   "answer": "cena biletu: $10$ zł; największy przychód: $1000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(15-x)(50+10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-5+15}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena biletu: $10$ zł; największy przychód: $1000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$15-x$"
+      },
+      {
+       "text": "$15+x$"
+      },
+      {
+       "text": "$15-2x$"
+      },
+      {
+       "text": "$50-x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy widzów?",
+     "explain": "Liczba widzów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$50-10x$"
+      },
+      {
+       "text": "$15+10x$"
+      },
+      {
+       "text": "$50+10x$"
+      },
+      {
+       "text": "$60+10x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba widzów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(15+x)(50+10x)$"
+      },
+      {
+       "text": "$P(x)=(15-x)(50-10x)$"
+      },
+      {
+       "text": "$P(x)=(15-x)+(50+10x)$"
+      },
+      {
+       "text": "$P(x)=(15-x)(50+10x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena biletu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1000,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 15 − x",
+       "liczba: 50 + 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b2",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Pralnia przyjmuje $240$ kurtek miesięcznie po $36$ zł. Każda obniżka o $1$ zł to $10$ kurtek więcej. Jaka cena prania daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "work": "$36-x$"
+    },
+    {
+     "explain": "Liczba kurtek zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$240+10x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba kurtek.",
+     "work": "$P(x)=(36-x)(240+10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-24$, $x_2=36$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-24+36}{2}=6$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "work": "$36-6=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "work": "$P(6)=(36-6)\\cdot (240+10\\cdot 6)=9000$"
+    }
+   ],
+   "answer": "cena prania: $30$ zł; największy przychód: $9000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(36-x)(240+10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-24+36}{2}=6$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena prania: $30$ zł; największy przychód: $9000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$36+x$"
+      },
+      {
+       "text": "$36-2x$"
+      },
+      {
+       "text": "$240-x$"
+      },
+      {
+       "text": "$36-x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile będzie wtedy kurtek?",
+     "explain": "Liczba kurtek zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$240-10x$"
+      },
+      {
+       "text": "$36+10x$"
+      },
+      {
+       "text": "$250+10x$"
+      },
+      {
+       "text": "$240+10x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba kurtek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(36+x)(240+10x)$"
+      },
+      {
+       "text": "$P(x)=(36-x)(240-10x)$"
+      },
+      {
+       "text": "$P(x)=(36-x)(240+10x)$"
+      },
+      {
+       "text": "$P(x)=(36-x)+(240+10x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 36
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka cena prania jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 9000,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 36 − x",
+       "liczba: 240 + 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b3",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Piekarnia sprzedaje dziennie $120$ ciast po $18$ zł. Każda obniżka o $1$ zł to $20$ ciast więcej. Jaka cena ciasta daje największy przychód?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "work": "$18-x$"
+    },
+    {
+     "explain": "Liczba ciast zmienia się w drugą stronę: $x$ razy po $20$.",
+     "work": "$120+20x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba ciast.",
+     "work": "$P(x)=(18-x)(120+20x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-6$, $x_2=18$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-6+18}{2}=6$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "work": "$18-6=12$"
+    }
+   ],
+   "answer": "cena ciasta: $12$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(18-x)(120+20x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-6+18}{2}=6$."
+    },
+    {
+     "points": 3,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: cena ciasta: $12$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$18+x$"
+      },
+      {
+       "text": "$18-2x$"
+      },
+      {
+       "text": "$18-x$"
+      },
+      {
+       "text": "$120-x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile będzie wtedy ciast?",
+     "explain": "Liczba ciast zmienia się w drugą stronę: $x$ razy po $20$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$120-20x$"
+      },
+      {
+       "text": "$18+20x$"
+      },
+      {
+       "text": "$140+20x$"
+      },
+      {
+       "text": "$120+20x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba ciast.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(18+x)(120+20x)$"
+      },
+      {
+       "text": "$P(x)=(18-x)(120-20x)$"
+      },
+      {
+       "text": "$P(x)=(18-x)+(120+20x)$"
+      },
+      {
+       "text": "$P(x)=(18-x)(120+20x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka cena ciasta jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 12,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 18 − x",
+       "liczba: 120 + 20x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b4",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Kort tenisowy ma $30$ rezerwacji tygodniowo po $80$ zł. Każda obniżka o $5$ zł to $5$ rezerwacji więcej. Jaka cena rezerwacji daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł.",
+     "work": "$80-5x$"
+    },
+    {
+     "explain": "Liczba rezerwacji zmienia się w drugą stronę: $x$ razy po $5$.",
+     "work": "$30+5x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba rezerwacji.",
+     "work": "$P(x)=(80-5x)(30+5x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-6$, $x_2=16$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-6+16}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$80-5\\cdot 5=55$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$P(5)=(80-5\\cdot 5)\\cdot (30+5\\cdot 5)=3025$"
+    }
+   ],
+   "answer": "cena rezerwacji: $55$ zł; największy przychód: $3025$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(80-5x)(30+5x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-6+16}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena rezerwacji: $55$ zł; największy przychód: $3025$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80-5x$"
+      },
+      {
+       "text": "$80+5x$"
+      },
+      {
+       "text": "$80-10x$"
+      },
+      {
+       "text": "$30-5x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy rezerwacji?",
+     "explain": "Liczba rezerwacji zmienia się w drugą stronę: $x$ razy po $5$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$30-5x$"
+      },
+      {
+       "text": "$80+5x$"
+      },
+      {
+       "text": "$30+5x$"
+      },
+      {
+       "text": "$35+5x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba rezerwacji.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(80+5x)(30+5x)$"
+      },
+      {
+       "text": "$P(x)=(80-5x)(30-5x)$"
+      },
+      {
+       "text": "$P(x)=(80-5x)+(30+5x)$"
+      },
+      {
+       "text": "$P(x)=(80-5x)(30+5x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena rezerwacji jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 55
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 3025,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 80 − 5x",
+       "liczba: 30 + 5x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b5",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Escape room odwiedza tygodniowo $20$ grup, a gra kosztuje $160$ zł. Każda obniżka o $10$ zł to $2$ grupy więcej. Jaka cena gry daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $10$ zł.",
+     "work": "$160-10x$"
+    },
+    {
+     "explain": "Liczba grup zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$20+2x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba grup.",
+     "work": "$P(x)=(160-10x)(20+2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=16$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+16}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$160-10\\cdot 3=130$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$P(3)=(160-10\\cdot 3)\\cdot (20+2\\cdot 3)=3380$"
+    }
+   ],
+   "answer": "cena gry: $130$ zł; największy przychód: $3380$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(160-10x)(20+2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+16}{2}=3$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena gry: $130$ zł; największy przychód: $3380$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $10$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$160-10x$"
+      },
+      {
+       "text": "$160+10x$"
+      },
+      {
+       "text": "$160-20x$"
+      },
+      {
+       "text": "$20-10x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy grup?",
+     "explain": "Liczba grup zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$20-2x$"
+      },
+      {
+       "text": "$20+2x$"
+      },
+      {
+       "text": "$160+2x$"
+      },
+      {
+       "text": "$22+2x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba grup.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(160-10x)(20+2x)$"
+      },
+      {
+       "text": "$P(x)=(160+10x)(20+2x)$"
+      },
+      {
+       "text": "$P(x)=(160-10x)(20-2x)$"
+      },
+      {
+       "text": "$P(x)=(160-10x)+(20+2x)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka cena gry jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 130
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 3380,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 160 − 10x",
+       "liczba: 20 + 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b6",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Myjnia obsługuje dziennie $40$ aut po $40$ zł. Każda obniżka o $2$ zł to $4$ auta więcej. Jaka cena mycia daje największy przychód?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $2$ zł.",
+     "work": "$40-2x$"
+    },
+    {
+     "explain": "Liczba aut zmienia się w drugą stronę: $x$ razy po $4$.",
+     "work": "$40+4x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba aut.",
+     "work": "$P(x)=(40-2x)(40+4x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=20$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+20}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$40-2\\cdot 5=30$"
+    }
+   ],
+   "answer": "cena mycia: $30$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(40-2x)(40+4x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+20}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: cena mycia: $30$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $2$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40-2x$"
+      },
+      {
+       "text": "$40+2x$"
+      },
+      {
+       "text": "$40-4x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy aut?",
+     "explain": "Liczba aut zmienia się w drugą stronę: $x$ razy po $4$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40-4x$"
+      },
+      {
+       "text": "$40+4x$"
+      },
+      {
+       "text": "$44+4x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba aut.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(40+2x)(40+4x)$"
+      },
+      {
+       "text": "$P(x)=(40-2x)(40-4x)$"
+      },
+      {
+       "text": "$P(x)=(40-2x)+(40+4x)$"
+      },
+      {
+       "text": "$P(x)=(40-2x)(40+4x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena mycia jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 30,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 40 − 2x",
+       "liczba: 40 + 4x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b7",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Lodziarnia sprzedaje dziennie $100$ deserów po $16$ zł. Każda obniżka o $1$ zł to $10$ deserów więcej. Ile wynosi największy możliwy przychód?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "work": "$16-x$"
+    },
+    {
+     "explain": "Liczba deserów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$100+10x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba deserów.",
+     "work": "$P(x)=(16-x)(100+10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=16$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+16}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$16-3=13$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$P(3)=(16-3)\\cdot (100+10\\cdot 3)=1690$"
+    }
+   ],
+   "answer": "największy przychód: $1690$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(16-x)(100+10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+16}{2}=3$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: największy przychód: $1690$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$16+x$"
+      },
+      {
+       "text": "$16-x$"
+      },
+      {
+       "text": "$16-2x$"
+      },
+      {
+       "text": "$100-x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy deserów?",
+     "explain": "Liczba deserów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$100-10x$"
+      },
+      {
+       "text": "$16+10x$"
+      },
+      {
+       "text": "$100+10x$"
+      },
+      {
+       "text": "$110+10x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba deserów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(16+x)(100+10x)$"
+      },
+      {
+       "text": "$P(x)=(16-x)(100-10x)$"
+      },
+      {
+       "text": "$P(x)=(16-x)(100+10x)$"
+      },
+      {
+       "text": "$P(x)=(16-x)+(100+10x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka cena deseru jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 13
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1690,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 16 − x",
+       "liczba: 100 + 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b8",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Kawiarnia sprzedaje dziennie $200$ kaw po $8$ zł. Każda podwyżka o $1$ zł to $10$ kaw mniej. Jaka cena kawy daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "work": "$8+x$"
+    },
+    {
+     "explain": "Liczba kaw zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$200-10x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba kaw.",
+     "work": "$P(x)=(8+x)(200-10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-8$, $x_2=20$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-8+20}{2}=6$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "work": "$8+6=14$"
+    },
+    {
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "work": "$P(6)=(8+6)\\cdot (200-10\\cdot 6)=1960$"
+    }
+   ],
+   "answer": "cena kawy: $14$ zł; największy przychód: $1960$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(8+x)(200-10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-8+20}{2}=6$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena kawy: $14$ zł; największy przychód: $1960$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8-x$"
+      },
+      {
+       "text": "$8+2x$"
+      },
+      {
+       "text": "$8+x$"
+      },
+      {
+       "text": "$200+x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile będzie wtedy kaw?",
+     "explain": "Liczba kaw zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$200+10x$"
+      },
+      {
+       "text": "$8-10x$"
+      },
+      {
+       "text": "$200-10x$"
+      },
+      {
+       "text": "$190-10x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba kaw.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(8-x)(200-10x)$"
+      },
+      {
+       "text": "$P(x)=(8+x)(200+10x)$"
+      },
+      {
+       "text": "$P(x)=(8+x)(200-10x)$"
+      },
+      {
+       "text": "$P(x)=(8+x)+(200-10x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 6
+    },
+    {
+     "question": "Jaka cena kawy jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=6$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=6$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1960,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 8 + x",
+       "liczba: 200 − 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b9",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Park trampolin ma $90$ gości dziennie, a wejście kosztuje $25$ zł. Każda podwyżka o $1$ zł to $2$ gości mniej. Jaka cena wejścia daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "work": "$25+x$"
+    },
+    {
+     "explain": "Liczba gości zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$90-2x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba gości.",
+     "work": "$P(x)=(25+x)(90-2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-25$, $x_2=45$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-25+45}{2}=10$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=10$.",
+     "work": "$25+10=35$"
+    },
+    {
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "work": "$P(10)=(25+10)\\cdot (90-2\\cdot 10)=2450$"
+    }
+   ],
+   "answer": "cena wejścia: $35$ zł; największy przychód: $2450$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(25+x)(90-2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-25+45}{2}=10$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena wejścia: $35$ zł; największy przychód: $2450$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$25+x$"
+      },
+      {
+       "text": "$25-x$"
+      },
+      {
+       "text": "$25+2x$"
+      },
+      {
+       "text": "$90+x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy gości?",
+     "explain": "Liczba gości zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$90-2x$"
+      },
+      {
+       "text": "$90+2x$"
+      },
+      {
+       "text": "$25-2x$"
+      },
+      {
+       "text": "$88-2x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba gości.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(25+x)(90-2x)$"
+      },
+      {
+       "text": "$P(x)=(25-x)(90-2x)$"
+      },
+      {
+       "text": "$P(x)=(25+x)(90+2x)$"
+      },
+      {
+       "text": "$P(x)=(25+x)+(90-2x)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka cena wejścia jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=10$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 35
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2450,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 25 + x",
+       "liczba: 90 − 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b10",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Parking ma $150$ aut dziennie, a postój kosztuje $5$ zł. Każda podwyżka o $1$ zł to $10$ aut mniej. Jaka cena postoju daje największy przychód?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "work": "$5+x$"
+    },
+    {
+     "explain": "Liczba aut zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$150-10x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba aut.",
+     "work": "$P(x)=(5+x)(150-10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-5$, $x_2=15$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-5+15}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$5+5=10$"
+    }
+   ],
+   "answer": "cena postoju: $10$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(5+x)(150-10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-5+15}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 5,
+     "criterion": "Pełne, poprawne rozwiązanie: cena postoju: $10$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5-x$"
+      },
+      {
+       "text": "$5+x$"
+      },
+      {
+       "text": "$5+2x$"
+      },
+      {
+       "text": "$150+x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy aut?",
+     "explain": "Liczba aut zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$150+10x$"
+      },
+      {
+       "text": "$150-10x$"
+      },
+      {
+       "text": "$5-10x$"
+      },
+      {
+       "text": "$140-10x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba aut.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(5+x)(150-10x)$"
+      },
+      {
+       "text": "$P(x)=(5-x)(150-10x)$"
+      },
+      {
+       "text": "$P(x)=(5+x)(150+10x)$"
+      },
+      {
+       "text": "$P(x)=(5+x)+(150-10x)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena postoju jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 10,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 5 + x",
+       "liczba: 150 − 10x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b11",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Fryzjer ma $100$ klientów tygodniowo, a strzyżenie kosztuje $40$ zł. Każda podwyżka o $2$ zł to $2$ klientów mniej. Jaka cena strzyżenia daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $2$ zł.",
+     "work": "$40+2x$"
+    },
+    {
+     "explain": "Liczba klientów zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$100-2x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba klientów.",
+     "work": "$P(x)=(40+2x)(100-2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=50$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+50}{2}=15$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "work": "$40+2\\cdot 15=70$"
+    },
+    {
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "work": "$P(15)=(40+2\\cdot 15)\\cdot (100-2\\cdot 15)=4900$"
+    }
+   ],
+   "answer": "cena strzyżenia: $70$ zł; największy przychód: $4900$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(40+2x)(100-2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-20+50}{2}=15$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena strzyżenia: $70$ zł; największy przychód: $4900$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $2$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$40-2x$"
+      },
+      {
+       "text": "$40+4x$"
+      },
+      {
+       "text": "$100+2x$"
+      },
+      {
+       "text": "$40+2x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile będzie wtedy klientów?",
+     "explain": "Liczba klientów zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$100-2x$"
+      },
+      {
+       "text": "$100+2x$"
+      },
+      {
+       "text": "$40-2x$"
+      },
+      {
+       "text": "$98-2x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba klientów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(40-2x)(100-2x)$"
+      },
+      {
+       "text": "$P(x)=(40+2x)(100+2x)$"
+      },
+      {
+       "text": "$P(x)=(40+2x)+(100-2x)$"
+      },
+      {
+       "text": "$P(x)=(40+2x)(100-2x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka cena strzyżenia jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 70
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 4900,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 40 + 2x",
+       "liczba: 100 − 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b12",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Kajaki wynajmuje dziennie $48$ osób po $30$ zł. Każda podwyżka o $5$ zł to $4$ osoby mniej. Jaka cena wynajmu daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $5$ zł.",
+     "work": "$30+5x$"
+    },
+    {
+     "explain": "Liczba osób zmienia się w drugą stronę: $x$ razy po $4$.",
+     "work": "$48-4x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba osób.",
+     "work": "$P(x)=(30+5x)(48-4x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-6$, $x_2=12$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-6+12}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$30+5\\cdot 3=45$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$P(3)=(30+5\\cdot 3)\\cdot (48-4\\cdot 3)=1620$"
+    }
+   ],
+   "answer": "cena wynajmu: $45$ zł; największy przychód: $1620$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(30+5x)(48-4x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-6+12}{2}=3$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena wynajmu: $45$ zł; największy przychód: $1620$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $5$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$30-5x$"
+      },
+      {
+       "text": "$30+10x$"
+      },
+      {
+       "text": "$48+5x$"
+      },
+      {
+       "text": "$30+5x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile będzie wtedy osób?",
+     "explain": "Liczba osób zmienia się w drugą stronę: $x$ razy po $4$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$48+4x$"
+      },
+      {
+       "text": "$30-4x$"
+      },
+      {
+       "text": "$48-4x$"
+      },
+      {
+       "text": "$44-4x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba osób.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(30-5x)(48-4x)$"
+      },
+      {
+       "text": "$P(x)=(30+5x)(48+4x)$"
+      },
+      {
+       "text": "$P(x)=(30+5x)+(48-4x)$"
+      },
+      {
+       "text": "$P(x)=(30+5x)(48-4x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 12
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka cena wynajmu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 45
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1620,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 30 + 5x",
+       "liczba: 48 − 4x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b13",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Domek letniskowy wynajęto na $100$ nocy w roku po $200$ zł za noc. Każda podwyżka o $10$ zł to $2$ noce mniej. Jaka cena nocy daje największy przychód i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $10$ zł.",
+     "work": "$200+10x$"
+    },
+    {
+     "explain": "Liczba nocy zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$100-2x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba nocy.",
+     "work": "$P(x)=(200+10x)(100-2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=50$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+50}{2}=15$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "work": "$200+10\\cdot 15=350$"
+    },
+    {
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "work": "$P(15)=(200+10\\cdot 15)\\cdot (100-2\\cdot 15)=24\\,500$"
+    }
+   ],
+   "answer": "cena nocy: $350$ zł; największy przychód: $24\\,500$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(200+10x)(100-2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-20+50}{2}=15$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena nocy: $350$ zł; największy przychód: $24\\,500$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $10$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$200-10x$"
+      },
+      {
+       "text": "$200+10x$"
+      },
+      {
+       "text": "$200+20x$"
+      },
+      {
+       "text": "$100+10x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy nocy?",
+     "explain": "Liczba nocy zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$100+2x$"
+      },
+      {
+       "text": "$100-2x$"
+      },
+      {
+       "text": "$200-2x$"
+      },
+      {
+       "text": "$98-2x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba nocy.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(200-10x)(100-2x)$"
+      },
+      {
+       "text": "$P(x)=(200+10x)(100+2x)$"
+      },
+      {
+       "text": "$P(x)=(200+10x)(100-2x)$"
+      },
+      {
+       "text": "$P(x)=(200+10x)+(100-2x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 15
+    },
+    {
+     "question": "Jaka cena nocy jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=15$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 350
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=15$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 24500,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 200 + 10x",
+       "liczba: 100 − 2x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b14",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Zoo odwiedza dziennie $400$ osób, a bilet kosztuje $24$ zł. Każda podwyżka o $2$ zł to $20$ osób mniej. Ile wynosi największy możliwy przychód?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $2$ zł.",
+     "work": "$24+2x$"
+    },
+    {
+     "explain": "Liczba osób zmienia się w drugą stronę: $x$ razy po $20$.",
+     "work": "$400-20x$"
+    },
+    {
+     "explain": "Przychód to cena razy liczba osób.",
+     "work": "$P(x)=(24+2x)(400-20x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-12$, $x_2=20$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-12+20}{2}=4$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=4$.",
+     "work": "$24+2\\cdot 4=32$"
+    },
+    {
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "work": "$P(4)=(24+2\\cdot 4)\\cdot (400-20\\cdot 4)=10\\,240$"
+    }
+   ],
+   "answer": "największy przychód: $10\\,240$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $P(x)=(24+2x)(400-20x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-12+20}{2}=4$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: największy przychód: $10\\,240$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych wynosi cena po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $2$ zł.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$24-2x$"
+      },
+      {
+       "text": "$24+2x$"
+      },
+      {
+       "text": "$24+4x$"
+      },
+      {
+       "text": "$400+2x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy osób?",
+     "explain": "Liczba osób zmienia się w drugą stronę: $x$ razy po $20$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$400-20x$"
+      },
+      {
+       "text": "$400+20x$"
+      },
+      {
+       "text": "$24-20x$"
+      },
+      {
+       "text": "$380-20x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Który wzór opisuje przychód?",
+     "explain": "Przychód to cena razy liczba osób.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P(x)=(24+2x)(400-20x)$"
+      },
+      {
+       "text": "$P(x)=(24-2x)(400-20x)$"
+      },
+      {
+       "text": "$P(x)=(24+2x)(400+20x)$"
+      },
+      {
+       "text": "$P(x)=(24+2x)+(400-20x)$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $P(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 20
+    },
+    {
+     "question": "Dla jakiej liczby $x$ przychód jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 4
+    },
+    {
+     "question": "Jaka cena biletu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=4$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 32
+    },
+    {
+     "question": "Ile wynosi największy przychód (w złotych)?",
+     "explain": "Wstawiamy $x=4$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 10240,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 24 + 2x",
+       "liczba: 400 − 20x",
+       "przychód = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "przychod",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b15",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Bar sprzedaje dziennie $100$ burgerów po $20$ zł. Zrobienie jednego kosztuje $4$ zł. Każda obniżka ceny o $1$ zł to $10$ burgerów więcej. Jaka cena burgera daje największy dzienny zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $4$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$20-x-4=16-x$"
+    },
+    {
+     "explain": "Liczba burgerów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$100+10x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba burgerów.",
+     "work": "$Z(x)=(16-x)(100+10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=16$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+16}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$20-3=17$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$Z(3)=(16-3)\\cdot (100+10\\cdot 3)=1690$"
+    }
+   ],
+   "answer": "cena burgera: $17$ zł; największy zysk: $1690$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(16-x)(100+10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+16}{2}=3$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena burgera: $17$ zł; największy zysk: $1690$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $4$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$16+x$"
+      },
+      {
+       "text": "$16-x$"
+      },
+      {
+       "text": "$16-2x$"
+      },
+      {
+       "text": "$100-x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy burgerów?",
+     "explain": "Liczba burgerów zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$100-10x$"
+      },
+      {
+       "text": "$20+10x$"
+      },
+      {
+       "text": "$100+10x$"
+      },
+      {
+       "text": "$110+10x$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba burgerów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(16+x)(100+10x)$"
+      },
+      {
+       "text": "$Z(x)=(16-x)(100+10x)$"
+      },
+      {
+       "text": "$Z(x)=(16-x)(100-10x)$"
+      },
+      {
+       "text": "$Z(x)=(16-x)+(100+10x)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka cena burgera jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 17
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1690,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 20 − x (koszt 4)",
+       "liczba: 100 + 10x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b16",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Sklep sprzedaje $20$ kasków po $90$ zł. Jeden kask kosztuje sklep $20$ zł. Każda obniżka ceny o $5$ zł to $2$ kaski więcej. Jaka cena kasku daje największy zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł. Od ceny odejmujemy koszt $20$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$90-5x-20=70-5x$"
+    },
+    {
+     "explain": "Liczba kasków zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$20+2x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba kasków.",
+     "work": "$Z(x)=(70-5x)(20+2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=14$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+14}{2}=2$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=2$.",
+     "work": "$90-5\\cdot 2=80$"
+    },
+    {
+     "explain": "Wstawiamy $x=2$ do wzoru.",
+     "work": "$Z(2)=(70-5\\cdot 2)\\cdot (20+2\\cdot 2)=1440$"
+    }
+   ],
+   "answer": "cena kasku: $80$ zł; największy zysk: $1440$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(70-5x)(20+2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+14}{2}=2$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena kasku: $80$ zł; największy zysk: $1440$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł. Od ceny odejmujemy koszt $20$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$70+5x$"
+      },
+      {
+       "text": "$70-5x$"
+      },
+      {
+       "text": "$70-10x$"
+      },
+      {
+       "text": "$20-5x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile będzie wtedy kasków?",
+     "explain": "Liczba kasków zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$20-2x$"
+      },
+      {
+       "text": "$20+2x$"
+      },
+      {
+       "text": "$90+2x$"
+      },
+      {
+       "text": "$22+2x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba kasków.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(70+5x)(20+2x)$"
+      },
+      {
+       "text": "$Z(x)=(70-5x)(20-2x)$"
+      },
+      {
+       "text": "$Z(x)=(70-5x)+(20+2x)$"
+      },
+      {
+       "text": "$Z(x)=(70-5x)(20+2x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 14
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 2
+    },
+    {
+     "question": "Jaka cena kasku jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=2$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 80
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=2$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1440,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 90 − 5x (koszt 20)",
+       "liczba: 20 + 2x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b17",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Księgarnia sprzedaje $60$ albumów po $45$ zł. Jeden album kosztuje ją $15$ zł. Każda obniżka ceny o $1$ zł to $3$ albumy więcej. Jaka cena albumu daje największy zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $15$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$45-x-15=30-x$"
+    },
+    {
+     "explain": "Liczba albumów zmienia się w drugą stronę: $x$ razy po $3$.",
+     "work": "$60+3x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba albumów.",
+     "work": "$Z(x)=(30-x)(60+3x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=30$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+30}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$45-5=40$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$Z(5)=(30-5)\\cdot (60+3\\cdot 5)=1875$"
+    }
+   ],
+   "answer": "cena albumu: $40$ zł; największy zysk: $1875$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(30-x)(60+3x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-20+30}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena albumu: $40$ zł; największy zysk: $1875$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $15$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$30+x$"
+      },
+      {
+       "text": "$30-2x$"
+      },
+      {
+       "text": "$60-x$"
+      },
+      {
+       "text": "$30-x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile będzie wtedy albumów?",
+     "explain": "Liczba albumów zmienia się w drugą stronę: $x$ razy po $3$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$60-3x$"
+      },
+      {
+       "text": "$45+3x$"
+      },
+      {
+       "text": "$63+3x$"
+      },
+      {
+       "text": "$60+3x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba albumów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(30+x)(60+3x)$"
+      },
+      {
+       "text": "$Z(x)=(30-x)(60-3x)$"
+      },
+      {
+       "text": "$Z(x)=(30-x)(60+3x)$"
+      },
+      {
+       "text": "$Z(x)=(30-x)+(60+3x)$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena albumu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1875,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 45 − x (koszt 15)",
+       "liczba: 60 + 3x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b18",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Pracownia sprzedaje $30$ lamp po $120$ zł. Zrobienie jednej kosztuje $40$ zł. Każda obniżka ceny o $5$ zł to $3$ lampy więcej. Jaka cena lampy daje największy zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł. Od ceny odejmujemy koszt $40$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$120-5x-40=80-5x$"
+    },
+    {
+     "explain": "Liczba lamp zmienia się w drugą stronę: $x$ razy po $3$.",
+     "work": "$30+3x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba lamp.",
+     "work": "$Z(x)=(80-5x)(30+3x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-10$, $x_2=16$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-10+16}{2}=3$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "work": "$120-5\\cdot 3=105$"
+    },
+    {
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "work": "$Z(3)=(80-5\\cdot 3)\\cdot (30+3\\cdot 3)=2535$"
+    }
+   ],
+   "answer": "cena lampy: $105$ zł; największy zysk: $2535$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(80-5x)(30+3x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-10+16}{2}=3$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena lampy: $105$ zł; największy zysk: $2535$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena spadnie $x$ razy po $5$ zł. Od ceny odejmujemy koszt $40$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80-5x$"
+      },
+      {
+       "text": "$80+5x$"
+      },
+      {
+       "text": "$80-10x$"
+      },
+      {
+       "text": "$30-5x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy lamp?",
+     "explain": "Liczba lamp zmienia się w drugą stronę: $x$ razy po $3$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$30-3x$"
+      },
+      {
+       "text": "$30+3x$"
+      },
+      {
+       "text": "$120+3x$"
+      },
+      {
+       "text": "$33+3x$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba lamp.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(80+5x)(30+3x)$"
+      },
+      {
+       "text": "$Z(x)=(80-5x)(30+3x)$"
+      },
+      {
+       "text": "$Z(x)=(80-5x)(30-3x)$"
+      },
+      {
+       "text": "$Z(x)=(80-5x)+(30+3x)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 16
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 3
+    },
+    {
+     "question": "Jaka cena lampy jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=3$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 105
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=3$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 2535,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 120 − 5x (koszt 40)",
+       "liczba: 30 + 3x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura czerwiec 2024, zad. 32. Dane i treść zmienione."
+  },
+  {
+   "id": "b19",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Sklepik sprzedaje $80$ notesów po $30$ zł. Jeden notes kosztuje sklepik $10$ zł. Każda podwyżka ceny o $1$ zł to $2$ notesy mniej. Jaka cena notesu daje największy zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $10$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$30+x-10=20+x$"
+    },
+    {
+     "explain": "Liczba notesów zmienia się w drugą stronę: $x$ razy po $2$.",
+     "work": "$80-2x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba notesów.",
+     "work": "$Z(x)=(20+x)(80-2x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-20$, $x_2=40$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-20+40}{2}=10$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=10$.",
+     "work": "$30+10=40$"
+    },
+    {
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "work": "$Z(10)=(20+10)\\cdot (80-2\\cdot 10)=1800$"
+    }
+   ],
+   "answer": "cena notesu: $40$ zł; największy zysk: $1800$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(20+x)(80-2x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-20+40}{2}=10$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena notesu: $40$ zł; największy zysk: $1800$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $10$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$20+x$"
+      },
+      {
+       "text": "$20-x$"
+      },
+      {
+       "text": "$20+2x$"
+      },
+      {
+       "text": "$80+x$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile będzie wtedy notesów?",
+     "explain": "Liczba notesów zmienia się w drugą stronę: $x$ razy po $2$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$80+2x$"
+      },
+      {
+       "text": "$30-2x$"
+      },
+      {
+       "text": "$78-2x$"
+      },
+      {
+       "text": "$80-2x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba notesów.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(20-x)(80-2x)$"
+      },
+      {
+       "text": "$Z(x)=(20+x)(80+2x)$"
+      },
+      {
+       "text": "$Z(x)=(20+x)+(80-2x)$"
+      },
+      {
+       "text": "$Z(x)=(20+x)(80-2x)$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 10
+    },
+    {
+     "question": "Jaka cena notesu jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=10$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=10$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1800,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 30 + x (koszt 10)",
+       "liczba: 80 − 2x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b20",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Budka sprzedaje dziennie $180$ zapiekanek po $12$ zł. Zrobienie jednej kosztuje $4$ zł. Każda podwyżka ceny o $1$ zł to $10$ zapiekanek mniej. Jaka cena zapiekanki daje największy dzienny zysk i ile on wtedy wynosi?",
+   "solution": [
+    {
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $4$ zł. Tyle zostaje z jednej sztuki.",
+     "work": "$12+x-4=8+x$"
+    },
+    {
+     "explain": "Liczba zapiekanek zmienia się w drugą stronę: $x$ razy po $10$.",
+     "work": "$180-10x$"
+    },
+    {
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba zapiekanek.",
+     "work": "$Z(x)=(8+x)(180-10x)$"
+    },
+    {
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "work": "$x_1=-8$, $x_2=18$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "work": "$p=\\frac{-8+18}{2}=5$"
+    },
+    {
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "work": "$12+5=17$"
+    },
+    {
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "work": "$Z(5)=(8+5)\\cdot (180-10\\cdot 5)=1690$"
+    }
+   ],
+   "answer": "cena zapiekanki: $17$ zł; największy zysk: $1690$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 2,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=(8+x)(180-10x)$."
+    },
+    {
+     "points": 2,
+     "step": 4,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-8+18}{2}=5$."
+    },
+    {
+     "points": 3,
+     "step": 6,
+     "criterion": "Pełne, poprawne rozwiązanie: cena zapiekanki: $17$ zł; największy zysk: $1690$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Ile złotych zysku jest z jednej sztuki po $x$ zmianach?",
+     "explain": "Po $x$ zmianach cena wzrośnie $x$ razy po $1$ zł. Od ceny odejmujemy koszt $4$ zł. Tyle zostaje z jednej sztuki.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8-x$"
+      },
+      {
+       "text": "$8+2x$"
+      },
+      {
+       "text": "$180+x$"
+      },
+      {
+       "text": "$8+x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile będzie wtedy zapiekanek?",
+     "explain": "Liczba zapiekanek zmienia się w drugą stronę: $x$ razy po $10$.",
+     "step": 1,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$180+10x$"
+      },
+      {
+       "text": "$12-10x$"
+      },
+      {
+       "text": "$170-10x$"
+      },
+      {
+       "text": "$180-10x$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Cały zysk to zysk z jednej sztuki razy liczba zapiekanek.",
+     "step": 2,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=(8-x)(180-10x)$"
+      },
+      {
+       "text": "$Z(x)=(8+x)(180-10x)$"
+      },
+      {
+       "text": "$Z(x)=(8+x)(180+10x)$"
+      },
+      {
+       "text": "$Z(x)=(8+x)+(180-10x)$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Jaka jest większa z liczb $x$, dla których $Z(x)=0$?",
+     "explain": "Kiedy wynik to zero? Wtedy, gdy jeden z czynników jest zerem.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 18
+    },
+    {
+     "question": "Dla jakiej liczby $x$ zysk jest największy?",
+     "explain": "Wykres to parabola z ramionami w dół. Szczyt leży dokładnie w połowie między miejscami zerowymi.",
+     "step": 4,
+     "kind": "numeric",
+     "answer": 5
+    },
+    {
+     "question": "Jaka cena zapiekanki jest najlepsza (w złotych)?",
+     "explain": "Pytają o cenę. Wstawiamy $x=5$.",
+     "step": 5,
+     "kind": "numeric",
+     "answer": 17
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=5$ do wzoru.",
+     "step": 6,
+     "kind": "numeric",
+     "answer": 1690,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    5,
+    6
+   ],
+   "sketch": {
+    "alt": "Cena razy liczba",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "cena: 12 + x (koszt 4)",
+       "liczba: 180 − 10x",
+       "zysk = ? · ?"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "srodek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2025, zad. 31. Dane i treść zmienione."
+  },
+  {
+   "id": "b21",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Ogrodnik sprzedaje choinki. Przychód (w złotych) ze sprzedaży $x$ choinek opisuje wzór $P(x)=100x$, a koszt wzór $K(x)=x^2+20x+500$. Ile choinek daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=100x-(x^2+20x+500)=-x^2+80x-500$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-80}{-2}=40$"
+    },
+    {
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "work": "$Z(40)=-40^2+80\\cdot 40-500=1100$"
+    }
+   ],
+   "answer": "$40$ choinek; największy zysk: $1100$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=100x-(x^2+20x+500)=-x^2+80x-500$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-80}{-2}=40$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $40$ choinek; największy zysk: $1100$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-x^2+120x+500$"
+      },
+      {
+       "text": "$Z(x)=x^2+120x+500$"
+      },
+      {
+       "text": "$Z(x)=-x^2+80x-500$"
+      },
+      {
+       "text": "$Z(x)=x^2-80x+500$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile choinek trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1100,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b22",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Drukarnia robi albumy. Przychód (w złotych) ze sprzedaży $x$ albumów opisuje wzór $P(x)=130x$, a koszt wzór $K(x)=2x^2+10x+400$. Ile albumów daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=130x-(2x^2+10x+400)=-2x^2+120x-400$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "work": "$Z(30)=-2\\cdot 30^2+120\\cdot 30-400=1400$"
+    }
+   ],
+   "answer": "$30$ albumów; największy zysk: $1400$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=130x-(2x^2+10x+400)=-2x^2+120x-400$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ albumów; największy zysk: $1400$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-2x^2+140x+400$"
+      },
+      {
+       "text": "$Z(x)=2x^2+140x+400$"
+      },
+      {
+       "text": "$Z(x)=2x^2-120x+400$"
+      },
+      {
+       "text": "$Z(x)=-2x^2+120x-400$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile albumów trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1400,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b23",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Pasieka sprzedaje skrzynki miodu. Przychód (w złotych) ze sprzedaży $x$ skrzynek opisuje wzór $P(x)=210x$, a koszt wzór $K(x)=3x^2+30x+900$. Ile skrzynek daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=210x-(3x^2+30x+900)=-3x^2+180x-900$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-180}{-6}=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "work": "$Z(30)=-3\\cdot 30^2+180\\cdot 30-900=1800$"
+    }
+   ],
+   "answer": "$30$ skrzynek; największy zysk: $1800$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=210x-(3x^2+30x+900)=-3x^2+180x-900$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-180}{-6}=30$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ skrzynek; największy zysk: $1800$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-3x^2+240x+900$"
+      },
+      {
+       "text": "$Z(x)=3x^2+240x+900$"
+      },
+      {
+       "text": "$Z(x)=3x^2-180x+900$"
+      },
+      {
+       "text": "$Z(x)=-3x^2+180x-900$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile skrzynek trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1800,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b24",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Pracownia robi torby. Przychód (w złotych) ze sprzedaży $x$ toreb opisuje wzór $P(x)=85x$, a koszt wzór $K(x)=x^2+5x+600$. Ile wynosi największy zysk?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=85x-(x^2+5x+600)=-x^2+80x-600$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-80}{-2}=40$"
+    },
+    {
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "work": "$Z(40)=-40^2+80\\cdot 40-600=1000$"
+    }
+   ],
+   "answer": "największy zysk: $1000$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=85x-(x^2+5x+600)=-x^2+80x-600$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-80}{-2}=40$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: największy zysk: $1000$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-x^2+90x+600$"
+      },
+      {
+       "text": "$Z(x)=-x^2+80x-600$"
+      },
+      {
+       "text": "$Z(x)=x^2+90x+600$"
+      },
+      {
+       "text": "$Z(x)=x^2-80x+600$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile toreb trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1000,
+     "suffix": "zł"
+    }
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b25",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Rzemieślnik robi zegary. Przychód (w złotych) ze sprzedaży $x$ zegarów opisuje wzór $P(x)=248x$, a koszt wzór $K(x)=4x^2+8x+500$. Ile zegarów daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=248x-(4x^2+8x+500)=-4x^2+240x-500$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-240}{-8}=30$"
+    },
+    {
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "work": "$Z(30)=-4\\cdot 30^2+240\\cdot 30-500=3100$"
+    }
+   ],
+   "answer": "$30$ zegarów; największy zysk: $3100$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=248x-(4x^2+8x+500)=-4x^2+240x-500$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-240}{-8}=30$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $30$ zegarów; największy zysk: $3100$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-4x^2+240x-500$"
+      },
+      {
+       "text": "$Z(x)=-4x^2+256x+500$"
+      },
+      {
+       "text": "$Z(x)=4x^2+256x+500$"
+      },
+      {
+       "text": "$Z(x)=4x^2-240x+500$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile zegarów trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=30$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 3100,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b26",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 2,
+   "problem": "Zakład robi krzesełka dla dzieci. Przychód (w złotych) ze sprzedaży $x$ krzesełek opisuje wzór $P(x)=180x$, a koszt wzór $K(x)=2x^2+20x+800$. Można zrobić najwyżej $35$ krzesełek. Ile krzesełek daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=180x-(2x^2+20x+800)=-2x^2+160x-800$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-160}{-4}=40$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $35$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=35$"
+    },
+    {
+     "explain": "Wstawiamy $x=35$ do wzoru.",
+     "work": "$Z(35)=-2\\cdot 35^2+160\\cdot 35-800=2350$"
+    }
+   ],
+   "answer": "$35$ krzesełek; największy zysk: $2350$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=180x-(2x^2+20x+800)=-2x^2+160x-800$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-160}{-4}=40$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $x=35$."
+    },
+    {
+     "points": 4,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $35$ krzesełek; największy zysk: $2350$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-2x^2+200x+800$"
+      },
+      {
+       "text": "$Z(x)=2x^2+200x+800$"
+      },
+      {
+       "text": "$Z(x)=2x^2-160x+800$"
+      },
+      {
+       "text": "$Z(x)=-2x^2+160x-800$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile krzesełek trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $35$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 35
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=35$ do wzoru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 2350,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    2,
+    3
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b27",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 2,
+   "problem": "Firma składa hulajnogi. Przychód (w złotych) ze sprzedaży $x$ hulajnóg opisuje wzór $P(x)=330x$, a koszt wzór $K(x)=3x^2+30x+1000$. Można zrobić najwyżej $40$ hulajnóg. Ile hulajnóg daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=330x-(3x^2+30x+1000)=-3x^2+300x-1000$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-300}{-6}=50$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $40$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=40$"
+    },
+    {
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "work": "$Z(40)=-3\\cdot 40^2+300\\cdot 40-1000=6200$"
+    }
+   ],
+   "answer": "$40$ hulajnóg; największy zysk: $6200$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=330x-(3x^2+30x+1000)=-3x^2+300x-1000$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-300}{-6}=50$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $x=40$."
+    },
+    {
+     "points": 4,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $40$ hulajnóg; największy zysk: $6200$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-3x^2+360x+1000$"
+      },
+      {
+       "text": "$Z(x)=-3x^2+300x-1000$"
+      },
+      {
+       "text": "$Z(x)=3x^2+360x+1000$"
+      },
+      {
+       "text": "$Z(x)=3x^2-300x+1000$"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 50
+    },
+    {
+     "question": "Ile hulajnóg trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $40$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 40
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=40$ do wzoru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 6200,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    2,
+    3
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b28",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 2,
+   "problem": "Szwalnia szyje koce. Przychód (w złotych) ze sprzedaży $x$ koców opisuje wzór $P(x)=124x$, a koszt wzór $K(x)=2x^2+4x+300$. Można zrobić najwyżej $25$ koców. Ile koców daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=124x-(2x^2+4x+300)=-2x^2+120x-300$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $25$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "work": "$Z(25)=-2\\cdot 25^2+120\\cdot 25-300=1450$"
+    }
+   ],
+   "answer": "$25$ koców; największy zysk: $1450$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=124x-(2x^2+4x+300)=-2x^2+120x-300$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-120}{-4}=30$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $x=25$."
+    },
+    {
+     "points": 4,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$ koców; największy zysk: $1450$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-2x^2+128x+300$"
+      },
+      {
+       "text": "$Z(x)=2x^2+128x+300$"
+      },
+      {
+       "text": "$Z(x)=-2x^2+120x-300$"
+      },
+      {
+       "text": "$Z(x)=2x^2-120x+300$"
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile koców trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $25$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 1450,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    2,
+    3
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b29",
+   "type": "extended",
+   "points": 4,
+   "difficulty": 2,
+   "problem": "Stolarnia robi budki dla ptaków. Przychód (w złotych) ze sprzedaży $x$ budek opisuje wzór $P(x)=70x$, a koszt wzór $K(x)=x^2+10x+200$. Można zrobić najwyżej $25$ budek. Ile budek daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=70x-(x^2+10x+200)=-x^2+60x-200$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-60}{-2}=30$"
+    },
+    {
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $25$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "work": "$x=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "work": "$Z(25)=-25^2+60\\cdot 25-200=675$"
+    }
+   ],
+   "answer": "$25$ budek; największy zysk: $675$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=70x-(x^2+10x+200)=-x^2+60x-200$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-60}{-2}=30$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Poprawny kolejny etap: $x=25$."
+    },
+    {
+     "points": 4,
+     "step": 3,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$ budek; największy zysk: $675$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-x^2+60x-200$"
+      },
+      {
+       "text": "$Z(x)=-x^2+80x+200$"
+      },
+      {
+       "text": "$Z(x)=x^2+80x+200$"
+      },
+      {
+       "text": "$Z(x)=x^2-60x+200$"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Ile wynosi $p$, pierwsza liczba wierzchołka?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 30
+    },
+    {
+     "question": "Ile budek trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Tyle nie da się zrobić, bo najwyżej wolno $25$. Do szczytu cały czas idziemy pod górę, więc najlepiej wziąć największą dozwoloną liczbę.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "step": 3,
+     "kind": "numeric",
+     "answer": 675,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    2,
+    3
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek",
+    "przedzial"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  },
+  {
+   "id": "b30",
+   "type": "extended",
+   "points": 3,
+   "difficulty": 2,
+   "problem": "Zakład robi ramy do obrazów. Przychód (w złotych) ze sprzedaży $x$ ram opisuje wzór $P(x)=162x$, a koszt wzór $K(x)=3x^2+12x+350$. Można zrobić najwyżej $40$ ram. Ile ram daje największy zysk i ile on wynosi?",
+   "solution": [
+    {
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "work": "$Z(x)=162x-(3x^2+12x+350)=-3x^2+150x-350$"
+    },
+    {
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "work": "$p=\\frac{-b}{2a}=\\frac{-150}{-6}=25$"
+    },
+    {
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "work": "$Z(25)=-3\\cdot 25^2+150\\cdot 25-350=1525$"
+    }
+   ],
+   "answer": "$25$ ram; największy zysk: $1525$ zł",
+   "scoring": [
+    {
+     "points": 1,
+     "step": 0,
+     "criterion": "Poprawny pierwszy etap: $Z(x)=162x-(3x^2+12x+350)=-3x^2+150x-350$."
+    },
+    {
+     "points": 2,
+     "step": 1,
+     "criterion": "Poprawny kolejny etap: $p=\\frac{-b}{2a}=\\frac{-150}{-6}=25$."
+    },
+    {
+     "points": 3,
+     "step": 2,
+     "criterion": "Pełne, poprawne rozwiązanie: $25$ ram; największy zysk: $1525$ zł."
+    }
+   ],
+   "guided": [
+    {
+     "question": "Który wzór opisuje zysk?",
+     "explain": "Zysk to przychód minus koszt. Cały koszt bierzemy w nawias, bo minus zmienia każdy znak.",
+     "step": 0,
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z(x)=-3x^2+174x+350$"
+      },
+      {
+       "text": "$Z(x)=3x^2+174x+350$"
+      },
+      {
+       "text": "$Z(x)=3x^2-150x+350$"
+      },
+      {
+       "text": "$Z(x)=-3x^2+150x-350$"
+      }
+     ],
+     "answer": 3
+    },
+    {
+     "question": "Ile ram trzeba sprzedać, żeby zysk był największy?",
+     "explain": "Wykres to parabola z ramionami w dół, bo liczba przy $x^2$ jest ujemna. Szczyt jest w wierzchołku.",
+     "step": 1,
+     "kind": "numeric",
+     "answer": 25
+    },
+    {
+     "question": "Ile wynosi największy zysk (w złotych)?",
+     "explain": "Wstawiamy $x=25$ do wzoru.",
+     "step": 2,
+     "kind": "numeric",
+     "answer": 1525,
+     "suffix": "zł"
+    }
+   ],
+   "final": [
+    1,
+    2
+   ],
+   "sketch": {
+    "alt": "Zysk to różnica",
+    "panels": [
+     {
+      "type": "schemat",
+      "lines": [
+       "zysk = przychód − koszt",
+       "Z(x) = P(x) − K(x)",
+       "szukasz wierzchołka"
+      ]
+     }
+    ]
+   },
+   "formulas": [
+    "zysk",
+    "wierzcholek"
+   ],
+   "note": "Wzorowane na: matura sierpień 2023, zad. 33. Dane i treść zmienione."
+  }
+ ],
+ "bankDraw": 5,
+ "formulas": {
+  "przychod": {
+   "name": "Przychód",
+   "tex": "\\text{przychód}=\\text{cena}\\cdot\\text{liczba sztuk}",
+   "note": "ile kosztuje jedna rzecz razy ile rzeczy sprzedano"
+  },
+  "zysk": {
+   "name": "Zysk",
+   "tex": "\\text{zysk}=\\text{przychód}-\\text{koszt}",
+   "note": "koszt wpisuj w nawiasie, bo minus zmienia wszystkie znaki"
+  },
+  "srodek": {
+   "name": "Wierzchołek z miejsc zerowych",
+   "tex": "p=\\frac{x_1+x_2}{2}",
+   "note": "gdy wzór to dwa nawiasy razy siebie: znajdź oba miejsca zerowe i weź środek między nimi"
+  },
+  "wierzcholek": {
+   "name": "Pierwsza liczba wierzchołka (karta CKE)",
+   "tex": "p=\\frac{-b}{2a}",
+   "note": "mówi, **dla jakiego** $x$ jest najwięcej albo najmniej. $a$ stoi przy $x^2$, a $b$ przy $x$"
+  },
+  "przedzial": {
+   "name": "Gdy wierzchołka nie wolno wziąć",
+   "tex": "p\\notin[m,n]\\ \\Rightarrow\\ \\text{bierz bliższy koniec}",
+   "note": "sprawdź, jakie $x$ są dozwolone. Najlepsza jest dozwolona liczba, która leży najbliżej $p$"
+  }
+ }
+}
