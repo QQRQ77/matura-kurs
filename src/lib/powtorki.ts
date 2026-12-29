@@ -8,6 +8,7 @@
 
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { czyFiszka, rozbierzIdPowtorki } from "./idPowtorki";
 import { zwinHistorie } from "./postepy";
 import { supabasePrzegladarka } from "./supabase/klient";
 
@@ -15,9 +16,10 @@ type KartaZapis = Omit<Card, "due" | "last_review"> & { due: string; last_review
 
 /**
  * Jedna ocena w historii: data (ISO), ocena FSRS (1 nie umiem, 2 trudne, 3 dobrze) i wynik 0–1.
+ * p = 1: ocena elementu, którego termin powtórki już minął (do dziennego limitu powtórek).
  * r = 0 to archiwum starszych ocen (gdy historia się zapełni): x = zdobyte w nich XP, s = dni nauki (zob. postepy.ts).
  */
-export type OcenaZapis = { d: string; r: number; w: number; x?: number; s?: string[] };
+export type OcenaZapis = { d: string; r: number; w: number; x?: number; s?: string[]; p?: 1 };
 
 /** Element w systemie powtórek. */
 export type Wpis = {
@@ -65,6 +67,16 @@ const doZapisu = (c: Card): KartaZapis => ({ ...c, due: c.due.toISOString(), las
 const zZapisu = (k: KartaZapis): Card => ({ ...k, due: new Date(k.due), last_review: k.last_review ? new Date(k.last_review) : undefined });
 
 export const termin = (w: Wpis) => new Date(w.k.due);
+
+/**
+ * Pytanie z quizu, na które uczeń nigdy nie odpowiedział źle, nie wraca do powtórek
+ * (quiz sprawdza zrozumienie w trakcie lekcji; do powtórek trafiają tylko pomyłki).
+ */
+export function pozaPowtorkami(id: string, w: Wpis) {
+  if (rozbierzIdPowtorki(id)?.rodzaj !== "q") return false;
+  const oceny = w.h.filter((o) => o.r > 0);
+  return oceny.length > 0 && oceny.every((o) => o.r === Rating.Good);
+}
 /** Karta „opanowana”: następna powtórka za co najmniej 3 tygodnie. */
 export const opanowany = (w: Wpis) => w.k.state === State.Review && w.k.scheduled_days >= 21;
 
@@ -167,13 +179,18 @@ function nowyWpis(id: string, stary: Wpis | undefined, wynik: number, token: str
   }
   const w = Math.max(0, Math.min(1, wynik));
   const r = ocenaZWyniku(w);
-  const karta = harmonogram.next(baza, teraz, r).card;
+  // Zadanie (z lekcji, sprawdzianu, arkusza) zrobione dobrze za pierwszym razem wraca dopiero po ok. 10 dniach
+  // (FSRS „łatwe”), a nie po 2 – inaczej uczeń robiący kilka lekcji dziennie ma setki powtórek.
+  const rodzaj = rozbierzIdPowtorki(id)?.rodzaj;
+  const latwe = r === Rating.Good && baza.state === State.New && (rodzaj === "z" || rodzaj === "b");
+  const karta = harmonogram.next(baza, teraz, latwe ? Rating.Easy : r).card;
+  const powtorka = Boolean(poprzednia && new Date(poprzednia.due).getTime() <= koniecDnia(teraz).getTime());
   return {
     k: doZapisu(karta),
     z: teraz.toISOString(),
     p: poprzednia,
     t: token,
-    h: zwinHistorie(id, [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100 }], HISTORIA),
+    h: zwinHistorie(id, [...historia, { d: teraz.toISOString(), r, w: Math.round(w * 100) / 100, ...(powtorka ? { p: 1 as const } : {}) }], HISTORIA),
     u: stary?.u ?? stary?.h[0]?.d ?? teraz.toISOString(),
   };
 }
@@ -207,11 +224,50 @@ export function koniecDnia(d: Date) {
   return k;
 }
 
-/** Elementy do powtórki dziś (termin przed końcem dnia), najpierw najbardziej zaległe. */
+/** Najwięcej tyle różnych zadań do powtórki dziennie; reszta zaległych czeka na kolejne dni (najpierw najstarsze). */
+export const LIMIT_POWTOREK_DZIENNIE = 60;
+
+const poczatekDnia = (d: Date) => {
+  const p = new Date(d);
+  p.setHours(0, 0, 0, 0);
+  return p.getTime();
+};
+
+/**
+ * Zadania (bez fiszek teorii) z terminem do końca dnia, podzielone dziennym limitem:
+ * `dzis` – do zrobienia dziś (najpierw zadania z błędem z ostatnich minut, potem najbardziej zaległe),
+ * `odlozone` – zaległe ponad limit, przechodzą na kolejne dni.
+ * Zadania już dziś powtarzane (np. z błędem w pierwszej rundzie) nie zajmują nowego miejsca w limicie.
+ */
+export function zadaniaNaDzis(stan: StanPowtorek, teraz: Date) {
+  const granica = koniecDnia(teraz).getTime();
+  const od = poczatekDnia(teraz);
+  const dzisPowtarzane = (w: Wpis) => w.h.some((o) => o.p && new Date(o.d).getTime() >= od);
+  const wpisy = Object.entries(stan.karty).filter(([id, w]) => !czyFiszka(id) && !pozaPowtorkami(id, w));
+  const ileDzis = wpisy.filter(([, w]) => dzisPowtarzane(w)).length;
+  const terminowe = wpisy
+    .filter(([, w]) => termin(w).getTime() <= granica)
+    .sort((a, b) => Number(a[1].k.state === State.Review) - Number(b[1].k.state === State.Review) || termin(a[1]).getTime() - termin(b[1]).getTime());
+  let wolne = Math.max(0, LIMIT_POWTOREK_DZIENNIE - ileDzis);
+  const dzis: string[] = [];
+  const odlozone: string[] = [];
+  for (const [id, w] of terminowe) {
+    if (dzisPowtarzane(w)) dzis.push(id);
+    else if (wolne > 0) {
+      dzis.push(id);
+      wolne--;
+    } else odlozone.push(id);
+  }
+  dzis.sort((a, b) => termin(stan.karty[a]).getTime() - termin(stan.karty[b]).getTime());
+  return { dzis, odlozone, zrobione: ileDzis };
+}
+
+/** Elementy do powtórki dziś (termin przed końcem dnia, zadania w dziennym limicie), najpierw najbardziej zaległe. */
 export function doPowtorkiDzis(stan: StanPowtorek, teraz: Date, filtr?: (id: string) => boolean) {
   const granica = koniecDnia(teraz).getTime();
+  const zadania = new Set(zadaniaNaDzis(stan, teraz).dzis);
   return Object.entries(stan.karty)
-    .filter(([id, w]) => termin(w).getTime() <= granica && (!filtr || filtr(id)))
+    .filter(([id, w]) => (czyFiszka(id) ? termin(w).getTime() <= granica : zadania.has(id)) && (!filtr || filtr(id)))
     .sort((a, b) => termin(a[1]).getTime() - termin(b[1]).getTime())
     .map(([id]) => id);
 }

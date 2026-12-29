@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { rozbierzIdPowtorki } from "@/lib/idPowtorki";
 import { xpOstatniejOceny } from "@/lib/postepy";
-import { dataKrotko, doPowtorkiDzis, kiedy, teoriaNaDzis, termin, useStanPowtorek, type StanPowtorek } from "@/lib/powtorki";
+import { dataKrotko, doPowtorkiDzis, kiedy, LIMIT_POWTOREK_DZIENNIE, pozaPowtorkami, teoriaNaDzis, termin, useStanPowtorek, zadaniaNaDzis, type StanPowtorek } from "@/lib/powtorki";
 
 type Element = { id: string; widok: ReactNode };
 type InnaLekcja = { id: string; tytul: string };
@@ -38,7 +38,8 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
   // Ekran startowy: ile jest na dziś i kiedy kolejne.
   if (!sesja) {
     const naDzis = kolejkaDzis(stan, ids, teoria);
-    const wSystemie = elementy.filter((e) => stan.karty[e.id]);
+    const wSystemie = elementy.filter((e) => stan.karty[e.id] && !pozaPowtorkami(e.id, stan.karty[e.id]));
+    const odlozone = teoria ? 0 : zadaniaNaDzis(stan, new Date()).odlozone.filter((id) => ids.has(id)).length;
     const nastepny = wSystemie.map((e) => termin(stan.karty[e.id])).sort((a, b) => a.getTime() - b.getTime())[0];
     return (
       <div className="rounded-xl border-2 border-indigo-200 bg-white p-6">
@@ -49,7 +50,9 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
           {teoria
             ? <>W powtórkach jest {wSystemie.length} z {elementy.length} pytań z teorii. Nowe pytania dochodzą z lekcji, które już zaczynasz (do 15 dziennie).</>
             : <>W powtórkach z tej lekcji jest {wSystemie.length} z {elementy.length} pytań i zadań.</>}
-          {naDzis.length === 0 && nastepny && <> Następna powtórka: <b>{kiedy(nastepny, new Date())}</b> ({dataKrotko(nastepny)}).</>}
+          {odlozone > 0
+            ? <> Jeszcze {odlozone} zaległych przejdzie na kolejne dni, bo zadań do powtórki jest najwyżej {LIMIT_POWTOREK_DZIENNIE} dziennie.</>
+            : naDzis.length === 0 && nastepny && <> Następna powtórka: <b>{kiedy(nastepny, new Date())}</b> ({dataKrotko(nastepny)}).</>}
         </p>
         {naDzis.length > 0 ? (
           <button type="button" onClick={() => zacznij(1)} className="mt-4 rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800">
