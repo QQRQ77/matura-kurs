@@ -105,6 +105,94 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
   );
 }
 
+/** Przyciski P i F przy zdaniach. `oceny` (po sprawdzeniu) koloruje wybór i blokuje zmiany. */
+export function WyborPF({ zdania, wybor, onWybor, sprawdzone = false }: { zdania: { tresc: ReactNode; prawda?: boolean }[]; wybor: (boolean | undefined)[]; onWybor?: (i: number, v: boolean) => void; sprawdzone?: boolean }) {
+  return (
+    <div className="space-y-2">
+      {zdania.map((z, i) => (
+        <div key={i} role="group" aria-label={`Zdanie ${i + 1}`} className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2">
+          <span data-pole={`statements[${i}].text`} className="min-w-0 flex-1">{z.tresc}</span>
+          {[true, false].map((v) => {
+            const wybrane = wybor[i] === v;
+            const styl = sprawdzone && v === z.prawda ? "border-emerald-500 bg-emerald-50"
+              : sprawdzone && wybrane ? "border-rose-500 bg-rose-50"
+              : wybrane ? "border-indigo-700 bg-indigo-700 text-white" : "border-slate-300 bg-white hover:border-indigo-400";
+            return (
+              <button key={String(v)} type="button" disabled={sprawdzone} aria-pressed={wybrane} aria-label={v ? "Prawda" : "Fałsz"} onClick={() => onWybor?.(i, v)}
+                className={`h-10 w-10 shrink-0 rounded-lg border-2 font-bold ${styl}`}>{v ? "P" : "F"}</button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Wybór dwóch odpowiedzi z A–F. Trzeci wybór zdejmuje najstarszy. */
+export function WyborDwoch({ opcje, wybor, onWybor, poprawne }: { opcje: Record<string, ReactNode>; wybor: string[]; onWybor?: (w: string[]) => void; poprawne?: string[] }) {
+  return (
+    <div className="grid gap-2 sm:grid-cols-2">
+      {Object.keys(opcje).map((l) => {
+        const wybrane = wybor.includes(l);
+        const styl = poprawne?.includes(l) ? "border-emerald-500 bg-emerald-50"
+          : poprawne && wybrane ? "border-rose-500 bg-rose-50"
+          : poprawne ? "border-slate-200 opacity-60"
+          : wybrane ? "border-indigo-700 bg-indigo-50" : "border-slate-300 bg-white hover:border-indigo-400";
+        return (
+          <button key={l} data-pole={`options.${l}`} type="button" disabled={Boolean(poprawne)} aria-pressed={wybrane}
+            onClick={() => onWybor?.(wybrane ? wybor.filter((x) => x !== l) : [...wybor, l].slice(-2))}
+            className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold ${wybrane && !poprawne ? "bg-indigo-700 text-white" : "bg-slate-100"}`}>{l}</span>
+            <span className="min-w-0 flex-1">{opcje[l]}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Zadanie „prawda czy fałsz”. Punkt jest za wszystkie zdania razem. */
+export function PrawdaFalsz(props: Meta & { tresc: ReactNode; zdania: { tresc: ReactNode; prawda: boolean }[]; wyjasnienie: ReactNode }) {
+  const [wybor, setWybor] = useState<(boolean | undefined)[]>(() => props.zdania.map(() => undefined));
+  const [sprawdzone, setSprawdzone] = useState(false);
+  const { ocen, wpis } = useOcena(props.idPowtorki);
+  const dobrze = props.zdania.every((z, i) => wybor[i] === z.prawda);
+  return (
+    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
+      <WyborPF zdania={props.zdania} wybor={wybor} sprawdzone={sprawdzone} onWybor={(i, v) => setWybor((w) => w.map((x, k) => (k === i ? v : x)))} />
+      {!sprawdzone && (
+        <button type="button" disabled={wybor.includes(undefined)} onClick={() => { setSprawdzone(true); ocen(dobrze ? 1 : 0); }}
+          className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-50">Sprawdź</button>
+      )}
+      {sprawdzone && (
+        <Informacja dobrze={dobrze} tytul={dobrze ? "Dobrze!" : "Niestety nie. Punkt jest za wszystkie zdania razem."}
+          onReset={() => { setSprawdzone(false); setWybor(props.zdania.map(() => undefined)); }}>{props.wyjasnienie}</Informacja>
+      )}
+    </Ramka>
+  );
+}
+
+/** Zadanie „wybierz dwie odpowiedzi z sześciu”. */
+export function DwieOdpowiedzi(props: Meta & { tresc: ReactNode; opcje: Record<string, ReactNode>; poprawne: string[]; wyjasnienie: ReactNode }) {
+  const [wybor, setWybor] = useState<string[]>([]);
+  const [sprawdzone, setSprawdzone] = useState(false);
+  const { ocen, wpis } = useOcena(props.idPowtorki);
+  const trafione = wybor.filter((l) => props.poprawne.includes(l)).length;
+  return (
+    <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
+      <WyborDwoch opcje={props.opcje} wybor={wybor} onWybor={setWybor} poprawne={sprawdzone ? props.poprawne : undefined} />
+      {!sprawdzone && (
+        <button type="button" disabled={wybor.length < 2} onClick={() => { setSprawdzone(true); ocen(trafione / 2); }}
+          className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-50">Sprawdź</button>
+      )}
+      {sprawdzone && (
+        <Informacja dobrze={trafione === 2} tytul={trafione === 2 ? "Dobrze!" : `Poprawne odpowiedzi to ${props.poprawne.join(" i ")}. Trafione: ${trafione} z 2.`}
+          onReset={() => { setSprawdzone(false); setWybor([]); }}>{props.wyjasnienie}</Informacja>
+      )}
+    </Ramka>
+  );
+}
+
 /** Zadanie z odpowiedzią liczbową (akceptuje przecinek i kropkę). */
 export function Liczbowe(props: Meta & { tresc: ReactNode; odpowiedz: number; tolerancja?: number; odpowiedzTex: ReactNode; wyjasnienie: ReactNode }) {
   const [wpis, setWpis] = useState("");

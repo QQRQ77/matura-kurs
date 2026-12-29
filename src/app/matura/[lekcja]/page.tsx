@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArkuszWidok from "@/components/arkusz/ArkuszWidok";
 import LekcjaWidok from "@/components/LekcjaWidok";
 import { krokLekcji, lekcjeSciezki, slugLekcji, znajdzLekcjeSciezki } from "@/lib/kurs";
 
@@ -31,9 +32,14 @@ export default async function LekcjaSciezkiPage(props: PageProps<"/matura/[lekcj
         Ścieżka maturalna{krok?.etap && ` · etap ${krok.etap}`}
       </p>
       <h1 data-pole="title" className="text-3xl font-bold">{lekcja.title}</h1>
-      <p className="mt-1 text-sm text-slate-500">ok. {lekcja.estimatedMinutes} min</p>
+      <p className="mt-1 text-sm text-slate-500">{lekcja.arkusz ? `${lekcja.arkusz.minuty} minut · ${lekcja.arkusz.punkty} punktów · zadania własne w stylu CKE` : `ok. ${lekcja.estimatedMinutes} min`}</p>
 
-      <LekcjaWidok lekcja={lekcja} />
+      {lekcja.arkusz ? (
+        <>
+          {lekcja.examContext && <p data-pole="examContext" className="mt-3 text-slate-700">{lekcja.examContext}</p>}
+          <ArkuszWidok lekcja={lekcja} />
+        </>
+      ) : <LekcjaWidok lekcja={lekcja} />}
 
       {lekcja.bank && lekcja.bank.length > 0 && (
         <div className="mt-12 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-6">

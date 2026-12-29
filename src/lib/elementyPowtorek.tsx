@@ -53,7 +53,7 @@ export function elementyPowtorek(l: Lekcja): ElementPowtorki[] {
   );
   const zadania = l.exercises.map((z, i) => ({
     id: idPowtorki(l.id, "z", z.id),
-    widok: <ZadanieWidok z={z} numer={i + 1} katalog={l.formulas} lekcjaId={l.id} etykieta={`Zadanie ${i + 1} z lekcji`} />,
+    widok: <ZadanieWidok z={z} numer={i + 1} katalog={l.formulas} lekcjaId={l.id} etykieta={l.arkusz ? `Zadanie z arkusza ${l.arkusz.numer}` : `Zadanie ${i + 1} z lekcji`} />,
   }));
   const bank = zadaniaBazy([l]).map(({ meta, tresc, wynik, etapy, kroki, odpowiedz, kryteria }) => ({
     id: meta.idPowtorki!,

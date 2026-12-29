@@ -215,7 +215,7 @@ export const sciezka: KrokSciezki[] = [
   { numer: 9, tytul: "Trygonometria i planimetria", opis: "sin, cos i tg w trójkącie prostokątnym, Pitagoras, pola figur i podobieństwo.", godziny: 12, etap: "B", punkty: 3, dzialy: ["trygonometria", "planimetria"], lekcje: ["matura-planimetria-trojkaty", "matura-trygonometria-trojkat", "matura-trygonometria-wzory", "matura-trygonometria-pole-cosinusy", "matura-planimetria-czworokaty", "matura-planimetria-podobienstwo"] },
   { numer: 10, tytul: "Bryły", opis: "Graniastosłupy, ostrosłupy, walec, stożek i kula: pola, objętości i kąty.", godziny: 8, etap: "B", punkty: 2, dzialy: ["stereometria"], lekcje: ["matura-graniastoslupy", "matura-ostroslupy", "matura-bryly-obrotowe"] },
   { numer: 11, tytul: "Optymalizacja i dowód: pierwszy krok", opis: "Jak zacząć zadanie optymalizacyjne i dowód, żeby zdobyć punkt za start.", godziny: 4, etap: "C", punkty: 1.5, dzialy: ["optymalizacja", "wyrazenia-algebraiczne", "liczby"], lekcje: ["matura-dowod-podzielnosci", "matura-optymalizacja"] },
-  { numer: 12, tytul: "Arkusze i strategia", opis: "Pełne arkusze CKE na czas, analiza błędów i kolejność rozwiązywania.", godziny: 14, dzialy: [], lekcje: [] },
+  { numer: 12, tytul: "Arkusze i strategia", opis: "Jak rozwiązać cały arkusz i nie stracić punktów, a potem trzy pełne arkusze na czas z analizą błędów.", godziny: 14, dzialy: [], lekcje: ["matura-strategia", "matura-arkusz-1", "matura-arkusz-2", "matura-arkusz-3"] },
 ];
 
 /** Ile elementów lekcji trafia do powtórek i liczy się do opanowania: pytania quizów, zadania i zadania sprawdzianu. */
