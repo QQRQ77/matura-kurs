@@ -60,6 +60,10 @@ Strona `/powtorki` pokazuje, co jest do powtórki dziś, a `/powtorki/<id lekcji
   zrobionych samodzielnie lub punktów z samooceny (100% = Good, ≥ 50% = Hard, mniej = Again).
 - Zapis: zawsze w `localStorage` (`matura-powtorki`), a u zalogowanych także w tabeli `powtorki` w Supabase
   (łączone przy każdym wczytaniu strony, wygrywa nowsza wersja karty).
+- Żeby powtórek nie było setek dziennie: pytanie quizu, na które uczeń nigdy nie odpowiedział źle, nie wraca (`pozaPowtorkami`);
+  zadanie (`z`, `b`) dobrze za pierwszym razem dostaje ocenę FSRS „Easy” (pierwsza powtórka po ok. tygodniu zamiast po 2 dniach);
+  zadań do powtórki jest najwyżej `LIMIT_POWTOREK_DZIENNIE` = 60 dziennie (najpierw pomyłki z ostatnich minut, potem
+  najbardziej zaległe; reszta przechodzi na kolejne dni). Fiszki teorii mają osobny limit nowych.
 - Quizy z teorii (`/powtorki/teoria`), pytania ABCD oceniane automatycznie: „Który wzór to…?” z katalogów `formulas` lekcji
   (ten sam wzór w kilku lekcjach = jedno pytanie, błędne odpowiedzi = inne wzory z tych samych lekcji) oraz ręczne
   pytania o pojęcia, pułapki i dział karty wzorów CKE w `src/content/fiszki.ts` (`dobra` + trzy `zle`).

@@ -26,10 +26,11 @@ export default function PowtorkiPage() {
     <div>
       <h1 className="text-3xl font-bold">Powtórki</h1>
       <p className="mt-2 text-slate-600">
-        Każde pytanie z quizu, zadanie z lekcji i zadanie ze sprawdzianu, które rozwiążesz, trafia tutaj z oceną. Do tego dochodzą
-        quizy z teorii (wzory, pojęcia, pułapki) z lekcji, które zaczynasz. System wylicza, kiedy
+        Każde zadanie z lekcji i zadanie ze sprawdzianu, które rozwiążesz, trafia tutaj z oceną, a z quizów te pytania, w których
+        się pomylisz. Do tego dochodzą quizy z teorii (wzory, pojęcia, pułapki) z lekcji, które zaczynasz. System wylicza, kiedy
         zaczniesz je zapominać, i wtedy daje Ci je do powtórki: źle rozwiązane wracają po kilku minutach i następnego dnia, dobrze
-        rozwiązane coraz rzadziej (po 2 dniach, tygodniu, miesiącu…). Wystarczy codziennie zrobić to, co jest na dziś.
+        rozwiązane coraz rzadziej (pierwszy raz po ok. tygodniu, potem po miesiącu…). Zadań jest najwyżej 60 dziennie, a reszta
+        zaległych czeka na kolejne dni. Wystarczy codziennie zrobić to, co jest na dziś.
       </p>
       <Suspense>
         <InfoKonta />
@@ -37,7 +38,7 @@ export default function PowtorkiPage() {
       <details className="mt-3 text-sm text-slate-600">
         <summary className="cursor-pointer font-medium text-indigo-700">Jak oceniamy zadania?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-6">
-          <li>Zadanie zamknięte, liczbowe i pytanie z quizu: liczy się pierwsza odpowiedź. Dobra = „dobrze”, zła = „nie umiem”.</li>
+          <li>Zadanie zamknięte, liczbowe i pytanie z quizu: liczy się pierwsza odpowiedź. Dobra = „dobrze”, zła = „nie umiem”. Pytanie z quizu bez pomyłki nie wraca do powtórek.</li>
           <li>Zadanie otwarte i zadanie ze sprawdzianu: dobry wynik końcowy za pierwszym razem = „dobrze”. Po rozwiązaniu krok po kroku: co najmniej połowa kroków zrobiona samodzielnie = „trudne”, mniej = „nie umiem”. Możesz to zmienić, gdy przyznasz sobie punkty wg kryteriów.</li>
           <li>Quiz z teorii: wybierasz jedną z czterech odpowiedzi. Dobra = „dobrze”, zła = „nie umiem”, a po odpowiedzi widzisz wyjaśnienie.</li>
           <li>Terminy liczy algorytm FSRS (następca algorytmu SuperMemo, używany m.in. w Anki), tak żeby zadanie wracało, gdy szansa, że je pamiętasz, spada do około 90%.</li>

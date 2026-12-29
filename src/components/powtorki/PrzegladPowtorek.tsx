@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { czyFiszka, rozbierzIdPowtorki } from "@/lib/idPowtorki";
-import { koniecDnia, NOWE_FISZKI_DZIENNIE, opanowany, teoriaNaDzis, termin, useStanPowtorek } from "@/lib/powtorki";
+import { koniecDnia, LIMIT_POWTOREK_DZIENNIE, NOWE_FISZKI_DZIENNIE, opanowany, pozaPowtorkami, teoriaNaDzis, termin, useStanPowtorek, zadaniaNaDzis, type Wpis } from "@/lib/powtorki";
 import { naDzis as policzNaDzis, useMinuta } from "./LicznikPowtorek";
 
 type Lekcja = { id: string; tytul: string; sciezka: boolean; dzial: string; href: string; ile: number };
@@ -17,7 +17,7 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
   const teraz = new Date(minuta * 60_000);
 
   const idsFiszek = new Set(fiszki.map((f) => f.id));
-  const wpisy = Object.entries(stan.karty).filter(([id]) => !czyFiszka(id) && lekcje.some((l) => l.id === rozbierzIdPowtorki(id)?.lekcja));
+  const wpisy = Object.entries(stan.karty).filter(([id, w]) => !czyFiszka(id) && !pozaPowtorkami(id, w) && lekcje.some((l) => l.id === rozbierzIdPowtorki(id)?.lekcja));
   const wpisyTeorii = Object.entries(stan.karty).filter(([id]) => idsFiszek.has(id));
   if (wpisy.length === 0)
     return (
@@ -39,16 +39,26 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
     d.setDate(d.getDate() + i);
     return koniecDnia(d).getTime();
   };
-  const plan = Array.from({ length: DNI }, (_, i) => {
+  // Plan: zaległe ponad dzienny limit przechodzą na kolejne dni.
+  const { odlozone } = zadaniaNaDzis(stan, teraz);
+  const plan: { etykieta: string; ile: number }[] = [];
+  for (let i = 0, przeniesione = odlozone.length; i < DNI; i++) {
     const od = i === 0 ? -Infinity : dzienKonca(i - 1);
     const doo = dzienKonca(i);
     const d = new Date(teraz);
     d.setDate(d.getDate() + i);
-    return {
+    const wDniu = ([, w]: [string, Wpis]) => termin(w).getTime() > od && termin(w).getTime() <= doo;
+    let zadania = naDzis.length;
+    if (i > 0) {
+      const razem = wpisy.filter(wDniu).length + przeniesione;
+      zadania = Math.min(LIMIT_POWTOREK_DZIENNIE, razem);
+      przeniesione = razem - zadania;
+    }
+    plan.push({
       etykieta: i === 0 ? "dziś" : i === 1 ? "jutro" : d.toLocaleDateString("pl-PL", { weekday: "short" }),
-      ile: [...wpisy, ...wpisyTeorii].filter(([, w]) => termin(w).getTime() > od && termin(w).getTime() <= doo).length,
-    };
-  });
+      ile: zadania + (i === 0 ? dzis.teoria.length : wpisyTeorii.filter(wDniu).length),
+    });
+  }
   const maks = Math.max(1, ...plan.map((p) => p.ile));
   const opanowane = [...wpisy, ...wpisyTeorii].filter(([, w]) => opanowany(w)).length;
 
@@ -68,6 +78,11 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
           <p className="text-sm font-semibold">Na dziś</p>
           <p className="text-3xl font-bold">{naDzis.length + dzis.teoria.length}</p>
           <p className="text-xs">zadania: {naDzis.length} · teoria: {dzis.teoria.length}</p>
+          {odlozone.length > 0 && (
+            <p className="mt-1 text-xs">
+              Zadań jest najwyżej {LIMIT_POWTOREK_DZIENNIE} dziennie. Pozostałe zaległe ({odlozone.length}) poczekają na następne dni, najpierw najstarsze.
+            </p>
+          )}
         </div>
         <div className="rounded-xl bg-indigo-50 p-4 text-indigo-900">
           <p className="text-sm font-semibold">W powtórkach</p>
