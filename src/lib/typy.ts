@@ -114,18 +114,22 @@ export type Panel = {
   ciag?: { wyrazy: string[]; skoki?: string[]; podpisy?: string[] };
   /**
    * Panel „figura” (płaska figura z punktów): `pkt` = współrzędne nazwanych punktów, `pole` = wierzchołki wypełnionego wielokąta,
-   * `boki` = kolorowe odcinki z podpisem na zewnątrz (`strona: -1` = po drugiej stronie), `katy` = kąt w punkcie `w` od ramienia `od` do `do`,
+   * `boki` = kolorowe odcinki z podpisem na zewnątrz (`strona: -1` = po drugiej stronie, `gdzie` = miejsce podpisu na odcinku od 0 do 1, domyślnie w połowie), `katy` = kąt w punkcie `w` od ramienia `od` do `do`,
    * `nazwy` = które punkty podpisać, `osie` = układ współrzędnych, `okrag` = górny półokrąg.
+   * `kola` = całe okręgi (środek i promień), `wycinki` = wycinek koła od punktu `od` do `do` przeciwnie do ruchu wskazówek zegara
+   * (`luk` = tylko pogrubiony łuk), `duzy` w kącie = kąt większy niż 180°.
    */
   figura?: {
     pkt: Record<string, number[]>;
     pole?: string[];
-    boki?: { od: string; do: string; label?: string; color?: string; dash?: boolean; strona?: number }[];
-    katy?: { w: string; od: string; do: string; label?: string; prosty?: boolean; color?: string }[];
+    boki?: { od: string; do: string; label?: string; color?: string; dash?: boolean; strona?: number; gdzie?: number }[];
+    katy?: { w: string; od: string; do: string; label?: string; prosty?: boolean; duzy?: boolean; color?: string }[];
     nazwy?: string[];
     punkty?: { p: string; label?: string; color?: string }[];
     osie?: { x: number[]; y: number[]; bezLiczb?: boolean };
     okrag?: { s: string; r: number };
+    kola?: { s: string; r: number; color?: string; dash?: boolean; pelne?: boolean }[];
+    wycinki?: { s: string; od: string; do: string; color?: string; luk?: boolean }[];
   };
   /** Panele „liczby” i „ciag”: numery (od 0) wyróżnionych karteczek; w „liczby” same liczby są w `lines`. */
   wyroznione?: number[];
