@@ -99,6 +99,38 @@ export function xpWedlugDni(stan: StanPowtorek) {
   return dni;
 }
 
+export type WynikDnia = { dobrze: number; razem: number };
+export type StatystykaDnia = { zadania: WynikDnia; quizy: WynikDnia; teoria: WynikDnia };
+
+/**
+ * Ile elementów uczeń rozwiązał w poszczególnych dniach i ile z nich poprawnie za pierwszym razem.
+ * Każdy element liczy się raz dziennie: decyduje jego pierwsza ocena danego dnia (jak w XP),
+ * więc poprawienie błędu w kolejnej rundzie tego samego dnia nie zmienia wyniku.
+ * Dni z archiwum (zwinięte stare oceny) pomijamy, bo nie ma w nich wyników.
+ */
+export function pierwszeProbyWedlugDni(stan: StanPowtorek) {
+  const dni = new Map<string, StatystykaDnia>();
+  for (const [id, w] of Object.entries(stan.karty)) {
+    const rodzaj = rodzajZId(id);
+    const grupa = rodzaj === "q" ? "quizy" : rodzaj === "f" || rodzaj === "t" ? "teoria" : "zadania";
+    const byly = new Set<string>();
+    for (const o of w.h) {
+      if (czyArchiwum(o)) {
+        for (const d of o.s ?? []) byly.add(d);
+        continue;
+      }
+      const d = dzienISO(o.d);
+      if (byly.has(d)) continue;
+      byly.add(d);
+      const s = dni.get(d) ?? { zadania: { dobrze: 0, razem: 0 }, quizy: { dobrze: 0, razem: 0 }, teoria: { dobrze: 0, razem: 0 } };
+      s[grupa].razem++;
+      if (o.w >= 0.999) s[grupa].dobrze++;
+      dni.set(d, s);
+    }
+  }
+  return dni;
+}
+
 const dodajDni = (d: Date, n: number) => {
   const k = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   return k;
