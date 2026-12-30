@@ -2,6 +2,7 @@
 import { fiszkiReczne, type FiszkaReczna } from "@/content/fiszki";
 import { lekcje } from "@/content/lekcje";
 import { idPowtorki } from "./idPowtorki";
+import { potasuj } from "./losowanie";
 
 type FiszkaWzoru = { id: string; lekcje: string[]; temat: string; rodzaj: "wzor"; nazwa: string; tex: string; note?: string;
   /** odpowiedzi ABCD (wzory w LaTeX-u) i indeks dobrej */
@@ -61,25 +62,6 @@ function przeplec(fiszki: Fiszka[]): Fiszka[] {
       }
       return wynik;
     });
-}
-
-/** Liczba z tekstu (FNV-1a) – do losowania na stałe. */
-function skrot(t: string) {
-  let h = 2166136261;
-  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
-/** Tasowanie zawsze takie samo dla tego samego klucza (kolejność odpowiedzi nie zmienia się między wizytami). */
-export function potasuj<T>(t: T[], klucz: string): T[] {
-  const a = [...t];
-  let x = skrot(klucz) || 1;
-  for (let i = a.length - 1; i > 0; i--) {
-    x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
-    const j = x % (i + 1);
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /** Lista dla przeglądarki: tylko id i lekcje (żeby policzyć, które fiszki są już dostępne). */

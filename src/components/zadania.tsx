@@ -5,9 +5,9 @@ import Prowadzone, { klawiatura, liczba, pasuje, type EtapWidok } from "./Prowad
 import WynikKoncowy, { type PytanieWyniku } from "./WynikKoncowy";
 import { PrzyciskRysunku, PrzyciskWzorow, RamkaRysunku, RamkaWzorow } from "./PokazRysunek";
 import TerminPowtorki from "./powtorki/TerminPowtorki";
+import { LITERY } from "@/lib/losowanie";
+import { useLosowaKolejnosc } from "@/lib/useLosowaKolejnosc";
 import { useOcena, type Wpis } from "@/lib/powtorki";
-
-const LITERY = ["A", "B", "C", "D"] as const;
 
 function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: ReactNode; children: ReactNode; wpis?: Wpis | null }) {
   const [rysunek, setRysunek] = useState(false);
@@ -77,11 +77,14 @@ function Naglowek({ numer, punkty, trudnosc, uwaga, etykieta }: Meta) {
 export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string, ReactNode>; poprawna: string; wyjasnienie: ReactNode }) {
   const [wybrana, setWybrana] = useState<string | null>(null);
   const { ocen, wpis } = useOcena(props.idPowtorki);
+  const klucze = Object.keys(props.opcje);
+  const { kolejnosc, przetasuj } = useLosowaKolejnosc(klucze.length);
   const sprawdzone = wybrana !== null;
   return (
     <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
       <div className="grid gap-2 sm:grid-cols-2">
-        {LITERY.map((l) => {
+        {kolejnosc.map((k, nr) => {
+          const l = klucze[k];
           let styl = "border-slate-300 hover:border-indigo-400 hover:bg-indigo-50";
           if (sprawdzone && l === props.poprawna) styl = "border-emerald-500 bg-emerald-50";
           else if (sprawdzone && l === wybrana) styl = "border-rose-500 bg-rose-50";
@@ -89,15 +92,15 @@ export function Zamkniete(props: Meta & { tresc: ReactNode; opcje: Record<string
           return (
             <button key={l} data-pole={`options.${l}`} type="button" disabled={sprawdzone} onClick={() => { setWybrana(l); ocen(l === props.poprawna ? 1 : 0); }}
               className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{l}</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{LITERY[nr]}</span>
               <span className="min-w-0 flex-1">{props.opcje[l]}</span>
             </button>
           );
         })}
       </div>
       {sprawdzone && (
-        <Informacja dobrze={wybrana === props.poprawna} onReset={() => setWybrana(null)}
-          tytul={wybrana === props.poprawna ? "Dobrze!" : `Niestety nie. Poprawna odpowiedź to ${props.poprawna}.`}>
+        <Informacja dobrze={wybrana === props.poprawna} onReset={() => { setWybrana(null); przetasuj(); }}
+          tytul={wybrana === props.poprawna ? "Dobrze!" : `Niestety nie. Poprawna odpowiedź to ${LITERY[kolejnosc.indexOf(klucze.indexOf(props.poprawna))]}.`}>
           {props.wyjasnienie}
         </Informacja>
       )}
@@ -128,11 +131,13 @@ export function WyborPF({ zdania, wybor, onWybor, sprawdzone = false }: { zdania
   );
 }
 
-/** Wybór dwóch odpowiedzi z A–F. Trzeci wybór zdejmuje najstarszy. */
-export function WyborDwoch({ opcje, wybor, onWybor, poprawne }: { opcje: Record<string, ReactNode>; wybor: string[]; onWybor?: (w: string[]) => void; poprawne?: string[] }) {
+/** Wybór dwóch odpowiedzi z A–F (albo sam podgląd). `kolejnosc` = numery odpowiedzi w kolejności na ekranie. Trzeci wybór zdejmuje najstarszy. */
+export function WyborDwoch({ opcje, kolejnosc, wybor, onWybor, poprawne }: { opcje: Record<string, ReactNode>; kolejnosc: number[]; wybor: string[]; onWybor?: (w: string[]) => void; poprawne?: string[] }) {
+  const klucze = Object.keys(opcje);
   return (
     <div className="grid gap-2 sm:grid-cols-2">
-      {Object.keys(opcje).map((l) => {
+      {kolejnosc.map((k, nr) => {
+        const l = klucze[k];
         const wybrane = wybor.includes(l);
         const styl = poprawne?.includes(l) ? "border-emerald-500 bg-emerald-50"
           : poprawne && wybrane ? "border-rose-500 bg-rose-50"
@@ -142,7 +147,7 @@ export function WyborDwoch({ opcje, wybor, onWybor, poprawne }: { opcje: Record<
           <button key={l} data-pole={`options.${l}`} type="button" disabled={Boolean(poprawne)} aria-pressed={wybrane}
             onClick={() => onWybor?.(wybrane ? wybor.filter((x) => x !== l) : [...wybor, l].slice(-2))}
             className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition ${styl}`}>
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold ${wybrane && !poprawne ? "bg-indigo-700 text-white" : "bg-slate-100"}`}>{l}</span>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold ${wybrane && !poprawne ? "bg-indigo-700 text-white" : "bg-slate-100"}`}>{LITERY[nr]}</span>
             <span className="min-w-0 flex-1">{opcje[l]}</span>
           </button>
         );
@@ -177,17 +182,20 @@ export function DwieOdpowiedzi(props: Meta & { tresc: ReactNode; opcje: Record<s
   const [wybor, setWybor] = useState<string[]>([]);
   const [sprawdzone, setSprawdzone] = useState(false);
   const { ocen, wpis } = useOcena(props.idPowtorki);
+  const klucze = Object.keys(props.opcje);
+  const { kolejnosc, przetasuj } = useLosowaKolejnosc(klucze.length);
+  const literyPoprawnych = props.poprawne.map((l) => LITERY[kolejnosc.indexOf(klucze.indexOf(l))]).sort();
   const trafione = wybor.filter((l) => props.poprawne.includes(l)).length;
   return (
     <Ramka meta={props} tresc={props.tresc} wpis={wpis}>
-      <WyborDwoch opcje={props.opcje} wybor={wybor} onWybor={setWybor} poprawne={sprawdzone ? props.poprawne : undefined} />
+      <WyborDwoch opcje={props.opcje} kolejnosc={kolejnosc} wybor={wybor} onWybor={setWybor} poprawne={sprawdzone ? props.poprawne : undefined} />
       {!sprawdzone && (
         <button type="button" disabled={wybor.length < 2} onClick={() => { setSprawdzone(true); ocen(trafione / 2); }}
           className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white disabled:opacity-50">Sprawdź</button>
       )}
       {sprawdzone && (
-        <Informacja dobrze={trafione === 2} tytul={trafione === 2 ? "Dobrze!" : `Poprawne odpowiedzi to ${props.poprawne.join(" i ")}. Trafione: ${trafione} z 2.`}
-          onReset={() => { setSprawdzone(false); setWybor([]); }}>{props.wyjasnienie}</Informacja>
+        <Informacja dobrze={trafione === 2} tytul={trafione === 2 ? "Dobrze!" : `Poprawne odpowiedzi to ${literyPoprawnych.join(" i ")}. Trafione: ${trafione} z 2.`}
+          onReset={() => { setSprawdzone(false); setWybor([]); przetasuj(); }}>{props.wyjasnienie}</Informacja>
       )}
     </Ramka>
   );

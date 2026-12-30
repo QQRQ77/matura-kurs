@@ -32,6 +32,8 @@ https://matura-kurs.vercel.app/moduly/rownania-nierownosci/delta
 - Po `→` pole tego elementu. `solution[i].work`, `guided[i].question`, `options[i]` itd. są jak w JSON-ie (indeksy od 0);
   `widget:<nazwa>` = komponent z `src/components/widzety/index.tsx`; `final[i]` to część wyniku końcowego:
   liczba w `final` wskazuje `guided[]`, a bez pola `final` jest to ostatni etap `guided`.
+- Odpowiedzi do wyboru są na stronie w losowej kolejności, więc litera w tekście markera (`„B …”`) jest przypadkowa.
+  Liczy się pole: `options[1]` to zawsze druga odpowiedź w JSON-ie, a `options.B` odpowiedź z kluczem `B`.
 - Brak pola albo `strona` = tekst z kodu (`src/app`, `src/components`), szukaj po treści i adresie URL.
 - Kod w nawiasie (`T` = tekst, `R` = rysunek) to tylko numer z ekranu i zmienia się po edycji strony. Sam kod bez adresu:
   `S3` = trzecia sekcja, `Z5` = piąte zadanie, `S3.Q2` = drugie pytanie quizu tej sekcji, `L` = lekcja poza sekcjami (tytuł, cele, plan).

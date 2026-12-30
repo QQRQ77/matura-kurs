@@ -1,12 +1,19 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { WyborABCD, liczba, pasuje, type PoleOdpowiedzi } from "./Prowadzone";
+import { useLosowaKolejnosc } from "@/lib/useLosowaKolejnosc";
 
 /** Jedna część wyniku końcowego; bez `pytanie` pokazujemy neutralne polecenie, żeby nie podpowiadać sposobu. */
 export type PytanieWyniku = PoleOdpowiedzi & { pytanie?: ReactNode };
 
 type Odpowiedz = string | number | undefined;
+
+/** Wybór ABCD w losowej kolejności. */
+function LosowyWybor(props: Omit<ComponentProps<typeof WyborABCD>, "kolejnosc">) {
+  const { kolejnosc } = useLosowaKolejnosc(props.e.opcje.length);
+  return <WyborABCD {...props} kolejnosc={kolejnosc} />;
+}
 
 /** Sprawdzenie samego wyniku końcowego. Przy złym wyniku nie zdradzamy odpowiedzi, tylko proponujemy kroki. */
 export default function WynikKoncowy({ pytania, onDobrze, onKroki }: { pytania: PytanieWyniku[]; onDobrze: (zaPierwszymRazem: boolean) => void; onKroki: () => void }) {
@@ -48,7 +55,7 @@ export default function WynikKoncowy({ pytania, onDobrze, onKroki }: { pytania: 
           </div>
           {p.rodzaj === "wybor" ? (
             <div role="group" aria-labelledby={`${id}-${i}`}>
-              <WyborABCD e={p} zablokowane={zablokowane} wybrana={odpowiedzi[i] as number | undefined} onWybor={(j) => zmien(i, j)}
+              <LosowyWybor e={p} zablokowane={zablokowane} wybrana={odpowiedzi[i] as number | undefined} onWybor={(j) => zmien(i, j)}
                 styl={(j) =>
                   j !== odpowiedzi[i] ? `border-slate-300 bg-white ${zablokowane ? "opacity-60" : "hover:border-indigo-400"}`
                   : oceny[i] === null ? "border-indigo-600 bg-white"

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-
-const LITERY = ["A", "B", "C", "D"];
+import { LITERY } from "@/lib/losowanie";
+import { useLosowaKolejnosc } from "@/lib/useLosowaKolejnosc";
 
 /** Miejsce na odpowiedź: wybór ABCD albo liczba. */
 export type PoleOdpowiedzi =
@@ -45,15 +45,15 @@ export function pasuje(x: number, e: { poprawna: number; tolerancja?: number }) 
   return Math.abs(x - e.poprawna) <= (e.tolerancja ?? (skonczone ? 1e-6 : 0.005));
 }
 
-/** Przyciski odpowiedzi A–D; `styl` mówi, jak wygląda dana odpowiedź. */
-export function WyborABCD({ e, zablokowane, wybrana, styl, onWybor }: { e: Extract<PoleOdpowiedzi, { rodzaj: "wybor" }>; zablokowane: boolean; wybrana?: number; styl: (j: number) => string; onWybor: (j: number) => void }) {
+/** Przyciski odpowiedzi A–D; `kolejnosc` = numery odpowiedzi w kolejności na ekranie, `styl` mówi, jak wygląda dana odpowiedź. */
+export function WyborABCD({ e, kolejnosc, zablokowane, wybrana, styl, onWybor }: { e: Extract<PoleOdpowiedzi, { rodzaj: "wybor" }>; kolejnosc: number[]; zablokowane: boolean; wybrana?: number; styl: (j: number) => string; onWybor: (j: number) => void }) {
   return (
     <div className={`mt-3 grid gap-2 ${e.obrazki ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-      {e.opcje.map((o, j) => (
+      {kolejnosc.map((j, nr) => (
         <button key={j} data-pole={`options[${j}]`} type="button" disabled={zablokowane} aria-pressed={j === wybrana} onClick={() => onWybor(j)}
           className={`flex gap-2 rounded-lg border-2 p-2 text-left transition ${e.obrazki ? "flex-col items-center" : "items-center"} ${styl(j)}`}>
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[j]}</span>
-          <span className="w-full">{o}</span>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold">{LITERY[nr]}</span>
+          <span className="w-full">{e.opcje[j]}</span>
         </button>
       ))}
     </div>
@@ -64,6 +64,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
   const [wpis, setWpis] = useState("");
   const [blad, setBlad] = useState<string | null>(null);
   const zamkniety = stan.wynik !== null;
+  const { kolejnosc } = useLosowaKolejnosc(e.rodzaj === "wybor" ? e.opcje.length : 0);
 
   const sprawdzLiczbe = () => {
     if (e.rodzaj !== "liczba") return;
@@ -83,7 +84,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
       setBlad(null);
       onStan({ proby: stan.proby + 1, wynik: "dobrze", wybrana: j });
     } else {
-      setBlad(`Odpowiedź ${LITERY[j]} nie pasuje. Przeczytaj treść jeszcze raz i spróbuj ponownie.`);
+      setBlad(`Odpowiedź ${LITERY[kolejnosc.indexOf(j)]} nie pasuje. Przeczytaj treść jeszcze raz i spróbuj ponownie.`);
       onStan({ ...stan, proby: stan.proby + 1, wybrana: j });
     }
   };
@@ -95,7 +96,7 @@ function Etap({ e, nr, stan, onStan }: { e: EtapWidok; nr: number; stan: Stan; o
       </p>
 
       {e.rodzaj === "wybor" ? (
-        <WyborABCD e={e} zablokowane={zamkniety} wybrana={stan.wybrana} onWybor={wybierz}
+        <WyborABCD e={e} kolejnosc={kolejnosc} zablokowane={zamkniety} wybrana={stan.wybrana} onWybor={wybierz}
           styl={(j) =>
             zamkniety && j === e.poprawna ? "border-emerald-500 bg-emerald-50"
             : j === stan.wybrana && j !== e.poprawna ? "border-rose-400 bg-rose-50"

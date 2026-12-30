@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWynikiArkuszy, type Przyczyna, type StanArkusza } from "@/lib/arkusze";
 import { WyborDwoch, WyborPF } from "../zadania";
-import { RozwiazanieOtwartego, punktyZadania, type ZadanieArkusza } from "./ArkuszKlient";
+import { RozwiazanieOtwartego, kolejnoscWArkuszu, punktyZadania, type ZadanieArkusza } from "./ArkuszKlient";
 
 const PROG = 15, CEL = 25;
 
@@ -185,7 +185,7 @@ function Rozwiazanie({ z, stan, zadania }: { z: ZadanieArkusza; stan: StanArkusz
         </>
       )}
       {z.rodzaj === "pf" && <WyborPF zdania={z.zdania} wybor={z.zdania.map((_, i) => (o[i] ? o[i] === "P" : undefined))} sprawdzone />}
-      {(z.rodzaj === "abcd" || z.rodzaj === "dwie") && <WyborDwoch opcje={z.opcje} wybor={o} poprawne={z.poprawne} />}
+      {(z.rodzaj === "abcd" || z.rodzaj === "dwie") && <WyborDwoch opcje={z.opcje} kolejnosc={kolejnoscWArkuszu(Object.keys(z.opcje).length, stan, z.id)} wybor={o} poprawne={z.poprawne} />}
       {z.rodzaj !== "otwarte" && (
         <>
           {o.filter(Boolean).length === 0 && <p className="text-sm text-slate-600">Tu nie było odpowiedzi.</p>}
