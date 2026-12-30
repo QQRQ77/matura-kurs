@@ -81,7 +81,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
     const zostalo = kolejkaDzis(stan, ids, teoria);
     const inna = teoria ? undefined : lekcje.find((l) => l.id !== lekcjaId && doPowtorkiDzis(stan, new Date(), (id) => rozbierzIdPowtorki(id)?.lekcja === l.id).length > 0);
     return (
-      <div role="status" className="rounded-xl bg-emerald-50 p-6 text-emerald-900">
+      <div role="status" data-czas="powtorki" className="rounded-xl bg-emerald-50 p-6 text-emerald-900">
         <p className="text-xl font-bold">Koniec rundy!</p>
         <p className="mt-2">
           Rozwiązane: {ocenione.length} z {kolejka.length}, w tym bez błędu: {dobrze}.
@@ -113,7 +113,7 @@ export default function SesjaPowtorki({ lekcjaId, elementy, lekcje, teoria }: { 
   const el = poId.get(id);
   const gotowe = ocenioneTeraz(id);
   return (
-    <div>
+    <div data-czas="powtorki">
       <div className="flex flex-wrap items-center gap-3 rounded-xl bg-indigo-50 p-4">
         <p className="font-semibold text-indigo-900">
           {sesja.runda > 1 && `Runda ${sesja.runda} · `}{teoria ? "Pytanie" : "Zadanie"} {nr + 1} z {kolejka.length}

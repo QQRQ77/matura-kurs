@@ -52,7 +52,7 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
 
   if (!zestaw)
     return (
-      <div className="rounded-xl border-2 border-indigo-200 bg-white p-6">
+      <div data-czas="zadania" className="rounded-xl border-2 border-indigo-200 bg-white p-6">
         <p className="text-lg font-semibold">Baza: {baza ?? zadania.length} zadań wzorowanych na typach zadań z {zrodla}.</p>
         <p className="mt-2 text-slate-600">
           Wylosujemy {ile} z nich. Rozwiąż każde na kartce i podaj wynik końcowy. Jeśli będzie zły, przejdziesz
@@ -72,7 +72,7 @@ export default function Sprawdzian({ zadania, ile: domyslnie, zrodla, wybor = fa
   const procent = Math.round((100 * punkty) / pula);
 
   return (
-    <div key={runda}>
+    <div key={runda} data-czas="zadania">
       <div className="flex flex-wrap items-center gap-3 rounded-xl bg-indigo-50 p-4">
         <p className="font-semibold text-indigo-900">
           Zestaw {runda}: ukończone zadania {gotowe} z {wybrane.length}

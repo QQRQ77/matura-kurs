@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import PanelCzasu from "@/components/postepy/PanelCzasu";
 import PanelPostepow from "@/components/postepy/PanelPostepow";
 import { supabaseSkonfigurowany } from "@/lib/supabase/config";
 import { aktualnyUzytkownik } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Punkty i seria" };
+export const metadata: Metadata = { title: "Punkty, seria i czas nauki" };
 
 async function InfoKonta() {
   if (!supabaseSkonfigurowany) return null;
@@ -22,7 +23,7 @@ async function InfoKonta() {
 export default function PostepyPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold">Punkty i seria</h1>
+      <h1 className="text-3xl font-bold">Punkty, seria i czas nauki</h1>
       <p className="mt-2 text-slate-600">
         Za każde rozwiązane zadanie i każdą powtórkę zbierasz punkty (XP). Ucz się codziennie choć chwilę, a Twoja seria dni będzie rosła.
       </p>
@@ -32,6 +33,10 @@ export default function PostepyPage() {
       <div className="mt-6">
         <PanelPostepow />
       </div>
+      <section id="czas" aria-labelledby="czas-nauki" className="mt-8 scroll-mt-4">
+        <h2 id="czas-nauki" className="text-xl font-bold">Czas nauki</h2>
+        <PanelCzasu konta={supabaseSkonfigurowany} />
+      </section>
     </div>
   );
 }

@@ -23,7 +23,7 @@ export default async function LekcjaPage(props: PageProps<"/moduly/[modul]/[lekc
   const nastepna = lekcje[lekcje.indexOf(lekcja) + 1];
 
   return (
-    <article data-m={lekcja.id}>
+    <article data-m={lekcja.id} data-czas="teoria">
       <Link href={`/moduly/${modul.slug}`} className="text-sm text-indigo-700 hover:underline">
         ← Moduł {modul.numer}: {modul.tytul}
       </Link>

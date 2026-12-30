@@ -83,7 +83,7 @@ export default function Quiz({ czesc, pytania, pomoc }: { czesc: number; pytania
     : 0;
 
   return (
-    <div className="mt-8 rounded-xl border-2 border-violet-200 bg-violet-50/60 p-5">
+    <div data-czas="zadania" className="mt-8 rounded-xl border-2 border-violet-200 bg-violet-50/60 p-5">
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-lg font-bold text-violet-900">✅ Sprawdź, czy rozumiesz część {czesc}</p>
         <span className="text-sm text-violet-700">

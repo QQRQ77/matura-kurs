@@ -83,7 +83,7 @@ export default function TestStartowyKlient({ pytania, kroki, wersja }: { pytania
   const p = pytania[nr];
   const wybrana = odp[p.id];
   return (
-    <div className="my-6 rounded-xl border-2 border-indigo-200 bg-white p-5">
+    <div data-czas="zadania" className="my-6 rounded-xl border-2 border-indigo-200 bg-white p-5">
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="font-semibold text-indigo-800">Pytanie {nr + 1} z {pytania.length}</span>
         <div className="h-2 min-w-32 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={pytania.length} aria-valuenow={nr}>

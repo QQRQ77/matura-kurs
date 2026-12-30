@@ -13,7 +13,7 @@ function Ramka({ meta, tresc, children, wpis = null }: { meta: Meta; tresc: Reac
   const [rysunek, setRysunek] = useState(false);
   const [wzory, setWzory] = useState(false);
   return (
-    <div data-m={meta.idPowtorki} className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div data-m={meta.idPowtorki} data-czas="zadania" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
         <Naglowek {...meta} />
         {(meta.pomoc || meta.rysunek || meta.wzory) && (

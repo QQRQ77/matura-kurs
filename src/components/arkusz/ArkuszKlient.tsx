@@ -98,7 +98,7 @@ export default function ArkuszKlient({ id, zadania, minuty, tablica }: { id: str
   };
 
   return (
-    <div ref={gora} className="tresc scroll-mt-4">
+    <div ref={gora} data-czas="arkusz" className="tresc scroll-mt-4">
       {!stan && <Start id={id} minuty={minuty} zadania={zadania} />}
       {stan?.faza === "trwa" && (
         <Rozwiazywanie zadania={zadania} stan={stan} zmien={zmien} tablica={tablica}
