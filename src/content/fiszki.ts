@@ -14,7 +14,7 @@ export const DZIALY_KARTY = [
 export const NIE_MA_NA_KARCIE = "Nie ma go na karcie";
 
 export type FiszkaReczna = { id: string; lekcje: string[]; temat: string } & (
-  /** pytanie ABCD: jedna dobra odpowiedź i trzy błędne (kolejność losowana raz na stałe), wyjaśnienie po odpowiedzi */
+  /** pytanie ABCD: jedna dobra odpowiedź i trzy błędne (kolejność losowana przy każdej powtórce), wyjaśnienie po odpowiedzi */
   | { rodzaj: "pytanie"; przod: string; dobra: string; zle: [string, string, string]; tyl: string }
   /** w którym dziale karty wzorów szukać (numer działu od 1, null = nie ma na karcie) */
   | { rodzaj: "karta"; przod: string; dzial: number | null; opcje: (number | null)[]; tyl: string }

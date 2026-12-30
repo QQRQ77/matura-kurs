@@ -5,6 +5,7 @@ import {
   useSekunda, useStanArkusza, useWynikiArkuszy, zapiszStanArkusza, zapiszWynikArkusza, zmienStanArkusza,
   type OdpowiedzArkusza, type StanArkusza,
 } from "@/lib/arkusze";
+import { LITERY, kolejnoscOdpowiedzi } from "@/lib/losowanie";
 import { useStanPowtorek, zapiszOceny } from "@/lib/powtorki";
 import { WyborABCD, liczba, pasuje } from "../Prowadzone";
 import type { PytanieWyniku } from "../WynikKoncowy";
@@ -30,6 +31,9 @@ export type ZadanieArkusza = {
 export type ZadanieOtwarteArkusza = Extract<ZadanieArkusza, { rodzaj: "otwarte" }>;
 
 const MAM_DOWOD = "tak";
+
+/** Kolejność odpowiedzi w tym podejściu: inna w każdym podejściu, ale ta sama po odświeżeniu strony i w wyniku. */
+export const kolejnoscWArkuszu = (n: number, stan: StanArkusza, idZadania: string, czesc = 0) => kolejnoscOdpowiedzi(n, `${stan.start}|${idZadania}|${czesc}`);
 
 /** Czy uczeń dał pełną odpowiedź na zadanie. */
 function odpowiedziane(z: ZadanieArkusza, o: OdpowiedzArkusza | undefined) {
@@ -203,7 +207,7 @@ function Rozwiazywanie({ zadania, stan, zmien, tablica, oddaj }: { zadania: Zada
               </button>
             </div>
             <div data-pole="problem" className="mb-4 font-medium">{z.tresc}</div>
-            <Odpowiedz z={z} o={stan.odp[z.id] ?? []} onZmiana={(o) => odpowiedz(z.id, o)} />
+            <Odpowiedz z={z} stan={stan} o={stan.odp[z.id] ?? []} onZmiana={(o) => odpowiedz(z.id, o)} />
           </section>
         </div>
       ))}
@@ -250,23 +254,26 @@ function Zegar({ stan, onKoniec }: { stan: StanArkusza; onKoniec: (koniec: numbe
   );
 }
 
-function Odpowiedz({ z, o, onZmiana }: { z: ZadanieArkusza; o: OdpowiedzArkusza; onZmiana: (o: OdpowiedzArkusza) => void }) {
-  if (z.rodzaj === "abcd")
+function Odpowiedz({ z, stan, o, onZmiana }: { z: ZadanieArkusza; stan: StanArkusza; o: OdpowiedzArkusza; onZmiana: (o: OdpowiedzArkusza) => void }) {
+  if (z.rodzaj === "abcd") {
+    const opcje = Object.entries(z.opcje);
     return (
       <div className="grid gap-2 sm:grid-cols-2">
-        {Object.entries(z.opcje).map(([l, t]) => {
+        {kolejnoscWArkuszu(opcje.length, stan, z.id).map((k, nr) => {
+          const [l, t] = opcje[k];
           const wybrane = o[0] === l;
           return (
             <button key={l} data-pole={`options.${l}`} type="button" aria-pressed={wybrane} onClick={() => onZmiana(wybrane ? [] : [l])}
               className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left ${wybrane ? "border-indigo-700 bg-indigo-50" : "border-slate-300 hover:border-indigo-400"}`}>
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold ${wybrane ? "bg-indigo-700 text-white" : "bg-slate-100"}`}>{l}</span>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-bold ${wybrane ? "bg-indigo-700 text-white" : "bg-slate-100"}`}>{LITERY[nr]}</span>
               <span className="min-w-0 flex-1">{t}</span>
             </button>
           );
         })}
       </div>
     );
-  if (z.rodzaj === "dwie") return <WyborDwoch opcje={z.opcje} wybor={o} onWybor={onZmiana} />;
+  }
+  if (z.rodzaj === "dwie") return <WyborDwoch opcje={z.opcje} kolejnosc={kolejnoscWArkuszu(Object.keys(z.opcje).length, stan, z.id)} wybor={o} onWybor={onZmiana} />;
   if (z.rodzaj === "pf")
     return (
       <WyborPF zdania={z.zdania} wybor={z.zdania.map((_, i) => (o[i] ? o[i] === "P" : undefined))}
@@ -287,7 +294,7 @@ function Odpowiedz({ z, o, onZmiana }: { z: ZadanieArkusza; o: OdpowiedzArkusza;
         <div key={i} data-pole={`final[${i}]`} className="mt-3">
           <div id={`${z.id}-${i}`} className="font-medium">{p.pytanie ?? "Wynik końcowy:"}</div>
           {p.rodzaj === "wybor" ? (
-            <WyborABCD e={p} zablokowane={false} wybrana={o[i] ? Number(o[i]) : undefined} onWybor={(j) => ustaw(i, String(j))}
+            <WyborABCD e={p} kolejnosc={kolejnoscWArkuszu(p.opcje.length, stan, z.id, i)} zablokowane={false} wybrana={o[i] ? Number(o[i]) : undefined} onWybor={(j) => ustaw(i, String(j))}
               styl={(j) => (String(j) === o[i] ? "border-indigo-700 bg-indigo-50" : "border-slate-300 bg-white hover:border-indigo-400")} />
           ) : (
             <div className="mt-2 flex flex-wrap items-center gap-2">

@@ -3,7 +3,7 @@ import Fiszka from "@/components/powtorki/Fiszka";
 import Md from "@/components/Md";
 import { DZIALY_KARTY, NIE_MA_NA_KARCIE } from "@/content/fiszki";
 import type { ElementPowtorki } from "./elementyPowtorek";
-import { potasuj, wszystkieFiszki } from "./fiszki";
+import { wszystkieFiszki } from "./fiszki";
 
 export function elementyTeorii(): ElementPowtorki[] {
   return wszystkieFiszki().map((f) => {
@@ -19,7 +19,7 @@ export function elementyTeorii(): ElementPowtorki[] {
         );
         break;
       case "pytanie": {
-        const opcje = potasuj([f.dobra, ...f.zle], f.id);
+        const opcje = [f.dobra, ...f.zle]; // kolejność na ekranie losuje Fiszka
         widok = (
           <Fiszka id={f.id} etykieta={f.temat} przod={<Md inline>{f.przod}</Md>}
             opcje={opcje.map((o, j) => <Md inline key={j}>{o}</Md>)} poprawna={opcje.indexOf(f.dobra)} tyl={<Md inline>{f.tyl}</Md>} />

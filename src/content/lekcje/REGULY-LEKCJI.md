@@ -58,6 +58,7 @@ Jedna część na lekcję z ciekawostkami z życia (oznaczona jako dodatek).
 - Każdy przykład i zadanie: kroki `{explain, work}`, `sketch` („Pokaż rysunek”), `formulas` (klucze z katalogu lekcji, „Pokaż wzory”).
   Przycisk „Wartości sin, cos, tg” pojawia się sam przy trygonometrii.
 - Typy: `closed` (ABCD), `numeric` (przecinek, ułamek a/b; π lub jednostka w `suffix`), `extended` (prowadzone + samoocena CKE).
+- Kolejność odpowiedzi na stronie jest losowa. W wyjaśnieniu nie pisz litery ani miejsca odpowiedzi („odpowiedź D”, „pierwszy zapis”), tylko jej treść.
 - Najpierw wynik, potem kroki (Tom, 24.12): uczeń liczy na kartce i podaje sam wynik końcowy (`final`, zob. FORMAT.md).
   Dobry wynik: całe rozwiązanie z punktacją przy krokach (`scoring[].step`). Zły: przycisk „Rozwiąż krok po kroku”.
 - Każde zadanie otwarte ma `guided[]`: kroki sprawdzane po kolei

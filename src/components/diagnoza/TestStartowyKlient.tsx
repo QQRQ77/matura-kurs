@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { OPIS_STATUSU, statusKroku, useWynikDiagnozy, zapiszWynikDiagnozy, type WynikDiagnozy } from "@/lib/diagnoza";
+import { LITERY, kolejnoscOdpowiedzi, noweZiarno } from "@/lib/losowanie";
 
-const LITERY = ["A", "B", "C", "D"];
 const NIE_WIEM = -1;
 
 export type PytanieTestu = {
@@ -34,6 +34,8 @@ export default function TestStartowyKlient({ pytania, kroki, wersja }: { pytania
   const [tryb, setTryb] = useState<"wstep" | "test" | "wynik">("wstep");
   const [nr, setNr] = useState(0);
   const [odp, setOdp] = useState<Record<string, number>>({});
+  /** ziarno kolejności odpowiedzi, nowe przy każdym starcie testu („Wstecz” nie zmienia kolejności) */
+  const [ziarno, setZiarno] = useState("");
   /** wynik z tej sesji, gdy przeglądarka nie pozwala zapisać go w localStorage */
   const [lokalny, setLokalny] = useState<WynikDiagnozy | null>(null);
 
@@ -56,6 +58,7 @@ export default function TestStartowyKlient({ pytania, kroki, wersja }: { pytania
   const start = () => {
     setOdp({});
     setNr(0);
+    setZiarno(noweZiarno());
     setTryb("test");
   };
 
@@ -89,11 +92,11 @@ export default function TestStartowyKlient({ pytania, kroki, wersja }: { pytania
       </div>
       <div className="mt-4 font-medium [&_img]:mx-auto [&_img]:w-full [&_img]:max-w-md">{p.tresc}</div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        {p.opcje.map((o, j) => (
+        {kolejnoscOdpowiedzi(p.opcje.length, `${ziarno}|${p.id}`).map((j, miejsce) => (
           <button key={j} type="button" onClick={() => odpowiedz(j)}
             className={`flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition hover:border-indigo-400 hover:bg-indigo-50 ${wybrana === j ? "border-indigo-600 bg-indigo-50" : "border-slate-300"}`}>
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{LITERY[j]}</span>
-            <span className="min-w-0 flex-1">{o}</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{LITERY[miejsce]}</span>
+            <span className="min-w-0 flex-1">{p.opcje[j]}</span>
           </button>
         ))}
       </div>
@@ -178,8 +181,8 @@ function Wynik({ pytania, kroki, wynik, onNowy }: { pytania: PytanieTestu[]; kro
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{i + 1}. {p.typ} · krok {p.krok}</p>
                 <div className="mt-1 [&_img]:w-full [&_img]:max-w-sm">{p.tresc}</div>
                 <p className="mt-1 text-sm">
-                  Twoja odpowiedź: <b>{o === undefined || o === NIE_WIEM ? "nie wiem" : <>{LITERY[o]}. {p.opcje[o]}</>}</b>
-                  {!dobrze && <> · poprawna: <b>{LITERY[p.poprawna]}. {p.opcje[p.poprawna]}</b></>}
+                  Twoja odpowiedź: <b>{o === undefined || o === NIE_WIEM ? "nie wiem" : p.opcje[o]}</b>
+                  {!dobrze && <> · poprawna: <b>{p.opcje[p.poprawna]}</b></>}
                 </p>
                 <p className="mt-1 text-sm text-slate-700">{p.wyjasnienie}</p>
               </li>
