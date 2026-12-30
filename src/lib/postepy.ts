@@ -15,7 +15,6 @@
 import type { OcenaZapis, StanPowtorek } from "./powtorki";
 
 export const PODSTAWA_XP: Record<string, number> = { q: 5, z: 10, b: 15, f: 3, t: 3 };
-export const CEL_DNIA_XP = 50;
 
 /** Mnożnik XP z wyniku 0–1 (te same progi co ocena w powtórkach). */
 export function mnoznikWyniku(w: number) {
