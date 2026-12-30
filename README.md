@@ -73,3 +73,17 @@ Strona `/powtorki` pokazuje, co jest do powtórki dziś, a `/powtorki/<id lekcji
 
 Kod: `src/lib/powtorki.ts` (FSRS, zapis, synchronizacja), `src/lib/idPowtorki.ts`, `src/lib/elementyPowtorek.tsx`,
 `src/components/powtorki/`, strony `src/app/powtorki/`.
+
+## Czas nauki
+
+Licznik w nagłówku i sekcja „Czas nauki” na `/postepy`: ile uczeń naprawdę czytał teorię, robił zadania i powtórki.
+
+- Co się liczy, mówi atrybut `data-czas` na części strony: `teoria`, `zadania`, `arkusz` (zadania z dłuższą przerwą), `powtorki`.
+  Nowy widok z nauką musi go dostać, inaczej czas na nim nie biegnie.
+- Każdy ruch ucznia dolicza czas od poprzedniego ruchu do części, która była na ekranie. Przerwa dłuższa niż `LIMIT_PRZERWY`
+  (teoria 3 min, zadania i powtórki 10, arkusz 15) daje tylko minutę. Karta w tle się nie liczy.
+- Zapis: `localStorage` (`matura-czas`), a u zalogowanych tabela `czas_nauki`, osobny wiersz na dzień i przeglądarkę (suma = czas ucznia).
+- **Konfiguracja:** Supabase → SQL Editor: uruchom `supabase/migrations/0003_czas_nauki.sql`. Bez tej tabeli czas zapisuje się
+  tylko w przeglądarce.
+
+Kod: `src/lib/czas.ts`, `src/components/postepy/LicznikCzasu.tsx`, `src/components/postepy/PanelCzasu.tsx`.

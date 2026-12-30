@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { TrybMarkerow } from "@/components/admin/TrybMarkerow";
 import { MenuKonta } from "@/components/konto/MenuKonta";
+import LicznikCzasu from "@/components/postepy/LicznikCzasu";
 import LicznikSerii from "@/components/postepy/LicznikSerii";
 import LicznikPowtorek from "@/components/powtorki/LicznikPowtorek";
 import { fiszkiSpis } from "@/lib/fiszki";
@@ -26,13 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-lg font-bold text-indigo-700">
               Matura z matmy
             </Link>
-            <span className="flex items-center gap-3 whitespace-nowrap text-sm sm:gap-5 sm:text-base">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-2 whitespace-nowrap text-sm sm:gap-x-5 sm:text-base">
               <Link href="/matura" className="font-medium hover:text-indigo-700">
                 Ścieżka maturalna
               </Link>
               <Link href="/moduly" className="font-medium hover:text-indigo-700">
                 Cały materiał
               </Link>
+              <LicznikCzasu />
               <LicznikSerii />
               <LicznikPowtorek fiszki={fiszkiSpis()} />
               <Suspense>

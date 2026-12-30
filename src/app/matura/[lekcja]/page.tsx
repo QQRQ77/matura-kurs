@@ -24,7 +24,7 @@ export default async function LekcjaSciezkiPage(props: PageProps<"/matura/[lekcj
   const nastepna = lekcje[lekcje.indexOf(lekcja) + 1];
 
   return (
-    <article data-m={lekcja.id}>
+    <article data-m={lekcja.id} data-czas="teoria">
       <Link href="/matura" className="text-sm text-indigo-700 hover:underline">
         ← Ścieżka maturalna{krok && `: krok ${krok.numer}. ${krok.tytul}`}
       </Link>
