@@ -4,6 +4,7 @@ import Link from "next/link";
 import { czyFiszka, rozbierzIdPowtorki } from "@/lib/idPowtorki";
 import { koniecDnia, LIMIT_POWTOREK_DZIENNIE, NOWE_FISZKI_DZIENNIE, opanowany, pozaPowtorkami, teoriaNaDzis, termin, useStanPowtorek, zadaniaNaDzis, type Wpis } from "@/lib/powtorki";
 import { naDzis as policzNaDzis, useMinuta } from "./LicznikPowtorek";
+import StatystykiDnia from "./StatystykiDnia";
 
 type Lekcja = { id: string; tytul: string; sciezka: boolean; dzial: string; href: string; ile: number };
 
@@ -21,13 +22,16 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
   const wpisyTeorii = Object.entries(stan.karty).filter(([id]) => idsFiszek.has(id));
   if (wpisy.length === 0)
     return (
-      <div className="rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-slate-700">
-        <p className="text-lg font-semibold">Na razie nie masz nic do powtórek.</p>
-        <p className="mt-2">
-          Rozwiąż quiz „Sprawdź, czy rozumiesz”, zadania na końcu lekcji albo sprawdzian. Każde rozwiązane pytanie i zadanie trafi tutaj
-          i wróci do Ciebie wtedy, gdy zaczniesz je zapominać.
-        </p>
-        <Link href="/matura" className="mt-4 inline-block rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Przejdź do ścieżki maturalnej</Link>
+      <div>
+        <div className="rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-slate-700">
+          <p className="text-lg font-semibold">Na razie nie masz nic do powtórek.</p>
+          <p className="mt-2">
+            Rozwiąż quiz „Sprawdź, czy rozumiesz”, zadania na końcu lekcji albo sprawdzian. Każde rozwiązane pytanie i zadanie trafi tutaj
+            i wróci do Ciebie wtedy, gdy zaczniesz je zapominać.
+          </p>
+          <Link href="/matura" className="mt-4 inline-block rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Przejdź do ścieżki maturalnej</Link>
+        </div>
+        {Object.keys(stan.karty).length > 0 && <StatystykiDnia stan={stan} teraz={teraz} />}
       </div>
     );
 
@@ -103,6 +107,8 @@ export default function PrzegladPowtorek({ lekcje, fiszki }: { lekcje: Lekcja[];
       ) : (
         <p className="mt-5 rounded-lg bg-emerald-50 p-4 font-semibold text-emerald-900">Zadania na dziś powtórzone.{dzis.teoria.length === 0 && " Wróć jutro!"}</p>
       )}
+
+      <StatystykiDnia stan={stan} teraz={teraz} />
 
       <h2 className="mt-8 text-xl font-bold">Teoria: quizy</h2>
       <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border-2 border-teal-200 bg-teal-50/50 p-4">
