@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { moduly, sciezka } from "@/lib/kurs";
+import PasekMaterialu from "@/components/postepy/PasekMaterialu";
+import { materialModulow, materialSciezki, moduly, sciezka } from "@/lib/kurs";
 
 export default function Home() {
   const godzinyMatura = sciezka.reduce((s, k) => s + k.godziny, 0);
@@ -23,6 +24,7 @@ export default function Home() {
             Tylko typy zadań, które dają najwięcej punktów, od najłatwiejszych. Cel: około 50% na maturze.
           </p>
           <p className="mt-3 text-sm text-slate-500">{sciezka.length} kroków · ok. {godzinyMatura} h</p>
+          <PasekMaterialu lekcje={materialSciezki()} nazwa="Ścieżka maturalna" className="mt-4" />
           <span className="mt-4 inline-block rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white group-hover:bg-indigo-800">
             Zacznij ścieżkę →
           </span>
@@ -34,6 +36,7 @@ export default function Home() {
             Wszystkie działy podstawy programowej dla liceum i technikum, po kolei. Dla ambitnych.
           </p>
           <p className="mt-3 text-sm text-slate-500">{moduly.length} działów · ok. {godzinyWszystko} h</p>
+          <PasekMaterialu lekcje={materialModulow()} nazwa="Cały materiał" className="mt-4" />
           <span className="mt-4 inline-block rounded-lg border-2 border-slate-700 px-4 py-2 font-semibold text-slate-800">
             Zobacz działy →
           </span>
@@ -41,7 +44,7 @@ export default function Home() {
       </section>
 
       <p className="mt-6 text-sm text-slate-600">
-        Lekcje są wspólne dla obu dróg. Lekcja przerobiona na ścieżce maturalnej jest tą samą lekcją w całym materiale.
+        Każda droga ma swoje lekcje i swój pasek postępu. Lekcja ze ścieżki maturalnej nie liczy się do paska całego materiału i odwrotnie.
       </p>
     </div>
   );

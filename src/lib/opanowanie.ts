@@ -6,7 +6,8 @@
 //   gdzie pamięć rośnie z odstępem powtórek (stabilność FSRS) do 0,6 przy 30 dniach.
 // Opanowanie lekcji = średni wynik wszystkich jej elementów (także nierozwiązanych).
 
-import type { StanPowtorek, Wpis } from "./powtorki";
+import { rozbierzIdPowtorki } from "./idPowtorki";
+import { opanowany, pozaPowtorkami, type StanPowtorek, type Wpis } from "./powtorki";
 
 export function wynikElementu(w: Wpis | undefined): number {
   if (!w) return 0;
@@ -41,6 +42,41 @@ export function opanowanieLekcji(stan: StanPowtorek, lekcje: { id: string; ile: 
   }
   const ile = lekcje.reduce((s, l) => s + l.ile, 0);
   return { zrobione: Math.min(zrobione, ile), ile, procent: ile ? Math.min(100, Math.round((100 * suma) / ile)) : 0 };
+}
+
+// ---------- postęp całego materiału (ścieżka maturalna albo wszystkie działy) ----------
+
+/** Materiał jednej lekcji: liczba pytań quizów (q), zadań (z) i zadań jednego sprawdzianu (b). */
+export type MaterialLekcji = { id: string; q: number; z: number; b: number };
+
+export type PostepMaterialu = { ile: number; przerobione: number; opanowane: number };
+
+/**
+ * Ile materiału uczeń przerobił (rozwiązał choć raz) i ile z tego opanował. Opanowane jest:
+ * pytanie quizu bez żadnej pomyłki (nie wraca do powtórek) oraz element z powtórką odłożoną na co najmniej 3 tygodnie.
+ * Ze sprawdzianu lekcji liczy się tyle zadań, ile losuje jeden zestaw, a nie cała baza –
+ * inaczej uczeń po wszystkich lekcjach i sprawdzianach nie doszedłby do 100%.
+ */
+export function postepMaterialu(stan: StanPowtorek, lekcje: MaterialLekcji[]): PostepMaterialu {
+  const licznik = new Map(lekcje.map((l) => [l.id, { q: [0, 0], z: [0, 0], b: [0, 0] }]));
+  for (const [id, w] of Object.entries(stan.karty)) {
+    const e = rozbierzIdPowtorki(id);
+    if (!e || (e.rodzaj !== "q" && e.rodzaj !== "z" && e.rodzaj !== "b")) continue;
+    const l = licznik.get(e.lekcja)?.[e.rodzaj];
+    if (!l) continue;
+    l[0]++;
+    if (opanowany(w) || pozaPowtorkami(id, w)) l[1]++;
+  }
+  const suma: PostepMaterialu = { ile: 0, przerobione: 0, opanowane: 0 };
+  for (const l of lekcje) {
+    const n = licznik.get(l.id)!;
+    for (const r of ["q", "z", "b"] as const) {
+      suma.ile += l[r];
+      suma.przerobione += Math.min(l[r], n[r][0]);
+      suma.opanowane += Math.min(l[r], n[r][1]);
+    }
+  }
+  return suma;
 }
 
 export type Poziom = { nazwa: string; opis: string; pill: string; pasek: string; kropka: string };
