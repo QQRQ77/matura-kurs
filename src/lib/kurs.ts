@@ -226,6 +226,17 @@ export function liczbaElementowLekcji(l: Lekcja) {
 /** Lekcje do znaczków opanowania: id i liczba elementów. */
 export const doOpanowania = (ls: Lekcja[]) => ls.map((l) => ({ id: l.id, ile: liczbaElementowLekcji(l) }));
 
+/** Lekcje do paska postępu całego materiału: pytania quizów, zadania i jeden zestaw sprawdzianu z każdej lekcji. */
+const doPostepu = (ls: Lekcja[]) =>
+  ls.map((l) => ({
+    id: l.id,
+    q: l.sections.reduce((n, s) => n + (s.quiz?.length ?? 0), 0),
+    z: l.exercises.length,
+    b: Math.min(l.bank?.length ?? 0, l.bankDraw ?? 5),
+  }));
+export const materialSciezki = () => doPostepu(lekcjeSciezki());
+export const materialModulow = () => doPostepu(moduly.flatMap(lekcjeModulu));
+
 /** Pełne lekcje działu (lekcje ścieżki maturalnej mają własne adresy pod /matura). */
 export function lekcjeModulu(m: Modul) {
   return wszystkieLekcje.filter((l) => l.module.number === m.numer && !l.sciezka);

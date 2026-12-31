@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ZnaczekArkusza from "@/components/arkusz/ZnaczekArkusza";
 import { BanerDiagnozy, ZnaczekKroku } from "@/components/diagnoza/WynikNaSciezce";
+import { PanelMaterialu } from "@/components/postepy/PasekMaterialu";
 import { KropkaOpanowania, LegendaOpanowania, PasekOpanowania } from "@/components/powtorki/Opanowanie";
-import { doOpanowania, etapy, lekcjaPoId, moduly, sciezka } from "@/lib/kurs";
+import { doOpanowania, etapy, lekcjaPoId, materialSciezki, moduly, sciezka } from "@/lib/kurs";
 
 export const metadata: Metadata = { title: "Ścieżka maturalna" };
 
@@ -20,6 +21,8 @@ export default function MaturaPage() {
         z 50. Wszystko z podstawy programowej znajdziesz w części{" "}
         <Link href="/moduly" className="font-semibold text-indigo-700 hover:underline">Cały materiał</Link>.
       </p>
+
+      <PanelMaterialu lekcje={materialSciezki()} tytul="Twój postęp na ścieżce maturalnej" />
 
       {diagnoza && <BanerDiagnozy kroki={sciezka.map((k) => ({ numer: k.numer, tytul: k.tytul }))} href={diagnoza.href} />}
 
